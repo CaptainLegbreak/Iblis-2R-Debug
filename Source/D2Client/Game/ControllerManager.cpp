@@ -17,6 +17,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
 #include "D2UI/Widgets.h"
+#include "D2R/Path.h"
 
 
 struct Array_1405319C0;
@@ -35,7 +36,7 @@ struct Fn_14052E110;
 struct Frame_14051E630_1;
 struct Frame_140534D20_1;
 struct Obj_1400BDC50;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140354060;
 struct Object_1403558F0;
 struct Object_140355A80;
@@ -295,11 +296,6 @@ struct D2CoordFStrc
 {
     float fX;                               // 0x00
     float fY;                               // 0x04
-};
-struct D2DynamicPathStrc
-{
-    char _unk0x00[0x254];
-    float f254;                             // 0x254
 };
 struct Float2_140520120
 {
@@ -2511,7 +2507,7 @@ float sub_000000014051FA70(Object_1403A8960* pArg1, UNIT* pArg2, unsigned char n
                 nLocal17 = pLocal3->n24;
                 nLocal16 = pLocal9->aurarangecalc;
                 nLocal18 = UnitGetGameVersion((UNIT const*)pArg2);
-                fLocal5 = (float)sub_0000000140AE7590(nLocal18, (Object_1401B5340*)pArg2, (unsigned int)nLocal16, nLocal17, nLocal11);
+                fLocal5 = (float)sub_0000000140AE7590(nLocal18, (UNIT*)pArg2, (unsigned int)nLocal16, nLocal17, nLocal11);
                 break;
             default:
                 (void)(0 || !sub_0000000140532670(sub_000000014052E7A0(&tLocal15, pLocal3)) || (__debugbreak(), 0));
@@ -2549,7 +2545,7 @@ float sub_000000014051FD20(Object_1403A8960* pArg1, UNIT* pArg2)
                 nLocal14 = pLocal3->n24;
                 nLocal13 = pLocal9->aurarangecalc;
                 nLocal15 = UnitGetGameVersion((UNIT const*)pArg2);
-                fLocal5 = (float)sub_0000000140AE7590(nLocal15, (Object_1401B5340*)pArg2, (unsigned int)nLocal13, nLocal14, nLocal11);
+                fLocal5 = (float)sub_0000000140AE7590(nLocal15, (UNIT*)pArg2, (unsigned int)nLocal13, nLocal14, nLocal11);
                 break;
             default:
                 (void)(0 || !sub_00000001405325D0((Object_1405325D0*)(sub_000000014052E740(&pLocal12, pLocal3))) || (__debugbreak(), 0));
@@ -3944,7 +3940,7 @@ void sub_0000000140524260(Object_14051F820* pArg1, unsigned int nArg2, unsigned 
             D2DynamicPathStrc* path = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pLocal3);
 #line 1900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
             BC_ASSERT(path);
-            bool nLocal15 = pArg1->f1F8C > path->f254;
+            bool nLocal15 = pArg1->f1F8C > path->targetMoveSpeedMultiplier;
             if (nLocal15 != pLocal2->n78)
             {
                 void* pLocal16;

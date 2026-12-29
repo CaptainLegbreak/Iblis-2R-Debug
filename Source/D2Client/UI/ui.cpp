@@ -86,7 +86,7 @@ struct Object_140410010;
 struct Object_140536CB0_Arg1;
 struct Object_140656E00;
 struct Object_1406BAD40_2;
-struct Object_1409F7770;
+struct UNIT;
 struct Object_1409F7770_1;
 struct Object_140A8D820_1;
 struct Object_140F887E0_1;
@@ -1433,7 +1433,7 @@ void sub_00000001404043D0(void* pArg1)
             break;
         }
         case 2:
-            tLocal16.n04 += sub_00000001409FFBD0((Object_1409FFBD0*)pArg1);
+            tLocal16.n04 += sub_00000001409FFBD0((UNIT*)pArg1);
             sub_0000000140406630(&tLocal24, pArg1);
             break;
         case 5:
@@ -2662,7 +2662,7 @@ static void sub_0000000140408FC0(void* pArg1)
     tLocal2.n1C = nLocal4 + tLocal2.n0C - tLocal2.n04;
     *(Object_140408FC0_1*)(&tLocal2.n20) = *(Object_140408FC0_1*)(&tLocal2.n10);
     int nLocal5;
-    UNITS_GetClientCoords((Object_1409F7770*)pArg1, (Object_1409F7770_1*)(&nLocal5));
+    UNITS_GetClientCoords((UNIT*)pArg1, (Object_1409F7770_1*)(&nLocal5));
     int nLocal6;
     nLocal6 = nLocal6 + -tLocal2.n24 - 70;
     nLocal5 += -tLocal2.n20;

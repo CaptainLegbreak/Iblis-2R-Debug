@@ -33,7 +33,7 @@ struct D2StatePacketStrc;
 struct D2StateStatStrc;
 struct D2StateStatsStrc;
 struct D2StatesPacketStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_140B19410;
 struct Object_140B194B0;
 struct Object_140BAA550;
@@ -50,7 +50,6 @@ struct Object_140DEECE0;
 struct Object_140DEEDD0;
 struct Object_140DEEE70;
 struct Object_140DEEF40;
-struct UNIT;
 struct Object_140DF05E0_1;
 struct Object_140DF1520;
 struct Object_140DF1520_1;
@@ -113,25 +112,6 @@ struct D2StatesPacketStrc
     unsigned char abData[244];              // 0x07
 };
 #pragma pack(pop)
-struct D2UnitStrc
-{
-    int dwType;                             // 0x00
-    int nClassId;                           // 0x04
-    int dwId;                               // 0x08
-    int nMode;                              // 0x0C
-    D2ObjectDataStrc* pData;                // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x74];
-    unsigned char bB4;                      // 0xB4
-    char _unk0xB5[0xB];
-    void* pC0;                              // 0xC0
-    char _unk0xC8[0x5C];
-    unsigned int dwFlags;                   // 0x124
-    unsigned int dwFlagsEx;                 // 0x128
-    char _unk0x12C[0x2C];
-    D2UnitStrc* ptNext;                     // 0x158
-};
 #pragma pack(push, 1)
 struct Object_140DEDC30
 {
@@ -305,7 +285,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 // 0x0000000140DED050
 void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient)
 {
-    D2UnitStrc* ptUnit = (D2UnitStrc*)hUnit;
+    UNIT* ptUnit = hUnit;
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
     BC_ASSERT(ptUnit);
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
@@ -313,10 +293,10 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
     D2CoordStrc tCoords;
     UNITS_GetCoords(hUnit, &tCoords);
     UNIT* hCtrlUnit = ClientGetControlUnit(hClient, 0);
-    switch (ptUnit->dwType)
+    switch (ptUnit->eType)
     {
     case 0:
-        sub_0000000140C78A40(hClient, ptUnit->dwId, ptUnit->nClassId, ((char*)&((D2PlayerDataStrc*)ptUnit->pData)->szName), tCoords.nX, tCoords.nY);
+        sub_0000000140C78A40(hClient, ptUnit->dwId, ptUnit->nClass, ((char*)&((D2PlayerDataStrc*)(*(D2ObjectDataStrc **)&ptUnit->uTypeData))->szName), tCoords.nX, tCoords.nY);
         break;
     case 4:
         if (sub_00000001409F4AB0(hUnit))
@@ -332,8 +312,8 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
         }
         break;
     case 2:
-        D2GAME_PACKETS_SendPacket0x51(hClient, 81, 2, ptUnit->dwId, ptUnit->nClassId, tCoords.nX, tCoords.nY, ptUnit->nMode, ptUnit->pData->nInteractType);
-        if (ptUnit->pData->ptObjectsTxt->SubClass & 4)
+        D2GAME_PACKETS_SendPacket0x51(hClient, 81, 2, ptUnit->dwId, ptUnit->nClass, tCoords.nX, tCoords.nY, ptUnit->dwAnimMode, (*(D2ObjectDataStrc **)&ptUnit->uTypeData)->nInteractType);
+        if ((*(D2ObjectDataStrc **)&ptUnit->uTypeData)->ptObjectsTxt->SubClass & 4)
         {
             D2CoordStrc tPortal = {};
             D2CoordStrc tOwner = {};
@@ -367,7 +347,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
         break;
     case 1:
     {
-        int nMode = ptUnit->nMode;
+        int nMode = ptUnit->dwAnimMode;
         if ((UnitIsDead(hUnit) && sub_00000001409D2F20(hUnit)) || (sub_0000000140C9D7B0(hUnit) && sub_00000001409D2F70(hUnit)))
             break;
         if (!sub_00000001409F4AB0(hUnit))
@@ -376,7 +356,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
             nMode = 1;
         SCMD_SendMonsterAssign(hClient, hUnit);
         STATLIST_SetUnitStat(hUnit, 328, (unsigned short)(tCoords.nX + tCoords.nY), 0);
-        if ((short)ptUnit->nClassId == 528)
+        if ((short)ptUnit->nClass == 528)
             sub_0000000140C7CD10(hClient, ptUnit->dwId, ((unsigned short(*)(UNIT*))sub_0000000140CC5410)(hUnit));
 #line 261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
         D2MonStatsTxt* ptMonStatsTxt = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__)));
@@ -395,7 +375,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
                 ((void(*)(SCLIENT*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(hClient, hUnit, nSkillId, SkillsGetLevel(hUnit, hSkill, 0, 0), 0);
             }
         }
-        D2GAME_STATES_SendStates((D2UnitStrc*)hUnit, hClient, 1);
+        D2GAME_STATES_SendStates(hUnit, hClient, 1);
         SUNITMSG_SendQueuedMessages(hUnit, hClient);
         break;
     }
@@ -407,10 +387,10 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
         break;
     }
     default:
-        D2GAME_PACKETS_SendPacket0x09(hClient, 9, ptUnit->dwType, ptUnit->dwId, ptUnit->nClassId, tCoords.nX, tCoords.nY);
+        D2GAME_PACKETS_SendPacket0x09(hClient, 9, ptUnit->eType, ptUnit->dwId, ptUnit->nClass, tCoords.nX, tCoords.nY);
         break;
     }
-    switch (ptUnit->dwType)
+    switch (ptUnit->eType)
     {
     case 0:
     {
@@ -425,7 +405,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
             void* ptStash = sub_0000000140A6AB90(UNITS_GetInventory(hCtrlUnit, __FILE__, __LINE__), UnitGetIdEx(hUnit, __FILE__, __LINE__));
             if (((bool(*)(void*))sub_0000000140A6AC50)(ptStash))
             {
-                D2GAME_STATES_SendStates((D2UnitStrc*)hUnit, hClient, 1);
+                D2GAME_STATES_SendStates(hUnit, hClient, 1);
                 sub_0000000140C7A360(hClient, hUnit, sub_0000000140A6AC30(ptStash), sub_0000000140A6AC10(ptStash), ((unsigned char(*)(void*))sub_0000000140A6B1F0)(ptStash));
             }
         }
@@ -439,7 +419,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient
             sub_0000000140BE1990(hUnit, hClient);
         }
         if (!isStashProxy)
-            D2GAME_STATES_SendStates((D2UnitStrc*)hUnit, hClient, 1);
+            D2GAME_STATES_SendStates(hUnit, hClient, 1);
         sub_0000000140CCAE30(ptGame, hUnit, hClient);
         SUNITMSG_SendQueuedMessages(hUnit, hClient);
         SUNITMSG_SendHoverText(hUnit, hClient);
@@ -487,15 +467,15 @@ void sub_0000000140DEDC30(UNIT* pArg1, SCLIENT* pArg2)
 }
 
 // 0x0000000140DEDCD0
-void D2GAME_STATES_SendStates(D2UnitStrc* pUnit, SCLIENT* pClient, int bPlayer)
+void D2GAME_STATES_SendStates(UNIT* pUnit, SCLIENT* pClient, int bPlayer)
 {
     if (bPlayer)
     {
-        UnitSendStates((UNIT*)pUnit, pClient);
+        UnitSendStates(pUnit, pClient);
     }
     else
     {
-        UnitSendStatesChangeEx((UNIT*)pUnit, pClient);
+        UnitSendStatesChangeEx(pUnit, pClient);
     }
 }
 

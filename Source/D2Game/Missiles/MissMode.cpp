@@ -77,7 +77,7 @@ struct D2UnitGfxDataStrc;
 struct D2UnitListStrc;
 struct D2UnitListStrc_MISSMODE_SrvHit_FireAtUnitsAround;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2UnknownStrc;
 struct DamageCallbackStorage;
 struct Game;
@@ -85,8 +85,6 @@ struct MissileParams;
 struct NullOptStrc;
 struct Object_14063B800_1;
 struct TStats;
-struct Object_1409E85E0;
-struct UNIT;
 struct Object_1409F7650_1;
 struct D2GameStrc;
 struct Object_140BC19B0;
@@ -2730,7 +2728,7 @@ int MISSMODE_SrvDo_SummonPet(D2GameStrc* ptGame, UNIT* hMissile)
                 AIGENERAL_AllocMinionList(ptGame, hTarget, hPet);
                 D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hPet, 15, 0);
                 D2GAME_SetSummonPassiveStats(ptGame, hOwner, hPet, nSkillId, nLevel, GetUnitCastId(hMissile), 0);
-                UNITS_StoreOwner((D2UnitStrc*)hPet, hOwner);
+                UNITS_StoreOwner(hPet, hOwner);
                 sub_0000000140E7F720((Object_140E7F720*)ptGame, hPet, 0, 9);
                 sub_0000000140AF2720(hMissile, sub_0000000140AF26E0(hMissile) - 1);
             }
@@ -3449,7 +3447,7 @@ int MISSMODE_SrvDo_RainAroundUnit(D2GameStrc* ptGame, UNIT* hMissile)
         UNIT* hChild = MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
         if (ptSkill->wAuraTargetState > 0)
         {
-            void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hOwner, ptSkill->wAuraTargetState);
+            void* hStatList = STATLIST_GetStatListFromUnitAndState(hOwner, ptSkill->wAuraTargetState);
             if (hChild && hStatList)
                 sub_0000000140AF1FA0(hChild, sub_0000000140916490(hStatList));
         }
@@ -4340,7 +4338,7 @@ int MISSMODE_SrvHit15_SpiderGooLay(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 }
 
 // 0x0000000140C3C6B0
-int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStrc* pArg3)
+int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     int nLocal1 = MISSILE_GetSkill(pArg2);
     int nLocal2 = MISSILE_GetLevel(pArg2);
@@ -4370,7 +4368,7 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* 
         sub_0000000140911120(pArg3, pLocal10, 1);
         SKILLS_GetPassiveState(pArg3, pLocal3->wAuraTargetState, 1);
     }
-    SKILLS_ApplyAuraStatsToStatList((UNIT*)pArg3, pLocal6, pLocal3, nLocal1, nLocal2);
+    SKILLS_ApplyAuraStatsToStatList(pArg3, pLocal6, pLocal3, nLocal1, nLocal2);
     sub_00000001409D1D40(pArg3, pLocal3->wAuraTargetState, 1);
     sub_00000001409164B0(pLocal6, pArg1->nFrame + nLocal5);
     EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 12, pArg1->nFrame + nLocal5, 0, 0, 0);
@@ -4418,7 +4416,7 @@ int MISSMODE_SrvHit18_Shout_BattleCommand_BattleOrders(D2GameStrc* pArg1, UNIT* 
 }
 
 // 0x0000000140C3CC90
-int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStrc* pArg3)
+int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     int nLocal1 = MISSILE_GetSkill(pArg2);
     int nLocal2 = MISSILE_GetLevel(pArg2);
@@ -4448,7 +4446,7 @@ int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStr
         sub_0000000140911120(pArg3, pLocal10, 1);
         SKILLS_GetPassiveState(pArg3, pLocal3->wAuraTargetState, 1);
     }
-    SKILLS_ApplyAuraStatsToStatList((UNIT*)pArg3, pLocal7, pLocal3, nLocal1, nLocal2);
+    SKILLS_ApplyAuraStatsToStatList(pArg3, pLocal7, pLocal3, nLocal1, nLocal2);
     sub_00000001409D1D40(pArg3, pLocal3->wAuraTargetState, 1);
     sub_00000001409164B0(pLocal7, nLocal6);
     EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 12, nLocal6, 0, 0, 0);
@@ -6204,7 +6202,7 @@ int sub_0000000140C44360(D2GameStrc* pArg1, UNIT* pArg2)
         ((int(*)(void*, void*, void*))MISSMODE_SrvHit_MoveToTarget)(pArg1, pArg2, pLocal5);
         D2DynamicPathStrc* pLocal6 = UnitGetPath(pArg2);
         if (pLocal6)
-            PATH_SetVelocity((D2DynamicPathStrc*)((Object_1409E85E0*)pLocal6), 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1B52);
+            PATH_SetVelocity((D2DynamicPathStrc*)(pLocal6), 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1B52);
     }
     return sub_0000000140C44220(pArg1, pArg2);
 }
@@ -6987,7 +6985,7 @@ void sub_0000000140C51E50(Object_140C51E50* pArg1, void* pArg2)
     MISSILE_SetHomeType((UNIT*)pArg2, (UNIT*)pArg1->p08);
     if (MISSILE_GetHitClass((UNIT*)pArg1->p00) & 8 && pArg1->p10)
     {
-        void* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1->p10, 216);
+        void* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1->p10, 216);
         if (pLocal1)
         {
             sub_0000000140AF6300(pLocal1, (UNIT*)pArg2);

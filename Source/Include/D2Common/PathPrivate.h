@@ -30,34 +30,18 @@ struct Object_1409E8710;
 struct Object_1409E8770;
 struct Object_1409E8900;
 struct Object_1409E8980;
-struct Object_1409E8A10;
-struct Object_1409E8AC0;
-struct Object_1409E8D00;
-struct Object_1409E8D30;
+struct D2DynamicPathStrc;
 struct Object_1409E8D90;
-struct Object_1409E8E20;
-struct Object_1409E8EC0;
-struct Object_1409E8EF0;
 struct Object_1409E8FF0;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
 struct Object_1409E9420;
-struct Object_1409E96E0;
-struct Object_1409E97B0;
-struct Object_1409E97E0;
 struct Object_1409E9810;
-struct Object_1409E98A0;
 struct Object_1409E9B00_1;
 struct Object_1409E9B70;
 struct Object_1409E9BF0;
-struct Object_1409E9D90;
-struct Object_1409E9F30;
 struct Object_1409E9F60;
-struct Object_1409E9060;
-struct Object_1409EA860;
 struct Object_1409EAB70;
-struct Object_1409EB670;
-struct Object_1409EB670_1;
 struct Object_1409EBE70;
 struct Object_1409EBE70_1;
 struct Object_1409ED610;
@@ -66,9 +50,7 @@ struct Object_1409EF050;
 struct Object_1409F1710;
 struct Object_14091DE30;
 struct Object_1409F2400;
-struct Object_140B08A30;
 struct Object_140A66210_4;
-struct Object_140A66650;
 struct Object_140AD4E60;
 struct Object_140AD2780;
 struct Object_140AD28D0;
@@ -76,8 +58,6 @@ struct Object_140AD2990;
 struct Object_140AD2A00;
 struct Object_140AD3060_1;
 struct Object_140AD31A0;
-struct Object_140AD3320;
-struct Object_140AD3560;
 struct Object_140AD4470_value;
 struct Object_140AD9110;
 struct Object_140AD95B0;
@@ -86,7 +66,6 @@ struct Object_140AD46A0;
 struct Object_1409EECD0;
 struct Object_140B080F0;
 struct Object_140B080F0_1;
-struct Object_140B08390;
 struct Object_140A684E0_1;
 struct Object_140B08640_2;
 struct Object_140B7D740;
@@ -116,38 +95,38 @@ int PATH_GetAcceleration(Object_1409E8770* pArg1);   // 0x00000001409E8770
 void sub_00000001409E88D0(UNIT* pArg1, int nArg2);   // 0x00000001409E88D0
 int sub_00000001409E8900(Object_1409E8900* pArg1);   // 0x00000001409E8900
 int PATH_GetCurrentPointIndex(Object_1409E8980* pArg1);   // 0x00000001409E8980
-int PATH_GetPathPoints(Object_1409E8A10* pArg1, void** pArg2);   // 0x00000001409E8A10
+int PATH_GetPathPoints(D2DynamicPathStrc* pArg1, void** pArg2);   // 0x00000001409E8A10
 unsigned char PATH_GetDirection(void* pArg1);   // 0x00000001409E8A50
-unsigned char sub_00000001409E8AC0(Object_1409E8AC0* pArg1);   // 0x00000001409E8AC0
+unsigned char sub_00000001409E8AC0(D2DynamicPathStrc* pArg1);   // 0x00000001409E8AC0
 void sub_00000001409E8B00(void* pArg1, unsigned char nArg2);   // 0x00000001409E8B00
 int sub_00000001409E8CC0(void* pArg1);   // 0x00000001409E8CC0
-int PATH_GetClientCoordX(Object_1409E8D00* pArg1);   // 0x00000001409E8D00
-int PATH_GetClientCoordY(Object_1409E8D30* pArg1);   // 0x00000001409E8D30
+int PATH_GetClientCoordX(D2DynamicPathStrc* pArg1);   // 0x00000001409E8D00
+int PATH_GetClientCoordY(D2DynamicPathStrc* pArg1);   // 0x00000001409E8D30
 void PATH_SetRoom(Object_1409E8D90* pArg1, void* pArg2);   // 0x00000001409E8D90
-int sub_00000001409E8E20(Object_1409E8E20* pArg1);   // 0x00000001409E8E20
-int sub_00000001409E8EC0(Object_1409E8EC0* pArg1);   // 0x00000001409E8EC0
-void PATH_SetTargetPos(Object_1409E8EF0* pArg1, unsigned int nArg2, unsigned int nArg3);   // 0x00000001409E8EF0
+int sub_00000001409E8E20(D2DynamicPathStrc* pArg1);   // 0x00000001409E8E20
+int sub_00000001409E8EC0(D2DynamicPathStrc* pArg1);   // 0x00000001409E8EC0
+void PATH_SetTargetPos(D2DynamicPathStrc* pArg1, unsigned int nArg2, unsigned int nArg3);   // 0x00000001409E8EF0
 void PATH_SetTargetCoordFromClient(Object_1409E8FF0* pArg1, unsigned int nArg2, unsigned int nArg3);   // 0x00000001409E8FF0
 int sub_00000001409E90C0(void* pArg1);   // 0x00000001409E90C0
 int sub_00000001409E9110(void* pArg1);   // 0x00000001409E9110
 void PATH_SetPathTarget(void* pArg1, void* pArg2);   // 0x00000001409E9160
 void PATH_GetTargetTypeAndGUID(void* pArg1, Object_1409E91D0_1* pArg2, Object_1409E91D0_2* pArg3);   // 0x00000001409E91D0
 int PATH_GetMoveTestCollisionMask(Object_1409E9420* pArg1);   // 0x00000001409E9420
-int PATH_GetType(Object_1409E96E0* pArg1);   // 0x00000001409E96E0
+int PATH_GetType(D2DynamicPathStrc* pArg1);   // 0x00000001409E96E0
 void PATH_SetNewDistance(void* pArg1, unsigned char nArg2);   // 0x00000001409E9710
-bool PATH_GetMaxDistance(Object_1409E97B0* pArg1);   // 0x00000001409E97B0
-void PATH_SetDist(Object_1409E97E0* pArg1, unsigned char nArg2);   // 0x00000001409E97E0
+bool PATH_GetMaxDistance(D2DynamicPathStrc* pArg1);   // 0x00000001409E97B0
+void PATH_SetDist(D2DynamicPathStrc* pArg1, unsigned char nArg2);   // 0x00000001409E97E0
 bool sub_00000001409E9810(Object_1409E9810* pArg1);   // 0x00000001409E9810
 void sub_00000001409E9840(void* pArg1, unsigned char nArg2);   // 0x00000001409E9840
-void sub_00000001409E98A0(Object_1409E98A0* pArg1, float fArg2);   // 0x00000001409E98A0
+void sub_00000001409E98A0(D2DynamicPathStrc* pArg1, float fArg2);   // 0x00000001409E98A0
 void sub_00000001409E9AA0(int* pArg1, int nArg2);   // 0x00000001409E9AA0
 int sub_00000001409E9B00(void* pArg1, Object_1409E9B00_1* pArg2);   // 0x00000001409E9B00
 int sub_00000001409E9B70(Object_1409E9B70* pArg1);   // 0x00000001409E9B70
 int sub_00000001409E9BF0(Object_1409E9BF0* pArg1);   // 0x00000001409E9BF0
 void sub_00000001409E9CF0(void* pArg1, int nArg2);   // 0x00000001409E9CF0
-void PATH_ClearPreviousTargetPoint(Object_1409E9D90* pArg1);   // 0x00000001409E9D90
+void PATH_ClearPreviousTargetPoint(D2DynamicPathStrc* pArg1);   // 0x00000001409E9D90
 void sub_00000001409E9E30(void* pArg1, unsigned char nArg2, unsigned char nArg3);   // 0x00000001409E9E30
-int sub_00000001409E9F30(Object_1409E9F30* pArg1);   // 0x00000001409E9F30
+int sub_00000001409E9F30(D2DynamicPathStrc* pArg1);   // 0x00000001409E9F30
 int sub_00000001409E9F60(Object_1409E9F60* pArg1);   // 0x00000001409E9F60
 int PATH_GetUnitCollisionPattern(UNIT* pArg1);   // 0x00000001409E9F90
 void PATH_SetUnitCollisionPattern(UNIT* pArg1, int nArg2);   // 0x00000001409E9FC0
@@ -159,8 +138,8 @@ int sub_00000001409EA2D0(Object_1409E9810* pArg1);   // 0x00000001409EA2D0
 void sub_00000001409EA300(void* pArg1);   // 0x00000001409EA300
 void PATH_AddCollisionFootprintForUnit(void* pArg1);   // 0x00000001409EA330
 int PATH_RemoveCollisionFootprintForUnit(UNIT* pArg1, int nArg2);   // 0x00000001409EA510
-int sub_00000001409EA830(Object_1409E9060* pArg1);   // 0x00000001409EA830
-int sub_00000001409EA860(Object_1409EA860* pArg1);   // 0x00000001409EA860
+int sub_00000001409EA830(D2DynamicPathStrc* pArg1);   // 0x00000001409EA830
+int sub_00000001409EA860(D2DynamicPathStrc* pArg1);   // 0x00000001409EA860
 int sub_00000001409EA890(unsigned char nArg1, int nArg2);   // 0x00000001409EA890
 int sub_00000001409EA9B0(UNIT* pArg1, int nArg2);   // 0x00000001409EA9B0
 int sub_00000001409EAAC0();   // 0x00000001409EAAC0
@@ -184,7 +163,7 @@ bool sub_00000001409EB240(void* pArg1);   // 0x00000001409EB240
 int sub_00000001409EB290(void* pArg1);   // 0x00000001409EB290
 bool sub_00000001409EB2E0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void** pArg6);   // 0x00000001409EB2E0
 bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, unsigned int nArg4, D2LinkCollideStrc* pArg5, void* pArg6);   // 0x00000001409EB3D0
-bool sub_00000001409EB670(Object_1409EB670* pArg1, Object_1409EB670_1* pArg2);   // 0x00000001409EB670
+bool sub_00000001409EB670(D2DynamicPathStrc* pArg1, D2DynamicPathStrc* pArg2);   // 0x00000001409EB670
 void sub_00000001409EBE70(Object_1409EBE70* pArg1, Object_1409EBE70_1* pArg2, void* pArg3);   // 0x00000001409EBE70
 void sub_00000001409ED5E0(void* pArg1, unsigned char nArg2);   // 0x00000001409ED5E0
 void sub_00000001409ED610(Object_1409ED610* pArg1, float fArg2);   // 0x00000001409ED610
@@ -225,8 +204,8 @@ int PATH_Knockback_Server(Object_140AD2A00* pArg1);   // 0x0000000140AD2A00
 void sub_0000000140AD3010(D2PathInfoStrc* pArg1);   // 0x0000000140AD3010
 int sub_0000000140AD3060(Object_140AD3060_1* pArg1);   // 0x0000000140AD3060
 int sub_0000000140AD31A0(unsigned int nArg1, int nArg2, void* pArg3, int nArg4, Object_140AD31A0* pArg5);   // 0x0000000140AD31A0
-bool sub_0000000140AD3320(Object_140AD3320* pArg1);   // 0x0000000140AD3320
-void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3, int nArg4, unsigned char nArg5);   // 0x0000000140AD3560
+bool sub_0000000140AD3320(D2DynamicPathStrc* pArg1);   // 0x0000000140AD3320
+void sub_0000000140AD3560(void* pArg1, D2DynamicPathStrc* pArg2, PathTrail* pArg3, int nArg4, unsigned char nArg5);   // 0x0000000140AD3560
 bool sub_0000000140AD4470(UNIT* player, unsigned int nArg2, Object_140AD4470_value* pArg3, Object_140AD4470_value* pArg4, void** pArg5);   // 0x0000000140AD4470
 int sub_0000000140AD55F0(Object_140AD4E60* pArg1);   // 0x0000000140AD55F0
 void sub_0000000140AD5840(D2PathInfoStrc* ptInfo, const D2Vector& tFrom, const D2Vector& tDirection, int nMaxDistance, D2PathCoordStrc* ptBest, float* pfDistance, float* pfDot, unsigned short* pnBlocked);   // 0x0000000140AD5840
@@ -248,16 +227,16 @@ int sub_0000000140B07E20(unsigned int nArg1, unsigned int nArg2);   // 0x0000000
 void sub_0000000140B07EC0(int* pArg1, int* pArg2);   // 0x0000000140B07EC0
 void sub_0000000140B07FB0(Object_1409EECD0* ptPath);   // 0x0000000140B07FB0
 int sub_0000000140B080F0(Object_140B080F0_1* pArg1, Object_140B080F0* pArg2);   // 0x0000000140B080F0
-void sub_0000000140B08390(Object_140A684E0_1* pArg1, Object_140B08390* ptPath);   // 0x0000000140B08390
+void sub_0000000140B08390(Object_140A684E0_1* pArg1, D2DynamicPathStrc* ptPath);   // 0x0000000140B08390
 int sub_0000000140B08510(unsigned int nArg1, unsigned int nArg2);   // 0x0000000140B08510
 void* sub_0000000140B085C0(unsigned int nArg1);   // 0x0000000140B085C0
 int sub_0000000140B08610(void* pArg1);   // 0x0000000140B08610
 unsigned char sub_0000000140B08640(unsigned int nArg1, unsigned int nArg2, void* pArg3, int nArg4, Object_140B08640_2* pArg5);   // 0x0000000140B08640
 bool sub_0000000140B08880(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140B08880
 unsigned char sub_0000000140B08950(int nArg1, int nArg2, int* pArg3, int nArg4);   // 0x0000000140B08950
-int sub_0000000140B08A30(Object_140B08A30* ptPath, int nArg2, Object_140B7D740* ptGameCoord);   // 0x0000000140B08A30
-int sub_0000000140B08BD0(Object_140B08A30* pArg1, D2PathCoordStrc* pArg2);   // 0x0000000140B08BD0
-int sub_0000000140B08C20(Object_140B08A30* pArg1, unsigned int nArg2, Object_140B7D740* pArg3);   // 0x0000000140B08C20
+int sub_0000000140B08A30(D2DynamicPathStrc* ptPath, int nArg2, Object_140B7D740* ptGameCoord);   // 0x0000000140B08A30
+int sub_0000000140B08BD0(D2DynamicPathStrc* pArg1, D2PathCoordStrc* pArg2);   // 0x0000000140B08BD0
+int sub_0000000140B08C20(D2DynamicPathStrc* pArg1, unsigned int nArg2, Object_140B7D740* pArg3);   // 0x0000000140B08C20
 int sub_0000000140B08C90(int nArg1, int nArg2, int nArg3, int nArg4);   // 0x0000000140B08C90
 void sub_0000000140B08F60(int nArg1, int nArg2, int nArg3, int nArg4, int* pArg5);   // 0x0000000140B08F60
 int sub_0000000140B09040(Object_140B080F0* pArg1);   // 0x0000000140B09040
@@ -272,11 +251,11 @@ int sub_0000000140B7EA10(int nArg1, D2PathCoordStrc* pArg2, Object_140B7EA10_1* 
 // Step.cpp
 int sub_0000000140A651C0(UNIT* pArg1, float fArg2, unsigned char nArg3);   // 0x0000000140A651C0
 void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char nArg4);   // 0x0000000140A65470
-int sub_0000000140A65700(Object_140A66650* pArg1, UNIT* hUnit, Room_140263330* pArg3, int nArg4, int nArg5);   // 0x0000000140A65700
+int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, Room_140263330* pArg3, int nArg4, int nArg5);   // 0x0000000140A65700
 void D2Common_10235_PATH_UpdateRiderPath(void* pArg1, void* pArg2);   // 0x0000000140A65970
 int sub_0000000140A65AC0(UNIT* pArg1);   // 0x0000000140A65AC0
 int sub_0000000140A65B80(UNIT* pArg1, int nArg2);   // 0x0000000140A65B80
-int sub_0000000140A65CD0(Object_140B08A30* pArg1, int nArg2, int nArg3);   // 0x0000000140A65CD0
+int sub_0000000140A65CD0(D2DynamicPathStrc* pArg1, int nArg2, int nArg3);   // 0x0000000140A65CD0
 int PATH_GetDirectionBetweenFixedPoints(D2FixedPointCoords tFrom, D2FixedPointCoords tTo);   // 0x0000000140A661D0
 void sub_0000000140A66210(D2FixedPointCoords tArg1, D2FixedPointCoords tArg2, D2FixedPointCoords* pArg3, Object_140A66210_4* pArg4);   // 0x0000000140A66210
 void sub_0000000140A66420(unsigned int nArg1, unsigned int nArg2, void* pArg3, void* pArg4);   // 0x0000000140A66420

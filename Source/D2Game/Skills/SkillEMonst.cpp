@@ -46,12 +46,10 @@ struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct MissileParams;
 struct NullOptStrc;
-struct Object_1401B5340;
-struct Object_1409E8EF0;
 struct Object_140CC5260_1;
 struct Object_140E716F0;
 struct Object_140E71810_2;
@@ -168,7 +166,7 @@ static int sub_0000000140E74CE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140E712D0
-int sub_0000000140E712D0(D2UnitStrc* pArg1, int nArg2)
+int sub_0000000140E712D0(UNIT* pArg1, int nArg2)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 114);
     int nLocal2 = sub_0000000140916610(pLocal1);
@@ -176,18 +174,18 @@ int sub_0000000140E712D0(D2UnitStrc* pArg1, int nArg2)
 #line 1281 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp"
     BC_ASSERT(nLevel > 0);
     nArg2 = nArg2;
-    if (StatsGetCurrentStat((UNIT*)pArg1, 6, 0) >= nArg2)
+    if (StatsGetCurrentStat(pArg1, 6, 0) >= nArg2)
     {
-        sub_0000000140912830((UNIT*)pArg1, 6, -nArg2, 0);
+        sub_0000000140912830(pArg1, 6, -nArg2, 0);
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal2);
-        if (StatsGetCurrentStat((UNIT*)pArg1, 6, 0) < ((int*)&pLocal3->Param)[4] << 8)
-            sub_0000000140E74C80((UNIT*)pArg1);
+        if (StatsGetCurrentStat(pArg1, 6, 0) < ((int*)&pLocal3->Param)[4] << 8)
+            sub_0000000140E74C80(pArg1);
         return 1;
     }
     else
     {
-        sub_0000000140E74C80((UNIT*)pArg1);
-        STATLIST_SetUnitStat((UNIT*)pArg1, 6, 256, 0);
+        sub_0000000140E74C80(pArg1);
+        STATLIST_SetUnitStat(pArg1, 6, 256, 0);
         return 0;
     }
 }
@@ -300,7 +298,7 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
         {
             unsigned int nLocal8 = UnitGetGameY((UNIT*)pLocal6);
             unsigned int nLocal9 = UnitGetGameX((UNIT*)pLocal6);
-            PATH_SetTargetPos((Object_1409E8EF0*)hPath, nLocal9, nLocal8);
+            PATH_SetTargetPos((D2DynamicPathStrc*)hPath, nLocal9, nLocal8);
             UNITS_SetTargetUnitForDynamicUnit((UNIT*)pArg2, pLocal6);
         }
     }
@@ -638,7 +636,7 @@ int sub_0000000140E73000(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     sub_00000001409F45B0(hMonster, 1);
     sub_00000001409F4550(hMonster, 1);
-    UNITS_StoreOwner((D2UnitStrc*)hMonster, hUnit);
+    UNITS_StoreOwner(hMonster, hUnit);
     if (ptSkillsTxt->sumoverlay >= 0 && ptSkillsTxt->sumoverlay < DataTablesGetNumOverlays(ptGame->gameVersion))
         UNITS_SetOverlay(hMonster, (int)(ptSkillsTxt->sumoverlay), 0);
     return 1;
@@ -695,7 +693,7 @@ int sub_0000000140E73440(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     SKILLS_GetPassiveState(hTarget, 104, 1);
     sub_0000000140A81DE0(hTarget);
-    sub_0000000140BF8050((Game*)ptGame, (UNIT*)((Object_1401B5340*)hUnit), (Unit*)hUnit, ptSkill->wAuraState, nSkillId, nSkillLevel);
+    sub_0000000140BF8050((Game*)ptGame, (UNIT*)(hUnit), (Unit*)hUnit, ptSkill->wAuraState, nSkillId, nSkillLevel);
     int nState = ptSkill->wAuraState;
     int nCastId = GetUnitCastId(hUnit);
     sub_0000000140BF4AA0(ptGame, hUnit, nSkillId, nSkillLevel, nCastId, 1, nState, (const short*)ptSkill->auraevent, (const short*)((int*)&ptSkill->auraeventfunc), 4);
@@ -835,7 +833,7 @@ int sub_0000000140E73D50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
                 sub_00000001409F45B0(hMinion, 1);
                 sub_00000001409F4550(hMinion, 1);
                 sub_0000000140CC98F0(ptGame, hMinion, 15);
-                UNITS_StoreOwner((D2UnitStrc*)hMinion, hUnit);
+                UNITS_StoreOwner(hMinion, hUnit);
             }
         }
     }
@@ -896,8 +894,8 @@ static void sub_0000000140E74210(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, i
         return;
     }
     SKILLS_GetPassiveState(hImp, 143, 1);
-    UNITS_StoreOwner((D2UnitStrc*)hImp, hTower);
-    UNITS_StoreOwner((D2UnitStrc*)hTower, hImp);
+    UNITS_StoreOwner(hImp, hTower);
+    UNITS_StoreOwner((UNIT*)hTower, hImp);
     EVENT_DeleteEvent(ptGame, hImp, 5, nEvent);
     EVENT_SetRecurringEvent(ptGame, hImp, 5, nEvent, nArg5, nArg6);
     UNITS_SetUnitFlag04(hImp, 0);
@@ -924,8 +922,8 @@ static void sub_0000000140E743D0(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, i
         return;
     }
     SKILLS_GetPassiveState(hImp, 143, 0);
-    UNITS_StoreOwner((D2UnitStrc*)hImp, nullptr);
-    UNITS_StoreOwner((D2UnitStrc*)hTower, nullptr);
+    UNITS_StoreOwner(hImp, nullptr);
+    UNITS_StoreOwner((UNIT*)hTower, nullptr);
     if (sub_00000001409F8B50(hImp) < 10)
     {
         SUNITDMG_KillMonster(ptGame, hImp, nullptr, 1);
@@ -1048,7 +1046,7 @@ static void sub_0000000140E74B50(unsigned char nVersion, UNIT* hUnit, int nState
 // 0x0000000140E74C80
 static void sub_0000000140E74C80(UNIT* hUnit)
 {
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 114);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, 114);
     if (hStatList)
     {
         sub_00000001409160B0(hUnit, hStatList);

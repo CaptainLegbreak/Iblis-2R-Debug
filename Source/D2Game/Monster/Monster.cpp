@@ -30,7 +30,7 @@ struct Game;
 struct GameCreateInfo;
 struct Local;
 struct MonsterData;
-struct Object_1409F3E10;
+struct UNIT;
 struct Object_140C16DB0;
 struct D2MonsterModeEvent;
 struct Object_140C18400_1;
@@ -368,7 +368,7 @@ void sub_0000000140E037E0(D2GameStrc* pArg1)
 void sub_0000000140E03880(D2GameStrc* pArg1, UNIT* pArg2)
 {
     SUNITDMG_FreeAttackerCombatList(pArg1, pArg2);
-    int nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"), 557);
+    int nLocal1 = UnitGetClassEx((UNIT*)(pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"), 557);
     unsigned char nLocal2 = pArg1->gameVersion;
     if (!MonsterClassTestFlag(nLocal2, nLocal1, 9))
     {

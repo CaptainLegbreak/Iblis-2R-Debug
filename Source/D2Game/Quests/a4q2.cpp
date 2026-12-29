@@ -15,7 +15,7 @@
 struct D2Act4Quest2StateStrc;
 struct D2QuestObjectArgStrc;
 struct D2SealClosedStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct SCLIENT;
 struct Object_140F26F30;
 struct Object_140F26F30_1;
@@ -78,13 +78,6 @@ struct D2QuestObjectArgStrc
 };
 struct D2SealClosedStrc
 {
-};
-struct D2UnitStrc
-{
-    char _unk0x00[0x64];
-    int nFrameCount;                        // 0x64
-    char _unk0x68[0xBC];
-    unsigned int dwFlags;                   // 0x124
 };
 struct Object_140F26F30
 {
@@ -447,14 +440,14 @@ static void ACT4Q2_SpawnPortalToHarrogath(D2QuestDataStrc* pQuest, D2Act4Quest2S
     ((void(*)(void*, void*, void*, int, int, void*, int, int))QUESTS_GetFreePosition)(SUNIT_GetGameFromUnit(pArgs->hPlayer), UnitGetRoom(pArgs->hPlayer), &tCoords, 2, 0x400, &hRoom, 12, 100);
     if (hRoom)
     {
-        D2UnitStrc* ptPortal = (D2UnitStrc*)sub_0000000140C98E50(2, 566, tCoords.nX, tCoords.nY, pArgs->ptGame, (UNIT*)hRoom, 1, 1, 0, 0);
+        UNIT* ptPortal = (UNIT*)sub_0000000140C98E50(2, 566, tCoords.nX, tCoords.nY, pArgs->ptGame, (UNIT*)hRoom, 1, 1, 0, 0);
         D2ObjectsTxt* ptObjectsTxt = (D2ObjectsTxt*)sub_0000000140A82780(pArgs->ptGame->gameVersion, 566);
-        EVENT_SetEvent(pArgs->ptGame, (UNIT*)ptPortal, 1, pArgs->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 7), 0, 0, 0);
+        EVENT_SetEvent(pArgs->ptGame, ptPortal, 1, pArgs->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 7), 0, 0, 0);
         if (ptPortal)
         {
             pState->bPortalPending = 0;
             pState->bPortalOpen = 1;
-            ptPortal->dwFlags |= 0x3000000;
+            (*(unsigned int*)&ptPortal->dwFlags) |= 0x3000000;
         }
     }
 }

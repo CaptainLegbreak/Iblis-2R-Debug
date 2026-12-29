@@ -14,7 +14,7 @@
 struct Ck_tLocal54;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_1404CE460_12;
 struct Object_1404CE460_15;
 struct Object_1404CE460_20;
@@ -639,11 +639,11 @@ void sub_00000001404CFFE0(unsigned char nArg1)
         ((void(*)(int, int, int, int, int, int, int, int, unsigned char))sub_0000000140482A30)(pLocal5 ? UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 735) : -1, pLocal4 ? UnitGetIdEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 736) : -1, pLocal7 ? UnitGetIdEx((UNIT*)pLocal7, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 737) : -1, pLocal6 ? UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 738) : -1, sub_00000001409D54B0(pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\inv.cpp", 739), nLocal12, nLocal11, nLocal10, nArg1);
         if (pLocal4)
         {
-            sub_0000000140650900((D2UnitStrc*)pLocal4);
+            sub_0000000140650900((UNIT*)pLocal4);
         }
         if (pLocal5)
         {
-            sub_0000000140650900((D2UnitStrc*)pLocal5);
+            sub_0000000140650900((UNIT*)pLocal5);
         }
     }
 }

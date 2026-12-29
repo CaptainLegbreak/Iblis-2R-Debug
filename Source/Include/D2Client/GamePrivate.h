@@ -44,7 +44,7 @@ struct Msg2;
 struct Obj1400E9810;
 struct Obj_1400BDC50;
 struct Object_140077640;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140336000;
 struct Object_140354060;
 struct Object_1403558F0;
@@ -364,11 +364,8 @@ struct Object_14090D430;
 struct Object_14090D790;
 struct Object_14090DC40_1;
 struct Object_1409E8980;
-struct Object_1409E8A10;
-struct Object_1409E9F30;
 struct Object_140A3EBC0;
 struct Object_140A70680;
-struct Object_140AD3560;
 struct Object_140AE6180;
 struct Object_140AE7010;
 struct Object_1419A8F70_1;
@@ -3008,7 +3005,7 @@ bool sub_00000001409DCAA0(void*);   // 0x00000001409DCAA0
 void sub_00000001409E82A0(UNIT*);   // 0x00000001409E82A0
 int PATH_GetNumberOfPathPoints(D2DynamicPathStrc*);   // 0x00000001409E88A0
 int PATH_GetCurrentPointIndex(Object_1409E8980*);   // 0x00000001409E8980
-int PATH_GetPathPoints(Object_1409E8A10*, void**);   // 0x00000001409E8A10
+int PATH_GetPathPoints(D2DynamicPathStrc*, void**);   // 0x00000001409E8A10
 int sub_00000001409E8CC0(void*);   // 0x00000001409E8CC0
 void PATH_SetTargetPos(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 void sub_00000001409E8F50(D2DynamicPathStrc*, int, int, int, int);   // 0x00000001409E8F50
@@ -3016,7 +3013,7 @@ int sub_00000001409E90C0(void*);   // 0x00000001409E90C0
 int sub_00000001409E9110(void*);   // 0x00000001409E9110
 void PATH_SetFootprintCollisionMask(void*, int);   // 0x00000001409E92C0
 void PATH_SetMoveTestCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E9450
-int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
+int sub_00000001409E9F30(D2DynamicPathStrc*);   // 0x00000001409E9F30
 int sub_00000001409EACE0(int, void*);   // 0x00000001409EACE0
 void sub_00000001409EAD20();   // 0x00000001409EAD20
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
@@ -3113,8 +3110,8 @@ void MonsterUniqueSetFlag(UNIT*, unsigned short, bool);   // 0x0000000140A80670
 int MONSTERUNIQUE_GetUMods(void*);   // 0x0000000140A80730
 void sub_0000000140A80910(void*, unsigned short);   // 0x0000000140A80910
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
-unsigned char sub_0000000140AD1FE0(Object_1409E8A10*, unsigned char, unsigned char*, void*, unsigned char);   // 0x0000000140AD1FE0
-void sub_0000000140AD3560(void*, Object_140AD3560*, PathTrail*, int, unsigned char);   // 0x0000000140AD3560
+unsigned char sub_0000000140AD1FE0(D2DynamicPathStrc*, unsigned char, unsigned char*, void*, unsigned char);   // 0x0000000140AD1FE0
+void sub_0000000140AD3560(void*, D2DynamicPathStrc*, PathTrail*, int, unsigned char);   // 0x0000000140AD3560
 int sub_0000000140AD4420(D2DynamicPathStrc*);   // 0x0000000140AD4420
 bool sub_0000000140AD4470(void*, unsigned int, void*, void*, void*);   // 0x0000000140AD4470
 int MONSTERS_IsDead(UNIT*);   // 0x0000000140ADBFD0
@@ -3123,7 +3120,7 @@ void* UnitFindNearestXY(unsigned char, void*, int, int, int, void*);   // 0x0000
 int UNITFINDS_InitializeUnitFindData(unsigned char, Object_140AE6180*);   // 0x0000000140AE6180
 unsigned short sub_0000000140AE7010(Object_140AE7010*, float, unsigned char);   // 0x0000000140AE7010
 void sub_0000000140AE71A0(short, long long*, float*, unsigned char*);   // 0x0000000140AE71A0
-int sub_0000000140AE7590(unsigned char, Object_1401B5340*, unsigned int, int, int);   // 0x0000000140AE7590
+int sub_0000000140AE7590(unsigned char, UNIT*, unsigned int, int, int);   // 0x0000000140AE7590
 int COMPOSITIsRangedAttack(void*);   // 0x0000000140AEF070
 bool sub_0000000140AF4BF0(void*, void*, int, int, void*, void*);   // 0x0000000140AF4BF0
 void* sub_0000000140B085C0(unsigned int);   // 0x0000000140B085C0

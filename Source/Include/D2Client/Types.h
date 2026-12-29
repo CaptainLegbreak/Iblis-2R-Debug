@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/Path.h"
 #include "D2R/TableRows.h"
 // Types that several of D2Client's files share, one definition each. Two types became one where a value of the first is passed, returned or
 // stored as the second somewhere in the program and their members agree (docs/notes/claude.md, "One type instead of six").
@@ -687,7 +688,7 @@ struct Object_1408F3A80;
 struct Object_1408F4520;
 struct Object_1408F4520_1;
 struct Object_1408F4AB0;
-struct Object_1409E8B60;
+struct D2DynamicPathStrc;
 struct Object_140B19450;
 struct Object_140F824A0;
 struct Object_140F887E0;
@@ -2099,12 +2100,6 @@ struct Object_1403D5840
     unsigned long long nD00;                // 0xD00
 };
 
-struct Object_1409E8B60
-{
-    char _unk0x00[0xC8];
-    int aC8[176];                           // 0xC8
-    void* p388;                             // 0x388
-};
 
 struct GAMEDATA
 {

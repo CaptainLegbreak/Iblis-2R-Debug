@@ -14,6 +14,7 @@
 #include "D2Game/PlayerPrivate.h"
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
+#include "D2R/Path.h"
 
 
 struct A16_tLocal43;
@@ -310,7 +311,6 @@ struct D2OtherRightError;
 struct D2ParamError;
 struct D2ParamMessageStrc;
 struct D2PartyError;
-struct D2PathStrc;
 struct D2PlaceError;
 struct D2PlaceLess;
 struct D2PlayerError;
@@ -357,7 +357,7 @@ struct D2UndoC_SWAPITEMSHAREDSTASH;
 struct D2UndoC_GRIDHIREABLETRANSACTION;
 struct D2UndoD;
 struct D2UndoMove;
-struct D2UnitStrc;
+struct UNIT;
 struct D2UseItemStrc;
 struct D2VersionError;
 struct D2WearError;
@@ -386,8 +386,7 @@ struct Object_140B00AA0;
 struct Object_140B00C70_1;
 struct Object_140B10880;
 struct D2GameStrc;
-struct Object_140BE8BA0_3;
-struct Object_140C6BB50;
+struct D2PathCoordStrc;
 struct Object_140C868E0;
 struct Object_140C871D0;
 struct Object_140CCAE30;
@@ -2963,7 +2962,6 @@ struct D2CCmd_REMOVEITEMBELT
 };
 #pragma pack(pop)
 #pragma pack(push, 1)
-struct UNIT;
 struct Object_140CDBBC0
 {
     char _unk0x00[0x7];
@@ -3305,21 +3303,6 @@ struct D2DropError
     void* ap00[3];                          // 0x00
 
     D2DropError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2CCmd_DROPITEMGROUND& command);   // 0x0000000140D070E0
-};
-struct Object_140BE8BA0_3
-{
-    int _unk0x00[1];
-};
-struct D2DynamicPathStrc
-{
-    char _unk0x00[0x34];
-    int n34;                                // 0x34
-    char _unk0x38[0x90];
-    Object_140BE8BA0_3 aC8[1];              // 0xC8
-    char _unk0xCC[0x1E8];
-    unsigned char n2B4;                     // 0x2B4
-    char _unk0x2B5[0xCC];
-    unsigned char n381;                     // 0x381
 };
 struct D2Error1
 {
@@ -22240,7 +22223,7 @@ int Handle_CCMD_GRIDTOGRID(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData,
 int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4);
 int Handle_CCMD_CLIENTSHARE(void* pArg1, void* pArg2, long long nArg3, int nArg4);
 int Handle_CCMD_DEBUGDATAREQUEST(void* pArg1, void* pArg2, void* pArg3, int nArg4);
-int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, D2UnitStrc* pArg2, void* pArg3, int nArg4);
+int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
 void* sub_0000000140CF7880(Object_140CF7880* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5);
 void* sub_0000000140CF7970(Object_140CF7970* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5);
 void* sub_0000000140CF7A70(Object_140CF7A70* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5);
@@ -23281,7 +23264,7 @@ void sub_0000000140CCCAD0_SendMove(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* ptC
 {
     if (hUnit == ClientGetControlUnit(ptClient, 0))
         return;
-    D2PathStrc* ptPath = ((D2PathStrc*)UnitGetPath(hUnit));
+    D2DynamicPathStrc* ptPath = ((D2DynamicPathStrc*)UnitGetPath(hUnit));
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!sub_00000001409E9F30(ptPath))
         return;
@@ -23306,7 +23289,7 @@ void sub_0000000140CCCAD0_SendMove(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* ptC
         return;
     }
 #line 314 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    D2GAME_PACKETS_SendPacket0x0F(ptClient, 0x0F, 0, UnitGetIdEx(hUnit, __FILE__, __LINE__), ((D2MoveKindStrc*)g_00000001499D3160)[nMode].nMove, (unsigned short)sub_00000001409E9060((D2DynamicPathStrc*)ptPath), (unsigned short)sub_00000001409E9090((D2DynamicPathStrc*)ptPath), 0, (unsigned short)UnitGetGameX(hUnit), (unsigned short)UnitGetGameY(hUnit));
+    D2GAME_PACKETS_SendPacket0x0F(ptClient, 0x0F, 0, UnitGetIdEx(hUnit, __FILE__, __LINE__), ((D2MoveKindStrc*)g_00000001499D3160)[nMode].nMove, (unsigned short)sub_00000001409E9060(ptPath), (unsigned short)sub_00000001409E9090(ptPath), 0, (unsigned short)UnitGetGameX(hUnit), (unsigned short)UnitGetGameY(hUnit));
 }
 
 // 0x0000000140CCCE80
@@ -23345,7 +23328,7 @@ static bool UnitGetPotionLifePercent(UNIT* pArg1)
 {
     int nLocal1 = StatsGetCurrentStat(pArg1, 6, 0);
     int nLocal2 = StatsGetCurrentMaxHP(pArg1) >> 8;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg1), 100);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)(pArg1), 100);
     if (!pLocal3 || nLocal2 == 0)
         return false;
     D2GameStrc* pLocal4 = SUNIT_GetGameFromUnit(pArg1);
@@ -23811,15 +23794,15 @@ static int sub_0000000140CCE9D0(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4
         return nLocal3;
     unsigned char nLocal4 = 0;
     D2DynamicPathStrc* pLocal5 = UnitGetPath(pArg2);
-    if (!sub_0000000140CCE660(pArg3, nArg4, (Object_140CCE660_1*)(&pLocal5->n2B4)))
-        nLocal4 = pLocal5->n381;
+    if (!sub_0000000140CCE660(pArg3, nArg4, (Object_140CCE660_1*)(&pLocal5->tTrail)))
+        nLocal4 = pLocal5->tTrail.nCD;
     int nLocal6 = sub_0000000140CCE8A0((D2GameStrc*)pArg1, pArg2, nLocal1, nLocal2);
     if (nLocal6 == 1 || nLocal6 == 2)
     {
         if (nLocal6 == 1)
             sub_0000000140CCC230(pArg2);
         nLocal3 = 1;
-        pLocal5->n381 = 0;
+        pLocal5->tTrail.nCD = 0;
     }
     return nLocal3;
 }
@@ -23839,7 +23822,7 @@ static int sub_0000000140CCEB00(void* pArg1, UNIT* pArg2, int nArg3, void* pArg4
     }
     if (nLocal5 == 0)
     {
-        nLocal1 = pLocal2->n381;
+        nLocal1 = pLocal2->tTrail.nCD;
         nLocal5 = ((int(*)(void*, void*, void*, int, int, int, int, int))PLRMODE_ChangeModeToCoords)(pArg1, pArg2, nullptr, nArg3, nLocal3, nLocal4, 0, 0);
     }
     if (nLocal5 == 0 && nLocal1)
@@ -23941,8 +23924,8 @@ static int sub_0000000140CCF050(void* pArg1, UNIT* pArg2, Object_140CCE780* pArg
         return nLocal3;
     unsigned char nLocal4 = 0;
     D2DynamicPathStrc* pLocal5 = UnitGetPath(pArg2);
-    if (!sub_0000000140CCE780(pArg3, nArg4, (Object_140CCE660_1*)(&pLocal5->n2B4)))
-        nLocal4 = pLocal5->n381;
+    if (!sub_0000000140CCE780(pArg3, nArg4, (Object_140CCE660_1*)(&pLocal5->tTrail)))
+        nLocal4 = pLocal5->tTrail.nCD;
     if (*pArg6 == 4)
         sub_0000000140C64BC0(pArg1, *pArg7, pArg2, pArg5);
     int nLocal6 = sub_0000000140CCE8A0((D2GameStrc*)pArg1, pArg2, nLocal1, nLocal2);
@@ -23951,7 +23934,7 @@ static int sub_0000000140CCF050(void* pArg1, UNIT* pArg2, Object_140CCE780* pArg
         if (nLocal6 == 1)
             sub_0000000140CCC230(pArg2);
         nLocal3 = 1;
-        pLocal5->n381 = 0;
+        pLocal5->tTrail.nCD = 0;
     }
     return nLocal3;
 }
@@ -23966,7 +23949,7 @@ int sub_0000000140CCF1B0(void* pArg1, UNIT* pArg2, int nArg3, void* pArg4, int n
     int nLocal5 = sub_0000000140CCF050(pArg1, pArg2, (Object_140CCE780*)pArg4, nArg5, (void*)"StartMove", (int*)(&nLocal3), (int*)(&nLocal4));
     if (nLocal5 == 0)
     {
-        nLocal2 = pLocal1->n381;
+        nLocal2 = pLocal1->tTrail.nCD;
         nLocal5 = ((int(*)(void*, void*, void*, int, int, int, int, int))sub_0000000140BE5800)(pArg1, pArg2, nullptr, nArg3, nLocal3, nLocal4, 0, 0);
     }
     if (nLocal5 == 0 && nLocal2)
@@ -24362,7 +24345,7 @@ static int sub_0000000140CD0530(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4
     int nLocal5 = sub_0000000140CCE9D0(pArg1, pArg2, pArg3, nArg4, &nLocal3, &nLocal4);
     if (nLocal5 == 0)
     {
-        nLocal1 = pLocal2->n381;
+        nLocal1 = pLocal2->tTrail.nCD;
         nLocal5 = sub_0000000140CD0090(pArg1, pArg2, nLocal3, nLocal4, nArg5);
     }
     if (nLocal5 == 0)
@@ -24371,7 +24354,7 @@ static int sub_0000000140CD0530(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4
             sub_0000000140CCCF40(pArg2, pLocal2);
     }
     else
-        pLocal2->n381 = 0;
+        pLocal2->tTrail.nCD = 0;
     return nLocal5;
 }
 
@@ -24392,7 +24375,7 @@ static int sub_0000000140CD0660(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4
     int nLocal5 = sub_0000000140CCF050(pArg1, pArg2, (Object_140CCE780*)pArg3, nArg4, (void*)"sGenericPathSkillID", (int*)(&nLocal3), (int*)(&nLocal4));
     if (nLocal5 == 0)
     {
-        nLocal1 = pLocal2->n381;
+        nLocal1 = pLocal2->tTrail.nCD;
         nLocal5 = sub_0000000140CD0310(pArg1, pArg2, nLocal3, nLocal4, nArg5, nArg6);
     }
     if (nLocal5 == 0)
@@ -24401,7 +24384,7 @@ static int sub_0000000140CD0660(void* pArg1, UNIT* pArg2, void* pArg3, int nArg4
             sub_0000000140CCCF40(pArg2, pLocal2);
     }
     else
-        pLocal2->n381 = 0;
+        pLocal2->tTrail.nCD = 0;
     return nLocal5;
 }
 
@@ -24807,7 +24790,7 @@ int Handle_CCMD_LOOTCORPSE(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg
     D2GameStrc* pLocal28 = pArg1;
     D2GAME_SendPacket0x8E_CorpseAssign_ToAllPlayers(pLocal28, nLocal27, nLocal26, 0);
     UNITS_FreeCollisionPath(pLocal5);
-    ((void(*)(D2GameStrc*, D2UnitStrc*))GameFreeUnit)(pArg1, (D2UnitStrc*)pLocal5);
+    ((void(*)(D2GameStrc*, UNIT*))GameFreeUnit)(pArg1, pLocal5);
     SUNIT_AttachSound(pArg2, 100, pArg2);
     int nLocal29 = 0;
     sub_00000001404B6510(&tLocal18);
@@ -25313,7 +25296,7 @@ int sub_0000000140CD4BC0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nAr
     unsigned int nLocal5 = 0;
     for (; nLocal5 < nArg6; ++nLocal5)
     {
-        if (!sub_0000000140C6BB50((UNIT*)((Object_140C6BB50*)pLocal3)))
+        if (!sub_0000000140C6BB50((UNIT*)((UNIT*)pLocal3)))
         {
             break;
         }
@@ -25357,7 +25340,7 @@ int sub_0000000140CD4CF0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2InventoryStrc* pLocal9 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xD33);
     for (UNIT* pLocal10 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal9); pLocal10; pLocal10 = (UNIT*)((void*(*)(UNIT*))ItemGetNextItem)(pLocal10))
     {
-        if (!((bool(*)(Object_140C6BB50*))sub_0000000140C6BB50)((Object_140C6BB50*)pLocal10))
+        if (!((bool(*)(UNIT*))sub_0000000140C6BB50)(pLocal10))
             continue;
         int nLocal11 = UnitGetClassEx(pLocal10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xD3B);
         unsigned char nLocal12 = 0;
@@ -30206,13 +30189,13 @@ int Handle_CCMD_DEBUGDATAREQUEST(void* pArg1, void* pArg2, void* pArg3, int nArg
 }
 
 // 0x0000000140CEE580
-int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, D2UnitStrc* pArg2, void* pArg3, int nArg4)
+int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
 {
 #line 7891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     BC_ASSERT_TEXT((long long)nArg4 == 13, "len == sizeof(command)");
     Object_140CEE580 tLocal1;
     memcpy(&tLocal1, pArg3, nArg4);
-    void* chronData = PlayerGetChronicleData((UNIT*)pArg2);
+    void* chronData = PlayerGetChronicleData(pArg2);
 #line 7895 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     BC_ASSERT(chronData);
     if (!chronData)
@@ -30237,16 +30220,16 @@ int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, D2UnitStrc* p
     float fLocal3 = sub_0000000140B2F1E0(chronData, nLocal2);
     if (1.0f > fLocal3)
         return 1;
-    TStats* portalStatsList = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, tLocal1.n01);
+    TStats* portalStatsList = STATLIST_GetStatListFromUnitAndState(pArg2, tLocal1.n01);
     if (tLocal1.n05 != 0)
     {
         if (!portalStatsList)
         {
-            TStats* newStatList = (TStats*)sub_0000000140914660(0, 0, 0, UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1F02));
+            TStats* newStatList = (TStats*)sub_0000000140914660(0, 0, 0, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1F02));
 #line 7939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
             BC_ASSERT(newStatList);
             sub_0000000140914A40(newStatList, tLocal1.n01);
-            sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)newStatList, 1);
+            sub_0000000140911120(pArg2, (D2StatListExStrc*)newStatList, 1);
             portalStatsList = newStatList;
         }
 #line 7945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
@@ -30255,10 +30238,10 @@ int Handle_CCMD_SET_CHRONICLE_COSMETICS(Object_140CEE580_1* pArg1, D2UnitStrc* p
     }
     else if (portalStatsList)
     {
-        sub_00000001409160B0((UNIT*)pArg2, portalStatsList);
+        sub_00000001409160B0(pArg2, portalStatsList);
         sub_00000001409147C0(pArg1->n106, portalStatsList);
     }
-    SKILLS_GetPassiveState((UNIT*)pArg2, tLocal1.n01, tLocal1.n05);
+    SKILLS_GetPassiveState(pArg2, tLocal1.n01, tLocal1.n05);
     return 0;
 }
 
@@ -31049,8 +31032,8 @@ void sub_0000000140D0C1E0(Object_140D0C1E0_2* pArg1)
     BC_ASSERT_TEXT(other != pLocal4, "other != portal");
     DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)pLocal4), 1);
     DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)other), 1);
-    GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((D2UnitStrc*)pLocal4));
-    GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((D2UnitStrc*)other));
+    GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((UNIT*)pLocal4));
+    GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((UNIT*)other));
 }
 
 // 0x0000000140D0C3C0

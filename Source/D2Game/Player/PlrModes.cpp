@@ -10,6 +10,7 @@
 #include "D2Game/PlayerPrivate.h"
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
+#include "D2R/Path.h"
 
 
 struct A16_tLocal25;
@@ -18,13 +19,10 @@ struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
 struct D2Record140A1D890Strc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct Object_140600F40;
 struct Object_1409D4600;
-struct Object_1409E8EF0;
-struct Object_1409E97E0;
-struct Object_1409E9F30;
 struct Object_1409F7650_1;
 struct Object_140A6A010;
 struct Object_140A6A060;
@@ -76,7 +74,7 @@ struct Object_140BE7000_8;
 struct Object_140BE7000_9;
 struct Object_140BE8BA0;
 struct Object_140AD46A0;
-struct Object_140BE8BA0_3;
+struct D2PathCoordStrc;
 struct Object_140BE8BA0_4;
 struct Object_140BE8BA0_5;
 struct D2GameStrc;
@@ -133,21 +131,6 @@ struct Object_140BE7000_14
     void* _unk0x00[2];
 };
 struct alignas(16) A16_tLocal25 { Object_140BE7000_14 v; };
-struct Object_140BE8BA0_3
-{
-    int _unk0x00[1];
-};
-struct D2DynamicPathStrc
-{
-    char _unk0x00[0x34];
-    int n34;                                // 0x34
-    char _unk0x38[0x90];
-    Object_140BE8BA0_3 aC8[1];              // 0xC8
-    char _unk0xCC[0x1E8];
-    unsigned char n2B4;                     // 0x2B4
-    char _unk0x2B5[0xCC];
-    unsigned char n381;                     // 0x381
-};
 struct D2Record140A1D890Strc
 {
     unsigned char pad0x00[0x34];        // 0x00
@@ -1246,7 +1229,7 @@ static int sub_0000000140BE8010(void* pArg1, UNIT* hPlayer, int nArg3, unsigned 
     case 17:
         return 0;
     case 4:
-        if (UnitGetMode((UNIT const*)hPlayer) == 19 && !sub_00000001409E9F30((D2PathStrc*)((Object_1409E9F30*)UnitGetPath(hPlayer))))
+        if (UnitGetMode((UNIT const*)hPlayer) == 19 && !sub_00000001409E9F30((D2DynamicPathStrc*)((D2DynamicPathStrc*)UnitGetPath(hPlayer))))
             return 0;
     case 9:
     case 19:
@@ -1404,14 +1387,14 @@ static int sub_0000000140BE81C0(D2GameStrc* pArg1, void* pArg2, int nArg3, void*
         bool nLocal12 = !(pLocal4->flags[3] & ((int*)gdwBitMasks)[7]) || nLocal1;
         if (!nLocal12 && StatsGetState((UNIT*)pArg2, 140))
         {
-            void* pLocal13 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 140);
+            void* pLocal13 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pArg2), 140);
             int nLocal14 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal13, 164, 0);
             int nLocal15 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100);
             nLocal12 = nLocal14 > nLocal15;
         }
         if (!nLocal12 && StatsGetState((UNIT*)pArg2, 42))
         {
-            void* pLocal16 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 42);
+            void* pLocal16 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pArg2), 42);
             int nLocal17 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal16, 164, 0);
             int nLocal18 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100);
             nLocal12 = nLocal17 > nLocal18;
@@ -1471,7 +1454,7 @@ static void PLRMODE_StartMovement(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
         break;
     case 19:
         PATH_SetType(pLocal1, 8);
-        PATH_SetDist((Object_1409E97E0*)pLocal1, 5);
+        PATH_SetDist(pLocal1, 5);
     }
     PATH_CalculatePath(pLocal1, pArg2, 0, 1);
     UNITS_SetUsedSkill(pArg2, nullptr, -1);
@@ -1496,8 +1479,8 @@ void sub_0000000140BE8A00(void* ptGame, UNIT* pArg2, int nArg3, void* pArg4)
     if (sub_00000001409FF760(pArg2, pArg4))
     {
         ((void(*)(void*, void*, int, int, int))PLRMODE_StartXY_Neutral)(ptGame, pArg2, 1, 0, 0);
-        pLocal1->n381 = 0;
-        pLocal1->n34 = 0;
+        pLocal1->tTrail.nCD = 0;
+        pLocal1->nPathLength = 0;
         return;
     }
     PATH_SetPathTarget(pLocal1, pArg4);
@@ -1528,7 +1511,7 @@ void sub_0000000140BE8BA0(void* ptGame, void* pArg2, int nArg3, void* pArg4, flo
     void* pLocal3;
     unsigned char nLocal2 = (unsigned char)sub_0000000140AD4470((UNIT*)pArg2, *(int*)((char*)&tLocal1 + 0), (Object_140396180*)pArg4, (Object_140396180*)(&pLocal3), (void**)(&tLocal4));
     D2DynamicPathStrc* pLocal5 = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg2);
-    PATH_SetTargetPos((Object_1409E8EF0*)pLocal5, (int)tLocal4.f00, (int)tLocal4.f04);
+    PATH_SetTargetPos(pLocal5, (int)tLocal4.f00, (int)tLocal4.f04);
     if (nLocal2)
     {
         PATH_SetType(pLocal5, 17);
@@ -1544,7 +1527,7 @@ void sub_0000000140BE8BA0(void* ptGame, void* pArg2, int nArg3, void* pArg4, flo
     if (pLocal6 && !nLocal2)
     {
         int nLocal7 = sub_00000001409E8CC0(pLocal5);
-        Object_140BE8BA0_5* pLocal8 = (Object_140BE8BA0_5*)(PATH_GetNumberOfPathPoints(pLocal5) > 0 ? (void*)(&pLocal5->aC8[PATH_GetNumberOfPathPoints(pLocal5) - 1]) : (void*)(&nLocal7));
+        Object_140BE8BA0_5* pLocal8 = (Object_140BE8BA0_5*)(PATH_GetNumberOfPathPoints(pLocal5) > 0 ? (void*)(&pLocal5->ptPathNodes[PATH_GetNumberOfPathPoints(pLocal5) - 1]) : (void*)(&nLocal7));
         Object_140BE8BA0_4 tLocal9;
         tLocal9.n00 = pLocal8->n00;
         void* pLocal10 = sub_0000000140B085C0(tLocal9.n00);
@@ -1997,7 +1980,7 @@ static int EVENTS_HpRegen(D2GameStrc* pArg1, UNIT* pArg2)
     if (nLocal2 > nLocal3)
     {
         nLocal2 = nLocal3;
-        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 100);
+        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)(pArg2), 100);
         if (pLocal4)
         {
             sub_00000001409160B0(pArg2, pLocal4);
@@ -2043,7 +2026,7 @@ static bool EVENTS_ManaRegen(D2GameStrc* pArg1, UNIT* pArg2)
     nLocal3 += StatsGetCurrentStat(pArg2, 26, 0);
     if (nLocal2 <= nLocal1 && nLocal3 > 0)
     {
-        TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 106);
+        TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)(pArg2), 106);
         if (pLocal9)
         {
             sub_00000001409160B0(pArg2, pLocal9);

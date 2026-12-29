@@ -117,7 +117,7 @@ struct Object_1404CC050;
 struct Object_1404CD060;
 struct Object_1404CD1D0;
 struct Object_1404CD330;
-struct Object_1409F7770;
+struct UNIT;
 struct Object_1409F7770_1;
 struct Object_140A6A010;
 struct Object_140A6A060;
@@ -3466,7 +3466,7 @@ static bool NPCMENU_GetNpcDialogPos(Object_1405FBEC0* pArg1)
 {
     if (((void*(*)())sub_00000001404B9350)())
     {
-        UNITS_GetClientCoords((Object_1409F7770*)((void*(*)())sub_00000001404B9350)(), (Object_1409F7770_1*)pArg1);
+        UNITS_GetClientCoords((UNIT*)((void*(*)())sub_00000001404B9350)(), (Object_1409F7770_1*)pArg1);
         int nLocal1;
         int nLocal2;
         Object_1404BEEC0 tLocal3;

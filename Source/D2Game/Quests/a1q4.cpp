@@ -23,7 +23,7 @@ struct D2NoValueStrc;
 struct D2QuestObjectArgStrc;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct Object_14090BA80;
 struct Object_1409F7650_1;
@@ -231,13 +231,6 @@ struct D2QuestRewardStrc
     void* ap00[0x18 / 8];
 
     D2QuestRewardStrc(int nPlayerGUID, D2GameStrc* ptGame, int& nItemLevel, int& nQuality);   // 0x0000000140F232B0
-};
-struct D2UnitStrc
-{
-    char _unk0x00[0x64];
-    int nFrameCount;                        // 0x64
-    char _unk0x68[0xBC];
-    unsigned int dwFlags;                   // 0x124
 };
 struct Object_1409F7650_1
 {
@@ -1438,9 +1431,9 @@ void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet)
         }
         if (hCain)
         {
-            D2UnitStrc* ptCain = (D2UnitStrc*)hCain;
-            ptCain = (D2UnitStrc*)hCain;
-            ptCain->dwFlags |= 0x3000000;
+            UNIT* ptCain = hCain;
+            ptCain = hCain;
+            (*(unsigned int*)&ptCain->dwFlags) |= 0x3000000;
             UNIT* hPlayer = SUNIT_GetServerUnit(ptGame, 0, pState->nPlayerGUID);
             if (hPlayer)
                 SUNIT_AttachSound(hPlayer, 55, nullptr);
@@ -1469,7 +1462,7 @@ void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet)
     ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(ptGame, 0, hGibbet, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q4_UnitIterate_SetCompletionFlag);
     pQuest->nStatusFlags = 0;
     QUESTS_UnitIterate(pQuest, 6, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q4_UnitIterate_StatusCyclerEx, true);
-    int nFrames = (((D2UnitStrc*)hGibbet)->nFrameCount << 8) / UnitGetAnimSpeed(hGibbet) >> 8;
+    int nFrames = ((hGibbet)->dwFrameCountPrecise << 8) / UnitGetAnimSpeed(hGibbet) >> 8;
     EVENT_SetEvent(pQuest->pGame, hGibbet, 7, pQuest->pGame->nFrame + (nFrames - 17 > 1 ? nFrames - 17 : 1), 0, 0, 0);
     pState->bGibbetOpened = 1;
     SUNIT_AttachSound(hGibbet, 15, nullptr);

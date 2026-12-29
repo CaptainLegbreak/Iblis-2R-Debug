@@ -51,16 +51,11 @@ struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct MissileParams;
 struct NullOptStrc;
 struct TStats;
-struct Object_1409E85E0;
-struct Object_1409E8A10;
-struct Object_1409E9060;
-struct Object_1409E9480;
-struct Object_1409E97E0;
 struct Object_140BC19B0;
 struct Object_140E3EE50;
 struct Object_140E3EE50_1;
@@ -192,7 +187,7 @@ static int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSk
 
 
 // 0x0000000140E3DEC0
-int sub_0000000140E3DEC0(Game* pArg1, D2UnitStrc* pArg2, UNIT* pArg3, int nArg4, int nArg5)
+int sub_0000000140E3DEC0(Game* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5)
 {
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg4);
     if (!pLocal1)
@@ -210,14 +205,14 @@ int sub_0000000140E3DEC0(Game* pArg1, D2UnitStrc* pArg2, UNIT* pArg3, int nArg4,
             return 0;
         sub_0000000140914A40(pLocal3, pLocal1->wAuraState);
         sub_0000000140915950(pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
-        sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal3, 1);
+        sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal3, 1);
         SKILLS_GetPassiveState(pArg2, pLocal1->wAuraState, 1);
     }
     sub_00000001409D1D40(pArg2, pLocal1->wAuraState, 1);
     sub_00000001409164B0(pLocal3, nLocal2);
     EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal2, 0, 0, 0);
     SKILLS_ApplyAuraStatsToStatList(pArg3, pLocal3, pLocal1, nArg4, nArg5);
-    SKILLS_RefreshPassivesAndPetLimits((UNIT*)pArg2);
+    SKILLS_RefreshPassivesAndPetLimits(pArg2);
     return 1;
 }
 
@@ -234,7 +229,7 @@ int sub_0000000140E3E110(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ptGame->gameVersion))
         return 0;
     sub_0000000140BF3390(ptGame, pArg2, pArg2, nMissile, nArg3, nArg4, GetUnitCastId(pArg2), 0);
-    sub_0000000140E3DEC0((Game*)ptGame, (D2UnitStrc*)pArg2, pArg2, nArg3, nArg4);
+    sub_0000000140E3DEC0((Game*)ptGame, pArg2, pArg2, nArg3, nArg4);
     return 1;
 }
 
@@ -285,7 +280,7 @@ int SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite(D2GameStrc* ptGame
     BC_ASSERT(ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 1;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
     {
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
@@ -682,23 +677,23 @@ int SKILLS_SrvSt38_Whirlwind(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg
         PATH_SetTargetPos(pLocal8, nLocal5, nLocal4);
     int nLocal10 = nLocal9 != 0 ? 0x1C09 : 0x3C01;
     int nLocal11 = 0xC01;
-    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal11);
-    PATH_SetType((D2DynamicPathStrc*)((Object_1409E9480*)pLocal8), nLocal9 != 0 ? sub_00000001409EAE00() : 7);
+    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)(pLocal8), nLocal11);
+    PATH_SetType((D2DynamicPathStrc*)(pLocal8), nLocal9 != 0 ? sub_00000001409EAE00() : 7);
     if (!PATH_CalculatePath(pLocal8, pArg2, 0, 1))
     {
         SUNITMSG_QueueSkillStop(pArg2, nArg3);
-        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal10);
+        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)(pLocal8), nLocal10);
         return 0;
     }
-    PATH_SetVelocity((D2DynamicPathStrc*)((Object_1409E85E0*)pLocal8), SKILLS_GetBaseWalkVelocity(pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x450);
+    PATH_SetVelocity((D2DynamicPathStrc*)(pLocal8), SKILLS_GetBaseWalkVelocity(pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x450);
     nLocal11 &= -2049;
-    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal11);
+    PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)(pLocal8), nLocal11);
     Object_140E3FE90* pLocal12;
-    int nLocal13 = PATH_GetPathPoints((Object_1409E8A10*)pLocal8, (void**)(&pLocal12));
+    int nLocal13 = PATH_GetPathPoints(pLocal8, (void**)(&pLocal12));
     if (nLocal13 <= 0)
     {
         SUNITMSG_QueueSkillStop(pArg2, nArg3);
-        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)pLocal8), nLocal10);
+        PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)(pLocal8), nLocal10);
         return 0;
     }
     nLocal5 = pLocal12[nLocal13 - 1].n00;
@@ -919,7 +914,7 @@ int GAME_ProcessSkillBar(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     BC_ASSERT(nFrame > ptGame->nFrame);
     if (nFrame <= ptGame->nFrame)
         nFrame = ptGame->nFrame + 10;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
     {
 #line 1649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
@@ -955,7 +950,7 @@ int sub_0000000140E416B0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, D
     UNIT* pLocal4 = (UNIT*)D2GAME_SummonPet(pArg1, (D2SummonStrc*)(&tLocal3));
     if (!pLocal4)
         return 0;
-    UNITS_StoreOwner((D2UnitStrc*)pLocal4, pArg2);
+    UNITS_StoreOwner(pLocal4, pArg2);
     void* pLocal5 = &pArg1->n1A668;
     int nLocal6 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x572);
     sub_0000000140CC7990(pLocal5, &nLocal6);
@@ -1310,7 +1305,7 @@ int SKILLS_ApplyFrenzyStats(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int n
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 1;
     int nExpireFrame = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel) + ptGame->nFrame;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
     {
 #line 902 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp"
@@ -1458,7 +1453,7 @@ int SKILLS_RemoveWhirlwindStats(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pAr
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 1;
     SKILLS_GetPassiveState(pArg2, ptSkill->wAuraState, 0);
-    TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, ptSkill->wAuraState);
+    TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg2, ptSkill->wAuraState);
     if (pLocal8)
     {
         sub_00000001409160B0(pArg2, pLocal8);
@@ -1609,7 +1604,7 @@ static int SKILLS_ApplySandLeaperKnockback(void* pArg1, UNIT* pArg2, D2SkillStrc
         return 0;
     PATH_SetTargetPos(pLocal2, nArg4, nArg5);
     PATH_SetType(pLocal2, 8);
-    PATH_SetDist((Object_1409E97E0*)pLocal2, 5);
+    PATH_SetDist(pLocal2, 5);
     PATH_CalculatePath(pLocal2, pArg2, 0, 1);
     return 1;
 }
@@ -1650,8 +1645,8 @@ static int SKILLS_Leap(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3)
         {
             COLLISION_ResetMaskWithPattern(hRoom, nLocal1, nLocal2, PATH_GetUnitCollisionPattern(pArg2), (unsigned int)256);
             PATH_SetFootprintCollisionMask(hPath, 256);
-            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)hPath), 0x3C01);
-            PATH_SetType((D2DynamicPathStrc*)((Object_1409E9480*)hPath), 2);
+            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)(hPath), 0x3C01);
+            PATH_SetType((D2DynamicPathStrc*)(hPath), 2);
             if (nLocal7 == 78)
                 SKILLS_ApplySandLeaperKnockback(pArg1, pArg2, pArg3, nLocal1, nLocal2);
             else
@@ -1664,8 +1659,8 @@ static int SKILLS_Leap(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3)
         {
             COLLISION_ResetMaskWithPattern(hRoom, nLocal1, nLocal2, PATH_GetUnitCollisionPattern(pArg2), (unsigned int)128);
             PATH_SetFootprintCollisionMask(hPath, 128);
-            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)((Object_1409E9060*)hPath), 0x1C09);
-            PATH_SetType((D2DynamicPathStrc*)((Object_1409E9480*)hPath), sub_00000001409EAE00());
+            PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)(hPath), 0x1C09);
+            PATH_SetType((D2DynamicPathStrc*)(hPath), sub_00000001409EAE00());
             SKILLS_SetFlags(pArg3, 512);
             EVENT_DeleteEvent(pArg1, pArg2, 1, 0);
             EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 1, pArg1->nFrame + 1, 0, 0, 0);
@@ -1740,7 +1735,7 @@ bool sub_0000000140E44A30(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nA
     int nLocal1 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(skillData->auralencalc), nArg4, nArg5);
     int nLocal2 = 1;
     int nLocal3 = pArg1->n170 + *(int*)bcMax((int*)(&nLocal2), (int*)(&nLocal1));
-    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nArg3);
+    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState(pArg2, nArg3);
     if (!pLocal4)
     {
         int nLocal5 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x92D);
@@ -1827,7 +1822,7 @@ static int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSk
         ((bool(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char))Drain)(ptGame, hUnit, hTarget, 0, true);
         if (ptSkillsTxt->srvoverlay > 0 && ptSkillsTxt->srvoverlay <= DataTablesGetNumOverlays(ptGame->gameVersion))
             UNITS_SetOverlay(hTarget, (int)(ptSkillsTxt->srvoverlay), 0);
-        void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, 21);
+        void* hStatList = STATLIST_GetStatListFromUnitAndState(hTarget, 21);
         if (hStatList)
         {
             sub_00000001409160B0(hTarget, hStatList);

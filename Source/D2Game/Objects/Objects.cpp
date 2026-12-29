@@ -34,8 +34,7 @@ struct Group_140D902B0_9;
 struct Group_140D92010_1;
 struct Group_140D94A60_8;
 struct Object_14090B9F0;
-struct Object_1409F3B40;
-struct Object_1409F3E10;
+struct UNIT;
 struct Object_1409FF260;
 struct Object_140D95230;
 struct Object_140D8EE70_4;
@@ -193,7 +192,6 @@ struct Group_140D94A60_8
     int nLocal8;
     int nLocal9;
 };
-struct UNIT;
 struct Object_140D98B20_1
 {
     void* _unk0x00[3];
@@ -736,7 +734,7 @@ void sub_0000000140D8F560(D2GameStrc* pArg1)
         {
             void* pLocal3 = pLocal2;
             pLocal2 = SUNIT_GetNextUnitFromList(pLocal2);
-            GameFreeUnit(pArg1, (D2UnitStrc*)pLocal3);
+            GameFreeUnit(pArg1, (UNIT*)pLocal3);
         }
     }
 }
@@ -748,7 +746,7 @@ void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
     sub_00000001409F3DB0((UNIT*)pArg2, nArg3);
     D2GAME_SetSparkChest((UNIT*)pArg2, 0);
     sub_00000001409F47E0((UNIT*)pArg2, 0);
-    sub_00000001409F3B40((UNIT*)((Object_1409F3B40*)pArg2), 0);
+    sub_00000001409F3B40((UNIT*)((UNIT*)pArg2), 0);
     int nMode = UnitGetMode((UNIT const*)pArg2);
     if (nMode >= 8)
     {
@@ -1766,7 +1764,7 @@ void sub_0000000140D92FF0(Object_140D92FF0_2* pArg1)
 {
     Object_140D92FF0* pLocal1 = (Object_140D92FF0*)(&pArg1->p00->n1A610);
     int nLocal2 = 0;
-    switch (UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1->p08), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"), 900))
+    switch (UnitGetClassEx((UNIT*)((UNIT*)pArg1->p08), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\Objects.cpp"), 900))
     {
     case 584:
         nLocal2 = 0;

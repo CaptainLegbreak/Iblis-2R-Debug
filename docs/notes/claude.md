@@ -417,3 +417,15 @@
   The others (nSourceSkill, nSourceMissile, nSourceItem, nState, fExpireFrame, pfnRemoved, ...) are ours, after what the callers put there and the words "skill", "missile" and "item" that Debug.cpp prints for them.
 - 20 variables have the names their assert gives them (`ptStats`, `ptUnitStats`, `ptParent`), and those asserts are plain now.
 - Open: `SKILLS_SetFlags` (0x140914C60) sits in Stats.cpp, its parameter is `hStats` and it writes TStats+0x14, yet the skill code calls it on skills, whose flags are at the same offset. The name is ours and probably wrong; both uses are kept as they are.
+
+**2026-12-29: one path, and the leftover units are `UNIT`** (owner's yes in chat, 10:50 Pacific)
+
+- `D2R/Path.h` has the moving unit's path, 0x390 bytes, whole: `D2DynamicPathStrc` took in 13 private versions of that name and the other views of the same record, 78 types in all.
+- Its members have Blizzard's names. sub_00000001409EB670 (Path.cpp) is a debug function that compares two paths and prints each member with its name: `tGameCoord.dwX`, `tAdjEndCoord`, `nPathCurr`, `nStepLength`, `nRefresh`, `eColMask`,
+  `rDirDest`, `tBaseVector.nXV`, `bIDAStarInitError`, `ptStepNodes`, `controllerDirection`, `slideCollisionCause`, ... `hUnit`, `hTarget` and `snapshotCollection` are from asserts. Ours are pRoom, pNextRoom and what stands from 0x260 on (the saved copy
+  and the trail).
+- PATH_AllocDynamicPath now makes a path with `new (...) D2DynamicPathStrc{}`, from the record itself; before it had a copy made up for that one function. The initial values in the header are therefore proven, and so is that something stands
+  between 0x2B0 and 0x2B4 (w2B2).
+- `D2StaticPathStrc` (CmnAccess.h), the path of what never walks, took in seven views; its names are ours.
+- `D2UnitStrc` and 34 more views of a unit are `UNIT`. Left: nine views that read 0xB9, 0xD0, 0x34 or 0x80 in a way `UNIT` has no member for, `DynamicPath` in two skill files, and Object_140A3EBC0.
+- 541 casts of a variable to its own type went. `UNITS_SetDynamicPath` and `UNITS_GetInventory` carry `iblis: differs`: their single sources have their own placeholder of a unit.

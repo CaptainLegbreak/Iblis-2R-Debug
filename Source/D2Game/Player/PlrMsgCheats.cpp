@@ -45,7 +45,7 @@ struct D2StringsStrc;
 struct D2TaskHandle;
 struct D2TaskQueueStrc;
 struct D2TextMessageStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Extra2_140BC1360;
 struct Game;
 struct Group_140BB3080_1;
@@ -1318,7 +1318,7 @@ int PLRMSGCHEATS_CheatServerstate(D2GameStrc* pGame, UNIT* pPlayer, const char* 
 int sub_0000000140BB42B0(void* pArg1, UNIT* pArg2, void* pArg3);
 int sub_0000000140BB4400(Object_140BB4400* pArg1, void* pArg2, void* pArg3);
 int PLRMSGCHEATS_CheatSkillbonus(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs);
-int sub_0000000140BB4520(Game* pArg1, D2UnitStrc* pArg2, void* pArg3);
+int sub_0000000140BB4520(Game* pArg1, UNIT* pArg2, void* pArg3);
 int sub_0000000140BB4690(void* pArg1, void* pArg2, void* pArg3);
 int sub_0000000140BB46D0(void* pArg1, void* pArg2, void* pArg3);
 int sub_0000000140BB48D0(void* pArg1, void* pArg2, void* pArg3);
@@ -1843,7 +1843,7 @@ int sub_0000000140BAB440(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     int nLocal40 = UnitGetIdEx((UNIT*)pLocal16, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x4BA);
     void* pLocal41 = UnitGetRoom((UNIT*)pLocal16);
     DUNGEON_AllocDrlgDelete((ROOM*)pLocal41, 1, nLocal40);
-    GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal16));
+    GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal16));
     fclose(pLocal20);
     return 1;
 }
@@ -3831,7 +3831,7 @@ int sub_0000000140BB2640(D2GameStrc* pArg1, UNIT* pArg2, Object_140BB2640* pArg3
             if (!bLocal15)
             {
                 UNITS_FreeCollisionPath(pLocal13);
-                UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pLocal13));
+                UNITROOM_RemoveUnitFromRoom((UNIT*)(pLocal13));
                 ITEMS_RemoveFromAllPlayers(pArg1, pLocal13);
                 continue;
             }
@@ -4435,21 +4435,21 @@ int PLRMSGCHEATS_CheatSkillbonus(D2GameStrc* pGame, UNIT* pPlayer, const char* s
 }
 
 // 0x0000000140BB4520
-int sub_0000000140BB4520(Game* pArg1, D2UnitStrc* pArg2, void* pArg3)
+int sub_0000000140BB4520(Game* pArg1, UNIT* pArg2, void* pArg3)
 {
     int nLocal1 = sub_0000000143A6B4B0((char const*)pArg3);
     int nLocal2 = pArg1->n170 + 0x3A98;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 164);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, 164);
     if (!pLocal3)
     {
-        int nLocal4 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1287);
-        int nLocal5 = UnitGetType((UNIT*)pArg2);
+        int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1287);
+        int nLocal5 = UnitGetType(pArg2);
         pLocal3 = (TStats*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
         sub_0000000140915950(pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140914A40(pLocal3, 164);
-        sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal3, 1);
+        sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal3, 1);
     }
-    SKILLS_GetPassiveState((UNIT*)pArg2, 164, 1);
+    SKILLS_GetPassiveState(pArg2, 164, 1);
     sub_00000001409D1D40(pArg2, 164, 1);
     EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 12, nLocal2, 0, 0, 0);
     sub_0000000140914E60(pArg1->nDataFlag, pLocal3, 127, nLocal1, 0);
@@ -5642,7 +5642,7 @@ static int sub_0000000140BB9AC0(void* pArg1, ROOM* pArg2, int nArg3, Fn_140BB9AC
                     DUNGEON_AllocDrlgDelete(pLocal9, nLocal8, nLocal7);
                 }
                 UNITS_FreeCollisionPath(pLocal5);
-                UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pLocal5));
+                UNITROOM_RemoveUnitFromRoom((UNIT*)(pLocal5));
                 if (UnitGetType(pLocal5) == 4)
                     ITEMS_RemoveFromAllPlayers((D2GameStrc*)pArg1, pLocal5);
                 if (UnitGetType(pLocal5) == 3)
@@ -6516,7 +6516,7 @@ static void sub_0000000140BC2A50(Object_140BC2A50_1* pArg1)
     int nLocal1 = UnitGetIdEx((UNIT*)pArg1->p08->p00, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1779);
     void* pLocal2 = UnitGetRoom((UNIT*)pArg1->p08->p00);
     DUNGEON_AllocDrlgDelete((ROOM*)pLocal2, 1, nLocal1);
-    GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((D2UnitStrc*)pArg1->p08->p00));
+    GameFreeUnit((D2GameStrc*)pArg1->p00->p00, (UNIT*)((UNIT*)pArg1->p08->p00));
 }
 
 // 0x0000000140BC2B30

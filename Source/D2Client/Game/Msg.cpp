@@ -102,7 +102,7 @@ struct Object_1404861C0;
 struct Object_1404861C0_1;
 struct Object_1404861C0_2;
 struct Object_1404863D0;
-struct Object_1409E8A10;
+struct D2DynamicPathStrc;
 struct Registry_1409A3300;
 struct sub_0000000140388900_UniquePtr;
 struct sub_0000000140481B90_Message;
@@ -1068,7 +1068,7 @@ void sub_00000001404822B0(unsigned char nArg1, unsigned short nArg2, unsigned sh
     if (g_00000001499557F8 && nArg5)
     {
         tLocal1.n00 = 0;
-        tLocal1.n19 = sub_0000000140AD1FE0((Object_1409E8A10*)pArg4, 10, (unsigned char*)(&tLocal1), &tLocal1.n1A, 0);
+        tLocal1.n19 = sub_0000000140AD1FE0((D2DynamicPathStrc*)pArg4, 10, (unsigned char*)(&tLocal1), &tLocal1.n1A, 0);
     }
     else
     {
@@ -1090,7 +1090,7 @@ void sub_00000001404823B0(unsigned char nArg1, int nArg2, int nArg3, void* pArg4
     if (g_00000001499557F8 && nArg5)
     {
         tLocal1.n00 = 0;
-        tLocal1.n1D = sub_0000000140AD1FE0((Object_1409E8A10*)pArg4, 10, (unsigned char*)(&tLocal1), &tLocal1.n1E, 0);
+        tLocal1.n1D = sub_0000000140AD1FE0((D2DynamicPathStrc*)pArg4, 10, (unsigned char*)(&tLocal1), &tLocal1.n1E, 0);
     }
     else
     {

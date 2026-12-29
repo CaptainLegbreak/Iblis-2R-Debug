@@ -33,7 +33,7 @@ struct D2OptionalAreaStrc;
 struct D2PetItemStrc;
 struct Object_140CADE90;
 struct D2SrvDo51Strc;
-struct D2UnitStrc;
+struct UNIT;
 struct DamagePair;
 struct D2GameStrc;
 struct DynamicPath;
@@ -41,12 +41,9 @@ struct Game;
 struct MissileData;
 struct MissileParams;
 struct NullOptStrc;
-struct Object_1401B5340;
 struct TStats;
 struct Object_140914E60;
 struct Object_1409D5AE0;
-struct Object_140A3EC50;
-struct Object_140A3EC90;
 struct Object_140A6CA10;
 struct Object_140ADBD30;
 struct Object_140BC19B0;
@@ -453,7 +450,7 @@ void sub_0000000140E47BD0(UNIT* pArg1)
             int nLocal9 = nLocal8 + nLocal7;
             if (((int**)&pLocal3->ap2C8)[7][nLocal9 >> 5] & gdwBitMasks[nLocal9 & 0x1F])
             {
-                TStats* pLocal10 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal9);
+                TStats* pLocal10 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal9);
                 if (pLocal10)
                 {
                     sub_00000001409160B0(pArg1, pLocal10);
@@ -483,7 +480,7 @@ int SKILLS_GetProgressiveSkillMissileId(UNIT* hUnit, int nSkillId)
     BC_ASSERT(ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver));
     if (ptSkill->wAuraStat[0] < 0 || ptSkill->wAuraStat[0] >= DataTablesGetNumStats(ver))
         return ((short*)&ptSkill->wSrvMissileEx)[0];
-    TStats* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    TStats* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
         return ((short*)&ptSkill->wSrvMissileEx)[0];
     int nCharges = STATLIST_GetStatValue(ver, hStatList, ptSkill->wAuraStat[0], 0);
@@ -1068,7 +1065,7 @@ int sub_0000000140E4AB00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     if (!hSkill)
         return 0;
     D2SkillStrc* ptSkill = hSkill;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 12);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, 12);
     if (!hStatList)
     {
         if (ptSkillsTxt->startmana > 0 && StatsGetCurrentStat(hUnit, 8, 0) < ptSkillsTxt->startmana << 8)
@@ -1185,7 +1182,7 @@ int sub_0000000140E4B040(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
     if (ptSkill->wAuraState > 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion))
         SKILLS_GetPassiveState(hPet, ptSkill->wAuraState, 1);
-    UNITS_StoreOwner((D2UnitStrc*)hPet, hUnit);
+    UNITS_StoreOwner(hPet, hUnit);
     int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     if (nLength > 0)
     {
@@ -1460,7 +1457,7 @@ void sub_0000000140E4CD60(D2GameStrc* pArg1, UNIT* pArg2, D2DamageStrc* pArg3)
         short nLocal5 = *pLocal3;
         if (!StatsGetState(pArg2, nLocal5))
             continue;
-        TStats* pLocal6 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nLocal5);
+        TStats* pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal5);
         if (!pLocal6)
             continue;
         int nLocal7 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, 350, 0);
@@ -1487,7 +1484,7 @@ void SKILLS_ApplyProgressiveLeechAndElementalDamage(D2GameStrc* ptGame, UNIT* hU
     {
         if (!StatsGetState(hUnit, nState))
             continue;
-        void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nState);
+        void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, nState);
         if (!hStatList)
             continue;
         int nSkillId = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 350, 0);
@@ -1532,7 +1529,7 @@ void SKILLS_ReleaseProgressiveCharges(D2GameStrc* ptGame, UNIT* hUnit, int nUsed
         const D2SkillsTxt* ptSkill = nullptr;
         if (!StatsGetState(hUnit, nState))
             continue;
-        void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nState);
+        void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, nState);
         if (!hStatList)
             continue;
         int nSkillId = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 350, 0);
@@ -1555,9 +1552,9 @@ void SKILLS_ReleaseProgressiveCharges(D2GameStrc* ptGame, UNIT* hUnit, int nUsed
         nCharges = D2_MIN(D2_MAX(nCharges, 1), 3);
         int nSeedLow;
         int nSeedHigh;
-        sub_0000000140A3EC90((Object_140A3EC90*)UNITS_GetSeed(hUnit), &nSeedLow, &nSeedHigh);
+        sub_0000000140A3EC90((D2DynamicPathStrc*)UNITS_GetSeed(hUnit), &nSeedLow, &nSeedHigh);
         unsigned int nRandom = SEED_RollRandomNumber(UNITS_GetSeed(hUnit));
-        sub_0000000140A3EC50((Object_140A3EC50*)UNITS_GetSeed(hUnit), nSeedLow, nSeedHigh);
+        sub_0000000140A3EC50((D2DynamicPathStrc*)UNITS_GetSeed(hUnit), nSeedLow, nSeedHigh);
         int nOldCastId = GetUnitCastId(hUnit);
         if (((unsigned char*)&ptSkill->flags)[0] & gdwBitMasks[7])
         {
@@ -1605,7 +1602,7 @@ static int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
     int nLocal2 = 3;
     int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->auralencalc), nArg3, nArg4);
     int nLocal4 = pArg1->n170 + nLocal3;
-    TStats* pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nArg5);
+    TStats* pLocal5 = STATLIST_GetStatListFromUnitAndState(pArg2, nArg5);
     if (!pLocal5)
     {
         int nLocal6 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp", 181);
@@ -1827,7 +1824,7 @@ int sub_0000000140E4EB80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     BC_ASSERT(ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver));
     if (ptSkill->wAuraStat[0] < 0 || ptSkill->wAuraStat[0] >= DataTablesGetNumStats(ver))
         return sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->wProgCalc[0]), nSkillId, nSkillLevel);
-    TStats* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    TStats* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
         return sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->wProgCalc[0]), nSkillId, nSkillLevel);
     int nCharges = STATLIST_GetStatValue(ver, hStatList, ptSkill->wAuraStat[0], 0);
@@ -2152,7 +2149,7 @@ static void sub_0000000140E50E80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, co
     {
         if (ptSkillsTxt->wAuraStat[i] >= 0 && ptSkillsTxt->wAuraStat[i] < DataTablesGetNumStats(ptGame->gameVersion))
         {
-            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(ptSkillsTxt->aurastatcalc[i]), nSkillId, nSkillLevel);
+            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hUnit), (unsigned int)(ptSkillsTxt->aurastatcalc[i]), nSkillId, nSkillLevel);
             StatListSetStat(ptGame->gameVersion, hStatList, ptSkillsTxt->wAuraStat[i], nValue, 0);
         }
     }
@@ -2160,11 +2157,11 @@ static void sub_0000000140E50E80(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, co
     {
         if (ptSkillsTxt->wPassiveStat[i] >= 0 && ptSkillsTxt->wPassiveStat[i] < DataTablesGetNumStats(ptGame->gameVersion))
         {
-            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(ptSkillsTxt->passivecalc[i]), nSkillId, nSkillLevel);
+            int nValue = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hUnit), (unsigned int)(ptSkillsTxt->passivecalc[i]), nSkillId, nSkillLevel);
             StatListSetStat(ptGame->gameVersion, hStatList, ptSkillsTxt->wPassiveStat[i], nValue, 0);
         }
     }
-    int nMonMod = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hPet), (unsigned int)(ptSkillsTxt->sumumod), nSkillId, nSkillLevel);
+    int nMonMod = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hPet), (unsigned int)(ptSkillsTxt->sumumod), nSkillId, nSkillLevel);
     if (nMonMod > 0 && nMonMod < DataTablesGetNumMonUniqueMods(ptGame->gameVersion))
         D2GAME_BOSSES_AssignUMod(ptGame, hPet, nMonMod, 1);
 }
@@ -2191,7 +2188,7 @@ void SKILLS_StatRemoveCallback_MindBlast(unsigned char nArg1, UNIT* pArg2, int n
     SUNIT_SetAlignment(pArg2, 0, 1);
     SKILLS_GetPassiveState(pArg2, nArg3, 0);
     sub_0000000140E7FC10(SUNIT_GetGameFromUnit(pArg2), pArg2);
-    pArg4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 109);
+    pArg4 = STATLIST_GetStatListFromUnitAndState(pArg2, 109);
     if (pArg4)
     {
         int nLocal1 = STATLIST_GetStatValue(nArg1, pArg4, 176, 0);
@@ -2222,7 +2219,7 @@ static int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
     if (!SKILLS_CanMindBlastConvertTarget(ptGame, hUnit, hTarget, ptMindBlast->nChance))
         return 0;
     int nExpire = ptGame->nFrame + ptMindBlast->nLength + sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), ptMindBlast->nDelay);
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, 53);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hTarget, 53);
     if (!hStatList)
     {
 #line 2746 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
@@ -2251,7 +2248,7 @@ static int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
     UNITS_SetTargetUnitForDynamicUnit(hUnit, nullptr);
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
-    if (nTargetLevel && nLevel < nTargetLevel && !STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, 109))
+    if (nTargetLevel && nLevel < nTargetLevel && !STATLIST_GetStatListFromUnitAndState(hTarget, 109))
     {
 #line 2783 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
         int nTargetId = UnitGetIdEx(hTarget, __FILE__, __LINE__);

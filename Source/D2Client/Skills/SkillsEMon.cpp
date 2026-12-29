@@ -16,7 +16,6 @@ struct Object_1408A9610;
 struct Object_1408AA060;
 struct Object_1408AABC0_1;
 struct Object_1409D5AE0;
-struct Object_1409E8EF0;
 struct Object_140AE6180;
 
 
@@ -141,7 +140,7 @@ int sub_00000001408A7C80(void* pArg1, int nArg2, int nArg3)
         unsigned int nLocal7 = UnitGetGameY((UNIT*)pLocal6);
         unsigned int nLocal8 = UnitGetGameX((UNIT*)pLocal6);
         void* pLocal9 = UnitGetPath((UNIT*)pArg1);
-        PATH_SetTargetPos((Object_1409E8EF0*)pLocal9, nLocal8, nLocal7);
+        PATH_SetTargetPos((D2DynamicPathStrc*)pLocal9, nLocal8, nLocal7);
         CUNIT_SetPathTargetToTargetUnit(pArg1, 1);
     }
     int nLocal10;

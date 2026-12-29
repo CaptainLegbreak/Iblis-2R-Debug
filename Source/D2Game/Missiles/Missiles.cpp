@@ -19,9 +19,8 @@ struct D2MissilePathStrc;
 struct D2MissileUnitStrc;
 struct D2MissileValueStrc;
 struct D2StatEx;
-struct D2UnitStrc;
+struct UNIT;
 struct MissileParams;
-struct Object_140A3EC90;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF6210;
@@ -276,7 +275,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     }
     if (ptStats->flags[0] & gdwBitMasks[3] && StatsGetState(ptCreate->hSource, 87))
     {
-        void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)ptCreate->hSource, 87);
+        void* hStatList = STATLIST_GetStatListFromUnitAndState((UNIT*)ptCreate->hSource, 87);
         if (hStatList)
         {
             int nSpeed = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 161, 0);
@@ -393,7 +392,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
     MISSILE_SetSkill(hMissile, ptCreate->nSkillId);
     MISSILE_SetLevel(hMissile, ptCreate->nLevel);
     MISSILES_ApplyMissileDamage(ptStats, hMissile, ptCreate->hSource, ptCreate->hSpawnLocation, ptCreate->nLevel, bNoDamage, bKeep);
-    UNITS_StoreOwner((D2UnitStrc*)hMissile, ptCreate->hSource);
+    UNITS_StoreOwner(hMissile, ptCreate->hSource);
     sub_00000001409F47E0(hMissile, 0);
     sub_0000000140DDD070(ptGame, hMissile, ptCreate->hSource);
     if (ptStats->Radius != -1)
@@ -502,7 +501,7 @@ void MISSILES_SyncToClient(SCLIENT* ptClient, D2GameStrc* ptGame, UNIT* hMissile
     int n26 = sub_0000000140AF3FC0(hMissile);
     tEntry.n26 = n26;
     tEntry.b2A = ((unsigned char(*)(UNIT*))sub_0000000140AF3E20)(hMissile);
-    sub_0000000140A3EC90((Object_140A3EC90*)UNITS_GetSeed(hMissile), &tEntry.nSeedLow, &tEntry.nSeedHigh);
+    sub_0000000140A3EC90((D2DynamicPathStrc*)UNITS_GetSeed(hMissile), &tEntry.nSeedLow, &tEntry.nSeedHigh);
     D2MissilePathStrc* ptPath = (D2MissilePathStrc*)sub_0000000140AF4980(hMissile);
     if (ptPath)
         tEntry.t33 = *ptPath;

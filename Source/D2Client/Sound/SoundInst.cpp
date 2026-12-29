@@ -140,7 +140,7 @@ struct Object_14060E420;
 struct Object_14060E420_1;
 struct Object_14060E870;
 struct Object_1406C4930_1;
-struct Object_1409F7770;
+struct UNIT;
 struct Object_1409F7770_1;
 struct Object_140AF46C0;
 struct Object_140AF4720;
@@ -1506,7 +1506,7 @@ void* sub_00000001406029D0(void* pArg1, unsigned char nArg2)
         sub_000000014060C0C0(&tLocal1.n28);
         return pArg1;
     }
-    UNITS_GetClientCoords((Object_1409F7770*)pLocal2, (Object_1409F7770_1*)(&tLocal1));
+    UNITS_GetClientCoords((UNIT*)pLocal2, (Object_1409F7770_1*)(&tLocal1));
     void* pLocal3 = g_0000000149E81B58;
     Object_1406029D0_1* pLocal4 = (Object_1406029D0_1*)sub_000000014060E560(pLocal3);
     tLocal1.p08 = sub_000000014060E840(pLocal3);
@@ -2411,8 +2411,8 @@ static void SOUNDINST_GetSoundOffset(void* pArg1, int nArg2, int nArg3, Object_1
         return;
     }
     Object_140605FC0_2 tLocal3;
-    UNITS_GetClientCoords((Object_1409F7770*)pLocal1, (Object_1409F7770_1*)(&tLocal3.n20));
-    UNITS_GetClientCoords((Object_1409F7770*)pArg1, (Object_1409F7770_1*)(&tLocal3));
+    UNITS_GetClientCoords((UNIT*)pLocal1, (Object_1409F7770_1*)(&tLocal3.n20));
+    UNITS_GetClientCoords((UNIT*)pArg1, (Object_1409F7770_1*)(&tLocal3));
     if (UnitGetType((UNIT*)pArg1) == 3 && nArg3 & 3)
     {
         sub_0000000140605DF0(pArg1, (Object_140605DF0_6*)(&tLocal3));

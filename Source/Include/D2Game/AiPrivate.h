@@ -37,17 +37,12 @@ struct D2SearchStrc;
 struct D2ShadowFindStrc;
 struct D2UnitFindArgStrc;
 struct D2UnitFindStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Float3;
 struct IAllocator;
 struct IAllocator_415AEB00;
 struct Object_140385240;
 struct Object_14090BDD0;
-struct Object_1409E8AC0;
-struct Object_1409E96E0;
-struct Object_1409E9060;
-struct Object_1409EA860;
-struct Object_1409F3B40;
 struct Object_1409F7650_1;
 struct Object_140ADBD30;
 struct Object_140AE6180;
@@ -846,7 +841,7 @@ int SKILLS_GetPlayerSkillCount(unsigned char, int);   // 0x00000001409DA550
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc*);   // 0x00000001409E87A0
 int PATH_GetNumberOfPathPoints(D2DynamicPathStrc*);   // 0x00000001409E88A0
-unsigned char sub_00000001409E8AC0(Object_1409E8AC0*);   // 0x00000001409E8AC0
+unsigned char sub_00000001409E8AC0(D2DynamicPathStrc*);   // 0x00000001409E8AC0
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 void PATH_SetDirection(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 void PATH_SetTargetPos(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
@@ -856,16 +851,16 @@ void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 void* PATH_GetTargetUnit(D2DynamicPathStrc*);   // 0x00000001409E9240
 void PATH_SetMoveTestCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E9450
 int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480
-int PATH_GetType(Object_1409E96E0*);   // 0x00000001409E96E0
+int PATH_GetType(D2DynamicPathStrc*);   // 0x00000001409E96E0
 unsigned short PATH_GetCollidedWithMask(void*);   // 0x00000001409E9C70
 void PATH_SetStepNum(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E9DD0
 int PATH_GetUnitCollisionPattern(UNIT*);   // 0x00000001409E9F90
 void PATH_SetUnitCollisionPattern(UNIT*, int);   // 0x00000001409E9FC0
-int sub_00000001409EA830(Object_1409E9060*);   // 0x00000001409EA830
-int sub_00000001409EA860(Object_1409EA860*);   // 0x00000001409EA860
+int sub_00000001409EA830(D2DynamicPathStrc*);   // 0x00000001409EA830
+int sub_00000001409EA860(D2DynamicPathStrc*);   // 0x00000001409EA860
 bool sub_00000001409EB2E0(unsigned char, UNIT*, int, int, D2LinkCollideStrc*, UNIT**);   // 0x00000001409EB2E0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
-void sub_00000001409F3B40(Object_1409F3B40*, void*);   // 0x00000001409F3B40
+void sub_00000001409F3B40(UNIT*, void*);   // 0x00000001409F3B40
 D2HoverTextStrc* UNITS_GetHoverText(UNIT*);   // 0x00000001409F3BB0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 unsigned char UnitGetAct(UNIT*);   // 0x00000001409F3F50
@@ -901,7 +896,7 @@ void UNITS_FreeCollisionPath(UNIT*);   // 0x00000001409F8660
 int sub_00000001409F8B50(UNIT*);   // 0x00000001409F8B50
 int sub_00000001409F8BB0(void*);   // 0x00000001409F8BB0
 unsigned char sub_00000001409F8CE0(UNIT*);   // 0x00000001409F8CE0
-void UNITS_StoreOwner(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
+void UNITS_StoreOwner(UNIT*, UNIT*);   // 0x00000001409FBB80
 int sub_00000001409FBDE0(UNIT*, int, int);   // 0x00000001409FBDE0
 int UNITS_GetAttackRate(void*);   // 0x00000001409FCE30
 int UNITS_IsInMeleeRange(UNIT*, UNIT*, int, int*);   // 0x00000001409FDE50

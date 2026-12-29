@@ -16,7 +16,7 @@
 struct Buffer;
 struct D2DrlgActStrc;
 struct D2InventoryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_1403353E0;
 struct Object_140339790;
 struct Object_140384120_1;
@@ -682,7 +682,7 @@ void sub_00000001408E0AB0(UNIT* pArg1, UNIT* pArg2, void* pArg3, int nArg4)
         return;
     for (int nLocal4 = 0; nLocal4 < 6; ++nLocal4)
     {
-        pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, g_0000000145CB57F8[nLocal4]);
+        pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, g_0000000145CB57F8[nLocal4]);
         if (pLocal1 && pLocal3->set == STATLIST_GetStatValue(nLocal2, pLocal1, 71, 0))
         {
             Object_1408E0AB0_1 tLocal5;

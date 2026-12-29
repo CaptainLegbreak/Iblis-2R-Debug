@@ -9,10 +9,9 @@
 
 
 struct D2DynamicPathStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Group_140E9DEE0_13;
 struct Object_1409D5AE0;
-struct Object_1409E96E0;
 struct Object_1409E9810;
 struct Object_140ADB6F0;
 struct Object_140E9DEE0;
@@ -89,7 +88,7 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
         case 2:
         case 15:
         {
-            switch (PATH_GetType((Object_1409E96E0*)UnitGetPath((UNIT*)hMonster)))
+            switch (PATH_GetType((D2DynamicPathStrc*)UnitGetPath((UNIT*)hMonster)))
             {
             case 5:
             case 6:
@@ -268,7 +267,7 @@ void MONSTERMSG_SendMonsterUpdates(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg
     if (sub_00000001409F5830(pArg2))
         sub_0000000140E9EC90(pArg2, pArg3);
     if (nArg4 == 0 && sub_00000001409D1FF0(pArg2))
-        D2GAME_STATES_SendStates((D2UnitStrc*)pArg2, pArg3, 0);
+        D2GAME_STATES_SendStates(pArg2, pArg3, 0);
     if (sub_0000000140913800(pArg2))
         SUNITMSG_SendOverlay(pArg2, pArg3);
     if (sub_00000001409F5960(pArg2))

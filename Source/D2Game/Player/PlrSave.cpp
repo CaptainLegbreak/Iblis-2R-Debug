@@ -28,7 +28,7 @@ struct D2LegacyItemSave;
 struct D2LegacyItemSeen;
 struct D2Record140311AA0Strc;
 struct D2RollbackGuard;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_140BE0B40;
 struct Game;
 struct Guid;
@@ -823,7 +823,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
         {
             if (pLocal10)
             {
-                GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal10));
+                GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal10));
             }
             pLocal10 = 0;
             pLocal17 = 0;
@@ -845,7 +845,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
             {
                 if (pLocal10)
                 {
-                    GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal10));
+                    GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal10));
                     pLocal10 = 0;
                 }
                 continue;
@@ -4754,7 +4754,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
             sub_0000000141969520(7, (void*)"[sUnitLoadInventoryFromStreamEx] ITEMSCreateEx", aLocal33);
             if (pLocal21)
             {
-                GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal21));
+                GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal21));
                 pLocal21 = 0;
             }
             int nLocal34 = tLocal9.n14;
@@ -4774,7 +4774,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 }
                 else
                 {
-                    GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal21));
+                    GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal21));
                     pLocal21 = 0;
                 }
                 pArg3 = (Object_140BD8740*)(&((char*)pArg3)[nLocal22]);
@@ -4836,7 +4836,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         {
             if (pLocal21)
             {
-                GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal21));
+                GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal21));
             }
             pLocal21 = 0;
             pLocal59 = 0;
@@ -4862,7 +4862,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
             {
                 if (pLocal21)
                 {
-                    GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal21));
+                    GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal21));
                     pLocal21 = 0;
                 }
                 continue;
@@ -4952,7 +4952,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
         void* pLocal83 = &((Array_140BE0B40*)aLocal3)->operator[](nLocal81);
         if (!ITEMMODE_EquipCursorItem((UNIT*)pArg2, (D2ItemPlaceStrc*)pLocal83, pLocal82, (void*)1, 0))
         {
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)SUNIT_GetServerUnit(pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00)));
+            GameFreeUnit(pArg1, (UNIT*)((UNIT*)SUNIT_GetServerUnit(pArg1, 4, ((Object_140BD8740_12*)sub_0000000140BE0AE0(aLocal78, (void*)nLocal81))->n00)));
         }
     }
     if (pArg7)

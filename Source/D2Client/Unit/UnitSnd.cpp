@@ -17,7 +17,7 @@ struct Buffer;
 struct D2InventoryStrc;
 struct D2Record1407BC900Strc;
 struct D2Record1407BC900Strc_inB5F30;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_1404B7760;
 struct Item_14011C0A0;
 struct Object_1404AFE40;
@@ -1289,7 +1289,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
         return;
     case 12:
     {
-        void* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, 68);
+        void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)pLocal1, 68);
         if (pLocal4)
         {
             unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pLocal1);

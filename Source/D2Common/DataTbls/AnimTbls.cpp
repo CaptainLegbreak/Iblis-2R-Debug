@@ -13,7 +13,7 @@ struct Interface_140B53280;
 struct Interface_140B53280_1;
 struct Interface_140B534A0;
 struct Interface_140B534A0_1;
-struct Object_1409F4B40;
+struct UNIT;
 struct Object_140B52FB0;
 struct Object_140B537C0;
 struct Object_140B53280;
@@ -123,7 +123,7 @@ void sub_0000000140B52FB0(unsigned char nArg1, void* pArg2, int nArg3)
 {
     int nLocal1 = 0;
     char aLocal4[8] = "";
-    void* pLocal2 = UnitGetInventoryEx((Object_1409F4B40*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp", 338);
+    void* pLocal2 = UnitGetInventoryEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp", 338);
     void* pLocal3 = (void*)(unsigned long long)sub_0000000140A5F730(*(char(*)[8])aLocal4);
     D2Common_10885_COMPOSIT_unk((UNIT*)pArg2, (char*)aLocal4, (int*)pLocal3, &nLocal1, 0, 1, (D2InventoryStrc*)pLocal2, -1, *(bool*)&nArg1);
     Object_140B52FB0* pLocal5 = (Object_140B52FB0*)DATATBLS_GetAnimDataRecordFromPath(nArg1, aLocal4);

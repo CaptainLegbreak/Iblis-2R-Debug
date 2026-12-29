@@ -11,7 +11,7 @@
 
 struct D2InventoryStrc;
 struct TStats;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_140914E60;
 struct D2SetItemsTxt;
 
@@ -80,9 +80,9 @@ int sub_0000000140B2A8F0(UNIT* pArg1, int nArg2)
             if (nLocal7 > nLocal2)
                 --nLocal7;
             if (nArg2 & 1 << nLocal6)
-                sub_00000001409159D0((D2UnitStrc*)pArg1, g_0000000145CF5178[nLocal7], 0);
+                sub_00000001409159D0(pArg1, g_0000000145CF5178[nLocal7], 0);
             else
-                sub_00000001409159D0((D2UnitStrc*)pArg1, g_0000000145CF5178[nLocal7], 1);
+                sub_00000001409159D0(pArg1, g_0000000145CF5178[nLocal7], 1);
         }
         break;
     case Byte(2):
@@ -90,7 +90,7 @@ int sub_0000000140B2A8F0(UNIT* pArg1, int nArg2)
         nLocal5 = 0;
         for (; nLocal5 < nLocal3; ++nLocal5)
         {
-            sub_00000001409159D0((D2UnitStrc*)pArg1, g_0000000145CF5178[nLocal5], 0);
+            sub_00000001409159D0(pArg1, g_0000000145CF5178[nLocal5], 0);
         }
         if (nLocal3 < 0)
         {
@@ -100,7 +100,7 @@ int sub_0000000140B2A8F0(UNIT* pArg1, int nArg2)
         nLocal4 = nLocal3;
         for (; nLocal4 < 5; ++nLocal4)
         {
-            sub_00000001409159D0((D2UnitStrc*)pArg1, g_0000000145CF5178[nLocal4], 1);
+            sub_00000001409159D0(pArg1, g_0000000145CF5178[nLocal4], 1);
         }
     }
     return 1;
@@ -141,7 +141,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
         nUnitState = g_0000000145CF5178[nLocal9];
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
         BC_ASSERT(nUnitState);
-        pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nUnitState);
+        pLocal7 = STATLIST_GetStatListFromUnitAndState(hUnit, nUnitState);
         if (pLocal7)
         {
             if (nSet == STATLIST_GetStatValue(nLocal6, pLocal7, 71, 0))

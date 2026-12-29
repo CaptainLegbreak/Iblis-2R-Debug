@@ -10,6 +10,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 #include "D2Game/Types.h"
+#include "D2R/Path.h"
 
 
 struct D2AiControlStrc_AITHINK_ExecuteAi;
@@ -113,15 +114,6 @@ struct D2GameCreateInfoStrc
 struct D2AiTickStrc_AITHINK_ExecuteAi : D2AiTickBaseStrc_AITHINK_ExecuteAi
 {
     D2GameCreateInfoStrc tInfo;             // 0x38
-};
-struct D2DynamicPathStrc
-{
-    unsigned short dwPrecisionX;            // 0x00
-    unsigned short wPosX;                   // 0x02
-    unsigned short wOffsetY;                // 0x04
-    unsigned short wPosY;                   // 0x06
-    char _unk0x08[0x18];
-    ROOM* p20;                              // 0x20
 };
 struct Object_140CC00A0
 {

@@ -17,7 +17,7 @@
 struct Buffer;
 struct Class_1403BD260;
 struct D2InventoryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct LootFilterString;
 struct Object_140384160_in4A110;
 struct Object_14038C1A0;
@@ -156,7 +156,6 @@ struct Object_14085A630_2;
 struct Object_14085F5B0_1;
 struct Object_1408E0D90;
 struct Object_1409D5AE0;
-struct Object_1409F3E10;
 struct Object_140A6CA10;
 struct Registry_1409A3300;
 struct sub_0000000140384160_Arg;
@@ -2252,7 +2251,7 @@ static int SKILLDESC_SumProgressiveBonus()
         short nLocal8 = *pLocal6;
         if (!StatsGetState(pLocal1, nLocal8))
             continue;
-        TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, nLocal8);
+        TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)pLocal1, nLocal8);
         if (!pLocal9)
             continue;
         int nLocal10 = STATLIST_GetStatValue(nLocal2, pLocal9, 350, 0);
@@ -2292,7 +2291,7 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
         short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
-        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal6);
+        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nLocal6);
         if (!pLocal7)
             continue;
         int nLocal8 = STATLIST_GetStatValue(nLocal1, pLocal7, 350, 0);
@@ -5198,7 +5197,7 @@ static unsigned char sub_000000014085A7D0(UNIT* pArg1)
         D2SkillsTxt* pLocal3 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal1, nLocal2);
         if (!pLocal3)
             continue;
-        if (pLocal3->charclass == ((char)UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x10BC)))
+        if (pLocal3->charclass == ((char)UnitGetClassEx((UNIT*)((UNIT*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x10BC)))
         {
             void* pLocal4 = sub_00000001409D4A50(pArg1, nLocal2, -1);
             if (pLocal4 && SkillsGetLevel(pArg1, pLocal4, 0, 0))

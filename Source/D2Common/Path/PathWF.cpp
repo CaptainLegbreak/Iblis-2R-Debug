@@ -6,11 +6,12 @@
 #include "intrin.h"
 #include "D2Common/PathPrivate.h"
 #include "D2Common/Types.h"
+#include "D2R/Path.h"
 
 
 struct D2PathCoordStrc;
 struct D2PathInfoStrc;
-struct D2PathStrc;
+struct D2DynamicPathStrc;
 struct D2RoomStrc;
 struct Object_140B7D740;
 struct Object_140B7DBD0;
@@ -39,11 +40,6 @@ struct Object_140B7EA10_1;
 struct Object_140B7EA10_2;
 
 
-struct D2PathCoordStrc
-{
-    unsigned short nX;                      // 0x00
-    unsigned short nY;                      // 0x02
-};
 struct D2PathInfoStrc
 {
     D2PathCoordStrc tStart;                 // 0x00
@@ -52,23 +48,7 @@ struct D2PathInfoStrc
     char _unk0x10[0x20];
     int nCollisionPattern;                  // 0x30
     int nCollisionMask;                     // 0x34
-    D2PathStrc* ptPath;                     // 0x38
-};
-struct D2PathStrc
-{
-    char _unk0x00[0x40];
-    UNIT* hUnit;                            // 0x40
-    int dwFlags;                            // 0x48
-    char _unk0x4C[0x24];
-    UNIT* hTarget;                          // 0x70
-    char _unk0x78[0x45];
-    unsigned char nSteps;                   // 0xBD
-    char ab0BE[10];                         // 0xBE
-    D2PathCoordStrc atPoints[123];          // 0xC8
-    D2PathCoordStrc tLastTarget;            // 0x2B4
-    unsigned char ab2B8[200];               // 0x2B8
-    unsigned char nSaved;                   // 0x380
-    unsigned char bSaved;                   // 0x381
+    D2DynamicPathStrc* ptPath;                     // 0x38
 };
 struct Object_140B7DBD0_1
 {
@@ -248,7 +228,7 @@ int sub_0000000140B7D300(D2PathInfoStrc* ptPathInfo)
 {
 #line 752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
     BC_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
-    D2PathStrc* ptPath = ptPathInfo->ptPath;
+    D2DynamicPathStrc* ptPath = ptPathInfo->ptPath;
     D2RoomStrc* pStartRoom = ptPathInfo->pStartRoom;
     int nCollisionPattern = ptPathInfo->nCollisionPattern;
     int nCollisionMask = ptPathInfo->nCollisionMask;
@@ -256,22 +236,22 @@ int sub_0000000140B7D300(D2PathInfoStrc* ptPathInfo)
     D2PathCoordStrc tStart = ptPathInfo->tStart;
     D2PathCoordStrc tTarget = ptPathInfo->tTarget;
     D2PathCoordStrc tHere = tStart;
-    int nMaxSteps = ptPath->nSteps;
-    if (ptPath->hTarget && ptPath->nSteps < 40)
+    int nMaxSteps = ptPath->bDistMax;
+    if (ptPath->hTarget && ptPath->bDistMax < 40)
         nMaxSteps = 40;
     bool bSaved = false;
     D2PathCoordStrc atPoints[80];
-    if (ptPath->bSaved && ptPath->nSaved > 0 && (tHere.nX != ptPath->tLastTarget.nX || tHere.nY != ptPath->tLastTarget.nY))
+    if (ptPath->tTrail.nCD && ptPath->tTrail.nCount > 0 && (tHere.wX != ptPath->tTrail.tStart.wX || tHere.wY != ptPath->tTrail.tStart.wY))
     {
         D2PathCoordStrc tFound;
-        if (((unsigned char(*)(D2PathCoordStrc, D2PathCoordStrc, void*, int, D2PathCoordStrc*))sub_0000000140B08640)(tHere, ptPath->tLastTarget, ptPath->ab2B8, ptPath->nSaved, &tFound) && (((int(*)(D2PathStrc*, D2PathCoordStrc*))sub_0000000140B08BD0)(ptPath, &tFound) || tHere.nX != tFound.nX || tHere.nY != tFound.nY))
+        if (((unsigned char(*)(D2PathCoordStrc, D2PathCoordStrc, void*, int, D2PathCoordStrc*))sub_0000000140B08640)(tHere, ptPath->tTrail.tStart, (*(unsigned char(*)[200])&ptPath->tTrail.atCoords), ptPath->tTrail.nCount, &tFound) && (((int(*)(D2DynamicPathStrc*, D2PathCoordStrc*))sub_0000000140B08BD0)(ptPath, &tFound) || tHere.wX != tFound.wX || tHere.wY != tFound.wY))
         {
             tHere = tFound;
             atPoints[nPoints] = tFound;
             ++nPoints;
             bSaved = true;
-            if (tFound.nX == tTarget.nX && tFound.nY == tTarget.nY)
-                return ((int(*)(D2PathCoordStrc, D2PathCoordStrc*, D2PathCoordStrc*, int, bool))sub_0000000140B7EA10)(tStart, ptPath->atPoints, atPoints, nPoints, bSaved);
+            if (tFound.wX == tTarget.wX && tFound.wY == tTarget.wY)
+                return ((int(*)(D2PathCoordStrc, D2PathCoordStrc*, D2PathCoordStrc*, int, bool))sub_0000000140B7EA10)(tStart, ptPath->ptPathNodes, atPoints, nPoints, bSaved);
         }
     }
     int nPoint = nPoints;
@@ -281,18 +261,18 @@ int sub_0000000140B7D300(D2PathInfoStrc* ptPathInfo)
         return 0;
     while (nPoint < nPoints)
     {
-        if (sub_0000000140A35850(pStartRoom, atPoints[nPoint].nX, atPoints[nPoint].nY, nCollisionPattern, nCollisionMask))
+        if (sub_0000000140A35850(pStartRoom, atPoints[nPoint].wX, atPoints[nPoint].wY, nCollisionPattern, nCollisionMask))
         {
             int nBlocked = nPoint;
             if (!((int(*)(D2PathInfoStrc*, D2PathCoordStrc, D2PathCoordStrc*, int*, int*, int, int))sub_0000000140B7E280)(ptPathInfo, tHere, atPoints, &nPoint, &nPoints, nMaxSteps - nPoint, nDirection))
-                return ((int(*)(D2PathCoordStrc, D2PathCoordStrc*, D2PathCoordStrc*, int, bool))sub_0000000140B7EA10)(tStart, ptPath->atPoints, atPoints, nPoint, bSaved);
+                return ((int(*)(D2PathCoordStrc, D2PathCoordStrc*, D2PathCoordStrc*, int, bool))sub_0000000140B7EA10)(tStart, ptPath->ptPathNodes, atPoints, nPoint, bSaved);
         }
         tHere = atPoints[nPoint];
         ++nPoint;
     }
     if (nPoints == 0)
         return 0;
-    return ((int(*)(D2PathCoordStrc, D2PathCoordStrc*, D2PathCoordStrc*, int, bool))sub_0000000140B7EA10)(tStart, ptPath->atPoints, atPoints, nPoints, bSaved);
+    return ((int(*)(D2PathCoordStrc, D2PathCoordStrc*, D2PathCoordStrc*, int, bool))sub_0000000140B7EA10)(tStart, ptPath->ptPathNodes, atPoints, nPoints, bSaved);
 }
 
 // 0x0000000140B7D6F0

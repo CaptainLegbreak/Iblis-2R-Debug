@@ -52,7 +52,7 @@ struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc;
 struct DrlgRoom;
 struct Game;
@@ -60,7 +60,6 @@ struct GamePrefix;
 struct Level;
 struct Local;
 struct MissileParams;
-struct Object_1409F3E10;
 struct Object_140BF7980;
 struct Object_140CAB2E0;
 struct Object_140E2B430;
@@ -735,7 +734,7 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         SKILLS_ClearMonsterMinionOwnership(hCorpse);
 #line 1653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     DUNGEON_AllocDrlgDelete(UnitGetRoom(hCorpse), UnitGetType(hCorpse), UnitGetIdEx(hCorpse, __FILE__, __LINE__));
-    GameFreeUnit(ptGame, (D2UnitStrc*)hCorpse);
+    GameFreeUnit(ptGame, hCorpse);
     D2SummonStrc tSummon;
     memset(&tSummon, 0, sizeof(tSummon));
     tSummon.nFlags = 1;
@@ -897,7 +896,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             SKILLS_ClearMonsterMinionOwnership(hTarget);
 #line 1972 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
         DUNGEON_AllocDrlgDelete(UnitGetRoom(hTarget), UnitGetType(hTarget), UnitGetIdEx(hTarget, __FILE__, __LINE__));
-        GameFreeUnit(ptGame, (D2UnitStrc*)hTarget);
+        GameFreeUnit(ptGame, hTarget);
     }
     SCMD_SendUnitLifeAndPositionUpdate(UnitGetClient(hUnit), hGolem);
     sub_0000000140E7F4E0(ptGame, hGolem, 0, UnitGetTargetListNo(hUnit));
@@ -947,7 +946,7 @@ int sub_0000000140E2D8F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     sub_0000000140DD9E50(SUNIT_GetGameFromUnit(hItem), hItem);
     UNITS_FreeCollisionPath(hItem);
-    UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)hItem);
+    UNITROOM_RemoveUnitFromRoom(hItem);
     bool added = sub_0000000140C63420(ptGame, hGolem, hItem, nBodyLoc);
 #line 2049 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     BC_ASSERT(added);
@@ -1220,7 +1219,7 @@ int sub_0000000140E2F320(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             sub_0000000140CC45A0(ptGame, hWall, UnitGetIdEx(hFirst, __FILE__, __LINE__), UnitGetType(hFirst), 0, 0);
             AIGENERAL_AllocMinionList(ptGame, hFirst, hWall);
         }
-        UNITS_StoreOwner((D2UnitStrc*)hWall, hUnit);
+        UNITS_StoreOwner(hWall, hUnit);
         unsigned char nDirection = (unsigned char)PATH_GetDirectionBetweenPoints(UnitGetGameX(hWall), UnitGetGameY(hWall), nX, nY);
         D2DynamicPathStrc* hPath = UnitGetPath(hWall);
         PATH_SetDirection(hPath, nDirection);
@@ -1274,7 +1273,7 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
         return 0;
     if (!StatsGetState(hUnit, ptSkill->wAuraTargetState))
         return 0;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraTargetState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraTargetState);
     if (!hStatList)
         return 0;
     D2DamageStrc* ptDamage = ptEventDamage;
@@ -1349,7 +1348,7 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
         return 0;
     if (!StatsGetState(pArg3, pLocal3->wAuraTargetState))
         return 0;
-    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg3, pLocal3->wAuraTargetState);
+    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
     if (!pLocal4)
         return 0;
     int nLocal5 = sub_0000000140914850(pLocal4);
@@ -1370,7 +1369,7 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
 }
 
 // 0x0000000140E30140
-int sub_0000000140E30140(Object_140E30140_1* ptGame, int nArg2, D2UnitStrc* hUnit, void* pArg4, Object_140E30140* ptData, int nArg6)
+int sub_0000000140E30140(Object_140E30140_1* ptGame, int nArg2, UNIT* hUnit, void* pArg4, Object_140E30140* ptData, int nArg6)
 {
 #line 2861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
     BC_ASSERT(hUnit);
@@ -1429,7 +1428,7 @@ int sub_0000000140E30140(Object_140E30140_1* ptGame, int nArg2, D2UnitStrc* hUni
     else
     {
         SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 0);
-        sub_00000001409160B0((UNIT*)hUnit, pLocal3);
+        sub_00000001409160B0(hUnit, pLocal3);
         sub_00000001409147C0(ptGame->gameVersion, pLocal3);
     }
     return 1;
@@ -1556,7 +1555,7 @@ int sub_0000000140E30C70(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
     {
         int nLocal1;
         unsigned char nLocal2;
-        if (!(nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg3), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"), 399), (nLocal2 = pArg1->gameVersion, sub_000000014049F0B0(nLocal2, nLocal1, 2))))
+        if (!(nLocal1 = UnitGetClassEx((UNIT*)(pArg3), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"), 399), (nLocal2 = pArg1->gameVersion, sub_000000014049F0B0(nLocal2, nLocal1, 2))))
             return 0;
         if (MonsterUniqueTestFlag(pArg3, 32))
             return 0;
@@ -1844,7 +1843,7 @@ static void SKILLS_SetSkeletonComponents(D2GameStrc* pArg1, UNIT* pArg2, void* p
     int nLocal3 = 1;
     if (StatsGetState(pArg2, 97))
     {
-        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 97);
+        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState(pArg2, 97);
         if (pLocal4)
         {
             nLocal2 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pLocal4, 350, 0);
@@ -1865,7 +1864,7 @@ static void SKILLS_SetSkeletonMageComponents(UNIT* pArg1, void* pArg2, int nArg3
     int nLocal2 = 1;
     if (StatsGetState(pArg1, 97))
     {
-        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 97);
+        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg1, 97);
         if (pLocal3)
         {
             nLocal1 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), pLocal3, 350, 0);

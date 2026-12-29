@@ -12,7 +12,7 @@
 
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Item_14011C0A0;
 struct Object_14070F310;
 struct Object_1407105C0;
@@ -59,7 +59,7 @@ static int sub_000000014070D630(UNIT* pArg1);
 static void PLRSKILLS_OverlayVariants(UNIT* pArg1, int nArg2);
 void PLRSKILLS_StatePrgOverlayLevel(UNIT* pArg1, int nArg2);
 void sub_000000014070D9C0(UNIT* pArg1, int nArg2);
-void PLRSKILLS_StateAuraEffect(D2UnitStrc* pUnit, int nState);
+void PLRSKILLS_StateAuraEffect(UNIT* pUnit, int nState);
 static int PLRSKILLS_GetThirdsTier(int nArg1, int nArg2);
 static void PLRSKILLS_UpdateStateColor(UNIT* pArg1);
 static void PLRSKILLS_ResetTransform(UNIT* pArg1);
@@ -108,7 +108,7 @@ void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2)
     unsigned char nLocal3 = 1;
     if (StatsGetState(hUnit, nArg2))
     {
-        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
+        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, nArg2);
         if (!(pLocal2->pdwFlags[4] & gdwBitMasks[5]))
             sub_0000000140915380(nLocal1, pLocal4);
         else
@@ -150,7 +150,7 @@ void sub_000000014070CB10(UNIT* hUnit, int nArg2)
         return;
     if (StatsGetState(hUnit, nArg2))
     {
-        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
+        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, nArg2);
         if (pLocal3 && nArg2 == sub_0000000140914A80(pLocal3))
         {
             sub_00000001409160B0(hUnit, pLocal3);
@@ -207,7 +207,7 @@ void* PLRSKILLS_SetStateStat(UNIT* hUnit, TStats* pArg2, int nArg3, int nArg4, i
     }
     if (!pArg2)
     {
-        pArg2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg3);
+        pArg2 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, nArg3);
         if (!pArg2)
         {
             int nLocal3 = UnitGetIdEx(hUnit, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"), 0x612);
@@ -253,7 +253,7 @@ void PLRSKILLS_StartClientState(UNIT* hUnit, int nArg2)
         g_0000000149978310[pLocal2->setfunc](hUnit, nArg2);
     if (pLocal2->cltevent >= 0)
     {
-        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
+        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, nArg2);
         if (!pLocal3)
             return;
         int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 350, 0);
@@ -286,7 +286,7 @@ void sub_000000014070D2E0(UNIT* hUnit, int nArg2)
     if (pLocal2->cltevent >= 0)
     {
         TStats* pLocal3;
-        if (!(pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2)))
+        if (!(pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, nArg2)))
             return;
         sub_000000014063C2A0(hUnit, 1, nArg2);
     }
@@ -418,7 +418,7 @@ void sub_000000014070D9C0(UNIT* pArg1, int nArg2)
 }
 
 // 0x000000014070DBC0
-void PLRSKILLS_StateAuraEffect(D2UnitStrc* pUnit, int nState)
+void PLRSKILLS_StateAuraEffect(UNIT* pUnit, int nState)
 {
     int nLevel;
     TStats* pStatList;
@@ -455,7 +455,7 @@ void PLRSKILLS_StateSkillLevel(UNIT* pArg1, int nArg2)
 {
     if (pArg1 == UnitGetControl(UnitGetControlIndex()))
         return;
-    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nArg2);
     if (!pLocal1)
         return;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -477,7 +477,7 @@ void PLRSKILLS_StateSkillLevel(UNIT* pArg1, int nArg2)
 }
 
 // 0x000000014070DE90
-void PLRSKILLS_StateStoreOwner(D2UnitStrc* pArg1, int nArg2)
+void PLRSKILLS_StateStoreOwner(UNIT* pArg1, int nArg2)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, nArg2);
     if (!pLocal1)
@@ -493,7 +493,7 @@ void PLRSKILLS_StateStoreOwner(D2UnitStrc* pArg1, int nArg2)
 // 0x000000014070DF30
 void PLRSKILLS_StateClearOwner(void* pArg1, int nArg2)
 {
-    UNITS_StoreOwner((D2UnitStrc*)pArg1, nullptr);
+    UNITS_StoreOwner((UNIT*)pArg1, nullptr);
 }
 
 // 0x000000014070DF60
@@ -503,7 +503,7 @@ void PLRSKILLS_ApplyStateMonster(UNIT* hUnit, int nArg2)
     BC_ASSERT(UnitGetType(hUnit) == UNIT_MONSTER);
     if (UnitGetType(hUnit) != 1)
         return;
-    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nArg2);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, nArg2);
     if (!pLocal1)
         return;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
@@ -580,7 +580,7 @@ void PLRSKILLS_StateTieredOverlays(UNIT* pArg1, int nArg2)
     D2StatesTxt* pLocal2 = (D2StatesTxt*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nArg2);
     if (!pLocal3)
         return;
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 132, 0);
@@ -645,7 +645,7 @@ void PLRSKILLS_StateTieredOverlayPairs(UNIT* pArg1, int nArg2)
     D2StatesTxt* pLocal2 = (D2StatesTxt*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nArg2);
     if (!pLocal3)
         return;
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 132, 0);
@@ -694,7 +694,7 @@ void PLRSKILLS_StateTieredOverlayPairs(UNIT* pArg1, int nArg2)
 }
 
 // 0x000000014070ECA0
-void PLRSKILLS_StatePlaySkillSound(D2UnitStrc* pArg1, int nArg2)
+void PLRSKILLS_StatePlaySkillSound(UNIT* pArg1, int nArg2)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, nArg2);
     if (!pLocal1)
@@ -709,7 +709,7 @@ void PLRSKILLS_StatePlaySkillSound(D2UnitStrc* pArg1, int nArg2)
 }
 
 // 0x000000014070ED50
-void PLRSKILLS_StateStopSkillSound(D2UnitStrc* pArg1, int nArg2)
+void PLRSKILLS_StateStopSkillSound(UNIT* pArg1, int nArg2)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, nArg2);
     if (!pLocal1)
@@ -884,7 +884,7 @@ void PLRSKILLS_StateOverlaySpread(UNIT* pArg1, int nArg2)
     D2StatesTxt* pLocal2 = (D2StatesTxt*)((void*)sub_000000014070C680(nLocal1, nArg2));
     if (!pLocal2)
         return;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg2);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nArg2);
     if (!pLocal3)
         return;
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 169, 0);

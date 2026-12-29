@@ -40,7 +40,7 @@ struct D2NpcRecordStrc;
 struct D2StatEx;
 struct D2StatListExStrc;
 struct D2UnitLevelSettingsStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct IAllocator;
 struct IAllocator_415AEB00;
@@ -54,8 +54,6 @@ struct Object_14090DB00;
 struct Object_14091D3F0;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
-struct Object_1409E9F30;
-struct UNIT;
 struct Object_1409F84E0;
 struct Object_140A3EBC0;
 struct Object_140A6A060;
@@ -149,7 +147,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
 void SUNIT_InitSeed(UNIT* pArg1, D2SeedStrc* pArg2);   // 0x0000000140C98D00
 void SUNIT_InitItemSeeds(UNIT* pArg1, D2SeedStrc* pArg2);   // 0x0000000140C98DE0
 void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStrc* pArg5, UNIT* pArg6, unsigned short nArg7, int nArg8, int nArg9, void* pArg10);   // 0x0000000140C98E50
-void GameFreeUnit(D2GameStrc* ptGame, D2UnitStrc* pArg2);   // 0x0000000140C98F80
+void GameFreeUnit(D2GameStrc* ptGame, UNIT* pArg2);   // 0x0000000140C98F80
 void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pArg3);   // 0x0000000140C992A0
 void UnitSetClient(UNIT* hUnit, void* pArg2);   // 0x0000000140C99860
 SCLIENT* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
@@ -286,7 +284,7 @@ void* sub_0000000140D86140(Object_140D83140* pArg1);   // 0x0000000140D86140
 void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient);   // 0x0000000140DED050
 void UnitSendRemoveToClient(void* pArg1, void* pArg2);   // 0x0000000140DEDBA0
 void sub_0000000140DEDC30(UNIT* pArg1, SCLIENT* pArg2);   // 0x0000000140DEDC30
-void D2GAME_STATES_SendStates(D2UnitStrc* pUnit, SCLIENT* pClient, int bPlayer);   // 0x0000000140DEDCD0
+void D2GAME_STATES_SendStates(UNIT* pUnit, SCLIENT* pClient, int bPlayer);   // 0x0000000140DEDCD0
 void SUNITMSG_SendOverlay(UNIT* pArg1, void* pArg2);   // 0x0000000140DEDD20
 void SUNITMSG_SendHoverText(UNIT* pArg1, SCLIENT* pArg2);   // 0x0000000140DEDE30
 void SUNITMSG_QueueItemSkillOnUnit(void* pArg1, unsigned int nArg2, int nArg3, int nArg4, int nArg5, unsigned char nArg6);   // 0x0000000140DEE000
@@ -517,7 +515,7 @@ void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 void PATH_GetTargetTypeAndGUID(void*, Object_1409E91D0_1*, Object_1409E91D0_2*);   // 0x00000001409E91D0
 void* PATH_GetTargetUnit(D2DynamicPathStrc*);   // 0x00000001409E9240
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
-int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
+int sub_00000001409E9F30(D2DynamicPathStrc*);   // 0x00000001409E9F30
 void PATH_SetUnitCollisionPattern(UNIT*, int);   // 0x00000001409E9FC0
 void PATH_AddCollisionFootprintForUnit(UNIT*);   // 0x00000001409EA330
 int PATH_RemoveCollisionFootprintForUnit(UNIT*, int);   // 0x00000001409EA510
@@ -536,7 +534,7 @@ void UNITS_SetDrlgAct(UNIT*, unsigned char, D2DrlgActStrc*);   // 0x00000001409F
 void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
-void UnitSetPath(D2UnitStrc*, D2DynamicPathStrc*);   // 0x00000001409F4280
+void UnitSetPath(UNIT*, D2DynamicPathStrc*);   // 0x00000001409F4280
 void sub_00000001409F4550(UNIT*, int);   // 0x00000001409F4550
 void sub_00000001409F45B0(UNIT*, int);   // 0x00000001409F45B0
 void sub_00000001409F4640(UNIT*, int);   // 0x00000001409F4640
@@ -699,8 +697,8 @@ int MonsterGetBossHcIdx(UNIT*);   // 0x0000000140A80850
 unsigned short sub_0000000140A808D0(UNIT*);   // 0x0000000140A808D0
 int sub_0000000140A81540(void*, void*);   // 0x0000000140A81540
 int sub_0000000140A81570(UNIT*, ROOM*, int);   // 0x0000000140A81570
-void UNITROOM_RemoveUnitFromRoom(D2UnitStrc*);   // 0x0000000140A81840
-void sub_0000000140A81CA0(D2UnitStrc*);   // 0x0000000140A81CA0
+void UNITROOM_RemoveUnitFromRoom(UNIT*);   // 0x0000000140A81840
+void sub_0000000140A81CA0(UNIT*);   // 0x0000000140A81CA0
 void sub_0000000140A81DE0(UNIT*);   // 0x0000000140A81DE0
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 void* sub_0000000140A828D0(unsigned char, unsigned int);   // 0x0000000140A828D0

@@ -32,7 +32,7 @@ struct D2UModPickStrc;
 struct D2UModWeightStrc;
 struct D2UModWeightsStrc;
 struct D2UModWeightsStrc_inAB7C0;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_140CBB9F0;
 struct Object_140CAE2A0;
 struct Game;
@@ -43,7 +43,6 @@ struct Local;
 struct MissileParams;
 struct MonsterData;
 struct Object_1409D5AE0;
-struct Object_1409E9060;
 struct Object_140A04F50;
 struct D2CoordStrc;
 struct Object_140A3EBC0;
@@ -3337,8 +3336,8 @@ void MONSTERUNIQUE_CreateMultishotMissiles(D2GameStrc* pArg1, UNIT* pArg2, int n
     int nLocal7;
     if (!pLocal5)
     {
-        nLocal6 = sub_00000001409E9060((D2DynamicPathStrc*)((Object_1409E9060*)pLocal4));
-        nLocal7 = sub_00000001409E9090((D2DynamicPathStrc*)((Object_1409E9060*)pLocal4));
+        nLocal6 = sub_00000001409E9060((D2DynamicPathStrc*)(pLocal4));
+        nLocal7 = sub_00000001409E9090((D2DynamicPathStrc*)(pLocal4));
     }
     else
     {
@@ -3720,18 +3719,18 @@ static void sub_0000000140CB4600(void* pArg1, int nArg2)
 }
 
 // 0x0000000140CB46B0
-void* sub_0000000140CB46B0(D2UnitStrc* pArg1)
+void* sub_0000000140CB46B0(UNIT* pArg1)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 189);
     if (!pLocal1)
     {
-        int nLocal2 = UnitGetIdEx((UNIT*)pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp", 0x11A7);
-        int nLocal3 = UnitGetType((UNIT*)pArg1);
+        int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp", 0x11A7);
+        int nLocal3 = UnitGetType(pArg1);
         pLocal1 = (TStats*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
         if (pLocal1)
         {
             sub_0000000140914A40(pLocal1, 189);
-            sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal1, 1);
+            sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal1, 1);
         }
     }
     return pLocal1;
@@ -3742,7 +3741,7 @@ static void sub_0000000140CB4760(UNIT* pArg1, int nArg2)
 {
     if (nArg2 != 0)
     {
-        void* pLocal1 = sub_0000000140CB46B0((D2UnitStrc*)pArg1);
+        void* pLocal1 = sub_0000000140CB46B0(pArg1);
         if (pLocal1)
             StatListSetStat(UnitGetGameVersion((UNIT const*)pArg1), pLocal1, 367, nArg2, 0);
     }

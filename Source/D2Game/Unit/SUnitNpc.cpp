@@ -38,7 +38,7 @@ struct D2PetInfoStrc;
 struct D2SameKindStrc;
 struct D2SearchStrc;
 struct D2SystemMessageStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_140347880;
 struct Object_1404C8340;
 struct Object_1404CE200;
@@ -1797,7 +1797,7 @@ bool sub_0000000140DF90D0(UNIT* pArg1)
         short nLocal7 = *pLocal5;
         if (StatsGetState(pArg1, nLocal7))
         {
-            pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg1), nLocal7);
+            pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)(pArg1), nLocal7);
             if (pLocal1)
             {
                 sub_00000001409160B0_Forward(pArg1, pLocal1);
@@ -2513,7 +2513,7 @@ void sub_0000000140DFB6D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         int nLocal2 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 941);
         ROOM* pLocal3 = UnitGetRoom(pLocal1);
         DUNGEON_AllocDrlgDelete(pLocal3, 1, nLocal2);
-        GameFreeUnit(pArg1, (D2UnitStrc*)pLocal1);
+        GameFreeUnit(pArg1, pLocal1);
     }
     UNITS_ChangeAnimMode(pArg3, 1);
     STATLIST_SetUnitStat(pArg3, 6, StatsGetCurrentMaxHP(pArg3), 0);

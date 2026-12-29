@@ -11,7 +11,6 @@
 struct D2DynamicPathStrc;
 struct IAllocator;
 struct Interface_140B1A4F0;
-struct Object_1409E8A10;
 struct Object_140B19D50;
 struct Object_140B19D50_1;
 struct Object_140B19D50_2;
@@ -47,7 +46,7 @@ void sub_0000000140B19D50(void* pArg1, void* pArg2, int nArg3, int nArg4, void* 
     PATH_SetType((D2DynamicPathStrc*)pLocal1, 16);
     PATH_CalculatePath(pLocal1, pArg2, 0, 1);
     Object_140B19D50* pLocal3;
-    int nLocal2 = PATH_GetPathPoints((Object_1409E8A10*)pLocal1, (void**)(&pLocal3));
+    int nLocal2 = PATH_GetPathPoints((D2DynamicPathStrc*)pLocal1, (void**)(&pLocal3));
     if (!nLocal2 || nLocal2 == 1)
     {
         return;

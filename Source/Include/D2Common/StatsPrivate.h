@@ -20,7 +20,7 @@ struct D2StatEntryStrc;
 struct D2StatListExStrc;
 struct TStats;
 struct D2StatStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_140921520;
 struct Object_140914E60;
 struct Object_1409156D0_2;
@@ -95,7 +95,7 @@ void sub_0000000140910DA0(void* hUnit, int nArg2, void* pArg3, void* pArg4);   /
 void sub_0000000140911060(UNIT* hUnit);   // 0x0000000140911060
 void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3);   // 0x0000000140911120
 void sub_00000001409116E0(unsigned char nArg1, TStats* pArg2);   // 0x00000001409116E0
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* hUnit, int nArg2);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT* hUnit, int nArg2);   // 0x0000000140911C30
 void* sub_0000000140911CF0(UNIT* unit, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140911CF0
 void* sub_0000000140911E50(void* pArg1, UNIT* unit, int nArg3);   // 0x0000000140911E50
 int sub_0000000140911FB0(UNIT* unit, int nArg2);   // 0x0000000140911FB0
@@ -163,7 +163,7 @@ int StatsGetStatsInList(void* pArg1, Object_1409156D0_2* ptBuf, int nArg3);   //
 void sub_0000000140915840(unsigned char nArg1, void* hSumList, TStats* hAddList);   // 0x0000000140915840
 void sub_0000000140915950(TStats* pArg1, void* pArg2);   // 0x0000000140915950
 void sub_0000000140915990(TStats* pArg1, void* pArg2);   // 0x0000000140915990
-int sub_00000001409159D0(D2UnitStrc* pArg1, int nArg2, int nArg3);   // 0x00000001409159D0
+int sub_00000001409159D0(UNIT* pArg1, int nArg2, int nArg3);   // 0x00000001409159D0
 void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140915AD0
 void* sub_0000000140915D10(void* pArg1);   // 0x0000000140915D10
 int sub_0000000140915D60(sub_0000000140915D60_Owner* pOwner, int nStatId);   // 0x0000000140915D60

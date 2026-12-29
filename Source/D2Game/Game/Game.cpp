@@ -39,7 +39,7 @@ struct D2RealmStrc;
 struct D2TelemetryEntryStrc;
 struct D2TelemetryPromiseStrc;
 struct D2TelemetryQueueStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_140BA5570;
 struct Element_140BA5750;
 struct IAllocator_415AEB00;
@@ -914,7 +914,6 @@ extern char g_0000000145D04F28[];   // 0x0000000145D04F28
 extern char g_0000000145D04F50[];   // 0x0000000145D04F50
 extern char g_0000000145D01E8F[];   // 0x0000000145D01E8F
 
-struct UNIT;
 struct D2QueuedMsgBuffer
 {
     void* p00;                              // 0x00
@@ -2112,7 +2111,7 @@ bool sub_0000000140B996A0(D2GameStrc* pArg1)
 void sub_0000000140B996F0(void* pArg1, void* pArg2)
 {
     GameIterateClients((D2GameStrc*)pArg2, (Fn_140B99210_1)((void(*)(void*,void*))sub_0000000140B9CDF0), pArg1, 0);
-    GameFreeUnit((D2GameStrc*)pArg2, (D2UnitStrc*)pArg1);
+    GameFreeUnit((D2GameStrc*)pArg2, (UNIT*)pArg1);
 }
 
 // 0x0000000140B99740

@@ -28,7 +28,7 @@ struct Object_14090B890;
 struct Object_14090B9F0;
 struct Object_14090D790;
 struct Object_1409E8980;
-struct Object_1409E8A10;
+struct D2DynamicPathStrc;
 struct Object_143EAE470;
 
 
@@ -147,7 +147,7 @@ void sub_00000001403F33F0(void* pArg1, unsigned char nArg2)
 {
     void* pLocal1 = UnitGetPath((UNIT*)pArg1);
     Object_1403F33F0* pLocal3;
-    int nLocal2 = PATH_GetPathPoints((Object_1409E8A10*)pLocal1, (void**)(&pLocal3));
+    int nLocal2 = PATH_GetPathPoints((D2DynamicPathStrc*)pLocal1, (void**)(&pLocal3));
     int nLocal4 = PATH_GetCurrentPointIndex((Object_1409E8980*)pLocal1);
     int nLocal5 = UNITS_GetClientCoordX((UNIT const*)pArg1);
     int nLocal6 = UNITS_GetClientCoordY((UNIT const*)pArg1);

@@ -16,7 +16,7 @@
 struct Buffer;
 struct D2ElementVector_14041C860;
 struct D2StatStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct HashState_140B51830;
 struct ImVec2;
 struct Object_140336000;
@@ -1485,7 +1485,7 @@ static void sub_00000001405D18D0(unsigned char nArg1)
     {
         if (StatsGetState((UNIT*)pLocal1, 121))
         {
-            void* pLocal2 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pLocal1), 121);
+            void* pLocal2 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pLocal1), 121);
             int nLocal3 = sub_0000000140914A00((TStats*)pLocal2);
             *(unsigned char*)g_0000000149969928 = 0;
             g_0000000149969930 = nLocal3;
@@ -1493,7 +1493,7 @@ static void sub_00000001405D18D0(unsigned char nArg1)
         Object_1405D18D0_2 tLocal12;
         if (StatsGetState((UNIT*)pLocal1, 185))
         {
-            void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pLocal1), 185);
+            void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pLocal1), 185);
             Object_1405D18D0 tLocal6;
             int nLocal5 = StatsGetStatsInList(pLocal4, &tLocal6, 511);
             int nLocal7 = 0;
@@ -1528,14 +1528,14 @@ static void sub_00000001405D18D0(unsigned char nArg1)
             Object_1405D18D0_4* pLocal18 = (Object_1405D18D0_4*)pLocal17->pGame;
             if (StatsGetState(pLocal17, 121))
             {
-                void* pLocal19 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pLocal17), 121);
+                void* pLocal19 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pLocal17), 121);
                 int nLocal20 = sub_0000000140914A00((TStats*)pLocal19) - pLocal18->n170;
                 *(unsigned char*)g_0000000149969928 = 0;
                 g_0000000149969934 = nLocal20;
             }
             if (StatsGetState(pLocal17, 185))
             {
-                void* pLocal21 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pLocal17), 185);
+                void* pLocal21 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pLocal17), 185);
                 Object_1405D18D0_5 tLocal23;
                 int nLocal22 = StatsGetStatsInList(pLocal21, &tLocal23, 511);
                 int nLocal24 = 0;

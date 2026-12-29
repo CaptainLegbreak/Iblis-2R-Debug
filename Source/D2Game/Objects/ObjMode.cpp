@@ -31,7 +31,7 @@ struct D2SearchStrc;
 struct D2ShrineFunctionStrc;
 struct D2ShrineTextStrc;
 struct D2TreasureClassStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct MissileParams;
 struct D2CoordStrc;
@@ -2061,12 +2061,12 @@ int sub_0000000140E85C60(Object_140E85C60_1* pObjectParam)
     {
         ROOM* pLocal23 = UnitGetRoom(pObjectParam->p08);
         DUNGEON_AllocDrlgDelete(pLocal23, 2, UnitGetIdEx(pObjectParam->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xBD2));
-        GameFreeUnit((D2GameStrc*)pObjectParam->p00, (D2UnitStrc*)pObjectParam->p08);
+        GameFreeUnit((D2GameStrc*)pObjectParam->p00, (UNIT*)pObjectParam->p08);
         DUNGEON_ToggleHasPortalFlag(pLocal23, 1);
         sub_0000000140E0B940(pObjectParam->p00, other);
         pLocal23 = UnitGetRoom(other);
         DUNGEON_AllocDrlgDelete(pLocal23, 2, UnitGetIdEx(other, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xBD9));
-        GameFreeUnit((D2GameStrc*)pObjectParam->p00, (D2UnitStrc*)other);
+        GameFreeUnit((D2GameStrc*)pObjectParam->p00, other);
         DUNGEON_ToggleHasPortalFlag(pLocal23, 1);
     }
     TStats* pLocal24 = (TStats*)sub_0000000140914660(2, pObjectParam->p00->nFrame + 75, 0, UnitGetIdEx(pObjectParam->hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xBDF));

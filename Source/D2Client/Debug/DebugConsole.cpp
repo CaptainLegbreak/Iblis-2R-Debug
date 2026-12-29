@@ -925,7 +925,7 @@ struct sub_00000001403C03E0_Pair
 extern char g_0000000149D30580[];   // 0x0000000149D30580
 extern char g_0000000145BD9110[];   // 0x0000000145BD9110
 extern void* g_0000000149D30570;   // 0x0000000149D30570
-extern Object_1409E8B60* g_0000000149D32DA8;   // 0x0000000149D32DA8
+extern D2DynamicPathStrc* g_0000000149D32DA8;   // 0x0000000149D32DA8
 // iblis: differs the same type under the one name it has in these files
 extern void* g_0000000149D32DB0;   // 0x0000000149D32DB0
 extern char g_0000000145BD8603[];   // 0x0000000145BD8603

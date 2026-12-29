@@ -12,7 +12,7 @@
 
 
 struct D2DynamicPathStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct DynamicPath;
 struct Object_1407210D0;
 struct Object_14089DE10_1;
@@ -376,7 +376,7 @@ int sub_000000014089E9B0(void* pArg1, int nArg2, int nArg3)
         nLocal5 = ptSkill->prgsound;
         goto L_89ED21;
     }
-    pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
+    pLocal7 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, ptSkill->wAuraState);
     if (!pLocal7)
     {
         nLocal4 = ptSkill->prgoverlay;
@@ -428,7 +428,7 @@ int sub_000000014089ED90(void* pArg1, int nArg2, int nArg3)
         nLocal4 = ptSkill->prgsound;
         goto L_89F0DA;
     }
-    pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
+    pLocal5 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, ptSkill->wAuraState);
     if (!pLocal5)
     {
         nLocal3 = ptSkill->prgoverlay;
@@ -501,7 +501,7 @@ int sub_000000014089F2E0(UNIT* pArg1, int nArg2)
     BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
         return ((short*)&ptSkill->cltmissilea)[0];
-    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, ptSkill->wAuraState);
     if (!pLocal1)
         return ((short*)&ptSkill->cltmissilea)[0];
     int nLocal2 = STATLIST_GetStatValue(ver, pLocal1, ((short*)&ptSkill->wAuraStat)[0], 0);
@@ -526,7 +526,7 @@ int sub_000000014089F5B0(UNIT* pArg1, int nArg2, int nArg3)
     BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
-    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, ptSkill->wAuraState);
     if (!pLocal1)
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
     int nLocal2 = STATLIST_GetStatValue(ver, pLocal1, ((short*)&ptSkill->wAuraStat)[0], 0);
@@ -548,7 +548,7 @@ int sub_000000014089F970(UNIT* pArg1, int nArg2, int nArg3)
         if (pLocal2->prgsound > 0)
             SOUNDINST_PlaySound(pLocal2->prgsound, nullptr, 0, 0, 0);
     }
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 12);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, 12);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp", 314);

@@ -76,7 +76,7 @@ struct Object_140C69BC0_1;
 struct Object_140C6B580_1;
 struct Object_140C6B930;
 struct Object_140C680E0;
-struct Object_140C6BB50;
+struct UNIT;
 struct Object_140C6D160;
 struct Object_140C6D160_1;
 struct Object_140C71920;
@@ -155,7 +155,7 @@ void* sub_0000000140C6B580(Object_140C6B580_1* pArg1, D2ItemSpotStrc* pArg2);   
 bool sub_0000000140C6B6F0(Object_140C67940* pArg1, int nArg2, unsigned int nArg3);   // 0x0000000140C6B6F0
 bool sub_0000000140C6B930(Object_140C6B930* pArg1, Object_140C680E0* pArg2, unsigned char nArg3);   // 0x0000000140C6B930
 void* AdvancedStashGetItem(UNIT* proxy, int nArg2);   // 0x0000000140C6BA90
-bool sub_0000000140C6BB50(Object_140C6BB50* pArg1);   // 0x0000000140C6BB50
+bool sub_0000000140C6BB50(UNIT* pArg1);   // 0x0000000140C6BB50
 bool sub_0000000140C6BB80(void* pArg1, int nArg2);   // 0x0000000140C6BB80
 void* sub_0000000140C6BBC0(void* pArg1, unsigned char nArg2);   // 0x0000000140C6BBC0
 int sub_0000000140C6BC20(void* pArg1, int nArg2, unsigned char nArg3);   // 0x0000000140C6BC20

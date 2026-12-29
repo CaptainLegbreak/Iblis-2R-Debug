@@ -28,7 +28,6 @@ struct D2LongStatStrc;
 struct D2MiddleStatStrc;
 struct D2MonsterPacketStrc;
 struct D2MonsterTargetPacketStrc;
-struct D2PathStrc;
 struct D2PlayerInfoStrc;
 struct D2SCmdItemCtx;
 struct D2ShortStatStrc;
@@ -43,8 +42,6 @@ struct Interface_140C7D790;
 struct Object_140485AA0;
 struct Object_1409156D0_2;
 struct Object_1409D5AE0;
-struct Object_1409E8A10;
-struct Object_1409E96E0;
 struct Object_140A04F50;
 struct Object_140C75110;
 struct Object_140C75210;
@@ -1915,11 +1912,11 @@ void D2GAME_PACKETS_SendPacket0x68(SCLIENT* ptClient, unsigned char nCmd, int nU
     tPacket.n0A = n0A;
     tPacket.nTargetId = nTargetId;
     UNIT* hUnit = SUNIT_GetServerUnit(ClientGetGame(ptClient), 1, nUnitId);
-    D2PathStrc* hPath = ((D2PathStrc*)UnitGetPath(hUnit));
+    D2DynamicPathStrc* hPath = ((D2DynamicPathStrc*)UnitGetPath(hUnit));
     tPacket.nX = (unsigned short)UnitGetGameX(hUnit);
     tPacket.nY = (unsigned short)UnitGetGameY(hUnit);
     tPacket.n0F = n0F;
-    tPacket.nPathType = ((unsigned char(*)(D2PathStrc*))PATH_GetType)(hPath);
+    tPacket.nPathType = ((unsigned char(*)(D2DynamicPathStrc*))PATH_GetType)(hPath);
     switch (tPacket.nPathType)
     {
     case 8:
@@ -1935,11 +1932,11 @@ void D2GAME_PACKETS_SendPacket0x68(SCLIENT* ptClient, unsigned char nCmd, int nU
     BC_ASSERT(nVel >= (-32768) && nVel < 32767);
     nVel = D2_MIN(D2_MAX(nVel, -32768), 32767);
     tPacket.nVelocity = (short)nVel;
-    tPacket.nDistance = ((unsigned char(*)(D2PathStrc*))PATH_GetMaxDistance)(hPath);
+    tPacket.nDistance = ((unsigned char(*)(D2DynamicPathStrc*))PATH_GetMaxDistance)(hPath);
     unsigned char nSize = 0;
     const bool bLimit = true;
     tPacket.nPathBytes = sub_0000000140AD1FE0(hPath, 23, &nSize, tPacket.abPath, bLimit);
-    tPacket.b1 = ((bool(*)(D2PathStrc*))sub_00000001409EB290)(hPath);
+    tPacket.b1 = ((bool(*)(D2DynamicPathStrc*))sub_00000001409EB290)(hPath);
     ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
 }
 
@@ -1957,10 +1954,10 @@ void D2GAME_PACKETS_SendPacket0x67(SCLIENT* ptClient, unsigned char nCmd, int nU
     BC_ASSERT(hUnit);
     if (!hUnit)
         return;
-    D2PathStrc* hPath = ((D2PathStrc*)UnitGetPath(hUnit));
+    D2DynamicPathStrc* hPath = ((D2DynamicPathStrc*)UnitGetPath(hUnit));
     tPacket.n0E = n0E;
     tPacket.n0F = n0F;
-    tPacket.nPathType = ((unsigned char(*)(D2PathStrc*))PATH_GetType)(hPath);
+    tPacket.nPathType = ((unsigned char(*)(D2DynamicPathStrc*))PATH_GetType)(hPath);
     switch (tPacket.nPathType)
     {
     case 5:
@@ -1980,11 +1977,11 @@ void D2GAME_PACKETS_SendPacket0x67(SCLIENT* ptClient, unsigned char nCmd, int nU
     BC_ASSERT(nVel >= (-32768) && nVel < 32767);
     nVel = D2_MIN(D2_MAX(nVel, -32768), 32767);
     tPacket.nVelocity = (short)nVel;
-    tPacket.nDistance = ((unsigned char(*)(D2PathStrc*))PATH_GetMaxDistance)(hPath);
+    tPacket.nDistance = ((unsigned char(*)(D2DynamicPathStrc*))PATH_GetMaxDistance)(hPath);
     unsigned char nSize = 0;
     const bool bLimit = true;
     tPacket.nPathBytes = sub_0000000140AD1FE0(hPath, 22, &nSize, tPacket.abPath, bLimit);
-    tPacket.b1 = ((bool(*)(D2PathStrc*))sub_00000001409EB290)(hPath);
+    tPacket.b1 = ((bool(*)(D2DynamicPathStrc*))sub_00000001409EB290)(hPath);
     ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
 }
 
@@ -2009,7 +2006,7 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     tLocal1.n08 = (unsigned short)UnitGetGameY((UNIT*)hUnit);
     tLocal1.n0F = nArg7;
     tLocal1.n10 = nArg9;
-    tLocal1.n11 = (unsigned char)((bool(*)(Object_1409E96E0*))PATH_GetType)((Object_1409E96E0*)pLocal3);
+    tLocal1.n11 = (unsigned char)((bool(*)(D2DynamicPathStrc*))PATH_GetType)((D2DynamicPathStrc*)pLocal3);
     if (tLocal1.n11 == 8)
     {
         tLocal1.n11 = 11;
@@ -2022,7 +2019,7 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     tLocal1.n14 = nArg8;
     unsigned char nLocal5 = 0;
     unsigned char nLocal6 = 1;
-    tLocal1.n15 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)pLocal3), 23, &nLocal5, &tLocal1.n17, (bool)1);
+    tLocal1.n15 = sub_0000000140AD1FE0((D2DynamicPathStrc*)((D2DynamicPathStrc*)pLocal3), 23, &nLocal5, &tLocal1.n17, (bool)1);
     tLocal1.n16 = (unsigned char)((bool(*)(void*))sub_00000001409EB290)(pLocal3);
     D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)nLocal5);
 }
@@ -2041,10 +2038,10 @@ void D2GAME_PACKETS_SendPacket0x67Ex(SCLIENT* ptClient, unsigned char nCmd, int 
     BC_ASSERT(hUnit);
     if (!hUnit)
         return;
-    D2PathStrc* hPath = ((D2PathStrc*)UnitGetPath(hUnit));
+    D2DynamicPathStrc* hPath = ((D2DynamicPathStrc*)UnitGetPath(hUnit));
     tPacket.n0E = n0E;
     tPacket.n0F = n0F;
-    tPacket.nPathType = ((unsigned char(*)(D2PathStrc*))PATH_GetType)(hPath);
+    tPacket.nPathType = ((unsigned char(*)(D2DynamicPathStrc*))PATH_GetType)(hPath);
     switch (tPacket.nPathType)
     {
     case 5:
@@ -2068,7 +2065,7 @@ void D2GAME_PACKETS_SendPacket0x67Ex(SCLIENT* ptClient, unsigned char nCmd, int 
     unsigned char nSize = 0;
     const bool bLimit = true;
     tPacket.nPathBytes = sub_0000000140AD1FE0(hPath, 22, &nSize, tPacket.abPath, bLimit);
-    tPacket.b1 = ((bool(*)(D2PathStrc*))sub_00000001409EB290)(hPath);
+    tPacket.b1 = ((bool(*)(D2DynamicPathStrc*))sub_00000001409EB290)(hPath);
     ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
 }
 
@@ -2211,7 +2208,7 @@ void sub_0000000140C767F0(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
     tLocal3.n13 = nArg9;
     unsigned char nLocal4 = 0;
     unsigned char nLocal5 = 1;
-    tLocal3.n15 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)pLocal2), 23, &nLocal4, &tLocal3.n17, (bool)1);
+    tLocal3.n15 = sub_0000000140AD1FE0((D2DynamicPathStrc*)((D2DynamicPathStrc*)pLocal2), 23, &nLocal4, &tLocal3.n17, (bool)1);
     tLocal3.n16 = (unsigned char)((bool(*)(void*))sub_00000001409EB290)(pLocal2);
     D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal3), (unsigned long long)(unsigned int)nLocal4);
 }
@@ -2244,7 +2241,7 @@ void sub_0000000140C76980(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
         tLocal4.n20 = nArg8;
         unsigned char nLocal5 = 0;
         unsigned char nLocal6 = 1;
-        tLocal4.n24 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)tLocal4.p00), 22, &nLocal5, &tLocal4.n26, (bool)1);
+        tLocal4.n24 = sub_0000000140AD1FE0((D2DynamicPathStrc*)((D2DynamicPathStrc*)tLocal4.p00), 22, &nLocal5, &tLocal4.n26, (bool)1);
         tLocal4.n25 = (unsigned char)((bool(*)(void*))sub_00000001409EB290)(tLocal4.p00);
         D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal4.n10), (unsigned long long)(unsigned int)nLocal5);
         return;
@@ -3117,7 +3114,7 @@ void sub_0000000140C79900(void* pArg1, unsigned char nArg2, void* pArg3)
     memset(&tLocal1.n10, 0, 206);
     tLocal1.n10 = nArg2;
     tLocal1.n00 = 0;
-    tLocal1.n15 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)pArg3), 6, (unsigned char*)(&tLocal1), &tLocal1.n16, 0);
+    tLocal1.n15 = sub_0000000140AD1FE0((D2DynamicPathStrc*)((D2DynamicPathStrc*)pArg3), 6, (unsigned char*)(&tLocal1), &tLocal1.n16, 0);
     tLocal1.n11 = (unsigned short)sub_00000001409E8C20(pArg3);
     tLocal1.n13 = (unsigned short)sub_00000001409E8C70(pArg3);
     D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1.n10), 206);

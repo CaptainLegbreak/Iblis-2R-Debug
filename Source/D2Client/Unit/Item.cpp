@@ -14,7 +14,7 @@
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_140356B90;
 struct Object_14064AAF0_2;
 struct Object_14064AFF0_3;
@@ -37,15 +37,6 @@ struct sub_0000000140355A80_Arg;
 struct sub_000000014035B680_Value;
 
 
-struct D2UnitStrc
-{
-    char _unk0x00[0x10];
-    void* pData;                            // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x50];
-    unsigned char n90;                      // 0x90
-};
 struct Object_140356B90
 {
     char _unk0x00[0x120];
@@ -206,7 +197,7 @@ void ITEM_SetItemMode(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5,
     if ((pArg1->dwAnimMode == 5 || pArg1->dwAnimMode == 3) && nArg5 != 5 && nArg5 != 3)
         UNITS_FreeCollisionPath(pArg1);
     pArg1->dwAnimMode = nArg5;
-    sub_0000000140A81CA0((D2UnitStrc*)pArg1);
+    sub_0000000140A81CA0((UNIT*)pArg1);
     switch ((unsigned int)pArg1->dwAnimMode)
     {
     case 5:
@@ -252,7 +243,7 @@ void ITEM_SetItemMode(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5,
 }
 
 // 0x000000014064A530
-void ITEM_ReleaseItemUnit(D2UnitStrc* pArg1)
+void ITEM_ReleaseItemUnit(UNIT* pArg1)
 {
     sub_000000014053A070(pArg1);
     if (ITEMS_CheckIfSocketable((UNIT*)pArg1))
@@ -2034,7 +2025,7 @@ void ITEM_ClearUninterruptableState(UNIT* pArg1)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"hItem", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC9D), 0));
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 54);
+    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, 54);
     if (pLocal2)
     {
         SKILLS_GetPassiveState(pArg1, 54, 0);
@@ -2045,7 +2036,7 @@ void ITEM_ClearUninterruptableState(UNIT* pArg1)
 }
 
 // 0x0000000140650900
-void sub_0000000140650900(D2UnitStrc* pArg1)
+void sub_0000000140650900(UNIT* pArg1)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 54);
     if (!pLocal1)

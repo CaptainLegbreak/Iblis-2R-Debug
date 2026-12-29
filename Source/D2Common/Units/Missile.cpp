@@ -10,6 +10,7 @@
 #include "D2Common/UnitsPrivate.h"
 #include "D2R/TableRows.h"
 #include "D2Common/Types.h"
+#include "D2R/Path.h"
 
 
 struct Coords;
@@ -17,9 +18,7 @@ struct D2DynamicPathStrc;
 struct D2SkillStrc;
 struct TStats;
 struct Object_140391BE0;
-struct Object_1409E8A10;
-struct Object_1409F3E10;
-struct Object_1409F4B40;
+struct UNIT;
 struct Object_140A00A00_1;
 struct Object_140AEFDC0;
 struct Object_140AEFE90;
@@ -38,7 +37,6 @@ struct Object_140AF0A60;
 struct Object_140AF0BC0;
 struct Object_140AF0D70;
 struct Object_140AF0F10;
-struct Object_140AF10C0;
 struct Object_140AF10C0_1;
 struct Object_140AF11E0;
 struct Object_140AF12B0;
@@ -137,23 +135,6 @@ struct Coords
     int nX;                                 // 0x00
     int nY;                                 // 0x04
 };
-#pragma pack(push, 1)
-struct D2DynamicPathStrc
-{
-    void* dwPrecisionX;                     // 0x00
-    char _unk0x08[0x8];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    char _unk0x18[0x8];
-    ROOM* p20;                              // 0x20
-    char _unk0x28[0x66];
-    int n8E;                                // 0x8E
-    int n92;                                // 0x92
-    void* p96;                              // 0x96
-    char _unk0x9E[0x2];
-    int nA0;                                // 0xA0
-};
-#pragma pack(pop)
 struct D2SkillStrc
 {
     char _unk0x00[0x18];
@@ -254,11 +235,6 @@ struct Object_140AF0F10
     char _unk0x00[0x20];
     int n20;                                // 0x20
     int n24;                                // 0x24
-};
-struct Object_140AF10C0
-{
-    char _unk0x00[0x10];
-    void* p10;                          // 0x10
 };
 struct Object_140AF10C0_1
 {
@@ -1118,8 +1094,8 @@ void sub_0000000140AF10C0(void* hMissile, int nClass)
     {
         return;
     }
-    Object_140AF10C0* pLocal1 = (Object_140AF10C0*)hMissile;
-    Object_140AF10C0_1* ptMissileData = (Object_140AF10C0_1*)pLocal1->p10;
+    UNIT* pLocal1 = (UNIT*)hMissile;
+    Object_140AF10C0_1* ptMissileData = (Object_140AF10C0_1*)(*(void **)&pLocal1->uTypeData);
 #line 567 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
     BC_ASSERT(ptMissileData);
     if (!ptMissileData)
@@ -1359,7 +1335,7 @@ int sub_0000000140AF2B00(UNIT* hMissile)
     BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
     if (!hMissile || UnitGetType(hMissile) != 3)
         return 0;
-    int nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)hMissile), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"), 660);
+    int nLocal1 = UnitGetClassEx((UNIT*)(hMissile), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"), 660);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hMissile);
     D2MissilesTxt* ptStats = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
 #line 661 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp"
@@ -2112,11 +2088,11 @@ bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object
             {
                 return false;
             }
-            tLocal1.f00 = (float)pLocal4->n8E;
-            tLocal1.f04 = (float)pLocal4->n92;
+            tLocal1.f00 = (float)pLocal4->tBaseVector.nXV;
+            tLocal1.f04 = (float)pLocal4->tBaseVector.nYV;
             void* pLocal5 = sub_0000000140534B10((Object_140534B10*)(&tLocal1));
             *(long long*)((char*)&tLocal1 + 0) = (long long)pLocal5;
-            float fLocal6 = (float)pLocal4->nA0 / 65536.0f;
+            float fLocal6 = (float)pLocal4->nVelocity / 65536.0f;
             sub_000000014060CC40((Object_14060CC40*)(&tLocal1), fLocal6);
             int nLocal7 = sub_0000000140B01F60(UnitGetGameVersion((UNIT const*)pArg1), nArg3, nArg4) << 8;
             if (!nLocal7)
@@ -2681,7 +2657,7 @@ void MISSILE_GetSpecialParamValue(Object_140AF6500* pArg1, void* hUnit, void* pA
         }
         else
         {
-            if (UnitGetType((UNIT*)hUnit) == 1 && UnitGetInventoryEx((Object_1409F4B40*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xACF))
+            if (UnitGetType((UNIT*)hUnit) == 1 && UnitGetInventoryEx((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xACF))
             {
                 pLocal20 = UNITS_GetEquippedWeaponFromMonster((UNIT*)hUnit);
             }
@@ -2716,7 +2692,7 @@ void MISSILE_GetSpecialParamValue(Object_140AF6500* pArg1, void* hUnit, void* pA
             }
             else
             {
-                void* pLocal24 = UnitGetInventoryEx((Object_1409F4B40*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xAF8);
+                void* pLocal24 = UnitGetInventoryEx((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xAF8);
                 unsigned char nLocal25 = 0;
                 if (pLocal24 && INVENTORY_GetWieldType(hUnit, pLocal24, 0) == 2)
                 {
@@ -3467,7 +3443,7 @@ void sub_0000000140AF9C50(UNIT* pArg1, int nArg2)
     PATH_SetType(pLocal2, 10);
     PATH_SetNewDistance(pLocal2, (unsigned char)nLocal1);
     Object_140AF9C50* pLocal3;
-    PATH_GetPathPoints((Object_1409E8A10*)pLocal2, (void**)(&pLocal3));
+    PATH_GetPathPoints(pLocal2, (void**)(&pLocal3));
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pArg1);
     int nLocal5 = UnitGetGameX(pArg1);
     int nLocal6 = UnitGetGameY(pArg1);

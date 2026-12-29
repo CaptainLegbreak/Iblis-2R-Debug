@@ -27,7 +27,7 @@ struct D2RoomCoordsStrc;
 struct D2ShrineTextStrc;
 struct D2ShrinesTxt;
 struct D2TreasureClassStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2Value_140D97070;
 struct IAllocator;
 struct MissileParams;
@@ -295,7 +295,7 @@ void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 
 void sub_0000000140C94D70(void*, UNIT*);   // 0x0000000140C94D70
 void sub_0000000140C94DF0(void*, void*);   // 0x0000000140C94DF0
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
-void GameFreeUnit(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+void GameFreeUnit(D2GameStrc*, UNIT*);   // 0x0000000140C98F80
 SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80

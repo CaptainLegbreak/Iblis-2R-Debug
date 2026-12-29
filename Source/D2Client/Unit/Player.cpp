@@ -19,7 +19,7 @@ struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
 struct D2InventoryStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Group_1404A37F0_1;
 struct Made_1403837F0;
 struct Object_140468C10;
@@ -78,10 +78,6 @@ struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
 struct Object_1409D4600;
 struct Object_1409D5AE0;
-struct Object_1409E9480;
-struct Object_1409E96E0;
-struct Object_1409E97E0;
-struct Object_1409E98A0;
 struct Object_140A70680;
 struct Room;
 struct String_140BBDA90;
@@ -1012,14 +1008,14 @@ void PLAYER_FreeClientPlayer(UNIT* pArg1)
         D2InventoryStrc* pLocal7 = UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"), 411);
         sub_0000000140A6A9A0(pLocal7, nLocal6);
     }
-    sub_000000014053A070((D2UnitStrc*)pArg1);
+    sub_000000014053A070((UNIT*)pArg1);
     if (gpGlobal_007A0634)
     {
         PATH_RemoveCollisionFootprint(pArg1);
-        UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pArg1));
+        UNITROOM_RemoveUnitFromRoom((UNIT*)((UNIT*)pArg1));
     }
     PATH_FreeDynamicPath((*(D2DynamicPathStrc**)&pArg1->pPath));
-    UnitSetPath((D2UnitStrc*)pLocal1, nullptr);
+    UnitSetPath((UNIT*)pLocal1, nullptr);
     sub_000000014039F5E0(pArg1, 0);
     void* pLocal8 = &pArg1->n90;
     sub_00000001404AD310(pLocal8, nullptr);
@@ -1193,7 +1189,7 @@ void UnitProcessPlayerModeSimulation(UNIT* pArg1)
             PLAYER_UpdateRoomState(pArg1);
         }
     }
-    sub_00000001409E98A0((Object_1409E98A0*)pLocal3, sub_0000000140369130());
+    sub_00000001409E98A0((D2DynamicPathStrc*)pLocal3, sub_0000000140369130());
     if (UnitGetMode((UNIT const*)pArg1) == 3)
     {
         sub_00000001404A36C0(pArg1);
@@ -1422,8 +1418,8 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
     case 20:
         ((void(*)(UNIT_inA1AD0*, int))UnitSetNodeIndex)(((UNIT_inA1AD0*)pArg2), ((Object_1404A2B40*)pArg3)->n10);
         ((void(*)(void*))sub_0000000140A658C0)(pLocal9);
-        ((int(*)(Object_1409E9480*, int))PATH_SetType)((Object_1409E9480*)pLocal9, 11);
-        PATH_SetDist((Object_1409E97E0*)pLocal9, 5);
+        ((int(*)(D2DynamicPathStrc*, int))PATH_SetType)((D2DynamicPathStrc*)pLocal9, 11);
+        PATH_SetDist((D2DynamicPathStrc*)pLocal9, 5);
         PATH_SetTargetPos(pLocal9, ((Object_1404A2B40*)pArg3)->n00, ((Object_1404A2B40*)pArg3)->n08);
         PATH_CalculatePath(pLocal9, ((UNIT_inA1AD0*)pArg2), 0, 1);
         ((bool(*)(void*, int))sub_000000014049CD50)(((UNIT_inA1AD0*)pArg2), 19);
@@ -1553,7 +1549,7 @@ bool sub_00000001404A2A70(UNIT* pArg1, unsigned int* pArg2, UNIT* pArg3, int* pA
     case 2:
     case 3:
     case 6:
-        bLocal1 = PATH_GetType((Object_1409E96E0*)UnitGetPath(pArg1)) != 17;
+        bLocal1 = PATH_GetType((D2DynamicPathStrc*)UnitGetPath(pArg1)) != 17;
     }
     return bLocal1;
 }
@@ -2158,7 +2154,7 @@ static void PLAYER_SendCommand(Object_1404A00B0* pArg1, int nArg2)
 static int PLAYER_WalkTo(int nArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
-    if (PATH_GetType((Object_1409E96E0*)pLocal1) != 17)
+    if (PATH_GetType((D2DynamicPathStrc*)pLocal1) != 17)
     {
         PATH_SetTargetPos(pLocal1, nArg3, nArg4);
         if (PATH_CalculatePath(pLocal1, pArg2, 0, 1))
@@ -3010,7 +3006,7 @@ static int PLAYER_FilterCommandMessage(Object_1404A6E70* pArg1)
             case 5:
                 nLocal3 = UnitGetMode((UNIT const*)pArg1->p08);
                 pLocal2 = UnitGetPath(pArg1->p08);
-                if (PATH_GetType((Object_1409E96E0*)pLocal2) != 17 && (nLocal3 == 2 || nLocal3 == 3 || nLocal3 == 6))
+                if (PATH_GetType((D2DynamicPathStrc*)pLocal2) != 17 && (nLocal3 == 2 || nLocal3 == 3 || nLocal3 == 6))
                 {
                     return 0;
                     break;

@@ -36,11 +36,17 @@ struct D2PlrInfoStrc
     int n1DC;                               // 0x1DC
     int n1E0;                               // 0x1E0
 };
+// The path of an object, item or tile, which never walks. The names are ours.
 struct D2StaticPathStrc
 {
-    char _unk0x00[0x10];
+    void* pRoom;                            // 0x00
+    int nPixelX;                            // 0x08
+    int nPixelY;                            // 0x0C
     int nX;                                 // 0x10
     int nY;                                 // 0x14
+    char _unk0x18[0x8];
+    unsigned char nDirection;               // 0x20
+    bool bRoomInvalid;                      // 0x21
 };
 struct D2ScreenPosStrc
 {

@@ -25,7 +25,7 @@ struct D2MapAIStrc;
 struct D2ObjectDataStrc;
 struct D2SavedItemStrc;
 struct D2StateListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct IAllocator;
 struct Object_14090B9F0;
@@ -121,25 +121,6 @@ struct D2StateListStrc
 
     short* begin();   // 0x000000014070C780
     short* end();   // 0x0000000140420460
-};
-struct D2UnitStrc
-{
-    int dwType;                             // 0x00
-    int nClassId;                           // 0x04
-    int dwId;                               // 0x08
-    int nMode;                              // 0x0C
-    D2ObjectDataStrc* pData;                // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x74];
-    unsigned char bB4;                      // 0xB4
-    char _unk0xB5[0xB];
-    void* pC0;                              // 0xC0
-    char _unk0xC8[0x5C];
-    unsigned int dwFlags;                   // 0x124
-    unsigned int dwFlagsEx;                 // 0x128
-    char _unk0x12C[0x2C];
-    D2UnitStrc* ptNext;                     // 0x158
 };
 struct Object_140D80980
 {
@@ -299,7 +280,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 // iblis: differs the caller's types
 
 static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom);
-static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc* ptUnit);
+static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, UNIT* ptUnit);
 static void sub_0000000140D82BF0(void* pArg1, Object_140D82BF0* pArg2);
 static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2);
 static void SUNITINACTIVE_DeleteInactiveMonsterNode(D2GameStrc* pArg1, unsigned short nArg2, unsigned char nArg3);
@@ -378,13 +359,13 @@ void sub_0000000140D80700(D2GameStrc* pArg1, UNIT* pArg2)
         UNITS_SetFlag(pArg2, 256, 1);
         if (nLocal5 != 0)
             SUNITINACTIVE_CompressInactiveUnit(pArg1, pLocal2);
-        sub_0000000140A81CA0((D2UnitStrc*)pArg2);
+        sub_0000000140A81CA0(pArg2);
         return;
     }
     if (nLocal5 != 0)
         SUNITINACTIVE_CompressInactiveUnit(pArg1, pLocal2);
     if (nLocal3 != 4)
-        GameFreeUnit(pArg1, (D2UnitStrc*)pArg2);
+        GameFreeUnit(pArg1, pArg2);
 }
 
 // 0x0000000140D80980
@@ -833,7 +814,7 @@ static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoo
                 sub_00000001409F4550(hUnit, 1);
             if (ptInactive->dwFlags & 0x4000000)
                 sub_00000001409F45B0(hUnit, 1);
-            ((D2UnitStrc*)hUnit)->dwFlags |= 0x3000000;
+            (*(unsigned int*)&(hUnit)->dwFlags) |= 0x3000000;
         }
         else
         {
@@ -851,9 +832,9 @@ static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoo
 }
 
 // 0x0000000140D82490
-static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc* ptUnit)
+static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, UNIT* ptUnit)
 {
-    UNIT* hUnit = (UNIT*)ptUnit;
+    UNIT* hUnit = ptUnit;
     ROOM* hRoom = UnitGetRoom(hUnit);
     if (!hUnit || !hRoom)
         return;
@@ -874,7 +855,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
     ptInactive->nOwnerGUID = -1;
     ptInactive->nX = UnitGetGameX(hUnit);
     ptInactive->nY = UnitGetGameY(hUnit);
-    ptInactive->nClassId = ptUnit->nClassId;
+    ptInactive->nClassId = ptUnit->nClass;
     DUNGEON_GetRoomCoordinates(hRoom, &ptInactive->tRoom);
     if (sub_0000000140D83DC0(ptGame, hRoom, (unsigned int)(UnitGetGameX(hUnit)), (unsigned int)(UnitGetGameY(hUnit))))
     {
@@ -889,7 +870,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
     void* ptControl = CMNACCESS_GetMonsterUnk30(hUnit);
     ptInactive->nCommand = sub_0000000140CC05A0(ptControl);
     ptInactive->wNameSeed = sub_0000000140A808D0(hUnit);
-    sub_0000000140D844C0(ptGame, (UNIT*)ptUnit, (Object_140D83140*)ptInactive);
+    sub_0000000140D844C0(ptGame, ptUnit, (Object_140D83140*)ptInactive);
     if (MonsterUniqueTestFlag(hUnit, 4))
         ptInactive->dwTypeFlags |= 2;
     if (MonsterUniqueTestFlag(hUnit, 2))
@@ -927,7 +908,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
         for (int i = 0; i < 9; ++i)
             ptInactive->abUMods[i] = *ptMods++;
     }
-    if (ptUnit->nMode == 12 || ptUnit->nMode == 0)
+    if (ptUnit->dwAnimMode == 12 || ptUnit->dwAnimMode == 0)
         ptInactive->dwTypeFlags |= 4;
     int nOwnerGUID;
     int nOwnerType;
@@ -945,13 +926,13 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
             ptInactive->dwTypeFlags |= 16;
     }
     ptInactive->nUnitGUID = ptUnit->dwId;
-    ptInactive->dwFlags = ptUnit->dwFlags;
-    ptInactive->dwFlagsEx = ptUnit->dwFlagsEx;
-    sub_0000000140E04800((UNIT*)ptUnit, (D2MonsterLevelOverrideStrc*)(&ptInactive->tOverride));
-    unsigned char* ptComponents = sub_00000001403A8F70((UNIT*)ptUnit);
+    ptInactive->dwFlags = (*(unsigned int*)&ptUnit->dwFlags);
+    ptInactive->dwFlagsEx = (*(unsigned int*)&ptUnit->dwFlagEx);
+    sub_0000000140E04800(ptUnit, (D2MonsterLevelOverrideStrc*)(&ptInactive->tOverride));
+    unsigned char* ptComponents = sub_00000001403A8F70(ptUnit);
     if (ptComponents)
         sub_00000001409414C0(ptComponents, ptComponents + ((unsigned int(*)(void*))sub_0000000140D860C0)(&ptInactive->tComponents), sub_0000000140D866E0(&ptInactive->tComponents));
-    ptInactive->nStat367 = StatsGetCurrentStat((UNIT*)ptUnit, 367, 0);
+    ptInactive->nStat367 = StatsGetCurrentStat(ptUnit, 367, 0);
     D2InactiveListStrc* ptList = ((D2InactiveListStrc*(*)(D2GameStrc*, ROOM*, int))sub_0000000140D84110)(ptGame, hRoom, 1);
     ptInactive->pNext = ptList->pMonsters;
     ptList->pMonsters = ptInactive;
@@ -1036,12 +1017,12 @@ static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2
         UNITS_SetFlag(pArg2, 256, 1);
         if (nLocal6 != 0)
             SUNITINACTIVE_CompressInactiveUnit(pArg1, pLocal3);
-        sub_0000000140A81CA0((D2UnitStrc*)pArg2);
+        sub_0000000140A81CA0(pArg2);
         return;
     }
     if (nLocal6 != 0)
         SUNITINACTIVE_CompressInactiveUnit(pArg1, pLocal3);
-    GameFreeUnit(pArg1, (D2UnitStrc*)pArg2);
+    GameFreeUnit(pArg1, pArg2);
 }
 
 // 0x0000000140D83020
@@ -1211,7 +1192,7 @@ static void sub_0000000140D83780(void* pArg1, void* pArg2, Object_140D82BF0* pAr
     Object_140A37C60* pLocal3 = (Object_140A37C60*)sub_0000000140A3DB40(tLocal1.p10, pLocal2);
     memcpy(pLocal3, &tLocal1.p20, (unsigned long long)pLocal2);
     sub_0000000140C9CED0(pArg1, pArg2);
-    GameFreeUnit((D2GameStrc*)pArg1, (D2UnitStrc*)pArg2);
+    GameFreeUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
     if (pArg4)
     {
         pArg4->p00 = pLocal3;
@@ -1226,7 +1207,7 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
 {
     if (pArg2->eType == 1)
     {
-        SUNITINACTIVE_CompressInactiveMonster(pArg1, (D2UnitStrc*)pArg2);
+        SUNITINACTIVE_CompressInactiveMonster(pArg1, pArg2);
         return;
     }
     UNIT* pLocal1 = pArg2;

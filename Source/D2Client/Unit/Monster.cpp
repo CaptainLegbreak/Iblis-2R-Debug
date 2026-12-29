@@ -9,12 +9,13 @@
 #include "bc/assert.h"
 #include "D2Client/UnitPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/Path.h"
 
 
 struct D2AnimSeqTxt;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Fn_1404AD6A0;
 struct IAllocator_415AEB00;
 struct MonsterData;
@@ -35,12 +36,11 @@ struct Object_1406142F0_1;
 struct Object_140614380;
 struct Object_140614990;
 struct Object_140614B80;
-struct Object_140616340;
 struct Object_140616340_1;
 struct Object_140616340_2;
 struct Object_140616340_3;
 struct Object_140616340_5;
-struct Object_140616340_6;
+struct D2PathCoordStrc;
 struct Object_140616340_7;
 struct Object_140616590;
 struct Object_1406166C0;
@@ -48,12 +48,8 @@ struct Object_1406183B0;
 struct Object_140618F90;
 struct Object_1406573D0;
 struct Object_1409D4600;
-struct Object_1409E85E0;
-struct Object_1409E8EF0;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
-struct Object_1409E97E0;
-struct Object_1409E98A0;
 struct Object_140A3EBC0;
 struct Object_140ADB6F0;
 struct Object_140ADBD30;
@@ -63,58 +59,7 @@ enum class Byte : unsigned char {};
 
 typedef void (*Fn_1406142F0)(void*, void*);
 #pragma pack(push, 1)
-struct D2DynamicPathStrc
-{
-    unsigned int dwPrecisionX;              // 0x00
-    unsigned short wOffsetY;                // 0x04
-    unsigned short wPosY;                   // 0x06
-    void* t08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int t18;                                // 0x18
-    char _unk0x1C[0x14];
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    char _unk0x38[0x14];
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
-    int n54;                                // 0x54
-    int n58;                                // 0x58
-    char _unk0x5C[0x1C];
-    int n78;                                // 0x78
-    int n7C;                                // 0x7C
-    char _unk0x80[0xC];
-    unsigned char n8C;                      // 0x8C
-    unsigned char n8D;                      // 0x8D
-    void* p8E;                              // 0x8E
-    char _unk0x96[0xA];
-    int nA0;                                // 0xA0
-    int nA4;                                // 0xA4
-    int nA8;                                // 0xA8
-    int nAC;                                // 0xAC
-    int nB0;                                // 0xB0
-    char _unk0xB4[0x9];
-    unsigned char nBD;                      // 0xBD
-    unsigned char nBE;                      // 0xBE
-    unsigned char nBF;                      // 0xBF
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0x3];
-    int nC4;                                // 0xC4
-    unsigned char nC8;                      // 0xC8
-    char _unk0xC9[0x137];
-    int n200;                               // 0x200
-    unsigned char n204;                     // 0x204
-};
 #pragma pack(pop)
-struct D2UnitStrc
-{
-    char _unk0x00[0x10];
-    void* pData;                            // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x50];
-    unsigned char n90;                      // 0x90
-};
 struct IAllocator_415AEB00
 {
     Object_1406573D0* pVtbl;                // 0x00
@@ -222,24 +167,6 @@ struct Object_140614B80
     unsigned short _unk0x02;
     int _unk0x04;
     int _unk0x08;
-};
-struct Object_140616340_6
-{
-    int _unk0x00[1];
-};
-struct Object_140616340
-{
-    char _unk0x00[0x10];
-    unsigned short n10;                 // 0x10
-    unsigned short n12;                 // 0x12
-    char _unk0x14[0xA4];
-    int nB8;                            // 0xB8
-    char _unk0xBC[0x1F8];
-    unsigned short n2B4;                // 0x2B4
-    unsigned short n2B6;                // 0x2B6
-    Object_140616340_6 a2B8[50];
-    unsigned char n380;                 // 0x380
-    unsigned char n381;                 // 0x381
 };
 struct Object_140616340_1
 {
@@ -529,7 +456,7 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
     D2MonStatsExTxt* pLocal4 = (D2MonStatsExTxt*)sub_00000001403A83B0(nLocal2, (short)nArg2);
     if (!pLocal4)
         return;
-    sub_000000014053A070((D2UnitStrc*)pArg1);
+    sub_000000014053A070((UNIT*)pArg1);
     sub_000000014039F5E0(pArg1, 0);
     void* pLocal5 = &pArg1->n90;
     sub_00000001404AD310(pLocal5, nullptr);
@@ -543,7 +470,7 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
     D2DynamicPathStrc* pLocal7 = UnitGetPath(pLocal1);
     if (!pLocal7)
         return;
-    PATH_SetVelocity((D2DynamicPathStrc*)((Object_1409E85E0*)pLocal7), pLocal3->Velocity << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 775);
+    PATH_SetVelocity((D2DynamicPathStrc*)((D2DynamicPathStrc*)pLocal7), pLocal3->Velocity << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 775);
     sub_00000001409E8410(pArg1, 0);
     if (pLocal3->pdwFlags[3] & gdwBitMasks[0] || MonsterIsHireable(pArg1))
         sub_0000000140A6A5A0(pArg1);
@@ -584,7 +511,7 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
     if (!(pLocal3->pdwFlags[1] & gdwBitMasks[0]))
     {
         unsigned char nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pLocal1)), 64);
-        PATH_SetDirection((D2DynamicPathStrc*)((Object_1409E8B60*)pLocal7), nLocal14);
+        PATH_SetDirection((D2DynamicPathStrc*)((D2DynamicPathStrc*)pLocal7), nLocal14);
     }
     sub_000000014065B130((UNIT*)((Object_14039A590*)pLocal1));
     int nLocal15 = 2;
@@ -721,7 +648,7 @@ void sub_0000000140610C50(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, unsign
     STATLIST_SetUnitStat(pLocal1, 6, 0x8000, 0);
     ((void(*)(void*, unsigned int, unsigned int, void*, int))PATH_AllocDynamicPath)(pArg2, nArg3, nArg4, pLocal1, 1);
     D2DynamicPathStrc* pLocal7 = UnitGetPath(pArg1);
-    ((void(*)(Object_1409E85E0*, int, void*, int))PATH_SetVelocity)((Object_1409E85E0*)pLocal7, pLocal3->Velocity << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 587);
+    ((void(*)(D2DynamicPathStrc*, int, void*, int))PATH_SetVelocity)((D2DynamicPathStrc*)pLocal7, pLocal3->Velocity << 8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 587);
     if (pLocal3->pdwFlags[3] & gdwBitMasks[0] || MonsterIsHireable(pLocal1))
         sub_0000000140A6A5A0(pLocal1);
     sub_00000001403A0330(pLocal1, nArg6);
@@ -790,14 +717,14 @@ void sub_0000000140610C50(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, unsign
             nLocal17 = 4;
         if ((short)nArg5 == 542 || (short)nArg5 == 747)
             nLocal17 = 12;
-        ((void(*)(Object_1409E8B60*, unsigned char))PATH_SetDirection)((Object_1409E8B60*)pLocal7, nLocal17);
+        ((void(*)(D2DynamicPathStrc*, unsigned char))PATH_SetDirection)((D2DynamicPathStrc*)pLocal7, nLocal17);
     }
 }
 
 // 0x0000000140611490
-void sub_0000000140611490(D2UnitStrc* pArg1)
+void sub_0000000140611490(UNIT* pArg1)
 {
-    D2UnitStrc* pLocal1 = pArg1;
+    UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"hUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 702), 0));
     if (!pLocal1)
         return;
@@ -811,7 +738,7 @@ void sub_0000000140611490(D2UnitStrc* pArg1)
         UNITROOM_RemoveUnitFromRoom((UNIT*)pLocal1);
         sub_000000014039F370((UNIT*)pLocal1);
     }
-    PATH_FreeDynamicPath(pArg1->p38);
+    PATH_FreeDynamicPath(((D2DynamicPathStrc *)pArg1->pPath));
     UnitSetPath(pLocal1, nullptr);
     void* pLocal3 = SKILLS_SwapSkillListLight(pLocal1, nullptr);
     if (pLocal3)
@@ -961,7 +888,7 @@ void sub_0000000140611610(UNIT* pArg1)
         void* pLocal17 = UnitGetPath((UNIT*)pLocal1);
         if (pLocal17)
         {
-            sub_00000001409E98A0((Object_1409E98A0*)pLocal17, sub_0000000140369130());
+            sub_00000001409E98A0((D2DynamicPathStrc*)pLocal17, sub_0000000140369130());
         }
         if (nLocal16)
         {
@@ -1022,7 +949,7 @@ void sub_0000000140611B80(void* pArg1)
         void* pLocal5 = UnitGetPath((UNIT*)pArg1);
         if (pLocal5)
         {
-            sub_00000001409E98A0((Object_1409E98A0*)pLocal5, sub_0000000140369130());
+            sub_00000001409E98A0((D2DynamicPathStrc*)pLocal5, sub_0000000140369130());
         }
     }
     }
@@ -1106,7 +1033,7 @@ void sub_0000000140611CB0(int nArg1, UNIT* pArg2, Object_1404A2B40* pArg3, int n
             {
                 nLocal13 = sub_000000014049CD50(pLocal2, 15);
             }
-            if (!nLocal13 && !pLocal3->nA0)
+            if (!nLocal13 && !pLocal3->nVelocity)
             {
                 UnitUpdateAnimRateAndVel((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x845);
             }
@@ -1137,7 +1064,7 @@ void sub_0000000140611CB0(int nArg1, UNIT* pArg2, Object_1404A2B40* pArg3, int n
             {
                 nLocal15 = sub_000000014049CD50(pLocal2, 15);
             }
-            if (!nLocal15 && !pLocal3->nA0)
+            if (!nLocal15 && !pLocal3->nVelocity)
             {
                 UnitUpdateAnimRateAndVel((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 0x870);
             }
@@ -1295,8 +1222,8 @@ void sub_0000000140611CB0(int nArg1, UNIT* pArg2, Object_1404A2B40* pArg3, int n
         sub_00000001409EA000((UNIT*)pLocal2, 0);
         sub_0000000140A658C0(pLocal3);
         PATH_SetType(pLocal3, 11);
-        PATH_SetDist((Object_1409E97E0*)pLocal3, *(unsigned char*)((char*)pArg3 + 16));
-        PATH_SetTargetPos((Object_1409E8EF0*)pLocal3, pArg3->n00, *(int*)((char*)pArg3 + 8));
+        PATH_SetDist((D2DynamicPathStrc*)pLocal3, *(unsigned char*)((char*)pArg3 + 16));
+        PATH_SetTargetPos((D2DynamicPathStrc*)pLocal3, pArg3->n00, *(int*)((char*)pArg3 + 8));
         sub_0000000140616590(pLocal2, pArg3, nArg4, *(unsigned short*)((char*)pArg3 + 0), *(unsigned short*)((char*)pArg3 + 8));
         sub_000000014049CD50(pLocal2, 13);
         break;
@@ -1847,8 +1774,8 @@ static void MONSTER_CastRandomCurse(UNIT* pArg1)
     UNIT* pLocal6 = (UNIT*)MISSILE_SubmitMissileRequest(pArg1, nLocal2, nLocal5, nLocal4, 0, 1, nLocal3, 0, 0);
     if (pLocal6)
     {
-        UNITS_StoreOwner((D2UnitStrc*)pLocal6, pArg1);
-        UNITS_StoreOwner((D2UnitStrc*)pArg1, pLocal6);
+        UNITS_StoreOwner((UNIT*)pLocal6, pArg1);
+        UNITS_StoreOwner((UNIT*)pArg1, pLocal6);
         sub_00000001405F0EB0(pLocal6);
         GFXUTIL_SetMotionFlag10(pLocal6, 1);
         sub_00000001409F4060(pLocal6, 1);
@@ -1902,7 +1829,7 @@ static void MONSTER_HandleMonsterEvent(void* pArg1, short nArg2)
         void* pLocal7 = MISSILE_SubmitMissileRequest(pArg1, 392, nLocal6, nLocal5, 0, 1, nLocal4, 0, 0);
         if (pLocal7)
         {
-            UNITS_StoreOwner((D2UnitStrc*)pLocal7, (UNIT*)pArg1);
+            UNITS_StoreOwner((UNIT*)pLocal7, (UNIT*)pArg1);
         }
         break;
     }
@@ -2498,44 +2425,44 @@ static void sub_0000000140616340(void* pArg1, void* pArg2, Object_140616340_7* p
     Object_140616340_1* ptParamsPath = (Object_140616340_1*)pArg2;
 #line 1889 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"
     BC_ASSERT(ptParamsPath);
-    Object_140616340* ptPath = (Object_140616340*)UnitGetPath((UNIT*)pArg1);
+    D2DynamicPathStrc* ptPath = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg1);
 #line 1892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp"
     BC_ASSERT(ptPath);
     ptPath->nB8 = ptParamsPath->n39;
     if (ptPath->nB8 <= 0)
     {
-        ptPath->n380 = 0;
+        ptPath->tTrail.nCount = 0;
     }
     else
     {
         sub_0000000140AD4140(ptPath);
     }
     Object_140616340_2 tLocal3;
-    tLocal3.n00 = 50 - ptPath->n380;
+    tLocal3.n00 = 50 - ptPath->tTrail.nCount;
     Object_140616340_3 tLocal4;
     tLocal4.n00 = ptParamsPath->n38;
     int nLocal5 = ((Object_140616340_4*)sub_0000000140618580((Object_140618580*)(&tLocal4), (Object_140618580_1*)(&tLocal3)))->n00;
     if (ptParamsPath->n38 > 0 && nLocal5 > 0)
     {
         int nLocal6 = (int)((long long)nLocal5 << 2);
-        memcpy(&((Object_140616340_5*)(&ptPath->a2B8[(unsigned int)ptPath->n380]))->n00, &ptParamsPath->n44, (long long)nLocal6);
-        ptPath->n380 = (unsigned char)(ptPath->n380 + nLocal5);
+        memcpy(&((Object_140616340_5*)(&ptPath->tTrail.atCoords[(unsigned int)ptPath->tTrail.nCount]))->n00, &ptParamsPath->n44, (long long)nLocal6);
+        ptPath->tTrail.nCount = (unsigned char)(ptPath->tTrail.nCount + nLocal5);
         if (ptPath->nB8 > 0)
         {
             sub_0000000140AD4140(ptPath);
         }
     }
-    if (ptPath->n380 > 0)
+    if (ptPath->tTrail.nCount > 0)
     {
-        ptPath->n2B4 = ptParamsPath->n3C;
-        ptPath->n2B6 = ptParamsPath->n40;
-        int nLocal7 = *(int*)((char*)ptPath + (long long)(ptPath->n380 - 1) * 4 + 696);
-        if (*(unsigned short*)((char*)&nLocal7 + 0) != ptPath->n10 || *(unsigned short*)((char*)&nLocal7 + 2) != ptPath->n12)
+        ptPath->tTrail.tStart.wX = ptParamsPath->n3C;
+        ptPath->tTrail.tStart.wY = ptParamsPath->n40;
+        int nLocal7 = *(int*)((char*)ptPath + (long long)(ptPath->tTrail.nCount - 1) * 4 + 696);
+        if (*(unsigned short*)((char*)&nLocal7 + 0) != ptPath->tTargetCoord.wX || *(unsigned short*)((char*)&nLocal7 + 2) != ptPath->tTargetCoord.wY)
         {
             *(int*)((char*)ptPath + 16) = nLocal7;
             pArg3->n00 = nLocal7;
         }
-        ptPath->n381 = 1;
+        ptPath->tTrail.nCD = 1;
     }
 }
 
@@ -2552,9 +2479,9 @@ static unsigned char sub_0000000140616590(void* pArg1, void* pArg2, int nArg3, u
         D2DynamicPathStrc* pLocal3 = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg1);
         int nLocal4 = PATH_GetVelocity(pLocal3);
         nLocal1 = UNITMODE_SetPathTargetPos((UNIT*)pArg1, tLocal2.n00, tLocal2.n02) ? true : false;
-        if (!nLocal1 && pLocal3->nA0 != nLocal4)
+        if (!nLocal1 && pLocal3->nVelocity != nLocal4)
         {
-            pLocal3->nA0 = nLocal4;
+            pLocal3->nVelocity = nLocal4;
         }
     }
     if (!nLocal1)
@@ -2577,8 +2504,8 @@ static bool sub_00000001406166C0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4,
         D2DynamicPathStrc* pLocal3 = UnitGetPath(pArg1);
         int nLocal4 = PATH_GetVelocity(pLocal3);
         bLocal1 = UNITMODE_SetPathTargetUnit(pArg1, nArg4, nArg5) ? true : false;
-        if (!bLocal1 && pLocal3->nA0 != nLocal4)
-            pLocal3->nA0 = nLocal4;
+        if (!bLocal1 && pLocal3->nVelocity != nLocal4)
+            pLocal3->nVelocity = nLocal4;
     }
     if (!bLocal1)
         bLocal1 = UNITMODE_SetPathTargetUnit(pArg1, nArg4, nArg5) ? true : false;

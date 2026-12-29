@@ -23,7 +23,7 @@ struct D2StatEntryStrc;
 struct D2StatListExStrc;
 struct D2StatStrc;
 struct D2StatsArrayStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_140921520;
 struct ItemStatCostTxt;
 struct Object_140911120;
@@ -32,7 +32,6 @@ struct Object_1409116E0_3;
 struct Object_140911E50;
 struct Object_140912620;
 struct Object_140913940_2;
-struct Object_1409148A0_1;
 struct Object_140914E60;
 struct Object_1409151A0;
 struct Object_1409154F0_1;
@@ -138,10 +137,6 @@ struct Object_140911E50
 struct Object_140913940_2
 {
     int n00;                            // 0x00
-};
-struct Object_1409148A0_1
-{
-    int _unk0x00[1];
 };
 struct Object_1409156D0_2
 {
@@ -555,11 +550,11 @@ void sub_00000001409116E0(unsigned char nArg1, TStats* pArg2)
 }
 
 // 0x0000000140911C30
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* hUnit, int nArg2)
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT* hUnit, int nArg2)
 {
 #line 2395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     BC_ASSERT(hUnit);
-    D2StatListExStrc* ptStats = UNITS_GetStatListEx((UNIT*)hUnit);
+    D2StatListExStrc* ptStats = UNITS_GetStatListEx(hUnit);
     if (!ptStats)
         return nullptr;
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
@@ -1089,7 +1084,7 @@ int StatsGetAlignment(UNIT* hUnit)
     {
     case 0:
     case 1:
-        pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 105);
+        pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, 105);
         if (pLocal2)
             return sub_0000000140914AB0(UnitGetGameVersion((UNIT const*)hUnit), (D2StatListExStrc*)pLocal2, 172, 0);
         return 0;
@@ -1834,7 +1829,7 @@ void sub_0000000140915990(TStats* pArg1, void* pArg2)
 }
 
 // 0x00000001409159D0
-int sub_00000001409159D0(D2UnitStrc* pArg1, int nArg2, int nArg3)
+int sub_00000001409159D0(UNIT* pArg1, int nArg2, int nArg3)
 {
     if (nArg2 == 0)
         return 0;
@@ -1845,17 +1840,17 @@ int sub_00000001409159D0(D2UnitStrc* pArg1, int nArg2, int nArg3)
     {
         if (!(pLocal1->dwFlags & 0x2000))
         {
-            sub_00000001409160B0_Forward((UNIT*)pArg1, pLocal1);
+            sub_00000001409160B0_Forward(pArg1, pLocal1);
             pLocal1->dwFlags |= 0x2000;
-            sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal1, 1);
+            sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal1, 1);
             return 1;
         }
     }
     else if (pLocal1->dwFlags & 0x2000)
     {
-        sub_00000001409160B0_Forward((UNIT*)pArg1, pLocal1);
+        sub_00000001409160B0_Forward(pArg1, pLocal1);
         pLocal1->dwFlags &= -8193;
-        sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal1, 1);
+        sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal1, 1);
         return 1;
     }
     return 0;

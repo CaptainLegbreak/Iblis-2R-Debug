@@ -75,7 +75,7 @@ struct Object_140600BC0;
 struct Object_140600DA0;
 struct Object_140600F40;
 struct Object_14069F3A0;
-struct Object_1409F7770;
+struct UNIT;
 struct Object_1409F7770_1;
 struct Object_140B19410;
 struct Object_140B194B0;
@@ -1967,7 +1967,7 @@ void sub_00000001405FC490(void* pArg1)
         }
         else
         {
-            UNITS_GetClientCoords((Object_1409F7770*)pArg1, (Object_1409F7770_1*)(&tLocal1));
+            UNITS_GetClientCoords((UNIT*)pArg1, (Object_1409F7770_1*)(&tLocal1));
             tLocal1.nY += -g_0000000149E81610 - 30;
             tLocal1.nX += -*(int*)&g_0000000149E8160C;
             switch (sub_00000001403F2ED0())
@@ -2021,7 +2021,7 @@ void sub_00000001405FC7D0(void* pArg1)
     if (pLocal1)
     {
         Point_1405FC7D0 tLocal2;
-        UNITS_GetClientCoords((Object_1409F7770*)pArg1, (Object_1409F7770_1*)(&tLocal2));
+        UNITS_GetClientCoords((UNIT*)pArg1, (Object_1409F7770_1*)(&tLocal2));
         tLocal2.nY += -g_0000000149E81610 - 10;
         tLocal2.nX += -*(int*)&g_0000000149E8160C;
         switch (sub_00000001403F2ED0())

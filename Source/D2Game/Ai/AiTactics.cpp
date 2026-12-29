@@ -8,6 +8,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"
 #include "D2Game/Types.h"
+#include "D2R/Path.h"
 
 
 struct D2AiParamStrc;
@@ -15,9 +16,7 @@ struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
 struct D2MonsterDataStrc;
 struct Game;
-struct Object_1409E8AC0;
-struct Object_1409F3B40;
-struct Object_1409F3E10;
+struct UNIT;
 struct Object_140CC7B00;
 struct Object_140CC7B00_1;
 struct Object_140CC7B00_2;
@@ -34,7 +33,6 @@ enum
     AIMOVE_EVENTDELETE = 4,
 };
 
-struct D2DynamicPathStrc { unsigned short unknown0; unsigned short nX; unsigned short unknown4; unsigned short nY; char unknown[0x20-8]; ROOM* pRoom; };
 struct D2MonsterDataStrc
 {
     char _unk0x00[0x38];
@@ -78,8 +76,8 @@ static void* sub_0000000140CC9D60(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, O
 static int sub_0000000140CC9E70(D2GameStrc* ptGame, UNIT* hUnit, UNIT* pArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, unsigned short fFlags);
 
 extern "C" void* memset(void*, int, unsigned long long);
-inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nX; }
-inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nY; }
+inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->tGameCoord.wPosX; }
+inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->tGameCoord.wPosY; }
 
 // 0x0000000140CC7B00
 void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned short wStringId, int nArg5)
@@ -114,7 +112,7 @@ void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned 
     pLocal4 = sub_0000000140B19280(&tLocal3, pArg1->nFrame);
     if (pLocal4)
     {
-        sub_00000001409F3B40((Object_1409F3B40*)pArg2, pLocal4);
+        sub_00000001409F3B40((UNIT*)pArg2, pLocal4);
         sub_00000001409F48D0(pArg2, 1);
         EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 6, sub_0000000140B193E0((D2HoverTextStrc*)pLocal4), 0, 0, 0);
     }
@@ -369,7 +367,7 @@ int sub_0000000140CC89D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned c
     unsigned int nLocal2 = UnitGetGameY(pArg2);
     unsigned int nLocal3 = UnitGetGameX(pArg3);
     unsigned int nLocal4 = UnitGetGameY(pArg3);
-    int nLocal5 = sub_00000001409E8AC0((Object_1409E8AC0*)UnitGetPath(pArg3));
+    int nLocal5 = sub_00000001409E8AC0((D2DynamicPathStrc*)UnitGetPath(pArg3));
     sub_0000000141969E50((void*)"%d\n", nLocal5);
     int nLocal6 = 0;
     int nLocal7 = nLocal6;
@@ -751,7 +749,7 @@ static void* sub_0000000140CC9D60(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, O
     int nLocal1 = AIUTIL_GetDistanceToCoordinates_FullUnitSize((UNIT*)pArg2, pArg3);
     if (nLocal1 > 15)
         return nullptr;
-    int nLocal2 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"), 144);
+    int nLocal2 = UnitGetClassEx((UNIT*)((UNIT*)pArg2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"), 144);
     unsigned char nLocal3 = pArg1->gameVersion;
     if (!MonsterClassTestFlag(nLocal3, nLocal2, 9))
     {

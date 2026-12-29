@@ -14,7 +14,7 @@
 
 struct Buffer;
 struct D2UIWidgetStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Group_1408C5540_1;
 struct Interface_1408C4750;
 struct Interface_1408C49D0;
@@ -439,7 +439,7 @@ void sub_00000001408C49D0(InventorySlotWidget* pThis, void* pArg2)
             int nLocal8 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp", 292);
             int nLocal9 = UnitGetIdEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp", 292);
             sub_0000000140482050(40, nLocal9, nLocal8, nLocal7, 255, nLocal6);
-            sub_0000000140650900((D2UnitStrc*)pLocal4);
+            sub_0000000140650900((UNIT*)pLocal4);
             SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal3), 0, 0, 0, 0);
         }
         else
@@ -470,7 +470,7 @@ void sub_00000001408C49D0(InventorySlotWidget* pThis, void* pArg2)
                     int nLocal29 = UnitGetIdEx((UNIT*)pLocal10, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp", 304);
                     unsigned char nLocal30 = (unsigned char)sub_0000000140923CC0(pLocal4);
                     ((void(*)(unsigned char, int, int, int, int, int, int, int, int, void*, void*, void*))sub_0000000140482AE0)(nLocal30, nLocal29, nLocal28, nLocal27, nLocal26, nLocal20, 4, nLocal19, nLocal18, 0, 0, 0);
-                    sub_0000000140650900((D2UnitStrc*)pLocal3);
+                    sub_0000000140650900((UNIT*)pLocal3);
                 }
                 else
                 {

@@ -15,7 +15,7 @@
 struct D2HirelingDataStrc;
 struct D2HirelingStrc;
 struct D2PetInfoStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct MonsterData;
 struct Object_1409D5AE0;
 struct Object_140CAB2E0;
@@ -110,7 +110,7 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
         sub_0000000140D76B60(ptGame, hPlayer, UnitGetIdEx(hOldMerc, __FILE__, __LINE__), 0);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp"
         DUNGEON_AllocDrlgDelete(UnitGetRoom(hOldMerc), 1, UnitGetIdEx(hOldMerc, __FILE__, __LINE__));
-        GameFreeUnit(ptGame, (UNIT*)((D2UnitStrc*)hOldMerc));
+        GameFreeUnit(ptGame, (UNIT*)(hOldMerc));
     }
     D2PetInfoStrc tPetInfo;
     tPetInfo.nSeed = ptHireling->nSeed;

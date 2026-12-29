@@ -16,7 +16,7 @@ struct Object_14089A7F0_3;
 struct Object_14089A7F0_5;
 struct Object_14089A7F0_6;
 struct Object_14089A7F0_7;
-struct Object_1409F3E10;
+struct UNIT;
 struct Room;
 
 enum class Byte : unsigned char {};
@@ -340,7 +340,7 @@ int SKILLSNEC_CheckNecromancerSkill(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     if (UnitGetType(pLocal2) != 4)
         return 0;
-    if (!sub_0000000140A45AB0(nLocal1, UnitGetClassEx((UNIT*)((Object_1409F3E10*)pLocal2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp"), 559)))
+    if (!sub_0000000140A45AB0(nLocal1, UnitGetClassEx((UNIT*)((UNIT*)pLocal2), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsNec.cpp"), 559)))
         return 0;
     if (UnitGetMode((UNIT const*)pLocal2) != 3)
         return 0;

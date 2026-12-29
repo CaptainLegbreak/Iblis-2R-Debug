@@ -27,7 +27,6 @@ struct D2StatEntryStrc;
 struct Object_14038C1A0;
 struct Object_140877F30;
 struct Object_14090BC00;
-struct Object_1409E9F30;
 struct Object_140A0D9D0_1;
 struct Object_140B14680;
 struct Object_140B159B0_3;
@@ -145,7 +144,7 @@ unsigned char DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
 void* DataTablesGetNumActs(unsigned char);   // 0x00000001409ABEB0
 int StatsGetState(UNIT*, int);   // 0x00000001409D1C80
 void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
-int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
+int sub_00000001409E9F30(D2DynamicPathStrc*);   // 0x00000001409E9F30
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0

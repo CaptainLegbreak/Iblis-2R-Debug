@@ -27,7 +27,7 @@ struct D2PlayerPairStrc_New;
 struct D2PlayerPetEntryStrc;
 struct D2PlayerPetListStrc;
 struct Object_140D78200_2;
-struct D2UnitStrc;
+struct UNIT;
 struct IAllocator;
 struct Object_140958DA0;
 struct Object_1409D5AE0;
@@ -1435,7 +1435,7 @@ static void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
         {
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
             BC_VERIFY(!hPet);
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)hPet));
+            GameFreeUnit(pArg1, (UNIT*)((UNIT*)hPet));
         }
         else
         {
@@ -1570,7 +1570,7 @@ static void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D780D0* 
                 DUNGEON_AllocDrlgDelete((ROOM*)pLocal6, 1, nLocal5);
                 if (!nArg5)
                 {
-                    GameFreeUnit((D2GameStrc*)pArg1, (UNIT*)((D2UnitStrc*)pLocal3));
+                    GameFreeUnit((D2GameStrc*)pArg1, (UNIT*)((UNIT*)pLocal3));
                 }
                 else
                 {

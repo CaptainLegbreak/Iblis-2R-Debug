@@ -22,7 +22,7 @@ struct D2SkillStrc;
 struct D2StatListExStrc;
 struct TStats;
 struct D2StatStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_14055C0E0_2;
 struct Object_14055C0E0_3;
 struct Object_1409D4600;
@@ -50,7 +50,6 @@ struct Object_1409E4880;
 struct Object_1409E3970;
 struct Object_1409E4A70;
 struct Object_1409E4A70_1;
-struct Object_1409E8EF0;
 struct Object_140A6CA10;
 struct Object_14379ECC0;
 struct S;
@@ -177,7 +176,7 @@ void sub_00000001409DCDE0(int nArg1, int nArg2, int nArg3, int nArg4, int nArg5,
 int sub_00000001409DCF00(unsigned char nArg1, UNIT* pArg2, int nArg3, int nArg4, short* pArg5, int nArg6);   // 0x00000001409DCF00
 bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, void* pArg8);   // 0x00000001409DD0B0
 int sub_00000001409DD6E0(void* pArg1);   // 0x00000001409DD6E0
-int sub_00000001409DD730(D2UnitStrc* pArg1);   // 0x00000001409DD730
+int sub_00000001409DD730(UNIT* pArg1);   // 0x00000001409DD730
 int sub_00000001409DD7A0(UNIT* pArg1, int nArg2, int nArg3);   // 0x00000001409DD7A0
 int sub_00000001409DF820(void* pArg1, int nArg2);   // 0x00000001409DF820
 int sub_00000001409DF880(int nArg1, int* pArg2);   // 0x00000001409DF880
@@ -243,7 +242,7 @@ int sub_0000000140899F50(unsigned char, int);   // 0x0000000140899F50
 int sub_00000001408A0F50(unsigned char, int);   // 0x00000001408A0F50
 int sub_00000001408AC0D0(unsigned char, int);   // 0x00000001408AC0D0
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
@@ -301,7 +300,7 @@ void sub_00000001409E6E90(void*, void*);   // 0x00000001409E6E90
 void sub_00000001409E70C0(void*, void*);   // 0x00000001409E70C0
 void* sub_00000001409E7180(void*);   // 0x00000001409E7180
 void PATH_SetVelocity(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
-void PATH_SetTargetPos(Object_1409E8EF0*, unsigned int, unsigned int);   // 0x00000001409E8EF0
+void PATH_SetTargetPos(D2DynamicPathStrc*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 void PATH_SetMoveTestCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E9450
 int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480

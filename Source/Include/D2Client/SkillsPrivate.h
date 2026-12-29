@@ -21,7 +21,7 @@ struct D2AnimSeqTxt;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2StatListExStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_1408A6D70;
 struct Float2;
 struct Item_14011C0A0;
@@ -35,12 +35,8 @@ struct Object_1408A73E0_1;
 struct Object_1408A73E0_2;
 struct Object_14090BA80;
 struct Object_1409D4600;
-struct Object_1409E8A10;
-struct Object_1409E8AC0;
-struct Object_1409E97E0;
 struct Object_1409F7650_1;
 struct Object_1409FC080_1;
-struct Object_140A3EC50;
 struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140AF7E30_1;
@@ -439,7 +435,7 @@ void RoomGetClientRooms(Object_14090BA80*, void**, int*);   // 0x000000014090BA8
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
@@ -508,9 +504,9 @@ void sub_00000001409E8340(UNIT*, int);   // 0x00000001409E8340
 void PATH_SetVelocity(D2DynamicPathStrc*, int, void*, int);   // 0x00000001409E85E0
 int PATH_GetVelocity(D2DynamicPathStrc*);   // 0x00000001409E86B0
 int PATH_GetNumberOfPathPoints(D2DynamicPathStrc*);   // 0x00000001409E88A0
-int PATH_GetPathPoints(Object_1409E8A10*, void**);   // 0x00000001409E8A10
+int PATH_GetPathPoints(D2DynamicPathStrc*, void**);   // 0x00000001409E8A10
 unsigned char PATH_GetDirection(void*);   // 0x00000001409E8A50
-unsigned char sub_00000001409E8AC0(Object_1409E8AC0*);   // 0x00000001409E8AC0
+unsigned char sub_00000001409E8AC0(D2DynamicPathStrc*);   // 0x00000001409E8AC0
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 void PATH_SetDirection(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 void* sub_00000001409E8D60(D2DynamicPathStrc*);   // 0x00000001409E8D60
@@ -524,7 +520,7 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409
 void PATH_SetMoveTestCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E9450
 int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
-void PATH_SetDist(Object_1409E97E0*, unsigned char);   // 0x00000001409E97E0
+void PATH_SetDist(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E97E0
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 void PATH_SetStepNum(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E9DD0
 int PATH_GetUnitCollisionPattern(UNIT*);   // 0x00000001409E9F90
@@ -609,7 +605,7 @@ int sub_0000000140A36AA0(void*, void*, void*, int);   // 0x0000000140A36AA0
 void sub_0000000140A3EBC0(D2SeedStrc*);   // 0x0000000140A3EBC0
 int PATH_GetPrecisionX(const D2DynamicPathStrc*);   // 0x0000000140A3EBF0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
-void sub_0000000140A3EC50(Object_140A3EC50*, int, int);   // 0x0000000140A3EC50
+void sub_0000000140A3EC50(D2DynamicPathStrc*, int, int);   // 0x0000000140A3EC50
 int ITEMSDataTestFlagsDebug(void*, int, int, void*);   // 0x0000000140A40170
 int ITEMSIsA(UNIT*, int);   // 0x0000000140A411A0
 int ITEMS_CheckIfThrowable(void*);   // 0x0000000140A42290

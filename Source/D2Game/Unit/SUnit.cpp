@@ -27,16 +27,13 @@ struct D2MonsterLevelOverrideStrc;
 struct D2ObjectDataStrc;
 struct D2RoomCoordsStrc;
 struct D2UnitLevelSettingsStrc;
-struct D2UnitStrc;
-struct D2UnitStrc_GameFreeUnit;
+struct UNIT;
 struct Game;
 struct IAllocator;
 struct ROOM;
 struct Object_14090DB00;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
-struct Object_1409E9F30;
-struct UNIT;
 struct Object_1409F84E0;
 struct Object_140A3EBC0;
 struct D2GameStrc;
@@ -98,7 +95,7 @@ typedef void (*Fn_140CA3680)(void*, void*, void*, void*, void*);
 struct D2GameStrc_SUNIT_AddToList
 {
     char _unk0x0000[0x3638];
-    struct D2UnitStrc* ptMissiles;          // 0x3638
+    struct UNIT* ptMissiles;          // 0x3638
 };
 struct D2UnitLevelSettingsStrc
 {
@@ -129,35 +126,6 @@ struct D2RoomCoordsStrc
     int nTileY;                             // 0x14
     int nTileWidth;                         // 0x18
     int nTileHeight;                        // 0x1C
-};
-struct D2UnitStrc
-{
-    int dwType;                             // 0x00
-    int nClassId;                           // 0x04
-    int dwId;                               // 0x08
-    int nMode;                              // 0x0C
-    D2ObjectDataStrc* pData;                // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x74];
-    unsigned char bB4;                      // 0xB4
-    char _unk0xB5[0xB];
-    void* pC0;                              // 0xC0
-    char _unk0xC8[0x5C];
-    unsigned int dwFlags;                   // 0x124
-    unsigned int dwFlagsEx;                 // 0x128
-    char _unk0x12C[0x2C];
-    D2UnitStrc* ptNext;                     // 0x158
-};
-struct D2UnitStrc_GameFreeUnit
-{
-    int eType;                              // 0x00
-    char _unk0x04[0xC];
-    void* p10;                              // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x80];
-    void* pC0;                              // 0xC0
 };
 struct Game
 {
@@ -405,8 +373,8 @@ void SUNIT_IterateLivingPlayers(D2GameStrc* ptGame, Fn_140C9BA40 pfnIterate, voi
 // iblis: differs the caller's types
 
 static void sub_0000000140C9EC50(UNIT* pArg1, int nArg2);
-static D2UnitStrc** sub_0000000140C9ED20(int nArg1, D2GameStrc* pArg2, int nArg3);
-static void SUNIT_AddToList(D2GameStrc* ptGame, D2UnitStrc* ptUnit);
+static UNIT** sub_0000000140C9ED20(int nArg1, D2GameStrc* pArg2, int nArg3);
+static void SUNIT_AddToList(D2GameStrc* ptGame, UNIT* ptUnit);
 static void sub_0000000140C9EF80(D2GameStrc* pArg1, UNIT* pArg2);
 static int sub_0000000140C9F070(void* pArg1, UNIT* pArg2);
 static void sub_0000000140C9F2D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT** pArg4, UNIT** pArg5);
@@ -479,7 +447,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
 #line 1023 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT(0);
     }
-    SUNIT_AddToList((D2GameStrc*)ptGame, (D2UnitStrc*)ptUnit);
+    SUNIT_AddToList((D2GameStrc*)ptGame, ptUnit);
     if (UnitGetRoom(pArg1))
         sub_0000000140A81DE0(pArg1);
     if (nArg6 == 0)
@@ -539,74 +507,74 @@ void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStr
 }
 
 // 0x0000000140C98F80
-void GameFreeUnit(D2GameStrc* ptGame, D2UnitStrc* pArg2)
+void GameFreeUnit(D2GameStrc* ptGame, UNIT* pArg2)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptGame != 0);
-    D2UnitStrc_GameFreeUnit* ptUnit = ((D2UnitStrc_GameFreeUnit*)pArg2);
+    UNIT* ptUnit = (pArg2);
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptUnit);
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptUnit->eType < NUM_UNITTYPE);
-    sub_0000000140C99A80((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2), ptGame, 0);
-    if (ptUnit->pC0)
+    sub_0000000140C99A80((UNIT*)(pArg2), ptGame, 0);
+    if (ptUnit->pQuestEventList)
     {
-        sub_0000000140D9DCD0(ptGame, ptUnit->pC0);
-        ptUnit->pC0 = nullptr;
+        sub_0000000140D9DCD0(ptGame, ptUnit->pQuestEventList);
+        ptUnit->pQuestEventList = nullptr;
     }
     void* pLocal1;
     void* pLocal2;
     switch (ptUnit->eType)
     {
     case 0:
-        sub_0000000140E7F9F0(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
-        PLAYER_RemoveTownPortal(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
-        PARTY_LeaveParty(ptGame, (UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
-        PLAYER_Destroy(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
-        if (ptUnit->p38)
+        sub_0000000140E7F9F0(ptGame, (pArg2));
+        PLAYER_RemoveTownPortal(ptGame, (pArg2));
+        PARTY_LeaveParty(ptGame, (UNIT*)(pArg2));
+        PLAYER_Destroy(ptGame, (pArg2));
+        if (((D2DynamicPathStrc *)ptUnit->pPath))
         {
-            PATH_FreeDynamicPath(ptUnit->p38);
-            UnitSetPath((D2UnitStrc*)((D2UnitStrc_GameFreeUnit*)pArg2), nullptr);
+            PATH_FreeDynamicPath(((D2DynamicPathStrc *)ptUnit->pPath));
+            UnitSetPath((UNIT*)(pArg2), nullptr);
         }
         break;
     case 1:
-        sub_0000000140E7FC10(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
-        if (ptUnit->p38)
+        sub_0000000140E7FC10(ptGame, (pArg2));
+        if (((D2DynamicPathStrc *)ptUnit->pPath))
         {
-            PATH_FreeDynamicPath(ptUnit->p38);
-            UnitSetPath((D2UnitStrc*)((D2UnitStrc_GameFreeUnit*)pArg2), nullptr);
+            PATH_FreeDynamicPath(((D2DynamicPathStrc *)ptUnit->pPath));
+            UnitSetPath((UNIT*)(pArg2), nullptr);
         }
-        sub_0000000140E03880(ptGame, (UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
+        sub_0000000140E03880(ptGame, (UNIT*)(pArg2));
         break;
     case 2:
-        sub_0000000140D8F9B0(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
-        UnitFreeStaticPath((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
+        sub_0000000140D8F9B0(ptGame, (pArg2));
+        UnitFreeStaticPath((UNIT*)(pArg2));
         pLocal1 = sub_0000000141A00380();
-        pLocal2 = ptUnit->p10;
+        pLocal2 = (*(void **)&ptUnit->uTypeData);
         sub_0000000140CA1780(pLocal1, pLocal2);
         break;
     case 3:
-        if (ptUnit->p38)
+        if (((D2DynamicPathStrc *)ptUnit->pPath))
         {
-            PATH_FreeDynamicPath(ptUnit->p38);
-            UnitSetPath((D2UnitStrc*)((D2UnitStrc_GameFreeUnit*)pArg2), nullptr);
+            PATH_FreeDynamicPath(((D2DynamicPathStrc *)ptUnit->pPath));
+            UnitSetPath((UNIT*)(pArg2), nullptr);
         }
-        sub_0000000140DDB7C0(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
+        sub_0000000140DDB7C0(ptGame, (pArg2));
         break;
     case 4:
 #line 138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT(ptUnit->eType == UNIT_ITEM);
-        sub_0000000140C08570(ptGame, ((D2UnitStrc_GameFreeUnit*)pArg2));
-        ItemDataFree((UNIT*)ptUnit);
-        UnitFreeStaticPath((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
+        sub_0000000140C08570(ptGame, (pArg2));
+        ItemDataFree(ptUnit);
+        UnitFreeStaticPath((UNIT*)(pArg2));
         break;
     case 5:
-        UnitFreeStaticPath((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
+        UnitFreeStaticPath((UNIT*)(pArg2));
     }
     int nLocal3 = ptUnit->eType;
-    SUNITEVENT_FreeEventList(ptGame, (UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
-    D2GAME_SUNITMSG_FreeUnitMessages((UNIT*)((D2UnitStrc_GameFreeUnit*)pArg2));
-    sub_00000001409F6330((UNIT*)ptUnit);
+    SUNITEVENT_FreeEventList(ptGame, (UNIT*)(pArg2));
+    D2GAME_SUNITMSG_FreeUnitMessages((UNIT*)(pArg2));
+    sub_00000001409F6330(ptUnit);
     --g_0000000149EAA2C8[nLocal3];
 }
 
@@ -783,7 +751,7 @@ void sub_0000000140C99A80(UNIT* pArg1, D2GameStrc* pArg2, int nArg3)
         PATH_RemoveCollisionFootprint(ptUnit);
     }
     if (nArg3 == 0)
-        UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)pArg1);
+        UNITROOM_RemoveUnitFromRoom(pArg1);
     sub_0000000140C9EF80(pArg2, ptUnit);
 }
 
@@ -927,7 +895,7 @@ void sub_0000000140C9A0D0(D2GameStrc* ptGame)
     {
         UNIT* pLocal2 = pLocal1;
         pLocal1 = pLocal1->pListNext;
-        GameFreeUnit(ptGame, (D2UnitStrc*)pLocal2);
+        GameFreeUnit(ptGame, pLocal2);
     }
     ptGame->pTileList = nullptr;
 }
@@ -2005,7 +1973,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
     {
     case 0:
         PATH_FreeDynamicPath(UnitGetPath(hUnit));
-        UnitSetPath((D2UnitStrc*)hUnit, nullptr);
+        UnitSetPath(hUnit, nullptr);
         PATH_AllocDynamicPath(pArg3, (int)nArg4, (int)nArg5, hUnit, 0);
         PLAYER_InitializePosition(ptGame, (Unit*)pLocal1, nArg4, nArg5);
         if (UnitGetMode((UNIT const*)hUnit) == 17 || !UnitGetMode((UNIT const*)hUnit))
@@ -2017,7 +1985,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         break;
     case 1:
         PATH_FreeDynamicPath(UnitGetPath(hUnit));
-        UnitSetPath((D2UnitStrc*)hUnit, nullptr);
+        UnitSetPath(hUnit, nullptr);
         PATH_AllocDynamicPath(pArg3, (int)nArg4, (int)nArg5, hUnit, 0);
         sub_0000000140E03040(ptGame, pLocal1, nArg4, nArg5, 0);
         if (sub_0000000140C9F070(ptGame, pLocal1))
@@ -2050,7 +2018,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         break;
     case 3:
         PATH_FreeDynamicPath(UnitGetPath(hUnit));
-        UnitSetPath((D2UnitStrc*)hUnit, nullptr);
+        UnitSetPath(hUnit, nullptr);
         PATH_AllocDynamicPath(pArg3, (int)nArg4, (int)nArg5, hUnit, 0);
         break;
     case 5:
@@ -2377,7 +2345,7 @@ void SUNIT_SetAlignment(UNIT* pArg1, unsigned char nArg2, int nArg3)
     BC_ASSERT(eAlignNew < NUM_ALIGNMENT);
     if (UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 351 && UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 352 && UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 353 && eAlignNew == 0 && UnitTestFlag(pArg1, (unsigned int)0x80000000))
         return;
-    TStats* hList = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg1), 105);
+    TStats* hList = STATLIST_GetStatListFromUnitAndState((UNIT*)(pArg1), 105);
     if (!hList)
     {
         int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBC2);
@@ -2429,7 +2397,7 @@ bool sub_0000000140C9E810(void* pArg1)
         nLocal1 = (unsigned char)sub_0000000140C18000(pArg1);
     }
     }
-    return sub_00000001409E9F30((Object_1409E9F30*)UnitGetPath((UNIT*)pArg1)) && nLocal1;
+    return sub_00000001409E9F30((D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg1)) && nLocal1;
 }
 
 // 0x0000000140C9E8B0
@@ -2502,7 +2470,7 @@ void* SUNIT_CreatePresetUnit(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg
             tLocal2.n18 = RoomGetLevelID((ROOM*)((ROOM*)pArg2));
             if (!D2GAME_InitItemStats(pArg1, &pLocal1, &tLocal2, 1))
             {
-                GameFreeUnit(pArg1, (D2UnitStrc*)pLocal1);
+                GameFreeUnit(pArg1, (UNIT*)pLocal1);
                 return 0;
             }
         }
@@ -2538,45 +2506,45 @@ int sub_0000000140C9EC90(D2GameStrc* pArg1, int eTOU)
 }
 
 // 0x0000000140C9ED20
-static D2UnitStrc** sub_0000000140C9ED20(int nArg1, D2GameStrc* pArg2, int nArg3)
+static UNIT** sub_0000000140C9ED20(int nArg1, D2GameStrc* pArg2, int nArg3)
 {
     switch (nArg1)
     {
     case 0:
-        return (D2UnitStrc**)(&((void**)&pArg2->pPlayerList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
+        return (UNIT**)(&((void**)&pArg2->pPlayerList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
     case 1:
-        return (D2UnitStrc**)(&((void**)&pArg2->pMonsterList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
+        return (UNIT**)(&((void**)&pArg2->pMonsterList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
     case 2:
-        return (D2UnitStrc**)(&((void**)&pArg2->pObjectList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
+        return (UNIT**)(&((void**)&pArg2->pObjectList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
     case 3:
-        return (D2UnitStrc**)(&((void**)&pArg2->pMissileList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
+        return (UNIT**)(&((void**)&pArg2->pMissileList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
     case 4:
-        return (D2UnitStrc**)(&((void**)&pArg2->pItemList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
+        return (UNIT**)(&((void**)&pArg2->pItemList)[(unsigned long long)(unsigned int)sub_0000000140CA3EE0(nArg3)]);
     }
     return nullptr;
 }
 
 // 0x0000000140C9EE00
-static void SUNIT_AddToList(D2GameStrc* ptGame, D2UnitStrc* ptUnit)
+static void SUNIT_AddToList(D2GameStrc* ptGame, UNIT* ptUnit)
 {
-    D2UnitStrc** pptList;
-    if (ptUnit->dwType == 5)
+    UNIT** pptList;
+    if (ptUnit->eType == 5)
         pptList = &((D2GameStrc_SUNIT_AddToList*)ptGame)->ptMissiles;
     else
-        pptList = sub_0000000140C9ED20(UnitGetType((UNIT*)ptUnit), (D2GameStrc*)((D2GameStrc_SUNIT_AddToList*)ptGame), (*(unsigned int*)&ptUnit->dwId));
-    D2UnitStrc* ptUnitCurr = *pptList;
-    D2UnitStrc* ptUnitPrev = nullptr;
+        pptList = sub_0000000140C9ED20(UnitGetType(ptUnit), (D2GameStrc*)((D2GameStrc_SUNIT_AddToList*)ptGame), (*(unsigned int*)&ptUnit->dwId));
+    UNIT* ptUnitCurr = *pptList;
+    UNIT* ptUnitPrev = nullptr;
     while (ptUnitCurr && (*(unsigned int*)&ptUnitCurr->dwId) > (*(unsigned int*)&ptUnit->dwId))
     {
         ptUnitPrev = ptUnitCurr;
-        ptUnitCurr = ptUnitCurr->ptNext;
+        ptUnitCurr = ptUnitCurr->pListNext;
     }
     char szTemp[256];
 #line 831 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    BC_ASSERT_WITH(!ptUnitCurr || ((*(unsigned int*)&ptUnitCurr->dwId) != (*(unsigned int*)&ptUnit->dwId)), "!ptUnitCurr || (ptUnitCurr->dwId != ptUnit->dwId)", "csprintf(szTemp, \"Tried to add a duplicate unit - Type:%d Class:%d Id:%u\\n\", ptUnit->eType, ptUnit->nClass, uint(ptUnit->dwId))", sub_0000000140546760, csprintf(szTemp, "Tried to add a duplicate unit - Type:%d Class:%d Id:%u\n", ptUnit->dwType, ptUnit->nClassId, uint((*(unsigned int*)&ptUnit->dwId))));
-    ptUnit->ptNext = ptUnitCurr;
+    BC_ASSERT_WITH(!ptUnitCurr || ((*(unsigned int*)&ptUnitCurr->dwId) != (*(unsigned int*)&ptUnit->dwId)), "!ptUnitCurr || (ptUnitCurr->dwId != ptUnit->dwId)", "csprintf(szTemp, \"Tried to add a duplicate unit - Type:%d Class:%d Id:%u\\n\", ptUnit->eType, ptUnit->nClass, uint(ptUnit->dwId))", sub_0000000140546760, csprintf(szTemp, "Tried to add a duplicate unit - Type:%d Class:%d Id:%u\n", ptUnit->eType, ptUnit->nClass, uint((*(unsigned int*)&ptUnit->dwId))));
+    ptUnit->pListNext = ptUnitCurr;
     if (ptUnitPrev)
-        ptUnitPrev->ptNext = ptUnit;
+        ptUnitPrev->pListNext = ptUnit;
     else
         *pptList = ptUnit;
 }

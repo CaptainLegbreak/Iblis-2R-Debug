@@ -23,14 +23,12 @@ struct D2ModeChangeStrc;
 struct D2MonsterInitStrc;
 struct D2SuperUniqueTreasureStrc;
 struct D2UnitEventStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct GameCreateInfo;
 struct IAllocator;
 struct Local;
 struct TStats;
-struct Object_1409E8EF0;
-struct Object_1409E97E0;
 struct Object_140A3EBC0;
 struct Object_140ADBD30;
 struct Object_140C16DB0;
@@ -1038,7 +1036,7 @@ void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int 
         int anStates[2] = { 2, 62 };
         int nStates = 2;
         for (int i = 0; i < nStates && !hStatList; ++i)
-            hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, anStates[i]);
+            hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, anStates[i]);
         UnitSetNodeIndex(hUnit, 0);
         UNIT* hKiller = nullptr;
         if (hStatList)
@@ -1129,7 +1127,7 @@ static void MONSTERMODE_FireMissileVolley(D2GameStrc* pArg1, void* pArg2, int nA
             {
                 nLocal8 = -nLocal8;
             }
-            PATH_SetTargetPos((Object_1409E8EF0*)pLocal3, nLocal5 + nLocal7, nLocal6 + nLocal8);
+            PATH_SetTargetPos((D2DynamicPathStrc*)pLocal3, nLocal5 + nLocal7, nLocal6 + nLocal8);
             SKILLS_CreateMissileAtOffset(pArg1, nArg3, (UNIT*)pArg2, 0, 1, GetUnitCastId((UNIT*)pArg2), 0, 0, 0, 0, 0);
         }
         PATH_SetPathTarget(pLocal3, pLocal4);
@@ -1667,9 +1665,9 @@ int MONSTERMODE_StartKnockback(D2GameStrc* pArg1, Object_140C1B2E0* pArg2)
     int nLocal7 = sub_00000001403A8EA0(pLocal1);
     unsigned char nLocal8 = pArg1->gameVersion;
     if (sub_00000001403A8E10(nLocal8, (int)nLocal7) != 78)
-        PATH_SetDist((Object_1409E97E0*)pLocal6, 5);
+        PATH_SetDist(pLocal6, 5);
     else
-        PATH_SetDist((Object_1409E97E0*)pLocal6, 10);
+        PATH_SetDist(pLocal6, 10);
     PATH_CalculatePath(pLocal6, pLocal1, 0, 1);
     SUNIT_SetCombatMode(pArg1, pLocal1, 13);
     return 1;

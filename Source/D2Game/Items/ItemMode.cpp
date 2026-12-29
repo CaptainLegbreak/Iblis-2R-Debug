@@ -129,7 +129,7 @@ struct Object_140A2A9E0;
 struct Object_140C6B930;
 struct Object_140C6B930_2;
 struct Object_140C6B930_in682F0;
-struct Object_140C6BB50;
+struct UNIT;
 struct Object_140C6BB50_1;
 struct Object_140923BE0;
 struct Object_140C6CF20_1;
@@ -288,7 +288,6 @@ struct D2QuestItemStrc
 
     D2QuestItemStrc(int& dwCode, unsigned char& nNumber);   // 0x0000000140C71920
 };
-struct UNIT;
 struct Object_140C71C90
 {
     UNIT* p00;                              // 0x00
@@ -786,11 +785,6 @@ struct Object_140C6B930_in682F0
     unsigned char n3C00;                    // 0x3C00
     char _unk0x3C01[0xC7F];
     unsigned char n4880;                    // 0x4880
-};
-struct Object_140C6BB50
-{
-    char _unk0x00[0x10];
-    Object_140C6BB50_1* p10;                // 0x10
 };
 struct Object_140C6BB50_1
 {
@@ -3428,18 +3422,18 @@ void* AdvancedStashGetItem(UNIT* proxy, int nArg2)
 }
 
 // 0x0000000140C6BB50
-bool sub_0000000140C6BB50(Object_140C6BB50* pArg1)
+bool sub_0000000140C6BB50(UNIT* pArg1)
 {
     if (!pArg1)
         return false;
-    return pArg1->p10->bA4;
+    return (*(Object_140C6BB50_1 **)&pArg1->uTypeData)->bA4;
 }
 
 // 0x0000000140C6BB80
 bool sub_0000000140C6BB80(void* pArg1, int nArg2)
 {
     void* pLocal1 = AdvancedStashGetItem((UNIT*)pArg1, nArg2);
-    return sub_0000000140C6BB50((Object_140C6BB50*)pLocal1);
+    return sub_0000000140C6BB50((UNIT*)pLocal1);
 }
 
 // 0x0000000140C6BBC0

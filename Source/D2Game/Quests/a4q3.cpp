@@ -25,7 +25,7 @@ struct D2NoValueStrc;
 struct D2QuestDataStrc_a4q3;
 struct D2QuestObjectArgStrc;
 struct OBJECT_MODE_NEUTRAL;
-struct Object_1409F3E10;
+struct UNIT;
 struct Object_140DA07C0;
 struct Object_140DA52F0;
 struct Object_140F2B690;
@@ -579,7 +579,7 @@ void ACT4Q3_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F2C100_1* 
 void* ACT4Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F2C380* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    unsigned short nLocal2 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2->p10), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"), 527);
+    unsigned short nLocal2 = UnitGetClassEx((UNIT*)((UNIT*)pArg2->p10), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"), 527);
     if (nLocal2 == 246)
     {
         Object_140F2C380_1* pLocal3 = (Object_140F2C380_1*)(&pLocal1->tState);

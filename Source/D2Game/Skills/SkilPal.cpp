@@ -25,15 +25,13 @@ struct D2HolyFreezeStrc;
 struct D2InventoryStrc;
 struct D2SeqFrameStrc;
 struct D2UnitLevelSettingsStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct MissileParams;
-struct Object_1401B5340;
 struct TStats;
 struct Object_140914850;
 struct Object_140914A40;
 struct Object_140914E60;
-struct Object_1409E9D90;
 struct Object_140BC19B0;
 struct Object_140E3BB00;
 struct Object_140E7F4E0;
@@ -216,7 +214,7 @@ int SKILLS_SrvDo150_Smite(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
         int nMaximum = ptItemsTxt->maxdam << 8;
         if (StatsGetState(hUnit, 101))
         {
-            void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, 101);
+            void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, 101);
             if (hStatList)
             {
                 int nShieldSkill = sub_0000000140916610(hStatList);
@@ -492,7 +490,7 @@ int SKILLS_SrvSt31_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSk
 #line 964 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
             if (UnitGetClassEx(hUnit, __FILE__, __LINE__) == 211)
                 ptSkillData->n28 = 15;
-            PATH_ClearPreviousTargetPoint((Object_1409E9D90*)hPath);
+            PATH_ClearPreviousTargetPoint(hPath);
             PATH_SetNewDistance(hPath, 20);
         }
     }
@@ -789,7 +787,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     int bConvert = 0;
     void* ptDamage = SUNITDMG_GetDamageFromUnits(hUnit, hTarget);
     if (ptDamage)
-        bConvert = SKILLS_CanConvertTarget((D2GameStrc*)((Object_140E3BB00*)ptGame), (UNIT*)((Object_1401B5340*)hUnit), hTarget, nSkillId, nSkillLevel, ptDamage, 1);
+        bConvert = SKILLS_CanConvertTarget((D2GameStrc*)((Object_140E3BB00*)ptGame), (UNIT*)(hUnit), hTarget, nSkillId, nSkillLevel, ptDamage, 1);
 #line 1570 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
@@ -799,9 +797,9 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         ((bool(*)(D2GameStrc*, UNIT*, UNIT*, int, unsigned char))Drain)(ptGame, hUnit, hTarget, 0, true);
         return 1;
     }
-    int nExpire = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel) + ptGame->nFrame;
+    int nExpire = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hUnit), (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel) + ptGame->nFrame;
     nExpire = D2_MAX(nExpire, ptGame->nFrame + 1);
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, ptSkill->wAuraTargetState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hTarget, ptSkill->wAuraTargetState);
     if (!hStatList)
     {
 #line 1588 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
@@ -816,7 +814,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         SKILLS_GetPassiveState(hTarget, ptSkill->wAuraTargetState, 1);
     }
     sub_00000001409165B0(hStatList, ptSkill->sumskill[0]);
-    int nPassiveLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)((Object_1401B5340*)hUnit), (unsigned int)(((int*)&(*(const int(*)[5])&ptSkill->sumsk1calc))[0]), nSkillId, nSkillLevel);
+    int nPassiveLevel = sub_0000000140AE7590(ptGame->gameVersion, (UNIT*)(hUnit), (unsigned int)(((int*)&(*(const int(*)[5])&ptSkill->sumsk1calc))[0]), nSkillId, nSkillLevel);
     if (nPassiveLevel > 0)
         nPassiveLevel = (nPassiveLevel << 1) | (ptSkill->Param[4] == 1);
     sub_0000000140916670(hStatList, nPassiveLevel);
@@ -835,7 +833,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     }
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
     int nLevel = StatsGetCurrentStat(hUnit, 12, 0);
-    if (nTargetLevel && nLevel < nTargetLevel && !STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hTarget, 109))
+    if (nTargetLevel && nLevel < nTargetLevel && !STATLIST_GetStatListFromUnitAndState(hTarget, 109))
     {
 #line 1630 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
         int nTargetId = UnitGetIdEx(hTarget, __FILE__, __LINE__);
@@ -1056,7 +1054,7 @@ static int sub_0000000140E3A410(Game* pArg1, UNIT* pArg2, int nArg3)
         short nLocal6 = *pLocal4;
         if (StatsGetState(pArg2, nLocal6))
         {
-            TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nLocal6);
+            TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal6);
             if (pLocal7)
             {
                 int nLocal8 = sub_0000000140916490(pLocal7) - pArg1->n170;
@@ -1224,7 +1222,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
     ((int(*)(GameVersion, StatList*, int, int, unsigned short))StatListSetStat)((GameVersion)pAuraCallback->pGame->gameVersion, (StatList*)hStatList, 202, ptPulse->nCastId, 0);
     if (ptPulse->n90 > 0 && pAuraCallback->pOwner == hUnit)
     {
-        void* hOldStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptPulse->n90);
+        void* hOldStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptPulse->n90);
         if (hOldStatList)
         {
             sub_00000001409160B0(hUnit, hOldStatList);
@@ -1406,7 +1404,7 @@ static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, TSt
     SKILLS_GetPassiveState(pArg2, nArg3, 0);
     SUNIT_SetAlignment(pArg2, 0, 1);
     sub_0000000140E7FC10(SUNIT_GetGameFromUnit(pArg2), pArg2);
-    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 109);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg2, 109);
     if (pLocal1)
     {
         int nLocal2 = STATLIST_GetStatValue(nArg1, pLocal1, 176, 0);

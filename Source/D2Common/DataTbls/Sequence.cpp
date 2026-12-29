@@ -11,7 +11,7 @@
 struct D2AnimSeqRecordStrc;
 struct D2AnimSeqTxt;
 struct D2SkillStrc;
-struct Object_1409F4B40;
+struct UNIT;
 struct Object_140B18C00;
 struct Object_140B18C50;
 struct Object_140B18E80;
@@ -143,7 +143,7 @@ void DATATBLS_GetSequenceEvent(Object_140B18C50* pArg1, int nArg2, int* pArg3)
 static int sub_0000000140B18E80(void* pArg1, int nArg2)
 {
     int nLocal1;
-    COMPOSIT_GetWeaponClassId((UNIT*)pArg1, UnitGetInventoryEx((Object_1409F4B40*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp", 0x65C), &nLocal1, nArg2, 1);
+    COMPOSIT_GetWeaponClassId((UNIT*)pArg1, UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp", 0x65C), &nLocal1, nArg2, 1);
     int nLocal2 = 0;
     for (; nLocal2 < 14; ++nLocal2)
     {

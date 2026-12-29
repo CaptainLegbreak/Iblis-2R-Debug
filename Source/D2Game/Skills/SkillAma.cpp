@@ -21,7 +21,7 @@ struct D2GameStrc;
 struct Game;
 struct Group_140E25110_5;
 struct MissileParams;
-struct Object_1401B5340;
+struct UNIT;
 struct Object_140BC19B0;
 struct Object_140E25110_1;
 struct Object_140E25110_2;
@@ -323,7 +323,7 @@ int SKILLS_SrvSt10_LightningStrike(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId
 }
 
 // 0x0000000140E260D0
-int sub_0000000140E260D0(D2GameStrc* pArg1, Object_1401B5340* pArg2, int nArg3, int nArg4)
+int sub_0000000140E260D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2SkillsTxt* ptData = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!ptData)
@@ -339,20 +339,20 @@ int sub_0000000140E260D0(D2GameStrc* pArg1, Object_1401B5340* pArg2, int nArg3, 
     Object_140E260D0 tLocal2;
     tLocal2.n00 = nArg3;
     tLocal2.n04 = nArg4;
-    tLocal2.n08 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, (unsigned int)(ptData->auralencalc), nArg3, nArg4);
+    tLocal2.n08 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(ptData->auralencalc), nArg3, nArg4);
     tLocal2.n0C = ptData->wAuraTargetState;
     for (int nLocal3 = 0; nLocal3 < 6; ++nLocal3)
     {
         int nLocal4 = ((short*)&ptData->wAuraStat)[nLocal3];
         Object_140E260D0_1 tLocal5;
         *(int*)sub_0000000140E29E20(&tLocal5, (void*)(long long)nLocal3) = nLocal4;
-        int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, (unsigned int)(((int*)&ptData->aurastatcalc)[nLocal3]), nArg3, nArg4);
+        int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&ptData->aurastatcalc)[nLocal3]), nArg3, nArg4);
         Object_140E260D0_2 tLocal7;
         *(int*)sub_0000000140E29DC0(&tLocal7, (void*)(long long)nLocal3) = nLocal6;
     }
-    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, (unsigned int)(ptData->aurarangecalc), nArg3, nArg4);
-    if (!sub_0000000140BF4C70(pArg1, (UNIT*)pArg2, ptData, nArg3, nArg4))
-        sub_0000000140BF3D90(pArg1, (UNIT*)pArg2, 0, 0, nLocal8, ptData->aurafilter, (void*)sub_0000000140E28BA0, &tLocal2, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp", 540);
+    int nLocal8 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(ptData->aurarangecalc), nArg3, nArg4);
+    if (!sub_0000000140BF4C70(pArg1, pArg2, ptData, nArg3, nArg4))
+        sub_0000000140BF3D90(pArg1, pArg2, 0, 0, nLocal8, ptData->aurafilter, (void*)sub_0000000140E28BA0, &tLocal2, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp", 540);
     return 1;
 }
 
@@ -760,7 +760,7 @@ int SKILLS_SrvDo015_Dopplezon(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     UNIT* hPet = (UNIT*)D2GAME_SummonPet(ptGame, &tSummon);
     if (!hPet)
         return 0;
-    UNITS_StoreOwner((D2UnitStrc*)hPet, hUnit);
+    UNITS_StoreOwner(hPet, hUnit);
     int nLife = StatsGetCurrentMaxHP(hUnit);
     int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[2]), nSkillId, nSkillLevel);
 #line 1180 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAma.cpp"
@@ -816,7 +816,7 @@ int SKILLS_SrvDo016_Valkyrie(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
     SKILLS_GetPassiveState(hPet, 93, 1);
-    UNITS_StoreOwner((D2UnitStrc*)hPet, hUnit);
+    UNITS_StoreOwner(hPet, hUnit);
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
     return 1;
 }

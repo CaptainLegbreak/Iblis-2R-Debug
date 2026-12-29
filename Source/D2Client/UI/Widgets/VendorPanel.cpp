@@ -706,7 +706,7 @@ struct D2ClientGlobalsStrc;
 struct Object_14074E6D0;
 struct Object_14074E6D0_2;
 struct Object_14074E6D0_3;
-struct Object_1409F4B40;
+struct UNIT;
 struct Object_14074E6D0_3
 {
     char _unk0x00[0x40];
@@ -748,7 +748,8 @@ void* sub_000000014088DC80(void*, void*);   // 0x000000014088DC80
 
 unsigned char UnitGetGameVersion(UNIT const*);   // 0x00000001409F3830
 int UnitGetClassEx(UNIT*, char const*, int);   // 0x00000001409F3E10
-void* UNITS_GetInventory(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
+void* UNITS_GetInventory(UNIT*, void*, int);   // 0x00000001409F4B40
+// iblis: differs a unit is one record; the single source has its own placeholder of it
 
 
 void OnMessage(Widget*, void*);   // 0x00000001415B04B0
@@ -784,7 +785,7 @@ void sub_000000014074E6D0(VendorPanel* pArg1, Object_14069B370* pArg2)
             bLocal4 = sub_000000014074EF90(pArg1, 0);
         break;
     case 0x2D5172CAC7C938CULL:
-        pLocal6 = (void*)INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 524));
+        pLocal6 = (void*)INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 524));
         if (!pLocal6)
         {
             if (nLocal3 == 0 || nLocal3 == 1)

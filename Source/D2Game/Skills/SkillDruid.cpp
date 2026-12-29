@@ -18,7 +18,7 @@
 struct D2ChargeStatesStrc;
 struct D2OptionalAreaStrc;
 struct D2SkillHitStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2GameStrc;
 struct Game;
 struct MissileParams;
@@ -89,7 +89,7 @@ struct Object_140E58FD0_1
 extern const NullOptStrc g_0000000145D6DC03;   // 0x0000000145D6DC03
 
 
-static int sub_0000000140E59E10(Game* ptGame, void* pArg2, D2UnitStrc* pArg3, int nArg4, int nArg5, int nArg6);
+static int sub_0000000140E59E10(Game* ptGame, void* pArg2, UNIT* pArg3, int nArg4, int nArg5, int nArg6);
 static void sub_0000000140E5A090(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7);
 static int sub_0000000140E5A210(int nDamage, int* pnAbsorb);
 
@@ -165,7 +165,7 @@ int sub_0000000140E55790(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nLe
 {
     if (nSkillLevel <= 0)
         return 0;
-    if (sub_0000000140E59E10((Game*)ptGame, hUnit, (D2UnitStrc*)hTarget, nLength, nSkillId, nSkillLevel))
+    if (sub_0000000140E59E10((Game*)ptGame, hUnit, hTarget, nLength, nSkillId, nSkillLevel))
         sub_0000000140E5A090(ptGame, hUnit, hTarget, nLength, nSkillId, nSkillLevel, nCastId);
     return 1;
 }
@@ -283,7 +283,7 @@ int SKILLS_SrvDo116_Wearwolf_Wearbear(Game* ptGame, UNIT* pArg2, int nArg3, int 
         return 0;
     }
     int nLocal2 = sub_0000000140AE7590(ptGame->gameVersion, pArg2, (unsigned int)(ptSkill->auralencalc), nArg3, nArg4);
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, ptSkill->wAuraState);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, ptSkill->wAuraState);
     if (pLocal3)
         return 0;
     if (nLocal2 > 0)
@@ -462,7 +462,7 @@ int SKILLS_SrvDo120_FeralRage_Maul(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId
         return 1;
     int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     int nExpireFrame = ptGame->nFrame + nLength;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
     {
 #line 744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
@@ -644,7 +644,7 @@ int SKILLS_SrvDo124_Armageddon_Hurricane(D2GameStrc* ptGame, UNIT* hUnit, int nS
     int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     nLength = nLength < 1 ? 1 : nLength;
     int nExpireFrame = ptGame->nFrame + nLength;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
     {
 #line 1158 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
@@ -702,7 +702,7 @@ int SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSki
         ROOM* hRoom = UnitGetRoom(hUnit);
         if (hRoom && DungeonTestRoomTown((Room*)hRoom))
         {
-            void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+            void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
             if (hStatList)
             {
                 sub_00000001409160B0(hUnit, hStatList);
@@ -763,7 +763,7 @@ int SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* ptGame, UNIT* hUnit, int n
         ROOM* hUnitRoom = UnitGetRoom(hUnit);
         if (hUnitRoom && DungeonTestRoomTown((Room*)hUnitRoom))
         {
-            void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+            void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
             if (hStatList)
             {
                 sub_00000001409160B0(hUnit, hStatList);
@@ -824,7 +824,7 @@ int SKILLS_SrvDo146_PeriodicRandomMissile(D2GameStrc* ptGame, UNIT* hUnit, int n
 }
 
 // 0x0000000140E58FD0
-int SKILLS_EventFunc25_AbsorbElementalDamage(Object_140E58FD0_1* ptGame, int nArg2, D2UnitStrc* hUnit, void* pArg4, Object_140E58FD0* ptData, int nArg6)
+int SKILLS_EventFunc25_AbsorbElementalDamage(Object_140E58FD0_1* ptGame, int nArg2, UNIT* hUnit, void* pArg4, Object_140E58FD0* ptData, int nArg6)
 {
 #line 1422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp"
     BC_ASSERT(hUnit);
@@ -879,7 +879,7 @@ int SKILLS_EventFunc25_AbsorbElementalDamage(Object_140E58FD0_1* ptGame, int nAr
     else
     {
         SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 0);
-        sub_00000001409160B0((UNIT*)hUnit, pLocal3);
+        sub_00000001409160B0(hUnit, pLocal3);
         sub_00000001409147C0(ptGame->gameVersion, pLocal3);
     }
     return 1;
@@ -901,7 +901,7 @@ int SKILLS_AllocTransformSkillCombat(D2GameStrc* ptGame, UNIT* hUnit, int nSkill
         void* ptStatesTxt = (void*)(sub_000000014070C680(ptGame->gameVersion, nState));
         if (!ptStatesTxt)
             continue;
-        void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nState);
+        void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, nState);
         if (!hStatList)
             continue;
         int nSkillId = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 350, 0);
@@ -1024,7 +1024,7 @@ int sub_0000000140E59A80(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 }
 
 // 0x0000000140E59E10
-static int sub_0000000140E59E10(Game* ptGame, void* pArg2, D2UnitStrc* pArg3, int nArg4, int nArg5, int nArg6)
+static int sub_0000000140E59E10(Game* ptGame, void* pArg2, UNIT* pArg3, int nArg4, int nArg5, int nArg6)
 {
     D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nArg5);
     if (!ptSkill)
@@ -1037,14 +1037,14 @@ static int sub_0000000140E59E10(Game* ptGame, void* pArg2, D2UnitStrc* pArg3, in
     TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState(pArg3, ptSkill->wAuraTargetState);
     if (pLocal2)
         return 0;
-    int nLocal3 = UnitGetIdEx((UNIT*)pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp", 835);
-    int nLocal4 = UnitGetType((UNIT*)pArg3);
+    int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillDruid.cpp", 835);
+    int nLocal4 = UnitGetType(pArg3);
     pLocal2 = (TStats*)sub_0000000140914660(2, nLocal1, nLocal4, nLocal3);
     if (!pLocal2)
         return 0;
     sub_0000000140914A40(pLocal2, ptSkill->wAuraTargetState);
     sub_0000000140915950(pLocal2, (void*)SKILLS_RemoveStateAndRefreshPassives);
-    sub_0000000140911120((UNIT*)pArg3, (D2StatListExStrc*)pLocal2, 1);
+    sub_0000000140911120(pArg3, (D2StatListExStrc*)pLocal2, 1);
     SKILLS_GetPassiveState(pArg3, ptSkill->wAuraTargetState, 1);
     sub_00000001409164B0(pLocal2, nLocal1);
     EVENT_SetEvent(ptGame, (Unit*)pArg3, 12, nLocal1, 0, 0, 0);

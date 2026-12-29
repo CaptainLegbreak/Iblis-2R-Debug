@@ -44,7 +44,7 @@ struct Object_1408CBF00_inCAA20;
 struct Object_1408CBF00_inCAF40;
 struct Object_1408CBF20_1;
 struct Object_1408CD260;
-struct Object_140C6BB50;
+struct UNIT;
 struct Object_1415B00B0;
 struct TypeField;
 struct sub_00000001403C03E0_Pair;
@@ -353,7 +353,7 @@ void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
     {
         pLocal3 = pThis->p600;
     }
-    unsigned char nLocal4 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal3);
+    unsigned char nLocal4 = (unsigned char)sub_0000000140C6BB50((UNIT*)pLocal3);
     void* pLocal5 = (Object_140551BD0**)&pThis->m_textBox.pVTable;
     ((void (*)(void*, unsigned char))((Object_140551BD0*)pThis->m_textBox.pVTable)->p50)(pLocal5, nLocal4 > 0 ? true : false);
     void* pLocal6 = (Object_140551BD0**)&pThis->m_textBox.pVTable;
@@ -370,7 +370,7 @@ void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
 // 0x00000001408CAA20
 void sub_00000001408CAA20(AdvancedStashSlotWidget* pThis)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((pThis));
+    UNIT* pLocal1 = (UNIT*)sub_00000001408CBF00((pThis));
     bool bLocal2 = sub_0000000140C6BB50(pLocal1);
     unsigned char nLocal3 = pLocal1 && bLocal2 ? false : true;
     UNIT* pLocal4 = (UNIT*)GetItemInCursor();
@@ -435,7 +435,7 @@ void sub_00000001408CAEE0(AdvancedStashSlotWidget* pThis, void* pArg2)
 // 0x00000001408CAF40
 void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned char page)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00((pThis));
+    UNIT* pLocal1 = (UNIT*)sub_00000001408CBF00((pThis));
     void* pLocal2 = sub_00000001408CBE70((pThis));
     if (!sub_0000000140C6BB50(pLocal1))
         return;
@@ -460,7 +460,7 @@ void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned 
 // 0x00000001408CB050
 void sub_00000001408CB050(AdvancedStashSlotWidget* pArg1, void* pArg2, unsigned char page, unsigned char nArg4)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pArg1);
+    UNIT* pLocal1 = (UNIT*)sub_00000001408CBF00(pArg1);
     void* pLocal2 = sub_00000001408CBE70(pArg1);
     if (!sub_0000000140C6BB50(pLocal1))
         return;
@@ -486,7 +486,7 @@ void sub_00000001408CB050(AdvancedStashSlotWidget* pArg1, void* pArg2, unsigned 
 // 0x00000001408CB180
 void sub_00000001408CB180(AdvancedStashSlotWidget* pThis)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pThis);
+    UNIT* pLocal1 = (UNIT*)sub_00000001408CBF00(pThis);
     void* pLocal2 = sub_00000001408CBE70(pThis);
     if (!sub_0000000140C6BB50(pLocal1))
         return;
@@ -518,7 +518,7 @@ void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
     void* pLocal1 = sub_00000001408CBE70(pThis);
     void* pLocal2 = sub_00000001408CBF00(pThis);
-    unsigned char nLocal3 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal2);
+    unsigned char nLocal3 = (unsigned char)sub_0000000140C6BB50((UNIT*)pLocal2);
     void* pLocal4 = GetItemInCursor();
     if (!pLocal4 && nLocal3)
     {
@@ -574,7 +574,7 @@ void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2)
 // 0x00000001408CB5C0
 void* sub_00000001408CB5C0(AdvancedStashSlotWidget* pThis, void* pArg2)
 {
-    Object_140C6BB50* pLocal1 = (Object_140C6BB50*)sub_00000001408CBF00(pThis);
+    UNIT* pLocal1 = (UNIT*)sub_00000001408CBF00(pThis);
     unsigned char nLocal2 = sub_0000000140892660();
     bool bLocal3 = sub_0000000140C6BB50(pLocal1);
     unsigned char nLocal4 = *(unsigned char*)sub_0000000140892460((unsigned char*)(&bLocal3), (unsigned char*)(&nLocal2));
@@ -613,7 +613,7 @@ void* sub_00000001408CB6E0(AdvancedStashSlotWidget* pThis, void* pArg2, void* pA
     Object_1408CB6E0_2 tLocal5;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, g_0000000145CB31EE, (unsigned long long)sub_0000000140335370(&nLocal6));
     void* pLocal7 = StrGetStringByKey(blz::string_view("newline"));
-    unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pArg3);
+    unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((UNIT*)pArg3);
     if (sub_0000000140550B90(pArg3))
     {
         void* pLocal9 = StrGetStringByKey(blz::string_view("InventoryItemTooltipKeyComboCtrlLC"));

@@ -42,7 +42,7 @@ struct D2TimerArgStrc;
 struct D2UnitEventStrc;
 struct D2UnitGfxDataStrc;
 struct D2UnitPacketListStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_140391BE0;
 struct Object_14055C0E0_2;
 struct Object_14055C0E0_3;
@@ -114,7 +114,6 @@ struct Object_1409DC410;
 struct Object_1409DC410_1;
 struct Object_1409DC410_3;
 struct Object_1409DCB60_1;
-struct Object_1409DCB60_2;
 struct Object_1409DD0B0;
 struct Object_1409DD0B0_1;
 struct Object_1409DD0B0_2;
@@ -144,9 +143,6 @@ struct Object_1409E4840;
 struct Object_1409E4880;
 struct Object_1409E4A70;
 struct Object_1409E4A70_1;
-struct Object_1409E8EF0;
-struct Object_1409F3E10;
-struct Object_1409F4B40;
 struct Object_140A6CA10;
 struct Object_14379ECC0;
 struct Record_1400C5F30;
@@ -155,7 +151,6 @@ struct S;
 struct Temp_1409DCDE0_1;
 struct Temp_1409DCDE0_6;
 struct Temp_1409DCDE0_8;
-struct UNIT_inDF790;
 
 enum class Byte : unsigned char {};
 
@@ -503,13 +498,6 @@ struct Object_1409DCB60_1
     char _unk0x00[0x5];
     unsigned char n05;                      // 0x05
 };
-struct Object_1409DCB60_2
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    unsigned char an10[1];                  // 0x10
-};
 struct Object_1409DD0B0
 {
     long long _unk0x00[6];
@@ -671,112 +659,6 @@ struct Temp_1409DCDE0_8
     int m0;
     int m1;
 };
-struct UNIT_inDF790
-{
-    int dwUnitType;
-    int dwClassId;
-    unsigned int dwUnitId;
-    union
-    {
-        int dwAnimMode;
-        int dwItemMode;
-        int dwMissileMode;
-    };
-    union
-    {
-        D2PlayerDataStrc* pPlayerData;
-        D2ItemDataStrc* pItemData;
-        D2MonsterDataStrc* pMonsterData;
-        D2ObjectDataStrc* pObjectData;
-        D2MissileDataStrc* pMissileData;
-    };
-    unsigned char nAct;
-    unsigned char unk0x19[0x3];
-    D2DrlgActStrc* pDrlgAct;
-    D2SeedStrc pSeed;
-    unsigned int dwInitSeed;
-    union
-    {
-        D2DynamicPathStrc* pDynamicPath;
-        D2StaticPathStrc* pStaticPath;
-    };
-    D2AnimSeqTxt* pAnimSeq;
-    int dwSeqFrameCount;
-    int dwSeqFrame;
-    unsigned int dwSeqSpeed;
-    int dwSeqMode;
-    int nSeqCurrentFramePrecise;
-    int dwFrameCountPrecise;
-    short wAnimSpeed;
-    unsigned char nActionFrame;
-    unsigned char unk0x4F;
-    D2AnimDataRecordStrc* pAnimData;
-    D2UnitGfxDataStrc* pGfxData;
-    D2UnitGfxDataStrc* pGfxDataCopy;
-    D2StatListExStrc* pStatListEx;
-    D2InventoryStrc* pInventory;
-    union
-    {
-        struct // server unit
-        {
-            int dwInteractGUID;
-            int dwInteractType;
-            unsigned char nInteract;
-            unsigned char unk0x6D;
-            unsigned short nUpdateType;
-            UNIT_inDF790* pUpdateUnit;
-            D2QuestChainStrc* pQuestEventList;
-            unsigned char bSparkChest;
-            D2TimerArgStrc* pTimerArg;
-            D2GameStrc* pGame;
-            unsigned char unk0x84[0xC];
-            D2UnitEventStrc* pSrvUnitEventsList;
-        };
-        struct // client unit
-        {
-            D2GfxLightStrc* pLight;
-            int dwStartLight;
-            int nPaletteIndex;
-            unsigned char bUnitSfx;
-            int dwSfxMode;
-            void* pUnitSfxData;
-            unsigned int dwSfxTicks;
-            unsigned int dwSfxAsyncTicks;
-            unsigned int dwSfxStepTicks;
-            int bHasActiveSound;
-            unsigned short nLastClickX;
-            unsigned short nLastClickY;
-            D2CltUnitEventStrc* pCltTimerList;
-        };
-    };
-    int dwOwnerType;
-    int dwOwnerGUID;
-    int dwKillerType;
-    int dwKillerGUID;
-    D2HoverTextStrc* pHoverText;
-    D2SkillListStrc* pSkills;
-    D2CombatStrc* pCombat;
-    int dwLastHitClass;
-    unsigned char unk0xB4[0x4];
-    unsigned int dwDropItemCode;
-    unsigned char unk0xBC[0x8];
-    unsigned int dwFlags;
-    unsigned int dwFlagEx;
-    void* pUnused0xCC;
-    int dwNodeIndex;
-    unsigned int dwTickCount;
-    union
-    {
-        unsigned int dwSrvTickCount;
-        D2PacketListStrc* pPacketList;
-    };
-    D2EventTimerStrc* pTimer;
-    UNIT_inDF790* pChangeNextUnit;
-    UNIT_inDF790* pListNext;
-    UNIT_inDF790* ptRoomNext;
-    D2UnitPacketListStrc* pMsgFirst;
-    D2UnitPacketListStrc* pMsgLast;
-};
 
 extern char g_0000000149E91220[];   // 0x0000000149E91220
 extern char g_0000000149E91180[];   // 0x0000000149E91180
@@ -786,7 +668,7 @@ extern int g_0000000145CCF1E0[];   // 0x0000000145CCF1E0
 
 void* sub_00000001409E4110(void* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5);   // 0x00000001409E4110
 
-static void* sub_00000001409DD990(D2UnitStrc* pArg1, int nArg2, int nArg3);
+static void* sub_00000001409DD990(UNIT* pArg1, int nArg2, int nArg3);
 void* sub_00000001409DDA70(UNIT* pArg1, int nArg2, int nArg3);
 static void* SKILLS_GetHighestLevelSkillFromSkillId(UNIT* pArg1, int nArg2, unsigned char nArg3);
 static void sSkillsRemoveSkill(UNIT* hUnit, int nArg2, int nArg3, void* pArg4, int nArg5);
@@ -831,11 +713,11 @@ void SKILLS_RefreshSkill(void* pArg1, int nArg2, unsigned char nArg3)
     void* pLocal3 = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg1, nArg2, 0);
     if (!pLocal3)
     {
-        sub_00000001409DD990((D2UnitStrc*)pArg1, ptSkill->wPassiveState, 0);
+        sub_00000001409DD990((UNIT*)pArg1, ptSkill->wPassiveState, 0);
         return;
     }
     int nLocal4 = SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pLocal3, 1, 0);
-    void* pLocal5 = sub_00000001409DD990((D2UnitStrc*)pArg1, ptSkill->wPassiveState, nLocal4);
+    void* pLocal5 = sub_00000001409DD990((UNIT*)pArg1, ptSkill->wPassiveState, nLocal4);
     if (!pLocal5)
     {
         return;
@@ -1536,7 +1418,7 @@ int sub_00000001409D6050(UNIT* pArg1, void* pArg2)
         short nLocal7 = *pLocal5;
         if (!StatsGetState(pArg1, nLocal7))
             continue;
-        TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal7);
+        TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal7);
         if (!pLocal8)
             continue;
         int nLocal9 = STATLIST_GetStatValue(nLocal2, pLocal8, 350, 0);
@@ -1561,7 +1443,7 @@ int sub_00000001409D61F0(UNIT* pArg1, int nArg2)
         return 0;
     if (!StatsGetState(pArg1, pLocal2->wAuraState))
         return 0;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, pLocal2->wAuraState);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg1, pLocal2->wAuraState);
     if (!pLocal3)
         return 0;
     if (pLocal2->wAuraStat[0] < 0 || pLocal2->wAuraStat[0] >= DataTablesGetNumStats(nLocal1))
@@ -1771,7 +1653,7 @@ int SKILLS_GetMinPhysDamage(unsigned char nArg1, void* pArg2, int nArg3, int nAr
         if (pLocal3)
         {
             unsigned char nLocal4 = 0;
-            if (INVENTORY_GetWieldType(pArg2, UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0xC82), 0) == 2)
+            if (INVENTORY_GetWieldType(pArg2, UnitGetInventoryEx((UNIT*)((UNIT*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0xC82), 0) == 2)
             {
                 nLocal2 = sub_0000000140916200(pLocal3, 1);
             }
@@ -1817,7 +1699,7 @@ int SKILLS_GetMaxPhysDamage(unsigned char nArg1, void* pArg2, int nArg3, int nAr
         if (pLocal3)
         {
             unsigned char nLocal4 = 0;
-            if (INVENTORY_GetWieldType(pArg2, UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0xCBC), 0) == 2)
+            if (INVENTORY_GetWieldType(pArg2, UnitGetInventoryEx((UNIT*)((UNIT*)pArg2), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0xCBC), 0) == 2)
             {
                 nLocal2 = sub_00000001409161B0(pLocal3, 24);
             }
@@ -2438,7 +2320,7 @@ bool sub_00000001409D8560(void* pArg1, void* hSkill)
     {
         return true;
     }
-    void* pLocal3 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x767);
+    void* pLocal3 = UnitGetInventoryEx((UNIT*)((UNIT*)pArg1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x767);
     if (!pLocal3)
     {
         return false;
@@ -2578,7 +2460,7 @@ unsigned char sub_00000001409D8BF0(UNIT* pArg1, int nArg2)
 {
     if (nArg2 == 0 || UnitGetType(pArg1))
         return 0;
-    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 121);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 121);
     if (!pLocal1)
     {
         int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x833);
@@ -2649,7 +2531,7 @@ int sub_00000001409D8F40(UNIT* pArg1, int nArg2, int nArg3, void* pArg4)
     if (nArg2 == 0 || UnitGetType(pArg1))
         return nLocal1;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 185);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg1, 185);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x88D);
@@ -2899,7 +2781,7 @@ bool sub_00000001409D98F0(void* pArg1, void* pArg2)
     sub_00000001409D5F20((D2SkillStrc*)pArg2, 0x1101);
     PATH_SetMoveTestCollisionMask((D2DynamicPathStrc*)pLocal1, 0);
     PATH_SetFootprintCollisionMask((D2DynamicPathStrc*)pLocal1, 0);
-    PATH_SetTargetPos((Object_1409E8EF0*)pLocal1, nLocal3, nLocal4);
+    PATH_SetTargetPos((D2DynamicPathStrc*)pLocal1, nLocal3, nLocal4);
     PATH_SetType((D2DynamicPathStrc*)pLocal1, 9);
     int nLocal6 = SkillsGetLevel((UNIT*)pArg1, (Object_1409D5AE0*)pArg2, 1, 0);
     Object_1409D98F0_1* pLocal7 = (Object_1409D98F0_1*)pLocal2->p00;
@@ -3062,7 +2944,7 @@ int SKILLS_RemoveTransformStatesFromShapeshiftedUnit(UNIT* pArg1)
         short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
-        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal6);
+        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal6);
         if (pLocal7)
         {
             sub_00000001409160B0(pArg1, pLocal7);
@@ -3100,7 +2982,7 @@ int SKILLS_GetConcentrationDamageBonus(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     if (!StatsGetState(pArg1, 42))
         return 0;
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 42);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg1, 42);
     if (!pLocal3)
         return 0;
     int nLocal4 = STATLIST_GetStatValue(nLocal1, pLocal3, 25, 0);
@@ -3128,7 +3010,7 @@ unsigned char sub_00000001409DA2F0(UNIT* pArg1)
         short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
-        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal6);
+        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal6);
         if (pLocal7)
         {
             sub_00000001409160B0(pArg1, pLocal7);
@@ -3775,7 +3657,7 @@ int sub_00000001409DA600(unsigned char nArg1, void* pArg2, unsigned char nArg3, 
     }
     case 100:
     {
-        nLocal2 = sub_00000001409DD730((D2UnitStrc*)pArg2);
+        nLocal2 = sub_00000001409DD730((UNIT*)pArg2);
         break;
     }
     case 101:
@@ -3928,7 +3810,7 @@ void SKILLS_CalculateKickDamage(void* hUnit, Object_1409DC410* pArg2, Object_140
     int nLocal1 = sub_0000000140912590((UNIT*)hUnit, 137, 0);
     pArg2->n00 += nLocal1;
     pArg3->n00 += nLocal1;
-    void* pLocal2 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x130B);
+    void* pLocal2 = UnitGetInventoryEx((UNIT*)((UNIT*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x130B);
     if (!pLocal2)
     {
         return;
@@ -4027,7 +3909,7 @@ bool sub_00000001409DCAA0(UNIT* pArg1)
 {
     int nLocal1;
     unsigned char nLocal2;
-    return UnitGetType(pArg1) == 4 && (nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"), 0x1384), (nLocal2 = UnitGetGameVersion((UNIT const*)pArg1), sub_0000000140A45AB0(nLocal2, nLocal1))) && sub_00000001409F46F0(pArg1) && UnitGetMode((UNIT const*)pArg1) == 3 && ITEMSDataTestFlagsDebug(pArg1, 16, 0x1387, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp");
+    return UnitGetType(pArg1) == 4 && (nLocal1 = UnitGetClassEx((UNIT*)(pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"), 0x1384), (nLocal2 = UnitGetGameVersion((UNIT const*)pArg1), sub_0000000140A45AB0(nLocal2, nLocal1))) && sub_00000001409F46F0(pArg1) && UnitGetMode((UNIT const*)pArg1) == 3 && ITEMSDataTestFlagsDebug(pArg1, 16, 0x1387, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp");
 }
 
 // 0x00000001409DCB60
@@ -4044,10 +3926,10 @@ int sub_00000001409DCB60(UNIT* pArg1, int nArg2)
     }
     else
     {
-        Object_1409DCB60_2* pLocal3 = (Object_1409DCB60_2*)UnitGetUpdateUnit(pArg1);
-        for (int nLocal4 = pLocal3->n08; nLocal1 < nLocal4; ++nLocal1)
+        UNIT* pLocal3 = (UNIT*)UnitGetUpdateUnit(pArg1);
+        for (int nLocal4 = pLocal3->dwId; nLocal1 < nLocal4; ++nLocal1)
         {
-            if (pLocal3->an10[nLocal1])
+            if ((*(unsigned char(*)[1])&pLocal3->uTypeData)[nLocal1])
                 return nLocal1;
         }
     }
@@ -4145,7 +4027,7 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
         sub_00000001409E49C0(pArg8);
         return *(bool*)&nLocal3;
     }
-    void* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nArg4);
+    void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nArg4);
     if (!pLocal4)
     {
         int nLocal5 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x142C);
@@ -4263,7 +4145,7 @@ int sub_00000001409DD6E0(void* pArg1)
 }
 
 // 0x00000001409DD730
-int sub_00000001409DD730(D2UnitStrc* pArg1)
+int sub_00000001409DD730(UNIT* pArg1)
 {
     int nLocal1 = 0;
     if (sub_00000001409DD6E0(pArg1))
@@ -4310,18 +4192,18 @@ int sub_00000001409DD7A0(UNIT* pArg1, int nArg2, int nArg3)
 }
 
 // 0x00000001409DD990
-static void* sub_00000001409DD990(D2UnitStrc* pArg1, int nArg2, int nArg3)
+static void* sub_00000001409DD990(UNIT* pArg1, int nArg2, int nArg3)
 {
     TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, nArg2);
     if (nArg3 != 0)
     {
         if (!pLocal1)
         {
-            int nLocal2 = UnitGetIdEx((UNIT*)pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 74);
-            int nLocal3 = UnitGetType((UNIT*)pArg1);
+            int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 74);
+            int nLocal3 = UnitGetType(pArg1);
             pLocal1 = (TStats*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
             sub_0000000140914A40(pLocal1, nArg2);
-            sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal1, 1);
+            sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal1, 1);
         }
         return pLocal1;
     }
@@ -4329,7 +4211,7 @@ static void* sub_00000001409DD990(D2UnitStrc* pArg1, int nArg2, int nArg3)
     {
         if (pLocal1)
         {
-            sub_00000001409160B0((UNIT*)pArg1, pLocal1);
+            sub_00000001409160B0(pArg1, pLocal1);
             sub_00000001409147C0(UnitGetGameVersion((UNIT const*)pArg1), pLocal1);
         }
         return nullptr;
@@ -4665,7 +4547,7 @@ static int SKILLS_HasChargesLeft(void* hUnit, void* hSkill)
     {
         return 0;
     }
-    void* pLocal1 = UnitGetInventoryEx((UNIT*)((Object_1409F4B40*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x6A2);
+    void* pLocal1 = UnitGetInventoryEx((UNIT*)((UNIT*)hUnit), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp", 0x6A2);
     if (!pLocal1)
     {
         return 1;
@@ -4854,7 +4736,7 @@ static int SKILLS_CheckSkillDelay(UNIT* pArg1, Object_1409D5AE0* pArg2)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     if (StatsGetState(pArg1, 185))
     {
-        TStats* statsList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 185);
+        TStats* statsList = STATLIST_GetStatListFromUnitAndState(pArg1, 185);
 #line 2048 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
         BC_ASSERT(statsList, "Local cooldown state is active on the unit but no statslist was found");
         int nLocal2;
@@ -4952,7 +4834,7 @@ static int sub_00000001409DF3A0(UNIT* pArg1, Object_1409DF3A0* ptSkill, unsigned
 // 0x00000001409DF790
 static int SKILLS_UnitHasSkillsTxtRecord(UNIT* pUnit, D2SkillsTxt* pSkillsTxtRecord)
 {
-    D2SkillStrc* ptSkills = UNITS_GetStartSkill((UNIT*)((UNIT_inDF790*)pUnit));
+    D2SkillStrc* ptSkills = UNITS_GetStartSkill((UNIT*)(pUnit));
 #line 2812 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
     BC_ASSERT(ptSkills);
 

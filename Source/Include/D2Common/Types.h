@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/Path.h"
 // Types that several of D2Common's files share, one definition each. Two types became one where a value of the first is passed, returned or
 // stored as the second somewhere in the program and their members agree (docs/notes/claude.md, "One type instead of six").
 // A type named by an address is one nobody has named yet; nXX is a member at that offset nobody has named.
@@ -118,7 +119,7 @@ struct Object_1409D8330;
 struct Object_1409D8330_1;
 struct Object_1409E3970;
 struct Object_1409E4400;
-struct Object_1409E9060;
+struct D2DynamicPathStrc;
 struct Object_1409E9810;
 struct Object_1409EECD0;
 struct Object_1409F1710;
@@ -224,7 +225,6 @@ struct Object_140AFD0F0;
 struct Object_140B00AA0;
 struct Object_140B00ED0;
 struct Object_140B080F0;
-struct Object_140B08A30;
 struct Object_140B0EB90;
 struct Object_140B0F090;
 struct Object_140B0F150;
@@ -631,50 +631,6 @@ struct Object_1409AC930
     void* _unk0x00[2];
 };
 
-#pragma pack(push, 1)
-struct Object_1409E9060
-{
-    char _unk0x00[0x18];
-    unsigned short n18;                     // 0x18
-    char _unk0x1A[0x6];
-    void* p20;                              // 0x20
-    char _unk0x28[0xC];
-    int n34;                                // 0x34
-    char _unk0x38[0x8];
-    UNIT* p40;                              // 0x40
-    int n48;                                // 0x48
-    char _unk0x4C[0x10];
-    int n5C;                                // 0x5C
-    char _unk0x60[0x4];
-    int n64;                                // 0x64
-    char _unk0x68[0x8];
-    void* p70;                              // 0x70
-    char _unk0x78[0x16];
-    int n8E;                                // 0x8E
-    int n92;                                // 0x92
-    char _unk0x96[0x26];
-    unsigned char nBC;                      // 0xBC
-    char _unk0xBD[0x3];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0x7];
-    int aC8[1];                             // 0xC8
-    char _unk0xCC[0x134];
-    int n200;                               // 0x200
-    unsigned char n204;                     // 0x204
-    char _unk0x205[0x27];
-    void* p22C;                             // 0x22C
-    float f234;                             // 0x234
-    char _unk0x238[0x8];
-    void* p240;                             // 0x240
-    void* p248;                             // 0x248
-    char _unk0x250[0x4];
-    float f254;                             // 0x254
-    float f258;                             // 0x258
-    float f25C;                             // 0x25C
-    char _unk0x260[0x121];
-    unsigned char n381;                     // 0x381
-};
-#pragma pack(pop)
 
 struct Object_14091DE30
 {
@@ -3018,34 +2974,3 @@ struct Object_140B00AA0
     Object_140B00AA0* p08;                  // 0x08
 };
 
-#pragma pack(push, 1)
-struct Object_140B08A30
-{
-    unsigned int n00;                       // 0x00
-    unsigned int n04;                       // 0x04
-    char _unk0x08[0x18];
-    void* p20;                              // 0x20
-    char _unk0x28[0x8];
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    char _unk0x38[0x8];
-    UNIT* hUnit;                            // 0x40
-    int n48;                                // 0x48
-    char _unk0x4C[0x4];
-    int eType;                              // 0x50
-    char _unk0x54[0x8];
-    int n5C;                                // 0x5C
-    char _unk0x60[0x4];
-    int n64;                                // 0x64
-    char _unk0x68[0x26];
-    D2FixedPointCoords t8E;                 // 0x8E
-    D2FixedPointCoords t96;                 // 0x96
-    char _unk0x9E[0x2];
-    int nA0;                                // 0xA0
-    char _unk0xA4[0x24];
-    int aC8[1];                             // 0xC8
-    char _unk0xCC[0x168];
-    float f234;                             // 0x234
-    unsigned char n238;                     // 0x238
-};
-#pragma pack(pop)

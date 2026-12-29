@@ -59,7 +59,7 @@ struct Game;
 struct Object_140385240;
 struct Object_1404863D0;
 struct Object_140600F40;
-struct Object_1409F3E10;
+struct UNIT;
 struct Object_140A6A060;
 struct SCLIENT;
 struct Object_140C86070;
@@ -513,7 +513,6 @@ struct D2TradeStateStrc
     D2TradeItemsStrc tItems;                // 0x48
     D2TradePlacesStrc tPlaces;              // 0x60
 };
-struct UNIT;
 struct Object_140DB70E0_6
 {
     char _unk0x00[0x10];
@@ -4702,7 +4701,7 @@ unsigned char sub_0000000140DC3D80(Object_140DC3D80* pArg1, Object_140DC3D80_1* 
         return 1;
     if (((int(*)(void*, int, int, void*))ITEMSDataTestFlagsDebug)(pLocal1, 16, 0xA2E, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp") && (((int(*)(void*))ITEMSDataGetFlags)(pLocal1) & 0x15004B10) != (pArg2->n08 & 0x15004B10))
         return 1;
-    if (((int(*)(Object_1409F3E10*, void*, int))UnitGetClassEx)((Object_1409F3E10*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xA3E) != pArg2->n04)
+    if (((int(*)(UNIT*, void*, int))UnitGetClassEx)(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xA3E) != pArg2->n04)
         return 1;
     if ((unsigned long long)ITEMSGetContainer(pLocal1) != (unsigned long long)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(*pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0xA4C))
         return 1;

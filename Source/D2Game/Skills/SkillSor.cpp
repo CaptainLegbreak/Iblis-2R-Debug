@@ -18,7 +18,7 @@ struct D2ShieldedStrc;
 struct D2SkillBoltStrc;
 struct D2StaticFieldStrc;
 struct D2UnitLevelSettingsStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct MissileParams;
 struct TStats;
@@ -126,7 +126,7 @@ void sub_0000000140E1DE80(D2GameStrc* pArg1, UNIT* pArg2)
         return;
     if (!sub_0000000140A65920(pLocal1))
         return;
-    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 13);
+    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState(pArg2, 13);
     if (!pLocal2)
         return;
     int nSkill = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pLocal2, 350, 0);
@@ -716,7 +716,7 @@ int SKILLS_SrvDo029_ThunderStorm(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
     if (StatsGetState(hUnit, ptSkill->wAuraState) && !ptSkillData->b28)
     {
         int nUsedSkillCastId = GetUnitCastId(hUnit);
-        void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+        void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
         if (hStatList)
         {
             nUsedSkillCastId = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 202, 0);
@@ -730,7 +730,7 @@ int SKILLS_SrvDo029_ThunderStorm(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
             if (hMissile)
             {
                 MISSMODE_SrvDmgHitHandler(ptGame, hMissile, hTarget, 1);
-                GameFreeUnit(ptGame, (D2UnitStrc*)hMissile);
+                GameFreeUnit(ptGame, hMissile);
                 SUNITMSG_QueueSkillEvent(hUnit, hTarget, (unsigned short)nSkillId, (unsigned short)nSkillLevel, 0, 0, 0);
             }
 #line 1279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
@@ -977,7 +977,7 @@ int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
-    void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!hStatList)
         return 0;
     int nPercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[0]), nSkillId, nLevel);
@@ -1023,7 +1023,7 @@ int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
     }
     if (nMana <= 0)
     {
-        hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+        hStatList = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
         if (hStatList)
         {
             sub_00000001409160B0(hUnit, hStatList);
@@ -1052,7 +1052,7 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
         pSkill->n28 = pArg1->n170 + nLocal2;
     }
-    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 12);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, 12);
     if (!pLocal3)
     {
         int nLocal4 = pArg1->n170 + 20;
@@ -1213,7 +1213,7 @@ static int sub_0000000140E22F10(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hOwner
         int nHits = sub_0000000140AF1D60(hMissile);
         --nHits;
         if (nHits <= 0)
-            GameFreeUnit(ptGame, (D2UnitStrc*)hMissile);
+            GameFreeUnit(ptGame, hMissile);
         else
             sub_0000000140AF1DA0(hMissile, nHits);
     }

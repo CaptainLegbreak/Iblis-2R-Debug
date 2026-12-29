@@ -29,7 +29,7 @@ struct D2Record1407BC900Strc;
 struct D2SettingStrc;
 struct D2SuperUniquesTxt;
 struct D2UINameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Item_14011C0A0;
 struct Object_140356B90;
 struct Object_14038C1A0;
@@ -98,15 +98,7 @@ struct Object_14090C6D0;
 struct Object_14090DB00;
 struct TStats;
 struct Object_1409D4600;
-struct Object_1409E8A10;
-struct Object_1409E8EC0;
-struct Object_1409E96E0;
-struct Object_1409E97B0;
-struct Object_1409E97E0;
 struct Object_1409E9B00_1;
-struct Object_1409E9F30;
-struct Object_1409EB670;
-struct Object_1409EB670_1;
 struct Object_140A70680;
 struct Object_140A74310;
 struct Object_140ADB6F0;
@@ -241,7 +233,7 @@ void* sub_000000014063F6D0(Object_14063F6D0_1* pArg1, Object_14063F6D0* pArg2); 
 // Item.cpp
 void sub_000000014064A1A0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x000000014064A1A0
 void ITEM_SetItemMode(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x000000014064A280
-void ITEM_ReleaseItemUnit(D2UnitStrc* pArg1);   // 0x000000014064A530
+void ITEM_ReleaseItemUnit(UNIT* pArg1);   // 0x000000014064A530
 void ITEM_UpdateItemAnim(UNIT* pArg1);   // 0x000000014064A5D0
 void sub_000000014064A740(UNIT* ptUnit);   // 0x000000014064A740
 void sub_000000014064A810(int nArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x000000014064A810
@@ -282,7 +274,7 @@ void sub_0000000140650720(Object_1404F86A0* pArg1);   // 0x0000000140650720
 int sub_0000000140650790(int nArg1);   // 0x0000000140650790
 void sub_00000001406507E0(Object_1406507E0* pArg1);   // 0x00000001406507E0
 void ITEM_ClearUninterruptableState(UNIT* pArg1);   // 0x0000000140650850
-void sub_0000000140650900(D2UnitStrc* pArg1);   // 0x0000000140650900
+void sub_0000000140650900(UNIT* pArg1);   // 0x0000000140650900
 int sub_00000001406509C0(void* pArg1);   // 0x00000001406509C0
 void sub_0000000140650A30(Object_1404FA610* pArg1);   // 0x0000000140650A30
 void sub_0000000140650BE0(int nArg1, unsigned char nArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x0000000140650BE0
@@ -308,7 +300,7 @@ void* MISSILE_SubmitOwnerRequest(UNIT* pArg1, int nArg2, int nArg3, int nArg4, i
 void sub_000000014061BEF0(int nArg1, Object_14061BEF0* pArg2);   // 0x000000014061BEF0
 void sub_000000014061BFB0();   // 0x000000014061BFB0
 void sub_000000014061C070(UNIT* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014061C070
-void MISSILE_FreeMissileUnit(D2UnitStrc* pMissile);   // 0x000000014061C200
+void MISSILE_FreeMissileUnit(UNIT* pMissile);   // 0x000000014061C200
 bool sub_000000014061C280(void* pArg1);   // 0x000000014061C280
 void MISSILE_CltDoMissile(UNIT* hUnit);   // 0x000000014061C2E0
 void sub_000000014061C590(UNIT* ptUnit);   // 0x000000014061C590
@@ -467,7 +459,7 @@ int MONSTER_IsMinionMonster(void* pArg1);   // 0x0000000140610B90
 int MONSTER_IsSuperUniqueMonster(void* pArg1);   // 0x0000000140610BD0
 int sub_0000000140610C10(void* pArg1);   // 0x0000000140610C10
 void sub_0000000140610C50(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, unsigned short nArg5, int nArg6, Object_14039B4A0* pArg7);   // 0x0000000140610C50
-void sub_0000000140611490(D2UnitStrc* pArg1);   // 0x0000000140611490
+void sub_0000000140611490(UNIT* pArg1);   // 0x0000000140611490
 bool sub_0000000140611590(void* pArg1);   // 0x0000000140611590
 void sub_0000000140611610(UNIT* pArg1);   // 0x0000000140611610
 void sub_0000000140611B80(void* pArg1);   // 0x0000000140611B80
@@ -496,7 +488,7 @@ void* sub_0000000140656E00(Object_140656E00* pArg1);   // 0x0000000140656E00
 void* sub_0000000140656E30(void* pArg1, void* pArg2);   // 0x0000000140656E30
 void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, unsigned char nArg6);   // 0x0000000140656E70
 void OBJECT_UpdateObjectOverlay(UNIT* pArg1);   // 0x0000000140657260
-void OBJECT_ReleaseObjectUnit(D2UnitStrc* pArg1);   // 0x00000001406573D0
+void OBJECT_ReleaseObjectUnit(UNIT* pArg1);   // 0x00000001406573D0
 void sub_0000000140657450(UNIT* pArg1);   // 0x0000000140657450
 void sub_00000001406574E0(void* pArg1);   // 0x00000001406574E0
 void sub_0000000140657530(int nArg1, void* pArg2, void* pArg3);   // 0x0000000140657530
@@ -583,15 +575,15 @@ void sub_000000014070D2E0(UNIT* hUnit, int nArg2);   // 0x000000014070D2E0
 void PLRSKILLS_SkillSeqDoForward(UNIT* pArg1, int nArg2);   // 0x000000014070D400
 void PLRSKILLS_SkillSeqDoBackward(UNIT* pArg1, int nArg2);   // 0x000000014070D4F0
 void PLRSKILLS_StateSkillLevel(UNIT* pArg1, int nArg2);   // 0x000000014070DD00
-void PLRSKILLS_StateStoreOwner(D2UnitStrc* pArg1, int nArg2);   // 0x000000014070DE90
+void PLRSKILLS_StateStoreOwner(UNIT* pArg1, int nArg2);   // 0x000000014070DE90
 void PLRSKILLS_StateClearOwner(void* pArg1, int nArg2);   // 0x000000014070DF30
 void PLRSKILLS_ApplyStateMonster(UNIT* hUnit, int nArg2);   // 0x000000014070DF60
 void PLRSKILLS_StateOverlays(UNIT* pArg1, int nArg2);   // 0x000000014070E110
 void PLRSKILLS_StateTieredOverlays(UNIT* pArg1, int nArg2);   // 0x000000014070E340
 void PLRSKILLS_StateOverlayPairs(UNIT* pArg1, int nArg2);   // 0x000000014070E730
 void PLRSKILLS_StateTieredOverlayPairs(UNIT* pArg1, int nArg2);   // 0x000000014070E8B0
-void PLRSKILLS_StatePlaySkillSound(D2UnitStrc* pArg1, int nArg2);   // 0x000000014070ECA0
-void PLRSKILLS_StateStopSkillSound(D2UnitStrc* pArg1, int nArg2);   // 0x000000014070ED50
+void PLRSKILLS_StatePlaySkillSound(UNIT* pArg1, int nArg2);   // 0x000000014070ECA0
+void PLRSKILLS_StateStopSkillSound(UNIT* pArg1, int nArg2);   // 0x000000014070ED50
 void sub_000000014070EE80(UNIT* pArg1, int nArg2);   // 0x000000014070EE80
 void PLRSKILLS_StateClearCollision(UNIT* pArg1, int nArg2);   // 0x000000014070F040
 void sub_000000014070F170(void* pArg1, int nArg2);   // 0x000000014070F170
@@ -976,7 +968,7 @@ int sub_0000000140539D60(void*);   // 0x0000000140539D60
 void sub_0000000140539DB0(void*, int);   // 0x0000000140539DB0
 int sub_0000000140539E10(void*);   // 0x0000000140539E10
 void* sub_0000000140539F90(void*);   // 0x0000000140539F90
-void sub_000000014053A070(D2UnitStrc*);   // 0x000000014053A070
+void sub_000000014053A070(UNIT*);   // 0x000000014053A070
 void sub_000000014053A170(void*);   // 0x000000014053A170
 int sub_000000014053B0F0(void*, int, int, int, int, int);   // 0x000000014053B0F0
 int sub_000000014053B9E0(void*, unsigned char);   // 0x000000014053B9E0
@@ -1026,7 +1018,7 @@ unsigned char sub_00000001405E79E0(void*, int);   // 0x00000001405E79E0
 unsigned char AutoGoldManager_UnitTestSelect(void*, void*, UNIT*);   // 0x00000001405EF3B0
 void* sub_00000001405EFB30(void*);   // 0x00000001405EFB30
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
-void sub_00000001405F0F70(D2UnitStrc*);   // 0x00000001405F0F70
+void sub_00000001405F0F70(UNIT*);   // 0x00000001405F0F70
 int sub_00000001405F0FC0(UNIT*);   // 0x00000001405F0FC0
 int sub_00000001405F1000(UNIT*);   // 0x00000001405F1000
 int sub_00000001405F1040(UNIT*);   // 0x00000001405F1040
@@ -1216,7 +1208,7 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 void sub_0000000140912270(UNIT*);   // 0x0000000140912270
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
@@ -1307,12 +1299,12 @@ void PATH_SetAcceleration(D2DynamicPathStrc*, int);   // 0x00000001409E8740
 void PATH_ClearPathingFlagAndPoints(D2DynamicPathStrc*);   // 0x00000001409E87A0
 void sub_00000001409E88D0(UNIT*, int);   // 0x00000001409E88D0
 void PATH_FreeDynamicPath(D2DynamicPathStrc*);   // 0x00000001409E89B0
-int PATH_GetPathPoints(Object_1409E8A10*, void**);   // 0x00000001409E8A10
+int PATH_GetPathPoints(D2DynamicPathStrc*, void**);   // 0x00000001409E8A10
 unsigned char PATH_GetDirection(void*);   // 0x00000001409E8A50
 void sub_00000001409E8B00(void*, unsigned char);   // 0x00000001409E8B00
 void PATH_SetDirection(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E8B60
 void* PATH_GetNextRoom(D2DynamicPathStrc*);   // 0x00000001409E8DC0
-int sub_00000001409E8EC0(Object_1409E8EC0*);   // 0x00000001409E8EC0
+int sub_00000001409E8EC0(D2DynamicPathStrc*);   // 0x00000001409E8EC0
 void PATH_SetTargetPos(void*, unsigned int, unsigned int);   // 0x00000001409E8EF0
 int sub_00000001409E9060(D2DynamicPathStrc*);   // 0x00000001409E9060
 int sub_00000001409E9090(D2DynamicPathStrc*);   // 0x00000001409E9090
@@ -1326,10 +1318,10 @@ void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409
 void PATH_SetMoveTestCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E9450
 int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 int PATH_ResetToPreviousType(D2DynamicPathStrc*);   // 0x00000001409E9620
-int PATH_GetType(Object_1409E96E0*);   // 0x00000001409E96E0
+int PATH_GetType(D2DynamicPathStrc*);   // 0x00000001409E96E0
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
-bool PATH_GetMaxDistance(Object_1409E97B0*);   // 0x00000001409E97B0
-void PATH_SetDist(Object_1409E97E0*, unsigned char);   // 0x00000001409E97E0
+bool PATH_GetMaxDistance(D2DynamicPathStrc*);   // 0x00000001409E97B0
+void PATH_SetDist(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E97E0
 void sub_00000001409E98A0(void*, float);   // 0x00000001409E98A0
 void sub_00000001409E9AA0(int*, int);   // 0x00000001409E9AA0
 void sub_00000001409E9AD0(D2DynamicPathStrc*, int);   // 0x00000001409E9AD0
@@ -1338,7 +1330,7 @@ unsigned short PATH_GetCollidedWithMask(D2DynamicPathStrc*);   // 0x00000001409E
 void sub_00000001409E9CF0(void*, int);   // 0x00000001409E9CF0
 void PATH_SetStepNum(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E9DD0
 void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
-int sub_00000001409E9F30(Object_1409E9F30*);   // 0x00000001409E9F30
+int sub_00000001409E9F30(D2DynamicPathStrc*);   // 0x00000001409E9F30
 int PATH_GetUnitCollisionPattern(UNIT*);   // 0x00000001409E9F90
 void PATH_SetUnitCollisionPattern(UNIT*, int);   // 0x00000001409E9FC0
 void sub_00000001409EA000(UNIT*, int);   // 0x00000001409EA000
@@ -1350,7 +1342,7 @@ void PATH_SetDirectionToPoint(void*, int, int, int);   // 0x00000001409EAAD0
 void PATH_RemoveCollisionFootprint(UNIT*);   // 0x00000001409EAC40
 int sub_00000001409EAE00();   // 0x00000001409EAE00
 void sub_00000001409EAED0(D2DynamicPathStrc*, Object_140508DE0*, float);   // 0x00000001409EAED0
-bool sub_00000001409EB670(Object_1409EB670*, Object_1409EB670_1*);   // 0x00000001409EB670
+bool sub_00000001409EB670(D2DynamicPathStrc*, D2DynamicPathStrc*);   // 0x00000001409EB670
 void sub_00000001409EBE70(void*, void*, void*);   // 0x00000001409EBE70
 void sub_00000001409ED760(void*);   // 0x00000001409ED760
 void sub_00000001409ED8B0(void*);   // 0x00000001409ED8B0
@@ -1370,7 +1362,7 @@ void sub_00000001409F4060(UNIT*, int);   // 0x00000001409F4060
 int sub_00000001409F4090(UNIT*);   // 0x00000001409F4090
 UNIT* sub_00000001409F4150(UNIT*);   // 0x00000001409F4150
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
-void UnitSetPath(D2UnitStrc*, D2DynamicPathStrc*);   // 0x00000001409F4280
+void UnitSetPath(UNIT*, D2DynamicPathStrc*);   // 0x00000001409F4280
 void sub_00000001409F4310(void*, int);   // 0x00000001409F4310
 int sub_00000001409F4340(void*);   // 0x00000001409F4340
 void sub_00000001409F4370(void*, int);   // 0x00000001409F4370
@@ -1465,7 +1457,7 @@ void UNITS_GetShiftedFrameMetrics(UNIT*, int*, int*);   // 0x00000001409FB510
 int UNITS_GetEventFrameInfo(void*, int);   // 0x00000001409FB770
 bool sub_00000001409FB8D0(void*, int);   // 0x00000001409FB8D0
 void UNITS_UpdateDirectionAndSpeed(UNIT*, int, int);   // 0x00000001409FBA30
-void UNITS_StoreOwner(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
+void UNITS_StoreOwner(UNIT*, UNIT*);   // 0x00000001409FBB80
 void sub_00000001409FBCC0(void*, int, int);   // 0x00000001409FBCC0
 bool sub_00000001409FBE30(UNIT*);   // 0x00000001409FBE30
 void D2PlayerDataStrc_ctor(void*);   // 0x00000001409FC160
@@ -1586,7 +1578,7 @@ void sub_0000000140A80910(void*, unsigned short);   // 0x0000000140A80910
 int sub_0000000140A81540(void*, void*);   // 0x0000000140A81540
 void UNITROOM_RemoveUnitFromRoom(UNIT*);   // 0x0000000140A81840
 int sub_0000000140A81BB0(void*, void*);   // 0x0000000140A81BB0
-void sub_0000000140A81CA0(D2UnitStrc*);   // 0x0000000140A81CA0
+void sub_0000000140A81CA0(UNIT*);   // 0x0000000140A81CA0
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
 int DataTablesGetNumObjects(unsigned char);   // 0x0000000140A82890
 void* sub_0000000140A828D0(unsigned char, unsigned int);   // 0x0000000140A828D0
@@ -1625,7 +1617,7 @@ int sub_0000000140AE7410(unsigned char, void*, void*, unsigned int, int, int);  
 int sub_0000000140AE7590(unsigned char, UNIT*, unsigned int, int, int);   // 0x0000000140AE7590
 int COMPOSIT_GetWeaponClassId(void*, void*, void*, int, int);   // 0x0000000140AEEEB0
 void D2MissileDataStrc_Alloc(UNIT*);   // 0x0000000140AEFC00
-void sub_0000000140AEFD10(D2UnitStrc*);   // 0x0000000140AEFD10
+void sub_0000000140AEFD10(UNIT*);   // 0x0000000140AEFD10
 int MISSILE_GetHitClass(UNIT*);   // 0x0000000140AEFDC0
 void sub_0000000140AEFE90(UNIT*, int);   // 0x0000000140AEFE90
 void MISSILE_SetLevel(UNIT*, unsigned int);   // 0x0000000140AEFF60
@@ -1721,7 +1713,7 @@ int sub_0000000140B01F60(unsigned char, int, int);   // 0x0000000140B01F60
 const D2AnimSeqTxt* DATATBLS_GetMonSeqTxtRecordFromUnit(const UNIT*);   // 0x0000000140B18B40
 unsigned int DATATBLS_GetSeqFramePointsCount(const UNIT*);   // 0x0000000140B18B80
 void DATATBLS_ComputeSequenceAnimation(void*, int, int, void*, void*, void*, void*);   // 0x0000000140B18C50
-void sub_0000000140B19B70(D2UnitStrc*);   // 0x0000000140B19B70
+void sub_0000000140B19B70(UNIT*);   // 0x0000000140B19B70
 void sub_0000000140B1AF00(int, void*, void*, void*, int, int);   // 0x0000000140B1AF00
 int sub_0000000140B2A730(UNIT*, UNIT*, int, int);   // 0x0000000140B2A730
 int sub_0000000140B2BD10(unsigned char, int);   // 0x0000000140B2BD10

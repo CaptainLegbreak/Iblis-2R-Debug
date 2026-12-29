@@ -39,7 +39,7 @@ struct Object_1405E4370;
 struct Object_1405E4370_1;
 struct Object_1405E4370_2;
 struct Object_1408F7190_1;
-struct Object_1409F3B40;
+struct UNIT;
 struct Registry_1409A3300;
 
 
@@ -356,7 +356,7 @@ void sub_00000001405E08E0(void* pArg1)
 {
     Object_1405E08E0 tLocal1;
     sub_0000000140367BA0(&tLocal1, (void*)"%d", 3);
-    sub_00000001409F3B40((Object_1409F3B40*)pArg1, sub_0000000140B19280(&tLocal1, 30));
+    sub_00000001409F3B40((UNIT*)pArg1, sub_0000000140B19280(&tLocal1, 30));
     sub_00000001404035E0(5, 0);
 }
 

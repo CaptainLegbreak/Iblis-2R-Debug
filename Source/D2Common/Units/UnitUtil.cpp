@@ -6,6 +6,7 @@
 #include "D2Common/CmnAccess.h"
 #include "D2Common/UnitsPrivate.h"
 #include "D2Common/Types.h"
+#include "D2R/Path.h"
 
 
 struct D2DynamicPathStrc;
@@ -33,7 +34,6 @@ struct Room_140263330;
 
 typedef int (*Fn_1409A2930)(bool, void*, void*);
 typedef int (*Fn_1409A2E60)(bool, void*, void*);
-struct D2DynamicPathStrc { unsigned short unknown0; unsigned short nX; unsigned short unknown4; unsigned short nY; char unknown[0x20-8]; ROOM* pRoom; };
 struct Object_1409A1EA0
 {
     unsigned char n00;                  // 0x00
@@ -134,8 +134,8 @@ static void* sub_00000001409A4230(Object_1409A3C10* pArg1, Object_1409A3C10* pAr
 static void* sub_00000001409A44E0(Object_1409A3C10* pArg1, Object_1409A3C10* pArg2, void* pArg3);
 static void* sub_00000001409A45E0(Object_1409A3C10* pArg1, Object_1409A3C10* pArg2, void* pArg3, unsigned char nArg4);
 
-inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nX; }
-inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nY; }
+inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->tGameCoord.wPosX; }
+inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->tGameCoord.wPosY; }
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x00000001409A1EA0

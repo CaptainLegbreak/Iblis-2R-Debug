@@ -10,29 +10,19 @@
 #include "D2Common/CmnRand.h"
 #include "D2Client/UnitPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/Path.h"
 
 
 struct D2DynamicPathStrc;
-struct D2DynamicPathStrc_inAE680;
 struct Object_1404AD780;
 struct Object_1404ADBD0;
 struct Object_1404AE0A0;
 struct Object_1404AED40;
-struct Object_1409E96E0;
-struct Object_1409E97B0;
 struct UnitEvent_140112F10;
 struct UnitEvent_140112FC0;
 
 
 typedef void* (*Fn_1404AD6A0)(void*, void*, void*, void*);
-struct D2DynamicPathStrc
-{
-    unsigned short wOffsetX; // 0x00
-    unsigned short wPosX;    // 0x02
-    unsigned short wOffsetY; // 0x04
-    unsigned short wPosY;    // 0x06
-};
-struct D2DynamicPathStrc_inAE680 { unsigned short wOffsetX,wPosX,wOffsetY,wPosY; };
 struct Object_1404AD780
 {
     int n00;                            // 0x00
@@ -104,8 +94,8 @@ static void sub_00000001404AF010(UNIT* pArg1, void* pArg2, int nArg3);
 static void sub_00000001404AF1B0(void* pArg1, void* pArg2, int nArg3);
 static void sub_00000001404AF410(void* pArg1, void* pArg2, int nArg3);
 
-inline int PATH_GetXPosition(D2DynamicPathStrc_inAE680* hPath) {return hPath->wPosX;}
-inline int PATH_GetYPosition(D2DynamicPathStrc_inAE680* hPath) {return hPath->wPosY;}
+inline int PATH_GetXPosition(D2DynamicPathStrc* hPath) {return hPath->tGameCoord.wPosX;}
+inline int PATH_GetYPosition(D2DynamicPathStrc* hPath) {return hPath->tGameCoord.wPosY;}
 __forceinline float Get_L(const float& d) { return _mm_cvtss_f32(_mm_load_ss(&d)); }
 
 // 0x00000001404AD4E0
@@ -410,9 +400,9 @@ static void sub_00000001404AE170(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal2.n00 = UnitGetType(pArg2);
     tLocal2.n08 = UnitGetIdEx(pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\MonClient.cpp"), 330);
     (*(void **)&tLocal2.n10) = nullptr;
-    tLocal2.n18 = PATH_GetType((Object_1409E96E0*)pLocal1);
+    tLocal2.n18 = PATH_GetType((D2DynamicPathStrc*)pLocal1);
     tLocal2.n20 = nArg4;
-    tLocal2.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal1);
+    tLocal2.n28 = PATH_GetMaxDistance((D2DynamicPathStrc*)pLocal1);
     sub_0000000140611CB0(nArg3, pArg1, (Object_1404A2B40*)(&tLocal2), 0);
 }
 
@@ -444,9 +434,9 @@ static int sub_00000001404AE240(UNIT* pArg1, UNIT* pArg2, unsigned char nArg3, i
     (*(unsigned int*)&tLocal10.n00) = nLocal1;
     (*(unsigned int*)&tLocal10.n08) = nLocal2;
     (*(void **)&tLocal10.n10) = nullptr;
-    tLocal10.n18 = PATH_GetType((Object_1409E96E0*)pLocal7);
+    tLocal10.n18 = PATH_GetType((D2DynamicPathStrc*)pLocal7);
     tLocal10.n20 = nArg5;
-    tLocal10.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal7);
+    tLocal10.n28 = PATH_GetMaxDistance((D2DynamicPathStrc*)pLocal7);
     sub_0000000140611CB0(nArg4, pArg1, (Object_1404A2B40*)(&tLocal10), 0);
     return 1;
 }
@@ -470,9 +460,9 @@ static void sub_00000001404AE440(UNIT* pArg1, unsigned char nArg2, int nArg3, in
     tLocal7.n00 = nLocal1;
     tLocal7.n08 = nLocal2;
     (*(void **)&tLocal7.n10) = nullptr;
-    tLocal7.n18 = PATH_GetType((Object_1409E96E0*)pLocal6);
+    tLocal7.n18 = PATH_GetType((D2DynamicPathStrc*)pLocal6);
     tLocal7.n20 = nArg4;
-    tLocal7.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal6);
+    tLocal7.n28 = PATH_GetMaxDistance((D2DynamicPathStrc*)pLocal6);
     sub_0000000140611CB0(nArg3, pArg1, (Object_1404A2B40*)(&tLocal7), 0);
 }
 
@@ -484,9 +474,9 @@ static void sub_00000001404AE5B0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, i
     tLocal2.n00 = nArg3;
     tLocal2.n08 = nArg4;
     (*(void **)&tLocal2.n10) = nullptr;
-    tLocal2.n18 = PATH_GetType((Object_1409E96E0*)pLocal1);
+    tLocal2.n18 = PATH_GetType((D2DynamicPathStrc*)pLocal1);
     tLocal2.n20 = nArg5;
-    tLocal2.n28 = PATH_GetMaxDistance((Object_1409E97B0*)pLocal1);
+    tLocal2.n28 = PATH_GetMaxDistance((D2DynamicPathStrc*)pLocal1);
     sub_0000000140611CB0(nArg2, pArg1, (Object_1404A2B40*)(&tLocal2), 0);
 }
 

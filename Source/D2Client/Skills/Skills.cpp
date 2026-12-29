@@ -14,7 +14,7 @@
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2StatListExStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Object_140468C10;
 struct Object_140703050;
 struct Object_140704750;
@@ -34,9 +34,6 @@ struct Object_14090BA80;
 struct TStats;
 struct Object_1409D4600;
 struct Object_1409D5AE0;
-struct Object_1409E8AC0;
-struct Object_1409E8EF0;
-struct Object_140A3EC50;
 struct Object_140AF7E30_1;
 struct Object_140AF7FD0_1;
 struct Room;
@@ -548,14 +545,14 @@ int sub_0000000140704010(void* pArg1, Object_1404A2B40* pArg2)
         }
     }
     void* pLocal10 = UnitGetPath((UNIT*)pArg1);
-    PATH_SetTargetPos((Object_1409E8EF0*)pLocal10, nLocal1, nLocal2);
+    PATH_SetTargetPos((D2DynamicPathStrc*)pLocal10, nLocal1, nLocal2);
     UNITS_UpdateDirectionAndSpeed((UNIT*)pArg1, nLocal1, nLocal2);
     if (UnitGetType((UNIT*)pArg1) == 1)
     {
         D2MonStatsTxt* pLocal11 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal7, UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 0x92D)));
         if (pLocal11 && pLocal11->Code == 0x20204250)
         {
-            unsigned char nLocal12 = (unsigned char)((sub_00000001409E8AC0((Object_1409E8AC0*)UnitGetPath((UNIT*)pArg1)) + 56) % 64);
+            unsigned char nLocal12 = (unsigned char)((sub_00000001409E8AC0((D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg1)) + 56) % 64);
             sub_00000001409E8B00(UnitGetPath((UNIT*)pArg1), nLocal12);
         }
     }
@@ -597,7 +594,7 @@ void sub_00000001407042E0(UNIT* pArg1)
         int nLocal8 = 0;
         int nLocal9 = 1;
         int nLocal10 = -1;
-        TStats* pLocal11 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal6);
+        TStats* pLocal11 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nLocal6);
         if (pLocal11)
         {
             nLocal8 = STATLIST_GetStatValue(nLocal1, pLocal11, 350, 0);
@@ -971,7 +968,7 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
     int nSkillCastId = -1;
     if (pLocal2->wAuraState >= 0 && pLocal2->wAuraState < DataTablesGetNumStates(nLocal1))
     {
-        void* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, pLocal2->wAuraState);
+        void* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, pLocal2->wAuraState);
         if (pLocal9 && nArg3 == STATLIST_GetStatValue(nLocal1, (TStats*)pLocal9, 350, 0) && nArg4 == STATLIST_GetStatValue(nLocal1, (TStats*)pLocal9, 351, 0))
         {
             nSkillCastId = STATLIST_GetStatValue(nLocal1, (TStats*)pLocal9, 202, 0);
@@ -1049,7 +1046,7 @@ void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
     {
         return;
     }
-    void* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
+    void* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)hUnit, ptSkill->wAuraState);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 0x832);
@@ -1291,7 +1288,7 @@ void* sub_0000000140706980(void* pArg1, int nArg2, int nArg3, Object_1404F9280* 
     int nLocal8 = pArg4->n48;
     int nLocal9 = pArg4->n44;
     void* pLocal10 = UNITS_GetSeed((UNIT*)pLocal1);
-    sub_0000000140A3EC50((Object_140A3EC50*)pLocal10, nLocal9, nLocal8);
+    sub_0000000140A3EC50((D2DynamicPathStrc*)pLocal10, nLocal9, nLocal8);
     if (sub_0000000140AF4A70(pLocal1) && pLocal4)
     {
         MISSILE_SetHomeType((UNIT*)pLocal1, (UNIT*)pLocal4);
@@ -1326,7 +1323,7 @@ int sub_0000000140706DC0(UNIT* pArg1, int nArg2, int nArg3)
         if (pLocal2->prgsound > 0)
             SOUNDINST_PlaySound(pLocal2->prgsound, nullptr, 0, 0, 0);
     }
-    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 216);
+    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, 216);
     if (!pLocal4)
     {
         int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\Skills.cpp", 0xCA7);
@@ -2020,7 +2017,7 @@ static void sub_0000000140708F50(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal5 = sub_00000001409D8F40(pArg1, nLocal4, nArg3, (void*)sub_0000000140708EC0);
     if (nLocal5 != 0)
     {
-        TStats* pLocal6 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 185);
+        TStats* pLocal6 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, 185);
         if (pLocal6)
             sub_00000001409164B0(pLocal6, nArg2);
     }

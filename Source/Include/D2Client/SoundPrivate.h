@@ -129,7 +129,7 @@ struct Object_1406ED130_1;
 struct Object_1406ED230_1;
 struct Object_1406ED330;
 struct Object_1406ED430_1;
-struct Object_1409F7770;
+struct UNIT;
 struct Object_1409F7770_1;
 struct Object_140AF46C0;
 struct Object_140AF4720;
@@ -969,7 +969,7 @@ void* DATATBLS_GetLevelsTxtRecord(unsigned char, int);   // 0x00000001409AF180
 void sub_00000001409D13D0(float*, float*);   // 0x00000001409D13D0
 void sub_00000001409D1500(int*, int*);   // 0x00000001409D1500
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
-void UNITS_GetClientCoords(Object_1409F7770*, Object_1409F7770_1*);   // 0x00000001409F7770
+void UNITS_GetClientCoords(UNIT*, Object_1409F7770_1*);   // 0x00000001409F7770
 int UNITS_TestCollisionWithUnit(UNIT*, UNIT*, int);   // 0x00000001409FDFC0
 int PATH_GetPrecisionX(const D2DynamicPathStrc*);   // 0x0000000140A3EBF0
 int SoundGetNumSoundEnviron();   // 0x0000000140ADF5E0

@@ -23,9 +23,6 @@ struct Object_14049D850;
 struct Object_14049D850_1;
 struct Object_14090BC00;
 struct Object_1409D5AE0;
-struct Object_1409E8A10;
-struct Object_1409E8EF0;
-struct Object_1409E96E0;
 struct Object_140A6CA10;
 struct Object_140A70680;
 struct Object_140A74310;
@@ -130,7 +127,7 @@ void sub_000000014049AD40(UNIT* hUnit)
 int UNITMODE_SetPathTargetPos(UNIT* pArg1, int nArg2, int nArg3)
 {
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg1);
-    if (PATH_GetType((Object_1409E96E0*)pLocal1) == 17)
+    if (PATH_GetType((D2DynamicPathStrc*)pLocal1) == 17)
         PATH_SetType(pLocal1, sub_00000001409EAE00());
     PATH_SetTargetPos(pLocal1, nArg2, nArg3);
     return PATH_CalculatePath(pLocal1, pArg1, sub_00000001409F4340(pArg1), 1);
@@ -144,7 +141,7 @@ int UNITMODE_SetPathTargetUnit(UNIT* pArg1, int nArg2, int nArg3)
     PATH_SetPathTarget(pLocal1, pLocal2);
     if (!pLocal2)
         return 0;
-    if (PATH_GetType((Object_1409E96E0*)pLocal1) == 17)
+    if (PATH_GetType((D2DynamicPathStrc*)pLocal1) == 17)
         PATH_SetType(pLocal1, sub_00000001409EAE00());
     return PATH_CalculatePath(pLocal1, pArg1, 0, 1);
 }
@@ -164,7 +161,7 @@ int sub_000000014049AF80(void* pArg1, int nArg2)
     void* pLocal7 = sub_000000014040E7A0((Object_14040E7A0_1*)(&nLocal4), 2.0f);
     double fLocal8;
     *(void**)&fLocal8 = sub_000000014040E800((Object_14040E800_1*)(&pLocal6), (Object_14040E800_2*)(&pLocal7));
-    PATH_SetTargetPos((Object_1409E8EF0*)pLocal5, (int)(*(float*)((char*)&fLocal8 + 0)), (int)(*(float*)((char*)&fLocal8 + 4)));
+    PATH_SetTargetPos((D2DynamicPathStrc*)pLocal5, (int)(*(float*)((char*)&fLocal8 + 0)), (int)(*(float*)((char*)&fLocal8 + 4)));
     int nLocal1 = PATH_CalculatePath(pLocal5, pArg1, sub_00000001409F4340(pArg1), 1);
     if (nLocal1)
     {
@@ -1284,7 +1281,7 @@ static int sub_000000014049DCD0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, 
         void* pLocal2;
         D2DynamicPathStrc* pLocal3;
         int nLocal4;
-        if ((nLocal4 = (pLocal3 = UnitGetPath(pArg1), PATH_GetPathPoints((Object_1409E8A10*)pLocal3, &pLocal2))) > 0)
+        if ((nLocal4 = (pLocal3 = UnitGetPath(pArg1), PATH_GetPathPoints((D2DynamicPathStrc*)pLocal3, &pLocal2))) > 0)
         {
             unsigned int nLocal5 = UnitGetMode((UNIT const*)pArg1);
             if ((nLocal5 == 4 || nLocal5 == 9) && sub_00000001409FB4E0(pArg1))

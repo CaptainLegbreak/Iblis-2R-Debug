@@ -18,8 +18,6 @@ struct Object_1407210D0;
 struct Object_140730010_2;
 struct Object_140730C20_1;
 struct Object_1407317A0;
-struct Object_1409E8A10;
-struct Object_1409E97E0;
 struct Room;
 struct UNIT_in2F360;
 
@@ -686,7 +684,7 @@ int sub_0000000140730010(UNIT* hUnit, int nArg2, int nArg3)
     nLocal12 &= -2049;
     PATH_SetMoveTestCollisionMask(pLocal2, nLocal12);
     Object_140730010_2* pLocal16;
-    int nLength = PATH_GetPathPoints((Object_1409E8A10*)pLocal2, (void**)(&pLocal16));
+    int nLength = PATH_GetPathPoints((D2DynamicPathStrc*)pLocal2, (void**)(&pLocal16));
 #line 1376 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
     BC_ASSERT(nLength);
     if (nLength == 0)
@@ -927,7 +925,7 @@ static void SKILLSBAR_LeapBounceFromTarget(UNIT* pArg1, D2SkillStrc* pArg2, int 
         return;
     PATH_SetTargetPos(hPath, nArg3, nArg4);
     PATH_SetType(hPath, 11);
-    PATH_SetDist((Object_1409E97E0*)hPath, 5);
+    PATH_SetDist((D2DynamicPathStrc*)hPath, 5);
     sub_0000000140707D00(pArg1, hPath);
 }
 

@@ -43,7 +43,7 @@ struct Object_140A6A660;
 struct Object_140A7FD80_1;
 struct Object_140A7FFC0;
 struct Object_140AEF0E0;
-struct Object_140C6BB50;
+struct UNIT;
 
 // Inventory.cpp
 void* sub_0000000140A6A5A0(UNIT* pArg1);   // 0x0000000140A6A5A0
@@ -255,7 +255,7 @@ void sub_0000000140B0CE20(unsigned char, int, int, void*);   // 0x0000000140B0CE
 void sub_0000000140B10880(unsigned char, int, int, void*);   // 0x0000000140B10880
 void sub_0000000140B10940(unsigned char, int, short*);   // 0x0000000140B10940
 void sub_0000000140B109D0(unsigned char, int, int*);   // 0x0000000140B109D0
-bool sub_0000000140C6BB50(Object_140C6BB50*);   // 0x0000000140C6BB50
+bool sub_0000000140C6BB50(UNIT*);   // 0x0000000140C6BB50
 void* sub_0000000141A00430();   // 0x0000000141A00430
 int sub_0000000143776CB0(char*, char*);   // 0x0000000143776CB0
 int SStrPrintf(char*, unsigned long long, const char*, ...);   // 0x00000001437DCF20

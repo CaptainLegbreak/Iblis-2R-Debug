@@ -22,7 +22,7 @@ struct D2Array_14055DCB0;
 struct D2Array_14055DD10;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Interface_14055F450;
 struct Node_14055F310;
 struct Object_140355A80;
@@ -936,7 +936,6 @@ void* sub_000000014054CAE0()
     return sub_000000014054CB00(GetItemInCursor(), 0);
 }
 
-struct Object_1409F4B40;
 
 // 0x000000014054CB00
 void* sub_000000014054CB00(void* pArg1, unsigned char nArg2)
@@ -964,7 +963,7 @@ void* sub_000000014054CB00(void* pArg1, unsigned char nArg2)
                 if (UnitGetMode((UNIT const*)pArg1) == 2)
                 {
                     Object_1407242A0 tLocal9;
-                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT *)((Object_1409F4B40*)UnitGetControl(UnitGetControlIndex())), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 219), (UNIT*)pArg1);
+                    sub_000000014064A870((Object_140656C00*)(&tLocal9), UnitGetInventoryEx((UNIT *)((UNIT*)UnitGetControl(UnitGetControlIndex())), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 219), (UNIT*)pArg1);
                     void* pLocal10 = sub_0000000140560FA0(&tLocal9.n18);
                     void* pLocal11 = sub_0000000140560FA0(&tLocal9.n0C);
                     void* pLocal12 = sub_0000000140560FA0(&tLocal9);
@@ -980,7 +979,7 @@ void* sub_000000014054CB00(void* pArg1, unsigned char nArg2)
                         void* pLocal15 = UnitGetFromId(((Object_14054CB00_4*)sub_0000000140562960(&tLocal14))->n00, 0);
                         if (pLocal15)
                         {
-                            void* pLocal16 = UnitGetInventoryEx((UNIT *)((Object_1409F4B40*)pLocal15), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 232);
+                            void* pLocal16 = UnitGetInventoryEx((UNIT *)((UNIT*)pLocal15), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 232);
                             if (pLocal16)
                             {
                                 nLocal13 = INVENTORYHasItemTest(pLocal16, pArg1) ? true : false;
@@ -1156,7 +1155,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                 {
                     MSG_SendTwoDwords(26, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 387), nArg2);
                 }
-                sub_0000000140650900((D2UnitStrc*)pArg1);
+                sub_0000000140650900((UNIT*)pArg1);
             }
             ((void*(*)(int, UNIT*, int, int, unsigned char))SOUNDINST_PlaySound)(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
                 Object_14054D320_2 tLocal11{ By_4D320::sub_000000014035B680_Arg((void*)"VendorPanelMessage", (void*)18), By_4D320::sub_000000014035B680_Arg((void*)"ResetToIdle", (void*)11) };
@@ -1197,8 +1196,8 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                     int nLocal18 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 423);
                     MSG_SendDwords3(27, nLocal18, nArg2, nLocal17);
                 }
-                sub_0000000140650900((D2UnitStrc*)pLocal5);
-                sub_0000000140650900((D2UnitStrc*)pArg1);
+                sub_0000000140650900((UNIT*)pLocal5);
+                sub_0000000140650900((UNIT*)pArg1);
             }
             ((void*(*)(int, UNIT*, int, int, unsigned char))SOUNDINST_PlaySound)(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
                 Object_14054D320_4 tLocal19{ By_4D320::sub_000000014035B680_Arg((void*)"VendorPanelMessage", (void*)18), By_4D320::sub_000000014035B680_Arg((void*)"ResetToIdle", (void*)11) };
@@ -1309,7 +1308,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                             MSG_SendTwoDwords(28, UnitGetIdEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 522), nArg2);
                         }
                     }
-                    sub_0000000140650900((D2UnitStrc*)pLocal4);
+                    sub_0000000140650900((UNIT*)pLocal4);
                 }
                     Object_14054D320_9 tLocal36{ By_4D320::sub_000000014035B680_Arg((void*)"VendorPanelMessage", (void*)18), By_4D320::sub_000000014035B680_Arg((void*)"ResetToIdle", (void*)11) };
                 UISystem::Broadcast((D2WidgetMessageStrc*)(&tLocal36));
@@ -1379,7 +1378,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                         int nLocal45 = UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 581);
                         MSG_SendTwoDwords(28, nLocal45, nLocal44);
                     }
-                    sub_0000000140650900((D2UnitStrc*)pLocal5);
+                    sub_0000000140650900((UNIT*)pLocal5);
                 }
                     Object_14054D320_11 tLocal46{ By_4D320::sub_000000014035B680_Arg((void*)"VendorPanelMessage", (void*)18), By_4D320::sub_000000014035B680_Arg((void*)"ResetToIdle", (void*)11) };
                 UISystem::Broadcast((D2WidgetMessageStrc*)(&tLocal46));
@@ -1470,7 +1469,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                         MSG_SendDwords3(29, nLocal65, nLocal64, nArg2);
                     }
                 }
-                sub_0000000140650900((D2UnitStrc*)pArg1);
+                sub_0000000140650900((UNIT*)pArg1);
             }
             ((void*(*)(int, UNIT*, int, int, unsigned char))SOUNDINST_PlaySound)(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
             sub_000000014055D660(&tLocal47);
@@ -1559,9 +1558,9 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
                         sub_0000000140482050(30, nLocal93, nLocal92, nLocal91, nArg2, nLocal90);
                     }
                 }
-                sub_0000000140650900((D2UnitStrc*)pArg1);
-                sub_0000000140650900((D2UnitStrc*)pLocal4);
-                sub_0000000140650900((D2UnitStrc*)pLocal5);
+                sub_0000000140650900((UNIT*)pArg1);
+                sub_0000000140650900((UNIT*)pLocal4);
+                sub_0000000140650900((UNIT*)pLocal5);
             }
             ((void*(*)(int, UNIT*, int, int, unsigned char))SOUNDINST_PlaySound)(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
         }
@@ -1586,7 +1585,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
             int nLocal98 = UnitGetIdEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 749);
             int nLocal99 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 749);
             sub_0000000140482050(33, nLocal99, nLocal98, nLocal97, 255, nLocal96);
-            sub_0000000140650900((D2UnitStrc*)pArg1);
+            sub_0000000140650900((UNIT*)pArg1);
             ((void*(*)(int, UNIT*, int, int, unsigned char))SOUNDINST_PlaySound)(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
         }
     }
@@ -1725,7 +1724,7 @@ void sub_000000014054F4C0(void* pArg1, unsigned char nArg2, void* pArg3)
                     sub_0000000140481FD0(81, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 895), nLocal3, nLocal17, nLocal13);
                 }
                 sub_000000014055F710(&nLocal1);
-                sub_0000000140650900((D2UnitStrc*)pArg1);
+                sub_0000000140650900((UNIT*)pArg1);
                 SOUNDINST_PlaySound(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
             }
         }
@@ -1765,7 +1764,7 @@ void sub_000000014054FAA0(UNIT* pArg1, int nArg2, unsigned char nArg3)
             int nLocal11 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 932);
             sub_0000000140481FD0(81, nLocal9, nLocal11, nLocal10, nArg2);
         }
-        sub_0000000140650900((D2UnitStrc*)pLocal2);
+        sub_0000000140650900((UNIT*)pLocal2);
     }
 }
 
@@ -1849,7 +1848,7 @@ void* sub_0000000140550060(UNIT* pArg1, UNIT* pArg2)
         int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 1006);
         int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 1006);
         sub_0000000140482050(41, nLocal5, nLocal4, nLocal3, nLocal2, nLocal1);
-        sub_0000000140650900((D2UnitStrc*)pArg1);
+        sub_0000000140650900((UNIT*)pArg1);
         return SOUNDINST_PlaySound(sub_000000014064FEF0(pArg2), nullptr, 0, 0, 0);
     }
 }
@@ -1935,7 +1934,7 @@ void sub_0000000140550480(void* pArg1, int nArg2)
         {
             if (sub_0000000140650470((UNIT*)pArg1))
             {
-                sub_0000000140650900((D2UnitStrc*)pArg1);
+                sub_0000000140650900((UNIT*)pArg1);
                 SOUNDINST_PlaySound(sub_000000014064FF10(pArg1), 0, 0, 0, 0);
             }
             if ((UnitGetItemCode((UNIT*)pArg1) == 0x20646B62 || UnitGetItemCode((UNIT*)pArg1) == 0x20736B62) && nArg2 & 2)
@@ -2049,7 +2048,7 @@ void sub_0000000140550480(void* pArg1, int nArg2)
                     int nLocal51 = UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x49D);
                     unsigned char nLocal52 = (unsigned char)sub_0000000140923CC0(pArg1);
                     ((void(*)(unsigned char, int, int, int, int, int, int, int, int, void*, void*, void*))sub_0000000140482AE0)(nLocal52, nLocal51, 0, nLocal50, nLocal49, nLocal45, 0, 255, nLocal44, 0, 0, 0);
-                    sub_0000000140650900((D2UnitStrc*)pArg1);
+                    sub_0000000140650900((UNIT*)pArg1);
                     SOUNDINST_PlaySound(sub_000000014064FF10(pArg1), 0, 0, 0, 0);
                 }
             }
@@ -2365,7 +2364,7 @@ bool sub_0000000140551310(void* pArg1, void* pArg2, unsigned char nArg3, unsigne
     }
     if (nLocal3)
     {
-        sub_0000000140650900((D2UnitStrc*)pArg1);
+        sub_0000000140650900((UNIT*)pArg1);
         SOUNDINST_PlaySound(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
     }
     else
@@ -2454,7 +2453,7 @@ void sub_0000000140551CD0(void* pArg1, void* pArg2, unsigned char nArg3, unsigne
                 MSG_SendTwoDwords(35, nLocal15, nLocal14);
             }
         }
-        sub_0000000140650900((D2UnitStrc*)pArg1);
+        sub_0000000140650900((UNIT*)pArg1);
         SOUNDINST_PlaySound(sub_000000014064FEF0(pArg1), 0, 0, 0, 0);
     }
     sub_0000000140446210(pArg5);

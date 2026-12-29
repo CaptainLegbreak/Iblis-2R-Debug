@@ -12,11 +12,10 @@
 
 
 struct D2DynamicPathStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Group_14071B320_8;
 struct Object_14071B7F0;
 struct Object_1407210D0;
-struct Object_1409E8AC0;
 struct Room;
 
 
@@ -67,7 +66,7 @@ void* sub_000000014071AEA0(void* pArg1)
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     if (pLocal3 && sub_0000000140A65920((D2DynamicPathStrc*)pLocal3))
     {
-        void* pLocal5 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 22);
+        void* pLocal5 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, 22);
         if (!pLocal5)
         {
             return pLocal1;
@@ -107,7 +106,7 @@ void* sub_000000014071AEA0(void* pArg1)
         void* pLocal11 = UnitGetRoom((UNIT*)pArg1);
         int nLocal12 = UnitGetGameX((UNIT*)pArg1);
         int nLocal13 = UnitGetGameY((UNIT*)pArg1);
-        unsigned char nLocal14 = (unsigned char)sub_0000000140ADBB00(sub_00000001409E8AC0((Object_1409E8AC0*)pLocal3));
+        unsigned char nLocal14 = (unsigned char)sub_0000000140ADBB00(sub_00000001409E8AC0((D2DynamicPathStrc*)pLocal3));
         unsigned char aLocal15[] = { 10, 8, 22, 20, 18, 16, 14, 12 };
         nLocal14 = aLocal15[(unsigned int)nLocal14];
         int nLocal16;

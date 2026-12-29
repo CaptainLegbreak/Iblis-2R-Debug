@@ -37,7 +37,7 @@ struct D2Record140F0C810Strc;
 struct D2UIManagerStrc;
 struct D2UINameStrc;
 struct D2UIWidgetStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Handler_1406013D0;
 struct Interface_14088E200;
 struct LootFilterRule;
@@ -188,7 +188,6 @@ struct Object_140A71E90_3;
 struct Object_140A74310;
 struct Object_140B10880;
 struct Object_140B2B6B0;
-struct Object_140C6BB50;
 struct Object_140FA0D20;
 struct Object_140FC3390;
 struct Object_140FC35D0;
@@ -1303,7 +1302,7 @@ void* sub_000000014088FA20(InventoryItemWidget* pThis, void* pArg2);   // 0x0000
 void* sub_00000001408901C0(InventoryItemWidget* pThis, void* pArg2);   // 0x00000001408901C0
 void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2);   // 0x0000000140890770
 unsigned char sub_0000000140890A90(InventoryItemWidget* pThis, void* pArg2);   // 0x0000000140890A90
-bool sub_0000000140890BA0(InventoryItemWidget* pThis, Object_140C6BB50* pArg2);   // 0x0000000140890BA0
+bool sub_0000000140890BA0(InventoryItemWidget* pThis, UNIT* pArg2);   // 0x0000000140890BA0
 void sub_0000000140890C80(InventoryItemWidget* pThis, void* pArg2);   // 0x0000000140890C80
 void* sub_0000000140890D60(InventoryItemWidget* pThis, void* pArg2);   // 0x0000000140890D60
 void* sub_0000000140892460(unsigned char* pArg1, unsigned char* pArg2);   // 0x0000000140892460
@@ -3066,7 +3065,7 @@ int sub_000000014064FEF0(void*);   // 0x000000014064FEF0
 int sub_000000014064FF10(void*);   // 0x000000014064FF10
 bool sub_0000000140650470(UNIT*);   // 0x0000000140650470
 void ITEM_RefreshUnitEquipment(void*);   // 0x0000000140650770
-void sub_0000000140650900(D2UnitStrc*);   // 0x0000000140650900
+void sub_0000000140650900(UNIT*);   // 0x0000000140650900
 int sub_00000001406509C0(void*);   // 0x00000001406509C0
 bool sub_00000001406565B0(bcErrorRecord*, const char*, ...);   // 0x00000001406565B0
 int sub_000000014065C780(void*);   // 0x000000014065C780

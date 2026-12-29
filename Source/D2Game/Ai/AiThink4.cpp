@@ -25,7 +25,7 @@ struct D2RoomStrc;
 struct D2ShadowChoiceStrc;
 struct D2ShadowFindStrc;
 struct D2StatListExStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct Group_140EF1360_9;
 struct Object_1409D5AE0;
@@ -2070,7 +2070,7 @@ void AITHINK_Fn102_BladeCreeper(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEB4C0
         void* pLocal11 = D2GAME_CreateMissile(pArg1, pLocal6, nLocal2, nLocal5, nLocal7, nLocal10, nLocal9, nLocal8);
         if (pLocal11)
         {
-            UNITS_StoreOwner((D2UnitStrc*)pLocal11, pArg2);
+            UNITS_StoreOwner((UNIT*)pLocal11, pArg2);
             int nLocal12 = UNITS_GetAttackRate(pLocal6);
             sub_0000000140912830(pArg2, 19, nLocal12, 0);
             int nLocal13 = StatsGetCurrentStat(pLocal6, 119, 0);
@@ -3419,7 +3419,7 @@ void AITHINK_Fn131_Wussie(void* pArg1, void* pArg2, void* pArg3)
             DUNGEON_AllocDrlgDelete((ROOM*)pLocal7, nLocal6, nLocal5);
             UNITS_FreeCollisionPath((UNIT*)pArg2);
             UNITROOM_RemoveUnitFromRoom((UNIT*)pArg2);
-            GameFreeUnit((D2GameStrc*)pArg1, (UNIT*)((D2UnitStrc*)pArg2));
+            GameFreeUnit((D2GameStrc*)pArg1, (UNIT*)((UNIT*)pArg2));
             return;
         }
         else
@@ -3851,8 +3851,8 @@ void AITHINK_Fn139_BaalTentacle(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF2E00
         ROOM* pLocal10 = UnitGetRoom(pArg2);
         DUNGEON_AllocDrlgDelete(pLocal10, nLocal9, nLocal8);
         UNITS_FreeCollisionPath(pArg2);
-        UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pArg2));
-        GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pArg2));
+        UNITROOM_RemoveUnitFromRoom((UNIT*)(pArg2));
+        GameFreeUnit(pArg1, (UNIT*)(pArg2));
         return;
     }
     if (pArg1->nFrame > pArg3->p00->n4C)
@@ -4612,7 +4612,7 @@ int sub_0000000140EF5BC0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
     }
     if (pLocal3->flags[0] & ((int*)gdwBitMasks)[2] && pLocal3->wAuraState > 0 && StatsGetState((UNIT*)pArg3, pLocal3->wAuraState))
     {
-        void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg3), pLocal3->wAuraState);
+        void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pArg3), pLocal3->wAuraState);
         if (pLocal4)
         {
             int nLocal5 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal4, (short)((unsigned short*)pLocal3->wAuraStat)[0], 0);

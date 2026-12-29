@@ -17,12 +17,10 @@
 struct D2AnimSeqTxt;
 struct D2CurseAreaStrc;
 struct D2DynamicPathStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Fn_140BF6D90;
 struct Game;
 struct MissileParams;
-struct Object_1409E8AC0;
-struct Object_1409E97E0;
 struct D2GameStrc;
 struct Object_140E5BD80;
 struct D2SkillsTxt;
@@ -135,7 +133,7 @@ void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
     void* pLocal3 = UnitGetPath((UNIT*)pArg2);
     if (pLocal3 && sub_0000000140A65920((D2DynamicPathStrc*)pLocal3))
     {
-        void* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 22);
+        void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 22);
         if (!pLocal4)
         {
             return pLocal1;
@@ -167,7 +165,7 @@ void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
         {
             return pLocal1;
         }
-        unsigned char nLocal10 = (unsigned char)sub_0000000140ADBB00(sub_00000001409E8AC0((Object_1409E8AC0*)pLocal3));
+        unsigned char nLocal10 = (unsigned char)sub_0000000140ADBB00(sub_00000001409E8AC0((D2DynamicPathStrc*)pLocal3));
         unsigned char aLocal11[] = { 10, 8, 22, 20, 18, 16, 14, 12 };
         nLocal10 = aLocal11[(unsigned int)nLocal10];
         int nLocal12;
@@ -612,7 +610,7 @@ int SKILLS_SrvDo089_Jump(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
                     nY = nY + (nY - UnitGetGameY(hTarget)) * 2;
                     PATH_SetTargetPos(hPath, nX, nY);
                     PATH_SetType(hPath, 8);
-                    PATH_SetDist((Object_1409E97E0*)hPath, 5);
+                    PATH_SetDist(hPath, 5);
                     PATH_CalculatePath(hPath, hUnit, 0, 1);
                 }
                 return 1;
@@ -1597,7 +1595,7 @@ int SKILLS_ConsumeCorpse(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nCorpseId = UnitGetIdEx(hTarget, __FILE__, __LINE__);
     ROOM* hRoom = UnitGetRoom(hTarget);
     DUNGEON_AllocDrlgDelete(hRoom, 1, nCorpseId);
-    GameFreeUnit(ptGame, (D2UnitStrc*)hTarget);
+    GameFreeUnit(ptGame, hTarget);
     int nLife = StatsGetCurrentStat(hUnit, 6, 0);
     int nMaxLife = StatsGetCurrentMaxHP(hUnit);
     if (nCorpseLife <= 0)

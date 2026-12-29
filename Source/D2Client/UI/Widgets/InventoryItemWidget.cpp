@@ -51,7 +51,7 @@ struct Object_14088FA20;
 struct Object_140890770;
 struct Object_140890BA0;
 struct Object_140890D60;
-struct Object_140C6BB50;
+struct UNIT;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct PropertyStore;
@@ -1561,7 +1561,7 @@ void* sub_0000000140890770(InventoryItemWidget* pThis, void* pArg2)
             {
                 if (nLocal4 && sub_0000000140551010((UNIT*)pLocal6))
                 {
-                    unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pLocal6);
+                    unsigned char nLocal8 = (unsigned char)sub_0000000140C6BB50((UNIT*)pLocal6);
                     if (nLocal8 > 0)
                     {
                         sub_0000000140387B90((LootFilterString*)(&tLocal1), StrGetStringByKey(blz::string_view("ControllerPromptItemMoveToHoradricCube")));
@@ -1606,7 +1606,7 @@ unsigned char sub_0000000140890A90(InventoryItemWidget* pThis, void* pArg2)
         {
             if (nLocal1 && sub_0000000140551010((UNIT*)pArg2))
             {
-                unsigned char nLocal4 = (unsigned char)sub_0000000140C6BB50((Object_140C6BB50*)pArg2);
+                unsigned char nLocal4 = (unsigned char)sub_0000000140C6BB50((UNIT*)pArg2);
                 if (nLocal4 > 0)
                 {
                     ((Interface_140890A90*)pThis)->vf27(&pLocal2, 3);
@@ -1619,7 +1619,7 @@ unsigned char sub_0000000140890A90(InventoryItemWidget* pThis, void* pArg2)
 }
 
 // 0x0000000140890BA0
-bool sub_0000000140890BA0(InventoryItemWidget* pThis, Object_140C6BB50* pArg2)
+bool sub_0000000140890BA0(InventoryItemWidget* pThis, UNIT* pArg2)
 {
     void* pLocal1 = sub_0000000140892210(pThis);
     void* pLocal2;

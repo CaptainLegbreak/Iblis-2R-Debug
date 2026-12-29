@@ -43,10 +43,9 @@ struct D2TreasureClassItemStrc;
 struct D2TreasureClassItemsStrc;
 struct D2TreasureClassStackStrc;
 struct D2TreasureClassStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct ROOM;
-struct Object_1409F3E10;
 struct Object_1409F7650_1;
 struct Object_140A04F50;
 struct Object_140A40AB0;
@@ -638,7 +637,7 @@ void sub_0000000140C05330(UNIT* pArg1, D2GameStrc* pArg2, int nArg3, void* pArg4
     sub_00000001409F4720(pArg1, 1);
     ItemSetFlags(pArg1, 16, 1);
     sub_0000000140910DA0(pArg1, 0, nullptr, nullptr);
-    int nLocal1 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"), 144);
+    int nLocal1 = UnitGetClassEx((UNIT*)(pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"), 144);
     unsigned char nLocal2 = pArg2->gameVersion;
     D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
     if (pLocal3->quest)
@@ -1449,7 +1448,7 @@ void sub_0000000140C085E0(D2GameStrc* pArg1)
         {
             if (UnitGetMode((UNIT const*)pLocal2) != 6)
             {
-                GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal2));
+                GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal2));
                 pLocal2 = (void*)((long long*)pArg1->pItemList)[nLocal1];
             }
             else
@@ -3959,7 +3958,7 @@ void ITEMS_RemoveItemFromGame(void* pArg1, UNIT* pArg2)
         int nLocal3 = UnitGetType(pArg2);
         DUNGEON_AllocDrlgDelete(pLocal1, nLocal3, nLocal2);
         UNITS_FreeCollisionPath(pArg2);
-        UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pArg2));
+        UNITROOM_RemoveUnitFromRoom((UNIT*)(pArg2));
     }
     sub_00000001409F4720(pArg2, 0);
     ITEMS_RemoveFromAllPlayers(pArg1, pArg2);

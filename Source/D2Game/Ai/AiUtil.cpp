@@ -19,9 +19,6 @@ struct D2DynamicPathStrc;
 struct Game;
 struct Object_14090BA80;
 struct Object_14090BDD0;
-struct Object_1409E96E0;
-struct Object_1409E9060;
-struct Object_1409EA860;
 struct Object_140E80040;
 struct Object_140E8E9D0;
 struct Object_140C28460;
@@ -420,8 +417,8 @@ void sub_0000000140E8F190(UNIT* pArg1, int* pArg2, int* pArg3)
     if (bLocal1)
     {
         D2DynamicPathStrc* pLocal2 = UnitGetPath(pArg1);
-        *pArg2 = sub_00000001409EA830((Object_1409E9060*)pLocal2);
-        *pArg3 = sub_00000001409EA860((Object_1409EA860*)pLocal2);
+        *pArg2 = sub_00000001409EA830(pLocal2);
+        *pArg3 = sub_00000001409EA860(pLocal2);
         return;
     }
     *pArg2 = UnitGetGameX(pArg1);
@@ -972,7 +969,7 @@ static int AIUTIL_ShouldUseAlternativeTarget(D2GameStrc* pArg1, UNIT* pArg2, voi
     D2DynamicPathStrc* pLocal2 = UnitGetPath(pArg2);
     if (!pLocal2)
         return 0;
-    int nLocal3 = PATH_GetType((Object_1409E96E0*)pLocal2);
+    int nLocal3 = PATH_GetType(pLocal2);
     SUNIT_ValidateTargetUnit(pArg1, pArg2);
     void* pLocal4 = PATH_GetTargetUnit(pLocal2);
     int nLocal5 = sub_00000001409E9060(pLocal2);

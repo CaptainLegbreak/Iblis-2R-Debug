@@ -348,7 +348,7 @@ struct Object_1409BBC10;
 struct Object_1409BBEC0;
 struct Object_1409BC170;
 struct Object_1409CE3D0;
-struct Object_1409F4B40;
+struct UNIT;
 struct Object_140A3EBC0;
 struct Object_140A87DB0;
 struct Object_140A882E0;
@@ -2634,7 +2634,7 @@ int SkillsGetLevel(void*, void*, int, unsigned char);   // 0x00000001409D5AE0
 int sub_00000001409DA600(unsigned char, void*, unsigned char, int, int);   // 0x00000001409DA600
 int DataTablesGetNumItemTypes(unsigned char);   // 0x00000001409E5DA0
 int UnitTestFlagEx(UNIT*, unsigned int);   // 0x00000001409F3980
-void* UnitGetInventoryEx(Object_1409F4B40*, void*, int);   // 0x00000001409F4B40
+void* UnitGetInventoryEx(UNIT*, void*, int);   // 0x00000001409F4B40
 D2SeedStrc* UNITS_GetSeed(UNIT*);   // 0x00000001409F4D40
 D2SkillStrc* UNITS_GetUsedSkill(UNIT*);   // 0x00000001409F64E0
 int UNITS_GetAttackRate(UNIT*);   // 0x00000001409FCE30

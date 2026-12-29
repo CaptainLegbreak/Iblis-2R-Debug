@@ -24,7 +24,7 @@ struct Buffer;
 struct D2FoundPlaceStrc;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Handler_1406013D0;
 struct Interface_1408B86F0;
 struct Interface_1408B8BB0;
@@ -1328,7 +1328,7 @@ void sub_00000001408BA090(InventoryGridWidget* pThis, void* pArg2)
             int nLocal4 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x47E);
             int nLocal5 = sub_000000014054C850(pLocal1);
             MSG_SendDwords3(70, nLocal4, nLocal3, nLocal5);
-            sub_0000000140650900((D2UnitStrc*)pLocal1);
+            sub_0000000140650900((UNIT*)pLocal1);
             return;
         }
         if (sub_00000001404032B0(22))
@@ -1342,7 +1342,7 @@ void sub_00000001408BA090(InventoryGridWidget* pThis, void* pArg2)
         int nLocal8 = UnitGetGameX(pLocal1);
         int nLocal9 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x48A);
         sub_0000000140481FD0(25, nLocal9, nLocal8, nLocal7, nLocal6);
-        sub_0000000140650900((D2UnitStrc*)pLocal1);
+        sub_0000000140650900((UNIT*)pLocal1);
     }
 }
 
@@ -1591,7 +1591,7 @@ void sub_00000001408BAD80(InventoryGridWidget* pThis, void* pArg2)
         void* pLocal7 = ((Interface_1408BAD80*)pThis)->vf25(&pArg2);
         if (pLocal6 && pLocal7 && !sub_00000001406509C0(pLocal7) && nLocal5 && pThis->n630 != 1 && pThis->n630 != 2 && sub_00000001404D0430())
         {
-            sub_0000000140650900((D2UnitStrc*)pLocal7);
+            sub_0000000140650900((UNIT*)pLocal7);
             if (UnitGetMode((UNIT const*)pLocal6) != 2)
             {
                 int nLocal8 = sub_00000001409F7610(pLocal7);
@@ -1729,7 +1729,7 @@ void sub_00000001408BAD80(InventoryGridWidget* pThis, void* pArg2)
                                     tLocal81.n16 = (unsigned char)UnitGetMode((UNIT const*)pLocal59);
                                     tLocal81.n17 = sub_00000001404B92D0() != 0;
                                     sub_0000000140483260(&tLocal81);
-                                    sub_0000000140650900((D2UnitStrc*)pLocal59);
+                                    sub_0000000140650900((UNIT*)pLocal59);
                                     ((D2FoundPlaceStrc*)(&tLocal80))->D2FoundPlaceStrc::~D2FoundPlaceStrc();
                                 }
                                 else
@@ -2115,7 +2115,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
                     int nLocal15 = UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 651);
                     int nLocal16 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 651);
                     sub_0000000140482050(33, nLocal16, nLocal15, nLocal14, nLocal13, nLocal12);
-                    sub_0000000140650900((D2UnitStrc*)pLocal3);
+                    sub_0000000140650900((UNIT*)pLocal3);
                     SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal3), 0, 0, 0, 0);
                 }
             }
@@ -2157,7 +2157,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
                         int nLocal41 = UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 669);
                         int nLocal42 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 669);
                         sub_0000000140482050(40, nLocal42, nLocal41, 0, nLocal40, nLocal39);
-                        sub_0000000140650900((D2UnitStrc*)pLocal3);
+                        sub_0000000140650900((UNIT*)pLocal3);
                         SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal5), 0, 0, 0, 0);
                     }
                 }
@@ -2204,7 +2204,7 @@ void sub_00000001408BC890(InventoryGridWidget* pThis, Object_1403851E0_1* pArg2)
                                         int nLocal55 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 704);
                                         sub_0000000140482050(20, nLocal55, nLocal54, nLocal53, nLocal52, nLocal51);
                                     }
-                                    sub_0000000140650900((D2UnitStrc*)pLocal3);
+                                    sub_0000000140650900((UNIT*)pLocal3);
                                 }
                                 SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal3), 0, 0, 0, 0);
                             }
@@ -2285,7 +2285,7 @@ void sub_00000001408BD5C0(InventoryGridWidget* pThis, void* pArg2, UNIT* pArg3, 
         int nLocal8 = UnitGetIdEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x443);
         int nLocal9 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryGridWidget.cpp", 0x443);
         sub_0000000140482050(42, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5);
-        sub_0000000140650900((D2UnitStrc*)pArg3);
+        sub_0000000140650900((UNIT*)pArg3);
         SOUNDINST_PlaySound(sub_000000014064FEF0(pArg4), nullptr, 0, 0, 0);
         return;
     }

@@ -15,6 +15,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "blz/string_view.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/Path.h"
 
 
 struct Array_140507E50;
@@ -152,7 +153,7 @@ struct Object_1404F7CA0;
 struct Object_1404F7DB0;
 struct Object_1404F7DB0_1;
 struct Object_1404F7DB0_3;
-struct Object_1404F7DB0_4;
+struct D2PathCoordStrc;
 struct Object_1404F7DB0_5;
 struct Object_1404F7DB0_6;
 struct Object_1404F7DB0_7;
@@ -275,9 +276,7 @@ struct Object_140509A00_2;
 struct Object_140509EB0;
 struct Object_14050A330;
 struct Object_1406A7C30;
-struct Object_1409E9F30;
 struct Object_140A70680;
-struct Object_140AD3560;
 struct Object_140AE7010;
 struct Object_1419F3AF0;
 struct PathTrail;
@@ -1396,10 +1395,6 @@ struct Object_1404F7DB0_1
 {
     unsigned short n00;                 // 0x00
     unsigned short n02;                 // 0x02
-};
-struct Object_1404F7DB0_4
-{
-    int _unk0x00[1];
 };
 struct Object_1404F7DB0_3
 {
@@ -4526,8 +4521,8 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
         memcpy(&((At_4*)&tLocal1)->b, &tLocal1.nD6, (unsigned long long)(unsigned int)nLocal4 << 2);
     }
     void* pLocal6 = UnitGetControl(UnitGetControlIndex());
-    Object_1409E8B60* pLocal7 = (Object_1409E8B60*)UnitGetPath((UNIT*)pLocal6);
-    Object_1404F7DB0_3* snapshotCollection = (Object_1404F7DB0_3*)pLocal7->p388;
+    D2DynamicPathStrc* pLocal7 = (D2DynamicPathStrc*)UnitGetPath((UNIT*)pLocal6);
+    Object_1404F7DB0_3* snapshotCollection = (Object_1404F7DB0_3*)pLocal7->snapshotCollection;
 #line 3249 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     BC_ASSERT(snapshotCollection);
     int nLocal9 = (snapshotCollection->n160 + 1) % 8;
@@ -4541,7 +4536,7 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
     if (*(int*)((char*)snapshotCollection + ((long long)nLocal9 * 44) + 8) == sub_000000014036AD40())
     {
         unsigned int nLocal12 = sub_00000001409E8CC0(pLocal7);
-        Object_1404F7DB0_5* pLocal13 = (Object_1404F7DB0_5*)(sub_00000001404A13E0((UNIT*)pLocal6) && PATH_GetNumberOfPathPoints((D2DynamicPathStrc*)pLocal7) > 0 ? (void*)(&((Object_1404F7DB0_4*)pLocal7->aC8)[PATH_GetNumberOfPathPoints((D2DynamicPathStrc*)pLocal7) - 1]) : (void*)(&nLocal12));
+        Object_1404F7DB0_5* pLocal13 = (Object_1404F7DB0_5*)(sub_00000001404A13E0((UNIT*)pLocal6) && PATH_GetNumberOfPathPoints((D2DynamicPathStrc*)pLocal7) > 0 ? (void*)(&pLocal7->ptPathNodes[PATH_GetNumberOfPathPoints((D2DynamicPathStrc*)pLocal7) - 1]) : (void*)(&nLocal12));
         unsigned int nLocal14 = pLocal13->n00;
         unsigned int nLocal15 = ((Object_1404F7DB0_6*)snapshotCollection)[nLocal9].n04;
         Object_1404F7DB0_8* pLocal16 = (Object_1404F7DB0_8*)(nLocal4 > 0 ? (void*)((char*)&tLocal1 + 4 + (long long)(nLocal4 - 1) * 4) : (void*)(&tLocal1));
@@ -4593,7 +4588,7 @@ void Handle_SCMD_CORRECT_PATH(void* pArg1)
         }
         if (nLocal4 > 0)
         {
-            sub_0000000140AD3560(pLocal6, (Object_140AD3560*)pLocal7, (PathTrail*)(&tLocal1), sub_000000014036AD40(), sub_00000001404A13E0((UNIT*)pLocal6) && sub_00000001409E9F30((Object_1409E9F30*)pLocal7) ? true : false);
+            sub_0000000140AD3560(pLocal6, (D2DynamicPathStrc*)pLocal7, (PathTrail*)(&tLocal1), sub_000000014036AD40(), sub_00000001404A13E0((UNIT*)pLocal6) && sub_00000001409E9F30((D2DynamicPathStrc*)pLocal7) ? true : false);
         }
     }
 }

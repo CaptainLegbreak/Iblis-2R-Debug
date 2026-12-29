@@ -213,7 +213,7 @@ struct Object_1406ED130;
 struct Object_1406ED130_1;
 struct Object_1406ED330;
 struct Object_1406ED430_1;
-struct Object_1409F7770;
+struct UNIT;
 struct Object_1409F7770_1;
 struct Object_142E6ECD0_7;
 struct Object_1439BA750;
@@ -2027,7 +2027,7 @@ static void* sub_00000001406CBD00(void* pArg1)
     if (pLocal2)
     {
         Object_1409F7770_1* pLocal3 = (Object_1409F7770_1*)sub_00000001406DAD30((Object_1406C9CB0*)(&tLocal1));
-        UNITS_GetClientCoords((Object_1409F7770*)pLocal2, pLocal3);
+        UNITS_GetClientCoords((UNIT*)pLocal2, pLocal3);
     }
     else
     {

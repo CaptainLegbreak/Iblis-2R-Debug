@@ -42,7 +42,6 @@ struct D2ItemSpotStrc;
 struct D2ItemUseTxt;
 struct D2ItemsTableStrc;
 struct D2MoveError;
-struct D2PathStrc;
 struct D2PlayerPairStrc;
 struct D2PlayerPetListStrc;
 struct D2PropertyStrc;
@@ -82,7 +81,6 @@ struct Object_140600F40;
 struct Object_14090CB40;
 struct TStats;
 struct Object_1409D4600;
-struct Object_1409E97E0;
 struct Object_140A0D9D0_1;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
@@ -886,14 +884,14 @@ void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 void PATH_SetFootprintCollisionMask(D2DynamicPathStrc*, int);   // 0x00000001409E92C0
 int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 int PATH_ResetToPreviousType(D2DynamicPathStrc*);   // 0x00000001409E9620
-int PATH_GetType(D2PathStrc*);   // 0x00000001409E96E0
-void PATH_SetDist(Object_1409E97E0*, unsigned char);   // 0x00000001409E97E0
+int PATH_GetType(D2DynamicPathStrc*);   // 0x00000001409E96E0
+void PATH_SetDist(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E97E0
 void sub_00000001409E9E80(D2DynamicPathStrc*, int);   // 0x00000001409E9E80
-int sub_00000001409E9F30(D2PathStrc*);   // 0x00000001409E9F30
+int sub_00000001409E9F30(D2DynamicPathStrc*);   // 0x00000001409E9F30
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 int sub_00000001409EAE00();   // 0x00000001409EAE00
-float* sub_00000001409EAE10(D2PathStrc*);   // 0x00000001409EAE10
-float sub_00000001409EAE70(D2PathStrc*);   // 0x00000001409EAE70
+float* sub_00000001409EAE10(D2DynamicPathStrc*);   // 0x00000001409EAE10
+float sub_00000001409EAE70(D2DynamicPathStrc*);   // 0x00000001409EAE70
 void sub_00000001409EAED0(D2DynamicPathStrc*, Object_140508DE0*, float);   // 0x00000001409EAED0
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitTestFlagEx(UNIT*, unsigned int);   // 0x00000001409F3980

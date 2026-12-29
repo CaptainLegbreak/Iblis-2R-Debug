@@ -17,7 +17,7 @@ struct Class_14062B990_140491100;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Item_14011C0A0;
 struct Object_140619D70;
 struct Object_14061BEF0_2;
@@ -60,9 +60,7 @@ struct Object_14063A930_4;
 struct Object_14063B800_1;
 struct Object_14063B800_1_in30E10;
 struct Object_14090BC00;
-struct Object_1409E8EF0;
 struct Object_1409E9B00_1;
-struct Object_1409F3E10;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF4F60;
@@ -974,7 +972,7 @@ void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2)
     int nLocal11 = 100;
     if (pArg1->p08 && pLocal2->flags[0] & ((int*)gdwBitMasks)[3] && StatsGetState((UNIT*)pArg1->p08, 87))
     {
-        void* pLocal12 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1->p08, 87);
+        void* pLocal12 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1->p08, 87);
         if (pLocal12)
         {
             nLocal10 = STATLIST_GetStatValue(nLocal1, (TStats*)pLocal12, 161, 0);
@@ -1087,7 +1085,7 @@ void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2)
     }
     else
     {
-        PATH_SetTargetPos((Object_1409E8EF0*)pLocal18, nLocal7, nLocal8);
+        PATH_SetTargetPos((D2DynamicPathStrc*)pLocal18, nLocal7, nLocal8);
     }
     if (nLocal9)
     {
@@ -1159,7 +1157,7 @@ void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2)
     sub_0000000140AF4310((UNIT*)pLocal16, pArg1->n78);
     if (pArg1->p08)
     {
-        UNITS_StoreOwner((D2UnitStrc*)pLocal16, (UNIT*)pArg1->p08);
+        UNITS_StoreOwner((UNIT*)pLocal16, (UNIT*)pArg1->p08);
         sub_0000000140631A70((UNIT*)pLocal16, (UNIT*)pArg1->p08);
     }
     sub_00000001409F47E0((UNIT*)pLocal16, 0);
@@ -1335,7 +1333,7 @@ void sub_000000014061C070(UNIT* pArg1, void* pArg2, int nArg3, int nArg4)
 }
 
 // 0x000000014061C200
-void MISSILE_FreeMissileUnit(D2UnitStrc* pMissile)
+void MISSILE_FreeMissileUnit(UNIT* pMissile)
 {
     sub_0000000140B19B70(pMissile);
     sub_0000000140AEFD10(pMissile);
@@ -5674,14 +5672,14 @@ static void sub_000000014062BBC0(UNIT* pArg1, int nArg2)
     switch (nArg2)
     {
     case 8:
-        pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x15AB)));
+        pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((UNIT*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x15AB)));
         nLocal3 = 256;
         GFXUTIL_SetMotionVectorD(pArg1, 0, 0, nLocal3, 0);
         nLocal4 = UnitGetAnimSpeed(pArg1) >> 1;
         sub_00000001409F9A70(pArg1, nLocal4);
         break;
     case 35:
-        pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x15B3)));
+        pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((UNIT*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x15B3)));
         nLocal4 = UnitGetAnimSpeed(pArg1) << 1;
         sub_00000001409F9A70(pArg1, nLocal4);
     }
@@ -7093,7 +7091,7 @@ int sub_0000000140630AA0(void* pArg1, void* pArg2)
 int sub_0000000140630D20(UNIT* pArg1, void* pArg2)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MissilesTxt* pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x1CF1)));
+    D2MissilesTxt* pLocal2 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, UnitGetClassEx((UNIT*)((UNIT*)pArg1), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x1CF1)));
     if (!pLocal2 || pLocal2->CltHitSubMissile[0] < 0)
         return 1;
     int nLocal3 = pLocal2->cHitPar[0] < 1 ? 1 : pLocal2->cHitPar[0];

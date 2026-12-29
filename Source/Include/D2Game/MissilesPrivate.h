@@ -23,14 +23,13 @@ struct D2MissilePacketStrc;
 struct D2ObjectOperateStrc;
 struct D2OptionalAreaStrc;
 struct D2UnitFoundStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2UnknownStrc;
 struct Game;
 struct MissileParams;
 struct Object_14063B800_1;
 struct TStats;
 struct Object_1409F7650_1;
-struct Object_140A3EC90;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF6210;
@@ -136,10 +135,10 @@ int sub_0000000140C3BB80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x00
 int sub_0000000140C3BD80(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140C3BD80
 int MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget);   // 0x0000000140C3C120
 int MISSMODE_SrvHit15_SpiderGooLay(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140C3C510
-int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStrc* pArg3);   // 0x0000000140C3C6B0
+int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);   // 0x0000000140C3C6B0
 int MISSMODE_SrvHit17_Howl(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hTarget);   // 0x0000000140C3C9C0
 int MISSMODE_SrvHit18_Shout_BattleCommand_BattleOrders(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140C3CBE0
-int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStrc* pArg3);   // 0x0000000140C3CC90
+int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);   // 0x0000000140C3CC90
 int MISSMODE_SrvHit20_LightningFury(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140C3D0A0
 int MISSMODE_SrvHit21_BattleCry(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140C3D470
 int sub_0000000140C3D840(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);   // 0x0000000140C3D840
@@ -245,7 +244,7 @@ int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void* sub_0000000140912480(UNIT*, int, unsigned short);   // 0x0000000140912480
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
@@ -311,7 +310,7 @@ int GetCachedSizeX(UNIT*);   // 0x00000001409F6FB0
 void UNITS_GetCoords(UNIT*, Object_1409F7650_1*);   // 0x00000001409F7650
 void UNITS_SetTargetUnitForDynamicUnit(UNIT*, void*);   // 0x00000001409F7A00
 int UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
-void UNITS_StoreOwner(D2UnitStrc*, UNIT*);   // 0x00000001409FBB80
+void UNITS_StoreOwner(UNIT*, UNIT*);   // 0x00000001409FBB80
 int UNITS_TestCollisionByCoordinates(UNIT*, int, int, int);   // 0x00000001409FE570
 void UNITS_SetOverlay(void*, int, int);   // 0x00000001409FFC40
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
@@ -321,7 +320,7 @@ void sub_0000000140A36320(ROOM*, int, int, int);   // 0x0000000140A36320
 void sub_0000000140A36360(void*, int, int, int, int);   // 0x0000000140A36360
 int PATH_GetPrecisionX(const D2DynamicPathStrc*);   // 0x0000000140A3EBF0
 void sub_0000000140A3EC10(D2SeedStrc*, int);   // 0x0000000140A3EC10
-void sub_0000000140A3EC90(Object_140A3EC90*, int*, int*);   // 0x0000000140A3EC90
+void sub_0000000140A3EC90(D2DynamicPathStrc*, int*, int*);   // 0x0000000140A3EC90
 int sub_0000000140A655B0(D2DynamicPathStrc*, UNIT*, ROOM*, unsigned int, unsigned short);   // 0x0000000140A655B0
 int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
 void D2Common_10235_PATH_UpdateRiderPath(UNIT*, UNIT*);   // 0x0000000140A65970

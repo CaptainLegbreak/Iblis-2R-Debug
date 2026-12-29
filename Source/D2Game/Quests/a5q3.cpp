@@ -21,9 +21,8 @@ struct D2QuestDataStrc_a5q3;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
 struct D2QuestStatePacketStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
-struct Object_1409F3E10;
 struct Object_1409F7650_1;
 struct Object_140D81190;
 struct Object_140DA52F0;
@@ -859,7 +858,7 @@ void sub_0000000140E0E0E0(D2GameStrc* pArg1, UNIT* pArg2)
 void ACT5Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140E11410* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    unsigned short nLocal2 = UnitGetClassEx((UNIT*)((Object_1409F3E10*)pArg2->p10), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp"), 156);
+    unsigned short nLocal2 = UnitGetClassEx((UNIT*)((UNIT*)pArg2->p10), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp"), 156);
     Object_140E11410_1* pLocal3 = (Object_140E11410_1*)(&pLocal1->tState);
     if (nLocal2 == 513)
     {
@@ -1021,7 +1020,7 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1)
             ROOM* pLocal6 = UnitGetRoom(pLocal2);
             DUNGEON_AllocDrlgDelete(pLocal6, nLocal5, nLocal4);
             UNITS_FreeCollisionPath(pLocal2);
-            UNITROOM_RemoveUnitFromRoom((UNIT*)((D2UnitStrc*)pLocal2));
+            UNITROOM_RemoveUnitFromRoom((UNIT*)(pLocal2));
         }
         else
             SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->pGame, 1, 512, 4);
@@ -1542,7 +1541,7 @@ static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(D2GameStrc* pArg1, D2QuestD
                     int nLocal8 = UnitGetType(pLocal2);
                     ROOM* pLocal9 = UnitGetRoom(pLocal2);
                     DUNGEON_AllocDrlgDelete(pLocal9, nLocal8, nLocal7);
-                    ((void(*)(D2UnitStrc*))UNITROOM_RemoveUnitFromRoom)((D2UnitStrc*)pLocal2);
+                    ((void(*)(UNIT*))UNITROOM_RemoveUnitFromRoom)(pLocal2);
                     void* pLocal10 = AIGENERAL_GetMapAiFromUnit(pLocal6);
                     if (pLocal1->p108 && pLocal1->p108->p08 && !pLocal1->n118)
                     {

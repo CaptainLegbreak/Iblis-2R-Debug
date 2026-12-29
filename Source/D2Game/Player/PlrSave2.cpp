@@ -50,7 +50,7 @@ struct D2StringView;
 struct D2TimeSpecStrc;
 struct D2TimeStrc;
 struct D2UndoRead;
-struct D2UnitStrc;
+struct UNIT;
 struct D2WaypointDataStrc;
 struct D2WaypointSaveDataStrc;
 struct D2WaypointSaveFlagStrc;
@@ -1347,7 +1347,7 @@ L_DC6DAF:;
             void* pLocal15 = UnitGetRoom((UNIT*)pLocal5);
             DUNGEON_AllocDrlgDelete((ROOM*)pLocal15, nLocal14, nLocal13);
         }
-        GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal5));
+        GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal5));
         pArg5->p00 = 0;
         pLocal5 = 0;
     }
@@ -1574,7 +1574,7 @@ int sub_0000000140DC7590(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3)
             int removed = sub_0000000140A6A9A0((D2InventoryStrc*)pLocal24, nLocal23);
 #line 2679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
             BC_ASSERT(removed);
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)proxy));
+            GameFreeUnit(pArg1, (UNIT*)((UNIT*)proxy));
             sub_0000000140DD6250(&tLocal6);
             continue;
         }
@@ -1713,7 +1713,7 @@ int sub_0000000140DC7590(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3)
                     int removed = sub_0000000140A6A9A0((D2InventoryStrc*)pLocal80, nLocal79);
 #line 2844 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
                     BC_ASSERT(removed);
-                    GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)proxy));
+                    GameFreeUnit(pArg1, (UNIT*)((UNIT*)proxy));
                     continue;
                 }
                 sub_0000000140DCC980(pArg1, (UNIT*)proxy);
@@ -3634,7 +3634,7 @@ void* PLRSAVE2_ReadMercData(D2GameStrc* pArg1, UNIT* pArg2, Object_140DCF540* pA
         pLocal3 = (D2HirelingTxt*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pArg3->n0A, nLocal9);
         if (!pLocal3)
         {
-            ((void(*)(D2GameStrc*, D2UnitStrc*))GameFreeUnit)(pArg1, (D2UnitStrc*)pLocal5);
+            ((void(*)(D2GameStrc*, UNIT*))GameFreeUnit)(pArg1, pLocal5);
             return nullptr;
         }
         int nLocal12 = nLocal9 + 1;
@@ -3721,7 +3721,7 @@ int PLRSAVE2_CreateItem(D2GameStrc* pArg1, void* pArg2, Object_140DCFB20_1* pArg
     pLocal1 = &((char*)pLocal1)[nLocal2];
     if (sub_0000000140BD6700((Object_140BD6700*)pArg1, pArg2, pLocal4, (unsigned int)nArg6))
     {
-        GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal4));
+        GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal4));
         pLocal4 = 0;
     }
     if (pLocal4)
@@ -3739,13 +3739,13 @@ int PLRSAVE2_CreateItem(D2GameStrc* pArg1, void* pArg2, Object_140DCFB20_1* pArg
         pLocal4 = ITEMSCreateEx(pArg1, 0, pLocal1, nLocal2, 1, (Object_140C05090*)(&tLocal3), &nLocal2, nArg6, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xFA3);
         if (!pLocal4)
         {
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal6));
+            GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal6));
             return 0;
         }
         pLocal1 = &((char*)pLocal1)[nLocal2];
         if (sub_0000000140BD6700((Object_140BD6700*)pArg1, pArg2, pLocal4, (unsigned int)nArg6))
         {
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal4));
+            GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal4));
             pLocal4 = 0;
         }
         if (pLocal4)
@@ -3755,7 +3755,7 @@ int PLRSAVE2_CreateItem(D2GameStrc* pArg1, void* pArg2, Object_140DCFB20_1* pArg
             UNITS_ChangeAnimMode((UNIT*)pLocal4, 4);
             if (!ITEMMODE_PlaceCursorItemInBelt(pArg1, (UNIT*)pArg2, UnitGetIdEx((UNIT*)pLocal4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xFBC), UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xFBC), 0))
             {
-                GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal6));
+                GameFreeUnit(pArg1, (UNIT*)((UNIT*)pLocal6));
                 return 0;
             }
         }

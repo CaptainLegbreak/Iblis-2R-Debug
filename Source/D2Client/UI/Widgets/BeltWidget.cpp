@@ -19,7 +19,7 @@
 struct Buffer;
 struct D2InventoryStrc;
 struct D2UIWidgetStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Frame_140722F80_1;
 struct Group_140725640_1;
 struct Handler_1406013D0;
@@ -997,7 +997,7 @@ void sub_00000001407242A0(BeltWidget* pThis, void* pArg2)
         void* pLocal4 = sub_0000000140560FA0(&tLocal2.n0C);
         void* pLocal5 = sub_0000000140560FA0(&tLocal2);
         sub_0000000140482830(36, tLocal2.n28, tLocal2.n24, pLocal5, (Object_140482830_1*)pLocal4, (Object_140482830_1*)pLocal3);
-        sub_0000000140650900((D2UnitStrc*)beltItem);
+        sub_0000000140650900((UNIT*)beltItem);
     }
 }
 
@@ -1051,7 +1051,7 @@ void* sub_0000000140724430(BeltWidget* pThis, void* pArg2, unsigned char nArg3)
                     void* pLocal11 = sub_0000000140560FA0(&tLocal9.n0C);
                     void* pLocal12 = sub_0000000140560FA0(&tLocal9);
                     sub_0000000140482920(94, tLocal9.n28, tLocal9.n24, sub_0000000140561840(&tLocal4) ? ((Object_14054CB00_4*)sub_0000000140562960(&tLocal4))->n00 : -1, sub_000000014049F170(tLocal8.n00, tLocal8.n04), nArg3, pLocal12, (Object_140482830_1*)pLocal11, (Object_140482830_1*)pLocal10);
-                    sub_0000000140650900((D2UnitStrc*)pLocal2);
+                    sub_0000000140650900((UNIT*)pLocal2);
                     SOUNDINST_PlaySound(sub_000000014064FEF0(pLocal2), 0, 0, 0, 0);
                     sub_0000000140553760();
                     nLocal1 = 1;
@@ -1176,7 +1176,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
             if (sub_0000000140650470((UNIT*)pLocal3))
             {
                 SOUNDINST_PlaySound(sub_000000014064FF10(pLocal3), 0, 0, 0, 0);
-                sub_0000000140650900((D2UnitStrc*)pLocal3);
+                sub_0000000140650900((UNIT*)pLocal3);
                 return;
             }
             Object_14064FF50_2 tLocal9;
@@ -1210,7 +1210,7 @@ void sub_0000000140724A10(void* pArg1, int nArg2, unsigned char nArg3)
             int nLocal36 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 678);
             unsigned char nLocal37 = (unsigned char)sub_0000000140923CC0(pLocal3);
             ((void(*)(unsigned char, int, int, int, int, int, int, int, int, void*, void*, void*))sub_0000000140482AE0)(nLocal37, nLocal36, 2, 255, nLocal35, nLocal28, nLocal27, 255, nLocal26, pLocal18, pLocal17, pLocal15);
-            sub_0000000140650900((D2UnitStrc*)pLocal3);
+            sub_0000000140650900((UNIT*)pLocal3);
             if (nArg3)
             {
                 int nLocal38 = ROSTERPETS_FindPetIdByOwner((UNIT*)pLocal1, 7, 0);

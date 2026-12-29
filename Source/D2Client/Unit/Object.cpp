@@ -15,7 +15,7 @@
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GfxLightStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct IAllocator_415AEB00;
 struct Object_140656E00;
 struct Object_140656E00_1;
@@ -29,9 +29,7 @@ struct Object_140657450_1;
 struct Object_1406575D0;
 struct Object_140657920_1;
 struct Object_140657920_2;
-struct Object_140657D50;
 struct Object_140657D50_1;
-struct Object_140657D50_in58360;
 struct Object_140658360;
 struct Object_1406588C0_1;
 struct Object_140658B20;
@@ -50,15 +48,6 @@ struct Unit;
 typedef void* (*Fn_140656E70)(void*, int, int);
 typedef void (*Fn_1406573D0)(void*, void*);
 typedef bool (*Fn_1406577F0)(void*);
-struct D2UnitStrc
-{
-    char _unk0x00[0x10];
-    void* pData;                            // 0x10
-    char _unk0x18[0x20];
-    D2DynamicPathStrc* p38;                 // 0x38
-    char _unk0x40[0x50];
-    unsigned char n90;                      // 0x90
-};
 struct IAllocator_415AEB00
 {
     Object_1406573D0* pVtbl;                // 0x00
@@ -156,32 +145,10 @@ struct Object_140657920_1
 {
     long long _unk0x00[4];
 };
-struct Object_140657D50
-{
-    char _unk0x00[0xC];
-    unsigned int n0C;                       // 0x0C
-    Object_140657D50_1** p10;               // 0x10
-    char _unk0x18[0x44];
-    int n5C;                                // 0x5C
-    char _unk0x60[0x8];
-    short n68;                              // 0x68
-};
 struct Object_140657D50_1
 {
     char _unk0x00[0x98];
     int an98[1];                            // 0x98
-};
-struct Object_140657D50_in58360
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x4];
-    unsigned int n0C;                       // 0x0C
-    Object_140658360** p10;                 // 0x10
-    char _unk0x18[0x44];
-    int n5C;                                // 0x5C
-    char _unk0x60[0x8];
-    short n68;                              // 0x68
 };
 struct Object_140658360
 {
@@ -311,9 +278,9 @@ static void sub_0000000140657920(void* pArg1);
 static void OBJECT_UpdateObjectLight(UNIT* pArg1, unsigned short nArg2, unsigned char nArg3, unsigned char nArg4, unsigned char nArg5);
 static void OBJECT_FinishDoorMode(UNIT* pArg1);
 static void OBJECT_StepDoorFrame(UNIT* pArg1, float fArg2);
-static void sub_0000000140657D50(Object_140657D50* pArg1, float fArg2);
+static void sub_0000000140657D50(UNIT* pArg1, float fArg2);
 static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2);
-static void sub_0000000140658360(Object_140657D50* ptUnit, float fArg2);
+static void sub_0000000140658360(UNIT* ptUnit, float fArg2);
 static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3);
 static void OBJECT_SetObjectMode(UNIT* pArg1, Object_1406588C0_1* pArg2);
 void* sub_0000000140658B20(void* pArg1, void* pArg2, void* pArg3);
@@ -469,7 +436,7 @@ void OBJECT_UpdateObjectOverlay(UNIT* pArg1)
 }
 
 // 0x00000001406573D0
-void OBJECT_ReleaseObjectUnit(D2UnitStrc* pArg1)
+void OBJECT_ReleaseObjectUnit(UNIT* pArg1)
 {
     sub_000000014053A070(pArg1);
     if (gpGlobal_007A0634)
@@ -480,7 +447,7 @@ void OBJECT_ReleaseObjectUnit(D2UnitStrc* pArg1)
     }
     IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
     void* pLocal3;
-    pLocal1->pVtbl->p20(pLocal1, pLocal3 = pArg1->pData);
+    pLocal1->pVtbl->p20(pLocal1, pLocal3 = (*(void **)&pArg1->uTypeData));
 }
 
 // 0x0000000140657450
@@ -503,7 +470,7 @@ void sub_0000000140657450(UNIT* pArg1)
 void sub_00000001406574E0(void* pArg1)
 {
     pArg1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 584), 0);
-    sub_0000000140658360((Object_140657D50*)pArg1, sub_0000000140369130());
+    sub_0000000140658360((UNIT*)pArg1, sub_0000000140369130());
 }
 
 // 0x0000000140657530
@@ -689,26 +656,26 @@ static void OBJECT_StepDoorFrame(UNIT* pArg1, float fArg2)
 }
 
 // 0x0000000140657D50
-static void sub_0000000140657D50(Object_140657D50* pArg1, float fArg2)
+static void sub_0000000140657D50(UNIT* pArg1, float fArg2)
 {
-    int nLocal1 = (*pArg1->p10)->an98[(unsigned long long)pArg1->n0C];
-    if (pArg1->n0C == 1)
+    int nLocal1 = (*(*(Object_140657D50_1 ***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+    if ((*(unsigned int*)&pArg1->dwAnimMode) == 1)
     {
-        if (pArg1->n5C < nLocal1 - 256)
+        if (pArg1->nSeqCurrentFramePrecise < nLocal1 - 256)
         {
-            pArg1->n5C = (int)((float)pArg1->n68 * fArg2) + pArg1->n5C;
-            if (pArg1->n5C > nLocal1 - 256)
-                pArg1->n5C = nLocal1 - 256;
+            pArg1->nSeqCurrentFramePrecise = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nSeqCurrentFramePrecise;
+            if (pArg1->nSeqCurrentFramePrecise > nLocal1 - 256)
+                pArg1->nSeqCurrentFramePrecise = nLocal1 - 256;
         }
         return;
     }
-    if (pArg1->n0C == 3)
+    if ((*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
-        if (pArg1->n5C > 0)
+        if (pArg1->nSeqCurrentFramePrecise > 0)
         {
-            pArg1->n5C -= (int)((float)pArg1->n68 * fArg2);
-            if (pArg1->n5C < 0)
-                pArg1->n5C = 0;
+            pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
+            if (pArg1->nSeqCurrentFramePrecise < 0)
+                pArg1->nSeqCurrentFramePrecise = 0;
         }
         return;
     }
@@ -799,51 +766,51 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
 }
 
 // 0x0000000140658360
-static void sub_0000000140658360(Object_140657D50* ptUnit, float fArg2)
+static void sub_0000000140658360(UNIT* ptUnit, float fArg2)
 {
 #line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp"
     BC_ASSERT(ptUnit);
-    Object_140658360* pLocal1 = *((Object_140657D50_in58360*)ptUnit)->p10;
-    int nLocal2 = (*((Object_140657D50_in58360*)ptUnit)->p10)->an98[(unsigned long long)((Object_140657D50_in58360*)ptUnit)->n0C];
+    Object_140658360* pLocal1 = *(*(Object_140658360 ***)&((UNIT*)ptUnit)->uTypeData);
+    int nLocal2 = (*(*(Object_140658360 ***)&((UNIT*)ptUnit)->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode)];
     if (nLocal2 <= 256)
         return;
-    int nLocal3 = (*((Object_140657D50_in58360*)ptUnit)->p10)->anC8[(unsigned long long)((Object_140657D50_in58360*)ptUnit)->n0C];
+    int nLocal3 = (*(*(Object_140658360 ***)&((UNIT*)ptUnit)->uTypeData))->anC8[(unsigned long long)(*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode)];
     if (nLocal3 == 0)
     {
         if (pLocal1->nFA)
         {
-            sub_0000000140657D50((Object_140657D50*)((Object_140657D50_in58360*)ptUnit), fArg2);
+            sub_0000000140657D50((UNIT*)((UNIT*)ptUnit), fArg2);
             return;
         }
-        else if (((Object_140657D50_in58360*)ptUnit)->n5C >= nLocal2 - 256)
+        else if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise >= nLocal2 - 256)
         {
-            ((Object_140657D50_in58360*)ptUnit)->n5C = nLocal2 - 256;
+            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = nLocal2 - 256;
             return;
         }
     }
-    if (((Object_140657D50_in58360*)ptUnit)->n04 == 12)
+    if (((UNIT*)ptUnit)->nClass == 12)
     {
-        ((Object_140657D50_in58360*)ptUnit)->n5C -= (int)((float)((Object_140657D50_in58360*)ptUnit)->n68 * fArg2);
-        if (((Object_140657D50_in58360*)ptUnit)->n5C < 0)
-            ((Object_140657D50_in58360*)ptUnit)->n5C += nLocal2;
+        ((UNIT*)ptUnit)->nSeqCurrentFramePrecise -= (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2);
+        if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise < 0)
+            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise += nLocal2;
         return;
     }
-    if (((Object_140657D50_in58360*)ptUnit)->n04 == 189 && ((Object_140657D50_in58360*)ptUnit)->n0C == 3)
+    if (((UNIT*)ptUnit)->nClass == 189 && (*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode) == 3)
     {
-        ((Object_140657D50_in58360*)ptUnit)->n5C -= (int)((float)((Object_140657D50_in58360*)ptUnit)->n68 * fArg2);
-        if (((Object_140657D50_in58360*)ptUnit)->n5C < 0)
-            ((Object_140657D50_in58360*)ptUnit)->n5C = 0;
+        ((UNIT*)ptUnit)->nSeqCurrentFramePrecise -= (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2);
+        if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise < 0)
+            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = 0;
         return;
     }
-    ((Object_140657D50_in58360*)ptUnit)->n5C = (int)((float)((Object_140657D50_in58360*)ptUnit)->n68 * fArg2) + ((Object_140657D50_in58360*)ptUnit)->n5C;
-    if (((Object_140657D50_in58360*)ptUnit)->n5C >= nLocal2)
+    ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2) + ((UNIT*)ptUnit)->nSeqCurrentFramePrecise;
+    if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise >= nLocal2)
     {
         if (nLocal3 == 0)
         {
-            ((Object_140657D50_in58360*)ptUnit)->n5C = nLocal2 - 256;
+            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = nLocal2 - 256;
             return;
         }
-        ((Object_140657D50_in58360*)ptUnit)->n5C = ((Object_140657D50_in58360*)ptUnit)->n5C % nLocal2 + (pLocal1->anE9[(unsigned long long)((Object_140657D50_in58360*)ptUnit)->n0C] << 8);
+        ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = ((UNIT*)ptUnit)->nSeqCurrentFramePrecise % nLocal2 + (pLocal1->anE9[(unsigned long long)(*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode)] << 8);
     }
 }
 

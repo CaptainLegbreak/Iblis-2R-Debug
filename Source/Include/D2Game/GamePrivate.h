@@ -37,7 +37,6 @@ struct D2LocalMsg;
 struct D2MessageCallback;
 struct D2MsgServerStrc;
 struct D2NewGameStrc;
-struct D2PathStrc;
 struct D2QueuedMsg;
 struct D2RealmStrc;
 struct D2SkillRowStrc;
@@ -46,7 +45,7 @@ struct D2StringView;
 struct D2TelemetryEntryStrc;
 struct D2TimeSpecStrc;
 struct D2TimeStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Element_140BA5570;
 struct Element_140BA5750;
 struct Game;
@@ -849,11 +848,11 @@ int SkillsGetLevel(UNIT*, Object_1409D5AE0*, int, unsigned char);   // 0x0000000
 int SkillsCheckRaisableCorpse(void*, int);   // 0x00000001409D7C20
 int sub_00000001409D8980(void*, int, unsigned char);   // 0x00000001409D8980
 int SKILLS_RemoveTransformStatesFromShapeshiftedUnit(UNIT*);   // 0x00000001409D9FA0
-int sub_00000001409E90C0(D2PathStrc*);   // 0x00000001409E90C0
-int sub_00000001409E9110(D2PathStrc*);   // 0x00000001409E9110
-int PATH_GetType(D2PathStrc*);   // 0x00000001409E96E0
-bool PATH_GetMaxDistance(D2PathStrc*);   // 0x00000001409E97B0
-int sub_00000001409EB290(D2PathStrc*);   // 0x00000001409EB290
+int sub_00000001409E90C0(D2DynamicPathStrc*);   // 0x00000001409E90C0
+int sub_00000001409E9110(D2DynamicPathStrc*);   // 0x00000001409E9110
+int PATH_GetType(D2DynamicPathStrc*);   // 0x00000001409E96E0
+bool PATH_GetMaxDistance(D2DynamicPathStrc*);   // 0x00000001409E97B0
+int sub_00000001409EB290(D2DynamicPathStrc*);   // 0x00000001409EB290
 D2PlayerDataStrc* UnitGetPlayerInfo(UNIT*);   // 0x00000001409F37A0
 int UnitTestFlagEx(UNIT*, unsigned int);   // 0x00000001409F3980
 void UNITS_SetFlag(UNIT*, int, int);   // 0x00000001409F3AA0
@@ -940,7 +939,7 @@ unsigned short sub_0000000140A808D0(void*);   // 0x0000000140A808D0
 void sub_0000000140A81D50(void*);   // 0x0000000140A81D50
 void sub_0000000140A81DE0(UNIT*);   // 0x0000000140A81DE0
 void* sub_0000000140A82780(unsigned char, unsigned int);   // 0x0000000140A82780
-unsigned char sub_0000000140AD1FE0(D2PathStrc*, unsigned char, unsigned char*, void*, bool);   // 0x0000000140AD1FE0
+unsigned char sub_0000000140AD1FE0(D2DynamicPathStrc*, unsigned char, unsigned char*, void*, bool);   // 0x0000000140AD1FE0
 D2RealmStrc sub_0000000140ADDB10(D2GameStrc*);   // 0x0000000140ADDB10
 void* sub_0000000140ADE6F0(void*);   // 0x0000000140ADE6F0
 int MissileGetClassIdFromUnit(void*);   // 0x0000000140AF0B40
@@ -1182,7 +1181,7 @@ void sub_0000000140C97A90(void*, void*);   // 0x0000000140C97A90
 void sub_0000000140C97B20(void*, void*);   // 0x0000000140C97B20
 bool sub_0000000140C98710(void*, int, int, int);   // 0x0000000140C98710
 void sub_0000000140C98890(void*, int, int, void*, void*, int);   // 0x0000000140C98890
-void GameFreeUnit(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
+void GameFreeUnit(D2GameStrc*, UNIT*);   // 0x0000000140C98F80
 SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void sub_0000000140C99960(void*, void*);   // 0x0000000140C99960
 void* SUNIT_GetNextUnitFromList(UNIT*);   // 0x0000000140C99A20

@@ -39,7 +39,7 @@ struct D2Record140D1D1F0Strc;
 struct D2SettingStrc;
 struct D2UIManagerStrc;
 struct D2UINameStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct D2UnknownStrc;
 struct DynArray;
 struct Element_14047B460;
@@ -236,9 +236,7 @@ struct Object_14090B890;
 struct Object_14090C6D0;
 struct TStats;
 struct Object_1409D76F0;
-struct Object_1409F7770;
 struct Object_1409F7770_1;
-struct Object_1409FFBD0;
 struct Object_140A6A060;
 struct Object_140A71510;
 struct Object_140A71E90;
@@ -2140,7 +2138,7 @@ void sub_000000014064A120(void*);   // 0x000000014064A120
 void sub_000000014064A1A0(void*, UNIT*, int, int);   // 0x000000014064A1A0
 int sub_000000014064FEF0(void*);   // 0x000000014064FEF0
 void ITEM_RefreshUnitEquipment(void*);   // 0x0000000140650770
-void sub_0000000140650900(D2UnitStrc*);   // 0x0000000140650900
+void sub_0000000140650900(UNIT*);   // 0x0000000140650900
 void* sub_0000000140656E00(Object_140656E00*);   // 0x0000000140656E00
 void sub_000000014065C2A0();   // 0x000000014065C2A0
 bool sub_000000014065E1F0(int);   // 0x000000014065E1F0
@@ -2364,7 +2362,7 @@ void* sub_000000014090E3B0(Object_1404AEA20*);   // 0x000000014090E3B0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911060_FreeStats(UNIT*);   // 0x0000000140911060
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
@@ -2485,7 +2483,7 @@ int UNITS_GetPrecisionY(UNIT*);   // 0x00000001409F6D10
 int UNITS_GetClientCoordX(const UNIT*);   // 0x00000001409F6E70
 int UNITS_GetClientCoordY(const UNIT*);   // 0x00000001409F6F10
 int sub_00000001409F7610(void*);   // 0x00000001409F7610
-void UNITS_GetClientCoords(Object_1409F7770*, Object_1409F7770_1*);   // 0x00000001409F7770
+void UNITS_GetClientCoords(UNIT*, Object_1409F7770_1*);   // 0x00000001409F7770
 int UNITS_ChangeAnimMode(UNIT*, int);   // 0x00000001409F82D0
 int sub_00000001409F8A90(UNIT*);   // 0x00000001409F8A90
 void* UNITS_ResetLightMap(UNIT*);   // 0x00000001409F8D40
@@ -2501,7 +2499,7 @@ void sub_00000001409FF310(void*);   // 0x00000001409FF310
 void UnitFreeStaticPath(UNIT*);   // 0x00000001409FF360
 int sub_00000001409FF3C0(void*);   // 0x00000001409FF3C0
 bool sub_00000001409FF520(void*);   // 0x00000001409FF520
-int sub_00000001409FFBD0(Object_1409FFBD0*);   // 0x00000001409FFBD0
+int sub_00000001409FFBD0(UNIT*);   // 0x00000001409FFBD0
 int UNITS_GetInventoryGoldLimit(UNIT*);   // 0x0000000140A000F0
 int sub_0000000140A0A6C0(void*, int*);   // 0x0000000140A0A6C0
 void* sub_0000000140A2E750();   // 0x0000000140A2E750

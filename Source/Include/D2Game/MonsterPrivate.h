@@ -30,15 +30,13 @@ struct D2RectStrc;
 struct D2StatListExStrc;
 struct D2SuperUniquesTxt;
 struct D2UnitEventStrc;
-struct D2UnitStrc;
+struct UNIT;
 struct Game;
 struct GameCreateInfo;
 struct IAllocator;
 struct MissileParams;
 struct Object_14090B890;
 struct Object_14090D790;
-struct Object_1409E96E0;
-struct Object_1409E97E0;
 struct Object_1409E9810;
 struct D2CoordStrc;
 struct Object_140ADB6F0;
@@ -258,7 +256,7 @@ void* sub_0000000140CAAFA0(void* pArg1, void* pArg2, int nArg5, int nArg6);   //
 void sub_0000000140CAAFF0(void* pArg1, int nArg2);   // 0x0000000140CAAFF0
 void sub_0000000140CAB070(void* pArg1, int nArg2);   // 0x0000000140CAB070
 int sub_0000000140CAB0B0(unsigned char nArg1, int nArg2);   // 0x0000000140CAB0B0
-void* sub_0000000140CB46B0(D2UnitStrc* pArg1);   // 0x0000000140CB46B0
+void* sub_0000000140CB46B0(UNIT* pArg1);   // 0x0000000140CB46B0
 void* sub_0000000140CB8C50(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140CB8C50
 void* sub_0000000140CB8EE0(Object_140CB8EE0* pArg1, unsigned char nArg2, void* pArg3, void* pArg4);   // 0x0000000140CB8EE0
 void sub_0000000140CBA220(Object_140CBA220* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140CBA220
@@ -309,7 +307,7 @@ void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 void sub_00000001409127B0(void*, int, int, unsigned short);   // 0x00000001409127B0
@@ -371,9 +369,9 @@ void PATH_SetPathTarget(void*, void*);   // 0x00000001409E9160
 void* PATH_GetTargetUnit(D2DynamicPathStrc*);   // 0x00000001409E9240
 int PATH_SetType(D2DynamicPathStrc*, int);   // 0x00000001409E9480
 int PATH_ResetToPreviousType(D2DynamicPathStrc*);   // 0x00000001409E9620
-int PATH_GetType(Object_1409E96E0*);   // 0x00000001409E96E0
+int PATH_GetType(D2DynamicPathStrc*);   // 0x00000001409E96E0
 void PATH_SetNewDistance(void*, unsigned char);   // 0x00000001409E9710
-void PATH_SetDist(Object_1409E97E0*, unsigned char);   // 0x00000001409E97E0
+void PATH_SetDist(D2DynamicPathStrc*, unsigned char);   // 0x00000001409E97E0
 bool sub_00000001409E9810(Object_1409E9810*);   // 0x00000001409E9810
 void sub_00000001409EA170(void*, int);   // 0x00000001409EA170
 int sub_00000001409EA2D0(Object_1409E9810*);   // 0x00000001409EA2D0
@@ -686,7 +684,7 @@ void sub_0000000140D9F3F0(D2GameStrc*, void*, int, int, unsigned int);   // 0x00
 void* sub_0000000140DD8F70(void*);   // 0x0000000140DD8F70
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
 void sub_0000000140DEDC30(void*, void*);   // 0x0000000140DEDC30
-void D2GAME_STATES_SendStates(D2UnitStrc*, SCLIENT*, int);   // 0x0000000140DEDCD0
+void D2GAME_STATES_SendStates(UNIT*, SCLIENT*, int);   // 0x0000000140DEDCD0
 void SUNITMSG_SendOverlay(UNIT*, void*);   // 0x0000000140DEDD20
 void SUNITMSG_SendHoverText(void*, void*);   // 0x0000000140DEDE30
 void D2GAME_MERCS_SendStat(UNIT*, unsigned short, int);   // 0x0000000140DEE160
