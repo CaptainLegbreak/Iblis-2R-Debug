@@ -36,10 +36,10 @@ void sub_0000000143F83560(Object_140533780* pArg1, UNIT* pArg2, int nArg3, int n
     pArg1->n964 = nArg4;
     pArg1->n968 = nArg5;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg2);
-    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, pArg1->n960);
+    D2SkillDescTxt* pLocal3 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal2, pArg1->n960);
     if (pLocal3)
     {
-        nLocal1 = pLocal3->n07;
+        nLocal1 = pLocal3->hireableiconcel;
         if (nLocal1 >= 0)
         {
             D2SkillsTxt* pLocal4 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pArg1->n960);

@@ -150,7 +150,7 @@ struct Object_140CC00A0_2
 struct Object_140CC00A0_3
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* pfnThinkInit;                          // 0x08
     void* p10;                          // 0x10
     void* p18;                          // 0x18
 };
@@ -159,8 +159,8 @@ struct Object_140CC00A0_4
 {
     Object_140CC00A0_8* p00;            // 0x00
     int _unk0x08[8];
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
+    void* ptStats;                          // 0x28
+    void* ptStats2;                          // 0x30
     unsigned char n38;                  // 0x38
     unsigned char _unk0x39;
     unsigned short _unk0x3A;
@@ -309,7 +309,7 @@ struct Object_140CC2F70
 };
 struct Object_140CC35E0
 {
-    unsigned char n00;                      // 0x00
+    unsigned char m_func;                      // 0x00
 };
 struct Object_140CC35E0_1
 {
@@ -439,57 +439,57 @@ void sub_0000000140CC00A0(Object_140CC00A0_1* pArg1, UNIT* pArg2, D2AiControlStr
     }
     Object_140CC00A0_2* pLocal3 = (Object_140CC00A0_2*)pArg3;
     pLocal3->n10 = -1;
-    Object_140CC00A0_3* pLocal4;
+    Object_140CC00A0_3* ptAiThink;
     if (pLocal3->p08)
     {
-        pLocal4 = (Object_140CC00A0_3*)sub_0000000140CC09C0(pArg2, pLocal3->n00);
-        if (pLocal3->p08 == pLocal4->p10 && pLocal4->p18)
+        ptAiThink = (Object_140CC00A0_3*)sub_0000000140CC09C0(pArg2, pLocal3->n00);
+        if (pLocal3->p08 == ptAiThink->p10 && ptAiThink->p18)
         {
             pLocal3->n00 = nArg4;
             pLocal3->n10 = 2;
-            pLocal3->p08 = pLocal4->p18;
+            pLocal3->p08 = ptAiThink->p18;
             return;
         }
     }
     memset(&pLocal3->n44, 0, 12);
     sub_0000000140CC5180(pArg1, pArg2);
-    pLocal4 = (Object_140CC00A0_3*)sub_0000000140CC09C0(pArg2, nArg4);
-    if (!pLocal4)
+    ptAiThink = (Object_140CC00A0_3*)sub_0000000140CC09C0(pArg2, nArg4);
+    if (!ptAiThink)
     {
         return;
     }
-    if (pLocal4->p08)
+    if (ptAiThink->pfnThinkInit)
     {
-        Object_140CC00A0_4 tLocal5;
-        sub_0000000140CC2EE0((Object_140CC2EE0*)(&tLocal5));
-        memset(&tLocal5, 0, 72);
-        tLocal5.p00 = (Object_140CC00A0_8*)pArg3;
+        Object_140CC00A0_4 tAiParms;
+        sub_0000000140CC2EE0((Object_140CC2EE0*)(&tAiParms));
+        memset(&tAiParms, 0, 72);
+        tAiParms.p00 = (Object_140CC00A0_8*)pArg3;
         Object_140CC00A0_6 tLocal6;
         Object_140CC00A0_5 tLocal7;
         tLocal7 = *(Object_140CC00A0_5*)sub_0000000140C99B60(&tLocal6, pArg1, pArg2);
-        *(Object_140CC00A0_5*)(&tLocal5.n38) = tLocal7;
-        tLocal5.p28 = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nLocal2));
-        tLocal5.p30 = ((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
+        *(Object_140CC00A0_5*)(&tAiParms.n38) = tLocal7;
+        tAiParms.ptStats = ((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nLocal2));
+        tAiParms.ptStats2 = ((void*)sub_00000001403A83B0(pArg1->n106, nLocal2));
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-        BC_ASSERT_TEXT(tLocal5.p28 && tLocal5.p30, "tAiParms.ptStats && tAiParms.ptStats2");
-        if (!tLocal5.p28 || !tLocal5.p30)
+        BC_ASSERT(tAiParms.ptStats && tAiParms.ptStats2);
+        if (!tAiParms.ptStats || !tAiParms.ptStats2)
         {
             return;
         }
 #line 577 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
-        BC_ASSERT_TEXT(pLocal4->p08, "ptAiThink->pfnThinkInit");
+        BC_ASSERT(ptAiThink->pfnThinkInit);
         pLocal3->n10 = 0;
-        Object_140CC00A0_9* pLocal8 = (Object_140CC00A0_9*)sub_0000000140CC0970(tLocal5.p00->n14);
+        Object_140CC00A0_9* pLocal8 = (Object_140CC00A0_9*)sub_0000000140CC0970(tAiParms.p00->n14);
         if (pLocal8 && pLocal8->p08)
         {
-            ((void (*)(void*, void*, void*, void*))pLocal8->p08)(pArg1, pArg2, &tLocal5, pLocal4->p08);
+            ((void (*)(void*, void*, void*, void*))pLocal8->p08)(pArg1, pArg2, &tAiParms, ptAiThink->pfnThinkInit);
         }
         else
         {
-            ((void (*)(void*, void*, void*))pLocal4->p08)(pArg1, pArg2, &tLocal5);
+            ((void (*)(void*, void*, void*))ptAiThink->pfnThinkInit)(pArg1, pArg2, &tAiParms);
         }
     }
-    void* pLocal9 = pLocal4->p10;
+    void* pLocal9 = ptAiThink->p10;
     if (!pLocal9)
     {
         pLocal9 = (void*)sub_0000000140CC0760;
@@ -952,8 +952,8 @@ void* sub_0000000140CC2F70(Object_140CC2F70* pArg1, int nArg2, void* pArg3)
 bool sub_0000000140CC35E0(Object_140CC35E0* pArg1, void* pArg2, int nArg3)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_0000000140CC3C80(&pArg1->n00), "m_func.Impl()");
-    Object_140CC35E0_1** pLocal1 = (Object_140CC35E0_1**)sub_0000000140CC3C80(&pArg1->n00);
+    BC_ASSERT_TEXT(sub_0000000140CC3C80(&pArg1->m_func), "m_func.Impl()");
+    Object_140CC35E0_1** pLocal1 = (Object_140CC35E0_1**)sub_0000000140CC3C80(&pArg1->m_func);
     return ((*pLocal1)->p08)(pLocal1, sub_0000000140734D30(&pArg2), sub_0000000140CC2C10(&nArg3));
 }
 

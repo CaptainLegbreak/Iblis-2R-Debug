@@ -432,20 +432,20 @@ extern "C" void __stosb(unsigned char*, unsigned char, unsigned long long);
 // 0x00000001408CEC60
 void* sub_00000001408CEC60()
 {
-    Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("MainMenuPanel");
+    Object_14038FF10* mainMenuPanel = (Object_14038FF10*)UISystem::GetPanel("MainMenuPanel");
     if (0)
-        sub_00000001408D5880(&pLocal1);
+        sub_00000001408D5880(&mainMenuPanel);
 #line 104 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "mainMenuPanel && mainMenuPanel->GetVisible()");
-    Object_14038FF10* pLocal2 = (Object_14038FF10*)sub_00000001408D4950((void*)"CharacterSelectPanel");
-    if (!pLocal2 && sub_0000000140336690())
+    BC_ASSERT_TEXT(mainMenuPanel && sub_000000014038FF10(mainMenuPanel), "mainMenuPanel && mainMenuPanel->GetVisible()");
+    Object_14038FF10* characterSelectPanel = (Object_14038FF10*)sub_00000001408D4950((void*)"CharacterSelectPanel");
+    if (!characterSelectPanel && sub_0000000140336690())
     {
         sub_000000014059D430(2);
-        pLocal2 = (Object_14038FF10*)sub_00000001408D4950((void*)"CharacterSelectPanel");
+        characterSelectPanel = (Object_14038FF10*)sub_00000001408D4950((void*)"CharacterSelectPanel");
     }
 #line 111 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(pLocal2 && sub_000000014038FF10(pLocal2), "characterSelectPanel && characterSelectPanel->GetVisible()");
-    return pLocal2;
+    BC_ASSERT_TEXT(characterSelectPanel && sub_000000014038FF10(characterSelectPanel), "characterSelectPanel && characterSelectPanel->GetVisible()");
+    return characterSelectPanel;
 }
 
 // 0x00000001408CED60
@@ -453,16 +453,16 @@ void sub_00000001408CED60()
 {
     if (sub_0000000140336690())
     {
-        Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("MainMenuPanel");
+        Object_14038FF10* mainMenuPanel = (Object_14038FF10*)UISystem::GetPanel("MainMenuPanel");
         if (0)
-            sub_00000001408D5880(&pLocal1);
+            sub_00000001408D5880(&mainMenuPanel);
 #line 122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-        BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "mainMenuPanel && mainMenuPanel->GetVisible()");
-        Object_14038FF10* pLocal2 = (Object_14038FF10*)UISystem::GetPanel("MainMenuButtonRibbon");
+        BC_ASSERT_TEXT(mainMenuPanel && sub_000000014038FF10(mainMenuPanel), "mainMenuPanel && mainMenuPanel->GetVisible()");
+        Object_14038FF10* buttonRibbon = (Object_14038FF10*)UISystem::GetPanel("MainMenuButtonRibbon");
         if (0)
-            sub_00000001408D5880(&pLocal2);
+            sub_00000001408D5880(&buttonRibbon);
 #line 125 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-        BC_ASSERT_TEXT(pLocal2 && sub_000000014038FF10(pLocal2), "buttonRibbon && buttonRibbon->GetVisible()");
+        BC_ASSERT_TEXT(buttonRibbon && sub_000000014038FF10(buttonRibbon), "buttonRibbon && buttonRibbon->GetVisible()");
         Object_140356B90 tLocal3;
         void* pLocal4 = sub_0000000140355A80(&tLocal3, D2UINameStrc("PanelManager", 12), D2UINameStrc("OpenPanel", 9));
         UISystem::Broadcast(sub_0000000140390D80(pLocal4, (void*)"OnlinePlayModeModal"));
@@ -477,11 +477,11 @@ void sub_00000001408CED60()
 // 0x00000001408CEF80
 void sub_00000001408CEF80(int nArg1)
 {
-    Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("CharacterCreatePanel");
+    Object_14038FF10* characterCreatePanel = (Object_14038FF10*)UISystem::GetPanel("CharacterCreatePanel");
     if (0)
-        sub_00000001408D5880(&pLocal1);
+        sub_00000001408D5880(&characterCreatePanel);
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "characterCreatePanel && characterCreatePanel->GetVisible()");
+    BC_ASSERT_TEXT(characterCreatePanel && sub_000000014038FF10(characterCreatePanel), "characterCreatePanel && characterCreatePanel->GetVisible()");
     void* pLocal2 = sub_00000001408CE9D0(nArg1);
     Object_140356B90 tLocal3;
     void* pLocal4 = sub_0000000140355A80(&tLocal3, D2UINameStrc("CharacterCreate", 15), D2UINameStrc("Select", 6));
@@ -505,24 +505,24 @@ void sub_00000001408CF150(void* pArg1)
 {
     if (sub_0000000140336690())
     {
-        Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("CharacterCreateNamePanel");
+        Object_14038FF10* characterCreateNamePanel = (Object_14038FF10*)UISystem::GetPanel("CharacterCreateNamePanel");
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-        BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "characterCreateNamePanel && characterCreateNamePanel->GetVisible()", "Character naming panel is not visible.");
-        void* pLocal2 = sub_000000014082CE60(pLocal1, (void*)"InputText");
+        BC_ASSERT_TEXT(characterCreateNamePanel && sub_000000014038FF10(characterCreateNamePanel), "characterCreateNamePanel && characterCreateNamePanel->GetVisible()", "Character naming panel is not visible.");
+        void* pLocal2 = sub_000000014082CE60(characterCreateNamePanel, (void*)"InputText");
         D2StringViewStrc tLocal3;
         sub_0000000140384160((Object_140384160*)(&tLocal3), pArg1);
         sub_0000000141603830(pLocal2, &tLocal3);
         sub_000000014059D430(9);
         return;
     }
-    Object_14038FF10* pLocal4 = (Object_14038FF10*)UISystem::GetPanel("CharacterCreatePanel");
+    Object_14038FF10* characterCreatePanel = (Object_14038FF10*)UISystem::GetPanel("CharacterCreatePanel");
 #line 173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(pLocal4 && sub_000000014038FF10(pLocal4), "characterCreatePanel && characterCreatePanel->GetVisible()", "Character create panel is not visible.");
-    void* pLocal5 = sub_000000014082CE60(pLocal4, (void*)"InputText");
+    BC_ASSERT_TEXT(characterCreatePanel && sub_000000014038FF10(characterCreatePanel), "characterCreatePanel && characterCreatePanel->GetVisible()", "Character create panel is not visible.");
+    void* pLocal5 = sub_000000014082CE60(characterCreatePanel, (void*)"InputText");
     D2StringViewStrc tLocal6;
     sub_0000000140384160((Object_140384160*)(&tLocal6), pArg1);
     sub_0000000141603830(pLocal5, &tLocal6);
-    Object_1408CF150_2* pLocal7 = (Object_1408CF150_2*)sub_00000001406A2C30(pLocal4, (void*)"ToGame");
+    Object_1408CF150_2* pLocal7 = (Object_1408CF150_2*)sub_00000001406A2C30(characterCreatePanel, (void*)"ToGame");
     pLocal7->Slot24();
 }
 
@@ -635,7 +635,7 @@ void sub_00000001408CF780(int nArg1)
 }
 
 // 0x00000001408CF8D0
-void sub_00000001408CF8D0(int nArg1)
+void sub_00000001408CF8D0(int playerClass)
 {
     UNIT* player = UnitGetControl(UnitGetControlIndex());
     if (0)
@@ -643,7 +643,7 @@ void sub_00000001408CF8D0(int nArg1)
 #line 276 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
     BC_ASSERT(player);
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(UnitGetClassEx(player, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp", 277) == nArg1, "UnitGetClass(player) == playerClass");
+    BC_ASSERT_TEXT(UnitGetClassEx(player, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp", 277) == playerClass, "UnitGetClass(player) == playerClass");
 #line 278 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
     BC_ASSERT_TEXT(((bool(*)(void*))UnitGetAct)(player) == ACT_WILD, "UnitGetAct(player) == ACT_WILD");
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
@@ -1011,11 +1011,11 @@ void sub_00000001408D7F40(int* pArg1)
 // 0x00000001408D8210
 void sub_00000001408D8210(void* pArg1)
 {
-    void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
+    void* mainMenuPanel = UISystem::GetPanel("MainMenuPanel");
     if (0)
-        sub_00000001408D5880(&pLocal1);
+        sub_00000001408D5880(&mainMenuPanel);
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(pLocal1 && sub_00000001408D9F70((Object_1408D9F70*)pLocal1), "mainMenuPanel && mainMenuPanel->GetScreenVisible()");
+    BC_ASSERT_TEXT(mainMenuPanel && sub_00000001408D9F70((Object_1408D9F70*)mainMenuPanel), "mainMenuPanel && mainMenuPanel->GetScreenVisible()");
 }
 
 // 0x00000001408D82A0

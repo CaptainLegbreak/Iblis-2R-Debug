@@ -718,7 +718,7 @@ struct Object_140964C80_4
     char _unk0x02[0x2];
     unsigned short n04;                 // 0x04
     char _unk0x06[0x6];
-    int n0C;                            // 0x0C
+    int nNumItems;                            // 0x0C
     char _unk0x10[0x120];
     long long a130[1];
 };
@@ -982,7 +982,7 @@ struct Object_14096C840_3
 struct Object_14096C840_4
 {
     char _unk0x00[0x9];
-    E8 n09;                             // 0x09
+    E8 bTopLevelCategory;                             // 0x09
 };
 struct Object_14096CC50
 {
@@ -2129,10 +2129,10 @@ int sub_000000014095E190(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 624 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_ASSERT_TEXT(!sub_0000000140880B60((unsigned char*)&pLocal1->tbl15E8), "!dataTable->magicItemModsDataTblDesc.itemMods.empty()");
-    if (nArg2 <= 0 || (unsigned long long)(long long)nArg2 > (unsigned long long)((void*)pLocal1->tbl15E8.size()))
+    BC_ASSERT_TEXT(!sub_0000000140880B60((unsigned char*)&pLocal1->itemMods), "!dataTable->magicItemModsDataTblDesc.itemMods.empty()");
+    if (nArg2 <= 0 || (unsigned long long)(long long)nArg2 > (unsigned long long)((void*)pLocal1->itemMods.size()))
         return 0;
-    return ((int)(long long)&pLocal1->tbl15E8[(long long)(nArg2 - 1)]);
+    return ((int)(long long)&pLocal1->itemMods[(long long)(nArg2 - 1)]);
 }
 
 // 0x000000014095E250
@@ -2330,26 +2330,26 @@ void* sub_000000014095EBC0(unsigned char nArg1)
 }
 
 // 0x000000014095EBF0
-void* sub_000000014095EBF0(unsigned char nArg1, int nArg2)
+void* sub_000000014095EBF0(unsigned char nArg1, int nIndex)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 2359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_ASSERT_TEXT(nArg2 > 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->runeWords.size()), "nIndex > 0 && size_t(nIndex) < dataTable->runeWordsTblDesc.runeWords.size()");
-    return ((void*)&pLocal1->runeWords[nArg2]);
+    BC_ASSERT_TEXT(nIndex > 0 && (unsigned long long)(long long)nIndex < (unsigned long long)((void*)pLocal1->runeWords.size()), "nIndex > 0 && size_t(nIndex) < dataTable->runeWordsTblDesc.runeWords.size()");
+    return ((void*)&pLocal1->runeWords[nIndex]);
 }
 
 // 0x000000014095EC90
-void* sub_000000014095EC90(unsigned char nArg1, int nArg2, void* pArg3)
+void* sub_000000014095EC90(unsigned char nArg1, int nIndex, void* pArg3)
 {
 #line 2347 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0, "nIndex >= 0");
+    BC_ASSERT(nIndex >= 0);
     Object_14095EC90* pLocal1 = (Object_14095EC90*)DataTablesGetInstance(nArg1);
-    if (((void*)((D2DataTablesStrc*)pLocal1)->runeWords.size()) <= (void*)(long long)nArg2)
+    if (((void*)((D2DataTablesStrc*)pLocal1)->runeWords.size()) <= (void*)(long long)nIndex)
     {
         void* pLocal2 = &pLocal1->n1860;
-        sub_000000014099FBC0(pLocal2, (void*)(long long)(nArg2 + 1));
+        sub_000000014099FBC0(pLocal2, (void*)(long long)(nIndex + 1));
     }
-    return memcpy(((void*)&((D2DataTablesStrc*)pLocal1)->runeWords[nArg2]), pArg3, 232);
+    return memcpy(((void*)&((D2DataTablesStrc*)pLocal1)->runeWords[nIndex]), pArg3, 232);
 }
 
 // 0x000000014095ED60
@@ -2730,7 +2730,7 @@ void sub_00000001409624A0(unsigned char nArg1)
     sub_000000014097B750(&tLocal5, nArg1, (void*)"automagic", aLocal3);
     void* pLocal6 = &pLocal1->n15E8;
     sub_000000014099F720(pLocal6, (char*)((char*)sub_000000014068C090(&tLocal2) + (long long)sub_000000014068C090(&tLocal4)) + (long long)sub_000000014068C090(&tLocal5));
-    pLocal1->p1600 = ((void*)((D2DataTablesStrc*)pLocal1)->tbl15E8.data());
+    pLocal1->p1600 = ((void*)((D2DataTablesStrc*)pLocal1)->itemMods.data());
     void* pLocal7 = sub_000000014068C090(&tLocal2);
     void* pLocal8 = sub_000000014068A280(&tLocal2);
     void* pLocal9 = pLocal1->p1600;
@@ -2762,8 +2762,8 @@ void sub_00000001409624A0(unsigned char nArg1)
 void sub_00000001409631F0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001409990A0((unsigned char*)&pLocal1->tbl15E8);
-    sub_00000001409A0F70((unsigned char*)&pLocal1->tbl15E8);
+    sub_00000001409990A0((unsigned char*)&pLocal1->itemMods);
+    sub_00000001409A0F70((unsigned char*)&pLocal1->itemMods);
 }
 
 // 0x0000000140963240
@@ -3132,18 +3132,18 @@ void DATATBLS_LoadSets_SetItemsTxt(unsigned char nArg1)
             continue;
         }
         void* pLocal9 = &pLocal1->n1388;
-        Object_140964C80_4* pLocal10 = (Object_140964C80_4*)&((Vector_140867F50*)pLocal9)->operator[]((long long)pLocal8->n30);
+        Object_140964C80_4* set = (Object_140964C80_4*)&((Vector_140867F50*)pLocal9)->operator[]((long long)pLocal8->n30);
 #line 1057 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-        BC_ASSERT_TEXT(pLocal10->n0C < 6, "set.nNumItems < MAX_ITEMS_PER_SET");
-        if (pLocal10->n0C >= 6)
+        BC_ASSERT_TEXT(set->nNumItems < 6, "set.nNumItems < MAX_ITEMS_PER_SET");
+        if (set->nNumItems >= 6)
         {
-            DebugTrace("Error: too many items in set %d", pLocal10->n00);
+            DebugTrace("Error: too many items in set %d", set->n00);
             continue;
         }
-        pLocal8->n22 = pLocal10->n04;
-        pLocal8->n32 = (short)(*(unsigned short*)((char*)pLocal10 + 12));
-        pLocal10->a130[(long long)pLocal8->n32] = (long long)pLocal8;
-        ++pLocal10->n0C;
+        pLocal8->n22 = set->n04;
+        pLocal8->n32 = (short)(*(unsigned short*)((char*)set + 12));
+        set->a130[(long long)pLocal8->n32] = (long long)pLocal8;
+        ++set->nNumItems;
     }
 }
 
@@ -3588,11 +3588,11 @@ void sub_000000014096AAC0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     ((sub_0000000140999340_Vector*)((unsigned char*)&pLocal1->statsTbl))->sub_0000000140999340();
     sub_00000001409A1830((unsigned char*)&pLocal1->statsTbl);
-    if (pLocal1->p1270)
+    if (pLocal1->hStatsIdx)
     {
-        sub_00000001419D8B70(pLocal1->p1270);
+        sub_00000001419D8B70(pLocal1->hStatsIdx);
     }
-    pLocal1->p1270 = 0;
+    pLocal1->hStatsIdx = 0;
     sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->tbl1278));
     sub_000000014095CBB0((unsigned char*)&pLocal1->tbl1278);
 }
@@ -3856,14 +3856,14 @@ void sub_000000014096C840(unsigned char nArg1)
         {
             continue;
         }
-        bool nLocal9 = (int)pLocal8->n09 < DataTablesGetNumItemUICategories(nArg1);
+        bool bValidParent = (int)pLocal8->n09 < DataTablesGetNumItemUICategories(nArg1);
 #line 2015 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-        BC_ASSERT_HAND(nLocal9, (&c0 = *(const Reported_in6C840*)pLocal8), "bValidParent", "\"Invalid top level category for: \"", sub_0000000140976F60, "Invalid top level category for: ", &c0.n02);
-        if (nLocal9 && pLocal8->n09 != E8())
+        BC_ASSERT_HAND(bValidParent, (&c0 = *(const Reported_in6C840*)pLocal8), "bValidParent", "\"Invalid top level category for: \"", sub_0000000140976F60, "Invalid top level category for: ", &c0.n02);
+        if (bValidParent && pLocal8->n09 != E8())
         {
             Object_14096C840_4* pLocal11 = (Object_14096C840_4*)((void*)&pLocal1->tbl1300[(unsigned long long)(unsigned int)(int)pLocal8->n09]);
 #line 2021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-            BC_ASSERT_HAND(pLocal11->n09 == E8(), (&c0 = *(const Reported_in6C840*)pLocal8), "static_cast<ItemUICategory>(parentsParent.bTopLevelCategory) == ItemUICategory::None", "\"Multi-level category inheritance is not allowed\"", sub_00000001409770C0, "Multi-level category inheritance is not allowed", &c0.n02);
+            BC_ASSERT_HAND(pLocal11->bTopLevelCategory == E8(), (&c0 = *(const Reported_in6C840*)pLocal8), "static_cast<ItemUICategory>(parentsParent.bTopLevelCategory) == ItemUICategory::None", "\"Multi-level category inheritance is not allowed\"", sub_00000001409770C0, "Multi-level category inheritance is not allowed", &c0.n02);
             if (false)
             {
                 sub_000000014097E250(pLocal11);
@@ -4219,14 +4219,14 @@ int sub_000000014096ED10(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    int nLocal2 = 0;
+    int nStackIndex = 0;
     int aLocal3[128];
-    *(Object_14096ED10_1*)&aLocal3[nLocal2] = *(Object_14096ED10_1*)&nArg2;
-    ++nLocal2;
+    *(Object_14096ED10_1*)&aLocal3[nStackIndex] = *(Object_14096ED10_1*)&nArg2;
+    ++nStackIndex;
     do
     {
-        --nLocal2;
-        nArg2 = aLocal3[nLocal2];
+        --nStackIndex;
+        nArg2 = aLocal3[nStackIndex];
         if (nArg3 == nArg2)
         {
             return 1;
@@ -4237,8 +4237,8 @@ int sub_000000014096ED10(unsigned char nArg1, int nArg2, int nArg3)
             return 0;
         }
 #line 2151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ItemTbls.cpp"
-        BC_ASSERT_TEXT(nLocal2 < 124, "nStackIndex < 124");
-        if (nLocal2 > 124)
+        BC_ASSERT(nStackIndex < 124);
+        if (nStackIndex > 124)
         {
             break;
         }
@@ -4246,17 +4246,17 @@ int sub_000000014096ED10(unsigned char nArg1, int nArg2, int nArg3)
         if (((Object_14096ED10_2*)&((Vector_14067A820*)pLocal4)->operator[]((long long)nArg2))->n04 > 0)
         {
             void* pLocal5 = (unsigned char*)&pLocal1->itemTypes;
-            aLocal3[nLocal2] = ((Object_14096ED10_2*)&((Vector_14067A820*)pLocal5)->operator[]((long long)nArg2))->n04;
-            ++nLocal2;
+            aLocal3[nStackIndex] = ((Object_14096ED10_2*)&((Vector_14067A820*)pLocal5)->operator[]((long long)nArg2))->n04;
+            ++nStackIndex;
             void* pLocal6 = (unsigned char*)&pLocal1->itemTypes;
             if (((Object_14096ED10_2*)&((Vector_14067A820*)pLocal6)->operator[]((long long)nArg2))->n06)
             {
                 void* pLocal7 = (unsigned char*)&pLocal1->itemTypes;
-                aLocal3[nLocal2] = ((Object_14096ED10_2*)&((Vector_14067A820*)pLocal7)->operator[]((long long)nArg2))->n06;
-                ++nLocal2;
+                aLocal3[nStackIndex] = ((Object_14096ED10_2*)&((Vector_14067A820*)pLocal7)->operator[]((long long)nArg2))->n06;
+                ++nStackIndex;
             }
         }
-    } while (nLocal2);
+    } while (nStackIndex);
     return 0;
 }
 
@@ -5537,11 +5537,11 @@ void* sub_0000000140985190(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140985210
-unsigned short sub_0000000140985210(unsigned int nArg1)
+unsigned short sub_0000000140985210(unsigned int val)
 {
-    unsigned short nLocal1 = (unsigned short)nArg1;
+    unsigned short nLocal1 = (unsigned short)val;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    BC_ASSERT_TEXT((short)nLocal1 == nArg1 && sub_00000001409852A0((short*)(&nLocal1)) == ((int(*)(int*))sub_0000000140340C30)((int*)(&nArg1)), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((short)nLocal1 == val && sub_00000001409852A0((short*)(&nLocal1)) == ((int(*)(int*))sub_0000000140340C30)((int*)(&val)), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

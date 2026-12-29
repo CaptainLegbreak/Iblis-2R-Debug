@@ -746,7 +746,7 @@ void GameFreeUnit(D2GameStrc* ptGame, D2UnitStrc* pArg2)
 void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pArg3)
 {
     int nLocal1 = pArg2->n00;
-    unsigned int nLocal2 = pArg2->n04;
+    unsigned int nClass = pArg2->n04;
     int nLocal3 = pArg2->n08;
     int nLocal4 = pArg2->n0C;
     ROOM* pLocal5 = pArg2->p10;
@@ -757,8 +757,8 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     {
     case 0:
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-        BC_ASSERT_TEXT(nLocal2 < DataTablesGetNumPlayerClass(pArg1->gameVersion), "nClass < (DWORD)DataTablesGetNumPlayerClass(ptGame->gameVersion)");
-        if (nLocal2 >= DataTablesGetNumPlayerClass(pArg1->gameVersion))
+        BC_ASSERT_TEXT(nClass < DataTablesGetNumPlayerClass(pArg1->gameVersion), "nClass < (DWORD)DataTablesGetNumPlayerClass(ptGame->gameVersion)");
+        if (nClass >= DataTablesGetNumPlayerClass(pArg1->gameVersion))
         {
             void* pLocal9 = nullptr;
             sub_0000000140CA1D70(pArg3);
@@ -766,7 +766,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
         }
         break;
     case 1:
-        pLocal8 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal2);
+        pLocal8 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nClass);
         if (!pLocal8)
         {
             void* pLocal10 = nullptr;
@@ -791,7 +791,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     }
     ++g_0000000149EAA2C8[nLocal1];
     pLocal12->dwUnitType = nLocal1;
-    (*(unsigned int*)&pLocal12->dwClassId) = nLocal2;
+    (*(unsigned int*)&pLocal12->dwClassId) = nClass;
     (*(D2GameStrc**)&pLocal12->pGame) = pArg1;
     UnitSetGameVersion(pLocal12, pArg1->gameVersion);
     UNITS_SetFlag(pLocal12, 0x4000000, 1);
@@ -837,7 +837,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
             }
             break;
         case 1:
-            if (MONSTERS_IsDead(pLocal12) && !sub_00000001403A8D60(pArg1->gameVersion, nLocal2, 19))
+            if (MONSTERS_IsDead(pLocal12) && !sub_00000001403A8D60(pArg1->gameVersion, nClass, 19))
             {
                 PATH_RemoveCollisionFootprintForUnit(pLocal12, 1);
                 PATH_SetUnitCollisionPattern(pLocal12, 5);
@@ -901,22 +901,22 @@ void* SUNIT_GetNextUnitFromList(UNIT* pArg1)
 // 0x0000000140C99A80
 void sub_0000000140C99A80(UNIT* pArg1, Object_140C9EF80* pArg2, int nArg3)
 {
-    UNIT* pLocal1 = pArg1;
+    UNIT* ptUnit = pArg1;
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    BC_ASSERT_TEXT(pLocal1, "ptUnit");
+    BC_ASSERT(ptUnit);
 #line 874 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    BC_ASSERT_TEXT(pLocal1->dwUnitType < 6, "ptUnit->eType < NUM_UNITTYPE");
-    switch (pLocal1->dwUnitType)
+    BC_ASSERT_TEXT(ptUnit->dwUnitType < 6, "ptUnit->eType < NUM_UNITTYPE");
+    switch (ptUnit->dwUnitType)
     {
     case 0:
     case 1:
     case 2:
     case 3:
-        PATH_RemoveCollisionFootprint(pLocal1);
+        PATH_RemoveCollisionFootprint(ptUnit);
     }
     if (nArg3 == 0)
         UNITROOM_RemoveUnitFromRoom((D2UnitStrc*)pArg1);
-    sub_0000000140C9EF80(pArg2, pLocal1);
+    sub_0000000140C9EF80(pArg2, ptUnit);
 }
 
 // 0x0000000140C99B60
@@ -2655,11 +2655,11 @@ static void sub_0000000140C9EC50(UNIT* pArg1, int nArg2)
 }
 
 // 0x0000000140C9EC90
-int sub_0000000140C9EC90(D2GameStrc* pArg1, int nArg2)
+int sub_0000000140C9EC90(D2GameStrc* pArg1, int eTOU)
 {
 #line 415 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    BC_ASSERT_TEXT(nArg2 < 6, "eTOU < NUM_UNITTYPE");
-    Object_140C9EC90_2* pLocal1 = (Object_140C9EC90_2*)(&((Object_140C9EC90_1*)&pArg1->n144)[nArg2]);
+    BC_ASSERT_TEXT(eTOU < 6, "eTOU < NUM_UNITTYPE");
+    Object_140C9EC90_2* pLocal1 = (Object_140C9EC90_2*)(&((Object_140C9EC90_1*)&pArg1->n144)[eTOU]);
     int nLocal2 = pLocal1->n00 + 1;
     if (nLocal2 == -1)
     {

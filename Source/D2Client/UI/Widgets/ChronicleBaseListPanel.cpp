@@ -436,15 +436,15 @@ void sub_0000000143EE8710(ChronicleBaseListPanel* pThis)
         unsigned char nLocal16 = 0;
         sub_000000014074A7C0(&pThis->n2D9, &nLocal16);
     }
-    void* pLocal17 = &pThis->n200;
+    void* pLocal17 = &pThis->m_viewModel;
     sub_0000000143F9B3C0((Object_143EECFC0*)pLocal17, pThis->n2D8);
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    if (BC_VERIFY_TEXT(sub_0000000143EEE4E0(&pThis->n200), "m_viewModel.IsInitialized()"))
+    if (BC_VERIFY_TEXT(sub_0000000143EEE4E0(&pThis->m_viewModel), "m_viewModel.IsInitialized()"))
     {
         void* pLocal18 = pThis->m_itemListWidget;
         sub_0000000143EEE5D0((Object_140533780*)pLocal18, 1);
         void* pLocal19 = pThis->m_itemListWidget;
-        sub_0000000143EEE5F0((Object_140533780*)pLocal19, &pThis->n200);
+        sub_0000000143EEE5F0((Object_140533780*)pLocal19, &pThis->m_viewModel);
         void* pLocal20;
         sub_0000000143EEC3E0(&pLocal20, pThis);
         void* pLocal21 = pThis->m_itemListWidget;
@@ -462,7 +462,7 @@ void sub_0000000143EE8710(ChronicleBaseListPanel* pThis)
         void* pLocal30 = pThis->m_categoryListWidget;
         sub_0000000143EEE5D0((Object_140533780*)pLocal30, 0);
         void* pLocal31 = pThis->m_categoryListWidget;
-        sub_0000000143EEE5F0((Object_140533780*)pLocal31, &pThis->n200);
+        sub_0000000143EEE5F0((Object_140533780*)pLocal31, &pThis->m_viewModel);
         void* pLocal32;
         sub_0000000143EEC440(&pLocal32, pThis);
         void* pLocal33 = pThis->m_categoryListWidget;
@@ -651,7 +651,7 @@ void* sub_0000000143EE9670(ChronicleBaseListPanel* pThis, void* pArg2, Object_14
 // 0x0000000143EE9780
 void sub_0000000143EE9780(ChronicleBaseListPanel* pThis, unsigned char nArg2, int nArg3)
 {
-    void* pLocal1 = sub_0000000143F9B9D0(&pThis->n200);
+    void* pLocal1 = sub_0000000143F9B9D0(&pThis->m_viewModel);
     int nLocal2 = 0;
     long long nLocal3 = (long long)sub_0000000143EEF8E0(pLocal1);
     for (; (unsigned long long)(long long)nLocal2 < nLocal3; ++nLocal2)
@@ -707,7 +707,7 @@ void sub_0000000143EE9A90(ChronicleBaseListPanel* pThis)
             break;
         }
     }
-    sub_0000000143F9B770(&pThis->n200);
+    sub_0000000143F9B770(&pThis->m_viewModel);
     ((Object_143EE9A90_1*)pThis->m_itemListWidget)->Slot24();
     sub_0000000143EE9850((Object_143EE9850*)pThis);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
@@ -716,7 +716,7 @@ void sub_0000000143EE9A90(ChronicleBaseListPanel* pThis)
 // 0x0000000143EE9BE0
 void sub_0000000143EE9BE0(ChronicleBaseListPanel* pThis)
 {
-    sub_0000000143F9B820((Object_143EECFC0*)(&pThis->n200));
+    sub_0000000143F9B820((Object_143EECFC0*)(&pThis->m_viewModel));
     ((Interface_143EE9BE0*)pThis->m_categoryListWidget)->vf24();
 }
 
@@ -776,9 +776,9 @@ void* sub_0000000143EE9D80(ChronicleBaseListPanel* pThis, void* pArg2)
 // 0x0000000143EE9F60
 void sub_0000000143EE9F60(ChronicleBaseListPanel* pThis, void* pArg2)
 {
-    void* pLocal1 = &pThis->n200;
+    void* pLocal1 = &pThis->m_viewModel;
     sub_0000000143EEE590((Object_143EECFC0*)pLocal1, pArg2);
-    ((Object_143F9B770*)(&pThis->n200))->sub_0000000143F9B770();
+    ((Object_143F9B770*)(&pThis->m_viewModel))->sub_0000000143F9B770();
     ((Interface_143EE9F60*)pThis->m_itemListWidget)->vf24();
 }
 
@@ -837,7 +837,7 @@ void* sub_0000000143EECBF0(ChronicleBaseListPanel* pThis, void* pArg2, void* pAr
     sub_0000000143ECFE30(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489B5860;
     sub_0000000143EEC9C0(&pThis->n1D8);
-    sub_0000000143EECFC0((Object_143EECFC0*)(&pThis->n200));
+    sub_0000000143EECFC0((Object_143EECFC0*)(&pThis->m_viewModel));
     sub_000000014074B6D0((Object_14074B510*)(&pThis->n2D9));
     return (Object_143EECBF0*)pThis;
 }

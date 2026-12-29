@@ -541,7 +541,7 @@ struct Object_140B17CB0
 struct Object_140B17CB0_1
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_end;                      // 0x08
     char _unk0x09[0xF];
     long long n18;                          // 0x18
 };
@@ -583,7 +583,7 @@ struct Object_140B17F90_3
 };
 struct Object_140B18010
 {
-    void* p00;                          // 0x00
+    void* m_memoryPool;                          // 0x00
 };
 struct Object_140B18180
 {
@@ -599,14 +599,14 @@ struct Object_140B18180_1
 };
 struct Object_140B18250
 {
-    void* p00;                          // 0x00
+    void* m_memoryPool;                          // 0x00
 };
 struct Object_140B18540
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
     char _unk0x10[0x8];
-    unsigned long long n18;             // 0x18
+    unsigned long long m_size;             // 0x18
 };
 struct Object_140B18A60
 {
@@ -1316,7 +1316,7 @@ void sub_0000000140B17CB0(Object_140B17CB0_1* pArg1, Object_140B17CB0_2* pArg2)
     Object_140B17CB0 tLocal1;
     sub_0000000140B16FA0((void**)(&tLocal1), (void**)pArg1);
 #line 987 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    BC_ASSERT_TEXT((void*)pArg2 != (void*)(&pArg1->n08), "p != &m_end");
+    BC_ASSERT_TEXT((void*)pArg2 != (void*)(&pArg1->m_end), "p != &m_end");
     pArg2->p00->p08 = pArg2->p08;
     *pArg2->p08 = pArg2->p00;
     Object_140B17CB0_2* pLocal2 = pArg2;
@@ -1346,8 +1346,8 @@ void sub_0000000140B17F90(Object_140B17F90_3* pArg1, Object_140B17F90* pArg2, Ob
 void sub_0000000140B18010(Object_140B18010* pArg1, void* pArg2)
 {
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\DebugReader.h"
-    BC_ASSERT_TEXT(pArg1->p00, "m_memoryPool");
-    sub_0000000140B16C10(pArg1->p00);
+    BC_ASSERT_TEXT(pArg1->m_memoryPool, "m_memoryPool");
+    sub_0000000140B16C10(pArg1->m_memoryPool);
 }
 
 // 0x0000000140B18180
@@ -1372,8 +1372,8 @@ void sub_0000000140B18180(Object_140B18180* pArg1)
 void sub_0000000140B18250(Object_140B18250* pArg1, void* pArg2)
 {
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\DebugReader.h"
-    BC_ASSERT_TEXT(pArg1->p00, "m_memoryPool");
-    void* pLocal1 = pArg1->p00;
+    BC_ASSERT_TEXT(pArg1->m_memoryPool, "m_memoryPool");
+    void* pLocal1 = pArg1->m_memoryPool;
     sub_0000000140B17B30(pLocal1, pArg2);
 }
 
@@ -1381,7 +1381,7 @@ void sub_0000000140B18250(Object_140B18250* pArg1, void* pArg2)
 void sub_0000000140B18540(Object_140B18540* pArg1)
 {
 #line 588 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    BC_ASSERT_TEXT(pArg1->n18 > 0, "m_size > 0");
+    BC_ASSERT_TEXT(pArg1->m_size > 0, "m_size > 0");
     sub_0000000140B17CB0((Object_140B17CB0_1*)pArg1, (Object_140B17CB0_2*)pArg1->p08);
 }
 

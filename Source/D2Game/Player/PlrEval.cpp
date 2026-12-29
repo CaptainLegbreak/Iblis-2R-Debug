@@ -48,13 +48,13 @@ static void sub_0000000140DB0D20(UNIT* pArg1, int nArg2);
 
 
 // 0x0000000140DAFF50
-void sub_0000000140DAFF50(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000140DAFF50(D2GameStrc* pArg1, void* pArg2, unsigned char bAct)
 {
 #line 76 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp"
-    BC_ASSERT_TEXT(nArg3 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
-    if (nArg3 >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
+    BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    if (bAct >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
     {
-        nArg3 = (unsigned char)((int)(long long)DataTablesGetNumActs(pArg1->gameVersion) - 1);
+        bAct = (unsigned char)((int)(long long)DataTablesGetNumActs(pArg1->gameVersion) - 1);
     }
     int nLocal1 = UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp", 82);
     unsigned char nLocal2 = pArg1->gameVersion;
@@ -85,9 +85,9 @@ void sub_0000000140DAFF50(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3)
     STATLIST_SetUnitStat((UNIT*)pArg2, 68, 100, 0);
     STATLIST_SetUnitStat((UNIT*)pArg2, 67, 100, 0);
     STATLIST_SetUnitStat((UNIT*)pArg2, 69, 100, 0);
-    if (nArg3 > 0)
+    if (bAct > 0)
     {
-        sub_0000000140DB09D0(pArg1, pArg2, nArg3);
+        sub_0000000140DB09D0(pArg1, pArg2, bAct);
     }
 }
 
@@ -212,19 +212,19 @@ unsigned char sub_0000000140DB08F0(UNIT* pArg1, int nArg2)
 }
 
 // 0x0000000140DB09D0
-static void sub_0000000140DB09D0(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3)
+static void sub_0000000140DB09D0(D2GameStrc* pArg1, void* pArg2, unsigned char bAct)
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrEval.cpp"
-    BC_ASSERT_TEXT(nArg3 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
-    if (nArg3 >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
+    BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    if (bAct >= (int)(long long)DataTablesGetNumActs(pArg1->gameVersion))
     {
-        nArg3 = (unsigned char)((int)(long long)DataTablesGetNumActs(pArg1->gameVersion) - 1);
+        bAct = (unsigned char)((int)(long long)DataTablesGetNumActs(pArg1->gameVersion) - 1);
     }
-    if (nArg3 >= g_00000001499D9BEC)
+    if (bAct >= g_00000001499D9BEC)
     {
-        nArg3 = 0;
+        bAct = 0;
     }
-    int nLocal1 = ((int*)g_0000000145D5B818)[(unsigned int)nArg3];
+    int nLocal1 = ((int*)g_0000000145D5B818)[(unsigned int)bAct];
     sub_0000000140C23980(pArg1, (UNIT*)pArg2, nLocal1);
 }
 

@@ -308,7 +308,7 @@ struct Object_1408F30D0
 struct Object_1408F30D0_1
 {
     char _unk0x00[0x168];
-    int n168;                           // 0x168
+    int m_currentStoredMessageIndex;                           // 0x168
     char _unk0x16C[0x4];
     void* p170;                         // 0x170
 };
@@ -417,14 +417,14 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
             if (sub_00000001408F4C60(pLocal5) > (void*)0)
             {
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
-                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                BC_ASSERT_TEXT(pArg1->m_currentStoredMessageIndex >= 0 && (void*)(long long)pArg1->m_currentStoredMessageIndex < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->m_currentStoredMessageIndex));
                 sub_00000001408F4B10((Object_141603B20*)pArg1->p170);
                 sub_0000000141603B20((Object_141603B20*)pArg1->p170);
-                --pArg1->n168;
-                if (pArg1->n168 < 0)
+                --pArg1->m_currentStoredMessageIndex;
+                if (pArg1->m_currentStoredMessageIndex < 0)
                 {
-                    pArg1->n168 = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
+                    pArg1->m_currentStoredMessageIndex = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
                 }
             }
             nLocal1 = 1;
@@ -434,14 +434,14 @@ void sub_00000001408F30D0(Object_1408F30D0_1* pArg1, Object_14069B370* pArg2)
         {
             if (sub_00000001408F4C60(pLocal5) > (void*)0)
             {
-                ++pArg1->n168;
-                if ((void*)(long long)pArg1->n168 >= sub_00000001408F4C60(pLocal5))
+                ++pArg1->m_currentStoredMessageIndex;
+                if ((void*)(long long)pArg1->m_currentStoredMessageIndex >= sub_00000001408F4C60(pLocal5))
                 {
-                    pArg1->n168 = 0;
+                    pArg1->m_currentStoredMessageIndex = 0;
                 }
 #line 258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
-                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                BC_ASSERT_TEXT(pArg1->m_currentStoredMessageIndex >= 0 && (void*)(long long)pArg1->m_currentStoredMessageIndex < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80((Object_1408F3A80_6*)pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->m_currentStoredMessageIndex));
                 sub_00000001408F4B10((Object_141603B20*)pArg1->p170);
                 sub_0000000141603B20((Object_141603B20*)pArg1->p170);
             }

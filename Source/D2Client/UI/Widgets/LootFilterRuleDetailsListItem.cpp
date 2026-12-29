@@ -9,6 +9,24 @@
 #include "D2UI/Widgets.h"
 #include "D2Client/Types.h"
 
+struct D2LootFilterRuleDetailsListItemStrc                 // LootFilterRuleDetailsListItem, as far as its file uses it
+{
+    char _unk0x00[0x88];
+    unsigned char n88;                      // 0x88
+    char _unk0x89[0x7A7];
+    void* p830;                             // 0x830
+    void* p838;                             // 0x838
+    void* p840;                             // 0x840
+    void* p848;                             // 0x848
+    void* m_checkbox;                             // 0x850
+    void* m_textWidget;                             // 0x858
+    void* p860;                             // 0x860
+    void* m_backgroundImage;                             // 0x868
+    unsigned char n870;                     // 0x870
+    char _unk0x871[0x3];
+    float f874;                             // 0x874
+};
+
 
 struct Buffer;
 struct Class_sub_00000001415D8460;
@@ -272,29 +290,29 @@ void* sub_0000000143F1F700(Object_143F1FC50* pArg1, void* pArg2, unsigned char n
 }
 
 // 0x0000000143F1F7C0
-void sub_0000000143F1F7C0(Object_140533780* pArg1, void* pArg2)
+void sub_0000000143F1F7C0(D2LootFilterRuleDetailsListItemStrc* pArg1, void* entryData)
 {
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    if (!BC_VERIFY_TEXT(pArg2 && sub_0000000143F20A60(pArg2), "entryData && entryData->GetCategoryDetails()"))
+    if (!BC_VERIFY_TEXT(entryData && sub_0000000143F20A60(entryData), "entryData && entryData->GetCategoryDetails()"))
     {
         return;
     }
-    ((Object_143F1FC50_in1F7C0*)pArg1)->sub_0000000143F1FD80((unsigned char)sub_0000000143F20AA0(pArg2));
+    ((Object_143F1FC50_in1F7C0*)pArg1)->sub_0000000143F1FD80((unsigned char)sub_0000000143F20AA0(entryData));
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    BC_ASSERT_TEXT(pArg1->p850, "m_checkbox");
+    BC_ASSERT_TEXT(pArg1->m_checkbox, "m_checkbox");
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    BC_ASSERT_TEXT(pArg1->p858, "m_textWidget");
+    BC_ASSERT_TEXT(pArg1->m_textWidget, "m_textWidget");
 #line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
-    BC_ASSERT_TEXT(pArg1->p868, "m_backgroundImage");
-    ((Class_sub_00000001415D8460*)(((void*)(pArg1->p858))))->sub_00000001415D8460(((void*)(sub_0000000143F20AC0(pArg2))));
+    BC_ASSERT_TEXT(pArg1->m_backgroundImage, "m_backgroundImage");
+    ((Class_sub_00000001415D8460*)(((void*)(pArg1->m_textWidget))))->sub_00000001415D8460(((void*)(sub_0000000143F20AC0(entryData))));
     D2StringStrc tLocal3;
     unsigned char nLocal4;
-    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->p858) && !sub_0000000140C613B0(sub_0000000143F20AC0(pArg2)) ? (void*)sub_0000000140396840(sub_0000000143F20AC0(pArg2)) : (void*)g_00000001489BF314, (unsigned long long)sub_0000000140335370(&nLocal4));
+    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal3, sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->m_textWidget) && !sub_0000000140C613B0(sub_0000000143F20AC0(entryData)) ? (void*)sub_0000000140396840(sub_0000000143F20AC0(entryData)) : (void*)g_00000001489BF314, (unsigned long long)sub_0000000140335370(&nLocal4));
     sub_0000000141614940((Object_140533780*)pArg1, &tLocal3);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
-    ((Class_sub_0000000143F20AE0*)(((void*)(pArg1->p850))))->sub_0000000143F20AE0(((unsigned short)((unsigned short)sub_00000001415A2C20((Object_140533780*)pArg1))));
-    void* pLocal7 = pArg1->p868;
-    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, (E8)sub_0000000143F20A80(pArg2) == E8() ? pArg1->f874 : (*(float*)&pArg1->n870));
+    ((Class_sub_0000000143F20AE0*)(((void*)(pArg1->m_checkbox))))->sub_0000000143F20AE0(((unsigned short)((unsigned short)sub_00000001415A2C20((Object_140533780*)pArg1))));
+    void* pLocal7 = pArg1->m_backgroundImage;
+    sub_000000014069E5A0((Object_14069E5A0*)pLocal7, (E8)sub_0000000143F20A80(entryData) == E8() ? pArg1->f874 : (*(float*)&pArg1->n870));
     if (pArg1->p860)
     {
         void* pLocal8 = pArg1->p860;
@@ -303,17 +321,17 @@ void sub_0000000143F1F7C0(Object_140533780* pArg1, void* pArg2)
         void* pLocal10 = ((void*(*)(void*, Object_143F1F7C0_2, Object_143F1F7C0_2, void*))sub_0000000143EF8CB0)(&tLocal11, By_1F7C0::sub_000000014035B680_Arg((void*)"LootFilterItemPanelMessage", (void*)26), By_1F7C0::sub_000000014035B680_Arg((void*)"ExpandCategory", (void*)14), &nLocal9);
         sub_00000001406A3DF0((Object_140533780*)pLocal8, pLocal10);
         ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal11));
-        ((Class_sub_00000001415FBDC0*)(((void*)(pArg1->p860))))->sub_00000001415FBDC0(((unsigned char)((unsigned char)((Interface_143F1F7C0*)pArg2)->vf5())));
+        ((Class_sub_00000001415FBDC0*)(((void*)(pArg1->p860))))->sub_00000001415FBDC0(((unsigned char)((unsigned char)((Interface_143F1F7C0*)entryData)->vf5())));
     }
-    sub_0000000143F1FC00((Object_140533780*)pArg1, (unsigned char)sub_0000000143F20A80(pArg2));
+    sub_0000000143F1FC00((D2LootFilterRuleDetailsListItemStrc*)pArg1, (unsigned char)sub_0000000143F20A80(entryData));
 }
 
 // 0x0000000143F1FC00
-void sub_0000000143F1FC00(Object_140533780* pArg1, unsigned char nArg2)
+void sub_0000000143F1FC00(D2LootFilterRuleDetailsListItemStrc* pArg1, unsigned char nArg2)
 {
-    if (pArg1->p850)
+    if (pArg1->m_checkbox)
     {
-        void* pLocal1 = pArg1->p850;
+        void* pLocal1 = pArg1->m_checkbox;
         sub_0000000143F1EC50(pLocal1, nArg2);
     }
 }

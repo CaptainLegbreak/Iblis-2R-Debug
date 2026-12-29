@@ -543,10 +543,10 @@ void sub_000000014073F310(SkillSelectButtonWidget* pThis)
             D2SkillsTxt* pLocal10 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, pThis->nC08);
             if (pLocal10)
             {
-                Object_1407054E0* pLocal11 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, pLocal10->skill);
+                D2SkillDescTxt* pLocal11 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal2, pLocal10->skill);
                 if (pLocal11)
                 {
-                    sub_0000000140741AD0((Object_140741AD0*)pThis, (unsigned char)pLocal11->n06, pLocal11->n06 + 1);
+                    sub_0000000140741AD0((Object_140741AD0*)pThis, (unsigned char)pLocal11->iconcel, pLocal11->iconcel + 1);
                 }
             }
         }
@@ -676,12 +676,12 @@ void sub_000000014073FE60(SkillSelectButtonWidget* pThis)
         int nLocal5;
         if (pThis->nC0C != -1 && SKILLS_GetSkillInfo(pLocal4, nullptr, nullptr, nullptr, &nLocal5) && nLocal5 <= 0)
             return;
-        int nLocal6 = sub_0000000140741EE0();
+        int targetSide = sub_0000000140741EE0();
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
-        if (BC_VERIFY_TEXT(nLocal6 != 0, "targetSide != SkillSelectButtonSide::None"))
+        if (BC_VERIFY_TEXT(targetSide != 0, "targetSide != SkillSelectButtonSide::None"))
         {
             int nLocal7 = pThis->nC08;
-            if (nLocal6 == 1)
+            if (targetSide == 1)
                 nLocal7 |= 0x80000000;
             MSG_SendTwoDwords(60, nLocal7, pThis->nC0C);
             sub_00000001404035E0(3, 0);
@@ -768,7 +768,7 @@ bool sub_0000000140740770(Object_140533780* pArg1, void* pArg2, unsigned char nA
         return false;
     }
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);
-    Object_1407054E0* pLocal7 = (Object_1407054E0*)sub_000000014038E6C0(nLocal6, pLocal5->skill);
+    D2SkillDescTxt* pLocal7 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal6, pLocal5->skill);
     if (!pLocal7)
     {
 #line 556 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp"
@@ -875,7 +875,7 @@ bool sub_0000000140740770(Object_140533780* pArg1, void* pArg2, unsigned char nA
     pArg1->nC08 = nLocal12;
     pArg1->nC0C = nLocal11;
     sub_0000000140741A80((sub_00000001415FBD30_Object*)pArg1, SKILLS_GetClassIdFromSkillId(nLocal6, pArg1->nC08));
-    sub_0000000140741AD0((Object_140741AD0*)pArg1, (unsigned char)pLocal7->n06, pLocal7->n06 + 1);
+    sub_0000000140741AD0((Object_140741AD0*)pArg1, (unsigned char)pLocal7->iconcel, pLocal7->iconcel + 1);
     void* pLocal20 = &pArg1->n680;
     ((void(*)(Object_140533780*, Object_140740770_1))sub_0000000140744860)((Object_140533780*)pLocal20, tLocal9);
     return true;

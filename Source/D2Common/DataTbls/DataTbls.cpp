@@ -3049,28 +3049,28 @@ static void DATATBLS_LoadSomeTxts(unsigned char nArg1)
     sub_0000000140947B90(&tLocal25);
     BinField aLocal28[] = 
     {
-        {"code", 10, 0, 0, &pLocal1->p130},
+        {"code", 10, 0, 0, &pLocal1->hSkillCalcIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p130 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 289);
+    pLocal1->hSkillCalcIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 289);
     Object_1409257D0_13 tLocal27;
     sub_00000001409497D0(&pLocal1->n118, sub_000000014093B600(&tLocal27, nArg1, (void*)"skillcalc", aLocal28, g_0000000145CC02AE, g_0000000145CC02AB));
     sub_0000000140947BB0(&tLocal27);
     BinField aLocal30[] = 
     {
-        {"code", 10, 0, 0, &pLocal1->p180},
+        {"code", 10, 0, 0, &pLocal1->hMissCalcIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p180 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 297);
+    pLocal1->hMissCalcIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 297);
     Object_1409257D0_14 tLocal29;
     sub_00000001409497D0(&pLocal1->n168, sub_000000014093B600(&tLocal29, nArg1, (void*)"misscalc", aLocal30, g_0000000145CC02BB, g_0000000145CC02AF));
     sub_0000000140947BB0(&tLocal29);
     BinField aLocal32[] = 
     {
-        {"skill", 17, 0, 0, &pLocal1->p1B8},
+        {"skill", 17, 0, 0, &pLocal1->hSkillNameIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p1B8 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 305);
+    pLocal1->hSkillNameIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 305);
     Object_1409257D0_15 tLocal31;
     sub_0000000140949770(&pLocal1->n1A0, sub_000000014093B350(&tLocal31, nArg1, (void*)"skills", aLocal32, g_0000000145CC02CA, g_0000000145CC02C9));
     sub_0000000140947B90(&tLocal31);
@@ -3127,13 +3127,13 @@ static void sub_00000001409267D0(unsigned char nArg1)
     sub_00000001419D8B70(pLocal1->pFD0);
     sub_0000000140956C90(&pLocal1->n118);
     sub_000000014095D1F0(&pLocal1->n118);
-    sub_00000001419D8B70(pLocal1->p130);
+    sub_00000001419D8B70(pLocal1->hSkillCalcIdx);
     sub_0000000140956C90(&pLocal1->n168);
     sub_000000014095D1F0(&pLocal1->n168);
-    sub_00000001419D8B70(pLocal1->p180);
+    sub_00000001419D8B70(pLocal1->hMissCalcIdx);
     sub_0000000140956C30(&pLocal1->n1A0);
     sub_000000014095D0B0(&pLocal1->n1A0);
-    sub_00000001419D8B70(pLocal1->p1B8);
+    sub_00000001419D8B70(pLocal1->hSkillNameIdx);
     sub_0000000140956C30(&pLocal1->n1C0);
     sub_000000014095D0B0(&pLocal1->n1C0);
     sub_00000001419D8B70(pLocal1->p1D8);
@@ -3774,7 +3774,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     sub_0000000140949A70(&pLocal1->n1190, sub_000000014093C860(&tLocal14, nArg1, (void*)"skilldesc", aLocal15));
     sub_0000000140947F10(&tLocal14);
 #line 1228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->tbl1190.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "SkillDesc table exceeded maximum number of entries.");
+    BC_VERIFY_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->skillDescTbl.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "SkillDesc table exceeded maximum number of entries.");
     sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Skills", (Object_1419DA690*)aLocal12);
     sub_0000000140924FF0(nArg1, (void*)"skillscode", &pLocal1->n138);
     sub_0000000140924FF0(nArg1, (void*)"skilldesccode", &pLocal1->n150);
@@ -3814,8 +3814,8 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     pLocal1->n11E8 < 255 || (_wassert(L"dataTable->nMaxSkillsForAnyClass < 0xff", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4F9), 0);
     void* pLocal29 = &pLocal1->n11F0;
     sub_000000014095B9F0((Object_14095B9F0*)pLocal29, (long long)(nLocal17 * pLocal1->n11E8));
-    void* pLocal30 = ((void*)((D2DataTablesStrc*)pLocal1)->tbl11D0.size());
-    void* pLocal31 = ((void*)((D2DataTablesStrc*)pLocal1)->tbl11D0.begin());
+    void* pLocal30 = ((void*)((D2DataTablesStrc*)pLocal1)->numSkillsByClass.size());
+    void* pLocal31 = ((void*)((D2DataTablesStrc*)pLocal1)->numSkillsByClass.begin());
     sub_000000014046CB00(pLocal31, (unsigned long long)pLocal30);
     void* pLocal32 = &pLocal1->n1208;
     sub_000000014095B030(pLocal32, (void*)(long long)nLocal16);
@@ -3866,8 +3866,8 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
 static void sub_000000014092FA60(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_000000014059C2D0((unsigned char*)&pLocal1->tbl11D0);
-    sub_000000014095CCF0((unsigned char*)&pLocal1->tbl11D0);
+    sub_000000014059C2D0((unsigned char*)&pLocal1->numSkillsByClass);
+    sub_000000014095CCF0((unsigned char*)&pLocal1->numSkillsByClass);
     sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->tbl11F0));
     sub_000000014095CBB0((unsigned char*)&pLocal1->tbl11F0);
     pLocal1->n11E8 = 0;
@@ -3880,8 +3880,8 @@ static void sub_000000014092FA60(unsigned char nArg1)
     sub_0000000140956ED0((unsigned char*)&pLocal1->skillDataTbl);
     sub_000000014095D970((unsigned char*)&pLocal1->skillDataTbl);
     sub_00000001419D8B70(pLocal1->pSkillLink);
-    sub_0000000140956F30((unsigned char*)&pLocal1->tbl1190);
-    sub_000000014095DAB0((unsigned char*)&pLocal1->tbl1190);
+    sub_0000000140956F30((unsigned char*)&pLocal1->skillDescTbl);
+    sub_000000014095DAB0((unsigned char*)&pLocal1->skillDescTbl);
     sub_00000001419D8B70(pLocal1->p11A8);
     sub_00000001419D8B70(pLocal1->p26B8);
     sub_00000001419D8B70(pLocal1->p26D8);

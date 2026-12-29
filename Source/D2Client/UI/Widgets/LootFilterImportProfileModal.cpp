@@ -161,7 +161,7 @@ void sub_0000000143F3BF50(LootFilterImportProfileModal* pThis)
     else
     {
         void* pLocal7 = sub_0000000140479AF0((D2Record1403C3FE0Strc*)(&tLocal4));
-        void* pLocal8 = pThis->p2A8;
+        void* pLocal8 = pThis->m_viewModel;
         if (sub_0000000143FAB160(pLocal8, pLocal7))
         {
             sub_00000001404109E0(&tLocal5, StrGetStringByKey(blz::string_view("LootFilterProfileNameDuplicate")), c_str(pLocal7));

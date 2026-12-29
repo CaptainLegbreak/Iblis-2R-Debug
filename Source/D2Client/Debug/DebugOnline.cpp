@@ -2307,22 +2307,22 @@ void* sub_00000001405DE110(Object_1405DE110_2* pArg1, Object_1405DE110* pArg2)
 }
 
 // 0x00000001405DEBA0
-void* sub_00000001405DEBA0(Object_140398240* pArg1, unsigned long long nArg2, void* pArg3, unsigned long long nArg4, unsigned char nArg5)
+void* sub_00000001405DEBA0(Object_140398240* pArg1, unsigned long long pos, void* pArg3, unsigned long long nArg4, unsigned char nArg5)
 {
 #line 944 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+    BC_ASSERT_HAND(pos <= pArg1->m_size, (&c0 = *(const char*)(&pos), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     unsigned long long nLocal1;
-    if (pArg3 < (void*)(nLocal1 = pArg1->n08 - nArg2))
+    if (pArg3 < (void*)(nLocal1 = pArg1->m_size - pos))
     {
         nLocal1 = (unsigned long long)pArg3;
     }
-    void* pLocal2 = (void*)(pArg1->n08 - nLocal1 + nArg4);
+    void* pLocal2 = (void*)(pArg1->m_size - nLocal1 + nArg4);
     ((void(*)(void*, void*))sub_0000000140336510)(pArg1, pLocal2);
-    void* pLocal3 = (void*)((long long)pArg1->p00 + nArg2);
+    void* pLocal3 = (void*)((long long)pArg1->p00 + pos);
     void* pLocal4 = (char*)pLocal3 + nLocal1;
     void* pLocal5 = (char*)pLocal3 + nArg4;
-    sub_000000014033EB20(pLocal5, pLocal4, (void*)(pArg1->n08 - nArg2 - nLocal1));
-    sub_000000014047D640((void*)((long long)pArg1->p00 + nArg2), nArg4, (char)nArg5);
+    sub_000000014033EB20(pLocal5, pLocal4, (void*)(pArg1->m_size - pos - nLocal1));
+    sub_000000014047D640((void*)((long long)pArg1->p00 + pos), nArg4, (char)nArg5);
     sub_0000000140336000((Object_140336000*)pArg1, pLocal2);
     return pArg1;
 }

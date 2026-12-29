@@ -334,7 +334,7 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
     int nLocal4 = 0;
     for (; nLocal4 < 41; ++nLocal4)
     {
-        Object_14065CA70* pLocal5 = (Object_14065CA70*)sub_000000014065CA70(nLocal4);
+        D2QuestLogStrc* pLocal5 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal4);
         if (pLocal5->n00)
         {
             void* pLocal6 = sub_0000000143F6CD50(pThis, pLocal5->n01);
@@ -386,18 +386,18 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
                     if (pLocal17)
                     {
                         Object_143F6B350_3* pLocal18 = (Object_143F6B350_3*)sub_0000000143F6E0A0(pLocal17);
-                        int nLocal19 = pLocal18->n00;
-                        int nLocal20 = pLocal18->n04;
+                        int column = pLocal18->n00;
+                        int row = pLocal18->n04;
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        BC_ASSERT_TEXT(nLocal19 >= 0 && nLocal19 <= 3, "column >= 0 && column <= NumColumns");
+                        BC_ASSERT_TEXT(column >= 0 && column <= 3, "column >= 0 && column <= NumColumns");
 #line 119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        BC_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 <= 2, "row >= 0 && row <= NumRows");
+                        BC_ASSERT_TEXT(row >= 0 && row <= 2, "row >= 0 && row <= NumRows");
 #line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuestLogPanel.cpp"
-                        BC_ASSERT_TEXT(!((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20], "!m_questButtons[tab][column][row]", "Duplicate quest button found.");
-                        ((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + nLocal19))[nLocal20] = (long long)pLocal17;
+                        BC_ASSERT_TEXT(!((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + column))[row], "!m_questButtons[tab][column][row]", "Duplicate quest button found.");
+                        ((long long*)((Object_143F6B350_4*)(&(*(Object_143F6B350_6(*)[5])((char*)pThis + 0x180))[nLocal10]) + column))[row] = (long long)pLocal17;
                         Object_143F6B350_7 tLocal21;
-                        tLocal21.n00 = pThis->m_gridColumnPositions[nLocal19];
-                        tLocal21.n04 = pThis->m_gridRowPositions[nLocal20];
+                        tLocal21.n00 = pThis->m_gridColumnPositions[column];
+                        tLocal21.n04 = pThis->m_gridRowPositions[row];
                         ((Object_1415B0AE0*)pLocal17)->sub_00000001415B0AE0((void**)(&tLocal21));
                     }
                 }
@@ -445,7 +445,7 @@ void sub_0000000143F6B960(QuestLogPanel* pThis, Object_14069B370* pArg2)
     Object_143F6B960_1 tLocal2;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal2, (void*)"QuestLogPanelMessage", (void*)20)))
     {
-        Object_14065CA70* pLocal3;
+        D2QuestLogStrc* pLocal3;
         int nLocal4;
         int nLocal5;
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
@@ -466,7 +466,7 @@ void sub_0000000143F6B960(QuestLogPanel* pThis, Object_14069B370* pArg2)
             break;
         case 0xF8CF9661C23D4267ULL:
             nLocal4 = *(int*)sub_00000001404C5B80(pArg2);
-            pLocal3 = (Object_14065CA70*)sub_000000014065CA70(nLocal4);
+            pLocal3 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal4);
             if (!sub_0000000143F6CDB0(((Object_143F6BDD0_in6B960*)pThis)) && pLocal3 && pLocal3->n03 == ((Object_143F6BDD0_in6B960*)pThis)->n168)
             {
                 Object_140356B90 tLocal6;
@@ -645,14 +645,14 @@ void sub_0000000143F6C1F0(QuestLogPanel* pThis, int nArg2)
     int nLocal23 = 0;
     for (; nLocal23 < 41; ++nLocal23)
     {
-        Object_14065CA70* pLocal24 = (Object_14065CA70*)sub_000000014065CA70(nLocal23);
+        D2QuestLogStrc* pLocal24 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal23);
         void* pLocal25;
         if (pLocal24->n03 == (unsigned int)pThis->n168 && pLocal24->n00 && nLocal21 < 6 && (pLocal25 = sub_0000000143F6CD50(pThis, pLocal24->n01), pLocal25))
         {
-            sub_00000001405784B0(pLocal24->n14, &(*(Object_143F6C1F0_7(*)[1])((char*)pThis + 0x270))[nLocal21]);
+            sub_00000001405784B0(pLocal24->qf, &(*(Object_143F6C1F0_7(*)[1])((char*)pThis + 0x270))[nLocal21]);
             Object_143F6C1F0_8* pLocal26 = (Object_143F6C1F0_8*)(&(*(Object_143F6C1F0_7(*)[1])((char*)pThis + 0x270))[nLocal21]);
             nLocal19 = nLocal19 || !pLocal26->n134;
-            sub_0000000143F6EA70(pLocal25, pLocal26->n134, pLocal24->n14);
+            sub_0000000143F6EA70(pLocal25, pLocal26->n134, pLocal24->qf);
             void* pLocal27 = sub_0000000140366710(pLocal25, (void*)"TalRashaSymbol");
             if (pLocal27)
             {
@@ -733,7 +733,7 @@ void sub_0000000143F6CA70(QuestLogPanel* pThis)
         unsigned char nLocal2 = 0;
         for (int nLocal3 = 0; nLocal3 < 41; ++nLocal3)
         {
-            Object_14065CA70* pLocal4 = (Object_14065CA70*)sub_000000014065CA70(nLocal3);
+            D2QuestLogStrc* pLocal4 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal3);
             if (pLocal4->n03 == pThis->n168 && pLocal4->n00)
             {
                 Object_143F6E0C0* pLocal5 = (Object_143F6E0C0*)sub_0000000143F6CD50(pThis, pLocal4->n01);
@@ -746,11 +746,11 @@ void sub_0000000143F6CA70(QuestLogPanel* pThis)
         }
         for (int nLocal6 = 0; nLocal6 < 41; ++nLocal6)
         {
-            Object_14065CA70* pLocal7 = (Object_14065CA70*)sub_000000014065CA70(nLocal6);
+            D2QuestLogStrc* pLocal7 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal6);
             if (pLocal7->n03 == pThis->n168 && pLocal7->n00)
             {
                 Object_143F6CA70_3 tLocal8;
-                sub_00000001405784B0(pLocal7->n14, &tLocal8);
+                sub_00000001405784B0(pLocal7->qf, &tLocal8);
                 if (tLocal8.n132 || tLocal8.n134 == 0)
                 {
                     nLocal1 = pLocal7->n01;

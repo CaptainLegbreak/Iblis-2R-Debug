@@ -431,7 +431,7 @@ struct Object_140DA8E80
 struct Object_140DA8F70
 {
     char _unk0x00[0x170];
-    unsigned char n170;                 // 0x170
+    unsigned char m_init;                 // 0x170
 };
 struct Object_140DA9050
 {
@@ -904,7 +904,7 @@ void sub_0000000140DA8E80(Object_140DA8E80* pArg1)
 void* sub_0000000140DA8F70(Object_140DA8F70* pArg1)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n170, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }

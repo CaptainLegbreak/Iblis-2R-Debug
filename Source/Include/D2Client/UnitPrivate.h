@@ -302,7 +302,7 @@ void* sub_000000014061A430(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nAr
 void sub_000000014061A590(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8);   // 0x000000014061A590
 void sub_000000014061A630(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, int nArg10);   // 0x000000014061A630
 void sub_000000014061A920(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);   // 0x000000014061A920
-void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2);   // 0x000000014061AB90
+void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2);   // 0x000000014061AB90
 void* MISSILE_SubmitMissileRequest(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);   // 0x000000014061BCA0
 void* MISSILE_SubmitOwnerRequest(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);   // 0x000000014061BDA0
 void sub_000000014061BEF0(int nArg1, Object_14061BEF0* pArg2);   // 0x000000014061BEF0

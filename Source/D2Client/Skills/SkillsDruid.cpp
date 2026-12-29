@@ -128,7 +128,7 @@ int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
     tLocal11.n40 = nArg3;
     if (((short*)&pLocal2->cltmissilea)[0] >= 0)
     {
-        tLocal11.n20 = ((short*)&pLocal2->cltmissilea)[0];
+        tLocal11.eClass = ((short*)&pLocal2->cltmissilea)[0];
         void* pLocal12 = sub_000000014061AB90(&tLocal11, 0);
         if (pLocal12)
         {
@@ -138,7 +138,7 @@ int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)
     }
     if (((short*)&pLocal2->cltmissilea)[1] >= 0)
     {
-        tLocal11.n20 = ((short*)&pLocal2->cltmissilea)[1];
+        tLocal11.eClass = ((short*)&pLocal2->cltmissilea)[1];
         void* pLocal13 = sub_000000014061AB90(&tLocal11, 0);
         if (pLocal13)
         {
@@ -185,12 +185,12 @@ int sub_000000014089CC10(UNIT* pArg1, int nArg2, int nArg3)
     tLocal5.n40 = nArg3;
     if (((short*)&pLocal2->cltmissilea)[1] >= 0 && ((short*)&pLocal2->cltmissilea)[1] < DataTablesGetNumMissileStats(nLocal1))
     {
-        tLocal5.n20 = ((short*)&pLocal2->cltmissilea)[1];
+        tLocal5.eClass = ((short*)&pLocal2->cltmissilea)[1];
         sub_000000014061AB90(&tLocal5, 0);
     }
     if (((short*)&pLocal2->cltmissilea)[0] >= 0 && ((short*)&pLocal2->cltmissilea)[0] < DataTablesGetNumMissileStats(nLocal1))
     {
-        tLocal5.n20 = ((short*)&pLocal2->cltmissilea)[0];
+        tLocal5.eClass = ((short*)&pLocal2->cltmissilea)[0];
         void* pLocal6 = sub_000000014061AB90(&tLocal5, 0);
         if (pLocal6)
             sub_0000000140AF1C20(pLocal6, ((unsigned int(*)(UNIT*))UnitGetDwGameVersion)(pArg1));
@@ -226,7 +226,7 @@ static int sub_000000014089CE10(UNIT* pArg1, int nArg2, int nArg3, int nArg4, in
     tLocal4.nDY = nLocal1;
     tLocal4.n3C = nArg4;
     tLocal4.n40 = nArg5;
-    tLocal4.n20 = nArg3;
+    tLocal4.eClass = nArg3;
     tLocal4.n70 = 1;
     if (nArg8 != 0)
         tLocal4.nFlags |= 0x2000;
@@ -282,7 +282,7 @@ static void sub_000000014089D040(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int
     memset(&tLocal9, 0, sizeof(D2MissileStrc));
     tLocal9.nFlags = 3;
     tLocal9.p08 = pArg1;
-    tLocal9.n20 = nLocal8;
+    tLocal9.eClass = nLocal8;
     tLocal9.n24 = nLocal6;
     tLocal9.n28 = nLocal7;
     tLocal9.n40 = nArg4;

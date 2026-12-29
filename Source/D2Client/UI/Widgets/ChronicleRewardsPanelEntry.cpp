@@ -157,9 +157,9 @@ struct Interface_143EF1D50
 struct Object_143EF14C0
 {
     char _unk0x00[0x558];
-    E8 n558;                            // 0x558
+    E8 m_chronicleRewardType;                            // 0x558
     char _unk0x559[0x7];
-    void* p560;                         // 0x560
+    void* m_chronData;                         // 0x560
     void* p568;                         // 0x568
     void* p570;                         // 0x570
     char _unk0x578[0x10];
@@ -286,13 +286,13 @@ void sub_0000000143EF1160(ChronicleRewardsPanelEntry* pThis)
 void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
 {
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp"
-    BC_ASSERT_TEXT(pArg1->p560 && pArg1->n558 != (E8)3, "m_chronData && m_chronicleRewardType != ChronicleEntryType::ENTRY_TYPE_INVALID");
-    if (!pArg1->p560 || pArg1->n558 == (E8)3)
+    BC_ASSERT_TEXT(pArg1->m_chronData && pArg1->m_chronicleRewardType != (E8)3, "m_chronData && m_chronicleRewardType != ChronicleEntryType::ENTRY_TYPE_INVALID");
+    if (!pArg1->m_chronData || pArg1->m_chronicleRewardType == (E8)3)
     {
         return;
     }
-    void* pLocal1 = pArg1->p560;
-    float fLocal2 = sub_0000000140B2F1E0(pLocal1, (unsigned char)pArg1->n558);
+    void* pLocal1 = pArg1->m_chronData;
+    float fLocal2 = sub_0000000140B2F1E0(pLocal1, (unsigned char)pArg1->m_chronicleRewardType);
     if (pArg1->p568)
     {
         void* pLocal3 = pArg1->p568;
@@ -320,7 +320,7 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
         {
             sub_00000001415DAAE0((Object_1415DAAE0*)pArg1->p588);
         }
-        switch (pArg1->n558)
+        switch (pArg1->m_chronicleRewardType)
         {
         case 1:
         {
@@ -341,7 +341,7 @@ void sub_0000000143EF14C0(Object_143EF14C0* pArg1)
             return;
         }
         default:
-            LogWrite("\"Chronicle\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp", 85, "Attempted to activate a reward of value %d", (int)pArg1->n558);
+            LogWrite("\"Chronicle\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleRewardsPanelEntry.cpp", 85, "Attempted to activate a reward of value %d", (int)pArg1->m_chronicleRewardType);
         }
     }
 }
@@ -493,13 +493,13 @@ void sub_0000000143EF2720(void* pArg1, void* pArg2, void* pArg3, unsigned char n
 // 0x0000000143EF2770
 void sub_0000000143EF2770(Object_140398240* pArg1, void* pArg2, void* pArg3, unsigned long long nArg4)
 {
-    Object_140381530_1* pLocal1 = (Object_140381530_1*)sub_0000000140344220(pArg2, pArg3);
+    Object_140381530_1* n = (Object_140381530_1*)sub_0000000140344220(pArg2, pArg3);
 #line 1593 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_SAY(pLocal1 <= sub_0000000140336360(pArg1), (&c0 = *(char*)(&pLocal1), &c1 = *(char*)pArg1), "n <= max_size()", "n", void* pLocal1 = sub_0000000140336360((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
-    if ((void*)pLocal1 >= (void*)nArg4)
+    BC_ASSERT_SAY(n <= sub_0000000140336360(pArg1), (&c0 = *(char*)(&n), &c1 = *(char*)pArg1), "n <= max_size()", "n", void* n = sub_0000000140336360((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&n))););
+    if ((void*)n >= (void*)nArg4)
     {
-        pArg1->p00 = sub_0000000140336120(pArg1, &pLocal1->n01);
-        ((Bits64_0_63*)&pArg1->p10)->b = (long long)pLocal1;
+        pArg1->p00 = sub_0000000140336120(pArg1, &n->n01);
+        ((Bits64_0_63*)&pArg1->p10)->b = (long long)n;
         pArg1->p10 = (void*)((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL);
     }
     else
@@ -509,7 +509,7 @@ void sub_0000000143EF2770(Object_140398240* pArg1, void* pArg2, void* pArg3, uns
         pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
     }
     sub_0000000140344150(pArg2, pArg3, pArg1->p00);
-    sub_0000000140336000((Object_140336000*)pArg1, pLocal1);
+    sub_0000000140336000((Object_140336000*)pArg1, n);
 }
 
 // 0x0000000143EF2B60

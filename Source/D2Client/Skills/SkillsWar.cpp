@@ -332,7 +332,7 @@ int sub_00000001408A1440(UNIT* pArg1, int nArg2, int nArg3)
     tLocal10.nDY = nLocal4;
     tLocal10.n3C = nArg2;
     tLocal10.n40 = nArg3;
-    tLocal10.n20 = nLocal3;
+    tLocal10.eClass = nLocal3;
     tLocal10.n68 = GetUnitCastId(pArg1);
     if (nLocal7 > 0)
     {
@@ -428,7 +428,7 @@ int sub_00000001408A1840(UNIT* pArg1, int nArg2, int nArg3)
         tLocal9.n28 = tLocal5.n0C;
         tLocal9.n3C = tLocal5.n14;
         tLocal9.n40 = tLocal5.n10;
-        tLocal9.n20 = nLocal8;
+        tLocal9.eClass = nLocal8;
         sub_000000014061AB90(&tLocal9, 0);
     }
     return 1;
@@ -568,7 +568,7 @@ static void sub_00000001408A2110(void* pArg1, UNIT* pArg2, Object_1408A2110* pAr
     tLocal4.nDY = nLocal3;
     tLocal4.n3C = pLocal1->n14;
     tLocal4.n40 = pLocal1->n10;
-    tLocal4.n20 = pLocal1->n18;
+    tLocal4.eClass = pLocal1->n18;
     sub_000000014061AB90(&tLocal4, 0);
 }
 
@@ -810,7 +810,7 @@ static void sub_00000001408A3100(UNIT* pArg1, UNIT* pArg2, Object_1408A3100* pAr
     tLocal13.n28 = nLocal7;
     tLocal13.n3C = nLocal4;
     tLocal13.n40 = nLocal5;
-    tLocal13.n20 = nLocal11;
+    tLocal13.eClass = nLocal11;
     if (pLocal12->flags4[1] & gdwBitMasks[2])
         tLocal13.n60 = sub_0000000140AE7590(nLocal9, pArg1, (unsigned int)(((int*)&pLocal10->cltcalc)[0]), nLocal4, nLocal5);
     else if (pLocal12->flags4[1] & gdwBitMasks[3])

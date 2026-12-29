@@ -729,23 +729,23 @@ int sub_0000000140421EC0()
 }
 
 // 0x0000000140421F20
-void sub_0000000140421F20(int nArg1, void* pArg2, long long nArg3)
+void sub_0000000140421F20(int nArg1, void* pArg2, long long bufferSize)
 {
     Object_140421580* pLocal1 = (Object_140421580*)sub_0000000140421DC0(nArg1, nullptr, 0);
     if (sub_00000001406C0230(nArg1))
-        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)nArg3, (void*)"data\\local");
+        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)bufferSize, (void*)"data\\local");
     else if (sub_0000000140421D10())
-        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)nArg3, (void*)"data/hd/global");
+        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)bufferSize, (void*)"data/hd/global");
     else
-        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)nArg3, (void*)"data\\global");
+        ((void*(*)(void*, void*, void*))bcStrCopy)(pArg2, (void*)bufferSize, (void*)"data\\global");
     if (sub_00000001406C01B0(nArg1))
-        bcStrCat(pArg2, (void*)nArg3, (void*)"/MUSIC/");
+        bcStrCat(pArg2, (void*)bufferSize, (void*)"/MUSIC/");
     else
-        bcStrCat(pArg2, (void*)nArg3, (void*)"/SFX/");
+        bcStrCat(pArg2, (void*)bufferSize, (void*)"/SFX/");
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHdr.cpp"
-    BC_ASSERT_TEXT(strlen((const char*)pArg2) + strlen((const char*)(&pLocal1->n32)) < nArg3, "bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize");
-    bcStrCat(pArg2, (void*)nArg3, &pLocal1->n32);
-    ((void(*)(void*, void*, void*))bcNormalizePath)(pArg2, (void*)nArg3, pArg2);
+    BC_ASSERT_TEXT(strlen((const char*)pArg2) + strlen((const char*)(&pLocal1->n32)) < bufferSize, "bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize");
+    bcStrCat(pArg2, (void*)bufferSize, &pLocal1->n32);
+    ((void(*)(void*, void*, void*))bcNormalizePath)(pArg2, (void*)bufferSize, pArg2);
 }
 
 // 0x0000000140422080

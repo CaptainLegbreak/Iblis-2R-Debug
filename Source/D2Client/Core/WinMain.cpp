@@ -1272,7 +1272,7 @@ struct Object_14035CC50
 struct Object_14035CC50_in5D2E0
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_messageQueue;                      // 0x08
     char _unk0x09[0x24F];
     void* p258;                             // 0x258
     unsigned char n260;                     // 0x260
@@ -1287,7 +1287,7 @@ struct Object_14035CD90
 struct Object_14035CD90_in5D920
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_messageQueue;                      // 0x08
     char _unk0x09[0xA7];
     void* pB0;                              // 0xB0
     unsigned char nB8;                      // 0xB8
@@ -1302,7 +1302,7 @@ struct Object_14035CE10
 struct Object_14035CE10_in5DBA0
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_messageQueue;                      // 0x08
     char _unk0x09[0x19F];
     void* p1A8;                             // 0x1A8
     unsigned char n1B0;                     // 0x1B0
@@ -1316,7 +1316,7 @@ struct Object_14035CEF0
 struct Object_14035D420
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_messageQueue;                      // 0x08
     char _unk0x09[0x29F];
     void* p2A8;                             // 0x2A8
     unsigned char n2B0;                     // 0x2B0
@@ -1326,7 +1326,7 @@ struct Object_14035D420
 struct Object_14035D560
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_messageQueue;                      // 0x08
     char _unk0x09[0x2EF];
     void* p2F8;                             // 0x2F8
     unsigned char n300;                     // 0x300
@@ -1336,7 +1336,7 @@ struct Object_14035D560
 struct Object_14035DA60
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_messageQueue;                      // 0x08
     char _unk0x09[0xAF];
     void* pB8;                              // 0xB8
     unsigned char nC0;                      // 0xC0
@@ -2472,10 +2472,10 @@ static void* sub_000000014034BDA0(void* pArg1, void* pArg2)
 // 0x000000014034BFD0
 static void* sub_000000014034BFD0(Object_14034BFD0* pArg1, unsigned char nArg2)
 {
-    sub_0000000140355020(&pArg1->n00);
+    sub_0000000140355020(&pArg1->m_func);
     if (!sub_000000014034AAB0(&nArg2))
     {
-        sub_000000014034CBD0(&pArg1->n00, sub_0000000140352DF0(&nArg2));
+        sub_000000014034CBD0(&pArg1->m_func, sub_0000000140352DF0(&nArg2));
     }
     return pArg1;
 }
@@ -2630,14 +2630,14 @@ void sub_000000014034E0D0(void* pArg1, void* pArg2)
 }
 
 // 0x000000014034EB50
-static void* sub_000000014034EB50(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
+static void* sub_000000014034EB50(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int pri, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->m_shutdown), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || pri == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
-        nArg4 = 0;
+        pri = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
     void* pLocal2 = operator new(72, pLocal1);
     void* pLocal3;
@@ -2648,7 +2648,7 @@ static void* sub_000000014034EB50(Object_14034EB50* pArg1, void* pArg2, void* pA
     sub_000000014034CC20(&((Object_14034EB50_1*)sub_0000000140357520(&pLocal3))->n08, pLocal5);
     void* pLocal6 = sub_0000000140357540(&pArg1->n1A0);
     void* pLocal7 = sub_0000000140363580(&pLocal3);
-    sub_0000000141975770(pLocal6, pLocal7, nArg4);
+    sub_0000000141975770(pLocal6, pLocal7, pri);
     sub_00000001403555E0((void**)pArg2, &pLocal3);
     sub_0000000140356950(&pLocal3);
     return pArg2;
@@ -3242,11 +3242,11 @@ void* sub_0000000140353270(Object_140353270* pArg1, Object_140353270* pArg2, Obj
 }
 
 // 0x0000000140353380
-int sub_0000000140353380(long long nArg1, long long nArg2, long long nArg3, unsigned long long nArg4, void* pArg5, unsigned long long nArg6)
+int sub_0000000140353380(long long nArg1, long long s1_size, long long nArg3, unsigned long long nArg4, void* pArg5, unsigned long long nArg6)
 {
 #line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\algo_string.h"
-    BC_ASSERT_NAMED((unsigned long long)nArg3 <= nArg2, "pos1 <= s1_size", "pos1\0s1_size\0", *(const unsigned long long*)&nArg3, *(const unsigned long long*)&nArg2);
-    unsigned long long nLocal1 = nArg2 - nArg3;
+    BC_ASSERT_NAMED((unsigned long long)nArg3 <= s1_size, "pos1 <= s1_size", "pos1\0s1_size\0", *(const unsigned long long*)&nArg3, *(const unsigned long long*)&s1_size);
+    unsigned long long nLocal1 = s1_size - nArg3;
     if (nArg4 < nLocal1)
         nLocal1 = nArg4;
     unsigned long long nLocal2 = nLocal1;
@@ -4370,13 +4370,13 @@ void* sub_000000014035D2E0(Object_14035CC50* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CC50_in5D2E0*)pArg1)->n260);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)37);
-    if (sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->n08))
+    BC_ASSERT_NAMED(!sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)37);
+    if (sub_00000001403629B0(&((Object_14035CC50_in5D2E0*)pArg1)->m_messageQueue))
         sub_000000014035CC50((Object_14035CC50*)((Object_14035CC50_in5D2E0*)pArg1));
     void* pLocal2;
     if (((Object_14035CC50_in5D2E0*)pArg1)->n268)
     {
-        void* pLocal3 = &((Object_14035CC50_in5D2E0*)pArg1)->n08;
+        void* pLocal3 = &((Object_14035CC50_in5D2E0*)pArg1)->m_messageQueue;
         pLocal2 = sub_0000000140357110(pLocal3, ((Object_14035CC50_in5D2E0*)pArg1)->p258);
     }
     else
@@ -4393,13 +4393,13 @@ void* sub_000000014035D420(Object_14035D420* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n2B0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_00000001403629F0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)36);
-    if (sub_00000001403629F0(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_00000001403629F0(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)36);
+    if (sub_00000001403629F0(&pArg1->m_messageQueue))
         sub_000000014035CC90(pArg1);
     void* pLocal2;
     if (pArg1->n2B8)
     {
-        void* pLocal3 = &pArg1->n08;
+        void* pLocal3 = &pArg1->m_messageQueue;
         pLocal2 = sub_0000000140357180(pLocal3, pArg1->p2A8);
     }
     else
@@ -4416,13 +4416,13 @@ void* sub_000000014035D560(Object_14035D560* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n300);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140362A30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)40);
-    if (sub_0000000140362A30(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_0000000140362A30(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)40);
+    if (sub_0000000140362A30(&pArg1->m_messageQueue))
         sub_000000014035CCD0(pArg1);
     void* pLocal2;
     if (pArg1->n308)
     {
-        void* pLocal3 = &pArg1->n08;
+        void* pLocal3 = &pArg1->m_messageQueue;
         pLocal2 = sub_00000001403571F0(pLocal3, pArg1->p2F8);
     }
     else
@@ -4439,13 +4439,13 @@ void* sub_000000014035D920(Object_14035CD90* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CD90_in5D920*)pArg1)->nB8);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)1);
-    if (sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->n08))
+    BC_ASSERT_NAMED(!sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)1);
+    if (sub_0000000140362AF0(&((Object_14035CD90_in5D920*)pArg1)->m_messageQueue))
         sub_000000014035CD90((Object_14035CD90*)((Object_14035CD90_in5D920*)pArg1));
     void* pLocal2;
     if (((Object_14035CD90_in5D920*)pArg1)->nC0)
     {
-        void* pLocal3 = &((Object_14035CD90_in5D920*)pArg1)->n08;
+        void* pLocal3 = &((Object_14035CD90_in5D920*)pArg1)->m_messageQueue;
         pLocal2 = sub_0000000140357340(pLocal3, ((Object_14035CD90_in5D920*)pArg1)->pB0);
     }
     else
@@ -4462,13 +4462,13 @@ void* sub_000000014035DA60(Object_14035DA60* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->nC0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140362B30(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)2);
-    if (sub_0000000140362B30(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_0000000140362B30(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)2);
+    if (sub_0000000140362B30(&pArg1->m_messageQueue))
         sub_000000014035CDD0(pArg1);
     void* pLocal2;
     if (pArg1->nC8)
     {
-        void* pLocal3 = &pArg1->n08;
+        void* pLocal3 = &pArg1->m_messageQueue;
         pLocal2 = sub_00000001403573B0(pLocal3, pArg1->pB8);
     }
     else
@@ -4485,13 +4485,13 @@ void* sub_000000014035DBA0(Object_14035CE10* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &((Object_14035CE10_in5DBA0*)pArg1)->n1B0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)4);
-    if (sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->n08))
+    BC_ASSERT_NAMED(!sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)4);
+    if (sub_0000000140362B70(&((Object_14035CE10_in5DBA0*)pArg1)->m_messageQueue))
         sub_000000014035CE10((Object_14035CE10*)((Object_14035CE10_in5DBA0*)pArg1));
     void* pLocal2;
     if (((Object_14035CE10_in5DBA0*)pArg1)->n1B8)
     {
-        void* pLocal3 = &((Object_14035CE10_in5DBA0*)pArg1)->n08;
+        void* pLocal3 = &((Object_14035CE10_in5DBA0*)pArg1)->m_messageQueue;
         pLocal2 = sub_0000000140357420(pLocal3, ((Object_14035CE10_in5DBA0*)pArg1)->p1A8);
     }
     else

@@ -403,7 +403,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern unsigned char g_0000000149956D60;   // 0x0000000149956D60
 extern int g_0000000149D5E170;   // 0x0000000149D5E170
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
-extern char g_0000000149D2C138[];   // 0x0000000149D2C138
+extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern Object_1404A13E0 g_0000000149956C70[];   // 0x0000000149956C70
 // iblis: differs the same type under the one name it has in these files
@@ -637,9 +637,9 @@ void sub_000000014049FD50(Object_14049FD50* pArg1)
         int nLocal6 = UnitGetGameY((UNIT*)pLocal4);
         unsigned int nLocal7 = UnitGetGameX((UNIT*)pLocal4);
         void* pLocal8 = UnitGetRoom((UNIT*)pLocal4);
-        int nLocal9 = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A655B0)((D2DynamicPathStrc*)pLocal5, pLocal1, pLocal8, nLocal7, nLocal6);
+        int fRet = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A655B0)((D2DynamicPathStrc*)pLocal5, pLocal1, pLocal8, nLocal7, nLocal6);
 #line 3509 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-        BC_VERIFY_TEXT(nLocal9, "fRet");
+        BC_VERIFY(fRet);
         unsigned char nLocal10 = (unsigned char)((bool(*)(void*))PATH_GetDirection)(UnitGetPath((UNIT*)pLocal4));
         void* pLocal11 = UnitGetPath((UNIT*)pLocal1);
         PATH_SetDirection((D2DynamicPathStrc*)pLocal11, nLocal10);
@@ -1034,16 +1034,16 @@ void PLAYER_FreeClientPlayer(UNIT* pArg1)
 }
 
 // 0x00000001404A1230
-void sub_00000001404A1230(UNIT* pArg1)
+void sub_00000001404A1230(UNIT* playerUnit)
 {
-    if (sub_00000001406A5C40() || ((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n6C)
+    if (sub_00000001406A5C40() || ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState)
     {
         return;
     }
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    BC_ASSERT_TEXT((void*)pArg1 == UnitGetControl(UnitGetControlIndex()), "playerUnit == UnitGetControl()");
+    BC_ASSERT_TEXT((void*)playerUnit == UnitGetControl(UnitGetControlIndex()), "playerUnit == UnitGetControl()");
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    BC_ASSERT_TEXT(pArg1->dwAnimMode != 2 && pArg1->dwAnimMode != 3 && pArg1->dwAnimMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
+    BC_ASSERT_TEXT(playerUnit->dwAnimMode != 2 && playerUnit->dwAnimMode != 3 && playerUnit->dwAnimMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
     void* pLocal1 = sub_000000014051D4C0();
     int nLocal2 = UnitGetControlIndex();
     sub_0000000140520240((Object_1403A8960*)pLocal1, nLocal2);
@@ -1051,9 +1051,9 @@ void sub_00000001404A1230(UNIT* pArg1)
     tLocal3.n00 = sub_00000001403682C0();
     int nLocal4 = *(unsigned char*)((char*)&tLocal3 + 1) ? ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(3)) : ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(1));
     unsigned char nLocal5 = 0;
-    void* pLocal6 = UnitGetPath(pArg1);
-    alignas(2) unsigned short nLocal7 = (unsigned short)UnitGetGameY(pArg1);
-    alignas(2) unsigned short nLocal8 = (unsigned short)UnitGetGameX(pArg1);
+    void* pLocal6 = UnitGetPath(playerUnit);
+    alignas(2) unsigned short nLocal7 = (unsigned short)UnitGetGameY(playerUnit);
+    alignas(2) unsigned short nLocal8 = (unsigned short)UnitGetGameX(playerUnit);
     sub_00000001404822B0(*(unsigned char*)((char*)&nLocal4 + 0), nLocal8, nLocal7, pLocal6, nLocal5);
 }
 
@@ -3399,13 +3399,13 @@ void* sub_00000001404ABDB0(Object_1404ABDB0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->nA0);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_00000001404AC9A0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)18);
-    if (sub_00000001404AC9A0(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_00000001404AC9A0(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)18);
+    if (sub_00000001404AC9A0(&pArg1->m_messageQueue))
         sub_00000001404ABCF0(pArg1);
     void* pLocal2;
     if (pArg1->nA8)
     {
-        void* pLocal3 = &pArg1->n08;
+        void* pLocal3 = &pArg1->m_messageQueue;
         pLocal2 = sub_00000001404AAF90(pLocal3, pArg1->p98);
     }
     else
@@ -3439,10 +3439,10 @@ void sub_00000001404AC2A0(Object_1404ABF50* pArg1, int nArg2)
 void* sub_00000001404AC2C0(Object_1404ABDB0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_00000001404AC9A0(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)18);
-    if (sub_00000001404AC9A0(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_00000001404AC9A0(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)18);
+    if (sub_00000001404AC9A0(&pArg1->m_messageQueue))
         sub_00000001404ABCF0(pArg1);
-    void* pLocal1 = &pArg1->n08;
+    void* pLocal1 = &pArg1->m_messageQueue;
     Object_1404ABF50* pLocal2 = (Object_1404ABF50*)sub_00000001404AAF90(pLocal1, pArg1->p98);
     pArg1->nA8 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"

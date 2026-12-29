@@ -35,7 +35,7 @@ struct Object_143F74790_1
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x27F];
-    int n280;                               // 0x280
+    int numPaths;                               // 0x280
     char _unk0x284[0x4];
     unsigned char n288;                     // 0x288
     char _unk0x289[0x27F];
@@ -122,12 +122,12 @@ void sub_0000000143F74790(AutoMapPanel* pThis)
     int nLocal2 = 0;
     for (; nLocal2 < 4; ++nLocal2)
     {
-        Object_143F74790_1* pLocal3 = (Object_143F74790_1*)(&((Object_143F74790_1(&)[4])pThis->m_tilesDefaultFilename)[nLocal2]);
+        Object_143F74790_1* currIn = (Object_143F74790_1*)(&((Object_143F74790_1(&)[4])pThis->m_tilesDefaultFilename)[nLocal2]);
         Object_1403363A0* pLocal4 = (Object_1403363A0*)(&tLocal1.a00[nLocal2]);
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-        BC_ASSERT_TEXT(pLocal3->n280 > 0, "currIn.numPaths > 0");
+        BC_ASSERT_TEXT(currIn->numPaths > 0, "currIn.numPaths > 0");
         Object_143F74790_5 tLocal5;
-        sub_0000000143F76240(&tLocal5, &pLocal3->n00, (void*)(long long)pLocal3->n280);
+        sub_0000000143F76240(&tLocal5, &currIn->n00, (void*)(long long)currIn->numPaths);
         void* pLocal6 = &tLocal5;
         Object_143F74790_6* pLocal7 = (Object_143F74790_6*)sub_0000000143F768E0(pLocal6);
         void* pLocal8 = sub_0000000143F76900(pLocal6);
@@ -140,7 +140,7 @@ void sub_0000000143F74790(AutoMapPanel* pThis)
             sub_00000001403C38B0((Object_1403363A0*)pLocal10, pLocal9);
         }
         Object_143F74790_7 tLocal11;
-        sub_0000000143F76240(&tLocal11, &pLocal3->n288, (void*)(long long)pLocal3->n508);
+        sub_0000000143F76240(&tLocal11, &currIn->n288, (void*)(long long)currIn->n508);
         void* pLocal12 = &tLocal11;
         Object_143F74790_6* pLocal13 = (Object_143F74790_6*)sub_0000000143F768E0(pLocal12);
         void* pLocal14 = sub_0000000143F76900(pLocal12);

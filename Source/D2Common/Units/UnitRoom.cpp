@@ -163,24 +163,24 @@ void UNITROOM_RemoveUnitFromRoom(UNIT* hUnit)
 }
 
 // 0x0000000140A81A40
-void sub_0000000140A81A40(UNIT* pArg1)
+void sub_0000000140A81A40(UNIT* hUnit)
 {
 #line 312 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    BC_ASSERT_TEXT(pArg1, "hUnit");
-    UNIT* pLocal1 = pArg1;
+    BC_ASSERT(hUnit);
+    UNIT* ptUnit = hUnit;
 #line 315 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-    BC_ASSERT_TEXT(pLocal1, "ptUnit");
-    ROOM* pLocal2 = UnitGetRoom(pArg1);
+    BC_ASSERT(ptUnit);
+    ROOM* pLocal2 = UnitGetRoom(hUnit);
     if (!pLocal2)
     {
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-        BC_ASSERT_TEXT(!pLocal1->pChangeNextUnit, "!ptUnit->ptChangedNext");
+        BC_ASSERT_TEXT(!ptUnit->pChangeNextUnit, "!ptUnit->ptChangedNext");
         return;
     }
     UNIT** pLocal3 = (UNIT**)sub_000000014090E5C0(pLocal2, 0);
     UNIT* pLocal4 = *pLocal3;
     UNIT* pLocal5 = nullptr;
-    while (pLocal4 && pLocal4 != pLocal1)
+    while (pLocal4 && pLocal4 != ptUnit)
     {
         pLocal5 = pLocal4;
         pLocal4 = pLocal4->pChangeNextUnit;

@@ -53,9 +53,9 @@ extern char g_00000001489C24D8[];   // 0x00000001489C24D8
 void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
 {
     sub_00000001415F20C0(pThis);
-    if ((Object_140FC36C0*)pThis->p2B8)
+    if ((Object_140FC36C0*)pThis->m_profileNameTextBox)
     {
-        Object_140FC36C0* pLocal1 = (Object_140FC36C0*)pThis->p2B8;
+        Object_140FC36C0* pLocal1 = (Object_140FC36C0*)pThis->m_profileNameTextBox;
         Object_143F2D300_1 tLocal2;
         sub_0000000143F2F740(&tLocal2, (void*)sub_0000000140C555F0);
         sub_0000000140FC36C0(pLocal1, &tLocal2);
@@ -90,25 +90,25 @@ void sub_0000000143F39680(LootFilterNewProfileModal* pThis)
 {
     if (!
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
-        BC_VERIFY_TEXT(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
+        BC_VERIFY_TEXT(pThis->m_profileNameTextBox, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->m_profileNameTextBox)))
         return;
-    void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
+    void* pLocal1 = sub_00000001408F4AF0(pThis->m_profileNameTextBox);
     unsigned char nLocal2 = 0;
     if (
 #line 70 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
-        BC_VERIFY_TEXT((Object_14169F8A0*)pThis->p2B0, "m_profileDropdownWidget") && sub_000000014169F8A0((Object_14169F8A0*)pThis->p2B0))
+        BC_VERIFY_TEXT((Object_14169F8A0*)pThis->m_profileDropdownWidget, "m_profileDropdownWidget") && sub_000000014169F8A0((Object_14169F8A0*)pThis->m_profileDropdownWidget))
     {
-        Object_14169F8A0* pLocal3 = (Object_14169F8A0*)pThis->p2B0;
+        Object_14169F8A0* pLocal3 = (Object_14169F8A0*)pThis->m_profileDropdownWidget;
         Buffer tLocal4;
         sub_000000014169F850((Object_14169F850*)pLocal3, &tLocal4);
         Buffer* pLocal5 = &tLocal4;
-        void* pLocal6 = pThis->p2A8;
+        void* pLocal6 = pThis->m_viewModel;
         nLocal2 = sub_0000000143FABA30((void**)pLocal6, pLocal1, pLocal5);
         ((void(*)(Buffer&))FreeBuffer)(tLocal4);
     }
     else
     {
-        void* pLocal7 = pThis->p2A8;
+        void* pLocal7 = pThis->m_viewModel;
         nLocal2 = sub_0000000143FAB800(pLocal7, pLocal1);
     }
     if (nLocal2 && 
@@ -123,11 +123,11 @@ void sub_0000000143F39680(LootFilterNewProfileModal* pThis)
 // 0x0000000143F39890
 void sub_0000000143F39890(LootFilterNewProfileModal* pThis)
 {
-    void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
+    void* pLocal1 = sub_00000001408F4AF0(pThis->m_profileNameTextBox);
     Object_143F39890_1 tLocal2;
     sub_0000000140641A30(&tLocal2, pLocal1);
     void* pLocal3;
-    if (!sub_00000001406B9A50(&tLocal2) && (pLocal3 = pThis->p2A8, sub_0000000143FAB160(pLocal3, pLocal1)))
+    if (!sub_00000001406B9A50(&tLocal2) && (pLocal3 = pThis->m_viewModel, sub_0000000143FAB160(pLocal3, pLocal1)))
     {
         Buffer tLocal4;
         sub_0000000140339830(&tLocal4);
@@ -154,8 +154,8 @@ void* sub_0000000143F39DD0(LootFilterNewProfileModal* pThis, void* pArg2, void* 
 {
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C24D8;
-    pThis->p2B0 = nullptr;
-    pThis->p2B8 = nullptr;
+    pThis->m_profileDropdownWidget = nullptr;
+    pThis->m_profileNameTextBox = nullptr;
     pThis->p2C0 = nullptr;
     return (Object_143F39DD0*)pThis;
 }

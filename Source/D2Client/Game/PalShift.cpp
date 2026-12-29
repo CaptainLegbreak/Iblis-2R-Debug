@@ -330,35 +330,35 @@ void sub_0000000140498850(unsigned char nArg1)
 }
 
 // 0x00000001404989E0
-void sub_00000001404989E0(unsigned char nArg1, int nArg2)
+void sub_00000001404989E0(unsigned char nArg1, int nClass)
 {
-    void* pLocal1 = ((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nArg2));
+    void* pLocal1 = ((void*)DATATBLS_GetMonStatsTxtRecord(nArg1, nClass));
     if (!pLocal1)
     {
         return;
     }
-    if (sub_00000001404991F0(nArg2))
+    if (sub_00000001404991F0(nClass))
     {
         return;
     }
 #line 281 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\PalShift.cpp"
-    BC_ASSERT_HAND(nArg2 >= 0 && nArg2 < DataTablesGetMonsterCount(nArg1), (&c0 = *(const char*)(&nArg2), &c1 = *(Reported* const*)(&pLocal1)), "nClass >= 0 && nClass < DataTablesGetMonsterCount(ver)", "\"Invalid class even though we got a monstats?\"", sub_0000000140499BB0, "Invalid class even though we got a monstats?", &c0, &c1->n00, &c1->n02);
+    BC_ASSERT_HAND(nClass >= 0 && nClass < DataTablesGetMonsterCount(nArg1), (&c0 = *(const char*)(&nClass), &c1 = *(Reported* const*)(&pLocal1)), "nClass >= 0 && nClass < DataTablesGetMonsterCount(ver)", "\"Invalid class even though we got a monstats?\"", sub_0000000140499BB0, "Invalid class even though we got a monstats?", &c0, &c1->n00, &c1->n02);
     void* pLocal2;
     sub_0000000140339D20(&pLocal2, g_0000000149D5BAB0);
-    if (((Object_1404989E0*)g_0000000149D5BAB8)[nArg2].n00)
+    if (((Object_1404989E0*)g_0000000149D5BAB8)[nClass].n00)
     {
         sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
         return;
     }
-    ((Object_1404989E0*)g_0000000149D5BAB8)[nArg2].n00 = 1;
+    ((Object_1404989E0*)g_0000000149D5BAB8)[nClass].n00 = 1;
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
     Object_1404989E0_1 tLocal3;
-    sub_00000001404993C0(nArg1, nArg2, &tLocal3, 256);
+    sub_00000001404993C0(nArg1, nClass, &tLocal3, 256);
     Object_1404989E0_2 tLocal4;
     sub_00000001403558F0((Object_1403558F0*)(&tLocal4), &tLocal3);
     void* pLocal6;
     Object_1404989E0_3 tLocal5;
-    sub_0000000140499AA0(&tLocal5, sub_000000014049A1D0((Object_14049A1D0*)(&pLocal6), &nArg1, &nArg2));
+    sub_0000000140499AA0(&tLocal5, sub_000000014049A1D0((Object_14049A1D0*)(&pLocal6), &nArg1, &nClass));
     tLocal4.nB8 = 255;
     void* pLocal7 = sub_00000001419855E0();
     Object_1404989E0_4 tLocal8;
@@ -641,12 +641,12 @@ void sub_000000014049A650(Object_14049A650_1* pArg1, void* pArg2, int nArg3)
 }
 
 // 0x000000014049A890
-void* sub_000000014049A890(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4)
+void* sub_000000014049A890(void* pArg1, void* pArg2, unsigned long long align, unsigned char nArg4)
 {
 #line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    BC_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
+    BC_ASSERT_TEXT(align <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
     void* pLocal1;
-    if (nArg4 && pArg2 <= (void*)72 && nArg3 <= 8)
+    if (nArg4 && pArg2 <= (void*)72 && align <= 8)
     {
         pLocal1 = pArg1;
     }

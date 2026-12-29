@@ -482,29 +482,29 @@ void MONSTERMODE_EventClearTargetOverride(void* pArg1, void* pArg2, int nArg3, i
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140C16DB0
-void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int nArg2, Object_140C16DB0* ptModeInit)
+void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int eMode, Object_140C16DB0* ptModeInit)
 {
 #line 2203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    BC_ASSERT_TEXT(nArg2 < 16, "eMode < NUM_MONSTERMODES");
+    BC_ASSERT_TEXT(eMode < 16, "eMode < NUM_MONSTERMODES");
 #line 2204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(ptModeInit);
 #line 2205 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(hMonster);
     UNITS_SetUsedSkill(hMonster, 0, -1);
     memset(ptModeInit, 0, 48);
-    ptModeInit->n00 = nArg2;
+    ptModeInit->n00 = eMode;
     ptModeInit->p08 = hMonster;
     int nLocal1 = (short)UnitGetClassEx(hMonster, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 0x8A9);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hMonster);
     void* pLocal3 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
-    int nLocal4 = 100;
-    if (MONSTERMODE_IsModeEventEnabled(hMonster, nArg2))
+    int ePathType = 100;
+    if (MONSTERMODE_IsModeEventEnabled(hMonster, eMode))
     {
-        nLocal4 = 101;
+        ePathType = 101;
     }
 #line 2225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    BC_ASSERT_TEXT((nLocal4 == 100 || nLocal4 == 101), "ePathType == PATH_TYPE_NONE || ePathType == PATH_TYPE_BEST");
-    ptModeInit->n21 = *(unsigned char*)((char*)&nLocal4 + 0);
+    BC_ASSERT_TEXT((ePathType == 100 || ePathType == 101), "ePathType == PATH_TYPE_NONE || ePathType == PATH_TYPE_BEST");
+    ptModeInit->n21 = *(unsigned char*)((char*)&ePathType + 0);
     ptModeInit->n29 = 0;
 }
 
@@ -651,7 +651,7 @@ void sub_0000000140C17510(void* pArg1, Object_140C17510* pArg2, Object_140C17510
 }
 
 // 0x0000000140C17570
-void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int eEvent, int nArg4, int nArg5, int nArg6)
 {
     if (g_0000000149EA96A4)
     {
@@ -660,12 +660,12 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, 
 #line 2353 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT_TEXT(UnitGetType((UNIT*)pArg2) == 1, "UnitGetType(hMonster) == UNIT_MONSTER");
 #line 2354 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 < 15, "eEvent >= 0 && eEvent < snEventFunctions");
-    if (nArg3 < 0 || nArg3 >= 15)
+    BC_ASSERT_TEXT(eEvent >= 0 && eEvent < 15, "eEvent >= 0 && eEvent < snEventFunctions");
+    if (eEvent < 0 || eEvent >= 15)
     {
         return;
     }
-    switch (nArg3)
+    switch (eEvent)
     {
     case 3:
     case 4:
@@ -680,7 +680,7 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, 
             return;
         }
     }
-    if (nArg3 == 2)
+    if (eEvent == 2)
     {
         unsigned char nLocal1 = 0;
         int nLocal2 = sub_0000000140CC05C0(pArg1, pArg2);
@@ -695,17 +695,17 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, 
         if (nLocal1)
         {
             int nLocal3 = 25;
-            EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pArg2), nArg3, pArg1->nFrame + 25, 0, 0, 0);
+            EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pArg2), eEvent, pArg1->nFrame + 25, 0, 0, 0);
             return;
         }
     }
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
-    BC_ASSERT_TEXT(((long long*)g_0000000145D1BBC0)[nArg3], "scpfnProcessFunctions[eEvent]");
-    if (!((long long*)g_0000000145D1BBC0)[nArg3])
+    BC_ASSERT_TEXT(((long long*)g_0000000145D1BBC0)[eEvent], "scpfnProcessFunctions[eEvent]");
+    if (!((long long*)g_0000000145D1BBC0)[eEvent])
     {
         return;
     }
-    ((void (*)(void*, void*, int, int, int))((void*)((long long*)g_0000000145D1BBC0)[nArg3]))(pArg1, pArg2, nArg4, nArg5, nArg6);
+    ((void (*)(void*, void*, int, int, int))((void*)((long long*)g_0000000145D1BBC0)[eEvent]))(pArg1, pArg2, nArg4, nArg5, nArg6);
 }
 
 // 0x0000000140C17800

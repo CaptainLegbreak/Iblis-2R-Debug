@@ -275,7 +275,7 @@ struct Object_140B8C720_1
     int n0C;                                // 0x0C
     char _unk0x10[0x4];
     int n14;                                // 0x14
-    int n18;                                // 0x18
+    int fMustHave;                                // 0x18
 };
 struct Object_140B8C940_1
 {
@@ -318,7 +318,7 @@ struct Special{int level,tall,wide,arg,unused10,count,required;};
 extern Object_140B8B750_1 g_0000000145D00938[];   // 0x0000000145D00938
 extern char g_0000000145D00980[];   // 0x0000000145D00980
 extern Object_140B8C420_1 g_0000000145D00AD0[];   // 0x0000000145D00AD0
-extern Object_140B8C720_1 g_0000000145D00BC0[];   // 0x0000000145D00BC0
+extern Object_140B8C720_1 scppnPresetChart[];   // 0x0000000145D00BC0
 
 
 static void sub_0000000140B8B5A0(Object_140B8B5A0* pArg1, int nArg2);
@@ -692,17 +692,17 @@ static void SpecialPresets(unsigned char nArg1, DRLG_LEVEL* pArg2)
     int nLocal1 = pArg2->tCoords.nSizeTileX < pArg2->tCoords.nSizeTileY ? 1 : 0;
     for (int nLocal2 = 0; nLocal2 < 15; ++nLocal2)
     {
-        if (pArg2->eLevelId == g_0000000145D00BC0[nLocal2].n00)
+        if (pArg2->eLevelId == scppnPresetChart[nLocal2].n00)
         {
-            int nLocal3 = nLocal1 != 0 ? g_0000000145D00BC0[nLocal2].n04 : g_0000000145D00BC0[nLocal2].n08;
-            int nLocal4 = g_0000000145D00BC0[nLocal2].n0C;
+            int nLocal3 = nLocal1 != 0 ? scppnPresetChart[nLocal2].n04 : scppnPresetChart[nLocal2].n08;
+            int nLocal4 = scppnPresetChart[nLocal2].n0C;
             int nLocal5 = 0;
-            for (int nLocal6 = 0; nLocal6 < g_0000000145D00BC0[nLocal2].n14; ++nLocal6)
+            for (int nLocal6 = 0; nLocal6 < scppnPresetChart[nLocal2].n14; ++nLocal6)
             {
                 nLocal5 = DRLGOUTDOORS_SpawnOutdoorLevelPreset(nArg1, pArg2, nLocal3, nLocal4, 0, 15);
             }
 #line 839 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-            BC_ASSERT_TEXT(nLocal5 != 0 || g_0000000145D00BC0[nLocal2].n18 == 0, "fAdded || !scppnPresetChart[i].fMustHave");
+            BC_ASSERT_TEXT(nLocal5 != 0 || scppnPresetChart[nLocal2].fMustHave == 0, "fAdded || !scppnPresetChart[i].fMustHave");
         }
     }
 }
@@ -732,34 +732,34 @@ static void sub_0000000140B8C940(unsigned char nArg1, DRLG_LEVEL* pArg2)
     BC_ASSERT(ptLevelData);
     int nLocal2 = 90;
     int nLocal3 = 0;
-    int nLocal4 = 0;
-    for (; nLocal3 < nLocal2 && nLocal4 < 3; ++nLocal3)
+    int nPrisons = 0;
+    for (; nLocal3 < nLocal2 && nPrisons < 3; ++nLocal3)
     {
         int nLocal5 = sub_0000000140491090((D2SeedStrc*)(&pArg2->tSeed), ptLevelData->nB0 / 2) << 1;
         int nLocal6 = sub_0000000140491090((D2SeedStrc*)(&pArg2->tSeed), ptLevelData->nB4 / 2) << 1;
         if (DRLGOUTSIEGE_PlacePrisonAtCell(nArg1, pArg2, nLocal5, nLocal6))
         {
-            ++nLocal4;
+            ++nPrisons;
         }
     }
     int nLocal7 = sub_0000000140491090((D2SeedStrc*)(&pArg2->tSeed), ptLevelData->nB0 / 2) << 1;
     int nLocal8 = sub_0000000140491090((D2SeedStrc*)(&pArg2->tSeed), ptLevelData->nB4 / 2) << 1;
     int nLocal9 = 0;
-    for (; nLocal9 < ptLevelData->nB4 && nLocal4 < 3; ++nLocal9)
+    for (; nLocal9 < ptLevelData->nB4 && nPrisons < 3; ++nLocal9)
     {
         int nLocal10 = 0;
-        for (; nLocal10 < ptLevelData->nB0 && nLocal4 < 3; ++nLocal10)
+        for (; nLocal10 < ptLevelData->nB0 && nPrisons < 3; ++nLocal10)
         {
             int nLocal11 = (nLocal7 + nLocal10) % ptLevelData->nB0;
             int nLocal12 = (nLocal8 + nLocal9) % ptLevelData->nB4;
             if (DRLGOUTSIEGE_PlacePrisonAtCell(nArg1, pArg2, nLocal11, nLocal12))
             {
-                ++nLocal4;
+                ++nPrisons;
             }
         }
     }
 #line 907 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutSiege.cpp"
-    BC_VERIFY_TEXT(nLocal4 >= 3, "nPrisons >= PRISONS_PER_LEVEL", "Could not place enough prisons for quest 2. Please include seed in bug report.");
+    BC_VERIFY_TEXT(nPrisons >= 3, "nPrisons >= PRISONS_PER_LEVEL", "Could not place enough prisons for quest 2. Please include seed in bug report.");
 }
 
 // 0x0000000140B8CBB0

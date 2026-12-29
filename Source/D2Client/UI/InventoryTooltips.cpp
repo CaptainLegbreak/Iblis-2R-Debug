@@ -795,11 +795,11 @@ void* sub_00000001408AF790(void* pArg1, void* wearer, void* requirementsUnit, vo
         }
         if (ITEMSGetType(selectedItem) == 19)
         {
-            int nLocal18 = sub_00000001409F8A90((UNIT*)selectedItem);
+            int beltType = sub_00000001409F8A90((UNIT*)selectedItem);
 #line 1699 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-            if (BC_VERIFY_WITH(nLocal18 >= 0 && nLocal18 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal18))
+            if (BC_VERIFY_WITH(beltType >= 0 && beltType < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &beltType))
             {
-                int nLocal19 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, nLocal18) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, 2);
+                int nLocal19 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, beltType) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, 2);
                 if (nLocal19)
                 {
                     sub_00000001404C72F0(*(char(*)[0x400])&tLocal20, (char const*)StrGetStringByKey(blz::string_view("BeltStorageModifierInfo")), nLocal19);
@@ -1056,11 +1056,11 @@ void* sub_00000001408B0910(void* pArg1, void* selectedItem, int nArg3, unsigned 
         }
         if (ITEMSGetType(selectedItem) == 19)
         {
-            int nLocal16 = sub_00000001409F8A90((UNIT*)selectedItem);
+            int beltType = sub_00000001409F8A90((UNIT*)selectedItem);
 #line 1992 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-            if (BC_VERIFY_WITH(nLocal16 >= 0 && nLocal16 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal16))
+            if (BC_VERIFY_WITH(beltType >= 0 && beltType < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &beltType))
             {
-                int nLocal17 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, nLocal16) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, 2);
+                int nLocal17 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, beltType) - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal3, 2);
                 if (nLocal17)
                 {
                     sub_00000001404C72F0(*(char(*)[0x400])&tLocal18, (char const*)StrGetStringByKey(blz::string_view("BeltStorageModifierInfo")), nLocal17);
@@ -2238,11 +2238,11 @@ void* sub_00000001408B5030(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
         sub_00000001408B2010((UNIT*)pArg3, aLocal9, pLocal28);
         if (ITEMSGetType(pArg3) == 19)
         {
-            int nLocal35 = sub_00000001409F8A90((UNIT*)pArg3);
+            int beltType = sub_00000001409F8A90((UNIT*)pArg3);
 #line 1366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\InventoryTooltips.cpp"
-            if (BC_VERIFY_WITH(nLocal35 >= 0 && nLocal35 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal35))
+            if (BC_VERIFY_WITH(beltType >= 0 && beltType < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &beltType))
             {
-                int nLocal36 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal27, nLocal35);
+                int nLocal36 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal27, beltType);
                 int nLocal37 = nLocal36 - ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal27, 2);
                 if (nLocal37)
                 {

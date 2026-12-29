@@ -85,12 +85,12 @@ struct Object_140B7DBD0
     char _unk0x10[0x20];
     int n30;                            // 0x30
     int n34;                            // 0x34
-    Object_140B7DBD0_1* p38;            // 0x38
+    Object_140B7DBD0_1* ptPath;            // 0x38
 };
 struct Object_140B7DBD0_1
 {
     char _unk0x00[0x40];
-    void* p40;                          // 0x40
+    void* hUnit;                          // 0x40
 };
 struct Object_140B7DBD0_2
 {
@@ -172,7 +172,7 @@ struct Object_140B7E280_7
 struct Object_140B7E280
 {
     int n00;                            // 0x00
-    int n04;                            // 0x04
+    int nLoopLen;                            // 0x04
     int n08;                            // 0x08
     unsigned short n0C;                 // 0x0C
     unsigned short n0E;                 // 0x0E
@@ -491,11 +491,11 @@ static int sub_0000000140B7DB70(unsigned int nArg1, unsigned int nArg2)
 static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pArg2)
 {
     void* pLocal1 = pArg1->p08;
-    Object_140B7DBD0_3* pLocal2 = (Object_140B7DBD0_3*)pArg1->p38;
+    Object_140B7DBD0_3* pLocal2 = (Object_140B7DBD0_3*)pArg1->ptPath;
     int nLocal3 = pArg1->n30;
     int nLocal4 = pArg1->n34;
 #line 278 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
-    BC_ASSERT_TEXT((!UnitGetType((UNIT*)pArg1->p38->p40) || UnitGetType((UNIT*)pArg1->p38->p40) == 1), "(UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER)");
+    BC_ASSERT_TEXT((!UnitGetType((UNIT*)pArg1->ptPath->hUnit) || UnitGetType((UNIT*)pArg1->ptPath->hUnit) == 1), "(UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER)");
     pArg2->n10 = 0;
     int nLocal5 = 2;
     unsigned char aLocal11[] = { 0, 0 };
@@ -572,7 +572,7 @@ static void sub_0000000140B7E180(Object_140B7E180_5* pArg1, Object_140B7E180_1* 
 }
 
 // 0x0000000140B7E280
-int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* pArg3, Object_140B7E280_2* pArg4, Object_140B7E280_3* pArg5, int nArg6, int nArg7)
+int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* pArg3, Object_140B7E280_2* pArg4, Object_140B7E280_3* pArg5, int nMaxLength, int nArg7)
 {
     Object_140B7E280_1 tLocal2;
     tLocal2.n360 = 0;
@@ -601,7 +601,7 @@ int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* p
     tLocal2.n2C = 0;
     __stosb((unsigned char*)((char*)&tLocal2 + 48), 0, 804);
     __stosb((unsigned char*)(&tLocal2.n354), 0, 4);
-    Object_140B7E280* pLocal1 = (Object_140B7E280*)(&tLocal2.n360);
+    Object_140B7E280* ptCurrPath = (Object_140B7E280*)(&tLocal2.n360);
     Object_140B7E280_8* pLocal3 = (Object_140B7E280_8*)(&tLocal2);
     int nLocal4 = sub_0000000140B7DB70(nArg2, ((int*)pArg3)[pArg4->n00]);
     tLocal2.n360 = nLocal4 + 1;
@@ -610,87 +610,87 @@ int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* p
     *(int*)((char*)&tLocal2 + 872) = *(int*)((char*)&tLocal2 + 8);
     do
     {
-        if (!pLocal1->n2C)
+        if (!ptCurrPath->n2C)
         {
-            if (sub_0000000140B7DBD0((Object_140B7DBD0*)pArg1, (Object_140B7DBD0_2*)pLocal1))
+            if (sub_0000000140B7DBD0((Object_140B7DBD0*)pArg1, (Object_140B7DBD0_2*)ptCurrPath))
             {
-                if (pLocal1->n04 > 0)
+                if (ptCurrPath->nLoopLen > 0)
                 {
                     int nLocal5 = -1;
                     switch (nArg7)
                     {
                     case 0:
                     {
-                        nLocal5 = *(unsigned short*)((char*)&nArg2 + 2) - pLocal1->n0E;
+                        nLocal5 = *(unsigned short*)((char*)&nArg2 + 2) - ptCurrPath->n0E;
                         break;
                     }
                     case 1:
                     {
-                        nLocal5 = pLocal1->n0C - *(unsigned short*)&nArg2;
+                        nLocal5 = ptCurrPath->n0C - *(unsigned short*)&nArg2;
                         break;
                     }
                     case 2:
                     {
-                        nLocal5 = pLocal1->n0E - *(unsigned short*)((char*)&nArg2 + 2);
+                        nLocal5 = ptCurrPath->n0E - *(unsigned short*)((char*)&nArg2 + 2);
                         break;
                     }
                     case 3:
                     {
-                        nLocal5 = *(unsigned short*)&nArg2 - pLocal1->n0C;
+                        nLocal5 = *(unsigned short*)&nArg2 - ptCurrPath->n0C;
                     }
                     }
                     if (nLocal5 > 0)
                     {
                         nLocal5 = nLocal5 + pArg4->n00 - 1;
-                        if (nLocal5 < pArg5->n00 && pLocal1->n0C == pArg3->a00[nLocal5].n00 && pLocal1->n0E == pArg3->a00[nLocal5].n02)
+                        if (nLocal5 < pArg5->n00 && ptCurrPath->n0C == pArg3->a00[nLocal5].n00 && ptCurrPath->n0E == pArg3->a00[nLocal5].n02)
                         {
 #line 506 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
-                            BC_ASSERT_TEXT(pLocal1->n04 < nArg6, "ptCurrPath->nLoopLen < nMaxLength");
-                            *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + (long long)pLocal1->n04 * 4 + 48) = *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + 12);
-                            ++pLocal1->n04;
-                            pLocal1->a30[pLocal1->n04].n00 = 0;
-                            sub_0000000140B7E180((Object_140B7E180_5*)pArg3, (Object_140B7E180_1*)pArg4, (Object_140B7E180_7*)pArg5, nArg6, (Object_140B7E180*)pLocal1, nLocal5);
-                            return pLocal1->n04;
+                            BC_ASSERT(ptCurrPath->nLoopLen < nMaxLength);
+                            *(Object_140B7E280_6*)&*(int*)((char*)ptCurrPath + (long long)ptCurrPath->nLoopLen * 4 + 48) = *(Object_140B7E280_6*)&*(int*)((char*)ptCurrPath + 12);
+                            ++ptCurrPath->nLoopLen;
+                            ptCurrPath->a30[ptCurrPath->nLoopLen].n00 = 0;
+                            sub_0000000140B7E180((Object_140B7E180_5*)pArg3, (Object_140B7E180_1*)pArg4, (Object_140B7E180_7*)pArg5, nMaxLength, (Object_140B7E180*)ptCurrPath, nLocal5);
+                            return ptCurrPath->nLoopLen;
                         }
                     }
                 }
                 if (pLocal3->n04 > 1)
                 {
-                    if (pLocal1->n28)
+                    if (ptCurrPath->n28)
                     {
-                        if (pLocal1->n0C == pLocal3->a30[pLocal1->n28 - 2].n00 && pLocal1->n0E == pLocal3->a30[pLocal1->n28 - 2].n02)
+                        if (ptCurrPath->n0C == pLocal3->a30[ptCurrPath->n28 - 2].n00 && ptCurrPath->n0E == pLocal3->a30[ptCurrPath->n28 - 2].n02)
                         {
                             pArg3->a00[pArg4->n00].n00 = 0;
                             pArg5->n00 = pArg4->n00;
                             return 0;
                         }
-                        pLocal1->n28 = 0;
+                        ptCurrPath->n28 = 0;
                     }
-                    if (pLocal1->n0C == pLocal3->n08 && pLocal1->n0E == pLocal3->n0A)
+                    if (ptCurrPath->n0C == pLocal3->n08 && ptCurrPath->n0E == pLocal3->n0A)
                     {
-                        pLocal1->n28 = pLocal3->n04;
+                        ptCurrPath->n28 = pLocal3->n04;
                     }
                 }
-                *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + (long long)pLocal1->n04 * 4 + 48) = *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + 12);
-                ++pLocal1->n04;
-                *(Object_140B7E280_6*)&pLocal1->n08 = *(Object_140B7E280_6*)&*(int*)((char*)pLocal1 + 12);
-                pLocal1->n00 = ((int*)pLocal1->p18)[pLocal1->n00];
-                if (pLocal1->n04 >= nArg6 - pArg5->n00 - 1)
+                *(Object_140B7E280_6*)&*(int*)((char*)ptCurrPath + (long long)ptCurrPath->nLoopLen * 4 + 48) = *(Object_140B7E280_6*)&*(int*)((char*)ptCurrPath + 12);
+                ++ptCurrPath->nLoopLen;
+                *(Object_140B7E280_6*)&ptCurrPath->n08 = *(Object_140B7E280_6*)&*(int*)((char*)ptCurrPath + 12);
+                ptCurrPath->n00 = ((int*)ptCurrPath->p18)[ptCurrPath->n00];
+                if (ptCurrPath->nLoopLen >= nMaxLength - pArg5->n00 - 1)
                 {
-                    pLocal1->n2C = 1;
+                    ptCurrPath->n2C = 1;
                 }
             }
             else
             {
-                pLocal1->n2C = 1;
+                ptCurrPath->n2C = 1;
             }
         }
-        if (!pLocal1->n28)
+        if (!ptCurrPath->n28)
         {
-            sub_0000000140B7E130(&pLocal1, &pLocal3);
+            sub_0000000140B7E130(&ptCurrPath, &pLocal3);
         }
     } while (!tLocal2.n38C && !tLocal2.n2C);
-    if (nArg6 > 80)
+    if (nMaxLength > 80)
     {
         pArg3->a00[pArg4->n00].n00 = 0;
         pArg5->n00 = pArg4->n00;
@@ -729,7 +729,7 @@ int sub_0000000140B7E280(D2PathInfoStrc* pArg1, int nArg2, Object_140B7E280_4* p
     }
     pArg5->n00 = pArg4->n00;
     pArg3->a00[pArg4->n00].n00 = 0;
-    return pLocal1->n04;
+    return ptCurrPath->nLoopLen;
 }
 
 // 0x0000000140B7EA10

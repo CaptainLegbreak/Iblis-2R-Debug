@@ -225,20 +225,20 @@ void* sub_00000001409D1B70(void* hUnit)
 }
 
 // 0x00000001409D1BD0
-void SKILLS_GetPassiveState(void* pArg1, int nArg2, int nArg3)
+void SKILLS_GetPassiveState(void* pArg1, int nShift, int nArg3)
 {
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\States.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
-    if (nArg2 < 0 || nArg2 >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
+    BC_ASSERT_TEXT(nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
+    if (nShift < 0 || nShift >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
     {
         return;
     }
-    sub_0000000140913940(pArg1, nArg2, nArg3);
+    sub_0000000140913940(pArg1, nShift, nArg3);
     sub_0000000140A81DE0((UNIT*)pArg1);
 }
 
 // 0x00000001409D1C80
-int sub_00000001409D1C80(UNIT* pArg1, int nArg2)
+int sub_00000001409D1C80(UNIT* pArg1, int nShift)
 {
     switch (UnitGetType(pArg1))
     {
@@ -250,16 +250,16 @@ int sub_00000001409D1C80(UNIT* pArg1, int nArg2)
         return 0;
     }
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\States.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
-    if (nArg2 < 0 || nArg2 >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
+    BC_ASSERT_TEXT(nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
+    if (nShift < 0 || nShift >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
     {
         return 0;
     }
-    return StatsGetState((UNIT*)((Unit*)pArg1), nArg2);
+    return StatsGetState((UNIT*)((Unit*)pArg1), nShift);
 }
 
 // 0x00000001409D1D40
-void sub_00000001409D1D40(void* pArg1, int nArg2, int nArg3)
+void sub_00000001409D1D40(void* pArg1, int nShift, int nArg3)
 {
     int nLocal1 = UnitGetType((UNIT*)pArg1);
     if (nLocal1 && nLocal1 != 1)
@@ -274,33 +274,33 @@ void sub_00000001409D1D40(void* pArg1, int nArg2, int nArg3)
         return;
     }
 #line 76 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\States.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
-    if (nArg2 < 0 || nArg2 >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
+    BC_ASSERT_TEXT(nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
+    if (nShift < 0 || nShift >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
     {
         return;
     }
     if (nArg3)
     {
-        ((int*)pLocal2)[nArg2 >> 5] |= ((int*)gdwBitMasks)[nArg2 & 31];
+        ((int*)pLocal2)[nShift >> 5] |= ((int*)gdwBitMasks)[nShift & 31];
     }
     else
     {
-        ((int*)pLocal2)[nArg2 >> 5] &= ((int*)g_00000001460164C0)[nArg2 & 31];
+        ((int*)pLocal2)[nShift >> 5] &= ((int*)g_00000001460164C0)[nShift & 31];
     }
     sub_0000000140A81DE0((UNIT*)pArg1);
 }
 
 // 0x00000001409D1EC0
-int StatsTestStateChanged(UNIT* pArg1, int nArg2)
+int StatsTestStateChanged(UNIT* pArg1, int nShift)
 {
 #line 97 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\States.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
-    if (nArg2 < 0 || nArg2 >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
+    BC_ASSERT_TEXT(nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
+    if (nShift < 0 || nShift >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
         return 0;
     int* pLocal1 = (int*)sub_0000000140913EA0(pArg1);
     if (!pLocal1)
         return 0;
-    return pLocal1[nArg2 >> 5] & gdwBitMasks[nArg2 & 0x1F];
+    return pLocal1[nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 
 // 0x00000001409D1F90
@@ -560,22 +560,22 @@ int sub_00000001409D2CF0(unsigned char ver, int nShift)
 }
 
 // 0x00000001409D2DB0
-int sub_00000001409D2DB0(void* pArg1, int nArg2)
+int sub_00000001409D2DB0(void* pArg1, int nShift)
 {
 #line 481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\States.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
-    if (nArg2 < 0 || nArg2 >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
+    BC_ASSERT_TEXT(nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)), "nShift >= 0 && nShift < DataTablesGetNumStates(UnitGetGameVersion(hUnit))");
+    if (nShift < 0 || nShift >= DataTablesGetNumStates(UnitGetGameVersion((UNIT const*)pArg1)))
     {
         return 0;
     }
     Object_1409D2DB0* pLocal1 = (Object_1409D2DB0*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
     if (UnitGetType((UNIT*)pArg1) == 1)
     {
-        return ((int*)((void*)pLocal1->a2C8[15]))[nArg2 >> 5] & ((int*)gdwBitMasks)[nArg2 & 31];
+        return ((int*)((void*)pLocal1->a2C8[15]))[nShift >> 5] & ((int*)gdwBitMasks)[nShift & 31];
     }
     else
     {
-        return ((int*)((void*)pLocal1->a2C8[14]))[nArg2 >> 5] & ((int*)gdwBitMasks)[nArg2 & 31];
+        return ((int*)((void*)pLocal1->a2C8[14]))[nShift >> 5] & ((int*)gdwBitMasks)[nShift & 31];
     }
 }
 

@@ -352,7 +352,7 @@ struct Object_140356B90
 };
 struct Object_1403DC950
 {
-    unsigned int n00;                       // 0x00
+    unsigned int size;                       // 0x00
 };
 struct Object_140526240_3
 {
@@ -378,7 +378,7 @@ struct Object_14051EFF0_1
     char _unk0x03[0x11];
     unsigned char n14;                      // 0x14
     int n18;                                // 0x18
-    int n1C;                                // 0x1C
+    int controllerActiveSkillButton;                                // 0x1C
     char _unk0x20[0x4];
     int n24;                                // 0x24
     int n28;                                // 0x28
@@ -399,7 +399,7 @@ struct Object_14051EFF0_1
 struct Object_1405235F0_1
 {
     char _unk0x00[0x1C];
-    int n1C;                                // 0x1C
+    int controllerActiveSkillButton;                                // 0x1C
     unsigned char n20;                      // 0x20
     int n24;                                // 0x24
     char _unk0x28[0x20];
@@ -1777,7 +1777,7 @@ extern "C" float cosf(float);
 void sub_000000014051D540(Object_14040F760* pArg1)
 {
 #line 55 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_TEXT(!pArg1->n1948, "!m_initialized", "Controller manager is being initialized more than once.");
+    BC_ASSERT_TEXT(!pArg1->m_initialized, "!m_initialized", "Controller manager is being initialized more than once.");
     Object_140530E30 tLocal1;
     tLocal1.n00 = 0;
     tLocal1.n01 = 0;
@@ -1837,14 +1837,14 @@ void sub_000000014051D540(Object_14040F760* pArg1)
     sub_0000000140528E40(&tLocal1.nC0, sub_000000014052DB20(pLocal10, &pLocal13, &pLocal12, g_0000000145C2158F));
     pArg1->p39C10 = sub_0000000140533BC0(pLocal9, &tLocal1.nC0);
     sub_0000000140505160(&tLocal1.nC0);
-    pArg1->n1948 = 1;
+    pArg1->m_initialized = 1;
 }
 
 // 0x000000014051D8E0
 void sub_000000014051D8E0(Object_14040F760* pArg1)
 {
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_TEXT(pArg1->n1948, "m_initialized", "Controller manager is not initialized.");
+    BC_ASSERT_TEXT(pArg1->m_initialized, "m_initialized", "Controller manager is not initialized.");
     if (pArg1->p39C10)
     {
         void* pLocal1 = sub_0000000140507350(sub_0000000140A2E750());
@@ -1908,7 +1908,7 @@ void sub_000000014051D8E0(Object_14040F760* pArg1)
         sub_0000000140531230(&pLocal19->n1D8, &tLocal21);
         ReleaseBuffer(*(Buffer*)(&tLocal21));
     }
-    pArg1->n1948 = 0;
+    pArg1->m_initialized = 0;
     sub_0000000140530AA0(&tLocal4);
 }
 
@@ -2224,7 +2224,7 @@ bool sub_000000014051ED70()
 // 0x000000014051EDB0
 void sub_000000014051EDB0(Object_14040F760* pArg1, int nArg2, int nArg3, unsigned char nArg4)
 {
-    if (pArg1->n1948 && nArg3 != -1)
+    if (pArg1->m_initialized && nArg3 != -1)
     {
         sub_0000000140523090((Object_140523090*)pArg1, nArg2, nArg3, nArg4);
     }
@@ -2233,7 +2233,7 @@ void sub_000000014051EDB0(Object_14040F760* pArg1, int nArg2, int nArg3, unsigne
 // 0x000000014051EE10
 unsigned char sub_000000014051EE10(Object_140523090* pArg1, int nArg2, int nArg3, unsigned char nArg4)
 {
-    if (((Object_14040F760*)pArg1)->n1948)
+    if (((Object_14040F760*)pArg1)->m_initialized)
     {
         int nLocal1 = sub_000000014051E890(nArg3, 0);
         if (nLocal1 != -1)
@@ -2649,7 +2649,7 @@ bool sub_0000000140520240(Object_1403A8960* pArg1, int nArg2)
     UNIT* pLocal1 = UnitGetControl(nArg2);
     void* pLocal2 = &pArg1->n1950;
     Object_14051EFF0_1* pLocal3 = (Object_14051EFF0_1*)sub_00000001405319C0(pLocal2, (void*)(unsigned long long)(unsigned int)nArg2);
-    bool bLocal4 = pLocal3->n1C != -1;
+    bool bLocal4 = pLocal3->controllerActiveSkillButton != -1;
     unsigned char nLocal5 = sub_000000014049F5A0(pLocal1) ? true : false;
     unsigned char nLocal6 = 0;
     switch (UnitGetMode((UNIT const*)pLocal1))
@@ -2671,7 +2671,7 @@ bool sub_0000000140520240(Object_1403A8960* pArg1, int nArg2)
     bool bLocal9 = bLocal7;
     if (bLocal4)
     {
-        bool bLocal10 = sub_00000001404D1630(pLocal3->n1C);
+        bool bLocal10 = sub_00000001404D1630(pLocal3->controllerActiveSkillButton);
         bLocal8 = bLocal10 ? bLocal7 : true;
         bLocal9 = bLocal10 ? true : bLocal7;
     }
@@ -3081,7 +3081,7 @@ struct Object_140521AB0_2
 struct Object_140521AB0_6
 {
     int n00;                            // 0x00
-    int n04;                            // 0x04
+    int targetGroupIndex;                            // 0x04
     unsigned char n08;                  // 0x08
     char _unk0x09[0x3];
     unsigned char n0C;                  // 0x0C
@@ -3181,75 +3181,75 @@ void sub_0000000140521AB0(Object_14040F760* pArg1)
             Object_14035C9C0* pLocal12 = (Object_14035C9C0*)sub_0000000140450A00(&pLocal11);
             for (; pLocal12 != sub_0000000140450BA0(&pLocal11); pLocal12 = (Object_14035C9C0*)(&pLocal12->n10))
             {
-                int nLocal13;
-                sub_000000014052CBF0(pLocal12, (void*)"id", &nLocal13, 0);
+                int index;
+                sub_000000014052CBF0(pLocal12, (void*)"id", &index, 0);
 #line 407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                if (BC_VERIFY_WITH(nLocal13 >= 0 && nLocal13 < DataTablesGetNumSkills(nLocal1), "(index >= 0 && index < DataTablesGetNumSkills(ver))", "\"The skill index %i is invalid. Skipping loading this skill data\"\0index\0", sub_0000000140529620, "The skill index %i is invalid. Skipping loading this skill data", &nLocal13))
+                if (BC_VERIFY_WITH(index >= 0 && index < DataTablesGetNumSkills(nLocal1), "(index >= 0 && index < DataTablesGetNumSkills(ver))", "\"The skill index %i is invalid. Skipping loading this skill data\"\0index\0", sub_0000000140529620, "The skill index %i is invalid. Skipping loading this skill data", &index))
                 {
-                    int nLocal14 = 0;
-                    sub_000000014052CBF0(pLocal12, (void*)"usageType", &nLocal14, 1);
+                    int usageType = 0;
+                    sub_000000014052CBF0(pLocal12, (void*)"usageType", &usageType, 1);
 #line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                    if (BC_VERIFY_WITH(nLocal14 < 6, "(usageType < SKILL_USAGE_TYPE_MAX)", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"\0index\0usageType\0", sub_0000000140529FB0, "The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", &nLocal13, &nLocal14))
+                    if (BC_VERIFY_WITH(usageType < 6, "(usageType < SKILL_USAGE_TYPE_MAX)", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"\0index\0usageType\0", sub_0000000140529FB0, "The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", &index, &usageType))
                     {
-                        int nLocal15 = nLocal14;
+                        int nLocal15 = usageType;
                         void* pLocal16 = &pArg1->n26E8;
-                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal16)->operator[]((long long)nLocal13))->n00 = nLocal15;
+                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal16)->operator[]((long long)index))->n00 = nLocal15;
                     }
                     void* pLocal17 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"targetGroup", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal17)->operator[]((long long)nLocal13))->n04, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"targetGroup", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal17)->operator[]((long long)index))->targetGroupIndex, 1);
                     void* pLocal18 = &pArg1->n26E8;
 #line 417 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                    if (!BC_VERIFY_SAY(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal18)->operator[]((long long)nLocal13))->n04 < 9, (&c0 = *(Object_140411250*)(&nLocal13), &c1 = *(Object_14040F760*)pArg1), "(m_customSkillData[index].targetGroupIndex < TargetingController::TARGET_GROUP_TYPE_COUNT)", "\"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.\"\0index\0m_customSkillData[index].targetGroupIndex\0", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Object_140531E20_2_in21AB0*)&((Vector_140531BC0_in21AB0*)pLocal1)->operator[]((long long)(&c0)->n00))->n04; void* pLocal3 = (&c0); return sub_000000014052A2D0(&record, (void*)"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.", pLocal3, pLocal2);))
+                    if (!BC_VERIFY_SAY(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal18)->operator[]((long long)index))->targetGroupIndex < 9, (&c0 = *(D2AutomapTilesetStrc*)(&index), &c1 = *(Object_14040F760*)pArg1), "(m_customSkillData[index].targetGroupIndex < TargetingController::TARGET_GROUP_TYPE_COUNT)", "\"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.\"\0index\0m_customSkillData[index].targetGroupIndex\0", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Object_140531E20_2_in21AB0*)&((Vector_140531BC0_in21AB0*)pLocal1)->operator[]((long long)(&c0)->tileChunkPaths))->n04; void* pLocal3 = (&c0); return sub_000000014052A2D0(&record, (void*)"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.", pLocal3, pLocal2);))
                     {
                         void* pLocal19 = &pArg1->n26E8;
-                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal19)->operator[]((long long)nLocal13))->n04 = -1;
+                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal19)->operator[]((long long)index))->targetGroupIndex = -1;
                     }
                     void* pLocal20 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"defaultTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal20)->operator[]((long long)nLocal13))->n08), 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"defaultTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal20)->operator[]((long long)index))->n08), 1);
                     void* pLocal21 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"acceptableDistanceOffset", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal21)->operator[]((long long)nLocal13))->n0C), 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"acceptableDistanceOffset", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal21)->operator[]((long long)index))->n0C), 1);
                     void* pLocal22 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsDefaultDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal22)->operator[]((long long)nLocal13))->n10, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsDefaultDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal22)->operator[]((long long)index))->n10, 1);
                     void* pLocal23 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"skillLevelLimitsScaledValueAsDefault", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal23)->operator[]((long long)nLocal13))->n14, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"skillLevelLimitsScaledValueAsDefault", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal23)->operator[]((long long)index))->n14, 1);
                     void* pLocal24 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"alwaysIgnoreTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal24)->operator[]((long long)nLocal13))->n18, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"alwaysIgnoreTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal24)->operator[]((long long)index))->n18, 1);
                     void* pLocal25 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"ignoreTargetOnHold", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal25)->operator[]((long long)nLocal13))->n19, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"ignoreTargetOnHold", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal25)->operator[]((long long)index))->n19, 1);
                     void* pLocal26 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"skillUsesDocking", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal26)->operator[]((long long)nLocal13))->n1A, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"skillUsesDocking", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal26)->operator[]((long long)index))->n1A, 1);
                     void* pLocal27 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"meleeRangeAdjustor", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal27)->operator[]((long long)nLocal13))->n1C, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"meleeRangeAdjustor", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal27)->operator[]((long long)index))->n1C, 1);
                     void* pLocal28 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"toggleSlotState", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal28)->operator[]((long long)nLocal13))->n20, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"toggleSlotState", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal28)->operator[]((long long)index))->n20, 1);
                     void* pLocal29 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"tapWindowMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal29)->operator[]((long long)nLocal13))->n24, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"tapWindowMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal29)->operator[]((long long)index))->n24, 1);
                     void* pLocal30 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal30)->operator[]((long long)nLocal13))->n28), 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal30)->operator[]((long long)index))->n28), 1);
                     void* pLocal31 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetAngleOffset", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal31)->operator[]((long long)nLocal13))->f2C, 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetAngleOffset", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal31)->operator[]((long long)index))->f2C, 1);
                     void* pLocal32 = &pArg1->n26E8;
-                    float fLocal33 = sub_0000000140535100(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal32)->operator[]((long long)nLocal13))->f2C);
+                    float fLocal33 = sub_0000000140535100(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal32)->operator[]((long long)index))->f2C);
                     void* pLocal34 = &pArg1->n26E8;
-                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal34)->operator[]((long long)nLocal13))->f2C = fLocal33;
+                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal34)->operator[]((long long)index))->f2C = fLocal33;
                     void* pLocal35 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsMaxDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal35)->operator[]((long long)nLocal13))->n30, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsMaxDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal35)->operator[]((long long)index))->n30, 1);
                     void* pLocal36 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"useStickyFreeTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal36)->operator[]((long long)nLocal13))->n31, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"useStickyFreeTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal36)->operator[]((long long)index))->n31, 1);
                     void* pLocal37 = &pArg1->n26E8;
-                    sub_000000014052CDF0(pLocal12, (void*)"holdRumbleDelayMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal37)->operator[]((long long)nLocal13))->n38, 1);
+                    sub_000000014052CDF0(pLocal12, (void*)"holdRumbleDelayMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal37)->operator[]((long long)index))->n38, 1);
                     void* pLocal38 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"skillQueueDeadzoneMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal38)->operator[]((long long)nLocal13))->n34, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"skillQueueDeadzoneMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal38)->operator[]((long long)index))->n34, 1);
                     int nLocal39 = 0;
                     sub_000000014052CCF0(pLocal12, (void*)"validationFlags", &nLocal39, 1);
                     void* pLocal40 = &pArg1->n26E8;
-                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal40)->operator[]((long long)nLocal13))->n32 = *(unsigned char*)((char*)&nLocal39 + 0);
+                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal40)->operator[]((long long)index))->n32 = *(unsigned char*)((char*)&nLocal39 + 0);
                     void* pLocal41 = &pArg1->n26E8;
-                    sub_000000014052BA50(pLocal12, (void*)"SkillUseRumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal41)->operator[]((long long)nLocal13))->n40);
+                    sub_000000014052BA50(pLocal12, (void*)"SkillUseRumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal41)->operator[]((long long)index))->n40);
                     void* pLocal42 = &pArg1->n26E8;
-                    sub_000000014052BA50(pLocal12, (void*)"SkillSpecial1Rumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal42)->operator[]((long long)nLocal13))->n120);
+                    sub_000000014052BA50(pLocal12, (void*)"SkillSpecial1Rumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal42)->operator[]((long long)index))->n120);
                     void* pLocal43 = &pArg1->n26E8;
-                    sub_000000014052BD50(pLocal12, (void*)"TriggerParams", (Object_14052BD50_2*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal43)->operator[]((long long)nLocal13))->n200));
+                    sub_000000014052BD50(pLocal12, (void*)"TriggerParams", (Object_14052BD50_2*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal43)->operator[]((long long)index))->n200));
                 }
             }
             sub_0000000140444B00(&pLocal11);
@@ -3332,7 +3332,7 @@ void sub_00000001405224A0(Object_14040F760* pArg1, void* pArg2)
                 break;
             default:
 #line 287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_ASSERT_TEXT(false, "false", "Controller keys for skill button bindings must be either A, B, X, Y, R1, or R2, please check data");
+                BC_ASSERT(false, "Controller keys for skill button bindings must be either A, B, X, Y, R1, or R2, please check data");
             }
             int nLocal18 = -1;
             sub_000000014052CBF0(pLocal15, (void*)"skillButton", &nLocal18, 1);
@@ -3449,9 +3449,9 @@ bool sub_0000000140522C80(Object_14040F760* pArg1, int nArg2, int nArg3)
     if (sub_0000000140368D00() || CUNIT_IsPlayerDeadOrMissing(UnitGetControlIndex()))
         return false;
     void* pLocal1 = &pArg1->n1950;
-    Object_14051EFF0_1* pLocal2 = (Object_14051EFF0_1*)sub_00000001405319C0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
+    Object_14051EFF0_1* controllerUser = (Object_14051EFF0_1*)sub_00000001405319C0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
 #line 1356 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFY_TEXT(pLocal2->n1C == -1, "controllerUser.controllerActiveSkillButton == SKILL_BUTTON_NONE", "Something went wrong since we are attempting to trigger a different skill before another has finished."))
+    if (!BC_VERIFY_TEXT(controllerUser->controllerActiveSkillButton == -1, "controllerUser.controllerActiveSkillButton == SKILL_BUTTON_NONE", "Something went wrong since we are attempting to trigger a different skill before another has finished."))
         return true;
     UNIT* pLocal3 = UnitGetControl(nArg2);
     Object_14072F360* pLocal4 = nullptr;
@@ -3464,14 +3464,14 @@ bool sub_0000000140522C80(Object_14040F760* pArg1, int nArg2, int nArg3)
     int nLocal7 = sub_00000001404D1570(nArg3);
     int nLocal8 = sub_00000001404D1610(nArg3);
     bool bLocal9 = nLocal7 != -1 && (!pLocal4 || nLocal7 != nLocal6 || nLocal8 != SkillsGetItemId(pLocal4));
-    if (sub_0000000140523010(pArg1, nArg2, nArg3) && !pLocal2->n44)
+    if (sub_0000000140523010(pArg1, nArg2, nArg3) && !controllerUser->n44)
     {
         nLocal7 = 357;
         bLocal9 = false;
     }
-    pLocal2->n1C = nArg3;
-    pLocal2->n24 = nLocal7;
-    pLocal2->n28 = nLocal8;
+    controllerUser->controllerActiveSkillButton = nArg3;
+    controllerUser->n24 = nLocal7;
+    controllerUser->n28 = nLocal8;
     bool bLocal10 = true;
     unsigned char nLocal11 = 0;
     if (sub_000000014051EF20((Object_14040F760*)pArg1, nLocal7) && nLocal7 == nLocal6)
@@ -3487,9 +3487,9 @@ bool sub_0000000140522C80(Object_14040F760* pArg1, int nArg2, int nArg3)
     {
         if (sub_00000001404D1770(nArg3, nLocal11))
         {
-            void* pLocal12 = bLocal5 ? &pLocal2->n2C : &pLocal2->n34;
+            void* pLocal12 = bLocal5 ? &controllerUser->n2C : &controllerUser->n34;
             void* pLocal13 = pLocal12;
-            int* pLocal14 = (int*)(bLocal5 ? &pLocal2->n3C : &pLocal2->n40);
+            int* pLocal14 = (int*)(bLocal5 ? &controllerUser->n3C : &controllerUser->n40);
             int* pLocal15 = pLocal14;
             if (sub_000000014051EF20((Object_14040F760*)pArg1, nLocal7))
             {
@@ -3604,21 +3604,21 @@ unsigned char sub_0000000140523090(Object_140523090* pArg1, int nArg2, int nArg3
 }
 
 // 0x00000001405235F0
-bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int nArg3, unsigned char nArg4)
+bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int eSkillButton, unsigned char nArg4)
 {
-    if (!nArg4 && !sub_0000000140522C80((Object_14040F760*)pArg1, nArg2, nArg3))
+    if (!nArg4 && !sub_0000000140522C80((Object_14040F760*)pArg1, nArg2, eSkillButton))
     {
         return true;
     }
     void* pLocal1 = &pArg1->n1950;
-    Object_1405235F0_1* pLocal2 = (Object_1405235F0_1*)&((Array_1405319C0*)pLocal1)->operator[]((unsigned long long)nArg2);
+    Object_1405235F0_1* controllerUser = (Object_1405235F0_1*)&((Array_1405319C0*)pLocal1)->operator[]((unsigned long long)nArg2);
 #line 1469 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFY_WITH(pLocal2->n1C != -1, "(controllerUser.controllerActiveSkillButton != SKILL_BUTTON_NONE)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &nArg3))
+    if (!BC_VERIFY_WITH(controllerUser->controllerActiveSkillButton != -1, "(controllerUser.controllerActiveSkillButton != SKILL_BUTTON_NONE)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &eSkillButton))
     {
         return true;
     }
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    if (!BC_VERIFY_WITH(pLocal2->n1C == nArg3, "(controllerUser.controllerActiveSkillButton == eSkillButton)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &nArg3))
+    if (!BC_VERIFY_WITH(controllerUser->controllerActiveSkillButton == eSkillButton, "(controllerUser.controllerActiveSkillButton == eSkillButton)", "\"An invalid skill button is trying to be used %i\"", sub_00000001405294C0, "An invalid skill button is trying to be used %i", &eSkillButton))
     {
         return false;
     }
@@ -3628,7 +3628,7 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int nArg3
         return false;
     }
     unsigned char nLocal3 = 0;
-    switch (pLocal2->n24)
+    switch (controllerUser->n24)
     {
     case -1:
     {
@@ -3712,12 +3712,12 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int nArg3
         void* pLocal9 = sub_00000001405E4FF0((TargetingController*)pLocal8, nArg2);
         sub_0000000140525A80((Object_14040F760*)pArg1, nArg2, (unsigned char*)(&nLocal7));
         void* pLocal10 = &pArg1->n26E8;
-        bool nLocal11 = ((Object_1405235F0_4*)&((Vector_140531BC0*)pLocal10)->operator[]((long long)pLocal2->n24))->n00 != 4 || pLocal9;
+        bool nLocal11 = ((Object_1405235F0_4*)&((Vector_140531BC0*)pLocal10)->operator[]((long long)controllerUser->n24))->n00 != 4 || pLocal9;
         int nLocal12 = 0;
         if (sub_0000000140336790())
         {
             void* pLocal13 = &pArg1->n26E8;
-            nLocal12 = ((Object_1405235F0_4*)&((Vector_140531BC0*)pLocal13)->operator[]((long long)pLocal2->n24))->n00;
+            nLocal12 = ((Object_1405235F0_4*)&((Vector_140531BC0*)pLocal13)->operator[]((long long)controllerUser->n24))->n00;
         }
         if (!nArg4)
         {
@@ -3729,7 +3729,7 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int nArg3
             {
             default:
 #line 1594 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_VERIFY_SAY(false, (&c0 = *(Object_140531D80_2*)pLocal2, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2););
+                BC_VERIFY_SAY(false, (&c0 = *(Object_140531D80_2*)controllerUser, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* controllerUser = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, controllerUser););
             case 0:
             case 3:
             case 4:
@@ -3737,13 +3737,13 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int nArg3
                 {
                     sub_0000000140523E10((Object_14040F760*)pArg1, nArg2, pLocal6, nLocal7, nArg4);
                 }
-                pLocal2->n48 = sub_0000000140369110();
+                controllerUser->n48 = sub_0000000140369110();
                 break;
             case 1:
             case 2:
             case 5:
-                pLocal2->n20 = (unsigned char)sub_00000001404D1630(pLocal2->n1C);
-                pLocal2->n48 = sub_0000000140369110();
+                controllerUser->n20 = (unsigned char)sub_00000001404D1630(controllerUser->controllerActiveSkillButton);
+                controllerUser->n48 = sub_0000000140369110();
             }
         }
         else
@@ -3757,7 +3757,7 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int nArg3
                 break;
             default:
 #line 1623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_VERIFY_SAY(false, (&c0 = *(Object_1405235F0_1*)pLocal2, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2););
+                BC_VERIFY_SAY(false, (&c0 = *(Object_1405235F0_1*)controllerUser, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* controllerUser = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, controllerUser););
             case 0:
             case 3:
             case 4:
@@ -3878,7 +3878,7 @@ bool sub_00000001405240E0(Object_1405240E0* pArg1, int nArg2)
             return true;
         }
     }
-    return pLocal2->n1C != -1;
+    return pLocal2->controllerActiveSkillButton != -1;
 }
 
 // 0x0000000140524190
@@ -4206,7 +4206,7 @@ void sub_0000000140525A80(Object_14040F760* pArg1, int nArg2, unsigned char* pAr
         }
         return;
     }
-    void* pLocal8 = sub_00000001404D1630(pLocal2->n1C) ? UNITS_GetLeftSkill(pLocal3) : UNITS_GetRightSkill(pLocal3);
+    void* pLocal8 = sub_00000001404D1630(pLocal2->controllerActiveSkillButton) ? UNITS_GetLeftSkill(pLocal3) : UNITS_GetRightSkill(pLocal3);
     D2SkillsTxt* pLocal9 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal8);
     if (pLocal9 && pLocal9->srvdofunc == 19)
     {
@@ -5375,13 +5375,13 @@ void* sub_0000000140531860(void** pArg1, int nArg2)
 }
 
 // 0x00000001405318A0
-void* sub_00000001405318A0(void* pArg1, unsigned int nArg2)
+void* sub_00000001405318A0(void* pArg1, unsigned int index)
 {
 #line 1589 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
     BC_ASSERT_TEXT(sub_00000001403DC950((Object_1403DC950*)pArg1), "IsArray()");
 #line 1590 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    BC_ASSERT_TEXT(nArg2 < ((Object_1403DC950*)pArg1)->n00, "index < data_.a.size");
-    return &((Object_1403DB270*)sub_000000014035DCE0((Object_14035DCE0*)pArg1))[(unsigned long long)nArg2];
+    BC_ASSERT_TEXT(index < ((Object_1403DC950*)pArg1)->size, "index < data_.a.size");
+    return &((Object_1403DB270*)sub_000000014035DCE0((Object_14035DCE0*)pArg1))[(unsigned long long)index];
 }
 
 // 0x0000000140531CE0
@@ -5481,24 +5481,24 @@ double sub_00000001405334B0(Object_1405334B0* pArg1)
 {
 #line 1746 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
     BC_ASSERT_TEXT(sub_00000001405338A0((Object_1405334B0*)pArg1), "IsNumber()");
-    if (pArg1->n0E & 512)
+    if (pArg1->flags & 512)
     {
         return pArg1->f00;
     }
-    if (pArg1->n0E & 32)
+    if (pArg1->flags & 32)
     {
         return (double)(*(int*)((char*)pArg1 + 0));
     }
-    if (pArg1->n0E & 64)
+    if (pArg1->flags & 64)
     {
         return (double)(unsigned int)(*(int*)((char*)pArg1 + 0));
     }
-    if (pArg1->n0E & 128)
+    if (pArg1->flags & 128)
     {
         return (double)(long long)(*(void**)&pArg1->f00);
     }
 #line 1751 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    BC_ASSERT_TEXT(pArg1->n0E & 256, "(data_.f.flags & kUint64Flag) != 0");
+    BC_ASSERT_TEXT(pArg1->flags & 256, "(data_.f.flags & kUint64Flag) != 0");
     return (double)(unsigned long long)(*(void**)&pArg1->f00);
 }
 
@@ -5545,7 +5545,7 @@ int sub_00000001405337A0(Object_1405337A0* pArg1)
 // 0x00000001405338A0
 bool sub_00000001405338A0(Object_1405334B0* pArg1)
 {
-    return (pArg1->n0E & 0x10) != 0;
+    return (pArg1->flags & 0x10) != 0;
 }
 
 // 0x00000001405339C0

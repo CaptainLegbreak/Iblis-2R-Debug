@@ -745,11 +745,11 @@ void sub_000000014070EE80(UNIT* pArg1, int nArg2)
     memset(&tLocal4, 0, sizeof(D2MissileStrc));
     tLocal4.p08 = pArg1;
     tLocal4.p10 = pArg1;
-    tLocal4.n20 = ((short*)&pLocal3->cltmissilea)[0];
+    tLocal4.eClass = ((short*)&pLocal3->cltmissilea)[0];
     tLocal4.n3C = pLocal2->skill;
     tLocal4.n40 = 1;
     tLocal4.n68 = -1;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
     sub_00000001409F4060(pArg1, 1);
     sub_00000001409F4840(pArg1, 1);
 }
@@ -968,11 +968,11 @@ void PLRSKILLS_StateMissile(UNIT* pArg1, int nArg2)
     memset(&tLocal3, 0, sizeof(D2MissileStrc));
     tLocal3.p08 = pArg1;
     tLocal3.p10 = pArg1;
-    tLocal3.n20 = pLocal2->missile;
+    tLocal3.eClass = pLocal2->missile;
     tLocal3.n3C = pLocal2->skill >= 0 ? pLocal2->skill : 0;
     tLocal3.n40 = 1;
     tLocal3.n68 = -1;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
 }
 
 // 0x000000014070FCB0
@@ -989,11 +989,11 @@ void PLRSKILLS_StateCreateMissile(UNIT* pArg1, int nArg2)
     memset(&tLocal3, 0, sizeof(D2MissileStrc));
     tLocal3.p08 = pArg1;
     tLocal3.p10 = pArg1;
-    tLocal3.n20 = pLocal2->missile;
+    tLocal3.eClass = pLocal2->missile;
     tLocal3.n3C = pLocal2->skill >= 0 ? pLocal2->skill : 0;
     tLocal3.n40 = 1;
     tLocal3.n68 = -1;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
 }
 
 // 0x000000014070FE00

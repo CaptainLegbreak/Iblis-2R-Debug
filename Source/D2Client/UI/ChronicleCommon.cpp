@@ -108,21 +108,21 @@ static int sub_00000001407357F0(Object_1407357F0* pArg1, Object_140671760* pArg2
 // 0x0000000140732E40
 void sub_0000000140732E40(unsigned char nArg1, int nArg2)
 {
-    void* pLocal1 = UnitGetControl(UnitGetControlIndex());
+    void* hPlayer = UnitGetControl(UnitGetControlIndex());
 #line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp"
-    if (!BC_VERIFY_TEXT(pLocal1, "hPlayer"))
+    if (!BC_VERIFY(hPlayer))
     {
         return;
     }
-    void* pLocal2 = PlayerGetChronicleData((UNIT*)pLocal1);
+    void* chronicle = PlayerGetChronicleData((UNIT*)hPlayer);
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp"
-    if (!BC_VERIFY_TEXT(pLocal2, "chronicle"))
+    if (!BC_VERIFY(chronicle))
     {
         return;
     }
-    void* pLocal3 = sub_0000000140B2F010(pLocal2, nArg1, nArg2);
+    void* entry = sub_0000000140B2F010(chronicle, nArg1, nArg2);
 #line 28 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp"
-    if (!BC_VERIFY_TEXT(pLocal3, "entry"))
+    if (!BC_VERIFY(entry))
     {
         return;
     }
@@ -391,7 +391,7 @@ static int sub_0000000140733EB0()
 void* sub_0000000140734330(Object_140732E40* pArg1, void* pArg2)
 {
     sub_0000000140734F30(pArg1);
-    pArg1->p28 = nullptr;
+    pArg1->m_pointer = nullptr;
     return pArg1;
 }
 
@@ -399,7 +399,7 @@ void* sub_0000000140734330(Object_140732E40* pArg1, void* pArg2)
 void* sub_0000000140734370(Object_140732E40* pArg1, void* pArg2, void* pArg3)
 {
     sub_0000000140734EF0(pArg1, sub_0000000140734D60(pArg3));
-    pArg1->p28 = pArg2;
+    pArg1->m_pointer = pArg2;
     return pArg1;
 }
 
@@ -441,7 +441,7 @@ static void* sub_0000000140734DE0(Object_140734DE0* pArg1, short* pArg2, unsigne
 void* sub_00000001407350C0(Object_140732E40* pArg1, void* pArg2)
 {
     sub_0000000140734EC0(pArg1, sub_0000000140734D70(pArg2));
-    pArg1->p28 = sub_0000000140736040(pArg2);
+    pArg1->m_pointer = sub_0000000140736040(pArg2);
     return pArg1;
 }
 
@@ -465,10 +465,10 @@ void* sub_0000000140735170(Object_140735170* pArg1)
 // 0x00000001407352C0
 void sub_00000001407352C0(Object_140732E40* pArg1)
 {
-    if (pArg1->p28)
+    if (pArg1->m_pointer)
     {
         void* pLocal1 = sub_0000000140735FA0(pArg1);
-        void* pLocal2 = pArg1->p28;
+        void* pLocal2 = pArg1->m_pointer;
         sub_0000000140735840(pLocal1, pLocal2);
     }
     sub_0000000140735210(pArg1);
@@ -477,15 +477,15 @@ void sub_00000001407352C0(Object_140732E40* pArg1)
 // 0x0000000140735330
 bool sub_0000000140735330(Object_140732E40* pArg1)
 {
-    return pArg1->p28 != nullptr;
+    return pArg1->m_pointer != nullptr;
 }
 
 // 0x0000000140735370
 void* sub_0000000140735370(Object_140732E40* pArg1)
 {
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h"
-    BC_ASSERT_TEXT(pArg1->p28, "m_pointer");
-    return pArg1->p28;
+    BC_ASSERT_TEXT(pArg1->m_pointer, "m_pointer");
+    return pArg1->m_pointer;
 }
 
 // 0x00000001407355C0

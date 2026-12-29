@@ -1364,7 +1364,7 @@ int ClientTestFlag(D2ClientStrc* pArg1, unsigned short nArg2)
 // 0x0000000140C833A0
 void CLIENTS_UpdateCharacterProgression(D2ClientStrc* pArg1, int nArg2, int nArg3)
 {
-    int nLocal1 = pArg1->nCharFlags & 0xFFFFE0FF;
+    int dwPlayerFlags = pArg1->nCharFlags & 0xFFFFE0FF;
     int nLocal2;
     if (Byte(pArg1->nVersion) != Byte(1))
         nLocal2 = 5;
@@ -1375,7 +1375,7 @@ void CLIENTS_UpdateCharacterProgression(D2ClientStrc* pArg1, int nArg2, int nArg
         return;
     sub_000000014057B090(&pArg1->nCharFlags, nArg2 + nArg3 * nLocal2);
 #line 2149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
-    BC_ASSERT_TEXT(nLocal1 == (pArg1->nCharFlags & 0xFFFFE0FF), "dwPlayerFlags == (DWORD)(((SCLIENT*)hClient)->wPlayerFlags & (~SAVE_MASK_LEVEL))");
+    BC_ASSERT_TEXT(dwPlayerFlags == (pArg1->nCharFlags & 0xFFFFE0FF), "dwPlayerFlags == (DWORD)(((SCLIENT*)hClient)->wPlayerFlags & (~SAVE_MASK_LEVEL))");
 }
 
 // 0x0000000140C83480
@@ -1439,12 +1439,12 @@ void ClientSetGuildColorAndEmblem(void* pArg1, unsigned char nArg2, unsigned cha
 }
 
 // 0x0000000140C836E0
-void ClientSetExpLoss(void* pArg1, int nArg2)
+void ClientSetExpLoss(void* pArg1, int nExpLoss)
 {
     Object_140C836E0* pLocal1 = (Object_140C836E0*)pArg1;
 #line 2675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0, "nExpLoss >= 0");
-    pLocal1->n68C = nArg2;
+    BC_ASSERT(nExpLoss >= 0);
+    pLocal1->n68C = nExpLoss;
 }
 
 // 0x0000000140C83740
@@ -1834,18 +1834,18 @@ void sub_0000000140C847F0(int nArg1)
 }
 
 // 0x0000000140C84800
-void ClientSetQueuedPacketData(D2ClientStrc* ptClient, void* pArg2, int nArg3, int nArg4)
+void ClientSetQueuedPacketData(D2ClientStrc* ptClient, void* pArg2, int len, int nArg4)
 {
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
 #line 263 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
-    BC_ASSERT_TEXT(nArg3 > 0 && (unsigned long long)(long long)nArg3 < 520, "len > 0 && len < MAX_PACKET_SIZE");
-    if (nArg3 < 0 || (unsigned long long)(long long)nArg3 > 520)
+    BC_ASSERT_TEXT(len > 0 && (unsigned long long)(long long)len < 520, "len > 0 && len < MAX_PACKET_SIZE");
+    if (len < 0 || (unsigned long long)(long long)len > 520)
     {
         return;
     }
-    memcpy(&ptClient->n764, pArg2, (long long)nArg3);
-    ptClient->n96C = nArg3;
+    memcpy(&ptClient->n764, pArg2, (long long)len);
+    ptClient->n96C = len;
     ptClient->n970 = nArg4;
     ptClient->n974 = 25;
     int nLocal1 = ClientGetID((int*)ptClient);

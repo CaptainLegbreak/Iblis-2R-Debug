@@ -326,8 +326,8 @@ struct Object_1403D9EE0_1
 };
 struct Object_1403DB3B0_1
 {
-    unsigned long long n00;                 // 0x00
-    unsigned char n08;                      // 0x08
+    unsigned long long valueCount;                 // 0x00
+    unsigned char inArray;                      // 0x08
 };
 struct Object_1403DC390_2
 {
@@ -422,8 +422,8 @@ struct Object_1403CC5E0_3
 struct Object_1403CE420
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
+    void* stackTop_;                          // 0x18
+    void* stackEnd_;                          // 0x20
 };
 struct Object_1403CE420_1
 {
@@ -1453,7 +1453,7 @@ bool sub_00000001403C6A90(Object_140349160* pArg1, void* pArg2)
             return false;
         }
         Object_140349160* pLocal7 = (Object_140349160*)sub_00000001403D9CD0(pArg1);
-        for (; pLocal7 != sub_00000001403DB2F0(pArg1); pLocal7 = (Object_140349160*)(&pLocal7->p10))
+        for (; pLocal7 != sub_00000001403DB2F0(pArg1); pLocal7 = (Object_140349160*)(&pLocal7->allocator_))
         {
             if (!sub_00000001403C6A90((Object_140349160*)pLocal7, pArg2))
             {
@@ -1784,13 +1784,13 @@ void sub_00000001403C8B20(Object_140354A00* pArg1, void* pArg2)
 }
 
 // 0x00000001403C8C60
-void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
+void sub_00000001403C8C60(void* pArg1, int src, void* pArg3)
 {
     if (sub_00000001403DC680(pArg1))
     {
         return;
     }
-    switch (nArg2)
+    switch (src)
     {
     case 2:
         do
@@ -1905,7 +1905,7 @@ void sub_00000001403C8C60(void* pArg1, int nArg2, void* pArg3)
         break;
     default:
 #line 2163 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-        BC_ASSERT_TEXT(nArg2 == 8, "src == IterativeParsingElementState");
+        BC_ASSERT_TEXT(src == 8, "src == IterativeParsingElementState");
         do
         {
             do
@@ -2551,7 +2551,7 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
             fLocal4 = fLocal4 * 10.0 + (double)((char)sub_00000001403E0F90(&pLocal2) - 48);
         }
     }
-    int nLocal14 = 0;
+    int expFrac = 0;
     void* pLocal15;
     if (sub_00000001403C7720(&pLocal2, 46))
     {
@@ -2591,7 +2591,7 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
                 else
                 {
                     pLocal8 = (void*)((long long)pLocal8 * 10 + (unsigned long long)(unsigned int)((char)sub_00000001403E0F90(&pLocal2) - 48));
-                    --nLocal14;
+                    --expFrac;
                     if (pLocal8)
                     {
                         ++nLocal10;
@@ -2606,7 +2606,7 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
             if (nLocal10 < 17)
             {
                 fLocal4 = fLocal4 * 10.0 + (double)((char)sub_00000001403E0F90(&pLocal2) - 48);
-                --nLocal14;
+                --expFrac;
                 if (fLocal4 > 0.0)
                 {
                     ++nLocal10;
@@ -2647,8 +2647,8 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
             if (nLocal17)
             {
 #line 1639 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-                BC_ASSERT_TEXT(nLocal14 <= 0, "expFrac <= 0");
-                int nLocal18 = (nLocal14 + 0x7FFFFFF7) / 10;
+                BC_ASSERT(expFrac <= 0);
+                int nLocal18 = (expFrac + 0x7FFFFFF7) / 10;
                 while ((char)sub_00000001403DDA80(&pLocal2) >= 48 && (char)sub_00000001403DDA80(&pLocal2) <= 57)
                 {
                     int nLocal19 = nLocal16 * 10;
@@ -2664,7 +2664,7 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
             }
             else
             {
-                int nLocal20 = 308 - nLocal14;
+                int nLocal20 = 308 - expFrac;
                 while ((char)sub_00000001403DDA80(&pLocal2) >= 48 && (char)sub_00000001403DDA80(&pLocal2) <= 57)
                 {
                     int nLocal21 = nLocal16 * 10;
@@ -2724,11 +2724,11 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
         {
             sub_00000001403DDAF0(&pLocal2);
             void* pLocal23 = sub_00000001403DEB30(pArg2);
-            void* pLocal24 = (void*)((char*)sub_00000001403E0FE0(&pLocal2) - (char*)pLocal3);
+            void* length = (void*)((char*)sub_00000001403E0FE0(&pLocal2) - (char*)pLocal3);
 #line 1674 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-            BC_ASSERT_TEXT(pLocal24 <= (void*)0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
+            BC_ASSERT_TEXT(length <= (void*)0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
             void* pLocal25 = pLocal23;
-            nLocal22 = sub_00000001403DEC60((Object_140349160*)pArg3, pLocal25, *(int*)((char*)&pLocal24 + 0), 0);
+            nLocal22 = sub_00000001403DEC60((Object_140349160*)pArg3, pLocal25, *(int*)((char*)&length + 0), 0);
         }
         else
         {
@@ -2754,7 +2754,7 @@ void sub_00000001403CA780(Object_140354A00* pArg1, void* pArg2, void* pArg3)
         void* pLocal33 = sub_00000001403DDAF0(&pLocal2);
         if (nLocal13)
         {
-            int nLocal34 = nLocal16 + nLocal14;
+            int nLocal34 = nLocal16 + expFrac;
             if (false)
             {
                 fLocal4 = ((double(*)(double, int, void*, void*, void*, int))sub_00000001403E0AD0)(fLocal4, nLocal34, pLocal33, pLocal32, pLocal15, nLocal16);
@@ -3066,7 +3066,7 @@ void sub_00000001403CBE60(void* pArg1, void* pArg2, void* pArg3)
 void* sub_00000001403CC5E0(Object_140349160* pArg1, const D2Rect16Strc* pArg2)
 {
     Object_140354A00 tLocal1;
-    sub_00000001403D2FA0((Object_140354A00*)(&tLocal1), sub_00000001403DC610(&pArg1->n20) ? sub_00000001403DBB10(&pArg1->n20) : nullptr, (void*)256);
+    sub_00000001403D2FA0((Object_140354A00*)(&tLocal1), sub_00000001403DC610(&pArg1->stack_) ? sub_00000001403DBB10(&pArg1->stack_) : nullptr, (void*)256);
     void* pLocal2;
     sub_00000001403D4460(&pLocal2, pArg1);
     Object_1403DF690 tLocal3;
@@ -3074,8 +3074,8 @@ void* sub_00000001403CC5E0(Object_140349160* pArg1, const D2Rect16Strc* pArg2)
     if (sub_00000001403D5A90(&pArg1->n50))
     {
 #line 2265 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-        BC_ASSERT_TEXT(sub_00000001403DC2D0(&pArg1->n20) == (void*)16, "stack_.GetSize() == sizeof(ValueType)");
-        void* pLocal4 = &pArg1->n20;
+        BC_ASSERT_TEXT(sub_00000001403DC2D0(&pArg1->stack_) == (void*)16, "stack_.GetSize() == sizeof(ValueType)");
+        void* pLocal4 = &pArg1->stack_;
         sub_00000001403D5300(pArg1, sub_00000001403CDF90(pLocal4, (void*)1));
     }
     Object_140349160* pLocal5 = pArg1;
@@ -3106,11 +3106,11 @@ void sub_00000001403CC7A0(Object_140354A00* pArg1, void* pArg2, void* pArg3, uns
                 return;
             }
         } while (false);
-        unsigned long long nLocal5 = (unsigned long long)((char*)((void*(*)(void*, void*))sub_00000001403DEB80)(pLocal2, pLocal4) - 1);
+        unsigned long long length = (unsigned long long)((char*)((void*(*)(void*, void*))sub_00000001403DEB80)(pLocal2, pLocal4) - 1);
 #line 970 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\reader.h"
-        BC_ASSERT_TEXT(nLocal5 <= 0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
+        BC_ASSERT_TEXT(length <= 0xFFFFFFFFLL, "length <= 0xFFFFFFFF");
         void* pLocal6 = pLocal4;
-        nLocal3 = nArg4 ? (unsigned char)sub_00000001403DCD60(pArg3, pLocal6, *(int*)((char*)&nLocal5 + 0), 0) : (unsigned char)sub_00000001403DFF90(pArg3, pLocal6, *(int*)((char*)&nLocal5 + 0), 0);
+        nLocal3 = nArg4 ? (unsigned char)sub_00000001403DCD60(pArg3, pLocal6, *(int*)((char*)&length + 0), 0) : (unsigned char)sub_00000001403DFF90(pArg3, pLocal6, *(int*)((char*)&length + 0), 0);
     }
     else
     {
@@ -3431,11 +3431,11 @@ void sub_00000001403CE070(Entry_1403C74E0* pFirst, Entry_1403C74E0* pLast)
 void* sub_00000001403CE420(Object_1403CE420* pArg1, unsigned long long nArg2)
 {
 #line 130 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    BC_ASSERT_TEXT(pArg1->p18, "stackTop_");
+    BC_ASSERT_TEXT(pArg1->stackTop_, "stackTop_");
 #line 131 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\stack.h"
-    BC_ASSERT_TEXT((long long)(nArg2 * 16) <= (long long)((char*)pArg1->p20 - (char*)pArg1->p18), "static_cast<std::ptrdiff_t>(sizeof(T) * count) <= (stackEnd_ - stackTop_)");
-    void* pLocal1 = pArg1->p18;
-    pArg1->p18 = (Object_1403CE420_1*)pArg1->p18 + (nArg2);
+    BC_ASSERT_TEXT((long long)(nArg2 * 16) <= (long long)((char*)pArg1->stackEnd_ - (char*)pArg1->stackTop_), "static_cast<std::ptrdiff_t>(sizeof(T) * count) <= (stackEnd_ - stackTop_)");
+    void* pLocal1 = pArg1->stackTop_;
+    pArg1->stackTop_ = (Object_1403CE420_1*)pArg1->stackTop_ + (nArg2);
     return pLocal1;
 }
 
@@ -4629,11 +4629,11 @@ void* sub_00000001403D51B0(Object_140349160* pArg1, Object_140349160* pArg2)
 {
     sub_00000001403D52C0(pArg1, sub_00000001403D2440(pArg2));
     sub_000000014035C9C0(pArg1);
-    pArg1->p10 = pArg2->p10;
+    pArg1->allocator_ = pArg2->allocator_;
     pArg1->p18 = pArg2->p18;
-    sub_00000001403D5350((Object_14035CA20*)(&pArg1->n20), (Object_14035CA20*)(sub_00000001403D24F0(&pArg2->n20)));
+    sub_00000001403D5350((Object_14035CA20*)(&pArg1->stack_), (Object_14035CA20*)(sub_00000001403D24F0(&pArg2->stack_)));
     (*(Object_1403D51B0_2*)&pArg1->n50) = (*(Object_1403D51B0_2*)&pArg2->n50);
-    pArg2->p10 = nullptr;
+    pArg2->allocator_ = nullptr;
     pArg2->p18 = nullptr;
     Object_140355B40 tLocal1;
     (*(Object_1403D51B0_2*)&pArg2->n50) = *(Object_1403D51B0_2*)sub_0000000140355B40(&tLocal1);
@@ -5389,7 +5389,7 @@ void sub_00000001403DAA40(const DiyFp& W, const DiyFp& Mp, uint64_t delta, char*
 // 0x00000001403DB0D0
 bool sub_00000001403DB0D0(Object_140349160* pArg1, double fArg2)
 {
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     void* pLocal2 = operator new(16, sub_00000001403CE130(pLocal1, (void*)1));
     sub_00000001403D3250(pLocal2, fArg2);
     return true;
@@ -5430,9 +5430,9 @@ void* sub_00000001403DB270(Object_1403DB270_1* pArg1)
 // 0x00000001403DB310
 bool sub_00000001403DB310(Object_140349160* pArg1, unsigned int nArg2)
 {
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     void* pLocal2 = sub_00000001403CDF90(pLocal1, (void*)(unsigned long long)nArg2);
-    void* pLocal3 = sub_00000001403CF090(&pArg1->n20);
+    void* pLocal3 = sub_00000001403CF090(&pArg1->stack_);
     void* pLocal4 = sub_00000001403DBAB0((Object_140349160*)pArg1);
     sub_00000001403DF730((Object_1403DF730*)pLocal3, pLocal2, nArg2, pLocal4);
     return true;
@@ -5444,7 +5444,7 @@ bool sub_00000001403DB3B0(Object_1403D3740* pArg1, int nArg2)
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
     BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)) >= (void*)16, "Base::level_stack_.GetSize() >= sizeof(typename Base::Level)");
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    BC_ASSERT_TEXT(((Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CDC90*)(&pArg1->n08)))->n08, "Base::level_stack_.template Top<typename Base::Level>()->inArray");
+    BC_ASSERT_TEXT(((Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CDC90*)(&pArg1->n08)))->inArray, "Base::level_stack_.template Top<typename Base::Level>()->inArray");
     void* pLocal1 = &pArg1->n08;
     bool bLocal2 = !*(void**)sub_00000001403CDEF0((Object_1403CDC90*)pLocal1, (void*)1);
     if (!bLocal2 && !(pArg1->n48 & 1))
@@ -5467,7 +5467,7 @@ bool sub_00000001403DB630(Object_1403D3740* pArg1, int nArg2)
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
     BC_ASSERT_TEXT(sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)) >= (void*)16, "Base::level_stack_.GetSize() >= sizeof(typename Base::Level)");
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-    BC_ASSERT_TEXT(!((Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CDC90*)(&pArg1->n08)))->n08, "!Base::level_stack_.template Top<typename Base::Level>()->inArray");
+    BC_ASSERT_TEXT(!((Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CDC90*)(&pArg1->n08)))->inArray, "!Base::level_stack_.template Top<typename Base::Level>()->inArray");
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
     BC_ASSERT_TEXT(!(*(unsigned long long*)sub_00000001403CF020((Object_1403CDC90*)(&pArg1->n08)) % 2), "0 == Base::level_stack_.template Top<typename Base::Level>()->valueCount % 2");
     void* pLocal1 = &pArg1->n08;
@@ -5533,8 +5533,8 @@ double sub_00000001403DB910(double fArg1, int nArg2)
 void* sub_00000001403DBAB0(Object_140349160* pArg1)
 {
 #line 2413 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    BC_ASSERT_TEXT(pArg1->p10, "allocator_");
-    return pArg1->p10;
+    BC_ASSERT_TEXT(pArg1->allocator_, "allocator_");
+    return pArg1->allocator_;
 }
 
 // 0x00000001403DBB70
@@ -5547,11 +5547,11 @@ void* sub_00000001403DBB70(Object_1403DC950* pArg1, void* pArg2)
 }
 
 // 0x00000001403DBBF0
-void* sub_00000001403DBBF0(void* pArg1, int nArg2, int* pArg3)
+void* sub_00000001403DBBF0(void* pArg1, int exp, int* pArg3)
 {
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\diyfp.h"
-    BC_ASSERT_TEXT(nArg2 >= -348, "exp >= -348");
-    unsigned int nLocal1 = (unsigned int)(nArg2 + 348) / 8;
+    BC_ASSERT(exp >= -348);
+    unsigned int nLocal1 = (unsigned int)(exp + 348) / 8;
     *pArg3 = nLocal1 * 8 - 348;
     sub_00000001403DBD70(pArg1, nLocal1);
     return pArg1;
@@ -5571,11 +5571,11 @@ void* sub_00000001403DBCA0(void* pArg1, int nArg2, int* pArg3)
 }
 
 // 0x00000001403DBD70
-void* sub_00000001403DBD70(void* pArg1, unsigned long long nArg2)
+void* sub_00000001403DBD70(void* pArg1, unsigned long long index)
 {
 #line 234 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\diyfp.h"
-    BC_ASSERT_TEXT(nArg2 < 87, "index < 87");
-    sub_00000001403D45D0((Object_1403D45D0*)pArg1, (void*)((long long*)g_0000000145BD9940)[nArg2], (short)((unsigned short*)g_0000000145BD9C90)[nArg2]);
+    BC_ASSERT(index < 87);
+    sub_00000001403D45D0((Object_1403D45D0*)pArg1, (void*)((long long*)g_0000000145BD9940)[index], (short)((unsigned short*)g_0000000145BD9C90)[index]);
     return pArg1;
 }
 
@@ -5698,7 +5698,7 @@ void sub_00000001403DC6D0(unsigned char* pArg1)
 // 0x00000001403DC710
 bool sub_00000001403DC710(Object_140349160* pArg1, void* pArg2)
 {
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     void* pLocal2 = operator new(16, sub_00000001403CE130(pLocal1, (void*)1));
     sub_00000001403D3500(pLocal2, pArg2);
     return true;
@@ -5714,7 +5714,7 @@ bool sub_00000001403DC780(void* pArg1, void* pArg2)
 // 0x00000001403DC7D0
 bool sub_00000001403DC7D0(Object_140349160* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     void* pLocal2 = operator new(16, sub_00000001403CE130(pLocal1, (void*)1));
     sub_00000001403D3150(pLocal2, nArg2);
     return true;
@@ -6131,9 +6131,9 @@ void sub_00000001403DE4E0(Object_1403D3740* pArg1, int nArg2)
     if (sub_00000001403DC2A0((Object_1403DC2A0*)(&pArg1->n08)))
     {
         Object_1403DB3B0_1* pLocal1 = (Object_1403DB3B0_1*)sub_00000001403CF020((Object_1403CDC90*)(&pArg1->n08));
-        if (pLocal1->n08)
+        if (pLocal1->inArray)
         {
-            if (pLocal1->n00 > 0)
+            if (pLocal1->valueCount > 0)
             {
                 void* pLocal2 = pArg1->p00;
                 sub_00000001403DEA40(pLocal2, 44);
@@ -6152,9 +6152,9 @@ void sub_00000001403DE4E0(Object_1403D3740* pArg1, int nArg2)
         }
         else
         {
-            if (pLocal1->n00 > 0)
+            if (pLocal1->valueCount > 0)
             {
-                if (!(pLocal1->n00 % 2))
+                if (!(pLocal1->valueCount % 2))
                 {
                     void* pLocal5 = pArg1->p00;
                     sub_00000001403DEA40(pLocal5, 44);
@@ -6174,12 +6174,12 @@ void sub_00000001403DE4E0(Object_1403D3740* pArg1, int nArg2)
                 void* pLocal9 = pArg1->p00;
                 sub_00000001403DEA40(pLocal9, 10);
             }
-            if (!(pLocal1->n00 % 2))
+            if (!(pLocal1->valueCount % 2))
                 sub_00000001403E1AD0((Object_1403D3740*)pArg1);
         }
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
-        BC_ASSERT_TEXT(pLocal1->n08 || pLocal1->n00 % 2 || nArg2 == 5, "type == kStringType");
-        ++pLocal1->n00;
+        BC_ASSERT_TEXT(pLocal1->inArray || pLocal1->valueCount % 2 || nArg2 == 5, "type == kStringType");
+        ++pLocal1->valueCount;
         return;
     }
 #line 247 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\prettywriter.h"
@@ -6246,14 +6246,14 @@ unsigned char sub_00000001403DEC60(Object_140349160* pArg1, void* pArg2, int nAr
 {
     if (nArg4)
     {
-        void* pLocal1 = &pArg1->n20;
+        void* pLocal1 = &pArg1->stack_;
         void* pLocal2 = operator new(16, sub_00000001403CE130(pLocal1, (void*)1));
         void* pLocal3 = sub_00000001403DBAB0((Object_140349160*)pArg1);
         sub_00000001403D33B0(pLocal2, pArg2, nArg3, pLocal3);
     }
     else
     {
-        void* pLocal4 = &pArg1->n20;
+        void* pLocal4 = &pArg1->stack_;
         void* pLocal5 = operator new(16, sub_00000001403CE130(pLocal4, (void*)1));
         sub_00000001403D3330(pLocal5, pArg2, nArg3);
     }
@@ -6527,7 +6527,7 @@ void* sub_00000001403DFCF0(long long* pArg1)
 // 0x00000001403DFDB0
 bool sub_00000001403DFDB0(Object_140349160* pArg1)
 {
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     void* pLocal2 = operator new(16, sub_00000001403CE130(pLocal1, (void*)1));
     sub_00000001403D3440(pLocal2, 4);
     return true;
@@ -6546,7 +6546,7 @@ bool sub_00000001403DFE20(Object_1403D3740* pArg1)
 // 0x00000001403DFEA0
 bool sub_00000001403DFEA0(Object_140349160* pArg1)
 {
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     void* pLocal2 = operator new(16, sub_00000001403CE130(pLocal1, (void*)1));
     sub_00000001403D3440(pLocal2, 3);
     return true;
@@ -6709,30 +6709,30 @@ unsigned char sub_00000001403E0A20(double dArg1, int nArg2, double* pArg3)
 }
 
 // 0x00000001403E0AD0
-double sub_00000001403E0AD0(double fArg1, int nArg2, unsigned long long nArg3, unsigned long long nArg4, unsigned long long nArg5, int nArg6)
+double sub_00000001403E0AD0(double d, int nArg2, unsigned long long nArg3, unsigned long long length, unsigned long long decimalPosition, int exp)
 {
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(fArg1 >= 0.0, "d >= 0.0");
+    BC_ASSERT(d >= 0.0);
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(nArg4 >= 1, "length >= 1");
+    BC_ASSERT(length >= 1);
     double fLocal1 = 0.0f;
-    if (sub_00000001403E0A20(fArg1, nArg2, &fLocal1))
+    if (sub_00000001403E0A20(d, nArg2, &fLocal1))
     {
         return fLocal1;
     }
 #line 234 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(nArg4 <= 0x7FFFFFFF, "length <= INT_MAX");
-    int nLocal2 = *(int*)&nArg4;
+    BC_ASSERT_TEXT(length <= 0x7FFFFFFF, "length <= INT_MAX");
+    int nLocal2 = *(int*)&length;
 #line 237 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(nArg4 >= nArg5, "length >= decimalPosition");
+    BC_ASSERT(length >= decimalPosition);
 #line 238 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(nArg4 - nArg5 <= 0x7FFFFFFF, "length - decimalPosition <= INT_MAX");
-    int nLocal3 = (int)(nArg4 - nArg5);
+    BC_ASSERT_TEXT(length - decimalPosition <= 0x7FFFFFFF, "length - decimalPosition <= INT_MAX");
+    int nLocal3 = (int)(length - decimalPosition);
 #line 241 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(nArg6 >= (-2147483647 - 1) + nLocal3, "exp >= INT_MIN + dExpAdjust");
-    int nLocal4 = nArg6 - nLocal3;
+    BC_ASSERT_TEXT(exp >= (-2147483647 - 1) + nLocal3, "exp >= INT_MIN + dExpAdjust");
+    int dExp = exp - nLocal3;
 #line 245 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\internal\\strtod.h"
-    BC_ASSERT_TEXT(nLocal4 <= 0x7FFFFFFF - nLocal2, "dExp <= INT_MAX - dLen");
+    BC_ASSERT_TEXT(dExp <= 0x7FFFFFFF - nLocal2, "dExp <= INT_MAX - dLen");
     while (nLocal2 > 0 && ((Object_1403E0AD0*)nArg3)->n00 == 48)
     {
         --nLocal2;
@@ -6741,7 +6741,7 @@ double sub_00000001403E0AD0(double fArg1, int nArg2, unsigned long long nArg3, u
     while (nLocal2 > 0 && (char)((unsigned char*)((void*)nArg3))[nLocal2 - 1] == 48)
     {
         --nLocal2;
-        ++nLocal4;
+        ++dExp;
     }
     if (!nLocal2)
     {
@@ -6750,22 +6750,22 @@ double sub_00000001403E0AD0(double fArg1, int nArg2, unsigned long long nArg3, u
     int nLocal5 = 768;
     if (nLocal2 > 768)
     {
-        nLocal4 = nLocal4 + nLocal2 - 768;
+        dExp = dExp + nLocal2 - 768;
         nLocal2 = 768;
     }
-    if (nLocal2 + nLocal4 <= -324)
+    if (nLocal2 + dExp <= -324)
     {
         return 0.0f;
     }
-    if (nLocal2 + nLocal4 > 309)
+    if (nLocal2 + dExp > 309)
     {
         return sub_00000001403E4B80();
     }
-    if (sub_00000001403E02A0((const char*)((void*)nArg3), nLocal2, nLocal4, (double*)(&fLocal1)))
+    if (sub_00000001403E02A0((const char*)((void*)nArg3), nLocal2, dExp, (double*)(&fLocal1)))
     {
         return fLocal1;
     }
-    return ((double(*)(double, Object_1403E0AD0*, int, int))sub_00000001403E0130)(fLocal1, (Object_1403E0AD0*)nArg3, nLocal2, nLocal4);
+    return ((double(*)(double, Object_1403E0AD0*, int, int))sub_00000001403E0130)(fLocal1, (Object_1403E0AD0*)nArg3, nLocal2, dExp);
 }
 
 // 0x00000001403E0E90
@@ -7497,20 +7497,20 @@ void* sub_00000001403E5160(Object_1403E30E0* pArg1)
 }
 
 // 0x00000001403E5490
-void sub_00000001403E5490(Object_1403E4770* pArg1, void* pArg2)
+void sub_00000001403E5490(Object_1403E4770* pArg1, void* sz)
 {
 #line 371 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_SAY(pArg2 <= sub_00000001403480F0(pArg1), (&c0 = *(char*)(&pArg2), &c1 = *(char*)pArg1), "sz <= max_size()", "sz", void* pLocal1 = sub_00000001403480F0((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
-    if (pArg2 < pArg1->p08)
+    BC_ASSERT_SAY(sz <= sub_00000001403480F0(pArg1), (&c0 = *(char*)(&sz), &c1 = *(char*)pArg1), "sz <= max_size()", "sz", void* pLocal1 = sub_00000001403480F0((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
+    if (sz < pArg1->p08)
     {
-        sub_00000001403E4770((Object_1403E4770*)pArg1, (void*)((long long)pArg1->p00 + (long long)pArg2), (void*)((long long)pArg1->p00 + (long long)pArg1->p08));
+        sub_00000001403E4770((Object_1403E4770*)pArg1, (void*)((long long)pArg1->p00 + (long long)sz), (void*)((long long)pArg1->p00 + (long long)pArg1->p08));
         return;
     }
-    if (pArg1->p08 < pArg2)
+    if (pArg1->p08 < sz)
     {
-        sub_00000001403481C0(pArg1, pArg2);
-        sub_00000001403D1400((void*)((long long)pArg1->p00 + (long long)pArg1->p08), (void*)((long long)pArg1->p00 + (long long)pArg2));
-        pArg1->p08 = pArg2;
+        sub_00000001403481C0(pArg1, sz);
+        sub_00000001403D1400((void*)((long long)pArg1->p00 + (long long)pArg1->p08), (void*)((long long)pArg1->p00 + (long long)sz));
+        pArg1->p08 = sz;
     }
 }
 

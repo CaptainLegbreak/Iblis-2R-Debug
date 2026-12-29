@@ -1822,12 +1822,12 @@ void sub_0000000140473F20(void* pArg1, void* pArg2)
 void* sub_0000000140474540(Object_140474650* pArg1, Object_140349160* pArg2)
 {
     sub_0000000140474650((Object_140474650*)((Object_140349160*)pArg1), (Object_140474650*)((Object_140349160*)sub_00000001403D2440(pArg2)));
-    ((Object_140349160*)pArg1)->p10 = pArg2->p10;
+    ((Object_140349160*)pArg1)->allocator_ = pArg2->allocator_;
     ((Object_140349160*)pArg1)->p18 = pArg2->p18;
-    void* pLocal1 = &((Object_140349160*)pArg1)->n20;
-    sub_0000000140474690((Object_140474690*)pLocal1, (Object_14035CA20*)(sub_00000001403D24F0(&pArg2->n20)));
+    void* pLocal1 = &((Object_140349160*)pArg1)->stack_;
+    sub_0000000140474690((Object_140474690*)pLocal1, (Object_14035CA20*)(sub_00000001403D24F0(&pArg2->stack_)));
     (*(Object_140474540_1*)&((Object_140349160*)pArg1)->n50) = (*(Object_140474540_1*)&pArg2->n50);
-    pArg2->p10 = nullptr;
+    pArg2->allocator_ = nullptr;
     pArg2->p18 = nullptr;
     Object_140355B40 tLocal2;
     (*(Object_140474540_1*)&pArg2->n50) = *(Object_140474540_1*)sub_0000000140355B40(&tLocal2);
@@ -1861,7 +1861,7 @@ void* sub_0000000140474690(Object_140474690* pArg1, Object_14035CA20* pArg2)
 }
 
 // 0x0000000140474F70
-void* sub_0000000140474F70(Object_1403E7B90* pArg1, Object_140474F70* pArg2, void* pArg3)
+void* sub_0000000140474F70(D2EventManagerStrc* pArg1, Object_140474F70* pArg2, void* pArg3)
 {
     unsigned char nLocal1;
     void* pLocal2 = sub_00000001403EDCA0(pArg2, &nLocal1);
@@ -1913,7 +1913,7 @@ void* sub_0000000140475F00(Object_140475F00* pArg1, Object_140475F00_1* pArg2)
 // 0x0000000140475FA0
 void* sub_0000000140475FA0(Object_14046E6A0* pArg1, void* pArg2)
 {
-    pArg1->n60 = 1;
+    pArg1->m_init = 1;
     void* pLocal1 = operator new(96, &pArg1->n00);
     void* pLocal2 = sub_0000000140473C50(pArg2);
     sub_0000000140474540((Object_140474650*)pLocal1, (Object_140349160*)pLocal2);
@@ -1923,7 +1923,7 @@ void* sub_0000000140475FA0(Object_14046E6A0* pArg1, void* pArg2)
 // 0x0000000140476010
 void* sub_0000000140476010(Object_14046E6A0* pArg1, unsigned char nArg2)
 {
-    pArg1->n60 = 0;
+    pArg1->m_init = 0;
     return pArg1;
 }
 
@@ -2029,7 +2029,7 @@ void* sub_00000001404763E0(Object_1404763E0_1* pArg1, Object_1404763E0* pArg2)
 void* sub_00000001404765A0(void* pArg1, void* pArg2)
 {
     Object_1404765A0 tLocal1;
-    sub_0000000140474F70((Object_1403E7B90*)pArg1, (Object_140474F70*)pArg2, sub_000000014047A3E0(pArg2, &tLocal1));
+    sub_0000000140474F70((D2EventManagerStrc*)pArg1, (Object_140474F70*)pArg2, sub_000000014047A3E0(pArg2, &tLocal1));
     return pArg1;
 }
 
@@ -2066,7 +2066,7 @@ void* sub_0000000140476A80(Object_140419F90* pArg1, Object_140419F90* pArg2)
 void* sub_0000000140476B40(Object_14046E160* pArg1, Object_14046E160* pArg2)
 {
     void* pLocal1 = pArg1;
-    sub_0000000140476970(pLocal1, &pArg2->n00);
+    sub_0000000140476970(pLocal1, &pArg2->m_rules);
     void* pLocal2 = &pArg1->n18;
     sub_0000000140335390(pLocal2, &pArg2->n18);
     return pArg1;
@@ -2183,7 +2183,7 @@ int sub_0000000140477B00(D2Record140D1D1F0Strc* pRecord)
 void* sub_0000000140477B50(Object_14046E6A0* pArg1)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n60, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -2347,7 +2347,7 @@ void** sub_0000000140479AF0(D2Record1403C3FE0Strc* pRecord)
 void* sub_0000000140479B50(Object_14046E160* pArg1, void* pArg2)
 {
     void* pLocal1;
-    if (pArg2 < sub_0000000140480FC0(&pArg1->n00))
+    if (pArg2 < sub_0000000140480FC0(&pArg1->m_rules))
     {
         void* pLocal2 = pArg1;
         pLocal1 = sub_0000000140477A50(pLocal2, pArg2);
@@ -2382,7 +2382,7 @@ struct Object_140479CF0_1
 };
 struct Object_14035E5A0
 {
-    unsigned int n00;                       // 0x00
+    unsigned int size;                       // 0x00
 };
 
 // 0x0000000140479CF0
@@ -2391,7 +2391,7 @@ void* sub_0000000140479CF0(Object_14035E5A0* pArg1, void* pArg2, void* pArg3)
 #line 1473 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
     BC_ASSERT_TEXT(sub_000000014035E5A0(pArg1), "IsObject()");
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
-    BC_ASSERT_TEXT(pArg1->n00 > 0, "data_.o.size > 0");
+    BC_ASSERT_TEXT(pArg1->size > 0, "data_.o.size > 0");
 #line 1475 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
     BC_ASSERT_TEXT(sub_000000014035DD90(pArg1), "GetMembersPointer() != 0");
     void* pLocal1;
@@ -2405,11 +2405,11 @@ void* sub_0000000140479CF0(Object_14035E5A0* pArg1, void* pArg2, void* pArg3)
 #line 1476 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\RapidJSON\\1.1.0.3\\include\\rapidjson\\document.h"
     BC_ASSERT_TEXT(sub_0000000140478730((void**)pArg3, pLocal4) && (pLocal7 = *(void**)(pLocal8 = &pLocal6, sub_00000001403541B0((void**)pLocal8, (void**)View(pArg1, &pLocal5))), sub_00000001404786E0((void**)pArg3, pLocal7)), "m >= MemberBegin() && m < MemberEnd()");
     void* pLocal9;
-    sub_00000001403541E0(&pLocal9, (Object_14035E6F0*)sub_000000014035DD90(pArg1) + (pArg1->n00 - 1));
+    sub_00000001403541E0(&pLocal9, (Object_14035E6F0*)sub_000000014035DD90(pArg1) + (pArg1->size - 1));
     Object_140479CF0_1 tLocal10;
     void* pLocal11;
     Object_140479CF0_1* pLocal12;
-    if (pArg1->n00 > 1 && (pLocal11 = *(void**)(pLocal12 = &tLocal10, sub_00000001403541B0((void**)pLocal12, &pLocal9)), sub_0000000140357070(pArg3, pLocal11)))
+    if (pArg1->size > 1 && (pLocal11 = *(void**)(pLocal12 = &tLocal10, sub_00000001403541B0((void**)pLocal12, &pLocal9)), sub_0000000140357070(pArg3, pLocal11)))
     {
         void* pLocal13 = sub_0000000140477C30(&pLocal9);
         sub_0000000140477560((Object_140477560 *)sub_0000000140477C30(pArg3), (Object_140477560 *)pLocal13);
@@ -2419,7 +2419,7 @@ void* sub_0000000140479CF0(Object_14035E5A0* pArg1, void* pArg2, void* pArg3)
         void* pLocal14 = sub_00000001403574D0(pArg3);
         sub_000000014035A8C0(pLocal14, 0);
     }
-    --pArg1->n00;
+    --pArg1->size;
     sub_0000000140354210(pArg2, pArg3);
     return pArg2;
 }

@@ -1045,18 +1045,18 @@ static int sub_00000001407133B0(void* pArg1, Object_1407133B0_1* pArg2)
         UNIT* pLocal13 = (UNIT*)sub_000000014090D7F0(pArg1);
         while (pLocal13)
         {
-            int nLocal14 = UNITS_GetClientCoordX((UNIT const*)pLocal13);
-            int nLocal15 = UNITS_GetClientCoordY((UNIT const*)pLocal13);
-            sub_00000001409D16A0(nLocal14, nLocal15, &nLocal14, &nLocal15);
-            if (sub_0000000140712110((Object_140712110*)pLocal2, nLocal14, nLocal15))
+            int lTileX = UNITS_GetClientCoordX((UNIT const*)pLocal13);
+            int lTileY = UNITS_GetClientCoordY((UNIT const*)pLocal13);
+            sub_00000001409D16A0(lTileX, lTileY, &lTileX, &lTileY);
+            if (sub_0000000140712110((Object_140712110*)pLocal2, lTileX, lTileY))
             {
-                nLocal14 -= pLocal2->n1770C;
-                nLocal15 -= pLocal2->n17710;
+                lTileX -= pLocal2->n1770C;
+                lTileY -= pLocal2->n17710;
 #line 688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-                BC_ASSERT_TEXT(nLocal14 >= 0 && nLocal14 < pLocal2->n17724, "lTileX >= 0 && lTileX < int32(pWall->dwSquareSide)");
+                BC_ASSERT_TEXT(lTileX >= 0 && lTileX < pLocal2->n17724, "lTileX >= 0 && lTileX < int32(pWall->dwSquareSide)");
 #line 689 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-                BC_ASSERT_TEXT(nLocal15 >= 0 && nLocal15 < pLocal2->n17724, "lTileY >= 0 && lTileY < int32(pWall->dwSquareSide)");
-                tLocal1.p18 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(nLocal15 * pLocal2->n17724)])[nLocal14];
+                BC_ASSERT_TEXT(lTileY >= 0 && lTileY < pLocal2->n17724, "lTileY >= 0 && lTileY < int32(pWall->dwSquareSide)");
+                tLocal1.p18 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(lTileY * pLocal2->n17724)])[lTileX];
                 if (CUNIT_IsUnitDead(pLocal13))
                     sub_0000000140713090((Object_140713090*)pLocal2, (Object_140712930_1*)(tLocal1.p18), pLocal13);
                 else if (sub_00000001409F4520(pLocal13))

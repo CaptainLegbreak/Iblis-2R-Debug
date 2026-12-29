@@ -63,7 +63,7 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
     sub_00000001415F20C0(pThis);
     void* pLocal1 = UISystem::GetPropertyStore();
     pThis->p2C8 = sub_0000000143F3D890(sub_00000001404C59E0(pLocal1, (void*)0x51F42ADB06DE3BB9ULL));
-    void* pLocal2 = pThis->p2A8;
+    void* pLocal2 = pThis->m_viewModel;
     D2StringStrc tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
     void* pLocal4 = &tLocal3;
@@ -82,13 +82,13 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
         sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     }
-    if (pThis->p2B8)
+    if (pThis->m_ruleNameTextBox)
     {
-        void* pLocal10 = pThis->p2B8;
+        void* pLocal10 = pThis->m_ruleNameTextBox;
         D2StringViewStrc tLocal11;
         ((sub_00000001403C03E0_Pair*)pLocal4)->Make(&tLocal11);
         sub_0000000141603830(pLocal10, &tLocal11);
-        void* pLocal12 = pThis->p2B8;
+        void* pLocal12 = pThis->m_ruleNameTextBox;
         Object_143F2D300_1 tLocal13;
         sub_0000000143F2F740(&tLocal13, (void*)sub_0000000140C55640);
         sub_0000000140FC36C0((Object_140FC36C0*)pLocal12, &tLocal13);
@@ -123,10 +123,10 @@ void sub_0000000143F3D4B0(LootFilterRenameRuleModal* pThis)
 {
     if (!
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
-        BC_VERIFY_TEXT(pThis->p2B8, "m_ruleNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
+        BC_VERIFY_TEXT(pThis->m_ruleNameTextBox, "m_ruleNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->m_ruleNameTextBox)))
         return;
-    void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
-    void* pLocal2 = pThis->p2A8;
+    void* pLocal1 = sub_00000001408F4AF0(pThis->m_ruleNameTextBox);
+    void* pLocal2 = pThis->m_viewModel;
     unsigned char nLocal3 = sub_0000000143FABEC0(pLocal2, pThis->p2C8, pLocal1);
     if (nLocal3 && 
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameRuleModal.cpp"
@@ -140,7 +140,7 @@ void sub_0000000143F3D4B0(LootFilterRenameRuleModal* pThis)
 // 0x0000000143F3D5D0
 void sub_0000000143F3D5D0(LootFilterRenameRuleModal* pThis)
 {
-    void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
+    void* pLocal1 = sub_00000001408F4AF0(pThis->m_ruleNameTextBox);
     Object_140640800 tLocal2;
     ((sub_00000001403C03E0_Pair*)pLocal1)->Make(&tLocal2);
     Object_1403A72B0 tLocal3;
@@ -160,11 +160,11 @@ void sub_0000000143F3D5D0(LootFilterRenameRuleModal* pThis)
 }
 
 // 0x0000000143F3D890
-void* sub_0000000143F3D890(int nArg1)
+void* sub_0000000143F3D890(int val)
 {
-    void* pLocal1 = (void*)(long long)nArg1;
+    void* pLocal1 = (void*)(long long)val;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    BC_ASSERT_TEXT((int)pLocal1 == nArg1 && ((int(*)(void*))sub_00000001403823D0)(&pLocal1) == ((int(*)(int*))sub_0000000140340C30)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((int)pLocal1 == val && ((int(*)(void*))sub_00000001403823D0)(&pLocal1) == ((int(*)(int*))sub_0000000140340C30)(&val), "t_sourceType(result) == val && signof(result) == signof(val)");
     return pLocal1;
 }
 
@@ -174,7 +174,7 @@ void* sub_0000000143F3D920(LootFilterRenameRuleModal* pThis, void* pArg2, void* 
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C3998;
     pThis->p2B0 = nullptr;
-    pThis->p2B8 = nullptr;
+    pThis->m_ruleNameTextBox = nullptr;
     pThis->p2C0 = nullptr;
     pThis->p2C8 = nullptr;
     return (Object_143F3D920*)pThis;

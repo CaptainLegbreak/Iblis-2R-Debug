@@ -208,7 +208,7 @@ struct Object_140D80B00_1
     int n04;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-    int n10;                            // 0x10
+    int nMode;                            // 0x10
     int n14;                            // 0x14
     int n18;                            // 0x18
     int n1C;                            // 0x1C
@@ -672,42 +672,42 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
 {
     SUNITINACTIVE_RestoreInactiveMonsters(pArg1, (ROOM*)pArg2);
     Object_140D80B00* pLocal1 = 0;
-    Object_140D80B00_1* pLocal2 = 0;
+    Object_140D80B00_1* ptInactiveUnitPrev = 0;
     void* pLocal3 = 0;
     sub_0000000140D83190((Object_140D83190*)pArg1, (ROOM*)pArg2, (void**)(&pLocal1), &pLocal3);
     sub_0000000140D83700(pArg1, pArg2, (D2InactiveItemStrc*)pLocal3);
     while (pLocal1)
     {
-        pLocal2 = (Object_140D80B00_1*)pLocal1;
+        ptInactiveUnitPrev = (Object_140D80B00_1*)pLocal1;
         pLocal1 = (Object_140D80B00*)pLocal1->p30;
-        int nLocal4 = pLocal2->n08;
-        int nLocal5 = pLocal2->n10;
+        int nLocal4 = ptInactiveUnitPrev->n08;
+        int nLocal5 = ptInactiveUnitPrev->nMode;
         void* hUnit = 0;
-        if (pLocal2->n1C & 256)
+        if (ptInactiveUnitPrev->n1C & 256)
         {
-            hUnit = SUNIT_GetServerUnit(pArg1, nLocal4, pLocal2->n20);
+            hUnit = SUNIT_GetServerUnit(pArg1, nLocal4, ptInactiveUnitPrev->n20);
             if (hUnit)
             {
-                SUNIT_Restore((Game*)pArg1, (UNIT*)hUnit, (ROOM*)pArg2, pLocal2->n00, pLocal2->n04);
+                SUNIT_Restore((Game*)pArg1, (UNIT*)hUnit, (ROOM*)pArg2, ptInactiveUnitPrev->n00, ptInactiveUnitPrev->n04);
                 sub_00000001409F4B10((UNIT*)hUnit, 1);
                 switch (nLocal4)
                 {
                 case 2:
-                    UnitSetObjectInteractType((UNIT*)hUnit, pLocal2->n28);
+                    UnitSetObjectInteractType((UNIT*)hUnit, ptInactiveUnitPrev->n28);
                     break;
                 case 0:
 #line 360 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-                    BC_ASSERT_TEXT(pLocal2->n10 == 17, "ptInactiveUnitPrev->nMode == PMODE_DEAD");
-                    UNITS_ChangeAnimMode((UNIT*)hUnit, pLocal2->n10);
+                    BC_ASSERT_TEXT(ptInactiveUnitPrev->nMode == 17, "ptInactiveUnitPrev->nMode == PMODE_DEAD");
+                    UNITS_ChangeAnimMode((UNIT*)hUnit, ptInactiveUnitPrev->nMode);
                 }
             }
             void* pLocal7 = sub_0000000141A00380();
-            sub_0000000140D85D10(pLocal7, pLocal2);
+            sub_0000000140D85D10(pLocal7, ptInactiveUnitPrev);
             continue;
         }
         if (nLocal4 != 1)
         {
-            hUnit = ((void*(*)(D2GameStrc*, void*, int, int, int, int, int, int, unsigned short))SUNIT_CreatePresetUnit)(pArg1, pArg2, nLocal4, pLocal2->n0C, pLocal2->n00, pLocal2->n04, nLocal5, pLocal2->n18, 0);
+            hUnit = ((void*(*)(D2GameStrc*, void*, int, int, int, int, int, int, unsigned short))SUNIT_CreatePresetUnit)(pArg1, pArg2, nLocal4, ptInactiveUnitPrev->n0C, ptInactiveUnitPrev->n00, ptInactiveUnitPrev->n04, nLocal5, ptInactiveUnitPrev->n18, 0);
         }
         switch (nLocal4)
         {
@@ -717,9 +717,9 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
             BC_ASSERT(hUnit);
             UNIT* pLocal8 = (UNIT*)hUnit;
             D2ObjectsTxt* pLocal9 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->dwClassId));
-            if (sub_00000001409F8C20(hUnit) && pLocal2->n14)
+            if (sub_00000001409F8C20(hUnit) && ptInactiveUnitPrev->n14)
             {
-                int nLocal10 = pLocal2->n24 | *(unsigned short*)((char*)pLocal2 + 32) << 16;
+                int nLocal10 = ptInactiveUnitPrev->n24 | *(unsigned short*)((char*)ptInactiveUnitPrev + 32) << 16;
                 if (nLocal10 > 0)
                 {
                     if (nLocal10 <= pArg1->nFrame)
@@ -728,24 +728,24 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                     }
                     EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)hUnit), 5, nLocal10, 0, 0, 0);
                 }
-                UnitSetObjectInteractType((UNIT*)hUnit, pLocal2->n28);
-                sub_00000001409FC8D0((UNIT*)hUnit, sub_0000000140A828D0(pArg1->gameVersion, pLocal2->n28));
+                UnitSetObjectInteractType((UNIT*)hUnit, ptInactiveUnitPrev->n28);
+                sub_00000001409FC8D0((UNIT*)hUnit, sub_0000000140A828D0(pArg1->gameVersion, ptInactiveUnitPrev->n28));
                 break;
             }
             if (pLocal9->SubClass & 32)
             {
                 unsigned char nLocal11 = (unsigned char)((bool(*)(Object_140D8FA10*))OBJECTS_GetRegenerateMax)((Object_140D8FA10*)pLocal9);
-                if (pLocal2->n28 < nLocal11)
+                if (ptInactiveUnitPrev->n28 < nLocal11)
                 {
                     int nFrameDelta = pLocal9->Parm[0];
 #line 416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
                     BC_ASSERT(nFrameDelta);
                         unsigned char nLocal16;
-                    if (pLocal2->n14 < pArg1->nFrame + nFrameDelta)
+                    if (ptInactiveUnitPrev->n14 < pArg1->nFrame + nFrameDelta)
                     {
-                        int nLocal13 = (pArg1->nFrame - pLocal2->n14) / nFrameDelta;
+                        int nLocal13 = (pArg1->nFrame - ptInactiveUnitPrev->n14) / nFrameDelta;
                         int nLocal14 = 1;
-                        nLocal16 = (unsigned char)(pLocal2->n28 + ((Object_140D80B00_5*)sub_0000000140618580((Object_140618580*)(&nLocal13), (Object_140618580_1*)(&nLocal14)))->n00);
+                        nLocal16 = (unsigned char)(ptInactiveUnitPrev->n28 + ((Object_140D80B00_5*)sub_0000000140618580((Object_140618580*)(&nLocal13), (Object_140618580_1*)(&nLocal14)))->n00);
                         if (nLocal16 > nLocal11)
                         {
                             nLocal16 = nLocal11;
@@ -768,7 +768,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                     }
                     else
                     {
-                        nLocal16 = pLocal2->n28;
+                        nLocal16 = ptInactiveUnitPrev->n28;
                     }
                     UnitSetObjectInteractType((UNIT*)hUnit, nLocal16);
                     if (nLocal16 < nLocal11)
@@ -782,16 +782,16 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                 }
                 break;
             }
-            UnitSetObjectInteractType((UNIT*)hUnit, pLocal2->n28);
-            pLocal8->nC8 = *(unsigned char*)((char*)pLocal2 + 36);
-            if (pLocal2->n2C)
+            UnitSetObjectInteractType((UNIT*)hUnit, ptInactiveUnitPrev->n28);
+            pLocal8->nC8 = *(unsigned char*)((char*)ptInactiveUnitPrev + 36);
+            if (ptInactiveUnitPrev->n2C)
             {
-                UnitSetTickCount((UNIT*)hUnit, pLocal2->n2C);
+                UnitSetTickCount((UNIT*)hUnit, ptInactiveUnitPrev->n2C);
             }
         }
         }
         void* pLocal18 = sub_0000000141A00380();
-        sub_0000000140D85D10(pLocal18, pLocal2);
+        sub_0000000140D85D10(pLocal18, ptInactiveUnitPrev);
     }
 }
 
@@ -859,22 +859,22 @@ void sub_0000000140D812D0(Object_140D812D0* pArg1, unsigned short wType, int nAr
 }
 
 // 0x0000000140D81420
-int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nArg3, int nArg4, short nArg5)
+int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nGameX, int nGameY, short nArg5)
 {
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
     BC_ASSERT(ptGame);
 #line 1936 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
     BC_ASSERT(hRoomNear);
 #line 1937 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
-    BC_ASSERT_TEXT(nArg3 && nArg4, "nGameX && nGameY");
-    void* pLocal1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)hRoomNear, nArg3, nArg4);
+    BC_ASSERT(nGameX && nGameY);
+    void* pLocal1 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)hRoomNear, nGameX, nGameY);
     int nLocal2 = RoomGetLevelID((ROOM*)hRoomNear);
     unsigned char nLocal3 = ptGame->gameVersion;
     int nLocal4 = DrlgGetActNum(nLocal3, nLocal2);
     if (!pLocal1)
     {
         void* pLocal5 = &ptGame->tActs;
-        pLocal1 = sub_000000014090BC00((Object_14090BC00*)((Object_140D81420_1*)((Class_140BA3D00*)pLocal5)->operator[]((void*)(long long)nLocal4))->p00, nArg3, nArg4);
+        pLocal1 = sub_000000014090BC00((Object_14090BC00*)((Object_140D81420_1*)((Class_140BA3D00*)pLocal5)->operator[]((void*)(long long)nLocal4))->p00, nGameX, nGameY);
     }
     if (pLocal1)
     {
@@ -888,7 +888,7 @@ int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nArg3, int nAr
             pLocal6 = sub_00000001409F4150((UNIT*)pLocal6);
         }
     }
-    Object_140D81420_2* pLocal7 = (Object_140D81420_2*)sub_0000000140D83FA0((Object_140D83FA0*)ptGame, nLocal4, nArg3, nArg4, 0);
+    Object_140D81420_2* pLocal7 = (Object_140D81420_2*)sub_0000000140D83FA0((Object_140D83FA0*)ptGame, nLocal4, nGameX, nGameY, 0);
     if (pLocal7)
     {
         Object_140D81420_3* pLocal8 = (Object_140D81420_3*)pLocal7->p10;

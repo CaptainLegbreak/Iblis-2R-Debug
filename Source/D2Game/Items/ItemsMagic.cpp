@@ -341,7 +341,7 @@ struct Object_140E7EE80
 struct Object_140E7EF60
 {
     char _unk0x00[0x150];
-    unsigned char n150;                 // 0x150
+    unsigned char m_init;                 // 0x150
 };
 struct Object_140E7F280
 {
@@ -1337,8 +1337,8 @@ static int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
     }
     ItemSetRarePrefix((UNIT*)pArg1, nLocal4);
     ItemSetRareSuffix((UNIT*)pArg1, nLocal5);
-    int nLocal6 = 0;
-    int nLocal7 = 0;
+    int nPrefixIndex = 0;
+    int nSuffixIndex = 0;
     void* pLocal8 = ITEMS_GetItemSeed((UNIT*)pArg1);
     int nLocal9;
     if (ITEMSGetType((UNIT*)pArg1) == 58)
@@ -1376,13 +1376,13 @@ static int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
         if (!nLocal12)
         {
 #line 820 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-            BC_ASSERT_TEXT(nLocal6 < 3, "nPrefixIndex < 3");
-            unsigned short nLocal13 = ((unsigned short(*)(UNIT*, int, int, int, int, int, int))ITEMS_RollMagicAffixesNew)((UNIT*)pArg1, 1, 1, 0, 1, pArg2->aA8[nLocal6], 0);
+            BC_ASSERT(nPrefixIndex < 3);
+            unsigned short nLocal13 = ((unsigned short(*)(UNIT*, int, int, int, int, int, int))ITEMS_RollMagicAffixesNew)((UNIT*)pArg1, 1, 1, 0, 1, pArg2->aA8[nPrefixIndex], 0);
             if (nLocal13 > 0)
             {
-                ItemSetMagicPrefix((UNIT*)pArg1, (short)nLocal13, nLocal6);
-                ++nLocal6;
-                if (nLocal6 >= 3)
+                ItemSetMagicPrefix((UNIT*)pArg1, (short)nLocal13, nPrefixIndex);
+                ++nPrefixIndex;
+                if (nPrefixIndex >= 3)
                 {
                     nLocal2 = 1;
                 }
@@ -1396,13 +1396,13 @@ static int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
         else
         {
 #line 837 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemsMagic.cpp"
-            BC_ASSERT_TEXT(nLocal7 < 3, "nSuffixIndex < 3");
-            unsigned short nLocal14 = ((unsigned short(*)(UNIT*, int, int, int, int, int, int))ITEMS_RollMagicAffixesNew)((UNIT*)pArg1, 1, 1, 0, 0, pArg2->aB4[nLocal7], 0);
+            BC_ASSERT(nSuffixIndex < 3);
+            unsigned short nLocal14 = ((unsigned short(*)(UNIT*, int, int, int, int, int, int))ITEMS_RollMagicAffixesNew)((UNIT*)pArg1, 1, 1, 0, 0, pArg2->aB4[nSuffixIndex], 0);
             if (nLocal14 > 0)
             {
-                ItemSetMagicSuffix((UNIT*)pArg1, (short)nLocal14, nLocal7);
-                ++nLocal7;
-                if (nLocal7 >= 3)
+                ItemSetMagicSuffix((UNIT*)pArg1, (short)nLocal14, nSuffixIndex);
+                ++nSuffixIndex;
+                if (nSuffixIndex >= 3)
                 {
                     nLocal1 = 1;
                 }
@@ -1414,7 +1414,7 @@ static int ITEMS_RollRareItemNew(void* pArg1, Object_140E7BDC0* pArg2)
             }
         }
     }
-    if (!nLocal6 && !nLocal7)
+    if (!nPrefixIndex && !nSuffixIndex)
     {
         return 0;
     }
@@ -1936,7 +1936,7 @@ void sub_0000000140E7EE80(Object_140E7EE80* pArg1)
 void* sub_0000000140E7EF60(Object_140E7EF60* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n150, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }

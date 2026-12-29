@@ -308,7 +308,7 @@ void sub_00000001405784B0(int nArg1, Object_14036CC60* pArg2)
     pArg2->n12E = 0xE8C;
     pArg2->n132 = 0;
     pArg2->n134 = 2;
-    Object_14065CA70* pLocal1 = (Object_14065CA70*)sub_000000014065CA70(nArg1);
+    D2QuestLogStrc* pLocal1 = (D2QuestLogStrc*)sub_000000014065CA70(nArg1);
     if (pLocal1)
     {
         pArg2->n130 = pLocal1->n02;
@@ -320,10 +320,10 @@ void sub_00000001405784B0(int nArg1, Object_14036CC60* pArg2)
         Object_1405784B0_3* pLocal5 = (Object_1405784B0_3*)pLocal1->p08;
         if (pLocal5)
         {
-            unsigned char nLocal6 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->n14, 0) ? true : false;
-            unsigned char nLocal7 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->n14, 13) ? true : false;
-            unsigned char nLocal8 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->n14, 1) ? true : false;
-            unsigned char nLocal9 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->n14, 12) ? true : false;
+            unsigned char nLocal6 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->qf, 0) ? true : false;
+            unsigned char nLocal7 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->qf, 13) ? true : false;
+            unsigned char nLocal8 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->qf, 1) ? true : false;
+            unsigned char nLocal9 = ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->qf, 12) ? true : false;
             bool nLocal10 = pLocal1->n10 == 13 && !nLocal7;
             Object_1405784B0_2 tLocal11;
             sub_000000014057A7A0(&tLocal11, &nLocal4, &nArg1, &pArg2, &pLocal5, &nLocal6, &nLocal7, &nLocal8, &pLocal3, &pLocal1, &pLocal2, &nLocal9);
@@ -380,7 +380,7 @@ void sub_00000001405784B0(int nArg1, Object_14036CC60* pArg2)
                 ((void(*)(Object_14036CC60*, unsigned char, int, Object_1405784B0_3*, void*))sub_0000000140579DC0)((Object_14036CC60*)pArg2, nLocal4, nArg1, (Object_1405784B0_3*)pLocal5, 0);
                 return;
             }
-            if (nLocal8 && ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->n14, 15))
+            if (nLocal8 && ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, pLocal1->qf, 15))
             {
                 nLocal4 = 10;
                 if (nArg1 == 37)
@@ -420,7 +420,7 @@ void sub_00000001405784B0(int nArg1, Object_14036CC60* pArg2)
                 ((void(*)(void*))sub_000000014057A8B0)(&tLocal11);
                 return;
             }
-            if (((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal3, pLocal1->n14, 13))
+            if (((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal3, pLocal1->qf, 13))
             {
                 if (nArg1 == 21 && !((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, 21, 0) && ((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal2, 21, 4))
                 {
@@ -440,7 +440,7 @@ void sub_00000001405784B0(int nArg1, Object_14036CC60* pArg2)
                 }
                 return;
             }
-            if (((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal3, pLocal1->n14, 15) && !nLocal7 && !nLocal8)
+            if (((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal3, pLocal1->qf, 15) && !nLocal7 && !nLocal8)
             {
                 void* pLocal23 = !sub_0000000140369570() ? (void*)"qstsThankYouComeAgain" : (void*)"qstsThankYouComeAgainMulti";
                 void* pLocal24 = StrGetStringByKey(blz::string_view((const char*)pLocal23));

@@ -692,7 +692,7 @@ struct Object_14055DDD0_1
 struct Object_14055DF90
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
+    unsigned char m_init;                      // 0x08
 };
 struct Object_14055E3F0
 {
@@ -1048,26 +1048,26 @@ void* sub_000000014054CB00(void* pArg1, unsigned char nArg2)
 // 0x000000014054D150
 int sub_000000014054D150(void* pArg1)
 {
-    int nLocal1 = 0;
+    int numSlots = 0;
     if (pArg1)
     {
         void* pLocal2 = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 288);
         void* pLocal3 = sub_0000000140A6C8B0(pLocal2, 8);
         unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
-        nLocal1 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, 2);
+        numSlots = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, 2);
         if (pLocal3 && ITEMSGetType(pLocal3) == 19)
         {
-            int nLocal5 = sub_00000001409F8A90((UNIT*)pLocal3);
+            int beltType = sub_00000001409F8A90((UNIT*)pLocal3);
 #line 297 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-            if (BC_VERIFY_WITH(nLocal5 >= 0 && nLocal5 < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &nLocal5))
+            if (BC_VERIFY_WITH(beltType >= 0 && beltType < 7, "beltType >= 0 && beltType < NUM_PANELBELTS", "\"Unknown belt type %s\"", sub_0000000140558090, "Unknown belt type %s", &beltType))
             {
-                nLocal1 = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, nLocal5);
+                numSlots = ((int(*)(unsigned char, int))sub_0000000140B108F0)(nLocal4, beltType);
             }
         }
 #line 302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        BC_ASSERT_TEXT(nLocal1 <= 16, "numSlots <= MAX_INV_BELT_SLOTS");
+        BC_ASSERT_TEXT(numSlots <= 16, "numSlots <= MAX_INV_BELT_SLOTS");
     }
-    return nLocal1;
+    return numSlots;
 }
 
 // 0x000000014054D270
@@ -2691,25 +2691,25 @@ void sub_0000000140552C60(void* pArg1, unsigned char nArg2, Object_140552100_9* 
 }
 
 // 0x0000000140552D90
-void sub_0000000140552D90(unsigned char nArg1, void* pArg2, void* pArg3, Object_1403851E0_1* pArg4)
+void sub_0000000140552D90(unsigned char nArg1, void* sourceItem, void* targetItem, Object_1403851E0_1* pArg4)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     if (pLocal1)
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x734);
 #line 1846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_TEXT(pArg3, "targetItem", "A target item must be given to swap a grid item"))
+        if (BC_VERIFY(targetItem, "A target item must be given to swap a grid item"))
         {
-            sub_0000000140A6B520(pLocal2, (UNIT*)pArg3);
+            sub_0000000140A6B520(pLocal2, (UNIT*)targetItem);
         }
 #line 1850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_TEXT(pArg2, "sourceItem", "A source item must be given to swap a grid item"))
+        if (BC_VERIFY(sourceItem, "A source item must be given to swap a grid item"))
         {
-            ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140552D90_2))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg2, By_52D90::sub_0000000140A6A120(nArg1, Object_140552C60{ (unsigned short)(*(unsigned short*)&pArg4->n00), (unsigned short)(*(unsigned short*)&pArg4->n04) }));
+            ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_140552D90_2))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)sourceItem, By_52D90::sub_0000000140A6A120(nArg1, Object_140552C60{ (unsigned short)(*(unsigned short*)&pArg4->n00), (unsigned short)(*(unsigned short*)&pArg4->n04) }));
         }
-        if (pArg3)
+        if (targetItem)
         {
-            sub_00000001405536D0(pLocal2, pArg3);
+            sub_00000001405536D0(pLocal2, targetItem);
         }
     }
 }
@@ -2748,26 +2748,26 @@ void sub_0000000140552F90(UNIT* item, int nArg2)
 }
 
 // 0x0000000140553070
-void sub_0000000140553070(void* pArg1, void* pArg2, int nArg3)
+void sub_0000000140553070(void* sourceItem, void* targetItem, int nArg3)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     if (pLocal1)
     {
         void* pLocal2 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x764);
 #line 1894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_TEXT(pArg2, "targetItem", "A target item must be given to swap a slot item"))
+        if (BC_VERIFY(targetItem, "A target item must be given to swap a slot item"))
         {
-            sub_0000000140A6B520(pLocal2, (UNIT*)pArg2);
+            sub_0000000140A6B520(pLocal2, (UNIT*)targetItem);
         }
 #line 1898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_TEXT(pArg1, "sourceItem", "A source item must be given to swap a slot item"))
+        if (BC_VERIFY(sourceItem, "A source item must be given to swap a slot item"))
         {
             Object_1404D2BA0 tLocal3;
-            ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_1403837F0))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)pArg1, *(Object_1403837F0*)((void*(*)(Object_140A6A060*, int))sub_0000000140A6A060)((Object_140A6A060*)(&tLocal3), nArg3));
+            ((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_1403837F0))ClientTradeInsertItem)((UNIT*)pLocal1, (D2InventoryStrc*)pLocal2, (UNIT*)sourceItem, *(Object_1403837F0*)((void*(*)(Object_140A6A060*, int))sub_0000000140A6A060)((Object_140A6A060*)(&tLocal3), nArg3));
         }
-        if (pArg2)
+        if (targetItem)
         {
-            sub_00000001405536D0(pLocal2, pArg2);
+            sub_00000001405536D0(pLocal2, targetItem);
         }
     }
 }
@@ -2847,26 +2847,26 @@ void sub_00000001405534D0(void* pArg1, int nArg2)
 }
 
 // 0x00000001405535C0
-void sub_00000001405535C0(void* pArg1, void* pArg2, int nArg3)
+void sub_00000001405535C0(void* sourceItem, void* targetItem, int nArg3)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     if (pLocal1)
     {
         void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x794);
 #line 1942 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_TEXT(pArg2, "targetItem", "A target item must be given to swap a belt item"))
+        if (BC_VERIFY(targetItem, "A target item must be given to swap a belt item"))
         {
-            sub_0000000140A6B520(pLocal2, (UNIT*)pArg2);
+            sub_0000000140A6B520(pLocal2, (UNIT*)targetItem);
         }
 #line 1946 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
-        if (BC_VERIFY_TEXT(pArg1, "sourceItem", "A source item must be given to swap a belt item"))
+        if (BC_VERIFY(sourceItem, "A source item must be given to swap a belt item"))
         {
-            INVENTORY_PlaceItemInBeltSlot(pLocal2, (UNIT*)pArg1, nArg3);
-            UNITS_ChangeAnimMode((UNIT*)pArg1, 2);
+            INVENTORY_PlaceItemInBeltSlot(pLocal2, (UNIT*)sourceItem, nArg3);
+            UNITS_ChangeAnimMode((UNIT*)sourceItem, 2);
         }
-        if (pArg2)
+        if (targetItem)
         {
-            sub_00000001405536D0(pLocal2, pArg2);
+            sub_00000001405536D0(pLocal2, targetItem);
         }
     }
 }
@@ -3361,7 +3361,7 @@ void sub_0000000140558AB0(Object_140558AB0* pArg1, void* pArg2)
     void* pLocal2 = operator new(16, pLocal1);
     void* pLocal3 = sub_000000014055B0D0(pArg2);
     sub_00000001405576E0(pLocal2, pLocal3);
-    pArg1->n10 = 1;
+    pArg1->m_set = 1;
 }
 
 // 0x0000000140558D70
@@ -3762,8 +3762,8 @@ void* sub_000000014055CE00(Object_14055CE00* pArg1, void* pArg2)
 // 0x000000014055CF30
 void* sub_000000014055CF30(Object_14040E680* pArg1, Object_14040E680* pArg2)
 {
-    pArg1->n04 = pArg2->n04;
-    if (pArg1->n04)
+    pArg1->m_init = pArg2->m_init;
+    if (pArg1->m_init)
     {
         Object_14040E680* pLocal1 = pArg2;
         float* pLocal2 = (float*)operator new(4, &pArg1->n00);
@@ -3816,10 +3816,10 @@ void sub_000000014055D7A0(Object_140557280* pArg1)
 // 0x000000014055D800
 void sub_000000014055D800(Object_14055D800* pArg1)
 {
-    if (pArg1->p18)
+    if (pArg1->m_pointer)
     {
         void* pLocal1 = sub_00000001405600D0(pArg1);
-        void* pLocal2 = pArg1->p18;
+        void* pLocal2 = pArg1->m_pointer;
         sub_000000014055EF80(pLocal1, pLocal2);
     }
     sub_000000014055D4B0(pArg1);
@@ -3901,7 +3901,7 @@ void* sub_000000014055DDD0(Object_14055DDD0* pArg1, void* pArg2)
 void* sub_000000014055DF90(Object_14055DF90* pArg1)
 {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n08, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -3910,8 +3910,8 @@ void* sub_000000014055DF90(Object_14055DF90* pArg1)
 void* sub_000000014055E0A0(Object_14055D800* pArg1)
 {
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h"
-    BC_ASSERT_TEXT(pArg1->p18, "m_pointer");
-    return pArg1->p18;
+    BC_ASSERT_TEXT(pArg1->m_pointer, "m_pointer");
+    return pArg1->m_pointer;
 }
 
 // 0x000000014055E3F0
@@ -3966,12 +3966,12 @@ void sub_000000014055EF80(void* pArg1, void* pArg2)
 // 0x000000014055F450
 void sub_000000014055F450(Object_140558AB0* pArg1)
 {
-    if (pArg1->n10)
+    if (pArg1->m_set)
     {
         void* pLocal1 = sub_000000014055F840(pArg1);
         ((Interface_14055F450*)pLocal1)->vf0(0);
     }
-    pArg1->n10 = 0;
+    pArg1->m_set = 0;
 }
 
 // 0x000000014055F4C0
@@ -4016,7 +4016,7 @@ bool sub_000000014055F850(void* pArg1, void* pArg2)
 void sub_000000014055F8F0(void* pArg1, void* pArg2)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NoAllocFunction.h"
-    BC_ASSERT_TEXT(((Object_140558AB0*)pArg1)->n10, "m_set");
+    BC_ASSERT_TEXT(((Object_140558AB0*)pArg1)->m_set, "m_set");
     Object_14055F8F0_1** pLocal1 = (Object_14055F8F0_1**)sub_000000014055F840(pArg1);
     ((*pLocal1)->p08)(pLocal1, sub_000000014055B0E0(&pArg2));
 }
@@ -4073,8 +4073,8 @@ void* sub_0000000140562320(Object_140557280* pArg1)
 // 0x00000001405624E0
 void sub_00000001405624E0(Object_14055D800* pArg1, void* pArg2)
 {
-    void* pLocal1 = pArg1->p18;
-    pArg1->p18 = pArg2;
+    void* pLocal1 = pArg1->m_pointer;
+    pArg1->m_pointer = pArg2;
     if (pLocal1)
     {
         void* pLocal2 = sub_00000001405600D0(pArg1);

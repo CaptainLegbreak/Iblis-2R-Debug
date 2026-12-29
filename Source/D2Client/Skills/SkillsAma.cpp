@@ -201,7 +201,7 @@ int sub_0000000140898430(UNIT* pArg1, int nArg2, int nArg3)
     tLocal7.p10 = pArg1;
     tLocal7.n3C = nArg2;
     tLocal7.n40 = nArg3;
-    tLocal7.n20 = nMissile;
+    tLocal7.eClass = nMissile;
     tLocal7.n54 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg2, nArg3);
     for (int nLocal8 = 0; nLocal8 < nLocal2; ++nLocal8)
     {
@@ -240,7 +240,7 @@ int sub_0000000140898770(UNIT* pArg1, int nArg2, int nArg3)
     tLocal7.nDY = nLocal3;
     tLocal7.n3C = nArg2;
     tLocal7.n40 = nArg3;
-    tLocal7.n20 = nLocal5;
+    tLocal7.eClass = nLocal5;
     if (!pLocal6)
         tLocal7.nFlags |= 0x400;
     void* pLocal8 = sub_000000014061AB90(&tLocal7, 0);
@@ -287,7 +287,7 @@ int sub_0000000140898990(UNIT* pArg1, int nArg2, int nArg3)
     tLocal12.nDY = nLocal10;
     tLocal12.n3C = nArg2;
     tLocal12.n40 = nArg3;
-    tLocal12.n20 = nLocal4;
+    tLocal12.eClass = nLocal4;
     tLocal12.n70 = 1;
     for (int nLocal13 = 0; nLocal13 < nLocal11; ++nLocal13)
     {
@@ -336,7 +336,7 @@ int sub_0000000140898BE0(UNIT* pArg1, int nArg2, int nArg3)
     tLocal9.n28 = UnitGetGameY(pArg1);
     tLocal9.n3C = nArg2;
     tLocal9.n40 = nArg3;
-    tLocal9.n20 = nMissile;
+    tLocal9.eClass = nMissile;
     tLocal9.nDX = nLocal8;
     tLocal9.nDY = nLocal7;
     sub_000000014061AB90(&tLocal9, 0);
@@ -463,7 +463,7 @@ int SKILLDESC_CreateMissileAtTarget(UNIT* pArg1, int nArg2, int nArg3)
     tLocal11.p10 = pLocal4;
     tLocal11.n3C = nArg2;
     tLocal11.n40 = nArg3;
-    tLocal11.n20 = nLocal3;
+    tLocal11.eClass = nLocal3;
     tLocal11.nDX = UnitGetGameX(pLocal9);
     tLocal11.nDY = UnitGetGameY(pLocal9);
     void* pLocal12 = sub_000000014061AB90(&tLocal11, 0);

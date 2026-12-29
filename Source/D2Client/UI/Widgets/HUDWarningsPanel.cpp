@@ -204,7 +204,7 @@ struct Object_143EDAC30_8
 };
 struct Object_143EDAC30_9
 {
-    char n00;                           // 0x00
+    char m_infoTextString;                           // 0x00
 };
 struct Object_143EDB550_3
 {
@@ -244,7 +244,7 @@ extern unsigned char g_000000014B843070;   // 0x000000014B843070
 extern char g_0000000149C8A3DC[];   // 0x0000000149C8A3DC
 extern char g_000000014B843130[];   // 0x000000014B843130
 extern void* g_0000000149D2BAA0;   // 0x0000000149D2BAA0
-extern char g_0000000149D2C138[];   // 0x0000000149D2C138
+extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 extern char g_00000001489B2C20[];   // 0x00000001489B2C20
@@ -459,29 +459,29 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
             }
             else
             {
-                if (!sub_000000014036B570(nLocal4) && sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) > (void*)0 && sub_0000000142A47E70((Object_14044F180*)sub_00000001404517D0()))
+                if (!sub_000000014036B570(nLocal4) && sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) > (void*)0 && sub_0000000142A47E70((Object_14044F180*)sub_00000001404517D0()))
                 {
                     void* pLocal15 = (void*)3;
                     char aLocal27[1536] = "";
                     Object_1404F4820 tLocal16;
                     sub_0000000140504A10(&tLocal16);
-                    ((Object_140958DA0*)(&tLocal16))->sub_000000014095BB20((unsigned long long)sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80));
+                    ((Object_140958DA0*)(&tLocal16))->sub_000000014095BB20((unsigned long long)sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
                     Object_143EDAC30_8 tLocal18 = {};
                     unsigned char nLocal17 = tLocal18.n00;
                     unsigned char nLocal19 = nLocal17;
                     unsigned char nLocal20 = nLocal19;
                     void* pLocal21 = sub_00000001403963A0(&tLocal16);
-                    void* pLocal22 = sub_0000000140397840((Object_140397840_1*)(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80));
-                    void* pLocal23 = sub_00000001403963E0(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80);
+                    void* pLocal22 = sub_0000000140397840((Object_140397840_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
+                    void* pLocal23 = sub_00000001403963E0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80);
                     sub_0000000143EDBE50((Object_140382190*)pLocal23, (Object_140382190*)pLocal22, (int*)pLocal21, nLocal20);
                     int nLocal24 = 15;
                     void* pLocal25 = sub_00000001403963A0(&tLocal16);
-                    void* pLocal26 = sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80);
+                    void* pLocal26 = sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80);
                     sub_0000000143C5DA80(pLocal26, pLocal25, (void*)"%s\n", (void*)1536, aLocal27, 15);
                     sub_0000000143EDC1E0(&nLocal7, pLocal10->n00, &pThis->n1E8);
                     void* pLocal28 = &pThis->n1E8;
                     sub_000000014033D8E0(pLocal28, aLocal27);
-                    if (!sub_00000001403975D0(&pThis->n1E8) && ((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n1E8))->n00 == 10)
+                    if (!sub_00000001403975D0(&pThis->n1E8) && ((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n1E8))->m_infoTextString == 10)
                     {
                         ((Object_14103BDD0*)(&pThis->n1E8))->sub_000000014103BDD0();
                     }
@@ -532,7 +532,7 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
     sub_000000014033D8E0(pLocal41, sub_00000001405DB810(GameGetVersion()));
     sub_00000001403D8E40(&pThis->n198, 10);
 #line 337 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HUDWarningsPanel.cpp"
-    if (!sub_00000001403975D0(&pThis->n198) && BC_VERIFY_TEXT(((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n198))->n00 == 10, "m_infoTextString.back() == u8'\\n'", "Somehow info string did not end in a newline??"))
+    if (!sub_00000001403975D0(&pThis->n198) && BC_VERIFY_TEXT(((Object_143EDAC30_9*)sub_0000000141610730(&pThis->n198))->m_infoTextString == 10, "m_infoTextString.back() == u8'\\n'", "Somehow info string did not end in a newline??"))
     {
         ((Object_14103BDD0*)(&pThis->n198))->sub_000000014103BDD0();
     }

@@ -836,7 +836,7 @@ static void NPCMENU_StateMissileBurst(void* pArg1, int nArg2, int nArg3)
             tLocal1.n74 = nLocal5;
             tLocal1.n2C = nLocal3;
             tLocal1.n30 = nLocal4;
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
         }
     }
 }

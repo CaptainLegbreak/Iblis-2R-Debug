@@ -532,7 +532,7 @@ void* sub_0000000140518B70(void*, void*);   // 0x0000000140518B70
 // ControllerManager.cpp
 void sub_000000014051D540(Object_14040F760* pArg1);   // 0x000000014051D540
 void sub_000000014051D8E0(Object_14040F760* pArg1);   // 0x000000014051D8E0
-void Update_14051DCC0(Object_140411250*);   // 0x000000014051DCC0
+void Update_14051DCC0(D2AutomapTilesetStrc*);   // 0x000000014051DCC0
 void sub_000000014051DE20(Object_1403A8960* pArg1, unsigned int nArg2, void* pArg3);   // 0x000000014051DE20
 void sub_000000014051E180(Object_1403A8960* pArg1, unsigned int nArg2);   // 0x000000014051E180
 void sub_000000014051E2A0(void* pArg1);   // 0x000000014051E2A0

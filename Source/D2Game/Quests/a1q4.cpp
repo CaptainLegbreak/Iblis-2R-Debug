@@ -447,7 +447,7 @@ struct Object_140F13800_2
 {
     unsigned char n00;                  // 0x00
     unsigned short n01;                 // 0x01
-    unsigned short a03[6];
+    unsigned short wOrder[6];
     char _unk0x0F[0x1];
 };
 #pragma pack(pop)
@@ -1397,23 +1397,23 @@ void sub_0000000140F13800(void* pArg1, void* pArg2)
         pLocal2->n4A = 1;
         ACT1Q4_SetMonolithOrder(pLocal1);
     }
-    Object_140F13800_2 tLocal3;
-    memset(&tLocal3, 0, 15);
-    tLocal3.n00 = 80;
-    tLocal3.n01 = 4;
+    Object_140F13800_2 Cmd;
+    memset(&Cmd, 0, 15);
+    Cmd.n00 = 80;
+    Cmd.n01 = 4;
     void* pLocal4 = UnitGetClient((UNIT*)pArg2);
     int nLocal5 = 0;
     for (; nLocal5 < 5; ++nLocal5)
     {
-        tLocal3.a03[nLocal5] = (unsigned short)(((unsigned short*)pLocal2)[nLocal5] - 17);
-        if (tLocal3.a03[nLocal5] >= 5)
+        Cmd.wOrder[nLocal5] = (unsigned short)(((unsigned short*)pLocal2)[nLocal5] - 17);
+        if (Cmd.wOrder[nLocal5] >= 5)
         {
 #line 1709 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-            BC_ASSERT_TEXT(tLocal3.a03[nLocal5] < 5, "Cmd.wOrder[idx] < 5");
-            tLocal3.a03[nLocal5] = 0;
+            BC_ASSERT_TEXT(Cmd.wOrder[nLocal5] < 5, "Cmd.wOrder[idx] < 5");
+            Cmd.wOrder[nLocal5] = 0;
         }
     }
-    sub_0000000140C79BB0(pLocal4, &tLocal3);
+    sub_0000000140C79BB0(pLocal4, &Cmd);
 }
 
 // 0x0000000140F13950

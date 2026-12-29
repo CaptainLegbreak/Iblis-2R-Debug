@@ -752,8 +752,8 @@ void* MISSILE_SubmitOffsetRequest(UNIT* pArg1, int nArg2, int nArg3, int nArg4, 
     tLocal2.n3C = nArg7;
     tLocal2.n40 = nArg8;
     tLocal2.n68 = nArg9;
-    tLocal2.n20 = nArg2;
-    return sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+    tLocal2.eClass = nArg2;
+    return sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
 }
 
 // 0x000000014061A430
@@ -782,8 +782,8 @@ void* sub_000000014061A430(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nAr
     tLocal4.n3C = nArg3;
     tLocal4.n40 = nArg4;
     tLocal4.n68 = nArg5;
-    tLocal4.n20 = nArg2;
-    return sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+    tLocal4.eClass = nArg2;
+    return sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
 }
 
 // 0x000000014061A590
@@ -815,7 +815,7 @@ void sub_000000014061A630(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     tLocal4.n3C = nArg6;
     tLocal4.n40 = nArg7;
     tLocal4.n68 = nArg8;
-    tLocal4.n20 = nArg5;
+    tLocal4.eClass = nArg5;
     tLocal4.n68 = nArg8;
     int nLocal5 = 0;
     int nLocal6 = nArg4 * nArg4;
@@ -841,7 +841,7 @@ void sub_000000014061A630(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
             pLocal13 = COLLISION_GetRoomBySubTileCoordinates(pLocal13, tLocal4.n24, tLocal4.n28);
             if (pLocal13)
             {
-                sub_000000014061AB90((Object_14061AB90*)(&tLocal4), (unsigned int)nLocal5);
+                sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), (unsigned int)nLocal5);
                 ++nLocal5;
             }
         }
@@ -865,7 +865,7 @@ void sub_000000014061A920(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     }
     (*(void**)&tLocal3.p08) = sub_000000014039A770(pArg1);
     tLocal3.p10 = pArg1;
-    tLocal3.n20 = nArg2;
+    tLocal3.eClass = nArg2;
     tLocal3.n24 = UnitGetGameX(pArg1);
     tLocal3.n28 = UnitGetGameY(pArg1);
     tLocal3.n3C = MISSILE_GetSkill(pArg1);
@@ -877,7 +877,7 @@ void sub_000000014061A920(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     {
         tLocal3.nDX = g_0000000145C593E0[nLocal4];
         tLocal3.nDY = g_0000000145C59430[nLocal4];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
     }
     if (nArg3 > 0)
     {
@@ -886,13 +886,13 @@ void sub_000000014061A920(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         {
             tLocal3.nDX = g_0000000145C593E0[nLocal5];
             tLocal3.nDY = g_0000000145C59430[nLocal5];
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
         }
     }
 }
 
 // 0x000000014061AB90
-void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
+void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2)
 {
     unsigned char nLocal1 = pArg1->p08 ? UnitGetGameVersion((UNIT const*)pArg1->p08) : (UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion);
     D2MissilesTxt* pLocal2 = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal1, pArg1->n20));
@@ -946,15 +946,15 @@ void* sub_000000014061AB90(Object_14061AB90* pArg1, unsigned int nArg2)
     int nLocal8;
     if (pArg1->n00 & 2)
     {
-        nLocal7 = nLocal3 + pArg1->n2C;
-        nLocal8 = nLocal4 + pArg1->n30;
+        nLocal7 = nLocal3 + pArg1->nDX;
+        nLocal8 = nLocal4 + pArg1->nDY;
     }
     else
     {
         if (pArg1->n00 & 32)
         {
-            nLocal7 = pArg1->n2C;
-            nLocal8 = pArg1->n30;
+            nLocal7 = pArg1->nDX;
+            nLocal8 = pArg1->nDY;
         }
         else
         {
@@ -1249,9 +1249,9 @@ void* MISSILE_SubmitMissileRequest(void* pArg1, int nArg2, int nArg3, int nArg4,
     tLocal1.n3C = nArg5;
     tLocal1.n40 = nArg6;
     tLocal1.n68 = nArg7;
-    tLocal1.n20 = nArg2;
+    tLocal1.eClass = nArg2;
     tLocal1.n78 = nArg9;
-    return sub_000000014061AB90((Object_14061AB90*)(&tLocal1), (unsigned int)nArg8);
+    return sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), (unsigned int)nArg8);
 }
 
 // 0x000000014061BDA0
@@ -1276,9 +1276,9 @@ void* MISSILE_SubmitOwnerRequest(UNIT* pArg1, int nArg2, int nArg3, int nArg4, i
     tLocal2.n3C = nArg5;
     tLocal2.n40 = nArg6;
     tLocal2.n68 = nArg7;
-    tLocal2.n20 = nArg2;
+    tLocal2.eClass = nArg2;
     tLocal2.n78 = nArg9;
-    return sub_000000014061AB90((Object_14061AB90*)(&tLocal2), (unsigned int)nArg8);
+    return sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), (unsigned int)nArg8);
 }
 
 // 0x000000014061BEF0
@@ -1654,10 +1654,10 @@ void* sub_000000014061CF30(UNIT* pArg1, int nArg2)
         memset(&tLocal1, 0, sizeof(D2MissileStrc));
         tLocal1.p08 = pArg1;
         tLocal1.p10 = pArg1;
-        tLocal1.n20 = 84;
+        tLocal1.eClass = 84;
         tLocal1.n40 = 1;
         tLocal1.n68 = -1;
-        pLocal2 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        pLocal2 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
         if (pLocal2)
         {
             sub_00000001409F5610(pLocal2, nArg2);
@@ -1698,7 +1698,7 @@ void MISSILE_SpawnMissilesInRange(void* pArg1, void* pArg2, int nArg3, int nArg4
     {
         return;
     }
-    Object_14061AB90 tLocal2;
+    D2MissileParamStrc tLocal2;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal2)));
     memset(&tLocal2, 0, 152);
     tLocal2.n00 = 1;
@@ -1733,7 +1733,7 @@ void MISSILE_SpawnMissilesInRange(void* pArg1, void* pArg2, int nArg3, int nArg4
                     tLocal2.n20 = ((int*)pArg2)[sub_0000000140491090((D2SeedStrc*)pLocal1, nArg3)];
                     if (sub_0000000140491090((D2SeedStrc*)pLocal1, 100) < nArg6)
                     {
-                        sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+                        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
                     }
                 }
             }
@@ -1770,7 +1770,7 @@ void MISSILE_CltDoOnScreen(UNIT* pArg1, float fArg2)
 // 0x000000014061D520
 void MISSILE_SpawnFollowUp(void* pArg1, int nArg2, int nArg3, int nArg4)
 {
-    Object_14061AB90 tLocal1;
+    D2MissileParamStrc tLocal1;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal1)));
     if (sub_0000000140A65920((D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg1)))
     {
@@ -1795,7 +1795,7 @@ void MISSILE_SpawnFollowUp(void* pArg1, int nArg2, int nArg3, int nArg4)
         tLocal1.n40 = MISSILE_GetLevel((UNIT*)pArg1);
         tLocal1.n68 = GetUnitCastId((UNIT*)pArg1);
         tLocal1.n44 = tLocal1.n40 * 2 - 2;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
         sub_0000000140AF0910(pArg1);
     }
 }
@@ -1835,7 +1835,7 @@ void MISSILE_SpawnRingAround(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int n
     tLocal1.n3C = MISSILE_GetSkill(pArg1);
     tLocal1.n40 = MISSILE_GetLevel(pArg1);
     tLocal1.n68 = GetUnitCastId(pArg1);
-    tLocal1.n20 = nArg5;
+    tLocal1.eClass = nArg5;
     int nLocal2 = UnitGetGameX(pArg1);
     int nLocal3 = UnitGetGameY(pArg1);
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pArg1);
@@ -1847,7 +1847,7 @@ void MISSILE_SpawnRingAround(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int n
         nLocal7 += nLocal7 < 0 ? -nArg4 : nArg4;
         tLocal1.nDX = nLocal2 + nLocal6;
         tLocal1.nDY = nLocal3 + nLocal7;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     }
 }
 
@@ -1925,14 +1925,14 @@ void MISSILE_CltDoRandomTrail(UNIT* pArg1, float fArg2)
         tLocal6.n3C = MISSILE_GetSkill(pArg1);
         tLocal6.n40 = MISSILE_GetLevel(pArg1);
         tLocal6.n68 = GetUnitCastId(pArg1);
-        tLocal6.n20 = pLocal3->CltSubMissile[0];
-        D2MissilesTxt* pLocal7 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, tLocal6.n20));
+        tLocal6.eClass = pLocal3->CltSubMissile[0];
+        D2MissilesTxt* pLocal7 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, tLocal6.eClass));
         if (!pLocal7)
         {
             MISSILE_CltDoDefault(pArg1);
             return;
         }
-        int nLocal8 = sub_0000000140AE7410(nLocal2, nullptr, pLocal1, (unsigned int)(pLocal7->Range), tLocal6.n20, tLocal6.n40);
+        int nLocal8 = sub_0000000140AE7410(nLocal2, nullptr, pLocal1, (unsigned int)(pLocal7->Range), tLocal6.eClass, tLocal6.n40);
         if (nLocal8 != 0)
         {
             tLocal6.nFlags |= 0x8000;
@@ -1945,10 +1945,10 @@ void MISSILE_CltDoRandomTrail(UNIT* pArg1, float fArg2)
                 switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 3))
                 {
                 case 0:
-                    tLocal6.n20 = pLocal3->CltSubMissile[1];
+                    tLocal6.eClass = pLocal3->CltSubMissile[1];
                     break;
                 case 1:
-                    tLocal6.n20 = pLocal3->CltSubMissile[2];
+                    tLocal6.eClass = pLocal3->CltSubMissile[2];
                 }
             }
             else
@@ -1956,7 +1956,7 @@ void MISSILE_CltDoRandomTrail(UNIT* pArg1, float fArg2)
                 switch (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
                 {
                 case 0:
-                    tLocal6.n20 = pLocal3->CltSubMissile[1];
+                    tLocal6.eClass = pLocal3->CltSubMissile[1];
                 }
             }
         }
@@ -1971,7 +1971,7 @@ void MISSILE_CltDoRandomTrail(UNIT* pArg1, float fArg2)
             nLocal10 = sub_0000000140AF4240(pArg1);
             sub_0000000140AF4170(pArg1, nLocal10 + 1);
         }
-        UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal6), (unsigned int)nLocal10);
+        UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), (unsigned int)nLocal10);
         if (pLocal11)
         {
             sub_0000000140AF1DA0(pLocal11, sub_0000000140AF1D60(pArg1));
@@ -2050,11 +2050,11 @@ void MISSILE_CltDoTimedSubMissile(UNIT* pArg1, float fArg2)
         tLocal4.n3C = MISSILE_GetSkill(pArg1);
         tLocal4.n40 = MISSILE_GetLevel(pArg1);
         tLocal4.n68 = GetUnitCastId(pArg1);
-        tLocal4.n20 = pLocal3->CltSubMissile[0];
+        tLocal4.eClass = pLocal3->CltSubMissile[0];
         tLocal4.n44 = pLocal3->CltParam[0] < 1 ? 1 : pLocal3->CltParam[0];
         tLocal4.n70 = 5;
         tLocal4.n74 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 512);
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
         sub_0000000140AF0910(pArg1);
     }
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -2110,11 +2110,11 @@ void MISSILE_CltDoLightGrow(UNIT* pArg1, float fArg2)
         (*(void**)&tLocal18.p08) = sub_000000014039A770(pArg1);
         tLocal18.n24 = UnitGetGameX(pArg1);
         tLocal18.n28 = UnitGetGameY(pArg1);
-        tLocal18.n20 = pLocal2->CltSubMissile[0];
+        tLocal18.eClass = pLocal2->CltSubMissile[0];
         tLocal18.n3C = MISSILE_GetSkill(pArg1);
         tLocal18.n40 = MISSILE_GetLevel(pArg1);
         tLocal18.n68 = GetUnitCastId(pArg1);
-        void* pLocal19 = sub_000000014061AB90((Object_14061AB90*)(&tLocal18), 0);
+        void* pLocal19 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal18), 0);
         if (pLocal19)
         {
             GFXUTIL_SetMotionVectorA(pLocal19, -nLocal9, 0, nLocal7);
@@ -2122,8 +2122,8 @@ void MISSILE_CltDoLightGrow(UNIT* pArg1, float fArg2)
         }
         if (pLocal2->CltSubMissile[1] > 0)
         {
-            tLocal18.n20 = pLocal2->CltSubMissile[1];
-            pLocal19 = sub_000000014061AB90((Object_14061AB90*)(&tLocal18), 0);
+            tLocal18.eClass = pLocal2->CltSubMissile[1];
+            pLocal19 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal18), 0);
             if (pLocal19)
             {
                 GFXUTIL_SetMotionVectorA(pLocal19, -nLocal9, 0, nLocal7);
@@ -2166,7 +2166,7 @@ void* MISSILE_SpawnAtRandomUnitInRange(UNIT* pArg1, int nArg2, int nArg3, int nA
     tLocal5.n3C = MISSILE_GetSkill(pArg1);
     tLocal5.n40 = MISSILE_GetLevel(pArg1);
     tLocal5.n68 = GetUnitCastId(pArg1);
-    tLocal5.n20 = nArg4;
+    tLocal5.eClass = nArg4;
     --nArg2;
     int nLocal6 = nArg2 - sub_0000000140491100(pLocal3, nArg2 << 1);
     int nLocal7 = nArg2 - sub_0000000140491100(pLocal3, nArg2 << 1);
@@ -2174,7 +2174,7 @@ void* MISSILE_SpawnAtRandomUnitInRange(UNIT* pArg1, int nArg2, int nArg3, int nA
     tLocal5.n28 = UnitGetGameY(pArg1) + nLocal7;
     if (COLLISION_CheckMask(pLocal2, tLocal5.n24, tLocal5.n28, 4))
         return nullptr;
-    return sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+    return sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
 }
 
 // 0x000000014061ED90
@@ -2519,12 +2519,12 @@ void MISSILE_CltDoHomingSubMissile(UNIT* pArg1, float fArg2)
             tLocal19.n28 = UnitGetGameY(pArg1);
             tLocal19.n5C = MISSILE_GetTotalFrames(pArg1) - 1;
             tLocal19.n38 = 0;
-            tLocal19.n20 = pLocal2->CltSubMissile[0];
+            tLocal19.eClass = pLocal2->CltSubMissile[0];
             tLocal19.p08 = pLocal3;
             tLocal19.n3C = MISSILE_GetSkill(pArg1);
             tLocal19.n40 = MISSILE_GetLevel(pArg1);
             tLocal19.n68 = GetUnitCastId(pArg1);
-            void* pLocal20 = sub_000000014061AB90((Object_14061AB90*)(&tLocal19), 0);
+            void* pLocal20 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal19), 0);
             if (pLocal20)
                 sub_0000000140AF1920(pLocal20, 0);
         }
@@ -2563,14 +2563,14 @@ void MISSILE_CltDoRandomSubMissile(UNIT* pArg1, float fArg2)
         tLocal3.n3C = MISSILE_GetSkill(pArg1);
         tLocal3.n40 = MISSILE_GetLevel(pArg1);
         tLocal3.n68 = GetUnitCastId(pArg1);
-        tLocal3.n20 = pLocal2->CltSubMissile[0];
+        tLocal3.eClass = pLocal2->CltSubMissile[0];
         int nLocal4 = 0;
         if (UnitGetType(pArg1) == 3)
         {
             nLocal4 = sub_0000000140AF4240(pArg1);
             sub_0000000140AF4170(pArg1, nLocal4 + 1);
         }
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal3), (unsigned int)nLocal4);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), (unsigned int)nLocal4);
         sub_0000000140AF0910(pArg1);
     }
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -2644,9 +2644,9 @@ void MISSILE_CltDoCopySubMissile(UNIT* pArg1, float fArg2)
         tLocal5.n3C = MISSILE_GetSkill(pArg1);
         tLocal5.n40 = MISSILE_GetLevel(pArg1);
         tLocal5.n68 = GetUnitCastId(pArg1);
-        tLocal5.n20 = pLocal2->CltSubMissile[0];
+        tLocal5.eClass = pLocal2->CltSubMissile[0];
         tLocal5.n44 = pLocal2->CltParam[0];
-        UNIT* pLocal6 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        UNIT* pLocal6 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
         if (pLocal6)
         {
             bool bLocal7 = ((bool(*)(void*))PATH_GetDirection)(UnitGetPath(pArg1));
@@ -2690,7 +2690,7 @@ void MISSILE_CltDoRing(UNIT* pArg1, float fArg2)
     tLocal5.n3C = MISSILE_GetSkill(pArg1);
     tLocal5.n40 = MISSILE_GetLevel(pArg1);
     tLocal5.n68 = GetUnitCastId(pArg1);
-    tLocal5.n20 = pLocal2->CltSubMissile[0];
+    tLocal5.eClass = pLocal2->CltSubMissile[0];
     unsigned int nLocal6 = sub_0000000140AF1960(pArg1);
     (void)(nLocal6 >= 0 && nLocal6 < 64 || (_wassert((wchar_t const*)L"nDirectionIndex >= 0 && nDirectionIndex < nDirections", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x523), 0));
     nLocal6 %= 64;
@@ -2698,7 +2698,7 @@ void MISSILE_CltDoRing(UNIT* pArg1, float fArg2)
     tLocal5.nDY = g_0000000145C59270[(unsigned long long)nLocal6];
     nLocal6 = (nLocal6 + pLocal2->CltParam[1]) % 64;
     sub_0000000140AF19A0(pArg1, nLocal6);
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
     sub_0000000140AF0910(pArg1);
     MISSILE_CltDoCommon(pArg1, fArg2);
 }
@@ -2801,7 +2801,7 @@ void MISSILE_CltDoDelayedSpawn(UNIT* pArg1, float fArg2)
         D2MissileStrc tLocal5;
         memset(&tLocal5, 0, sizeof(D2MissileStrc));
         tLocal5.nFlags = 2;
-        tLocal5.n20 = pLocal2->CltSubMissile[0];
+        tLocal5.eClass = pLocal2->CltSubMissile[0];
         tLocal5.n3C = MISSILE_GetSkill(pArg1);
         tLocal5.n40 = MISSILE_GetLevel(pArg1);
         tLocal5.n68 = GetUnitCastId(pArg1);
@@ -2819,7 +2819,7 @@ void MISSILE_CltDoDelayedSpawn(UNIT* pArg1, float fArg2)
             D2SeedStrc* pLocal11 = UNITS_GetSeed(pArg1);
             tLocal5.nDX = sub_0000000140491090(pLocal11, nLocal10) + 1;
         }
-        void* pLocal12 = sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        void* pLocal12 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
         if (pLocal12)
         {
             sub_0000000140AF1A20(pLocal12, tLocal5.nDX);
@@ -2857,10 +2857,10 @@ void MISSILE_CltDoWeave(UNIT* pArg1, float fArg2)
         tLocal4.n3C = MISSILE_GetSkill(pArg1);
         tLocal4.n40 = MISSILE_GetLevel(pArg1);
         tLocal4.n68 = GetUnitCastId(pArg1);
-        tLocal4.n20 = pLocal2->CltSubMissile[0];
+        tLocal4.eClass = pLocal2->CltSubMissile[0];
         tLocal4.n70 = 5;
         tLocal4.n74 = UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x5E3);
-        void* pLocal5 = sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        void* pLocal5 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
         if (pLocal5)
             GFXUTIL_SetMotionVectorA(pLocal5, 0, 0, GFXUTIL_GetMotionAZ(pArg1));
         sub_0000000140AF0910(pArg1);
@@ -2993,10 +2993,10 @@ void MISSILE_CltDoObjectSpawn(UNIT* pArg1, float fArg2)
                         tLocal25.n3C = MISSILE_GetSkill(pArg1);
                         tLocal25.n40 = MISSILE_GetLevel(pArg1);
                         tLocal25.n68 = GetUnitCastId(pArg1);
-                        tLocal25.n20 = pLocal2->CltSubMissile[1];
+                        tLocal25.eClass = pLocal2->CltSubMissile[1];
                         tLocal25.nDX = UnitGetGameX(pLocal24);
                         tLocal25.nDY = UnitGetGameY(pLocal24);
-                        sub_000000014061AB90((Object_14061AB90*)(&tLocal25), 0);
+                        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal25), 0);
                         if (!sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pLocal24)), 4))
                             sub_0000000140AF1B20(pArg1, UnitGetIdEx(pLocal15, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x695));
                     }
@@ -3030,20 +3030,20 @@ void MISSILE_CltDoPickSubMissile(void* pArg1, float fArg2)
     int nLocal6 = sub_0000000140491100(pLocal4, pLocal2->CltParam[0] * 2 + 1) - pLocal2->CltParam[0];
     int nLocal7 = UnitGetGameX((UNIT*)pArg1) + sub_0000000140491100(pLocal4, pLocal2->CltParam[1] * 2 + 1) - pLocal2->CltParam[1];
     int nLocal8 = UnitGetGameY((UNIT*)pArg1) + sub_0000000140491100(pLocal4, pLocal2->CltParam[1] * 2 + 1) - pLocal2->CltParam[1];
-    Object_14061AB90 tLocal9;
+    D2MissileParamStrc tLocal9;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal9)));
     memset(&tLocal9, 0, 152);
     tLocal9.n00 = 33;
     tLocal9.p08 = sub_000000014039A770((UNIT*)pArg1);
     tLocal9.n24 = nLocal7;
     tLocal9.n28 = nLocal8;
-    tLocal9.n2C = nLocal7 + nLocal5;
-    tLocal9.n30 = nLocal8 + nLocal6;
+    tLocal9.nDX = nLocal7 + nLocal5;
+    tLocal9.nDY = nLocal8 + nLocal6;
     tLocal9.n3C = MISSILE_GetSkill((UNIT*)pArg1);
     tLocal9.n40 = MISSILE_GetLevel((UNIT*)pArg1);
     tLocal9.n68 = GetUnitCastId((UNIT*)pArg1);
     tLocal9.n20 = (short)((unsigned short*)pLocal2->CltSubMissile)[0];
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
     sub_0000000140AF0910(pArg1);
     MISSILE_CltDoCommon(pArg1, fArg2);
 }
@@ -3051,7 +3051,7 @@ void MISSILE_CltDoPickSubMissile(void* pArg1, float fArg2)
 // 0x0000000140622080
 static void* sub_0000000140622080(void* pArg1, void* pArg2, int nArg3, int nArg4)
 {
-    Object_14061AB90 tLocal2;
+    D2MissileParamStrc tLocal2;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal2)));
     memset(&tLocal2, 0, 152);
     tLocal2.n00 = 2;
@@ -3061,17 +3061,17 @@ static void* sub_0000000140622080(void* pArg1, void* pArg2, int nArg3, int nArg4
     tLocal2.n3C = MISSILE_GetSkill((UNIT*)pArg2);
     tLocal2.n40 = MISSILE_GetLevel((UNIT*)pArg2);
     tLocal2.n68 = GetUnitCastId((UNIT*)pArg2);
-    tLocal2.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), nArg4 * 2 + 1) - nArg4;
-    tLocal2.n30 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), nArg4 * 2 + 1) - nArg4;
-    if (!tLocal2.n2C && !tLocal2.n30)
+    tLocal2.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), nArg4 * 2 + 1) - nArg4;
+    tLocal2.nDY = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), nArg4 * 2 + 1) - nArg4;
+    if (!tLocal2.nDX && !tLocal2.nDY)
     {
-        tLocal2.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), nArg4 - 1) + 1;
+        tLocal2.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg2), nArg4 - 1) + 1;
     }
-    void* pLocal1 = sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+    void* pLocal1 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
     if (pLocal1)
     {
-        sub_0000000140AF1A20(pLocal1, tLocal2.n2C);
-        sub_0000000140AF21A0(pLocal1, tLocal2.n30);
+        sub_0000000140AF1A20(pLocal1, tLocal2.nDX);
+        sub_0000000140AF21A0(pLocal1, tLocal2.nDY);
     }
     sub_0000000140AF0910(pArg2);
     return pLocal1;
@@ -3109,7 +3109,7 @@ void MISSILE_CltDoSubMissileTimers(void* pArg1, float fArg2)
         int nLocal6 = sub_0000000140AF2260(pArg1);
         if (nLocal6 <= 0)
         {
-            Object_14061AB90 tLocal7;
+            D2MissileParamStrc tLocal7;
             sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal7)));
             memset(&tLocal7, 0, 152);
             tLocal7.n00 = 258;
@@ -3119,13 +3119,13 @@ void MISSILE_CltDoSubMissileTimers(void* pArg1, float fArg2)
             tLocal7.n3C = MISSILE_GetSkill((UNIT*)pArg1);
             tLocal7.n40 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5) + 1;
             tLocal7.n68 = GetUnitCastId((UNIT*)pArg1);
-            tLocal7.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal4 * 2 + 1) - nLocal4;
-            tLocal7.n30 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal4 * 2 + 1) - nLocal4;
-            if (!tLocal7.n2C && !tLocal7.n30)
+            tLocal7.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal4 * 2 + 1) - nLocal4;
+            tLocal7.nDY = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal4 * 2 + 1) - nLocal4;
+            if (!tLocal7.nDX && !tLocal7.nDY)
             {
-                tLocal7.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal4 - 1) + 1;
+                tLocal7.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal4 - 1) + 1;
             }
-            void* pLocal8 = sub_000000014061AB90((Object_14061AB90*)(&tLocal7), 0);
+            void* pLocal8 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal7), 0);
             if (pLocal8)
             {
                 sub_0000000140AF1DA0(pLocal8, sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5));
@@ -3163,8 +3163,8 @@ void MISSILE_CltDoTurn(UNIT* pArg1, float fArg2)
         tLocal4.n3C = MISSILE_GetSkill(pArg1);
         tLocal4.n40 = MISSILE_GetLevel(pArg1);
         tLocal4.n68 = GetUnitCastId(pArg1);
-        tLocal4.n20 = pLocal2->CltSubMissile[0];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        tLocal4.eClass = pLocal2->CltSubMissile[0];
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
         sub_0000000140AF0910(pArg1);
     }
     int nLocal5 = pLocal2->CltParam[0] < 1 ? 1 : pLocal2->CltParam[0];
@@ -3230,12 +3230,12 @@ void MISSILE_CltDoOwnerQuad(UNIT* pArg1, float fArg2)
     tLocal6.n3C = MISSILE_GetSkill(pArg1);
     tLocal6.n40 = MISSILE_GetLevel(pArg1);
     tLocal6.n68 = GetUnitCastId(pArg1);
-    tLocal6.n20 = pLocal2->CltSubMissile[0];
+    tLocal6.eClass = pLocal2->CltSubMissile[0];
     for (int nLocal7 = 0; nLocal7 < 4; ++nLocal7)
     {
         tLocal6.n24 = nLocal4 + g_0000000145C593A8[nLocal7];
         tLocal6.n28 = nLocal5 + g_0000000145C593C0[nLocal7];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal6), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), 0);
     }
     sub_0000000140AF0910(pArg1);
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -3259,8 +3259,8 @@ void sub_0000000140622BA0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         tLocal6.n3C = MISSILE_GetSkill(pArg2);
         tLocal6.n40 = MISSILE_GetLevel(pArg2);
         tLocal6.n68 = GetUnitCastId(pArg2);
-        tLocal6.n20 = nArg3;
-        void* pLocal7 = sub_000000014061AB90((Object_14061AB90*)(&tLocal6), 0);
+        tLocal6.eClass = nArg3;
+        void* pLocal7 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), 0);
         if (pLocal7)
         {
             int nLocal8 = sub_0000000140491100(UNITS_GetSeed(pArg2), nLocal3);
@@ -3331,7 +3331,7 @@ void MISSILE_SpawnPeriodicMissile(void* pArg1, void* pArg2, int nArg3, int nArg4
         int nLocal7 = sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal3);
         nLocal5 = nLocal7 - nLocal3 / 2;
     }
-    Object_14061AB90 tLocal8;
+    D2MissileParamStrc tLocal8;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal8)));
     memset(&tLocal8, 0, 152);
     tLocal8.n00 = 1;
@@ -3342,7 +3342,7 @@ void MISSILE_SpawnPeriodicMissile(void* pArg1, void* pArg2, int nArg3, int nArg4
     tLocal8.n20 = nArg3;
     tLocal8.n24 = UnitGetGameX((UNIT*)pArg2) + nLocal4;
     tLocal8.n28 = UnitGetGameY((UNIT*)pArg2) + nLocal5;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal8), 0);
 }
 
 // 0x00000001406230F0
@@ -3365,7 +3365,7 @@ void sub_00000001406230F0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     memset(&tLocal3, 0, sizeof(D2MissileStrc));
     tLocal3.nFlags = 1;
     (*(void**)&tLocal3.p08) = pArg1;
-    tLocal3.n20 = nArg3;
+    tLocal3.eClass = nArg3;
     tLocal3.n3C = MISSILE_GetSkill(pArg2);
     tLocal3.n40 = MISSILE_GetLevel(pArg2);
     tLocal3.n68 = GetUnitCastId(pArg2);
@@ -3385,7 +3385,7 @@ void sub_00000001406230F0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         {
             tLocal3.n24 = nLocal6;
             tLocal3.n28 = nLocal7;
-            void* pLocal9 = sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+            void* pLocal9 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
             if (!pLocal9)
                 continue;
             sub_00000001405F0EB0(pLocal9);
@@ -3514,8 +3514,8 @@ void MISSILE_CltDoScatterSub(UNIT* pArg1, float fArg2)
             tLocal9.n3C = MISSILE_GetSkill(pArg1);
             tLocal9.n40 = MISSILE_GetLevel(pArg1);
             tLocal9.n68 = GetUnitCastId(pArg1);
-            tLocal9.n20 = pLocal2->CltSubMissile[0];
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+            tLocal9.eClass = pLocal2->CltSubMissile[0];
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
         }
     }
     sub_0000000140AF0910(pArg1);
@@ -3641,14 +3641,14 @@ void MISSILE_CltDoPerpendicular(UNIT* pArg1, float fArg2)
         tLocal12.n3C = MISSILE_GetSkill(pArg1);
         tLocal12.n40 = MISSILE_GetLevel(pArg1);
         tLocal12.n68 = GetUnitCastId(pArg1);
-        tLocal12.n20 = pLocal2->CltSubMissile[0];
+        tLocal12.eClass = pLocal2->CltSubMissile[0];
         tLocal12.n44 = pLocal2->CltParam[0];
         tLocal12.nDX = sub_0000000140AF19E0(pArg1);
         tLocal12.nDY = sub_0000000140AF2160(pArg1);
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal12), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal12), 0);
         tLocal12.nDX = -sub_0000000140AF19E0(pArg1);
         tLocal12.nDY = -sub_0000000140AF2160(pArg1);
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal12), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal12), 0);
         sub_0000000140AF0910(pArg1);
     }
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -3675,9 +3675,9 @@ void MISSILE_CltDoPathSubMissile(UNIT* pArg1, float fArg2)
         tLocal3.n3C = MISSILE_GetSkill(pArg1);
         tLocal3.n40 = MISSILE_GetLevel(pArg1);
         tLocal3.n68 = GetUnitCastId(pArg1);
-        tLocal3.n20 = pLocal2->CltSubMissile[0];
+        tLocal3.eClass = pLocal2->CltSubMissile[0];
         tLocal3.n44 = pLocal2->CltParam[0];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
         sub_0000000140AF0910(pArg1);
     }
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -3758,7 +3758,7 @@ void MISSILE_CltDoSeededSpawn(void* pArg1, float fArg2)
         MISSILE_CltDoCommon(pArg1, fArg2);
         return;
     }
-    Object_14061AB90 tLocal19;
+    D2MissileParamStrc tLocal19;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal19)));
     memset(&tLocal19, 0, 152);
     tLocal19.n00 = 0x2001;
@@ -3769,7 +3769,7 @@ void MISSILE_CltDoSeededSpawn(void* pArg1, float fArg2)
     tLocal19.n20 = (short)((unsigned short*)pLocal2->CltSubMissile)[0];
     tLocal19.n24 = nLocal16;
     tLocal19.n28 = nLocal17;
-    void* pLocal20 = sub_000000014061AB90((Object_14061AB90*)(&tLocal19), 0);
+    void* pLocal20 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal19), 0);
     if (pLocal20)
     {
         CUNIT_MarkUnitDead((UNIT*)pLocal20);
@@ -3777,7 +3777,7 @@ void MISSILE_CltDoSeededSpawn(void* pArg1, float fArg2)
     if ((short)((unsigned short*)pLocal2->CltSubMissile)[1] >= 0)
     {
         tLocal19.n20 = (short)((unsigned short*)pLocal2->CltSubMissile)[1];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal19), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal19), 0);
     }
     sub_0000000140AF0910(pArg1);
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -3878,7 +3878,7 @@ void MISSILE_CltDoTimedBurst(void* pArg1, float fArg2)
     {
         int nLocal4 = UnitGetGameX((UNIT*)pArg1);
         int nLocal5 = UnitGetGameY((UNIT*)pArg1);
-        Object_14061AB90 tLocal6;
+        D2MissileParamStrc tLocal6;
         sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal6)));
         memset(&tLocal6, 0, 152);
         tLocal6.n00 = 0x2001;
@@ -3889,14 +3889,14 @@ void MISSILE_CltDoTimedBurst(void* pArg1, float fArg2)
         tLocal6.n68 = GetUnitCastId((UNIT*)pArg1);
         tLocal6.n24 = nLocal4;
         tLocal6.n28 = nLocal5;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal6), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), 0);
         int nLocal7 = pLocal2->CltParam[3];
         int nLocal8 = 0;
         for (; nLocal8 < pLocal2->CltParam[2]; ++nLocal8)
         {
             tLocal6.n24 = nLocal4 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal7 * 2 + 1) - nLocal7;
             tLocal6.n28 = nLocal5 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal7 * 2 + 1) - nLocal7;
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal6), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), 0);
         }
     }
     if ((short)((unsigned short*)pLocal2->CltSubMissile)[1] >= 0 && nLocal3 == pLocal2->CltParam[1])
@@ -3905,7 +3905,7 @@ void MISSILE_CltDoTimedBurst(void* pArg1, float fArg2)
         if (pLocal9)
         {
             UNITS_SetFlag((UNIT*)pLocal9, 0x40000, 1);
-            Object_14061AB90 tLocal10;
+            D2MissileParamStrc tLocal10;
             sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal10)));
             memset(&tLocal10, 0, 152);
             tLocal10.n00 = 0x2000;
@@ -3915,7 +3915,7 @@ void MISSILE_CltDoTimedBurst(void* pArg1, float fArg2)
             tLocal10.n3C = MISSILE_GetSkill((UNIT*)pArg1);
             tLocal10.n40 = MISSILE_GetLevel((UNIT*)pArg1);
             tLocal10.n68 = GetUnitCastId((UNIT*)pArg1);
-            void* pLocal11 = sub_000000014061AB90((Object_14061AB90*)(&tLocal10), 0);
+            void* pLocal11 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal10), 0);
             if (pLocal11 && pLocal2->ProgSound > 0)
             {
                 SOUNDINST_PlaySound(pLocal2->ProgSound, (UNIT*)pLocal11, 0, 0, 0);
@@ -3954,7 +3954,7 @@ void MISSILE_CltDoMirrorPair(UNIT* pArg1, float fArg2)
         tLocal6.n3C = MISSILE_GetSkill(pArg1);
         tLocal6.n40 = MISSILE_GetLevel(pArg1);
         tLocal6.n68 = GetUnitCastId(pArg1);
-        tLocal6.n20 = pLocal2->CltSubMissile[0];
+        tLocal6.eClass = pLocal2->CltSubMissile[0];
         int nLocal7 = 0;
         if (UnitGetType(pArg1) == 3)
         {
@@ -3963,10 +3963,10 @@ void MISSILE_CltDoMirrorPair(UNIT* pArg1, float fArg2)
         }
         tLocal6.nDX = nLocal4;
         tLocal6.nDY = nLocal5;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal6), (unsigned int)nLocal7);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), (unsigned int)nLocal7);
         tLocal6.nDX = -nLocal4;
         tLocal6.nDY = -nLocal5;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal6), (unsigned int)(nLocal7 + 1));
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), (unsigned int)(nLocal7 + 1));
         sub_0000000140AF0910(pArg1);
     }
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -3991,8 +3991,8 @@ void MISSILE_CltDoOwnerSubMissile(UNIT* pArg1, float fArg2)
         tLocal3.n3C = MISSILE_GetSkill(pArg1);
         tLocal3.n40 = MISSILE_GetLevel(pArg1);
         tLocal3.n68 = GetUnitCastId(pArg1);
-        tLocal3.n20 = pLocal2->CltSubMissile[0];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+        tLocal3.eClass = pLocal2->CltSubMissile[0];
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
         sub_0000000140AF0910(pArg1);
     }
     MISSILE_CltDoSeekTarget(pArg1, fArg2);
@@ -4041,8 +4041,8 @@ void sub_00000001406258C0(UNIT* pArg1, float fArg2)
     tLocal8.n3C = MISSILE_GetSkill(pArg1);
     tLocal8.n40 = MISSILE_GetLevel(pArg1);
     tLocal8.n68 = GetUnitCastId(pArg1);
-    tLocal8.n20 = pLocal2->CltSubMissile[nLocal6];
-    void* pLocal9 = sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
+    tLocal8.eClass = pLocal2->CltSubMissile[nLocal6];
+    void* pLocal9 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal8), 0);
     if (pLocal9)
         sub_00000001406198A0((UNIT*)pLocal9, nullptr, 1);
     sub_0000000140AF0910(pArg1);
@@ -4084,8 +4084,8 @@ void MISSILE_CltDoOwnerTarget(UNIT* pArg1, float fArg2)
     tLocal8.n3C = MISSILE_GetSkill(pArg1);
     tLocal8.n40 = MISSILE_GetLevel(pArg1);
     tLocal8.n68 = GetUnitCastId(pArg1);
-    tLocal8.n20 = pLocal2->CltSubMissile[0];
-    UNIT* pLocal9 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
+    tLocal8.eClass = pLocal2->CltSubMissile[0];
+    UNIT* pLocal9 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal8), 0);
     if (pLocal9)
     {
         PATH_SetType((D2DynamicPathStrc*)(UnitGetPath(pLocal9)), 14);
@@ -4181,7 +4181,7 @@ int sub_00000001406260B0(UNIT* pArg1, void* pArg2)
     {
         tLocal4.nDX = g_0000000145C59480[nLocal6];
         tLocal4.nDY = g_0000000145C594A8[nLocal6];
-        void* pLocal7 = sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        void* pLocal7 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
         if (pLocal7)
         {
             sub_0000000140AF1A20(pLocal7, g_0000000145C59480[nLocal6]);
@@ -4311,8 +4311,8 @@ int MISSILE_CltHitUnit(UNIT* pArg1, UNIT* pArg2)
             tLocal6.n3C = MISSILE_GetSkill(pArg1);
             tLocal6.n40 = MISSILE_GetLevel(pArg1);
             tLocal6.n68 = GetUnitCastId(pArg1);
-            tLocal6.n20 = 204;
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal6), 0);
+            tLocal6.eClass = 204;
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), 0);
         }
         if (pLocal2->cHitPar[2] == 2 || pLocal2->cHitPar[2] == 3)
             return 1;
@@ -4557,23 +4557,23 @@ int MISSILE_CltHitRingSubMissiles(UNIT* pArg1, void* pArg2)
     tLocal9.n68 = GetUnitCastId(pArg1);
     if (pLocal2->CltHitSubMissile[0] >= 0)
     {
-        tLocal9.n20 = pLocal2->CltHitSubMissile[0];
+        tLocal9.eClass = pLocal2->CltHitSubMissile[0];
         int nLocal10 = pLocal2->cHitPar[0];
         for (int nLocal11 = 0; nLocal11 < nLocal10; ++nLocal11)
         {
             tLocal9.n24 = nLocal7 + g_0000000145C59628[nLocal11 % 5];
             tLocal9.n28 = nLocal8 + g_0000000145C59640[nLocal11 % 5];
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
         }
     }
     if (pLocal2->CltHitSubMissile[1] >= 0)
     {
-        tLocal9.n20 = pLocal2->CltHitSubMissile[1];
+        tLocal9.eClass = pLocal2->CltHitSubMissile[1];
         tLocal9.nFlags = 0x8001;
         tLocal9.n5C = MISSILE_GetSkillMissileRange(nLocal1, nLocal3, nLocal4);
         tLocal9.n24 = nLocal7;
         tLocal9.n28 = nLocal8;
-        UNIT* pLocal12 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+        UNIT* pLocal12 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
         if (pLocal12)
         {
             D2GfxLightStrc* pLocal13 = UNITS_GetLight((UNIT const*)pLocal12);
@@ -4585,25 +4585,25 @@ int MISSILE_CltHitRingSubMissiles(UNIT* pArg1, void* pArg2)
     int nLocal14 = 0;
     if (pLocal2->CltHitSubMissile[2] >= 0)
     {
-        tLocal9.n20 = pLocal2->CltHitSubMissile[2];
+        tLocal9.eClass = pLocal2->CltHitSubMissile[2];
         int nLocal15 = pLocal2->cHitPar[1];
         nLocal14 = nLocal15;
         for (int nLocal16 = 0; nLocal16 < nLocal15; ++nLocal16)
         {
             tLocal9.n24 = nLocal7 + g_0000000145C59570[nLocal16 % 18];
             tLocal9.n28 = nLocal8 + g_0000000145C595D0[nLocal16 % 18];
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
         }
     }
     if (pLocal2->CltHitSubMissile[3] >= 0)
     {
-        tLocal9.n20 = pLocal2->CltHitSubMissile[3];
+        tLocal9.eClass = pLocal2->CltHitSubMissile[3];
         int nLocal17 = pLocal2->cHitPar[2];
         for (int nLocal18 = nLocal14; nLocal18 < nLocal17 + nLocal14; ++nLocal18)
         {
             tLocal9.n24 = nLocal7 + g_0000000145C59570[nLocal18 % 18];
             tLocal9.n28 = nLocal8 + g_0000000145C595D0[nLocal18 % 18];
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
         }
     }
     return 1;
@@ -4661,10 +4661,10 @@ static int MISSILE_CreateCallbackMissile(Object_140627F60_1* pArg1, UNIT* pArg2)
     tLocal2.n3C = pLocal1->n10;
     tLocal2.n40 = pLocal1->n14;
     tLocal2.n68 = pLocal1->n20;
-    tLocal2.n20 = pLocal1->n1C;
+    tLocal2.eClass = pLocal1->n1C;
     tLocal2.nDX = UnitGetGameX(pArg2);
     tLocal2.nDY = UnitGetGameY(pArg2);
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
     return 1;
 }
 
@@ -4727,7 +4727,7 @@ static int MISSILE_HitScanCallback(Object_140628350_1* pArg1, UNIT* pArg2)
     tLocal3.n3C = pLocal1->n18;
     tLocal3.n40 = pLocal1->n1C;
     tLocal3.n68 = pLocal1->n28;
-    tLocal3.n20 = pLocal1->n24;
+    tLocal3.eClass = pLocal1->n24;
     int nLocal4 = UnitGetGameX(pArg2);
     int nLocal5 = UnitGetGameY(pArg2);
     if (pArg2 == pLocal1->p10)
@@ -4739,7 +4739,7 @@ static int MISSILE_HitScanCallback(Object_140628350_1* pArg1, UNIT* pArg2)
     tLocal3.nDX = nLocal4;
     tLocal3.nDY = nLocal5;
     tLocal3.p18 = pLocal2;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
     return 1;
 }
 
@@ -4805,7 +4805,7 @@ static int MISSILE_CreateMissileFan(UNIT* pArg1, UNIT* pArg2, int nArg3, int nAr
     tLocal3.nFlags = 31;
     tLocal3.p08 = pArg1;
     tLocal3.p10 = pArg2;
-    tLocal3.n20 = nArg3;
+    tLocal3.eClass = nArg3;
     tLocal3.n24 = UnitGetGameX(pArg2);
     tLocal3.n28 = UnitGetGameY(pArg2);
     tLocal3.n3C = nArg4;
@@ -4817,7 +4817,7 @@ static int MISSILE_CreateMissileFan(UNIT* pArg1, UNIT* pArg2, int nArg3, int nAr
     {
         tLocal3.nDX = g_0000000145C59658[nLocal4];
         tLocal3.nDY = g_0000000145C59680[nLocal4];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
     }
     return 1;
 }
@@ -4868,7 +4868,7 @@ int sub_0000000140628B30(UNIT* pArg1, void* pArg2)
     memset(&tLocal8, 0, sizeof(D2MissileStrc));
     tLocal8.nFlags = 1;
     tLocal8.p08 = pLocal3;
-    tLocal8.n20 = pLocal2->CltHitSubMissile[0];
+    tLocal8.eClass = pLocal2->CltHitSubMissile[0];
     tLocal8.n3C = nLocal5;
     tLocal8.n40 = nLocal5;
     tLocal8.n68 = GetUnitCastId(pArg1);
@@ -4879,7 +4879,7 @@ int sub_0000000140628B30(UNIT* pArg1, void* pArg2)
         tLocal8.nFlags |= 0x8000;
         tLocal8.n5C = nLocal7;
     }
-    UNIT* pLocal9 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
+    UNIT* pLocal9 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal8), 0);
     if (pLocal9)
     {
         bool bLocal10 = ((bool(*)(void*))PATH_GetDirection)(UnitGetPath(pArg1));
@@ -4908,13 +4908,13 @@ int MISSILE_HitRing64(UNIT* pArg1, void* pArg2)
     tLocal5.n3C = MISSILE_GetSkill(pArg1);
     tLocal5.n40 = MISSILE_GetLevel(pArg1);
     tLocal5.n68 = GetUnitCastId(pArg1);
-    tLocal5.n20 = pLocal3->CltHitSubMissile[0];
+    tLocal5.eClass = pLocal3->CltHitSubMissile[0];
     int nLocal6 = pLocal3->cHitPar[0] < 1 ? 1 : pLocal3->cHitPar[0];
     for (int nLocal7 = 0; nLocal7 < nLocal1; nLocal7 += nLocal6)
     {
         tLocal5.nDX = g_0000000145C596B0[nLocal7];
         tLocal5.nDY = g_0000000145C597F0[nLocal7];
-        void* pLocal8 = sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        void* pLocal8 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
         if (pLocal8)
         {
             sub_0000000140AF1A20(pLocal8, g_0000000145C596B0[nLocal7]);
@@ -4943,13 +4943,13 @@ int sub_0000000140629020(UNIT* pArg1, void* pArg2)
     tLocal5.n3C = MISSILE_GetSkill(pArg1);
     tLocal5.n40 = MISSILE_GetLevel(pArg1);
     tLocal5.n68 = GetUnitCastId(pArg1);
-    tLocal5.n20 = pLocal3->CltHitSubMissile[0];
+    tLocal5.eClass = pLocal3->CltHitSubMissile[0];
     int nLocal6 = pLocal3->cHitPar[0] < 1 ? 1 : pLocal3->cHitPar[0];
     for (int nLocal7 = 0; nLocal7 < nLocal1; nLocal7 += nLocal6)
     {
         tLocal5.nDX = g_0000000145C59930[nLocal7];
         tLocal5.nDY = g_0000000145C59A70[nLocal7];
-        void* pLocal8 = sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        void* pLocal8 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
         if (pLocal8)
         {
             sub_0000000140AF1A20(pLocal8, g_0000000145C59930[nLocal7]);
@@ -5025,7 +5025,7 @@ int MISSILE_CltHitScatter(void* pArg1, void* pArg2)
     {
         return 1;
     }
-    Object_14061AB90 tLocal4;
+    D2MissileParamStrc tLocal4;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal4)));
     memset(&tLocal4, 0, 152);
     tLocal4.n00 = 258;
@@ -5040,13 +5040,13 @@ int MISSILE_CltHitScatter(void* pArg1, void* pArg2)
     for (; nLocal7 < nLocal6; ++nLocal7)
     {
         tLocal4.n40 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5) + 1;
-        tLocal4.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5 * 2 + 1) - nLocal5;
-        tLocal4.n30 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5 * 2 + 1) - nLocal5;
-        if (!tLocal4.n2C && !tLocal4.n30)
+        tLocal4.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5 * 2 + 1) - nLocal5;
+        tLocal4.nDY = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5 * 2 + 1) - nLocal5;
+        if (!tLocal4.nDX && !tLocal4.nDY)
         {
-            tLocal4.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5) + 1;
+            tLocal4.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5) + 1;
         }
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
     }
     return 1;
 }
@@ -5120,7 +5120,7 @@ int sub_0000000140629B30(void* pArg1, void* pArg2)
     {
         return 1;
     }
-    Object_14061AB90 tLocal4;
+    D2MissileParamStrc tLocal4;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal4)));
     memset(&tLocal4, 0, 152);
     tLocal4.n00 = 3;
@@ -5145,7 +5145,7 @@ int sub_0000000140629B30(void* pArg1, void* pArg2)
         nLocal5 = sub_0000000140AE7590(nLocal1, (UNIT*)pLocal3, ((int*)&pLocal8->calc)[3], nLocal6, nLocal7);
         nLocal5 = nLocal5 < 1 ? 1 : nLocal5;
     }
-    sub_0000000140704540(nLocal5, (Object_14061AB90*)(&tLocal4));
+    sub_0000000140704540(nLocal5, (D2MissileParamStrc*)(&tLocal4));
     return 1;
 }
 
@@ -5211,7 +5211,7 @@ static void MISSILE_SpawnHitBurst(UNIT* pArg1, int nArg2, int nArg3, int nArg4, 
         tLocal6.nFlags = 0x524;
         (*(void**)&tLocal6.p08) = pLocal1;
         tLocal6.p10 = pArg1;
-        tLocal6.n20 = 456;
+        tLocal6.eClass = 456;
         tLocal6.n3C = nLocal2;
         tLocal6.n40 = nLocal3;
         tLocal6.n68 = GetUnitCastId(pArg1);
@@ -5227,7 +5227,7 @@ static void MISSILE_SpawnHitBurst(UNIT* pArg1, int nArg2, int nArg3, int nArg4, 
             {
                 tLocal6.nDX = nLocal11;
                 tLocal6.nDY = nLocal12;
-                sub_000000014061AB90((Object_14061AB90*)(&tLocal6), (unsigned int)nLocal9);
+                sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), (unsigned int)nLocal9);
                 ++nLocal9;
             }
         }
@@ -5269,7 +5269,7 @@ int sub_000000014062A4B0(UNIT* pArg1, void* pArg2)
     tLocal3.n28 = UnitGetGameY(pArg1);
     tLocal3.n3C = MISSILE_GetSkill(pArg1);
     (*(void**)&tLocal3.p08) = sub_000000014039A770(pArg1);
-    tLocal3.n20 = pLocal2->CltHitSubMissile[0];
+    tLocal3.eClass = pLocal2->CltHitSubMissile[0];
     tLocal3.n40 = MISSILE_GetLevel(pArg1);
     tLocal3.n68 = GetUnitCastId(pArg1);
     if (pLocal2->cHitPar[1] != 0)
@@ -5326,10 +5326,10 @@ int MISSILE_CltHitLob(UNIT* pArg1, void* pArg2)
     tLocal3.n3C = MISSILE_GetSkill(pArg1);
     tLocal3.n40 = MISSILE_GetLevel(pArg1);
     tLocal3.n68 = GetUnitCastId(pArg1);
-    tLocal3.n20 = pLocal2->CltHitSubMissile[0];
+    tLocal3.eClass = pLocal2->CltHitSubMissile[0];
     tLocal3.nDX = sub_00000001409F5770(pArg1);
     tLocal3.nDY = sub_00000001409F57A0(pArg1);
-    UNIT* pLocal4 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+    UNIT* pLocal4 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
     if (pLocal4)
     {
         GFXUTIL_SetMotionParams(pLocal4, pLocal2->cHitPar[0], pLocal2->cHitPar[1]);
@@ -5374,18 +5374,18 @@ int MISSILE_CltHitTripleSubMissiles(UNIT* pArg1, void* pArg2)
     tLocal4.n68 = GetUnitCastId(pArg1);
     if (pLocal2->CltHitSubMissile[0] >= 0)
     {
-        tLocal4.n20 = pLocal2->CltHitSubMissile[0];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        tLocal4.eClass = pLocal2->CltHitSubMissile[0];
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
     }
     if (pLocal2->CltHitSubMissile[1] >= 0)
     {
-        tLocal4.n20 = pLocal2->CltHitSubMissile[1];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        tLocal4.eClass = pLocal2->CltHitSubMissile[1];
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
     }
     if (pLocal2->CltHitSubMissile[2] >= 0)
     {
-        tLocal4.n20 = pLocal2->CltHitSubMissile[2];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        tLocal4.eClass = pLocal2->CltHitSubMissile[2];
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
     }
     return 1;
 }
@@ -5402,13 +5402,13 @@ int MISSILE_CltHitSubMissileDir(UNIT* pArg1, void* pArg2)
         return 1;
     D2MissileStrc tLocal4;
     memset(&tLocal4, 0, sizeof(D2MissileStrc));
-    tLocal4.n20 = pLocal2->CltHitSubMissile[0];
+    tLocal4.eClass = pLocal2->CltHitSubMissile[0];
     tLocal4.n3C = MISSILE_GetSkill(pArg1);
     tLocal4.n40 = MISSILE_GetLevel(pArg1);
     tLocal4.n68 = GetUnitCastId(pArg1);
     (*(void**)&tLocal4.p08) = pLocal3;
     tLocal4.p10 = pArg1;
-    UNIT* pLocal5 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+    UNIT* pLocal5 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
     if (pLocal5)
     {
         bool bLocal6 = ((bool(*)(void*))PATH_GetDirection)(UnitGetPath(pArg1));
@@ -5453,13 +5453,13 @@ int MISSILE_CltHitSubMissilesWithMotion(UNIT* pArg1, void* pArg2)
     tLocal3.n68 = GetUnitCastId(pArg1);
     if (pLocal2->CltHitSubMissile[0] >= 0)
     {
-        tLocal3.n20 = pLocal2->CltHitSubMissile[0];
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+        tLocal3.eClass = pLocal2->CltHitSubMissile[0];
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
     }
     if (pLocal2->CltHitSubMissile[1] >= 0)
     {
-        tLocal3.n20 = pLocal2->CltHitSubMissile[1];
-        void* pLocal4 = sub_000000014061AB90((Object_14061AB90*)(&tLocal3), 0);
+        tLocal3.eClass = pLocal2->CltHitSubMissile[1];
+        void* pLocal4 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal3), 0);
         if (pLocal4)
             GFXUTIL_SetMotionVectorA(pLocal4, 0, 0, pLocal2->cHitPar[0]);
     }
@@ -5572,8 +5572,8 @@ static void MISSILE_SpawnScattered(UNIT* pArg1, int nArg2, int nArg3)
     tLocal4.n3C = MISSILE_GetSkill(pArg1);
     tLocal4.n40 = MISSILE_GetLevel(pArg1);
     tLocal4.n68 = GetUnitCastId(pArg1);
-    tLocal4.n20 = nArg3;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+    tLocal4.eClass = nArg3;
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
 }
 
 // 0x000000014062B790
@@ -5720,8 +5720,8 @@ static void sub_000000014062BD10(UNIT* pArg1, void* pArg2, int nArg3)
     tLocal1.n3C = MISSILE_GetSkill(pArg1);
     tLocal1.n40 = MISSILE_GetLevel(pArg1);
     tLocal1.n68 = GetUnitCastId(pArg1);
-    tLocal1.n20 = 377;
-    void* pLocal7 = sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+    tLocal1.eClass = 377;
+    void* pLocal7 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     if (pLocal7)
     {
         sub_00000001405F0EB0(pLocal7);
@@ -5770,11 +5770,11 @@ int MISSILE_SpawnOwnerSubMissile(UNIT* pArg1, void* pArg2)
         memset(&tLocal1, 0, sizeof(D2MissileStrc));
         (*(void**)&tLocal1.p08) = pLocal2;
         tLocal1.p10 = pArg1;
-        tLocal1.n20 = 375;
+        tLocal1.eClass = 375;
         tLocal1.n3C = MISSILE_GetSkill(pArg1);
         tLocal1.n40 = MISSILE_GetLevel(pArg1);
         tLocal1.n68 = GetUnitCastId(pArg1);
-        void* pLocal3 = sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        void* pLocal3 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
         if (pLocal3)
             sub_0000000140AF1B20(pLocal3, sub_0000000140AF1AE0(pArg1));
     }
@@ -5793,7 +5793,7 @@ int MISSILE_SpawnHellfireFragments(UNIT* pArg1, void* pArg2)
         memset(&tLocal2, 0, sizeof(D2MissileStrc));
         tLocal2.nFlags = 0x8005;
         (*(void**)&tLocal2.p08) = pLocal4;
-        tLocal2.n20 = 376;
+        tLocal2.eClass = 376;
         tLocal2.n3C = MISSILE_GetSkill(pArg1);
         tLocal2.n40 = MISSILE_GetLevel(pArg1);
         tLocal2.n68 = GetUnitCastId(pArg1);
@@ -5801,7 +5801,7 @@ int MISSILE_SpawnHellfireFragments(UNIT* pArg1, void* pArg2)
         tLocal2.n5C = sub_0000000140AE7410(nLocal1, nullptr, pLocal4, (unsigned int)(pLocal3->Range), 373, tLocal2.n40);
         tLocal2.n24 = UnitGetGameX(pArg1);
         tLocal2.n28 = UnitGetGameY(pArg1);
-        void* pLocal5 = sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+        void* pLocal5 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
         if (pLocal5)
         {
             sub_0000000140AF1B20(pLocal5, sub_0000000140AF1AE0(pArg1));
@@ -5883,7 +5883,7 @@ static void MISSILE_SpawnFragmentRing(void* pArg1, int nArg2)
                 nLocal8 = tLocal2.aA0[nLocal6];
             }
             tLocal2.n5C = sub_0000000140AE7410(nLocal1, 0, pLocal5, (unsigned int)(pLocal3->Range), 374, tLocal2.n40) * (tLocal2.aD8[nLocal6] >= tLocal2.aA0[nLocal6] ? nLocal7 + nLocal8 * 2 >> 1 : nLocal8 + nLocal7 * 2 >> 1) / 6;
-            void* pLocal9 = sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+            void* pLocal9 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
             if (pLocal9)
             {
                 sub_0000000140AF1B20(pLocal9, nArg2);
@@ -5928,7 +5928,7 @@ void MISSILE_CltDoFallingSpawn(void* pArg1, float fArg2)
         int nLocal9 = 5;
         if (pLocal4)
         {
-            Object_14061AB90 tLocal10;
+            D2MissileParamStrc tLocal10;
             sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal10)));
             int nLocal11 = UnitGetGameX((UNIT*)pLocal4) + sub_0000000140491090((D2SeedStrc*)pLocal8, nLocal9 << 1) - nLocal9;
             int nLocal12 = UnitGetGameY((UNIT*)pLocal4) + sub_0000000140491090((D2SeedStrc*)pLocal8, nLocal9 << 1) - nLocal9;
@@ -5936,13 +5936,13 @@ void MISSILE_CltDoFallingSpawn(void* pArg1, float fArg2)
             tLocal10.n00 = 32;
             tLocal10.p08 = pLocal4;
             tLocal10.p10 = pArg1;
-            tLocal10.n2C = nLocal11;
-            tLocal10.n30 = nLocal12;
+            tLocal10.nDX = nLocal11;
+            tLocal10.nDY = nLocal12;
             tLocal10.n3C = MISSILE_GetSkill((UNIT*)pArg1);
             tLocal10.n40 = MISSILE_GetLevel((UNIT*)pArg1);
             tLocal10.n68 = GetUnitCastId((UNIT*)pArg1);
             tLocal10.n20 = 382;
-            void* pLocal13 = sub_000000014061AB90((Object_14061AB90*)(&tLocal10), 0);
+            void* pLocal13 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal10), 0);
             if (pLocal13)
             {
                 int nLocal14 = sub_0000000140491090((D2SeedStrc*)pLocal8, 3) + 3;
@@ -6009,7 +6009,7 @@ void MISSILE_CltDoSpreadSpawn(void* pArg1, float fArg2)
         tLocal15.n40 = MISSILE_GetLevel((UNIT*)pArg1);
         tLocal15.n68 = GetUnitCastId((UNIT*)pArg1);
         tLocal15.n20 = 339;
-        void* pLocal16 = sub_000000014061AB90((Object_14061AB90*)(&tLocal15), 0);
+        void* pLocal16 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal15), 0);
         if (pLocal16)
         {
             GFXUTIL_SetMotionVectorA(pLocal16, 0, 0, 70);
@@ -6035,7 +6035,7 @@ void MISSILE_CltDoSpreadSpawn(void* pArg1, float fArg2)
         tLocal15.nE0 = MISSILE_GetLevel((UNIT*)pArg1);
         tLocal15.n108 = GetUnitCastId((UNIT*)pArg1);
         tLocal15.nC0 = 150;
-        void* pLocal20 = sub_000000014061AB90((Object_14061AB90*)(&tLocal15.nA0), 0);
+        void* pLocal20 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal15.nA0), 0);
         if (pLocal20)
         {
             sub_00000001409F9A70((UNIT*)pLocal20, 64);
@@ -6061,7 +6061,7 @@ int sub_000000014062CF10(UNIT* pArg1, void* pArg2)
     (*(void**)&tLocal5.p08) = sub_000000014039A770(pArg1);
     tLocal5.n24 = nLocal3;
     tLocal5.n28 = nLocal4;
-    tLocal5.n20 = 349;
+    tLocal5.eClass = 349;
     tLocal5.n3C = MISSILE_GetSkill(pArg1);
     tLocal5.n40 = MISSILE_GetLevel(pArg1);
     tLocal5.n68 = GetUnitCastId(pArg1);
@@ -6076,7 +6076,7 @@ int sub_000000014062CF10(UNIT* pArg1, void* pArg2)
         }
         tLocal5.n74 = tLocal5.nDX;
         tLocal5.n70 = 1;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
     }
     return 1;
 }
@@ -6124,7 +6124,7 @@ void MISSILE_CltDoRateJitterSpawn(UNIT* pArg1, float fArg2)
         memset(&tLocal6, 0, sizeof(D2MissileStrc));
         tLocal6.nFlags = 1;
         (*(void**)&tLocal6.p08) = sub_000000014039A770(pArg1);
-        tLocal6.n20 = 351;
+        tLocal6.eClass = 351;
         tLocal6.n3C = MISSILE_GetSkill(pArg1);
         tLocal6.n3C = MISSILE_GetSkill(pArg1);
         tLocal6.n40 = MISSILE_GetLevel(pArg1);
@@ -6141,7 +6141,7 @@ void MISSILE_CltDoRateJitterSpawn(UNIT* pArg1, float fArg2)
             nLocal9 <<= 1;
             tLocal6.n24 = nLocal4 + nLocal8;
             tLocal6.n28 = nLocal5 + nLocal9;
-            void* pLocal10 = sub_000000014061AB90((Object_14061AB90*)(&tLocal6), 0);
+            void* pLocal10 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal6), 0);
             if (pLocal10)
                 sub_0000000140AF1B20(pLocal10, UnitGetIdEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x1825));
         }
@@ -6180,7 +6180,7 @@ int sub_000000014062D6A0(UNIT* pArg1, void* pArg2)
     memset(&tLocal2, 0, sizeof(D2MissileStrc));
     tLocal2.nFlags = 0xA021;
     (*(void**)&tLocal2.p08) = sub_000000014039A770(pArg1);
-    tLocal2.n20 = 352;
+    tLocal2.eClass = 352;
     tLocal2.n3C = MISSILE_GetSkill(pArg1);
     tLocal2.n40 = MISSILE_GetLevel(pArg1);
     tLocal2.n68 = GetUnitCastId(pArg1);
@@ -6189,7 +6189,7 @@ int sub_000000014062D6A0(UNIT* pArg1, void* pArg2)
     tLocal2.n28 = UnitGetGameY(pArg1);
     tLocal2.nDX = UnitGetGameX(pLocal1);
     tLocal2.nDY = UnitGetGameY(pLocal1);
-    void* pLocal3 = sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+    void* pLocal3 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
     if (pLocal3)
         sub_0000000140AF1B20(pLocal3, UnitGetIdEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp"), 0x1864));
     return 1;
@@ -6288,7 +6288,7 @@ void MISSILE_CltDoPeriodicSpawn(void* pArg1, float fArg2)
     int nLocal1 = MISSILE_GetFramesLeft((UNIT*)pArg1);
     if (!(nLocal1 % 4))
     {
-        Object_14061AB90 tLocal2;
+        D2MissileParamStrc tLocal2;
         sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal2)));
         memset(&tLocal2, 0, 152);
         tLocal2.n00 = 0x2521;
@@ -6299,9 +6299,9 @@ void MISSILE_CltDoPeriodicSpawn(void* pArg1, float fArg2)
         tLocal2.n68 = GetUnitCastId((UNIT*)pArg1);
         tLocal2.n24 = UnitGetGameX((UNIT*)pArg1);
         tLocal2.n28 = UnitGetGameY((UNIT*)pArg1);
-        tLocal2.n2C = tLocal2.n24 - sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 12);
-        tLocal2.n30 = tLocal2.n28 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 13) - 6;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+        tLocal2.nDX = tLocal2.n24 - sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 12);
+        tLocal2.nDY = tLocal2.n28 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 13) - 6;
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
     }
     sub_0000000140AF0910(pArg1);
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -6350,7 +6350,7 @@ void MISSILE_CltDoScatterRate(UNIT* pArg1, float fArg2)
         memset(&tLocal5, 0, sizeof(D2MissileStrc));
         tLocal5.nFlags = 0x2001;
         (*(void**)&tLocal5.p08) = sub_000000014039A770(pArg1);
-        tLocal5.n20 = 42;
+        tLocal5.eClass = 42;
         tLocal5.n3C = MISSILE_GetSkill(pArg1);
         tLocal5.n40 = MISSILE_GetLevel(pArg1);
         tLocal5.n68 = GetUnitCastId(pArg1);
@@ -6358,14 +6358,14 @@ void MISSILE_CltDoScatterRate(UNIT* pArg1, float fArg2)
         int nLocal8 = sub_0000000140491090(pLocal6, 40) - 20;
         tLocal5.n24 = nLocal3 + nLocal7;
         tLocal5.n28 = nLocal4 + nLocal8;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
     }
     if (!(nLocal1 % (&g_0000000145C59D80[nLocal2])->an00[2]))
     {
         memset(&tLocal5, 0, sizeof(D2MissileStrc));
         tLocal5.nFlags = 0x2001;
         (*(void**)&tLocal5.p08) = sub_000000014039A770(pArg1);
-        tLocal5.n20 = 364;
+        tLocal5.eClass = 364;
         tLocal5.n3C = MISSILE_GetSkill(pArg1);
         tLocal5.n40 = MISSILE_GetLevel(pArg1);
         tLocal5.n68 = GetUnitCastId(pArg1);
@@ -6373,7 +6373,7 @@ void MISSILE_CltDoScatterRate(UNIT* pArg1, float fArg2)
         int nLocal10 = sub_0000000140491090(pLocal6, 40) - 20;
         tLocal5.n24 = nLocal3 + nLocal9;
         tLocal5.n28 = nLocal4 + nLocal10;
-        UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal5), 0);
+        UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal5), 0);
         if (pLocal11)
         {
             GFXUTIL_SetMotionVectorA(pLocal11, 0, 0, 150);
@@ -6416,7 +6416,7 @@ static void sub_000000014062E4F0(UNIT* pArg1, UNIT* pArg2, int nArg3)
     memset(&tLocal1, 0, sizeof(D2MissileStrc));
     tLocal1.nFlags = 1;
     tLocal1.p08 = pArg1;
-    tLocal1.n20 = nArg3;
+    tLocal1.eClass = nArg3;
     tLocal1.n3C = MISSILE_GetSkill(pArg2);
     tLocal1.n40 = MISSILE_GetLevel(pArg2);
     tLocal1.n68 = GetUnitCastId(pArg1);
@@ -6425,7 +6425,7 @@ static void sub_000000014062E4F0(UNIT* pArg1, UNIT* pArg2, int nArg3)
     int nLocal7 = UnitGetGameY(pArg2);
     tLocal1.n28 = nLocal7 + (int)((unsigned long long)sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 20)) - 10;
     tLocal1.n78 = 2;
-    pLocal3 = sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+    pLocal3 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     if (!pLocal3)
         return;
     unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -6548,7 +6548,7 @@ static void sub_000000014062E910(void* pArg1, void* pArg2)
     tLocal1.n68 = GetUnitCastId((UNIT*)pArg2);
     tLocal1.n2C = nLocal6;
     tLocal1.n30 = -nLocal5;
-    pLocal2 = sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+    pLocal2 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     if (!pLocal2)
     {
         return;
@@ -6569,13 +6569,13 @@ static void sub_000000014062EBD0(void* pArg1, UNIT* pArg2)
     tLocal1.p10 = pArg2;
     tLocal1.nDX = 20 - sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 40);
     tLocal1.nDY = 20 - sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 40);
-    tLocal1.n20 = 285;
+    tLocal1.eClass = 285;
     tLocal1.n3C = MISSILE_GetSkill(pArg2);
     tLocal1.n40 = MISSILE_GetLevel(pArg2);
     tLocal1.n68 = GetUnitCastId(pArg2);
     if (tLocal1.nDX == 0 && tLocal1.nDY == 0)
         tLocal1.nDX = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 19) + 1;
-    pLocal2 = sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+    pLocal2 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     if (pLocal2)
     {
         sub_0000000140AF1A20(pLocal2, tLocal1.nDX);
@@ -6641,13 +6641,13 @@ static void sub_000000014062F060(UNIT* pArg1, int nArg2, int nArg3)
     memset(&tLocal2, 0, sizeof(D2MissileStrc));
     tLocal2.nFlags = 0x2001;
     (*(void**)&tLocal2.p08) = sub_000000014039A770(pArg1);
-    tLocal2.n20 = sub_0000000140491090(pLocal1, 3) + 635;
+    tLocal2.eClass = sub_0000000140491090(pLocal1, 3) + 635;
     tLocal2.n3C = MISSILE_GetSkill(pArg1);
     tLocal2.n40 = MISSILE_GetLevel(pArg1);
     tLocal2.n68 = GetUnitCastId(pArg1);
     tLocal2.n24 = nArg2;
     tLocal2.n28 = nArg3;
-    UNIT* pLocal3 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)(&tLocal2), 0);
+    UNIT* pLocal3 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal2), 0);
     if (pLocal3)
     {
         GFXUTIL_SetMotionVectorA(pLocal3, 0, 0, 250);
@@ -6680,19 +6680,19 @@ void MISSILE_CltDoBaalStormMissile(void* pArg1, float fArg2)
     if (!(nLocal3 % ((int*)((void*)((Object_14062F210*)g_0000000145C59DC8 + nLocal4)))[1]) && ((int*)((Object_14062F210*)g_0000000145C59DC8 + nLocal4))[2])
     {
         int nLocal6 = sub_0000000140491090((D2SeedStrc*)pLocal2, 1) + 626;
-        Object_14061AB90 tLocal7;
+        D2MissileParamStrc tLocal7;
         sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal7)));
         memset(&tLocal7, 0, 152);
         tLocal7.n00 = 2;
         tLocal7.p08 = pLocal1;
         tLocal7.p10 = pArg1;
-        tLocal7.n2C = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 40) - 20;
-        tLocal7.n30 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 40) - 20;
+        tLocal7.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 40) - 20;
+        tLocal7.nDY = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 40) - 20;
         tLocal7.n20 = nLocal6;
         tLocal7.n3C = MISSILE_GetSkill((UNIT*)pArg1);
         tLocal7.n40 = MISSILE_GetLevel((UNIT*)pArg1);
         tLocal7.n68 = GetUnitCastId((UNIT*)pArg1);
-        void* pLocal8 = sub_000000014061AB90((Object_14061AB90*)(&tLocal7), 0);
+        void* pLocal8 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal7), 0);
         if (pLocal8)
         {
             sub_0000000140AF1B20(pLocal8, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1AE1));
@@ -6955,12 +6955,12 @@ static void sub_0000000140630260(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal1.n3C = MISSILE_GetSkill(pArg2);
     tLocal1.n40 = MISSILE_GetLevel(pArg2);
     tLocal1.n68 = GetUnitCastId(pArg2);
-    tLocal1.n20 = 615;
+    tLocal1.eClass = 615;
     tLocal1.n24 = nArg3;
     tLocal1.n28 = nArg4;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
-    tLocal1.n20 = 616;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
+    tLocal1.eClass = 616;
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
 }
 
 // 0x00000001406304B0
@@ -7035,8 +7035,8 @@ void MISSILE_CltDoMissileSpray(UNIT* pArg1, float fArg2)
         tLocal1.n3C = MISSILE_GetSkill(pArg1);
         tLocal1.n40 = MISSILE_GetLevel(pArg1);
         tLocal1.n68 = GetUnitCastId(pArg1);
-        tLocal1.n20 = 542;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        tLocal1.eClass = 542;
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     }
     sub_0000000140AF0910(pArg1);
     MISSILE_CltDoCommon(pArg1, fArg2);
@@ -7081,7 +7081,7 @@ int sub_0000000140630AA0(void* pArg1, void* pArg2)
     int nLocal7 = UnitGetGameY((UNIT*)pArg1);
     int nLocal8 = nLocal6 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5 * 2 + 1) - nLocal5;
     int nLocal9 = nLocal7 + sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), nLocal5 * 2 + 1) - nLocal5;
-    Object_14061AB90 tLocal10;
+    D2MissileParamStrc tLocal10;
     sub_000000014057F5D0((Object_14057F5D0*)((D2MissileStrc*)(&tLocal10)));
     memset(&tLocal10, 0, 152);
     tLocal10.n00 = 32;
@@ -7091,9 +7091,9 @@ int sub_0000000140630AA0(void* pArg1, void* pArg2)
     tLocal10.n40 = MISSILE_GetLevel((UNIT*)pArg1);
     tLocal10.n68 = GetUnitCastId((UNIT*)pArg1);
     tLocal10.n20 = (short)((unsigned short*)pLocal2->CltHitSubMissile)[0];
-    tLocal10.n2C = nLocal8;
-    tLocal10.n30 = nLocal9;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal10), 0);
+    tLocal10.nDX = nLocal8;
+    tLocal10.nDY = nLocal9;
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal10), 0);
     return 1;
 }
 
@@ -7147,7 +7147,7 @@ void sub_0000000140630E10(UNIT* pArg1, float fArg2)
         for (Object_140630E10* pLocal10 = (Object_140630E10*)sub_000000014063B800((Object_14063B800_1*)pLocal8); pLocal9 != pLocal10; ++pLocal9)
         {
             Object_140630E10* pLocal11 = pLocal9;
-            sub_000000014061AB90((Object_14061AB90*)pLocal11, 0);
+            sub_000000014061AB90((D2MissileParamStrc*)pLocal11, 0);
         }
     }
     sub_0000000140AF0910(pArg1);
@@ -7178,7 +7178,7 @@ void sub_0000000140631050(UNIT* pArg1, float fArg2)
         {
             Object_140630E10* pLocal10 = pLocal8;
             pLocal10->n44 = pLocal2->CltParam[0];
-            UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((Object_14061AB90*)pLocal10, 0);
+            UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)pLocal10, 0);
             if (pLocal11)
             {
                 bool bLocal12 = ((bool(*)(void*))PATH_GetDirection)(UnitGetPath(pArg1));
@@ -7229,13 +7229,13 @@ void sub_0000000140631350(UNIT* pArg1, float fArg2)
         tLocal9.n44 = nLocal8;
     }
     (*(void**)&tLocal9.p08) = pLocal3;
-    tLocal9.n20 = nLocal4;
+    tLocal9.eClass = nLocal4;
     tLocal9.n24 = UnitGetGameX(pArg1);
     tLocal9.n28 = UnitGetGameY(pArg1);
     tLocal9.n3C = nLocal5;
     tLocal9.n40 = nLocal6;
     tLocal9.n68 = nLocal7;
-    void* pLocal10 = sub_000000014061AB90((Object_14061AB90*)(&tLocal9), 0);
+    void* pLocal10 = sub_000000014061AB90((D2MissileParamStrc*)(&tLocal9), 0);
     if (pLocal10)
         sub_0000000140AEFE90(pArg1, MISSILE_GetHitClass(pArg1) | 4);
     MISSILE_CltDoCommon(pArg1, fArg2);

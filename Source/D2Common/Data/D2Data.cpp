@@ -209,7 +209,7 @@ struct Object_140909480_1
 };
 struct Object_140909580
 {
-    unsigned char n00;                      // 0x00
+    unsigned char m_func;                      // 0x00
 };
 struct Object_140909580_1
 {
@@ -648,8 +648,8 @@ void sub_0000000140909480(Object_140909480* pArg1, ...)
 void sub_0000000140909580(Object_140909580* pArg1, unsigned char nArg2, void* pArg3)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_0000000140909CB0(&pArg1->n00), "m_func.Impl()");
-    Object_140909580_1** pLocal1 = (Object_140909580_1**)sub_0000000140909CB0(&pArg1->n00);
+    BC_ASSERT_TEXT(sub_0000000140909CB0(&pArg1->m_func), "m_func.Impl()");
+    Object_140909580_1** pLocal1 = (Object_140909580_1**)sub_0000000140909CB0(&pArg1->m_func);
     (*pLocal1)->p08(pLocal1, sub_0000000140908860(&nArg2), sub_0000000140472B30(&pArg3));
 }
 

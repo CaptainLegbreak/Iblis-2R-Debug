@@ -172,14 +172,14 @@ extern "C" unsigned long long strlen(const char*);
 // 0x0000000143F8B320
 void sub_0000000143F8B320(ScrollSpeechPanel* pThis)
 {
-    pThis->p168 = sub_00000001407A4360(pThis, (void*)"ScrollSpeechWidget");
-    void* pLocal1 = sub_0000000140FAE990(pThis, (void*)"ScrollController");
+    pThis->m_scrollSpeechWidget = sub_00000001407A4360(pThis, (void*)"ScrollSpeechWidget");
+    void* controller = sub_0000000140FAE990(pThis, (void*)"ScrollController");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
-    if (BC_VERIFY_TEXT(pLocal1, "controller", "No scroll controller widget declared in data") && BC_VERIFY_TEXT(pThis->p168, "m_scrollSpeechWidget", "No scrolling speech widget declared in data"))
+    if (BC_VERIFY(controller, "No scroll controller widget declared in data") && BC_VERIFY_TEXT(pThis->m_scrollSpeechWidget, "m_scrollSpeechWidget", "No scrolling speech widget declared in data"))
     {
-        void* pLocal2 = pThis->p168;
-        sub_0000000141618520((Object_141618520*)pLocal2, pLocal1);
+        void* pLocal2 = pThis->m_scrollSpeechWidget;
+        sub_0000000141618520((Object_141618520*)pLocal2, controller);
     }
     sub_00000001415B01F0(pThis);
 }
@@ -187,18 +187,18 @@ void sub_0000000143F8B320(ScrollSpeechPanel* pThis)
 // 0x0000000143F8B400
 void sub_0000000143F8B400(ScrollSpeechPanel* pThis)
 {
-    if ((*(Object_143F8CA10**)&pThis->p168))
+    if ((*(Object_143F8CA10**)&pThis->m_scrollSpeechWidget))
     {
         PropertyStore* pLocal1 = UISystem::GetPropertyStore();
         pThis->p170 = (unsigned short*)sub_0000000143F8C5D0(pLocal1, (void*)0x2515A21977428376);
-        Object_143F8CA10* pLocal2 = (*(Object_143F8CA10**)&pThis->p168);
+        Object_143F8CA10* pLocal2 = (*(Object_143F8CA10**)&pThis->m_scrollSpeechWidget);
         int nLocal3 = sub_000000014069E540(pThis);
         int nLocal4 = nLocal3 + sub_00000001408DC000(pThis) + pThis->m_scrollStartOffset;
         sub_0000000143F8CA10(pLocal2, nLocal4);
-        Object_143F8CA10* pLocal5 = (*(Object_143F8CA10**)&pThis->p168);
+        Object_143F8CA10* pLocal5 = (*(Object_143F8CA10**)&pThis->m_scrollSpeechWidget);
         sub_00000001408DAD00((Object_140533780*)pLocal5, (int)(*(unsigned short*)pThis->p170));
         pThis->n17C = 0;
-        Object_143F8CA10* pLocal6 = (*(Object_143F8CA10**)&pThis->p168);
+        Object_143F8CA10* pLocal6 = (*(Object_143F8CA10**)&pThis->m_scrollSpeechWidget);
         void* pLocal7 = StrGetStringById(*(unsigned short*)pThis->p170);
         pThis->n180 = sub_00000001408DB320(pLocal6, pLocal7);
         pThis->n17D = 0;
@@ -217,7 +217,7 @@ void sub_0000000143F8B560(ScrollSpeechPanel* pThis)
         sub_00000001415B5FB0((D2UIWidgetStrc*)pThis);
     }
     sub_0000000140513140(sub_0000000140512880());
-    sub_00000001408DB240((Object_140533780*)pThis->p168);
+    sub_00000001408DB240((Object_140533780*)pThis->m_scrollSpeechWidget);
     OnClosed(pThis);
 }
 
@@ -406,7 +406,7 @@ void* sub_0000000143F8C6D0(ScrollSpeechPanel* pThis, void* pArg2, void* pArg3)
 {
     sub_00000001415B5BF0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489D3318;
-    pThis->p168 = nullptr;
+    pThis->m_scrollSpeechWidget = nullptr;
     pThis->p170 = nullptr;
     pThis->m_scrollStartOffset = 0;
     pThis->n17C = 0;

@@ -998,7 +998,7 @@ void sub_0000000143F79310(Object_143F79310_5* pArg1, void* pArg2)
         }
         default:
 #line 541 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
-            BC_ASSERT_TEXT(false, "false", "Unexpected value in character stats");
+            BC_ASSERT(false, "Unexpected value in character stats");
         }
         nLocal7 += nLocal3;
         nLocal8 = nLocal8 + 75 < 95 ? nLocal8 + 75 : 95;
@@ -2165,11 +2165,11 @@ bool sub_0000000140334FE0(bcErrorRecord*, const unsigned __int64&, const unsigne
 // iblis: differs its types are the ones of the function below
 
 // 0x0000000143F7E250
-void* sub_0000000143F7E250(void* pArg1, unsigned long long nArg2)
+void* sub_0000000143F7E250(void* pArg1, unsigned long long n)
 {
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\array.h"
-    BC_ASSERT_NAMED(nArg2 < 4, "n < N", "n\0N\0", nArg2, (unsigned __int64)4);
-    return (short*)pArg1 + (nArg2);
+    BC_ASSERT_NAMED(n < 4, "n < N", "n\0N\0", n, (unsigned __int64)4);
+    return (short*)pArg1 + (n);
 }
 
 // 0x0000000143F7E390

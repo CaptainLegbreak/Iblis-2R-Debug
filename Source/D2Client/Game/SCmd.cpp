@@ -60,7 +60,7 @@ struct Object_1404F1CE0_3;
 struct Object_1404F1CE0_4;
 struct Object_1404F1CE0_5;
 struct Object_1404F1CE0_6;
-struct Object_1404F1CE0_7;
+struct D2SharedStashHeaderStrc;
 struct Object_1404F2330;
 struct Object_1404F2440;
 struct Object_1404F2650;
@@ -619,13 +619,13 @@ struct Object_1404F1CE0_6
     Object_1404F1CE0_6(int, int, int);
     void* _unk0x00[2];
 };
-struct Object_1404F1CE0_7
+struct D2SharedStashHeaderStrc
 {
     int n00;                            // 0x00
-    int n04;                            // 0x04
+    int version;                            // 0x04
     char _unk0x08[0x4];
-    int n0C;                            // 0x0C
-    unsigned short n10;                 // 0x10
+    int gold;                            // 0x0C
+    unsigned short size;                 // 0x10
     char _unk0x12[0x2E];
 };
 struct Object_1404F2330
@@ -1758,7 +1758,7 @@ struct Object_1404FA920
     unsigned char n11;                  // 0x11
     char _unk0x12[0x1];
     int n13;                            // 0x13
-    unsigned char n17;                  // 0x17
+    unsigned char eType;                  // 0x17
 };
 #pragma pack(pop)
 #pragma pack(push, 1)
@@ -1971,7 +1971,7 @@ struct Object_140501E20
 struct Object_140501F20
 {
     void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
+    unsigned long long m_size;             // 0x08
 };
 struct Object_1405023A0
 {
@@ -2312,7 +2312,7 @@ extern int g_0000000149D2BB14;   // 0x0000000149D2BB14
 extern int g_0000000149D2BB18;   // 0x0000000149D2BB18
 extern int gnGameType;   // 0x0000000149D2BB1C
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
-extern char g_0000000149D2C138[];   // 0x0000000149D2C138
+extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char g_0000000149D6D198[];   // 0x0000000149D6D198
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -2810,44 +2810,44 @@ static void sub_00000001404F1CE0()
         sub_000000014033A630((Object_14033A630*)(&tLocal1));
         return;
     }
-    void* pLocal9 = sub_000000014039A0F0(g_0000000149D711D0);
+    void* size = sub_000000014039A0F0(g_0000000149D711D0);
     void* pLocal10 = sub_0000000140486430(g_0000000149D711D0);
-    while (pLocal9)
+    while (size)
     {
-        Object_1404F1CE0_7 tLocal11;
-        D2SaveHeadStrc(&tLocal11);
-        tLocal11.n00 = -0x55AA55AB;
+        D2SharedStashHeaderStrc header;
+        D2SaveHeadStrc(&header);
+        header.n00 = -0x55AA55AB;
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_TEXT(pLocal9 >= (void*)64, "size >= sizeof(header)");
+        BC_ASSERT_TEXT(size >= (void*)64, "size >= sizeof(header)");
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_TEXT(!memcmp(&tLocal11, pLocal10, 4), "!memcmp(&header.magic, stash, sizeof(header.magic))");
+        BC_ASSERT_TEXT(!memcmp(&header, pLocal10, 4), "!memcmp(&header.magic, stash, sizeof(header.magic))");
 #line 150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_TEXT(pLocal9 >= (void*)64 && !memcmp(&tLocal11, pLocal10, 4), "size >= sizeof(header) && !memcmp(&header.magic, stash, sizeof(header.magic))"))
+        if (!BC_VERIFY_TEXT(size >= (void*)64 && !memcmp(&header, pLocal10, 4), "size >= sizeof(header) && !memcmp(&header.magic, stash, sizeof(header.magic))"))
         {
             break;
         }
-        memcpy(&tLocal11, pLocal10, 64);
+        memcpy(&header, pLocal10, 64);
 #line 156 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_TEXT(tLocal11.n04 == 2, "header.version == SHAREDSTASH_VERSION_CURRENT"))
+        if (!BC_VERIFY_TEXT(header.version == 2, "header.version == SHAREDSTASH_VERSION_CURRENT"))
         {
             break;
         }
 #line 160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_TEXT((unsigned int)tLocal11.n0C <= 0x7FFFFFFF && tLocal11.n0C <= 0x2625A0, "header.gold <= INT_MAX && 2'500'000 >= int(header.gold)"))
+        if (!BC_VERIFY_TEXT((unsigned int)header.gold <= 0x7FFFFFFF && header.gold <= 0x2625A0, "header.gold <= INT_MAX && 2'500'000 >= int(header.gold)"))
         {
             break;
         }
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        if (!BC_VERIFY_TEXT((void*)(unsigned long long)(unsigned int)tLocal11.n10 <= pLocal9 && (unsigned long long)(unsigned int)tLocal11.n10 >= 64, "header.size <= size && header.size >= sizeof(header)"))
+        if (!BC_VERIFY_TEXT((void*)(unsigned long long)(unsigned int)header.size <= size && (unsigned long long)(unsigned int)header.size >= 64, "header.size <= size && header.size >= sizeof(header)"))
         {
             break;
         }
-        pLocal9 = (char*)pLocal9 - (unsigned long long)(unsigned int)tLocal11.n10;
-        pLocal10 = &((char*)pLocal10)[(unsigned int)tLocal11.n10];
+        size = (char*)size - (unsigned long long)(unsigned int)header.size;
+        pLocal10 = &((char*)pLocal10)[(unsigned int)header.size];
     }
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    BC_ASSERT_TEXT(!pLocal9, "!size");
-    if (pLocal9)
+    BC_ASSERT(!size);
+    if (size)
     {
         sub_0000000141969BE0(5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 176, g_0000000145C11D7E);
         ((Result_14041C7D0*)(&tLocal4.n40))->Result_14041C7D0::~Result_14041C7D0();
@@ -3507,10 +3507,10 @@ static void sub_00000001404F4820()
     Object_1404F4820_2 tLocal4 = {};
     unsigned char nLocal3 = tLocal4.n00;
     unsigned char nLocal5 = nLocal3;
-    void* pLocal6 = sub_0000000140509330(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
-    void* pLocal7 = sub_0000000140508EE0(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
+    void* pLocal6 = sub_0000000140509330(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+    void* pLocal7 = sub_0000000140508EE0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
     sub_0000000140503F00((String_140753620*)pLocal7, (unsigned long long)pLocal6, (char)nLocal5);
-    void* pLocal8 = &((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80;
+    void* pLocal8 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
     Object_140382190* pLocal9 = (Object_140382190*)sub_00000001403963E0(pLocal8);
     void* pLocal10 = sub_0000000140397840((Object_140397840_1*)pLocal8);
     for (; pLocal9 != pLocal10; pLocal9 = pLocal9 + 1)
@@ -3521,22 +3521,22 @@ static void sub_00000001404F4820()
         tLocal13 = *(Object_1404F4820_5*)sub_0000000140504270((Object_140382190*)(&tLocal12), (Object_140382190*)pLocal11);
         Object_1404F4820_5 tLocal14;
         tLocal14 = tLocal13;
-        void* pLocal15 = sub_0000000140509330(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
-        void* pLocal16 = sub_0000000140508EE0(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
+        void* pLocal15 = sub_0000000140509330(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+        void* pLocal16 = sub_0000000140508EE0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
         unsigned char nLocal17 = (unsigned char)((bool(*)(Object_140502BD0*, void*, Object_1404F4820_5))sub_0000000140502BD0)((Object_140502BD0*)pLocal16, pLocal15, tLocal14);
         if (!nLocal17)
         {
             sub_0000000140398420(&tLocal1, &pLocal11->n00);
         }
     }
-    int nLocal18 = (int)(long long)sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) - 1;
+    int nLocal18 = (int)(long long)sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) - 1;
     for (; nLocal18 >= 0; --nLocal18)
     {
-        void* pLocal19 = &((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80;
+        void* pLocal19 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
         int nLocal20 = ((Object_1404F4820_10*)&((Vector_1405054B0*)pLocal19)->operator[]((long long)nLocal18))->n00;
         sub_000000014036B8E0(nLocal20);
     }
-    void* pLocal21 = &((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8;
+    void* pLocal21 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels;
     Object_1404F4820_11* pLocal22 = (Object_1404F4820_11*)sub_0000000140508EE0(pLocal21);
     void* pLocal23 = sub_0000000140509330(pLocal21);
     for (; pLocal22 != pLocal23; pLocal22 = pLocal22 + 1)
@@ -3557,7 +3557,7 @@ static void sub_00000001404F4820()
         void* pLocal32 = sub_000000014050A820(&tLocal1);
         sub_0000000143C5DAF0(pLocal32, pLocal31, pLocal30);
     }
-    if (sub_000000014039A130(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n80) > (void*)0)
+    if (sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) > (void*)0)
     {
         void* pLocal33 = StrGetStringByKey(blz::string_view("BaseDesecratedFormat"));
         void* pLocal34 = sub_00000001403963A0(&tLocal2);
@@ -3566,7 +3566,7 @@ static void sub_00000001404F4820()
     }
     sub_000000014036B560();
     sub_0000000143C5DD50();
-    sub_0000000140508FA0(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
+    sub_0000000140508FA0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
     sub_0000000140505140(&tLocal2);
     sub_0000000140505140(&tLocal1);
 }
@@ -3578,15 +3578,15 @@ void Handle_SCMD_DESECRATE_UPDATE(void* pArg1)
     if (pLocal1->n02 == 1)
     {
 #line 1980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_TEXT(!sub_000000014050A840(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8), "sgpGame->queuedDesecratedLevels.size() == 0", "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
-        sub_0000000140508FA0(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
+        BC_ASSERT_TEXT(!sub_000000014050A840(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels), "sgpGame->queuedDesecratedLevels.size() == 0", "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
+        sub_0000000140508FA0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
     }
     if (pLocal1->n01 > 0)
     {
-        void* pLocal2 = &((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8;
+        void* pLocal2 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels;
         void* pLocal3 = sub_0000000140503DD0(&pLocal1->n06, (void*)(unsigned long long)(unsigned int)pLocal1->n01);
         void* pLocal4 = sub_00000001405032E0(&pLocal1->n06);
-        void* pLocal5 = sub_0000000140509330(&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n4E8);
+        void* pLocal5 = sub_0000000140509330(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
         sub_00000001405039B0(pLocal2, pLocal5, pLocal4, pLocal3);
     }
     if (pLocal1->n02 == pLocal1->n04)
@@ -3627,9 +3627,9 @@ void Handle_SCMD_WARP_XY(void* pArg1)
     }
 #line 2039 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     BC_ASSERT_TEXT((!UnitGetType((UNIT*)pLocal7) || UnitGetType((UNIT*)pLocal7) == 1), "UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER");
-    if (pLocal7 == UnitGetControl(UnitGetControlIndex()) && ((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n6C)
+    if (pLocal7 == UnitGetControl(UnitGetControlIndex()) && ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState)
     {
-        if (((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n6C == 2 && (unsigned int)sub_000000014036AD40() >= (*(unsigned int*)&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->n70))
+        if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState == 2 && (unsigned int)sub_000000014036AD40() >= (*(unsigned int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70))
         {
             void* pLocal8 = sub_000000014039A910(nLocal3, nLocal4);
             if (pLocal8 && DungeonTestRoomTown((Room*)pLocal8))
@@ -4935,9 +4935,9 @@ static void* sub_00000001404F9310(void* pArg1, void* pArg2)
 void Handle_SCMD_CREATEMISSILE(void* pArg1)
 {
     Object_1404F9370* pLocal1 = (Object_1404F9370*)pArg1;
-    unsigned char nLocal2 = pLocal1->n14;
+    unsigned char bCount = pLocal1->n14;
 #line 3899 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    BC_ASSERT_TEXT(nLocal2 <= 5, "bCount <= MAX_PACKED_MISSILES");
+    BC_ASSERT_TEXT(bCount <= 5, "bCount <= MAX_PACKED_MISSILES");
     Object_1404F9370_1 tLocal3;
     tLocal3.n00 = pLocal1->n05;
     int nLocal4 = pLocal1->n09;
@@ -4945,7 +4945,7 @@ void Handle_SCMD_CREATEMISSILE(void* pArg1)
     int nLocal6 = pLocal1->n10;
     unsigned char nLocal7 = pLocal1->n0F;
     unsigned short nLocal8 = 0;
-    for (; nLocal8 < nLocal2; ++nLocal8)
+    for (; nLocal8 < bCount; ++nLocal8)
     {
         Object_1404F9370_5* pLocal9 = (Object_1404F9370_5*)(&pLocal1->a15[nLocal8]);
         Object_1404F9370_4 tLocal10;
@@ -5313,44 +5313,44 @@ void Handle_SCMD_UNITLINKSHAREDSTASH(void* pArg1)
 {
     Object_1404FA920* pLocal1 = (Object_1404FA920*)pArg1;
     void* pLocal2 = UnitGetFromId(pLocal1->n01, 0);
-    void* pLocal3 = UnitGetFromId(pLocal1->n05, 0);
+    void* proxy = UnitGetFromId(pLocal1->n05, 0);
 #line 4444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     if (!BC_VERIFY_TEXT(pLocal2 && !StatsGetState(pLocal2, 186) && !StatsGetState(pLocal2, 7), "player && !StatsGetState(player, UNIT_STATE_SHAREDSTASH) && !StatsGetState(player, UNIT_STATE_PLAYERBODY)"))
     {
         return;
     }
 #line 4448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_TEXT(pLocal3 && StatsGetState(pLocal3, 186), "proxy && StatsGetState(proxy, UNIT_STATE_SHAREDSTASH)"))
+    if (!BC_VERIFY_TEXT(proxy && StatsGetState(proxy, 186), "proxy && StatsGetState(proxy, UNIT_STATE_SHAREDSTASH)"))
     {
         return;
     }
     unsigned char nLocal4 = 0;
 #line 4453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (BC_VERIFY_TEXT(pLocal1->n17 >= 0 && pLocal1->n17 < 3, "ptCmd->eType >= 0 && ptCmd->eType < static_cast<BYTE>(ESHAREDSTASHTYPE::TYPE_COUNT)"))
+    if (BC_VERIFY_TEXT(pLocal1->eType >= 0 && pLocal1->eType < 3, "ptCmd->eType >= 0 && ptCmd->eType < static_cast<BYTE>(ESHAREDSTASHTYPE::TYPE_COUNT)"))
     {
-        nLocal4 = pLocal1->n17;
+        nLocal4 = pLocal1->eType;
     }
 #line 4457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169), "INVENTORYGetLinkUnitId(UnitGetInventory(proxy)) == UnitGetId(proxy)"))
+    if (!BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)proxy, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169)) == UnitGetIdEx((UNIT*)proxy, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169), "INVENTORYGetLinkUnitId(UnitGetInventory(proxy)) == UnitGetId(proxy)"))
     {
         return;
     }
-    unsigned int nLocal5 = INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116B));
+    unsigned int count = INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116B));
     unsigned char nLocal6 = pLocal1->n11;
     int nLocal7 = pLocal1->n13;
-    int nLocal8 = UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116C);
+    int nLocal8 = UnitGetIdEx((UNIT*)proxy, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116C);
     void* pLocal9 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116C);
-    void* pLocal10 = sub_0000000140A6A870((D2InventoryStrc*)pLocal9, nLocal8, nLocal7, nLocal6, 1, nLocal4);
+    void* stashData = sub_0000000140A6A870((D2InventoryStrc*)pLocal9, nLocal8, nLocal7, nLocal6, 1, nLocal4);
 #line 4461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_TEXT(pLocal10, "stashData"))
+    if (!BC_VERIFY(stashData))
     {
         return;
     }
 #line 4463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (BC_VERIFY_TEXT(nLocal5 < (unsigned int)INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116F)), "count < INVENTORYGetNumSharedStashProxies(UnitGetInventory(player))"))
+    if (BC_VERIFY_TEXT(count < (unsigned int)INVENTORYGetNumSharedStashProxies(UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x116F)), "count < INVENTORYGetNumSharedStashProxies(UnitGetInventory(player))"))
     {
         int nLocal11 = UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
-        void* pLocal12 = UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
+        void* pLocal12 = UnitGetInventoryEx((UNIT*)proxy, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1171);
         INVENTORY_SetOwnerId((D2InventoryStrc*)pLocal12, nLocal11);
     }
 }
@@ -5920,9 +5920,9 @@ void Handle_SCMD_UNLOCK_ACHIEVEMENT(Object_1404FCB70* pArg1)
 static void sub_00000001404FCBC0(Object_1404FCBC0* pArg1)
 {
     Object_1404FCBC0* pLocal1 = pArg1;
-    int nLocal2 = pLocal1->n01;
+    int subCmd = pLocal1->n01;
 #line 5216 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_TEXT(nLocal2 == 3, "subCmd == ChronicleCommands::CHRONICLE_CMD_BATCH_UPDATE"))
+    if (!BC_VERIFY_TEXT(subCmd == 3, "subCmd == ChronicleCommands::CHRONICLE_CMD_BATCH_UPDATE"))
         return;
     void* player = UnitGetFromId(pLocal1->n02, 0);
 #line 5222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
@@ -6324,12 +6324,12 @@ void sub_0000000140501F20(Object_140501F20* pArg1, void* pArg2, void* pArg3, uns
 {
     if (pArg2 != pArg3)
     {
-        unsigned long long nLocal1 = (long long)((char*)pArg2 - (char*)pArg1->p00) >> 3;
-        unsigned long long nLocal2 = ((long long)((char*)pArg3 - (char*)pArg1->p00) >> 3) - 1;
+        unsigned long long i0 = (long long)((char*)pArg2 - (char*)pArg1->p00) >> 3;
+        unsigned long long i1 = ((long long)((char*)pArg3 - (char*)pArg1->p00) >> 3) - 1;
 #line 934 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-        BC_ASSERT_HAND(nLocal1 >= pArg1->n08, (&c0 = *(const char*)(&nLocal1), &c1 = *(const Reported*)pArg1), "i0 >= m_size", "i0\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+        BC_ASSERT_HAND(i0 >= pArg1->m_size, (&c0 = *(const char*)(&i0), &c1 = *(const Reported*)pArg1), "i0 >= m_size", "i0\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
 #line 935 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-        BC_ASSERT_HAND(nLocal2 >= pArg1->n08, (&c0 = *(const char*)(&nLocal2), &c1 = *(const Reported*)pArg1), "i1 >= m_size", "i1\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+        BC_ASSERT_HAND(i1 >= pArg1->m_size, (&c0 = *(const char*)(&i1), &c1 = *(const Reported*)pArg1), "i1 >= m_size", "i1\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     }
 }
 
@@ -6885,13 +6885,13 @@ void* sub_0000000140506FF0(Object_140506FF0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n230);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)34);
-    if (sub_0000000140509250(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_0000000140509250(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)34);
+    if (sub_0000000140509250(&pArg1->m_messageQueue))
         sub_0000000140506EE0(pArg1);
     void* pLocal2;
     if (pArg1->n238)
     {
-        void* pLocal3 = &pArg1->n08;
+        void* pLocal3 = &pArg1->m_messageQueue;
         pLocal2 = sub_0000000140505440(pLocal3, pArg1->p228);
     }
     else
@@ -6913,10 +6913,10 @@ float sub_00000001405073C0(Object_1405073C0* pArg1)
 void* sub_00000001405074A0(Object_140506FF0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140509250(&pArg1->n08), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)34);
-    if (sub_0000000140509250(&pArg1->n08))
+    BC_ASSERT_NAMED(!sub_0000000140509250(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)34);
+    if (sub_0000000140509250(&pArg1->m_messageQueue))
         sub_0000000140506EE0(pArg1);
-    void* pLocal1 = &pArg1->n08;
+    void* pLocal1 = &pArg1->m_messageQueue;
     void* pLocal2 = sub_0000000140505440(pLocal1, pArg1->p228);
     pArg1->n238 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"

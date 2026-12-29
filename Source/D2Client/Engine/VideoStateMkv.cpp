@@ -124,7 +124,7 @@ struct Object_143EC8E50_1
     char _unk0x88[0x8];
     unsigned char n90;                  // 0x90
     char _unk0x91[0x2F];
-    unsigned char nC0;                  // 0xC0
+    unsigned char m_videoTrack;                  // 0xC0
     char _unk0xC1[0xF];
     unsigned char nD0;                  // 0xD0
     char _unk0xD1[0xF];
@@ -215,16 +215,16 @@ extern char g_00000001489B0DE0[];   // 0x00000001489B0DE0
 void* sub_0000000143EC8070(Object_143EC8070* pArg1)
 {
 #line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-    BC_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->n38), "m_currentFrame.get()");
-    return sub_0000000143ECAFA0(&pArg1->n38);
+    BC_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->m_currentFrame), "m_currentFrame.get()");
+    return sub_0000000143ECAFA0(&pArg1->m_currentFrame);
 }
 
 // 0x0000000143EC80E0
 void* sub_0000000143EC80E0(Object_143EC8070* pArg1)
 {
 #line 99 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-    BC_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->n38), "m_currentFrame.get()");
-    return &((Object_1403D8E70*)sub_0000000143ECAFA0(&pArg1->n38))->n18;
+    BC_ASSERT_TEXT(sub_0000000143ECC170(&pArg1->m_currentFrame), "m_currentFrame.get()");
+    return &((Object_1403D8E70*)sub_0000000143ECAFA0(&pArg1->m_currentFrame))->n18;
 }
 
 // 0x0000000143EC8150
@@ -505,24 +505,24 @@ unsigned char sub_0000000143EC8E50(Object_143EC8E50_1* pArg1, Object_143EC8E50* 
         case 1:
         {
 #line 423 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
-            BC_ASSERT_TEXT(sub_000000014103D6B0(&pArg1->nC0, 0), "m_videoTrack == nullptr", "More than one video track not supported!");
+            BC_ASSERT_TEXT(sub_000000014103D6B0(&pArg1->m_videoTrack, 0), "m_videoTrack == nullptr", "More than one video track not supported!");
             void* pLocal15 = pLocal14;
             int nLocal16 = sub_0000000141A1A530(pLocal14);
-            sub_0000000143ECAD80(&pArg1->nC0, sub_0000000143ECA410(&tLocal2.n38, &nLocal13, &nLocal16, &pLocal15));
+            sub_0000000143ECAD80(&pArg1->m_videoTrack, sub_0000000143ECA410(&tLocal2.n38, &nLocal13, &nLocal16, &pLocal15));
             sub_000000014103DB90(&tLocal2.n38);
-            void* pLocal17 = sub_000000014103DD30(&pArg1->nC0);
+            void* pLocal17 = sub_000000014103DD30(&pArg1->m_videoTrack);
             unsigned char nLocal18 = pArg2->n10;
             sub_0000000143ECB6B0((Object_143EC8070*)pLocal17, nLocal18);
         }
         }
     }
-    if (sub_000000014103D6B0(&pArg1->nC0, 0))
+    if (sub_000000014103D6B0(&pArg1->m_videoTrack, 0))
     {
         unsigned char nLocal19 = 0;
         sub_0000000141A16B70((Object_141A16B40*)(&tLocal2));
         return (unsigned char)nLocal19;
     }
-    void* pLocal20 = sub_000000014103DD30(&pArg1->nC0);
+    void* pLocal20 = sub_000000014103DD30(&pArg1->m_videoTrack);
     if (!sub_0000000143EC8320((Object_143EC8070*)pLocal20, &pArg1->n90))
     {
         unsigned char nLocal21 = 0;

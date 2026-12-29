@@ -18,7 +18,7 @@ struct Object_14069F230;
 struct Object_14069F230_1;
 struct Object_14069F320;
 struct Object_14069F3A0;
-struct Object_14069F460;
+struct D2DialogStrc;
 struct Object_14069F460_2;
 struct PropertyStore;
 struct Registry_1409A3300;
@@ -70,11 +70,11 @@ struct Object_14069F460_2
 {
     long long _unk0x00[18];
 };
-struct Object_14069F460
+struct D2DialogStrc
 {
     char _unk0x00[0x18];
     int n18;                            // 0x18
-    int n1C;                            // 0x1C
+    int NumLines;                            // 0x1C
     char _unk0x20[0x10];
     Object_14069F460_2 a30[1];
 };
@@ -160,20 +160,20 @@ void* sub_000000014069F3A0(void* hDialog)
 // 0x000000014069F460
 void sub_000000014069F460(void* pArg1, void* pArg2, int nArg3, int nArg4, long long nArg5, int nArg6)
 {
-    Object_14069F460* pLocal1 = (Object_14069F460*)pArg1;
+    D2DialogStrc* pDialog = (D2DialogStrc*)pArg1;
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\dialog.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C < 10, "pDialog->NumLines < MAX_DIALOG_LINES");
-    int nLocal2 = pLocal1->n1C;
-    ++pLocal1->n1C;
-    *(int*)((char*)pLocal1 + (long long)nLocal2 * 144 + 168) = nArg4;
-    *(int*)((char*)pLocal1 + (long long)nLocal2 * 144 + 172) = nArg3;
-    *(long long*)((char*)pLocal1 + (long long)nLocal2 * 144 + 176) = nArg5;
-    *(int*)((char*)pLocal1 + (long long)nLocal2 * 144 + 184) = nArg6;
-    sub_000000014069F7D0((Registry_1409A3300*)(&pLocal1->a30[nLocal2]), pArg2);
-    ((unsigned char*)(&pLocal1->a30[nLocal2]))[(unsigned int)(sub_000000014069F7C0(&pLocal1->a30[nLocal2]) - 1)] = 0;
+    BC_ASSERT_TEXT(pDialog->NumLines < 10, "pDialog->NumLines < MAX_DIALOG_LINES");
+    int nLocal2 = pDialog->NumLines;
+    ++pDialog->NumLines;
+    *(int*)((char*)pDialog + (long long)nLocal2 * 144 + 168) = nArg4;
+    *(int*)((char*)pDialog + (long long)nLocal2 * 144 + 172) = nArg3;
+    *(long long*)((char*)pDialog + (long long)nLocal2 * 144 + 176) = nArg5;
+    *(int*)((char*)pDialog + (long long)nLocal2 * 144 + 184) = nArg6;
+    sub_000000014069F7D0((Registry_1409A3300*)(&pDialog->a30[nLocal2]), pArg2);
+    ((unsigned char*)(&pDialog->a30[nLocal2]))[(unsigned int)(sub_000000014069F7C0(&pDialog->a30[nLocal2]) - 1)] = 0;
     if (nArg6)
     {
-        ++pLocal1->n18;
+        ++pDialog->n18;
     }
 }
 

@@ -3399,7 +3399,7 @@ bool sub_000000014065F5E0(unsigned char nArg1, Object_14065F5E0* pArg2, Object_1
 }
 
 // 0x000000014065F740
-void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
+void* sub_000000014065F740(unsigned char nArg1, int index, int nArg3)
 {
     Object_14065F740* pLocal1 = (Object_14065F740*)sub_000000014095E160(nArg1);
     switch (nArg3)
@@ -3409,9 +3409,9 @@ void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
         void* pLocal2 = sub_00000001406710B0(pLocal1->p18, pLocal1->p20);
         Object_14065F740_1* pLocal3 = (Object_14065F740_1*)(&pLocal2);
 #line 471 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"
-        if (BC_VERIFY_TEXT(nArg2 >= 0 && (long long)nArg2 < pLocal3->n00, "index >= 0 && index < suffixCount"))
+        if (BC_VERIFY_TEXT(index >= 0 && (long long)index < pLocal3->n00, "index >= 0 && index < suffixCount"))
         {
-            return sub_00000001406723A0(((Object_14065F740*)sub_000000014095E160(nArg1))->p18, &((Object_14065F740_3*)((long long)nArg2))->n00);
+            return sub_00000001406723A0(((Object_14065F740*)sub_000000014095E160(nArg1))->p18, &((Object_14065F740_3*)((long long)index))->n00);
         }
         break;
     }
@@ -3420,9 +3420,9 @@ void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
         void* pLocal4 = sub_00000001406710B0(pLocal1->p20, pLocal1->p28);
         Object_14065F740_4* pLocal5 = (Object_14065F740_4*)(&pLocal4);
 #line 475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"
-        if (BC_VERIFY_TEXT(nArg2 >= 0 && (long long)nArg2 < pLocal5->n00, "index >= 0 && index < prefixCount"))
+        if (BC_VERIFY_TEXT(index >= 0 && (long long)index < pLocal5->n00, "index >= 0 && index < prefixCount"))
         {
-            return sub_00000001406723A0(((Object_14065F740*)sub_000000014095E160(nArg1))->p20, &((Object_14065F740_3*)((long long)nArg2))->n00);
+            return sub_00000001406723A0(((Object_14065F740*)sub_000000014095E160(nArg1))->p20, &((Object_14065F740_3*)((long long)index))->n00);
         }
         break;
     }
@@ -3435,9 +3435,9 @@ void* sub_000000014065F740(unsigned char nArg1, int nArg2, int nArg3)
         void* pLocal10 = sub_00000001406710B0(pLocal9, pLocal8);
         Object_14065F740_5* pLocal11 = (Object_14065F740_5*)(&pLocal10);
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"
-        if (BC_VERIFY_TEXT(nArg2 >= 0 && (long long)nArg2 < pLocal11->n00, "index >= 0 && index < autoCount"))
+        if (BC_VERIFY_TEXT(index >= 0 && (long long)index < pLocal11->n00, "index >= 0 && index < autoCount"))
         {
-            return sub_00000001406723A0(((Object_14065F740*)sub_000000014095E160(nArg1))->p28, &((Object_14065F740_3*)((long long)nArg2))->n00);
+            return sub_00000001406723A0(((Object_14065F740*)sub_000000014095E160(nArg1))->p28, &((Object_14065F740_3*)((long long)index))->n00);
         }
     }
     }
@@ -4078,7 +4078,7 @@ static void sub_0000000140662060()
         {
             for (; nLocal6 < 41; ++nLocal6)
             {
-                Object_14065CA70* pLocal8 = (Object_14065CA70*)sub_000000014065CA70(nLocal6);
+                D2QuestLogStrc* pLocal8 = (D2QuestLogStrc*)sub_000000014065CA70(nLocal6);
                 if (pLocal8->n03 != nLocal7)
                 {
                     continue;
@@ -4095,7 +4095,7 @@ static void sub_0000000140662060()
                         int nLocal10 = 0;
                         for (; nLocal10 < 16; ++nLocal10)
                         {
-                            if (sub_00000001409A5180((void**)pLocal1, pLocal8->n14, nLocal10))
+                            if (sub_00000001409A5180((void**)pLocal1, pLocal8->qf, nLocal10))
                             {
                                 sub_000000014294E2D0((void*)"%s", (void*)((long long*)g_0000000149972D60)[nLocal10]);
                             }
@@ -4107,7 +4107,7 @@ static void sub_0000000140662060()
                         int nLocal11 = 0;
                         for (; nLocal11 < 16; ++nLocal11)
                         {
-                            if (sub_00000001409A5180((void**)pLocal2, pLocal8->n14, nLocal11))
+                            if (sub_00000001409A5180((void**)pLocal2, pLocal8->qf, nLocal11))
                             {
                                 sub_000000014294E2D0((void*)"%s", (void*)((long long*)g_0000000149972D60)[nLocal11]);
                             }
@@ -6971,7 +6971,7 @@ void sub_000000014067C200(unsigned char* pArg1, Object_14067C200* pArg2)
     if (!pLocal3)
         return;
     D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(*pArg1);
-    void* pLocal5 = sub_00000001419D95A0(pLocal4->p1270, nLocal1, 0);
+    void* pLocal5 = sub_00000001419D95A0(pLocal4->hStatsIdx, nLocal1, 0);
     if (!sub_00000001439BA750((Object_1439BA750*)g_0000000149E88EE0, pLocal5))
         return;
     Object_14067C200_2 tLocal6;

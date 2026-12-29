@@ -362,3 +362,14 @@
 - Numbered columns, and the three difficulties (`X`, `X(N)`, `X(H)`), are arrays where the code indexes them. A union stands where some code also reads one of them by itself: `/Od` multiplies out even a constant index, so the two aren't the same.
 - `text` columns: a length of 31, 47 or 63 leaves room for one more byte, 32, 48 or 64 doesn't.
 - The npc table isn't used: the types called D2NpcTxt read other offsets than its columns. The rows in `D2R/DataTables.h` (`D2SkillsTxtRow`) are still separate types, because the vectors' instance marks name them.
+
+**2026-12-28: the names the asserts prove** (owner's yes in chat, 18:26 Pacific)
+
+- An assert prints its condition as Blizzard wrote it. Laid beside our condition, part by part, it names what ours only numbers: 308 members, 616 variables and parameters, 11 globals (`sgpGame`, `s_tilesets`, `s_QuestLogTbl` and so on), in 227 files.
+  192 more asserts read word for word as Blizzard's now and are plain `BC_ASSERT(...)` / `BC_VERIFY(...)`.
+- `GAMEDATA` is Blizzard's name for the client's game record (`GAMEDATA::DeferredOperateTownPortal` in an assert); `sgpGame` holds it. The other thirteen type names given here (`D2AutomapTilesetStrc`, `D2CmdMappingStrc`, `D2TweenStrc`, ...) are ours,
+  after the variable an assert calls the thing by.
+- `Object_140533780` was a merge too many on 2026-12-28: a widget as 80 files see it. The asserts gave one offset two names. Four classes are out of it again, each in its file: ChronicleCategoryListItem, ChronicleItemListItem,
+  LootFilterRuleDetailsListItem, AdvancedStashSlotWidget. The rest of it still is many widgets under one name, so don't name its members beyond the base class's.
+- Not used: a name an assert has for a local value rather than a member, `m_...` names for our parameters, and names that already mean something else in the function.
+- D2SkillDescTxt joined `D2R/TableRows.h` (its `wDescMissile` in an assert is the column descmissile1). Six names of members that single sources call otherwise are in `build/member_names.csv`.

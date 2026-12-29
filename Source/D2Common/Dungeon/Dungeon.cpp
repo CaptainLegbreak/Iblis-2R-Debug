@@ -1748,10 +1748,10 @@ void DUNGEON_ToggleHasPortalFlag(ROOM* pArg1, int nArg2)
 // 0x000000014090DBE0
 void sub_000000014090DBE0(void* pArg1, void* pArg2)
 {
-    Object_14090DBE0* pLocal1 = (Object_14090DBE0*)pArg1;
+    Object_14090DBE0* ptAct = (Object_14090DBE0*)pArg1;
 #line 1688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
-    BC_VERIFY_TEXT(pLocal1, "ptAct");
-    pLocal1->p78 = pArg2;
+    BC_VERIFY(ptAct);
+    ptAct->p78 = pArg2;
 }
 
 // 0x000000014090DC40

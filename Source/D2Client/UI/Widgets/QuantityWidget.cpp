@@ -80,8 +80,8 @@ struct Object_143F72870_6
 };
 struct Object_143F73460
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int itemType;                                // 0x00
+    int urgency;                                // 0x04
 };
 struct Object_143F74000
 {
@@ -148,15 +148,15 @@ void sub_0000000143F72870(QuantityWidget* pThis)
             {
                 continue;
             }
-            int nLocal12 = ITEMS_GetQtyWarnCount((UNIT*)pLocal11);
+            int dataWarningType = ITEMS_GetQtyWarnCount((UNIT*)pLocal11);
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp"
-            BC_ASSERT_TEXT(nLocal12 < 6, "dataWarningType < NUM_QUANTITYWARNINGS");
-            if (!nLocal12)
+            BC_ASSERT_TEXT(dataWarningType < 6, "dataWarningType < NUM_QUANTITYWARNINGS");
+            if (!dataWarningType)
             {
                 continue;
             }
             unsigned char nLocal13 = UnitGetGameVersion((UNIT const*)pLocal11);
-            int nLocal14 = nLocal12 - 1;
+            int nLocal14 = dataWarningType - 1;
             D2ItemsTxt* pLocal15 = (D2ItemsTxt*)DataTables_GetItemsTxt(nLocal13, UnitGetClassEx((UNIT*)pLocal11, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp", 78));
             int nLocal16 = StatsGetCurrentStat((UNIT*)pLocal11, 70, 0);
             if (!ITEMS_IsMagSetRarUniCrfOrTmp(pLocal11))
@@ -273,8 +273,8 @@ void* sub_0000000143F73030()
 int sub_0000000143F73460(Object_143F73460* pArg1)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\QuantityWidget.cpp"
-    BC_ASSERT_TEXT(pArg1->n00 < 5 && pArg1->n04 < 3, "itemType < ItemType::Count && urgency < Urgency::Count");
-    return pArg1->n00 * 3 + pArg1->n04;
+    BC_ASSERT_TEXT(pArg1->itemType < 5 && pArg1->urgency < 3, "itemType < ItemType::Count && urgency < Urgency::Count");
+    return pArg1->itemType * 3 + pArg1->urgency;
 }
 
 // 0x0000000143F73A80

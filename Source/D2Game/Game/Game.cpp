@@ -1126,7 +1126,7 @@ struct Object_140BA3D80
 struct Object_140BA3FD0
 {
     char _unk0x00[0x3];
-    unsigned char n03;                  // 0x03
+    unsigned char m_init;                  // 0x03
 };
 struct Object_140BA41A0
 {
@@ -1152,7 +1152,7 @@ struct Object_140BA4880
 };
 struct Object_140BA4D10
 {
-    unsigned char n00;                      // 0x00
+    unsigned char m_func;                      // 0x00
 };
 struct Object_140BA4D10_1
 {
@@ -1175,7 +1175,7 @@ struct Object_140BA54F0
 struct Object_140BA69F0
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* m_index;                          // 0x10
 };
 struct Object_140BA69F0_1
 {
@@ -1234,7 +1234,7 @@ struct Object_140BA93D0
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-    unsigned long long n10;             // 0x10
+    unsigned long long m_size;             // 0x10
 };
 struct Object_140BA9EE0
 {
@@ -3198,31 +3198,31 @@ static void GAME_PopulateRoom(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140B9B7B0
-static void sub_0000000140B9B7B0(D2GameStrc* pArg1)
+static void sub_0000000140B9B7B0(D2GameStrc* ptGame)
 {
 #line 1958 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
-    BC_VERIFY_TEXT(pArg1, "ptGame");
+    BC_VERIFY(ptGame);
     int nLocal1 = 0;
-    for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
+    for (; nLocal1 < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg1->tActs;
+        void* pLocal2 = &ptGame->tActs;
         if (!((Object_140B9B7B0_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->p00)
         {
             continue;
         }
         void* pLocal3 = 0;
         void* pLocal4;
-        while ((pLocal4 = &pArg1->tActs, sub_000000014090DE40((Object_14090DE40*)((Object_140B9B7B0_1*)((Class_140BA3D00*)pLocal4)->operator[]((void*)(long long)nLocal1))->p00)))
+        while ((pLocal4 = &ptGame->tActs, sub_000000014090DE40((Object_14090DE40*)((Object_140B9B7B0_1*)((Class_140BA3D00*)pLocal4)->operator[]((void*)(long long)nLocal1))->p00)))
         {
-            void* pLocal5 = &pArg1->tActs;
+            void* pLocal5 = &ptGame->tActs;
             sub_000000014090DE70((Object_14090DE70*)((Object_140B9B7B0_1*)((Class_140BA3D00*)pLocal5)->operator[]((void*)(long long)nLocal1))->p00, 0);
-            void* pLocal6 = &pArg1->tActs;
+            void* pLocal6 = &ptGame->tActs;
             void* pLocal7 = DUNGEON_GetRoomFromAct((Object_14090C5E0*)((Object_140B9B7B0_1*)((Class_140BA3D00*)pLocal6)->operator[]((void*)(long long)nLocal1))->p00);
             pLocal3 != pLocal7 || (_wassert(L"firstPopulatedRoom != firstRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0x7BC), 0);
             void* pLocal8 = pLocal7;
             while (pLocal8 && pLocal8 != pLocal3)
             {
-                GAME_ActivateRoom(pArg1, pLocal8);
+                GAME_ActivateRoom(ptGame, pLocal8);
                 pLocal8 = sub_000000014090DF40(pLocal8);
             }
             pLocal3 = pLocal7;
@@ -4175,7 +4175,7 @@ bool sub_0000000140BA3D80(Object_140BA3D80* pArg1)
 void* sub_0000000140BA3FD0(Object_140BA3FD0* pArg1)
 {
 #line 236 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n03, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }
@@ -4222,8 +4222,8 @@ static void sub_0000000140BA4880(void* pArg1, void* pArg2, UNIT* pArg3, void* pA
 void CleanupList_SetEntryResult(void* pArg1, unsigned char nArg2)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_000000014035E360(&((Object_140BA4D10*)pArg1)->n00), "m_func.Impl()");
-    Object_140BA4D10_1** pLocal1 = (Object_140BA4D10_1**)sub_000000014035E360(&((Object_140BA4D10*)pArg1)->n00);
+    BC_ASSERT_TEXT(sub_000000014035E360(&((Object_140BA4D10*)pArg1)->m_func), "m_func.Impl()");
+    Object_140BA4D10_1** pLocal1 = (Object_140BA4D10_1**)sub_000000014035E360(&((Object_140BA4D10*)pArg1)->m_func);
     ((*pLocal1)->p08)(pLocal1, sub_0000000140352CE0(&nArg2));
 }
 
@@ -4364,7 +4364,7 @@ void sub_0000000140BA5750(Array_140BA5750* pThis, Array_140BA5750* pOther)
 void sub_0000000140BA69F0(Object_140BA69F0* pArg1, Object_140BA69F0_1* pArg2)
 {
 #line 748 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    BC_ASSERT_TEXT(pArg1->p10 == (void*)-1, "m_index == variant_npos");
+    BC_ASSERT_TEXT(pArg1->m_index == (void*)-1, "m_index == variant_npos");
     if (pArg2->p10 == (void*)-1)
     {
         sub_0000000140BA6AE0(pArg1);
@@ -4375,7 +4375,7 @@ void sub_0000000140BA69F0(Object_140BA69F0* pArg1, Object_140BA69F0_1* pArg2)
     void* pLocal3 = pArg2->p10;
     unsigned char nLocal4;
     sub_0000000140BA04C0(pLocal3, &nLocal4, pLocal2, pLocal1);
-    pArg1->p10 = pArg2->p10;
+    pArg1->m_index = pArg2->p10;
     sub_0000000140BA6AE0(pArg1);
 }
 
@@ -4451,7 +4451,7 @@ D2TelemetryEntryStrc* CleanupList_Front(Object_140BA8790* pArg1)
 void CleanupList_PopFront(Object_140BA93D0* pArg1)
 {
 #line 538 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    BC_ASSERT_TEXT(pArg1->n10 > 0, "m_size > 0");
+    BC_ASSERT_TEXT(pArg1->m_size > 0, "m_size > 0");
     sub_0000000140BA5CC0(pArg1, pArg1->p08);
 }
 

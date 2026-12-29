@@ -357,9 +357,9 @@ bool sub_00000001404E32C0(Object_1404E32C0*** pArg1, unsigned char nArg2);   // 
 void sub_00000001404E3440(void* pArg1, ...);   // 0x00000001404E3440
 void sub_00000001404E3BD0(Object_1404E3BD0** pArg1, ...);   // 0x00000001404E3BD0
 unsigned char sub_00000001404E3FF0(Object_1404E3FF0* pArg1, unsigned char nArg2);   // 0x00000001404E3FF0
-bool sub_00000001404E46E0(Object_1404D5870* pArg1, Object_1404D6360* pArg2, unsigned char nArg3);   // 0x00000001404E46E0
-bool sub_00000001404E4980(Object_1404D5870* pArg1, Object_1404D6360* pArg2, unsigned char nArg3);   // 0x00000001404E4980
-bool sub_00000001404E4E60(Object_1404D5870* pArg1, Object_1404DA450* pArg2, unsigned short nArg3);   // 0x00000001404E4E60
+bool sub_00000001404E46E0(D2CmdMappingStrc* pArg1, Object_1404D6360* pArg2, unsigned char nArg3);   // 0x00000001404E46E0
+bool sub_00000001404E4980(D2CmdMappingStrc* pArg1, Object_1404D6360* pArg2, unsigned char nArg3);   // 0x00000001404E4980
+bool sub_00000001404E4E60(D2CmdMappingStrc* pArg1, Object_1404DA450* pArg2, unsigned short nArg3);   // 0x00000001404E4E60
 void* sub_00000001404E5250(Object_140390B90* pArg1);   // 0x00000001404E5250
 float sub_00000001404E52C0(Object_1404E52C0* pArg1);   // 0x00000001404E52C0
 bool sub_00000001404E5950(Object_1404E5950* pArg1);   // 0x00000001404E5950
@@ -381,7 +381,7 @@ void sub_00000001408B7E30(Registry_1409A3300* pArg1, void* pArg2);   // 0x000000
 // LootFilter.cpp
 void* sub_00000001406405F0(void*, void*);   // 0x00000001406405F0
 bool sub_0000000140640800(Object_140471D70* pArg1, void* pArg2);   // 0x0000000140640800
-bool sub_00000001406408C0(Object_140471D70* pArg1, Object_1406408C0* pArg2);   // 0x00000001406408C0
+bool sub_00000001406408C0(Object_140471D70* pArg1, D2LootFilterItemDataStrc* pArg2);   // 0x00000001406408C0
 void* sub_0000000140640DC0(void* pArg1, Object_140640DC0* pArg2);   // 0x0000000140640DC0
 void* sub_0000000140640E20(Object_140471D70* pArg1, Object_140640DC0* pArg2);   // 0x0000000140640E20
 void sub_0000000140640EA0_AddCode(LootFilterRule* pRule, int nCode, bool bEquipment);   // 0x0000000140640EA0
@@ -521,7 +521,7 @@ void sub_0000000140473F20(void* pArg1, void* pArg2);   // 0x0000000140473F20
 void* sub_0000000140474540(Object_140474650* pArg1, Object_140349160* pArg2);   // 0x0000000140474540
 void* sub_0000000140474650(Object_140474650* pArg1, Object_140474650* pArg2);   // 0x0000000140474650
 void* sub_0000000140474690(Object_140474690* pArg1, Object_14035CA20* pArg2);   // 0x0000000140474690
-void* sub_0000000140474F70(Object_1403E7B90* pArg1, Object_140474F70* pArg2, void* pArg3);   // 0x0000000140474F70
+void* sub_0000000140474F70(D2EventManagerStrc* pArg1, Object_140474F70* pArg2, void* pArg3);   // 0x0000000140474F70
 void* sub_0000000140475F00(Object_140475F00* pArg1, Object_140475F00_1* pArg2);   // 0x0000000140475F00
 void* sub_0000000140475FA0(Object_14046E6A0* pArg1, void* pArg2);   // 0x0000000140475FA0
 void* sub_0000000140476010(Object_14046E6A0* pArg1, unsigned char nArg2);   // 0x0000000140476010
@@ -619,7 +619,7 @@ long long sub_0000000140419100(void* pArg1, void* pArg2);   // 0x000000014041910
 void* sub_0000000140419580(Object_14034D040* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140419580
 void sub_0000000140419630(bcErrorRecord* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140419630
 void* sub_00000001404198A0(Object_14034D040* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x00000001404198A0
-void sub_0000000140419960(Object_140411250* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140419960
+void sub_0000000140419960(D2AutomapTilesetStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140419960
 void sub_000000014041A330(Object_14034D040* pArg1, int* pArg2);   // 0x000000014041A330
 void sub_000000014041A840(short** pArg1, void* pArg2, unsigned char nArg3);   // 0x000000014041A840
 void sub_000000014041A9C0(Object_14041A9C0* pArg1, void* pArg2);   // 0x000000014041A9C0

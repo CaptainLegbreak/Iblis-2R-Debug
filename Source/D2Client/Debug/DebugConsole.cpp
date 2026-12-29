@@ -675,7 +675,7 @@ struct Object_1403C0030
 };
 struct Object_1403C0B20
 {
-    unsigned char n00;                      // 0x00
+    unsigned char m_func;                      // 0x00
 };
 struct Object_1403C0B20_1
 {
@@ -2613,8 +2613,8 @@ void* sub_00000001403C0170(Object_1403C1FD0* pArg1, void* pArg2)
 void* sub_00000001403C0B20(Object_1403C0B20* pArg1, void* pArg2, void* pArg3)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_00000001403B7760(&pArg1->n00), "m_func.Impl()");
-    Object_1403C0B20_1** pLocal1 = (Object_1403C0B20_1**)sub_00000001403B7760(&pArg1->n00);
+    BC_ASSERT_TEXT(sub_00000001403B7760(&pArg1->m_func), "m_func.Impl()");
+    Object_1403C0B20_1** pLocal1 = (Object_1403C0B20_1**)sub_00000001403B7760(&pArg1->m_func);
     ((*pLocal1)->p08)(pLocal1, pArg2, sub_00000001403B5580(pArg3));
     return pArg2;
 }
@@ -3106,20 +3106,20 @@ int sub_00000001403C2B70(D2StringStrc* pArg1, void* pArg2)
 }
 
 // 0x00000001403C2E50
-void* sub_00000001403C2E50(Object_140398240* pArg1, unsigned long long nArg2, void* pArg3)
+void* sub_00000001403C2E50(Object_140398240* pArg1, unsigned long long pos, void* pArg3)
 {
 #line 805 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+    BC_ASSERT_HAND(pos <= pArg1->m_size, (&c0 = *(const char*)(&pos), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     void* pLocal1;
-    if (pArg3 < (pLocal1 = (void*)(pArg1->n08 - nArg2)))
+    if (pArg3 < (pLocal1 = (void*)(pArg1->m_size - pos)))
     {
         pLocal1 = pArg3;
     }
     if (pLocal1 > (void*)0)
     {
         void* pLocal2 = pArg1->p00;
-        void* pLocal3 = (void*)(pArg1->n08 - (long long)pLocal1);
-        sub_000000014033EB20((char*)pLocal2 + nArg2, (void*)((long long)((char*)pLocal2 + nArg2) + (long long)pLocal1), (char*)pLocal3 - nArg2);
+        void* pLocal3 = (void*)(pArg1->m_size - (long long)pLocal1);
+        sub_000000014033EB20((char*)pLocal2 + pos, (void*)((long long)((char*)pLocal2 + pos) + (long long)pLocal1), (char*)pLocal3 - pos);
         sub_0000000140336000((Object_140336000*)pArg1, pLocal3);
     }
     return pArg1;
@@ -3312,31 +3312,31 @@ void* sub_00000001403C3A70(void* pArg1, void* pArg2, void* pArg3, D2StringStrc* 
 }
 
 // 0x00000001403C3AD0
-void* sub_00000001403C3AD0(Object_140398240* pArg1, unsigned long long nArg2, void* pArg3, void* pArg4, unsigned long long nArg5)
+void* sub_00000001403C3AD0(Object_140398240* pArg1, unsigned long long pos, void* pArg3, void* pArg4, unsigned long long nArg5)
 {
 #line 896 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\string.h"
-    BC_ASSERT_HAND(nArg2 <= pArg1->n08, (&c0 = *(const char*)(&nArg2), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
+    BC_ASSERT_HAND(pos <= pArg1->m_size, (&c0 = *(const char*)(&pos), &c1 = *(const Reported*)pArg1), "pos <= m_size", "pos\0m_size", ((bool(*)(bcErrorRecord*, const void*, const void*))sub_0000000140334FE0), &c0, &c1.n08);
     void* pLocal1 = (void*)((char*)pArg4 - (char*)pArg1->p00);
     unsigned long long nLocal2;
-    if (pArg3 < (void*)(nLocal2 = pArg1->n08 - nArg2))
+    if (pArg3 < (void*)(nLocal2 = pArg1->m_size - pos))
     {
         nLocal2 = (unsigned long long)pArg3;
     }
-    void* pLocal3 = (void*)(pArg1->n08 - nLocal2 + nArg5);
+    void* pLocal3 = (void*)(pArg1->m_size - nLocal2 + nArg5);
     ((void(*)(void*, void*))sub_0000000140336510)(pArg1, pLocal3);
-    void* pLocal4 = (void*)((long long)pArg1->p00 + nArg2);
+    void* pLocal4 = (void*)((long long)pArg1->p00 + pos);
     void* pLocal5 = (char*)pLocal4 + nLocal2;
     void* pLocal6 = (char*)pLocal4 + nArg5;
-    if (pLocal1 < (void*)pArg1->n08)
+    if (pLocal1 < (void*)pArg1->m_size)
     {
-        if (pLocal3 <= (void*)pArg1->n08)
+        if (pLocal3 <= (void*)pArg1->m_size)
         {
             sub_000000014033EB20(pLocal4, (void*)((long long)pArg1->p00 + (long long)pLocal1), (void*)nArg5);
         }
-        sub_000000014033EB20(pLocal6, pLocal5, (void*)(pArg1->n08 - nArg2 - nLocal2));
-        if (pLocal3 > (void*)pArg1->n08)
+        sub_000000014033EB20(pLocal6, pLocal5, (void*)(pArg1->m_size - pos - nLocal2));
+        if (pLocal3 > (void*)pArg1->m_size)
         {
-            if (pLocal1 >= (void*)nArg2)
+            if (pLocal1 >= (void*)pos)
             {
                 pLocal1 = (char*)pLocal1 + (nArg5 - (long long)pArg3);
             }
@@ -3345,7 +3345,7 @@ void* sub_00000001403C3AD0(Object_140398240* pArg1, unsigned long long nArg2, vo
     }
     else
     {
-        sub_000000014033EB20(pLocal6, pLocal5, (void*)(pArg1->n08 - nArg2 - nLocal2));
+        sub_000000014033EB20(pLocal6, pLocal5, (void*)(pArg1->m_size - pos - nLocal2));
         sub_0000000140336210(pLocal4, pArg4, nArg5);
     }
     sub_0000000140336000((Object_140336000*)pArg1, pLocal3);

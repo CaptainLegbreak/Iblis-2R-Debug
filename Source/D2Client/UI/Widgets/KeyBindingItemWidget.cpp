@@ -295,9 +295,9 @@ static void* sub_0000000143F61820(long long nArg1, void* pArg2)
 }
 
 // 0x0000000143F61860
-static void* sub_0000000143F61860(unsigned int nArg1)
+static void* sub_0000000143F61860(unsigned int binding)
 {
-    switch (nArg1)
+    switch (binding)
     {
     case 0:
         return StrGetStringByKey(blz::string_view("CfgCharacter"));
@@ -437,7 +437,7 @@ static void* sub_0000000143F61860(unsigned int nArg1)
         return StrGetStringByKey(blz::string_view("LootFilterOpenHotkey"));
     }
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\KeyBindingItemWidget.cpp"
-    BC_ASSERT_WITH(nArg1 < 0 || nArg1 >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", nArg1);
+    BC_ASSERT_WITH(binding < 0 || binding >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", binding);
     return nullptr;
 }
 

@@ -631,21 +631,21 @@ int MONSTER_GetHpBonus(int nPlayers)
 }
 
 // 0x0000000140E041B0
-void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* pArg2, void* pArg3, void* pArg4)
+void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* ptDiff, void* pArg3, void* hUnit)
 {
 #line 721 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    BC_ASSERT_TEXT(pArg2 && pArg4 && UnitGetType((UNIT*)pArg4) == 1, "ptDiff && hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
-    if (!pArg2)
+    BC_ASSERT_TEXT(ptDiff && hUnit && UnitGetType((UNIT*)hUnit) == 1, "ptDiff && hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    if (!ptDiff)
     {
         return;
     }
-    memset(pArg2, 0, 20);
-    if (!pArg4 || UnitGetType((UNIT*)pArg4) != 1)
+    memset(ptDiff, 0, 20);
+    if (!hUnit || UnitGetType((UNIT*)hUnit) != 1)
     {
         return;
     }
     Object_140E041B0 tLocal1;
-    tLocal1.p08 = (D2MonStatsTxt*)sub_0000000140C1DDE0((UNIT*)pArg4);
+    tLocal1.p08 = (D2MonStatsTxt*)sub_0000000140C1DDE0((UNIT*)hUnit);
     if (!tLocal1.p08)
     {
         return;
@@ -653,32 +653,32 @@ void MONSTER_GetPlayerCountBonus(Object_140E041B0_6* pArg1, Object_140E041B0_3* 
     if (!tLocal1.p08->Align)
     {
         int nLocal2 = sub_0000000140BE24C0((D2GameStrc*)pArg1);
-        if (sub_0000000140ADC090((UNIT*)pArg4))
+        if (sub_0000000140ADC090((UNIT*)hUnit))
         {
             tLocal1.n00 = sub_0000000140D8A600((D2GameStrc*)pArg1, RoomGetLevelID((ROOM*)pArg3));
             nLocal2 = ((Object_140E041B0_2*)bcMax(&nLocal2, (int*)(&tLocal1)))->n00;
         }
         nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
-        pArg2->n00 = MONSTER_GetHpBonus(nLocal2);
-        pArg2->n04 = MONSTER_GetExperienceBonus(nLocal2);
-        pArg2->n10 = nLocal2;
+        ptDiff->n00 = MONSTER_GetHpBonus(nLocal2);
+        ptDiff->n04 = MONSTER_GetExperienceBonus(nLocal2);
+        ptDiff->n10 = nLocal2;
     }
     else
     {
-        pArg2->n10 = 1;
+        ptDiff->n10 = 1;
     }
     Object_140E041B0_5 tLocal3;
-    *(Object_140E041B0_4*)(&tLocal1.n18) = *(Object_140E041B0_4*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal3, pArg1, pArg4);
-    unsigned char nLocal4 = tLocal1.n18;
+    *(Object_140E041B0_4*)(&tLocal1.n18) = *(Object_140E041B0_4*)((void*(*)(void*, void*, void*))sub_0000000140C99B60)(&tLocal3, pArg1, hUnit);
+    unsigned char bDifficultyLevel = tLocal1.n18;
 #line 758 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\Monster.cpp"
-    BC_ASSERT_TEXT(nLocal4 < 3, "bDifficultyLevel < (3)");
-    if (nLocal4 >= 3)
+    BC_ASSERT_TEXT(bDifficultyLevel < 3, "bDifficultyLevel < (3)");
+    if (bDifficultyLevel >= 3)
     {
-        nLocal4 = 2;
+        bDifficultyLevel = 2;
     }
-    tLocal1.p10 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->n106, nLocal4);
-    pArg2->n08 = tLocal1.p10->MonsterSkillBonus;
-    pArg2->n0C = nLocal4;
+    tLocal1.p10 = (D2DifficultyLevelsTxt*)DATATBLS_GetDifficultyLevelsTxtRecord(pArg1->n106, bDifficultyLevel);
+    ptDiff->n08 = tLocal1.p10->MonsterSkillBonus;
+    ptDiff->n0C = bDifficultyLevel;
 }
 
 // 0x0000000140E04420

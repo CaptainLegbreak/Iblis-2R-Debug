@@ -188,7 +188,7 @@ int sub_000000014072CAA0(UNIT* pArg1, int nArg2, int nArg3)
     tLocal4.nDY = nLocal2;
     tLocal4.n3C = nArg2;
     tLocal4.n40 = nArg3;
-    tLocal4.n20 = nMissile;
+    tLocal4.eClass = nMissile;
     UNIT* pLocal5 = (UNIT*)sub_000000014061AB90(&tLocal4, 0);
     if (!pLocal5)
         return 0;
@@ -224,7 +224,7 @@ int sub_000000014072CCA0(UNIT* pArg1, int nArg2, int nArg3)
     tLocal3.n28 = UnitGetGameY(pLocal2);
     tLocal3.n3C = nArg2;
     tLocal3.n40 = nArg3;
-    tLocal3.n20 = nMissile;
+    tLocal3.eClass = nMissile;
     void* pLocal4 = sub_000000014061AB90(&tLocal3, 0);
     if (!pLocal4)
         return 0;
@@ -484,7 +484,7 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
     memset(&tLocal11, 0, sizeof(D2MissileStrc));
     tLocal11.nFlags = 0x2001;
     tLocal11.p08 = pArg1;
-    tLocal11.n20 = nMissile;
+    tLocal11.eClass = nMissile;
     tLocal11.n3C = nArg2;
     tLocal11.n40 = nArg3;
     for (int nLocal12 = 0; nLocal12 < nLocal8; ++nLocal12)

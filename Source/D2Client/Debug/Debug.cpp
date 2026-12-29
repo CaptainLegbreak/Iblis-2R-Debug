@@ -136,16 +136,16 @@ struct Object_1404E6BD0_inE6D90
 };
 struct Object_1404E70C0
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int nBackCornerGameX;                            // 0x00
+    int nBackCornerGameY;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
 };
 struct Object_1404E70C0_1
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int nBackCornerGameX;                            // 0x00
+    int nBackCornerGameY;                            // 0x04
     char _unk0x08[0x18];
 };
 struct Object_1404E8280
@@ -514,36 +514,36 @@ void sub_00000001404E70C0(unsigned char nArg1)
     for (; nLocal4 < (unsigned int)nLocal3; ++nLocal4)
     {
         pLocal1 = (void*)((long long*)pLocal2)[nLocal4];
-        Object_1404E70C0 tLocal5;
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal1, &tLocal5);
+        Object_1404E70C0 tCoords;
+        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal1, &tCoords);
         int nLocal6 = RoomGetLevelID((ROOM*)pLocal1);
         unsigned char nLocal7 = DrlgGetActNum(nArg1, nLocal6);
-        void* pLocal8 = sub_0000000140BC4F70(nLocal7, tLocal5.n00, tLocal5.n04);
+        void* pLocal8 = sub_0000000140BC4F70(nLocal7, tCoords.nBackCornerGameX, tCoords.nBackCornerGameY);
         if (pLocal8)
         {
-            Object_1404E70C0_1 tLocal9;
-            DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal8, &tLocal9);
+            Object_1404E70C0_1 tCoordsServer;
+            DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal8, &tCoordsServer);
 #line 484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-            BC_ASSERT_TEXT(tLocal9.n00 == tLocal5.n00, "tCoordsServer.nBackCornerGameX == tCoords.nBackCornerGameX");
+            BC_ASSERT(tCoordsServer.nBackCornerGameX == tCoords.nBackCornerGameX);
 #line 485 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-            BC_ASSERT_TEXT(tLocal9.n04 == tLocal5.n04, "tCoordsServer.nBackCornerGameY == tCoords.nBackCornerGameY");
-            int nLocal10 = tLocal5.n04;
-            for (; nLocal10 < tLocal5.n04 + tLocal5.n0C; ++nLocal10)
+            BC_ASSERT(tCoordsServer.nBackCornerGameY == tCoords.nBackCornerGameY);
+            int nLocal10 = tCoords.nBackCornerGameY;
+            for (; nLocal10 < tCoords.nBackCornerGameY + tCoords.n0C; ++nLocal10)
             {
-                int nLocal11 = tLocal5.n00;
-                for (; nLocal11 < tLocal5.n00 + tLocal5.n08; ++nLocal11)
+                int nLocal11 = tCoords.nBackCornerGameX;
+                for (; nLocal11 < tCoords.nBackCornerGameX + tCoords.n08; ++nLocal11)
                 {
                     unsigned short nLocal12 = COLLISION_CheckMask((ROOM*)pLocal8, nLocal11, nLocal10, 0xFFFF);
                     unsigned short nLocal13 = COLLISION_CheckMask((ROOM*)pLocal1, nLocal11, nLocal10, 0xFFFF);
                     if (nLocal12 != nLocal13)
                     {
-                        void* pLocal14 = sub_00000001409A2E60(nArg1, (ROOM*)pLocal1, nLocal11, nLocal10, (int (*)(bool, void*, void*))sub_00000001404E7380, 0, 1, 448);
+                        void* hUnitClient = sub_00000001409A2E60(nArg1, (ROOM*)pLocal1, nLocal11, nLocal10, (int (*)(bool, void*, void*))sub_00000001404E7380, 0, 1, 448);
                         if (false)
                         {
-                            sub_00000001403A6290(&pLocal14);
+                            sub_00000001403A6290(&hUnitClient);
                         }
 #line 497 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
-                        BC_ASSERT_TEXT(!pLocal14, "!hUnitClient");
+                        BC_ASSERT(!hUnitClient);
                     }
                 }
             }

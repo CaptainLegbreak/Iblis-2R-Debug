@@ -192,7 +192,7 @@ struct Object_140E0BAA0
 struct Object_140E0BE20
 {
     D2GameStrc* p00;                        // 0x00
-    UNIT* p08;                              // 0x08
+    UNIT* hObject;                              // 0x08
     void* p10;                              // 0x10
 };
 struct Object_140E0BE20_1
@@ -581,7 +581,7 @@ void* sub_0000000140E0BAA0(D2GameStrc* pArg1, short nArg2)
 // 0x0000000140E0BE20
 int sub_0000000140E0BE20(Object_140E0BE20* pArg1)
 {
-    if (UnitGetMode((UNIT const*)pArg1->p08))
+    if (UnitGetMode((UNIT const*)pArg1->hObject))
         return 0;
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->p00, 35);
     Object_140E0BE20_1* pLocal2 = (Object_140E0BE20_1*)(&pLocal1->tState);
@@ -589,7 +589,7 @@ int sub_0000000140E0BE20(Object_140E0BE20* pArg1)
     {
         if (pLocal2->n0C != 0)
             ACT5Q5_ClosePortals(pArg1->p00);
-        QUESTS_SendScrollMessage(pArg1->p00, pArg1->p10, pArg1->p08, 0x4E22);
+        QUESTS_SendScrollMessage(pArg1->p00, pArg1->p10, pArg1->hObject, 0x4E22);
     }
     if (pLocal1->bNotIntro && pLocal1->fState < 4)
     {
@@ -598,10 +598,10 @@ int sub_0000000140E0BE20(Object_140E0BE20* pArg1)
         if (pLocal1->fLastState != 3)
             QUESTS_UnitIterate(pLocal1, 3, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E15290, true);
     }
-    ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, 1);
+    ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->hObject, 1);
     pLocal2->n4C = 2;
 #line 1250 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp"
-    BC_ASSERT_TEXT(UnitGetMode((UNIT const*)pArg1->p08), "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
+    BC_ASSERT_TEXT(UnitGetMode((UNIT const*)pArg1->hObject), "UnitGetMode(pObjectParam->hObject) != OBJECT_MODE_NEUTRAL");
     return 1;
 }
 
@@ -1147,7 +1147,7 @@ static void ACT5Q5_SpawnStatueMissile(Object_140E16610* pArg1, Object_140E16610_
     D2MissileStrc tLocal2;
     memset(&tLocal2, 0, sizeof(D2MissileStrc));
     tLocal2.nFlags = 0x420;
-    tLocal2.n20 = 541;
+    tLocal2.eClass = 541;
     (*(void**)&tLocal2.p08) = pArg2->p10;
     (*(void**)&tLocal2.p10) = pArg2->p10;
     tLocal2.nDX = UnitGetGameX(pLocal1);

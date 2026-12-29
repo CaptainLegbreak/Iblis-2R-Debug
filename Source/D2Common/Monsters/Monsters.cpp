@@ -583,14 +583,14 @@ void sub_0000000140ADCE90(void* pArg1, Object_140ADCE90* pArg2, Object_140ADCE90
     BC_ASSERT_TEXT(UnitGetType((UNIT*)pArg1) == 1, "UnitGetType(hMonster) == UNIT_MONSTER");
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp", 761);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    int nLocal3;
-    DATATBLS_GetMonsterChainInfo(nLocal2, nLocal1, 0, &nLocal3);
+    int nIndex;
+    DATATBLS_GetMonsterChainInfo(nLocal2, nLocal1, 0, &nIndex);
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    BC_ASSERT_TEXT(nLocal3 < 4, "nIndex < scnDirectionTableSize");
+    BC_ASSERT_TEXT(nIndex < 4, "nIndex < scnDirectionTableSize");
 #line 763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
-    BC_ASSERT_TEXT(nLocal3 >= 0, "nIndex >= 0");
-    pArg2->n00 = ((int*)((void**)(void*)"" + nLocal3))[0];
-    pArg3->n00 = ((int*)((void**)(void*)"" + nLocal3))[1];
+    BC_ASSERT(nIndex >= 0);
+    pArg2->n00 = ((int*)((void**)(void*)"" + nIndex))[0];
+    pArg3->n00 = ((int*)((void**)(void*)"" + nIndex))[1];
 }
 
 // 0x0000000140ADCFD0

@@ -270,14 +270,14 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
 {
     void* pLocal1 = sub_0000000140FC3390((Object_140FC3390*)pThis->p510);
     int nLocal2 = 0;
-    int nLocal3 = sub_0000000140FAF850(pLocal1, &nLocal2);
+    int dropGoldAmount = sub_0000000140FAF850(pLocal1, &nLocal2);
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-    BC_ASSERT_TEXT(nLocal3 <= pThis->m_maxGold, "dropGoldAmount <= m_maxGold", "Attempted to drop more gold than the maximum.");
-    if (!nLocal3)
+    BC_ASSERT_TEXT(dropGoldAmount <= pThis->m_maxGold, "dropGoldAmount <= m_maxGold", "Attempted to drop more gold than the maximum.");
+    if (!dropGoldAmount)
     {
         if (pThis->n508 == 1)
         {
-            sub_00000001406A4FE0(nLocal3);
+            sub_00000001406A4FE0(dropGoldAmount);
         }
         return;
     }
@@ -285,17 +285,17 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
     {
     case 0:
     {
-        int nLocal4 = nLocal3;
+        int nLocal4 = dropGoldAmount;
         int nLocal5 = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0);
         MSG_SendTwoDwords(71, nLocal5, nLocal4);
         return;
     }
     case 1:
     {
-        sub_00000001406A4FE0(nLocal3);
+        sub_00000001406A4FE0(dropGoldAmount);
         if (g_0000000149E80F18)
         {
-            int nLocal6 = nLocal3;
+            int nLocal6 = dropGoldAmount;
             int nLocal7 = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0);
             MSG_SendTwoDwords(71, nLocal7, nLocal6);
         }
@@ -309,22 +309,22 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
         void* pLocal9 = UISystem::GetPropertyStore();
         unsigned char nLocal10 = (unsigned char)sub_000000014055F850(pLocal9, (void*)0x8D4D18A675312BD4ULL);
         int nLocal11 = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0);
-        int nLocal12 = 0;
+        int bankGold = 0;
         if (nLocal10)
         {
             const Gold_143F8ABA0& rGold = Gold_143F8ABA0((void*)&(sub_0000000140746520() ? *(const Value_140A6B060*)(void*)&(const Value_140A6B060&)Value_140A6B060(UnitGetInventoryEx((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 183)) : *(const Value_140A6B060*)(void*)&(const Value_140A6AF80&)Value_140A6AF80(UnitGetInventoryEx((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 184), pLocal8)));
-            nLocal12 = sub_00000001405525B0((void*)&rGold);
+            bankGold = sub_00000001405525B0((void*)&rGold);
         }
         else
         {
-            nLocal12 = StatsGetCurrentStat((UNIT*)pLocal8, 15, 0);
+            bankGold = StatsGetCurrentStat((UNIT*)pLocal8, 15, 0);
         }
 #line 192 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        BC_ASSERT_TEXT(nLocal12 >= 0, "bankGold >= 0", "Bank gold is negative.");
+        BC_ASSERT(bankGold >= 0, "Bank gold is negative.");
         int nLocal14 = 0;
         if (pThis->n508 == 2)
         {
-            nLocal14 = nLocal10 ? sub_00000001409FF100(pLocal8) - nLocal12 : sub_00000001409FF0E0(pLocal8) - nLocal12;
+            nLocal14 = nLocal10 ? sub_00000001409FF100(pLocal8) - bankGold : sub_00000001409FF0E0(pLocal8) - bankGold;
         }
         else
         {
@@ -333,8 +333,8 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
                 nLocal14 = UNITS_GetInventoryGoldLimit((UNIT*)pLocal8) - nLocal11;
             }
         }
-        nLocal3 = ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&nLocal3, &nLocal14))->n00;
-        if (!nLocal3)
+        dropGoldAmount = ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&dropGoldAmount, &nLocal14))->n00;
+        if (!dropGoldAmount)
         {
             break;
         }
@@ -342,7 +342,7 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
         {
             if (pThis->n508 == 2)
             {
-                switch (sub_0000000143F897E0(pThis, nLocal3))
+                switch (sub_0000000143F897E0(pThis, dropGoldAmount))
                 {
                 case 1:
                     SOUNDINST_PlaySound(3, 0, 0, 0, 0);
@@ -355,13 +355,13 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
             {
                 if (pThis->n508 == 3)
                 {
-                    sub_0000000143F89B30(pThis, nLocal3);
+                    sub_0000000143F89B30(pThis, dropGoldAmount);
                 }
             }
         }
         else
         {
-            sub_0000000140481FD0(39, UnitGetIdEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 237), nLocal12, nLocal11, pThis->n508 != 2 ? nLocal3 - 1 : -nLocal3);
+            sub_0000000140481FD0(39, UnitGetIdEx((UNIT*)pLocal8, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 237), bankGold, nLocal11, pThis->n508 != 2 ? dropGoldAmount - 1 : -dropGoldAmount);
         }
         SOUNDINST_PlaySound(221, 0, 0, 0, 0);
         return;
@@ -373,14 +373,14 @@ void sub_0000000143F892D0(DropGoldModal* pThis)
 }
 
 // 0x0000000143F897E0
-int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
+int sub_0000000143F897E0(DropGoldModal* pThis, int totalDepositAmount)
 {
-    if (nArg2 <= 0)
+    if (totalDepositAmount <= 0)
     {
         return 2;
     }
-    int nLocal2;
-    if (nArg2 > (nLocal2 = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0)))
+    int playerGold;
+    if (totalDepositAmount > (playerGold = StatsGetCurrentStat(UnitGetControl(UnitGetControlIndex()), 14, 0)))
     {
         return 1;
     }
@@ -401,20 +401,20 @@ int sub_0000000143F897E0(DropGoldModal* pThis, int nArg2)
             BC_ASSERT_TEXT(!nLocal9, "maxDropAmount == 0", "Max drop amount was negative.");
             continue;
         }
-        int nLocal10 = ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&nArg2, &nLocal9))->n00;
+        int nLocal10 = ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&totalDepositAmount, &nLocal9))->n00;
         int nLocal11 = -nLocal10;
-        sub_0000000140481FD0(39, UnitGetIdEx((UNIT*)stashUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 282), nLocal8, nLocal2, nLocal11);
-        nLocal2 -= nLocal10;
-        nArg2 -= nLocal10;
+        sub_0000000140481FD0(39, UnitGetIdEx((UNIT*)stashUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp", 282), nLocal8, playerGold, nLocal11);
+        playerGold -= nLocal10;
+        totalDepositAmount -= nLocal10;
 #line 287 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-        BC_ASSERT_TEXT(nLocal2 >= 0 && nArg2 >= 0, "playerGold >= 0 && totalDepositAmount >= 0", "Too much gold deposited into the bank.");
-        if (!nArg2)
+        BC_ASSERT(playerGold >= 0 && totalDepositAmount >= 0, "Too much gold deposited into the bank.");
+        if (!totalDepositAmount)
         {
             break;
         }
     }
 #line 296 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
-    BC_ASSERT_TEXT(!nArg2, "totalDepositAmount == 0", "Not all gold was deposited.");
+    BC_ASSERT_TEXT(!totalDepositAmount, "totalDepositAmount == 0", "Not all gold was deposited.");
     int nLocal1 = 0;
     ((Temp_14074B9E0*)(&tLocal5))->Temp_14074B9E0::~Temp_14074B9E0();
     return nLocal1;

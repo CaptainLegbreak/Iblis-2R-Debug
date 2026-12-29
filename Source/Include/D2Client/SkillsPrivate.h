@@ -60,11 +60,11 @@ void sub_0000000140703CB0(UNIT* pArg1, int nArg2, int nArg3);   // 0x00000001407
 int sub_0000000140703D90(UNIT* pArg1, Object_1404A2B40* pArg2);   // 0x0000000140703D90
 int sub_0000000140704010(void* pArg1, Object_1404A2B40* pArg2);   // 0x0000000140704010
 void sub_00000001407042E0(UNIT* pArg1);   // 0x00000001407042E0
-void sub_0000000140704540(int nMissiles, Object_14061AB90* pArg2);   // 0x0000000140704540
+void sub_0000000140704540(int nMissiles, D2MissileParamStrc* pArg2);   // 0x0000000140704540
 int SKILLS_RaiseTargetUnitEvent(void* pArg1, UNIT* pArg2);   // 0x0000000140704750
 void sub_0000000140704840(void* pArg1, Object_140704840* pArg2, Object_140704840* pArg3);   // 0x0000000140704840
 int sub_0000000140704960(UNIT* pArg1, int* pArg2, int* pArg3);   // 0x0000000140704960
-unsigned char sub_0000000140704A20(UNIT* pArg1, Object_14061AB90* pArg2);   // 0x0000000140704A20
+unsigned char sub_0000000140704A20(UNIT* pArg1, D2MissileParamStrc* pArg2);   // 0x0000000140704A20
 unsigned char sub_0000000140704AA0(UNIT* pArg1, int nArg2, int nArg3, void* pArg4, void* pArg5);   // 0x0000000140704AA0
 void* sub_0000000140704B10(UNIT* pArg1, int nArg2);   // 0x0000000140704B10
 void sub_0000000140704C80(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140704C80
@@ -87,7 +87,7 @@ int sub_0000000140706DC0(UNIT* pArg1, int nArg2, int nArg3);   // 0x000000014070
 int sub_0000000140707000(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140707000
 int sub_0000000140707260(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140707260
 int sub_0000000140707320(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140707320
-void sub_00000001407074A0(void* pArg1, Object_14061AB90* pArg2, int nArg3, int nArg4, Object_1407074A0_1* pArg5, void* pArg6);   // 0x00000001407074A0
+void sub_00000001407074A0(void* pArg1, D2MissileParamStrc* pArg2, int nArg3, int nArg4, Object_1407074A0_1* pArg5, void* pArg6);   // 0x00000001407074A0
 void sub_00000001407076B0(UNIT* pArg1, int nArg2);   // 0x00000001407076B0
 int SKILLS_CanThrow(UNIT* pArg1);   // 0x0000000140707790
 int sub_0000000140707990(void* pArg1);   // 0x0000000140707990

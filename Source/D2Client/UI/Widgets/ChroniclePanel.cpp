@@ -634,7 +634,7 @@ void sub_0000000143ECE0D0(Object_143ECDF90* pArg1, void* panelName)
         return;
     }
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChroniclePanel.cpp"
-    BC_ASSERT_NAMED(((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0F00(panelName) != ((Names_143ED0F00*)pArg1->a340)->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"\0panelName\0", "Name of toggled panel is not a child of ChroniclePanel", *(char const* const*)&panelName);
+    BC_ASSERT_NAMED(((Names_143ED0F00*)pArg1->m_tabNameToEnum)->sub_0000000143ED0F00(panelName) != ((Names_143ED0F00*)pArg1->m_tabNameToEnum)->sub_0000000143ED0E20(), "m_tabNameToEnum.find(panelName) != m_tabNameToEnum.end()", "\"Name of toggled panel is not a child of ChroniclePanel\"\0panelName\0", "Name of toggled panel is not a child of ChroniclePanel", *(char const* const*)&panelName);
     pArg1->n1A0 = nLocal1;
     D2WidgetMessageStrc tLocal16;
     void* pLocal15 = ((void*(*)(Object_140355A80*, Object_1404061A0, Object_1404061A0))sub_0000000140355A80)((Object_140355A80*)(&tLocal16), (const Object_1404061A0&)By_CE0D0::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), (const Object_1404061A0&)By_CE0D0::sub_000000014035B680_Arg((void*)"OpenPanel", (void*)9));

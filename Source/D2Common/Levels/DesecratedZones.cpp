@@ -421,7 +421,7 @@ struct Object_140A0CFA0_1
 struct Object_140A0CFA0_2
 {
     char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    unsigned char zones;                  // 0x08
 };
 struct Object_140A0CFA0_3
 {
@@ -2020,19 +2020,19 @@ void* DesecrateGetManualZoneForZoneGroup(int nArg1, void* pArg2, void* pArg3, vo
     int nLocal5 = nLocal3;
     void* pLocal6 = sub_0000000140A24CB0(&pLocal2->n268);
     void* pLocal7 = sub_0000000140A246B0(&pLocal2->n268);
-    Object_140A0CFA0_2* pLocal8 = (Object_140A0CFA0_2*)sub_0000000140A175B0((Object_140A175B0*)pLocal7, pLocal6, nLocal5);
-    if (pLocal8 == sub_0000000140A24CB0(&pLocal2->n268))
+    Object_140A0CFA0_2* zoneGroup = (Object_140A0CFA0_2*)sub_0000000140A175B0((Object_140A175B0*)pLocal7, pLocal6, nLocal5);
+    if (zoneGroup == sub_0000000140A24CB0(&pLocal2->n268))
     {
         sub_0000000140A0E4D0((void*)"Desecrate", "DesecrateGetManualZoneForZoneGroup - No zone group with id %d found.", nArg1);
         return 0;
     }
-    if (sub_0000000140A26130(&pLocal8->n08) <= (void*)0)
+    if (sub_0000000140A26130(&zoneGroup->zones) <= (void*)0)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", "DesecrateGetManualZoneForZoneGroup - Zone group with id %d has no zones.", nArg1);
         return 0;
     }
     Object_140A0CFA0_3 tLocal9;
-    sub_0000000140A19E30(&tLocal9, (Object_140A19E30*)(&pLocal8->n08));
+    sub_0000000140A19E30(&tLocal9, (Object_140A19E30*)(&zoneGroup->zones));
     Object_140A0CFA0_4 tLocal10;
     sub_0000000140A19390(&tLocal10);
     ((void*(*)(Object_140A24C50_1*, void*, void*, void*, int, int))sub_0000000140A0F660)((Object_140A24C50_1*)(&tLocal9), &tLocal10, pArg3, pArg4, pLocal2->n18, pLocal2->n1C);
@@ -2043,11 +2043,11 @@ void* DesecrateGetManualZoneForZoneGroup(int nArg1, void* pArg2, void* pArg3, vo
         void* pLocal14;
         void* pLocal13 = ((Object_140A0CFA0_5*)sub_0000000140A18BC0(&pLocal14, pLocal12))->p00;
         void* pLocal15 = pLocal13;
-        void* pLocal16 = sub_0000000140A24C80(&pLocal8->n08);
-        void* pLocal17 = sub_0000000140A24690(&pLocal8->n08);
+        void* pLocal16 = sub_0000000140A24C80(&zoneGroup->zones);
+        void* pLocal17 = sub_0000000140A24690(&zoneGroup->zones);
         void* pLocal18 = sub_0000000140A17540(pLocal17, pLocal16, pLocal15);
 #line 613 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-        BC_ASSERT_TEXT(pLocal18 != sub_0000000140A24C80(&pLocal8->n08), "zoneIter != zoneGroup->zones.end()");
+        BC_ASSERT_TEXT(pLocal18 != sub_0000000140A24C80(&zoneGroup->zones), "zoneIter != zoneGroup->zones.end()");
         void* pLocal19 = pLocal18;
         sub_0000000140A1B020(&tLocal10);
         sub_0000000140A1B120(&tLocal9);
@@ -2062,11 +2062,11 @@ void* DesecrateGetManualZoneForZoneGroup(int nArg1, void* pArg2, void* pArg3, vo
             Object_140A0CFA0_7 tLocal23;
             void* pLocal22 = ((Object_140A0CFA0_6*)sub_0000000140A182C0(&tLocal23, pLocal21))->p00;
             void* pLocal24 = pLocal22;
-            void* pLocal25 = sub_0000000140A24C80(&pLocal8->n08);
-            void* pLocal26 = sub_0000000140A24690(&pLocal8->n08);
+            void* pLocal25 = sub_0000000140A24C80(&zoneGroup->zones);
+            void* pLocal26 = sub_0000000140A24690(&zoneGroup->zones);
             void* pLocal27 = sub_0000000140A174D0((Object_140A174D0*)pLocal26, pLocal25, pLocal24);
 #line 621 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-            BC_ASSERT_TEXT(pLocal27 != sub_0000000140A24C80(&pLocal8->n08), "zoneIter != zoneGroup->zones.end()");
+            BC_ASSERT_TEXT(pLocal27 != sub_0000000140A24C80(&zoneGroup->zones), "zoneIter != zoneGroup->zones.end()");
             void* pLocal28 = pLocal27;
             sub_0000000140A1B020(&tLocal10);
             sub_0000000140A1B120(&tLocal9);
@@ -2486,13 +2486,13 @@ static int sub_0000000140A0E650(long long* pArg1, long long nArg2)
 }
 
 // 0x0000000140A0E6C0
-static void* sub_0000000140A0E6C0(Object_140A0E6C0* pArg1, int nArg2)
+static void* sub_0000000140A0E6C0(Object_140A0E6C0* pArg1, int desecrateNum)
 {
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0, "desecrateNum >= 0");
+    BC_ASSERT(desecrateNum >= 0);
     void* pLocal1 = pArg1->p00;
     unsigned int nLocal2 = sub_0000000140A0E610(pArg1);
-    return &((char*)pLocal1)[(long long)nArg2 * (unsigned long long)nLocal2];
+    return &((char*)pLocal1)[(long long)desecrateNum * (unsigned long long)nLocal2];
 }
 
 // 0x0000000140A0E740
@@ -2610,12 +2610,12 @@ static void* sub_0000000140A0EF10(void* pArg1, int nArg2)
 }
 
 // 0x0000000140A0EF60
-static void sub_0000000140A0EF60(void* pArg1, int nArg2)
+static void sub_0000000140A0EF60(void* pArg1, int desecrateNum)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Levels\\DesecratedZones.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0, "desecrateNum >= 0");
+    BC_ASSERT(desecrateNum >= 0);
     void* pLocal1 = sub_0000000140A0EE90();
-    sub_0000000140A0E740((Object_140A0E740*)pLocal1, (Object_140A0E740_1*)pArg1, nArg2);
+    sub_0000000140A0E740((Object_140A0E740*)pLocal1, (Object_140A0E740_1*)pArg1, desecrateNum);
 }
 
 // 0x0000000140A0EFD0

@@ -522,7 +522,7 @@ struct Object_140D79100_4
 struct Object_140D79100_7
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int current;                            // 0x08
 };
 struct Object_140D79640
 {
@@ -569,7 +569,7 @@ struct Object_140D79A10
 struct Object_140D79BA0
 {
     void* p00;                          // 0x00
-    int n08;                            // 0x08
+    int nCurrent;                            // 0x08
     char _unk0x0C[0x4];
     Object_140D79BA0_4* p10;            // 0x10
 };
@@ -593,7 +593,7 @@ struct Object_140D79BA0_3
 struct Object_140D79BA0_4
 {
     char _unk0x00[0x8];
-    int n08;                            // 0x08
+    int current;                            // 0x08
 };
 struct Object_140D79DD0
 {
@@ -1381,7 +1381,7 @@ void sub_0000000140D780D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pAr
 }
 
 // 0x0000000140D78200
-UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int ePetType, int nArg4)
 {
     D2PlayerDataStrc* pLocal1 = (D2PlayerDataStrc*)UnitGetPlayerInfo(pArg2);
     if (!pLocal1)
@@ -1389,8 +1389,8 @@ UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     }
 #line 1627 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    BC_ASSERT_TEXT(nArg3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
-    if (nArg3 < 0 || nArg3 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
+    BC_ASSERT_TEXT(ePetType < DataTablesGetNumPetTypes(pArg1->gameVersion), "ePetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    if (ePetType < 0 || ePetType >= DataTablesGetNumPetTypes(pArg1->gameVersion))
     {
         return 0;
     }
@@ -1399,7 +1399,7 @@ UNIT* sub_0000000140D78200(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         return 0;
     }
-    Object_140D78200_4* pLocal3 = (Object_140D78200_4*)((Object_140D78200_3*)pLocal2->p00 + nArg3);
+    Object_140D78200_4* pLocal3 = (Object_140D78200_4*)((Object_140D78200_3*)pLocal2->p00 + ePetType);
     if (!pLocal3)
     {
         return 0;
@@ -1600,30 +1600,30 @@ static void sub_0000000140D78A80(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140D78B10
 static void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = SUNIT_GetServerUnit(pArg1, 1, nArg2);
-    if (pLocal1)
+    void* hPet = SUNIT_GetServerUnit(pArg1, 1, nArg2);
+    if (hPet)
     {
-        sub_0000000140C9CED0(pArg1, (UNIT*)pLocal1);
-        if (UnitTestFlagEx((UNIT*)pLocal1, 256))
+        sub_0000000140C9CED0(pArg1, (UNIT*)hPet);
+        if (UnitTestFlagEx((UNIT*)hPet, 256))
         {
 #line 95 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-            BC_VERIFY_TEXT(!pLocal1, "!hPet");
-            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)pLocal1));
+            BC_VERIFY(!hPet);
+            GameFreeUnit(pArg1, (UNIT*)((D2UnitStrc*)hPet));
         }
         else
         {
-            sub_00000001409F45B0(pLocal1, 1);
-            int nLocal2 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 102);
+            sub_00000001409F45B0(hPet, 1);
+            int nLocal2 = UnitGetClassEx((UNIT*)hPet, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 102);
             unsigned char nLocal3 = pArg1->gameVersion;
             if (MonsterClassTestFlag(nLocal3, nLocal2, 15))
             {
-                SUNITDMG_KillMonster(pArg1, (UNIT*)pLocal1, 0, 0);
+                SUNITDMG_KillMonster(pArg1, (UNIT*)hPet, 0, 0);
             }
             else
             {
                 Object_140D78B10_1 tLocal4;
-                MONSTERMODE_GetModeChangeInfo(pLocal1, 0, (Object_140C16DB0*)(&tLocal4));
-                tLocal4.p10 = SUNIT_GetOwner(pArg1, (UNIT*)pLocal1);
+                MONSTERMODE_GetModeChangeInfo(hPet, 0, (Object_140C16DB0*)(&tLocal4));
+                tLocal4.p10 = SUNIT_GetOwner(pArg1, (UNIT*)hPet);
                 D2GAME_ModeChange((Object_140C18400_1*)pArg1, (Object_140C16F40*)(&tLocal4), 1);
             }
         }
@@ -1635,15 +1635,15 @@ static void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
 }
 
 // 0x0000000140D78CD0
-static void* sub_0000000140D78CD0(unsigned char nArg1, D2PlayerPetListStrc* pArg2, int nArg3)
+static void* sub_0000000140D78CD0(unsigned char nArg1, D2PlayerPetListStrc* pArg2, int eType)
 {
 #line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-    BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 < DataTablesGetNumPetTypes(nArg1), "eType >= EPETTYPE_NONE && eType < DataTablesGetNumPetTypes(ver)");
-    if (nArg3 < 0 || nArg3 >= DataTablesGetNumPetTypes(nArg1))
+    BC_ASSERT_TEXT(eType >= 0 && eType < DataTablesGetNumPetTypes(nArg1), "eType >= EPETTYPE_NONE && eType < DataTablesGetNumPetTypes(ver)");
+    if (eType < 0 || eType >= DataTablesGetNumPetTypes(nArg1))
     {
         return 0;
     }
-    return (Object_140D78CD0_1*)(*(void**)&pArg2->pEntries) + nArg3;
+    return (Object_140D78CD0_1*)(*(void**)&pArg2->pEntries) + eType;
 }
 
 // 0x0000000140D78D60
@@ -1784,9 +1784,9 @@ static void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D79100* 
             --pArg3->n0C;
             if (pArg3->p10)
             {
-                --pArg3->p10->n08;
+                --pArg3->p10->current;
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                BC_ASSERT_TEXT(pArg3->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
+                BC_ASSERT_TEXT(pArg3->p10->current >= 0, "ptSet->ptPool->current >= 0");
             }
             void* pLocal13 = sub_0000000141A00380();
             sub_0000000140D7C2D0(pLocal13, pLocal1);
@@ -1936,10 +1936,10 @@ static void sub_0000000140D79B50(void* pArg1, void* pArg2, int nArg3, int nArg4)
 }
 
 // 0x0000000140D79BA0
-static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* pArg2, int nArg3, int nArg4)
+static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* ptSet, int nArg3, int nArg4)
 {
     Object_140D79BA0_2* pLocal1 = 0;
-    Object_140D79BA0_1* pLocal2 = (Object_140D79BA0_1*)pArg2->p00;
+    Object_140D79BA0_1* pLocal2 = (Object_140D79BA0_1*)ptSet->p00;
     while (pLocal2)
     {
         if (pLocal2->n04 == nArg3)
@@ -1950,7 +1950,7 @@ static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* pArg2, int nArg3
             }
             else
             {
-                pArg2->p00 = pLocal2->p18;
+                ptSet->p00 = pLocal2->p18;
             }
             Object_140D79BA0_3 tLocal3;
             memset(&tLocal3, 0, 28);
@@ -1970,15 +1970,15 @@ static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* pArg2, int nArg3
             }
             void* pLocal5 = sub_0000000141A00380();
             sub_0000000140D7C2D0(pLocal5, pLocal2);
-            --pArg2->n08;
-            if (pArg2->p10)
+            --ptSet->nCurrent;
+            if (ptSet->p10)
             {
-                --pArg2->p10->n08;
+                --ptSet->p10->current;
 #line 612 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                BC_ASSERT_TEXT(pArg2->p10->n08 >= 0, "ptSet->ptPool->current >= 0");
+                BC_ASSERT_TEXT(ptSet->p10->current >= 0, "ptSet->ptPool->current >= 0");
             }
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-            BC_ASSERT_TEXT(pArg2->n08 >= 0, "ptSet->nCurrent >= 0", "Too many pets removed from list!");
+            BC_ASSERT(ptSet->nCurrent >= 0, "Too many pets removed from list!");
             break;
         }
         pLocal1 = (Object_140D79BA0_2*)pLocal2;

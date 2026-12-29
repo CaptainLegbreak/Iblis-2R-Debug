@@ -317,7 +317,7 @@ struct Object_143FCB120
 struct Object_143FCB1C0
 {
     char _unk0x00[0x48];
-    unsigned char n48;                  // 0x48
+    unsigned char m_childItems;                  // 0x48
 };
 struct Object_143FCB330
 {
@@ -945,14 +945,14 @@ void sub_0000000143FCA7E0(Object_143F25190* pArg1, void* pArg2, unsigned char nA
 {
     pArg1->p38 = pArg2;
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    BC_ASSERT_TEXT(((Object_143FCA7E0_1 *)pArg1->p10), "m_catDetails");
+    BC_ASSERT_TEXT(((Object_143FCA7E0_1 *)pArg1->m_catDetails), "m_catDetails");
     if (!nArg3 && pArg1->p30 && (E8)(unsigned char)sub_0000000143F20A80(pArg1->p30) == (E8)1)
     {
         pArg1->n28 = 1;
     }
     else
     {
-        void* pLocal1 = ((Object_143FCA7E0_1 *)pArg1->p10)->n08 ? sub_00000001406FA480(pArg1->p38) : sub_00000001406FA520(pArg1->p38);
+        void* pLocal1 = ((Object_143FCA7E0_1 *)pArg1->m_catDetails)->n08 ? sub_00000001406FA480(pArg1->p38) : sub_00000001406FA520(pArg1->p38);
         void* pLocal2 = pLocal1;
         unsigned char nLocal3 = (unsigned char)sub_0000000143FD2330((Object_143FD2330*)pArg1);
         Object_140641550_1 tLocal4;
@@ -1168,18 +1168,18 @@ void sub_0000000143FCB120(Object_143FCB120* pArg1, void* pArg2)
 void* sub_0000000143FCB1C0(Object_143FCB1C0* pArg1, unsigned short nArg2)
 {
 #line 335 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-    BC_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < sub_0000000143FBDAF0(&pArg1->n48), "index < m_childItems.size()");
-    void* pLocal1 = &pArg1->n48;
+    BC_ASSERT_TEXT((void*)(unsigned long long)(unsigned int)nArg2 < sub_0000000143FBDAF0(&pArg1->m_childItems), "index < m_childItems.size()");
+    void* pLocal1 = &pArg1->m_childItems;
     return sub_0000000143FD1570(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2);
 }
 
 // 0x0000000143FCB250
 void sub_0000000143FCB250(Object_143F25190* pArg1)
 {
-    if (pArg1->p10)
+    if (pArg1->m_catDetails)
     {
-        void* pLocal1 = &pArg1->n48;
-        sub_0000000143FBCFB0(pLocal1, (void*)&static_cast<const sub_0000000143FCA380_Arg&>(sub_0000000143FCA380_Arg(pArg1->p10, pArg1)));
+        void* pLocal1 = &pArg1->m_childItems;
+        sub_0000000143FBCFB0(pLocal1, (void*)&static_cast<const sub_0000000143FCA380_Arg&>(sub_0000000143FCA380_Arg(pArg1->m_catDetails, pArg1)));
         ++(*(long long*)&pArg1->n60);
     }
 }
@@ -1213,8 +1213,8 @@ void sub_0000000143FCB330(Object_143FD2330* pArg1, void* pArg2)
         Object_143F25190* pLocal6 = ((Object_143F25190*)pArg1);
         void* pLocal7 = (void*)sub_0000000143FCBD10;
         void* pLocal8 = sub_0000000143FD04A0(pLocal5, &pLocal7, &pLocal6, g_00000001489DA382, g_00000001489DA383);
-        void* pLocal9 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->n48);
-        void* pLocal10 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->n48);
+        void* pLocal9 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->m_childItems);
+        void* pLocal10 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->m_childItems);
         sub_0000000143FD0A80(pLocal10, pLocal9, pLocal8);
     }
     else if (Byte(sub_0000000143FD2330((Object_143FD2330*)((Object_143F25190*)pArg1))) == Byte(45))
@@ -1224,8 +1224,8 @@ void sub_0000000143FCB330(Object_143FD2330* pArg1, void* pArg2)
         Object_143F25190* pLocal13 = ((Object_143F25190*)pArg1);
         void* pLocal14 = (void*)((bool(*)(void*, void*, void*))sub_0000000143FCBE40);
         void* pLocal15 = sub_0000000143FD04A0(pLocal12, &pLocal14, &pLocal13, g_00000001489DA382, g_00000001489DA383);
-        void* pLocal16 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->n48);
-        void* pLocal17 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->n48);
+        void* pLocal16 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->m_childItems);
+        void* pLocal17 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->m_childItems);
         sub_0000000143FD0A80(pLocal17, pLocal16, pLocal15);
         sub_0000000143FCB2E0(((Object_143F25190*)pArg1), (unsigned int)7);
     }
@@ -1236,8 +1236,8 @@ void sub_0000000143FCB330(Object_143FD2330* pArg1, void* pArg2)
         Object_143F25190* pLocal20 = ((Object_143F25190*)pArg1);
         void* pLocal21 = (void*)((bool(*)(void*, void*, void*))sub_0000000143FCBF80);
         void* pLocal22 = sub_0000000143FD04A0(pLocal19, &pLocal21, &pLocal20, g_00000001489DA382, g_00000001489DA383);
-        void* pLocal23 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->n48);
-        void* pLocal24 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->n48);
+        void* pLocal23 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->m_childItems);
+        void* pLocal24 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->m_childItems);
         sub_0000000143FD0A80(pLocal24, pLocal23, pLocal22);
         sub_0000000143FCB2E0(((Object_143F25190*)pArg1), (unsigned int)3);
     }
@@ -1252,34 +1252,34 @@ void sub_0000000143FCB330(Object_143FD2330* pArg1, void* pArg2)
             Object_143F25190* pLocal29 = ((Object_143F25190*)pArg1);
             void* pLocal30 = (void*)((bool(*)(void*, void*, void*))sub_0000000143FCC0C0);
             void* pLocal31 = sub_0000000143FD04A0(pLocal28, &pLocal30, &pLocal29, g_00000001489DA382, g_00000001489DA383);
-            void* pLocal32 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->n48);
-            void* pLocal33 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->n48);
+            void* pLocal32 = sub_0000000143FD3670(&((Object_143F25190*)pArg1)->m_childItems);
+            void* pLocal33 = sub_0000000143FD3580(&((Object_143F25190*)pArg1)->m_childItems);
             sub_0000000143FD0A80(pLocal33, pLocal32, pLocal31);
         }
     }
     if (Byte(sub_0000000143FD2330((Object_143FD2330*)((Object_143F25190*)pArg1))) == Byte(37) || Byte(sub_0000000143FD2330((Object_143FD2330*)((Object_143F25190*)pArg1))) == Byte(44) || Byte(sub_0000000143FD2330((Object_143FD2330*)((Object_143F25190*)pArg1))) == Byte(45) || Byte(sub_0000000143FD2330((Object_143FD2330*)((Object_143F25190*)pArg1))) == Byte(43))
     {
         unsigned long long nLocal34 = (unsigned long long)(unsigned int)sub_0000000143F25190((Object_143F25190*)((Object_143F25190*)pArg1));
-        if ((unsigned long long)(long long)sub_0000000143FBDAF0(&((Object_143F25190*)pArg1)->n48) % nLocal34)
+        if ((unsigned long long)(long long)sub_0000000143FBDAF0(&((Object_143F25190*)pArg1)->m_childItems) % nLocal34)
         {
             LogWrite((void*)((char const*)"LootFilter"), 4, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"), 416, (void*)((char const*)"Cannot post-sort uneven data. Using default sorting for category %s instead."), sub_0000000140396840(sub_0000000143F20AC0(((Object_143F25190*)pArg1))));
             return;
         }
         Object_143FCB330_7 tLocal35;
-        sub_0000000143FB84A0(&tLocal35, &((Object_143F25190*)pArg1)->n48);
-        unsigned long long nLocal36 = (unsigned long long)(long long)sub_0000000143FBDAF0(&((Object_143F25190*)pArg1)->n48) / nLocal34;
-        unsigned long long nLocal37 = 0;
+        sub_0000000143FB84A0(&tLocal35, &((Object_143F25190*)pArg1)->m_childItems);
+        unsigned long long nLocal36 = (unsigned long long)(long long)sub_0000000143FBDAF0(&((Object_143F25190*)pArg1)->m_childItems) / nLocal34;
+        unsigned long long i = 0;
         for (unsigned long long nLocal38 = 0; nLocal38 < nLocal34; ++nLocal38)
         {
             for (unsigned long long nLocal39 = 0; nLocal39 < nLocal36; ++nLocal39)
             {
-                unsigned long long nLocal40 = nLocal39 * nLocal34 + nLocal38;
+                unsigned long long newIndex = nLocal39 * nLocal34 + nLocal38;
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
-                BC_ASSERT_TEXT(nLocal40 < (unsigned long long)sub_0000000143FBDAF0(&((Object_143F25190*)pArg1)->n48) && nLocal37 < (unsigned long long)sub_0000000143FBDAF0(&tLocal35), "newIndex < m_childItems.size() && i < unsortedItems.size()");
-                void* pLocal41 = sub_0000000143FD1570(&tLocal35, (void*)nLocal37);
-                void* pLocal42 = &((Object_143F25190*)pArg1)->n48;
-                sub_0000000143FD1440((Object_143FCF700*)(sub_0000000143FD1570(pLocal42, (void*)nLocal40)), (Object_143FB8990_1*)pLocal41);
-                ++nLocal37;
+                BC_ASSERT_TEXT(newIndex < (unsigned long long)sub_0000000143FBDAF0(&((Object_143F25190*)pArg1)->m_childItems) && i < (unsigned long long)sub_0000000143FBDAF0(&tLocal35), "newIndex < m_childItems.size() && i < unsortedItems.size()");
+                void* pLocal41 = sub_0000000143FD1570(&tLocal35, (void*)i);
+                void* pLocal42 = &((Object_143F25190*)pArg1)->m_childItems;
+                sub_0000000143FD1440((Object_143FCF700*)(sub_0000000143FD1570(pLocal42, (void*)newIndex)), (Object_143FB8990_1*)pLocal41);
+                ++i;
             }
         }
         sub_0000000143F31840(&tLocal35);
@@ -1297,7 +1297,7 @@ void sub_0000000143FCB9C0(Object_143F25190* pArg1, void* pArg2)
     unsigned long long nLocal1 = 0;
     for (; (void*)nLocal1 < (char*)sub_00000001403B8000(pArg2) - 1; ++nLocal1)
     {
-        if ((void*)nLocal1 >= sub_0000000143FBDAF0(&pArg1->n48))
+        if ((void*)nLocal1 >= sub_0000000143FBDAF0(&pArg1->m_childItems))
         {
             LogWrite("LootFilter", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp", 454, "Category %s has too many items in its item override list", sub_0000000140396840(sub_0000000143F20AC0(pArg1)));
             return;
@@ -1307,10 +1307,10 @@ void sub_0000000143FCB9C0(Object_143F25190* pArg1, void* pArg2)
         ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal3);
         if (sub_0000000140C613B0(&tLocal3))
         {
-            void* pLocal4 = &pArg1->n48;
+            void* pLocal4 = &pArg1->m_childItems;
             Object_143FB8990 tLocal6;
-            void* pLocal5 = sub_0000000143FCA380((Object_143FB8990*)(&tLocal6), pArg1->p10, pArg1);
-            void* pLocal7 = (Object_143FCB120_1*)sub_0000000143FD3580(&pArg1->n48) + (nLocal1);
+            void* pLocal5 = sub_0000000143FCA380((Object_143FB8990*)(&tLocal6), pArg1->m_catDetails, pArg1);
+            void* pLocal7 = (Object_143FCB120_1*)sub_0000000143FD3580(&pArg1->m_childItems) + (nLocal1);
             sub_0000000143FD3BB0((Object_143FD3BB0**)pLocal4, (Object_143FD3BB0*)pLocal7, pLocal5);
             ((sub_0000000143FCA1F0_Arg*)(&tLocal6))->sub_0000000143FCA1F0_Arg::~sub_0000000143FCA1F0_Arg();
             ++pArg1->n60;
@@ -1321,12 +1321,12 @@ void sub_0000000143FCB9C0(Object_143F25190* pArg1, void* pArg2)
         void* pLocal10;
         void* pLocal9 = ((Object_143FCB9C0_4*)sub_0000000143FD0D50(&pLocal10, &nLocal8))->p00;
         void* pLocal11 = pLocal9;
-        void* pLocal12 = sub_0000000143FD3670(&pArg1->n48);
-        void* pLocal13 = sub_0000000143FD3580(&pArg1->n48);
+        void* pLocal12 = sub_0000000143FD3670(&pArg1->m_childItems);
+        void* pLocal13 = sub_0000000143FD3580(&pArg1->m_childItems);
         void* pLocal14 = sub_0000000143FD0700((Object_143FD0700*)pLocal13, (Object_143FD0700*)pLocal12, pLocal11);
-        if (pLocal14 != sub_0000000143FD3670(&pArg1->n48))
+        if (pLocal14 != sub_0000000143FD3670(&pArg1->m_childItems))
         {
-            sub_0000000143FD0990((Object_143FCB120_1*)sub_0000000143FD3580(&pArg1->n48) + (nLocal1), pLocal14);
+            sub_0000000143FD0990((Object_143FCB120_1*)sub_0000000143FD3580(&pArg1->m_childItems) + (nLocal1), pLocal14);
         }
         else
         {
@@ -1483,7 +1483,7 @@ void sub_0000000143FCC6D0(Object_143F25190* pArg1, void* pArg2)
 {
 #line 678 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
     BC_ASSERT_TEXT((E8)(unsigned char)sub_0000000140A3EEB0((Object_140A3EEB0*)pArg2, GetGlobalInitParams().gameVersion) == (E8)(unsigned char)sub_0000000143FD2330((Object_143FD2330*)pArg1), "catDetails.GetParentUICategory(GetGlobalInitParams().gameVersion) == GetCategory()");
-    void* pLocal1 = &pArg1->n48;
+    void* pLocal1 = &pArg1->m_childItems;
     Object_143FCC6D0_2 tLocal3;
     void* pLocal2 = sub_0000000143FCAD30((Object_143FD1200*)(&tLocal3), (Object_143FCAD30*)pArg2, pArg1);
     unsigned char nLocal4 = (unsigned char)sub_0000000140646110(pArg2);

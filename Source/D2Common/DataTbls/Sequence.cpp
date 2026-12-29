@@ -187,10 +187,10 @@ static const D2AnimSeqRecordStrc* DATATBLS_GetSeqRecordFromUnit(UNIT* pArg1)
     if (nLocal3 == 0)
     {
         pLocal4 = g_00000001499B40D0[nLocal2];
-        int nLocal5 = sub_0000000140B18E80(pArg1, pLocal4->p00->n02);
+        int nWClassIndex = sub_0000000140B18E80(pArg1, pLocal4->p00->n02);
 #line 1662 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\Sequence.cpp"
-        BC_ASSERT_TEXT(nLocal5 != -1, "nWClassIndex != -1");
-        pLocal4 = &pLocal4[nLocal5];
+        BC_ASSERT(nWClassIndex != -1);
+        pLocal4 = &pLocal4[nWClassIndex];
     }
     else
     {

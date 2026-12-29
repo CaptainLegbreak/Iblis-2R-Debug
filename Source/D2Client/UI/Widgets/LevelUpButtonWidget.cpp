@@ -274,8 +274,8 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
         ((Object_1415B0AE0*)pThis)->sub_00000001415B0AE0(&pLocal32);
         pThis->nD5A = (unsigned char)nLocal24;
     }
-    pThis->nD5C = sub_0000000143F5A630(pThis);
-    if (pThis->nD5C)
+    pThis->m_activeTypesBitfield = sub_0000000143F5A630(pThis);
+    if (pThis->m_activeTypesBitfield)
     {
         if (sub_0000000140336790())
         {
@@ -298,7 +298,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
     }
     ((Interface_143F59020*)pThis)->vf9(!pThis->n67A ? true : false);
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelUpButtonWidget.cpp"
-    if (BC_VERIFY_HAND((void*)(unsigned long long)pThis->nD5C < sub_0000000143F5B930((D2StringStrc(&)[8])pThis->m_labels), (&c0 = *(const Reported*)pThis), "m_activeTypesBitfield < blz::size(m_labels)", "\"ShouldDisplay() reported active types that don't exist\"", sub_0000000143F5B5C0, "ShouldDisplay() reported active types that don't exist", &c0.nD5C))
+    if (BC_VERIFY_HAND((void*)(unsigned long long)pThis->m_activeTypesBitfield < sub_0000000143F5B930((D2StringStrc(&)[8])pThis->m_labels), (&c0 = *(const Reported*)pThis), "m_activeTypesBitfield < blz::size(m_labels)", "\"ShouldDisplay() reported active types that don't exist\"", sub_0000000143F5B5C0, "ShouldDisplay() reported active types that don't exist", &c0.nD5C))
     {
         if (pThis->m_isFloating && pThis->pD50)
         {
@@ -310,7 +310,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
             else
             {
                 void* pLocal34 = pThis->pD50;
-                void* pLocal35 = &((D2StringStrc(&)[8])pThis->m_labels)[pThis->nD5C];
+                void* pLocal35 = &((D2StringStrc(&)[8])pThis->m_labels)[pThis->m_activeTypesBitfield];
                 Object_143F59020_2 tLocal36;
                 ((sub_00000001403C03E0_Pair*)pLocal35)->Make(&tLocal36);
                 sub_00000001415D8460((Object_140533780*)pLocal34, &tLocal36);
@@ -329,7 +329,7 @@ void sub_0000000143F59020(LevelUpButtonWidget* pThis)
     }
     else
     {
-        pThis->nD5C = 0;
+        pThis->m_activeTypesBitfield = 0;
     }
     if (pThis->pD60 && sub_000000014040F370(pThis->pD60))
     {
@@ -380,7 +380,7 @@ void sub_0000000143F59980(LevelUpButtonWidget* pThis)
         sub_000000014040DFB0((Object_14040DFB0*)(&tLocal1.nF0));
         tLocal1.p22C = (void*&)pThis->m_tooltipOffset;
         *(D2RectStrc*)(&tLocal1.n08) = *(D2RectStrc*)sub_000000014069E3F0(pThis, &tLocal1.n30);
-        void* pLocal5 = c_str(&((D2StringStrc(&)[8])pThis->m_labels)[pThis->nD5C]);
+        void* pLocal5 = c_str(&((D2StringStrc(&)[8])pThis->m_labels)[pThis->m_activeTypesBitfield]);
         *(D2RectStrc*)(&tLocal1.n20) = *(D2RectStrc*)(&tLocal1.n08);
         sub_000000014158FB40(pLocal5, &tLocal1.n20, &tLocal1.nF0, g_00000001489C9305);
     }
@@ -394,7 +394,7 @@ void sub_0000000143F59BC0(LevelUpButtonWidget* pThis)
     {
         int nLocal2 = ((int(&)[1])pThis->m_type)[nLocal1];
         int nLocal3 = 1 << nLocal1;
-        if ((int)pThis->nD5C & nLocal3)
+        if ((int)pThis->m_activeTypesBitfield & nLocal3)
         {
             switch (nLocal2)
             {

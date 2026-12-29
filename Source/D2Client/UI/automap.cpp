@@ -316,10 +316,10 @@ struct Object_140414AF0
     int n60;                            // 0x60
     int n64;                            // 0x64
     int n68;                            // 0x68
-    unsigned int n6C;                   // 0x6C
-    unsigned int n70;                   // 0x70
-    unsigned int n74;                   // 0x74
-    unsigned int n78;                   // 0x78
+    unsigned int dwFloorSize;                   // 0x6C
+    unsigned int dwWallsSize;                   // 0x70
+    unsigned int dwUnitsSize;                   // 0x74
+    unsigned int dwExtraSize;                   // 0x78
     int _unk0x7C;
     unsigned char n80;                  // 0x80
     unsigned char _unk0x81;
@@ -1067,7 +1067,7 @@ struct Vector_14041CC50
 };
 
 extern bool g_0000000149D3B2D4;   // 0x0000000149D3B2D4
-extern Object_140411250 g_0000000149D3B350[4];   // 0x0000000149D3B350
+extern D2AutomapTilesetStrc s_tilesets[4];   // 0x0000000149D3B350
 // iblis: differs this file reads it as another type
 extern int g_0000000149951AF8;   // 0x0000000149951AF8
 extern int g_0000000149951AFC;   // 0x0000000149951AFC
@@ -1147,9 +1147,9 @@ unsigned long long GetSystemTime();   // 0x0000000143794CB0
 
 void* sub_0000000140415800(int nArg1);   // 0x0000000140415800
 
-static void sub_0000000140412BB0(Object_140411250* pArg1);
-static void sub_0000000140412F60(Object_140411250* pArg1);
-static void* sub_0000000140412FC0(Object_140411250* pArg1, int nArg2, int* frameOut);
+static void sub_0000000140412BB0(D2AutomapTilesetStrc* pArg1);
+static void sub_0000000140412F60(D2AutomapTilesetStrc* pArg1);
+static void* sub_0000000140412FC0(D2AutomapTilesetStrc* pArg1, int nArg2, int* frameOut);
 static bool sub_0000000140413090(Object_140413090* pArg1, Object_140413090_1* pArg2);
 static void* sub_0000000140413190(Object_140413190* pArg1, void* pArg2, void* pArg3, float fArg4);
 static void* sub_00000001404134B0(Object_140413190* pArg1, void** pArg2, void* pArg3);
@@ -1234,8 +1234,8 @@ void sub_0000000140411250(Object_140411250_2* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < 4; ++nLocal1)
     {
-        *(D2ElementVector_14041C860*)((Object_140411250*)((char*)g_0000000149D3B350) + nLocal1) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&((Object_140411250_1*)pArg1)[nLocal1].n00);
-        *(D2ElementVector_14041C860*)(&((Object_140411250*)((char*)g_0000000149D3B350))[nLocal1].n18) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&pArg1->a18[nLocal1]);
+        *(D2ElementVector_14041C860*)((D2AutomapTilesetStrc*)((char*)s_tilesets) + nLocal1) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&((Object_140411250_1*)pArg1)[nLocal1].n00);
+        *(D2ElementVector_14041C860*)(&((D2AutomapTilesetStrc*)((char*)s_tilesets))[nLocal1].n18) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&pArg1->a18[nLocal1]);
     }
     sub_00000001404139F0();
 }
@@ -1256,9 +1256,9 @@ void sub_0000000140411330(float fArg1)
 // 0x0000000140411360
 void sub_0000000140411360()
 {
-    void* pLocal1 = &((Object_140411250*)((char*)g_0000000149D3B350))[0].n30;
+    void* pLocal1 = &((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].n30;
     sub_0000000140420DD0(pLocal1, (void*)15);
-    void* pLocal2 = &((Object_140411250*)((char*)g_0000000149D3B350))[1].n30;
+    void* pLocal2 = &((D2AutomapTilesetStrc*)((char*)s_tilesets))[1].n30;
     sub_0000000140420DD0(pLocal2, (void*)2);
     D2WidgetMessageStrc tLocal4;
     void* pLocal3 = ((void*(*)(Object_140355A80*, Object_140411360_1, Object_140411360_1))sub_0000000140355A80)((Object_140355A80*)(&tLocal4), By_11360::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_11360::sub_000000014035B680_Arg((void*)"LoadPanel", (void*)9));
@@ -1266,7 +1266,7 @@ void sub_0000000140411360()
     UISystem::Broadcast(sub_0000000140390D80(pLocal3, pLocal5));
     sub_0000000140356B90((Object_140356B90*)(&tLocal4));
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_TEXT(((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[0].totalTiles > 0", "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
+    BC_ASSERT_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[0].totalTiles > 0", "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
     int nLocal6 = 0;
     for (; nLocal6 < 0x800; ++nLocal6)
     {
@@ -1314,7 +1314,7 @@ void sub_0000000140411660()
     int nLocal5 = 0;
     for (; nLocal5 < 4; ++nLocal5)
     {
-        sub_0000000140412F60((Object_140411250*)((Object_140411250*)((char*)g_0000000149D3B350) + nLocal5));
+        sub_0000000140412F60((D2AutomapTilesetStrc*)((D2AutomapTilesetStrc*)((char*)s_tilesets) + nLocal5));
     }
     sub_00000001415B7020((Object_1415B69A0*)g_0000000149D3B328);
     Object_140413640* pLocal6 = (Object_140413640*)g_0000000149D3D4B0;
@@ -1433,8 +1433,8 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
             }
             sub_0000000141002300((Object_141002300*)(&tLocal28), (unsigned char)nLocal27);
             int nLocal29 = (int)(long long)((char*)sub_0000000140420FF0(g_0000000149D3B338) - (long long)nLocal22) * nLocal21;
-            int nLocal30 = (int)((long long)((char*)pLocal26->p08 - (char*)sub_0000000140420080(&((Object_140411250*)((char*)g_0000000149D3B350))[pLocal26->n00].n30)) >> 4);
-            void* pLocal31 = (Object_140411250*)((char*)g_0000000149D3B350) + pLocal26->n00;
+            int nLocal30 = (int)((long long)((char*)pLocal26->p08 - (char*)sub_0000000140420080(&((D2AutomapTilesetStrc*)((char*)s_tilesets))[pLocal26->n00].n30)) >> 4);
+            void* pLocal31 = (D2AutomapTilesetStrc*)((char*)s_tilesets) + pLocal26->n00;
             Object_140348EF0 tLocal32;
             D2Value1414FAA90Strc(&tLocal32, &((Vector_1403C02D0*)pLocal31)->operator[]((long long)nLocal30));
             sub_000000014033DA40(&tLocal32, UISystem::GetRenderingToHD() ? (void*)"_%02d" : (void*)", frame %d", pLocal26->n10);
@@ -1701,10 +1701,10 @@ void sub_0000000140412B10(int nArg1)
 }
 
 // 0x0000000140412BB0
-static void sub_0000000140412BB0(Object_140411250* pArg1)
+static void sub_0000000140412BB0(D2AutomapTilesetStrc* pArg1)
 {
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_TEXT(!sub_00000001403C2DA0(&pArg1->n00), "!tileChunkPaths.empty()", "AutoMapTilesetsInit was never called");
+    BC_ASSERT_TEXT(!sub_00000001403C2DA0(&pArg1->tileChunkPaths), "!tileChunkPaths.empty()", "AutoMapTilesetsInit was never called");
     void* pLocal1 = sub_0000000140412B80() == 1 && !sub_00000001403C2DA0(&pArg1->n18) ? (void*)(&pArg1->n18) : (void*)pArg1;
     void* pLocal2 = pLocal1;
     int nLocal3 = (int)(long long)sub_00000001403B8000(pLocal2);
@@ -1720,11 +1720,11 @@ static void sub_0000000140412BB0(Object_140411250* pArg1)
         if (!nLocal5)
         {
             void* pLocal9 = &pArg1->n30;
-            pArg1->n48 = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal9)->operator[]((long long)nLocal5));
+            pArg1->tilesPerChunk = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal9)->operator[]((long long)nLocal5));
             void* pLocal10 = &pArg1->n30;
             void* pLocal11 = &((Vector_14041CC50*)pLocal10)->operator[]((long long)nLocal5);
             void* pLocal12;
-            *(Object_140412BB0_2*)&pArg1->p50 = *(Object_140412BB0_2*)&((Object_140412BB0_1*)sub_00000001415B6880((Object_140411250*)pLocal11, (Object_140411250*)(&pLocal12), 0))->p00;
+            *(Object_140412BB0_2*)&pArg1->p50 = *(Object_140412BB0_2*)&((Object_140412BB0_1*)sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal11, (D2AutomapTilesetStrc*)(&pLocal12), 0))->p00;
         }
         else
         {
@@ -1732,45 +1732,45 @@ static void sub_0000000140412BB0(Object_140411250* pArg1)
             {
                 void* pLocal13 = &pArg1->n30;
 #line 656 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_SAY(sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal13)->operator[]((long long)nLocal5)) == pArg1->n48, (&c0 = *(Object_140411250*)pArg1, &c1 = *(Object_140411250*)(&nLocal5)), "tileChunks[i].GetNumFrames() == tilesPerChunk", "\"All tile chunks except the last must have the same number of tiles.\"", void* pLocal1 = &(&c0)->n30; int nLocal2 = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->n00)); return sub_0000000140419D70(&record, (void*)"All tile chunks except the last must have the same number of tiles.", &(&c0)->n48, (&c1), &nLocal2););
+                BC_ASSERT_SAY(sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal13)->operator[]((long long)nLocal5)) == pArg1->tilesPerChunk, (&c0 = *(D2AutomapTilesetStrc*)pArg1, &c1 = *(D2AutomapTilesetStrc*)(&nLocal5)), "tileChunks[i].GetNumFrames() == tilesPerChunk", "\"All tile chunks except the last must have the same number of tiles.\"", void* pLocal1 = &(&c0)->n30; int nLocal2 = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->tileChunkPaths)); return sub_0000000140419D70(&record, (void*)"All tile chunks except the last must have the same number of tiles.", &(&c0)->tilesPerChunk, (&c1), &nLocal2););
                 void* pLocal14 = &pArg1->n30;
                 void* pLocal15 = &((Vector_14041CC50*)pLocal14)->operator[]((long long)nLocal5);
                 void* pLocal16;
 #line 659 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_SAY(sub_000000014041CB00((Object_14041CB00*)sub_00000001415B6880((Object_140411250*)pLocal15, (Object_140411250*)(&pLocal16), 0), (Object_140412BB0_2*)(&pArg1->p50)), (&c0 = *(Object_140411250*)pArg1, &c1 = *(Object_140411250*)(&nLocal5)), "tileChunks[i].GetSize() == tileSize", "\"All tile chunks must have the same dimensions.\"", void* pLocal1 = &(&c0)->n30; void* pLocal2 = &((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->n00); void* pLocal4; void* pLocal3 = sub_00000001415B6880((Object_140411250*)pLocal2, (Object_140411250*)(&pLocal4), 0); void* pLocal5 = (&c1); void* pLocal6 = &(&c0)->p50; return ((bool(*)(Object_140411250*, void*, void*, void*, void*))sub_0000000140419960)((Object_140411250*)&record, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal3););
+                BC_ASSERT_SAY(sub_000000014041CB00((Object_14041CB00*)sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal15, (D2AutomapTilesetStrc*)(&pLocal16), 0), (Object_140412BB0_2*)(&pArg1->p50)), (&c0 = *(D2AutomapTilesetStrc*)pArg1, &c1 = *(D2AutomapTilesetStrc*)(&nLocal5)), "tileChunks[i].GetSize() == tileSize", "\"All tile chunks must have the same dimensions.\"", void* pLocal1 = &(&c0)->n30; void* pLocal2 = &((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->tileChunkPaths); void* pLocal4; void* pLocal3 = sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal2, (D2AutomapTilesetStrc*)(&pLocal4), 0); void* pLocal5 = (&c1); void* pLocal6 = &(&c0)->p50; return ((bool(*)(D2AutomapTilesetStrc*, void*, void*, void*, void*))sub_0000000140419960)((D2AutomapTilesetStrc*)&record, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal3););
             }
         }
     }
-    int nLocal17 = (nLocal3 - 1) * pArg1->n48 + sub_00000001415B69A0((Object_1415B69A0*)sub_000000014041FF70((Object_14041FF70_1*)(&pArg1->n30)));
-    if (pArg1->n4C < 0)
+    int foundTiles = (nLocal3 - 1) * pArg1->tilesPerChunk + sub_00000001415B69A0((Object_1415B69A0*)sub_000000014041FF70((Object_14041FF70_1*)(&pArg1->n30)));
+    if (pArg1->totalTiles < 0)
     {
-        pArg1->n4C = nLocal17;
+        pArg1->totalTiles = foundTiles;
         return;
     }
 #line 671 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_TEXT(pArg1->n4C == nLocal17, "totalTiles == foundTiles", "Number of automap tiles should not change! This could cause map saves to be deleted!");
+    BC_ASSERT_TEXT(pArg1->totalTiles == foundTiles, "totalTiles == foundTiles", "Number of automap tiles should not change! This could cause map saves to be deleted!");
 }
 
 // 0x0000000140412F60
-static void sub_0000000140412F60(Object_140411250* pArg1)
+static void sub_0000000140412F60(D2AutomapTilesetStrc* pArg1)
 {
-    sub_00000001403C2B10(&pArg1->n00);
+    sub_00000001403C2B10(&pArg1->tileChunkPaths);
     sub_00000001403C2B10(&pArg1->n18);
     sub_0000000140420190((Object_140420190*)(&pArg1->n30));
-    pArg1->n48 = -1;
-    pArg1->n4C = -1;
+    pArg1->tilesPerChunk = -1;
+    pArg1->totalTiles = -1;
 }
 
 // 0x0000000140412FC0
-static void* sub_0000000140412FC0(Object_140411250* pArg1, int nArg2, int* frameOut)
+static void* sub_0000000140412FC0(D2AutomapTilesetStrc* pArg1, int tileId, int* frameOut)
 {
 #line 686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < pArg1->n4C, "0 <= tileId && tileId < totalTiles");
+    BC_ASSERT_TEXT(tileId >= 0 && tileId < pArg1->totalTiles, "0 <= tileId && tileId < totalTiles");
 #line 687 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
     BC_ASSERT(frameOut);
-    *frameOut = nArg2 % pArg1->n48;
+    *frameOut = tileId % pArg1->tilesPerChunk;
     void* pLocal1 = &pArg1->n30;
-    return sub_000000014041CCC0(pLocal1, (void*)(long long)(nArg2 / pArg1->n48));
+    return sub_000000014041CCC0(pLocal1, (void*)(long long)(tileId / pArg1->tilesPerChunk));
 }
 
 // 0x0000000140413090
@@ -1935,8 +1935,8 @@ static void sub_00000001404139F0()
 {
     for (int nTileset = 0; nTileset < 4; ++nTileset)
     {
-        sub_0000000140412BB0((Object_140411250*)&g_0000000149D3B350[nTileset]);
-        D2PointFStrc scale = By_139F0::sub_000000014041CF60(By_139F0::sub_00000001403916E0((*(D2PointStrc*)&g_0000000149D3B350[nTileset].p50)), By_139F0::sub_00000001403916E0((*(const D2PointStrc(*)[4])&g_0000000145BE69C8)[nTileset]));
+        sub_0000000140412BB0((D2AutomapTilesetStrc*)&s_tilesets[nTileset]);
+        D2PointFStrc scale = By_139F0::sub_000000014041CF60(By_139F0::sub_00000001403916E0((*(D2PointStrc*)&s_tilesets[nTileset].p50)), By_139F0::sub_00000001403916E0((*(const D2PointStrc(*)[4])&g_0000000145BE69C8)[nTileset]));
         if (nTileset == 0)
         {
             (*(D2PointFStrc*)g_0000000149D3D4C0) = scale;
@@ -2247,29 +2247,29 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
             pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n60, 4, (unsigned long long)pLocal6)];
             pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n64, 4, (unsigned long long)pLocal6)];
             pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n68, 4, (unsigned long long)pLocal6)];
-            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n6C, 4, (unsigned long long)pLocal6)];
-            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n70, 4, (unsigned long long)pLocal6)];
-            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n74, 4, (unsigned long long)pLocal6)];
-            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.n78, 4, (unsigned long long)pLocal6)];
+            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.dwFloorSize, 4, (unsigned long long)pLocal6)];
+            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.dwWallsSize, 4, (unsigned long long)pLocal6)];
+            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.dwUnitsSize, 4, (unsigned long long)pLocal6)];
+            pLocal6 = &((char*)pLocal6)[(unsigned int)sub_00000001419FAAF0((Object_1419FA800*)pLocal1, &tFrame1.tLocal3.dwExtraSize, 4, (unsigned long long)pLocal6)];
             if (tFrame1.tLocal3.n60 != ((Object_140413640*)g_0000000149D3D4B8)->n00)
             {
                 AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                 sub_000000014041C6A0((Object_14041C6A0*)(&tFrame1.tLocal3.n60));
                 return;
             }
-            if (tFrame1.tLocal3.n6C)
+            if (tFrame1.tLocal3.dwFloorSize)
             {
-                tFrame1.tLocal3.p20 = (void*)((unsigned long long)tFrame1.tLocal3.n6C / 2);
+                tFrame1.tLocal3.p20 = (void*)((unsigned long long)tFrame1.tLocal3.dwFloorSize / 2);
                 ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.pLocal7, tFrame1.tLocal3.p20);
-                tFrame1.tLocal3.n10 = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal7), tFrame1.tLocal3.n6C, (unsigned long long)pLocal6);
+                tFrame1.tLocal3.n10 = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal7), tFrame1.tLocal3.dwFloorSize, (unsigned long long)pLocal6);
 #line 1337 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_TEXT(tFrame1.tLocal3.n10 == tFrame1.tLocal3.n6C, "bytesRead == tAutoData.dwFloorSize");
+                BC_ASSERT_TEXT(tFrame1.tLocal3.n10 == tFrame1.tLocal3.dwFloorSize, "bytesRead == tAutoData.dwFloorSize");
                 pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n10];
                 unsigned int nLocal8 = 0;
                 for (; (void*)(unsigned long long)nLocal8 < tFrame1.tLocal3.p20; nLocal8 += 3)
                 {
 #line 1342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_TEXT(((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal7), (void*)(unsigned long long)nLocal8))->n00 >= ((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C)
+                    if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal7), (void*)(unsigned long long)nLocal8))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -2284,19 +2284,19 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 }
                 sub_000000014041C5E0(&tFrame1.pLocal7);
             }
-            if (tFrame1.tLocal3.n70)
+            if (tFrame1.tLocal3.dwWallsSize)
             {
-                tFrame1.tLocal3.p30 = (void*)((unsigned long long)tFrame1.tLocal3.n70 / 2);
+                tFrame1.tLocal3.p30 = (void*)((unsigned long long)tFrame1.tLocal3.dwWallsSize / 2);
                 ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.pLocal13, tFrame1.tLocal3.p30);
-                tFrame1.tLocal3.n0C = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal13), tFrame1.tLocal3.n70, (unsigned long long)pLocal6);
+                tFrame1.tLocal3.n0C = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal13), tFrame1.tLocal3.dwWallsSize, (unsigned long long)pLocal6);
 #line 1358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_TEXT(tFrame1.tLocal3.n0C == tFrame1.tLocal3.n70, "bytesRead == tAutoData.dwWallsSize");
+                BC_ASSERT_TEXT(tFrame1.tLocal3.n0C == tFrame1.tLocal3.dwWallsSize, "bytesRead == tAutoData.dwWallsSize");
                 pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n0C];
                 unsigned int nLocal14 = 0;
                 for (; (void*)(unsigned long long)nLocal14 < tFrame1.tLocal3.p30; nLocal14 += 3)
                 {
 #line 1363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_TEXT(((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal13), (void*)(unsigned long long)nLocal14))->n00 >= ((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C)
+                    if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal13), (void*)(unsigned long long)nLocal14))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -2311,21 +2311,21 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 }
                 sub_000000014041C5E0(&tFrame1.pLocal13);
             }
-            if (tFrame1.tLocal3.n74)
+            if (tFrame1.tLocal3.dwUnitsSize)
             {
                 if (tFrame1.tLocal3.n68 == ((Object_14036C280*)g_0000000149D2BAA0)->n04)
                 {
-                    tFrame1.tLocal3.p40 = (void*)((unsigned long long)tFrame1.tLocal3.n74 / 2);
+                    tFrame1.tLocal3.p40 = (void*)((unsigned long long)tFrame1.tLocal3.dwUnitsSize / 2);
                     ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.pLocal19, tFrame1.tLocal3.p40);
-                    tFrame1.tLocal3.n14 = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal19), tFrame1.tLocal3.n74, (unsigned long long)pLocal6);
+                    tFrame1.tLocal3.n14 = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.pLocal19), tFrame1.tLocal3.dwUnitsSize, (unsigned long long)pLocal6);
 #line 1383 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    BC_ASSERT_TEXT(tFrame1.tLocal3.n14 == tFrame1.tLocal3.n74, "bytesRead == tAutoData.dwUnitsSize");
+                    BC_ASSERT_TEXT(tFrame1.tLocal3.n14 == tFrame1.tLocal3.dwUnitsSize, "bytesRead == tAutoData.dwUnitsSize");
                     pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n14];
                     tFrame1.nLocal20 = 0;
                     for (; (void*)(unsigned long long)tFrame1.nLocal20 < tFrame1.tLocal3.p40; tFrame1.nLocal20 += 3)
                     {
 #line 1388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                        if (BC_VERIFY_TEXT(((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal19), (void*)(unsigned long long)tFrame1.nLocal20))->n00 >= ((Object_140411250*)((char*)g_0000000149D3B350))[0].n4C)
+                        if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal19), (void*)(unsigned long long)tFrame1.nLocal20))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles)
                         {
                             AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                             break;
@@ -2342,16 +2342,16 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 }
                 else
                 {
-                    pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.n74];
+                    pLocal6 = &((char*)pLocal6)[tFrame1.tLocal3.dwUnitsSize];
                 }
             }
-            if (tFrame1.tLocal3.n78)
+            if (tFrame1.tLocal3.dwExtraSize)
             {
-                tFrame1.tLocal3.p50 = (void*)((unsigned long long)tFrame1.tLocal3.n78 / 2);
+                tFrame1.tLocal3.p50 = (void*)((unsigned long long)tFrame1.tLocal3.dwExtraSize / 2);
                 ((void(*)(void*, void*))sub_000000014041B7D0)(&tFrame1.tLocal3, tFrame1.tLocal3.p50);
-                tFrame1.tLocal3.n08 = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.tLocal3), tFrame1.tLocal3.n78, (unsigned long long)pLocal6);
+                tFrame1.tLocal3.n08 = sub_00000001419FAAF0((Object_1419FA800*)pLocal1, sub_00000001404205C0(&tFrame1.tLocal3), tFrame1.tLocal3.dwExtraSize, (unsigned long long)pLocal6);
 #line 1411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_TEXT(tFrame1.tLocal3.n08 == tFrame1.tLocal3.n78, "bytesRead == tAutoData.dwExtraSize");
+                BC_ASSERT_TEXT(tFrame1.tLocal3.n08 == tFrame1.tLocal3.dwExtraSize, "bytesRead == tAutoData.dwExtraSize");
                 if (false)
                 {
                     sub_000000014041A880(&tFrame1.tLocal3.n08);
@@ -2360,7 +2360,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 for (; (void*)(unsigned long long)tFrame1.nLocal25 < tFrame1.tLocal3.p50; tFrame1.nLocal25 += 3)
                 {
 #line 1416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_TEXT(((Object_140411250*)((char*)g_0000000149D3B350))[tFrame1.tLocal3.n64].n4C > 0, "s_tilesets[tAutoData.nExtra].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.tLocal3), (void*)(unsigned long long)tFrame1.nLocal25))->n00 >= ((Object_140411250*)((char*)g_0000000149D3B350))[tFrame1.tLocal3.n64].n4C)
+                    if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[tFrame1.tLocal3.n64].totalTiles > 0, "s_tilesets[tAutoData.nExtra].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.tLocal3), (void*)(unsigned long long)tFrame1.nLocal25))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[tFrame1.tLocal3.n64].totalTiles)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -2568,7 +2568,7 @@ static float sub_0000000140415DA0(int nArg1, Object_140415DA0_2 tArg2, Object_14
 static void sub_0000000140415F50(int nArg1, void* pArg2, Object_140413190* pArg3, void* pArg4)
 {
     Frame_140415F50_1 tFrame1;
-    tFrame1.pLocal1 = (Object_140411250*)((char*)g_0000000149D3B350) + nArg1;
+    tFrame1.pLocal1 = (D2AutomapTilesetStrc*)((char*)s_tilesets) + nArg1;
     tFrame1.tLocal2.n10 = ((long long*)g_0000000145BE69C8)[nArg1];
     sub_000000014041BE50((Object_14041BE50*)(&tFrame1.tLocal3), *(int*)((char*)&tFrame1.tLocal2 + 16), *(int*)((char*)&tFrame1.tLocal2 + 20));
     ((void*(*)(void*, void*, void*))sub_000000014041E320)(&tFrame1.tLocal4, &pArg3->n00, &tFrame1.tLocal3);
@@ -2585,7 +2585,7 @@ static void sub_0000000140415F50(int nArg1, void* pArg2, Object_140413190* pArg3
     sub_0000000140420B00((Object_140420350*)pArg2, &tFrame1.tLocal2.n08, &tFrame1.tLocal8.n38);
     for (; sub_000000014041CB60(&tFrame1.tLocal2.n08, sub_0000000140420420(pArg2, &tFrame1.pLocal12)) && (tFrame1.pLocal13 = sub_000000014041CDA0((Object_14041CDA0**)(&tFrame1.tLocal2.n08)), sub_000000014041CFC0(tFrame1.pLocal13, &tFrame1.tLocal8.n48)); sub_000000014041CEC0((Object_14041CEC0*)(&tFrame1.tLocal2.n08), (Object_14041CEC0_1*)(&tFrame1.pLocal11), 0))
     {
-        if (sub_000000014041E1D0((Object_14041E1D0*)(&tFrame1.tLocal4), ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04) && (tFrame1.tLocal2.p18 = ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04, *(int*)((char*)&tFrame1.tLocal2 + 28) -= *(int*)((char*)&tFrame1.tLocal2 + 20), sub_0000000140413590(pArg3, &tFrame1.tLocal2.p20, tFrame1.tLocal2.p18), sub_000000014040DD50((Object_14040DD50*)(&tFrame1.tLocal8.n58)), tFrame1.pLocal14 = sub_0000000140412FC0((Object_140411250*)tFrame1.pLocal1, ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->n02, &tFrame1.tLocal8.n70), tFrame1.pLocal15 = sub_00000001403576C0((Object_1403576C0_1*)(&tFrame1.tLocal2.p20), (Object_1403576C0_2*)(&tFrame1.pLocal7)), tFrame1.pLocal16 = sub_0000000140357670((D2PointStrc*)(&tFrame1.pLocal15), (D2PointStrc*)(&pArg3->n28)), tFrame1.tLocal8.f68 = ((float(*)(int, void*, void*))sub_0000000140415DA0)(nArg1, tFrame1.pLocal16, pArg4), sub_00000001415B6B30((Object_1415B69A0*)tFrame1.pLocal14, (Object_1415B6B30_1*)(&tFrame1.tLocal2.p20), (Object_1415B7510*)(&tFrame1.tLocal8.n58), pArg3->f38), g_0000000149D3DBD1) && (sub_000000014040D670((D2RectStrc*)(&tFrame1.tLocal17), tFrame1.tLocal2.p20, tFrame1.tLocal2.p28), tFrame1.pLocal18 = sub_000000014158F4B0(), tFrame1.pLocal19 = ((void*(*)(void*, void*, void*))sub_000000014041E320)(&tFrame1.tLocal8.n28, &tFrame1.tLocal17, g_0000000145BE7218), tFrame1.pLocal20 = tFrame1.pLocal18, sub_000000014041E1D0((Object_14041E1D0*)tFrame1.pLocal19, tFrame1.pLocal20)) && (tFrame1.pLocal21 = sub_000000014158F4B0(), tFrame1.tLocal2.p00 = sub_0000000140357670((D2PointStrc*)sub_000000014041E4D0(&tFrame1.tLocal17, (Object_14041E4D0*)(&tFrame1.pLocal22)), (D2PointStrc*)(&tFrame1.pLocal21)), tFrame1.tLocal2.n30 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 0)), tFrame1.tLocal2.n34 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 4)), tFrame1.tLocal2.p00 = (void*)(*(long long*)((char*)&tFrame1.tLocal2 + 48)), tFrame1.nLocal23 = *(int*)((char*)&tFrame1.tLocal2 + 0) * *(int*)((char*)&tFrame1.tLocal2 + 0) + *(int*)((char*)&tFrame1.tLocal2 + 4) * *(int*)((char*)&tFrame1.tLocal2 + 4), tFrame1.nLocal23 <= g_0000000149D3D4F8))
+        if (sub_000000014041E1D0((Object_14041E1D0*)(&tFrame1.tLocal4), ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04) && (tFrame1.tLocal2.p18 = ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04, *(int*)((char*)&tFrame1.tLocal2 + 28) -= *(int*)((char*)&tFrame1.tLocal2 + 20), sub_0000000140413590(pArg3, &tFrame1.tLocal2.p20, tFrame1.tLocal2.p18), sub_000000014040DD50((Object_14040DD50*)(&tFrame1.tLocal8.n58)), tFrame1.pLocal14 = sub_0000000140412FC0((D2AutomapTilesetStrc*)tFrame1.pLocal1, ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->n02, &tFrame1.tLocal8.n70), tFrame1.pLocal15 = sub_00000001403576C0((Object_1403576C0_1*)(&tFrame1.tLocal2.p20), (Object_1403576C0_2*)(&tFrame1.pLocal7)), tFrame1.pLocal16 = sub_0000000140357670((D2PointStrc*)(&tFrame1.pLocal15), (D2PointStrc*)(&pArg3->n28)), tFrame1.tLocal8.f68 = ((float(*)(int, void*, void*))sub_0000000140415DA0)(nArg1, tFrame1.pLocal16, pArg4), sub_00000001415B6B30((Object_1415B69A0*)tFrame1.pLocal14, (Object_1415B6B30_1*)(&tFrame1.tLocal2.p20), (Object_1415B7510*)(&tFrame1.tLocal8.n58), pArg3->f38), g_0000000149D3DBD1) && (sub_000000014040D670((D2RectStrc*)(&tFrame1.tLocal17), tFrame1.tLocal2.p20, tFrame1.tLocal2.p28), tFrame1.pLocal18 = sub_000000014158F4B0(), tFrame1.pLocal19 = ((void*(*)(void*, void*, void*))sub_000000014041E320)(&tFrame1.tLocal8.n28, &tFrame1.tLocal17, g_0000000145BE7218), tFrame1.pLocal20 = tFrame1.pLocal18, sub_000000014041E1D0((Object_14041E1D0*)tFrame1.pLocal19, tFrame1.pLocal20)) && (tFrame1.pLocal21 = sub_000000014158F4B0(), tFrame1.tLocal2.p00 = sub_0000000140357670((D2PointStrc*)sub_000000014041E4D0(&tFrame1.tLocal17, (Object_14041E4D0*)(&tFrame1.pLocal22)), (D2PointStrc*)(&tFrame1.pLocal21)), tFrame1.tLocal2.n30 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 0)), tFrame1.tLocal2.n34 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 4)), tFrame1.tLocal2.p00 = (void*)(*(long long*)((char*)&tFrame1.tLocal2 + 48)), tFrame1.nLocal23 = *(int*)((char*)&tFrame1.tLocal2 + 0) * *(int*)((char*)&tFrame1.tLocal2 + 0) + *(int*)((char*)&tFrame1.tLocal2 + 4) * *(int*)((char*)&tFrame1.tLocal2 + 4), tFrame1.nLocal23 <= g_0000000149D3D4F8))
         {
             if (tFrame1.nLocal23 < g_0000000149D3D4F8)
             {
@@ -3015,7 +3015,7 @@ void* sub_00000001404198A0(Object_14034D040* pArg1, void* pArg2, void* pArg3, vo
 }
 
 // 0x0000000140419960
-void sub_0000000140419960(Object_140411250* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
+void sub_0000000140419960(D2AutomapTilesetStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
 {
     Object_140419960 tLocal2;
     Object_14034D200 tLocal3;
@@ -3461,7 +3461,7 @@ void sub_000000014041DA20(Object_14041DA20_1* pArg1, ...)
     void* pLocal4 = sub_00000001415B6880(pLocal2, &pLocal3, 0);
     int* pLocal5 = pArg1->p08;
     void* pLocal6 = &pArg1->p00->n50;
-    sub_0000000140419960((Object_140411250*)g_0000000149951E20, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal4);
+    sub_0000000140419960((D2AutomapTilesetStrc*)g_0000000149951E20, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal4);
 }
 
 // 0x000000014041DB00

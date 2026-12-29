@@ -1415,13 +1415,13 @@ static void sub_0000000140A67B00(D2DynamicPathStrc* pArg1)
 }
 
 // 0x0000000140A67C10
-static void* sub_0000000140A67C10(Object_140A67C10 tArg1, float fArg2)
+static void* sub_0000000140A67C10(Object_140A67C10 tArg1, float multipleRadians)
 {
 #line 850 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp"
-    BC_ASSERT_TEXT(fArg2 != 0.0f, "multipleRadians != 0.0f");
+    BC_ASSERT(multipleRadians != 0.0f);
     float fLocal2 = atan2f(tArg1.f04, tArg1.f00);
-    float fLocal3 = fLocal2 / fArg2;
-    float fLocal4 = roundf(fLocal3) * fArg2;
+    float fLocal3 = fLocal2 / multipleRadians;
+    float fLocal4 = roundf(fLocal3) * multipleRadians;
     double fLocal1;
     *(float*)((char*)&fLocal1 + 0) = cosf(fLocal4);
     *(float*)((char*)&fLocal1 + 4) = sinf(fLocal4);

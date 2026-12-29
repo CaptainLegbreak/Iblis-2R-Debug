@@ -217,11 +217,11 @@ void* sub_0000000143F70270()
 }
 
 // 0x0000000143F706D0
-void sub_0000000143F706D0(DurabilityWidget* pThis, int nArg2, int nArg3)
+void sub_0000000143F706D0(DurabilityWidget* pThis, int slot, int nArg3)
 {
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DurabilityWidget.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 7, "slot >= 0 && slot < s_NumBodyLocations");
-    ((int(&)[1])pThis->nB8)[nArg2] = nArg3;
+    BC_ASSERT_TEXT(slot >= 0 && slot < 7, "slot >= 0 && slot < s_NumBodyLocations");
+    ((int(&)[1])pThis->nB8)[slot] = nArg3;
     if (nArg3 >= pThis->m_requiredDamageLevel)
     {
         pThis->n51 = 1;

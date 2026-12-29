@@ -17,7 +17,7 @@ struct Object_140491950;
 struct Object_140491950_1;
 struct Object_140491E50;
 struct Object_1404922F0;
-struct Object_1404924E0;
+struct D2WeatherParticlesStrc;
 struct Object_140492540;
 struct Object_1404925F0;
 struct Object_1404928E0;
@@ -50,10 +50,10 @@ struct Object_1404913D0
     char _unk0x00[0x9CF];
     unsigned char n9CF;                 // 0x9CF
 };
-struct Object_1404924E0
+struct D2WeatherParticlesStrc
 {
     char _unk0x00[0x114];
-    int n114;                               // 0x114
+    int nTotalCount;                               // 0x114
 };
 struct Object_140491950_1
 {
@@ -323,12 +323,12 @@ void sub_00000001404917B0()
     if (nLocal2 == 0 && g_0000000149D5BAA4 != 0)
     {
         if (gpWeatherParticles->n114 != 0)
-            sub_00000001419FB7F0((Object_1404924E0*)gpWeatherParticles);
+            sub_00000001419FB7F0((D2WeatherParticlesStrc*)gpWeatherParticles);
         if (gpWeatherSplashes->n114 != 0)
-            sub_00000001419FB7F0((Object_1404924E0*)gpWeatherSplashes);
+            sub_00000001419FB7F0((D2WeatherParticlesStrc*)gpWeatherSplashes);
     }
     if (nLocal1 == 0 && g_0000000149D5BAA8 != 0 && gpWeatherBubbles->n114 != 0)
-        sub_00000001419FB7F0((Object_1404924E0*)gpWeatherBubbles);
+        sub_00000001419FB7F0((D2WeatherParticlesStrc*)gpWeatherBubbles);
     g_0000000149D5BAA4 = nLocal2;
     g_0000000149D5BAA8 = nLocal1;
     int nLocal3 = sub_0000000140369110();
@@ -586,11 +586,11 @@ void sub_00000001404922F0()
 // 0x00000001404924E0
 void sub_00000001404924E0()
 {
-    if (((Object_1404924E0*)gpWeatherSplashes)->n114)
+    if (((D2WeatherParticlesStrc*)gpWeatherSplashes)->nTotalCount)
     {
         sub_0000000140494310((Object_1419FBAA0*)gpWeatherSplashes, g_0000000149D5B9D0);
     }
-    if (((Object_1404924E0*)gpWeatherBubbles)->n114)
+    if (((D2WeatherParticlesStrc*)gpWeatherBubbles)->nTotalCount)
     {
         sub_0000000140494310((Object_1419FBAA0*)gpWeatherBubbles, g_0000000149D5BA00);
     }
@@ -747,7 +747,7 @@ static void sub_0000000140492DE0()
 // 0x0000000140492EA0
 static void sub_0000000140492EA0(void* pArg1)
 {
-    while (((Object_1404924E0*)gpWeatherParticles)->n114 < g_0000000149D5B944)
+    while (((D2WeatherParticlesStrc*)gpWeatherParticles)->nTotalCount < g_0000000149D5B944)
     {
         sub_00000001404930A0(pArg1);
     }
@@ -993,9 +993,9 @@ static void sub_0000000140493980(int nArg1)
 // 0x00000001404939B0
 static void sub_00000001404939B0()
 {
-    sub_00000001419FB7F0((Object_1404924E0*)gpWeatherParticles);
+    sub_00000001419FB7F0((D2WeatherParticlesStrc*)gpWeatherParticles);
 #line 357 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    BC_ASSERT_TEXT(!((Object_1404924E0*)gpWeatherParticles)->n114, "spParticleData->nTotalCount == 0");
+    BC_ASSERT_TEXT(!((D2WeatherParticlesStrc*)gpWeatherParticles)->nTotalCount, "spParticleData->nTotalCount == 0");
 }
 
 // 0x0000000140493A10
@@ -1061,29 +1061,29 @@ static void sub_0000000140493DC0(int nArg1, Object_140493DC0* pArg2, Object_1404
 {
     void* pLocal1 = UnitGetCenterRoom();
     int nLocal2 = RoomGetLevelID((ROOM*)pLocal1);
-    int nLocal3;
+    int nAlphaGroup;
     switch (nLocal2)
     {
     case 109:
     case 110:
     case 111:
     case 112:
-        nLocal3 = 0;        // no break in the original either
+        nAlphaGroup = 0;        // no break in the original either
     case 117:
     case 120:
     case 121:
     case 137:
     default:
-        nLocal3 = 1;
+        nAlphaGroup = 1;
     }
-    int nLocal4 = sub_0000000140A0A6C0(gpGlobal_007A0634, 0);
+    int nPeriodOfDay = sub_0000000140A0A6C0(gpGlobal_007A0634, 0);
 #line 816 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    BC_ASSERT_TEXT(nLocal4 >= 0 && nLocal4 < 4, "nPeriodOfDay >= 0 && nPeriodOfDay < NUM_ENVIRONMENTS");
+    BC_ASSERT_TEXT(nPeriodOfDay >= 0 && nPeriodOfDay < 4, "nPeriodOfDay >= 0 && nPeriodOfDay < NUM_ENVIRONMENTS");
 #line 817 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Env.cpp"
-    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < 2, "nAlphaGroup >= 0 && nAlphaGroup < NUM_SNOW_ALPHA_GROUPS");
+    BC_ASSERT_TEXT(nAlphaGroup >= 0 && nAlphaGroup < 2, "nAlphaGroup >= 0 && nAlphaGroup < NUM_SNOW_ALPHA_GROUPS");
     if (pArg2)
     {
-        pArg2->n00 = ((unsigned char*)((short*)g_0000000145BF4E08 + nLocal4))[nLocal3];
+        pArg2->n00 = ((unsigned char*)((short*)g_0000000145BF4E08 + nPeriodOfDay))[nAlphaGroup];
     }
     if (pArg3)
     {

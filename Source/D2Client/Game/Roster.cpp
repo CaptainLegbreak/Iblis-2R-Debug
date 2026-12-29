@@ -437,12 +437,12 @@ void* sub_000000014050AF90(D2RosterUnitStrc* pArg1)
 // 0x000000014050B020
 void* sub_000000014050B020(void* pArg1)
 {
-    Object_14050B020* pLocal1 = (Object_14050B020*)pArg1;
+    Object_14050B020* ptRoster = (Object_14050B020*)pArg1;
 #line 637 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    BC_VERIFY_TEXT(pLocal1, "ptRoster");
-    if (pLocal1)
+    BC_VERIFY(ptRoster);
+    if (ptRoster)
     {
-        return pLocal1->p40;
+        return ptRoster->p40;
     }
     return 0;
 }
@@ -450,12 +450,12 @@ void* sub_000000014050B020(void* pArg1)
 // 0x000000014050B090
 void* sub_000000014050B090(void* pArg1)
 {
-    Object_14050B090* pLocal1 = (Object_14050B090*)pArg1;
+    Object_14050B090* ptRoster = (Object_14050B090*)pArg1;
 #line 650 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    BC_VERIFY_TEXT(pLocal1, "ptRoster");
-    if (pLocal1)
+    BC_VERIFY(ptRoster);
+    if (ptRoster)
     {
-        return pLocal1->p140;
+        return ptRoster->p140;
     }
     return 0;
 }
@@ -1292,14 +1292,14 @@ void sub_000000014050D6D0(int nArg1, unsigned short nArg2, unsigned short nArg3,
 }
 
 // 0x000000014050D860
-void sub_000000014050D860(int nArg1)
+void sub_000000014050D860(int dwUnitId)
 {
     D2RosterUnitStrc* pLocal1 = (D2RosterUnitStrc*)sgptRosterList;
     D2RosterUnitStrc* pLocal2 = 0;
 #line 455 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Roster.cpp"
-    BC_VERIFY_TEXT(nArg1 != -1, "dwUnitId != 0xFFFFFFFF");
+    BC_VERIFY_TEXT(dwUnitId != -1, "dwUnitId != 0xFFFFFFFF");
     void* pLocal3 = (void*)0xFFFFFFFFFFFFFFFFULL;
-    D2RosterUnitStrc* pLocal4 = (D2RosterUnitStrc*)FindUnit(nArg1);
+    D2RosterUnitStrc* pLocal4 = (D2RosterUnitStrc*)FindUnit(dwUnitId);
     if (pLocal4)
     {
         pLocal3 = pLocal4->p138;
@@ -1315,7 +1315,7 @@ void sub_000000014050D860(int nArg1)
     pLocal1 = (D2RosterUnitStrc*)sgptRosterList;
     while (pLocal1)
     {
-        if (pLocal1->nId == nArg1)
+        if (pLocal1->nId == dwUnitId)
         {
             if (pLocal2)
             {
@@ -1340,7 +1340,7 @@ void sub_000000014050D860(int nArg1)
     int nLocal5 = 0;
     for (; nLocal5 < 8; ++nLocal5)
     {
-        if (((Object_14050DE90*)g_0000000149D808C0)[nLocal5].n00 == nArg1)
+        if (((Object_14050DE90*)g_0000000149D808C0)[nLocal5].n00 == dwUnitId)
         {
             ((Object_14050DE90*)g_0000000149D808C0)[nLocal5].n00 = 0;
             ((Object_14050DE90*)g_0000000149D808C0)[nLocal5].n04 = 0;

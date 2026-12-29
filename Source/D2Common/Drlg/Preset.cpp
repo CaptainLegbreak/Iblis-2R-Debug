@@ -296,8 +296,8 @@ struct D2ItemStrc_in46F30
 struct D2PresetFileStrc
 {
     char _unk0x00[0x14];
-    int n14;                                // 0x14
-    int n18;                                // 0x18
+    int nSizeX;                                // 0x14
+    int nSizeY;                                // 0x18
     int n1C;                                // 0x1C
     char _unk0x20[0x8];
     long long a28[4];                       // 0x28
@@ -339,8 +339,8 @@ struct D2PresetRegionStrc_in42600
     D2PresetFileStrc* ptFile;           // 0x10
     int nX;                             // 0x18
     int nY;                             // 0x1C
-    int n20;                            // 0x20
-    int n24;                            // 0x24
+    int nSizeTileX;                            // 0x20
+    int nSizeTileY;                            // 0x24
     char _unk0x28[0x40];
     void* p68;                          // 0x68
     void* p70;                          // 0x70
@@ -1629,7 +1629,7 @@ struct Object_140B49230
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-    unsigned int n10;                   // 0x10
+    unsigned int m_size;                   // 0x10
 };
 struct Object_140B4A0A0
 {
@@ -3337,7 +3337,7 @@ static void DRLGPRESET_SpawnRiver(unsigned char nArg1, D2PresetRegionStrc* pArg2
     int nLocal1 = nArg3;
     int nLocal2 = nArg4;
     int nLocal3 = 0;
-    int nLocal4 = nArg4 + pArg2->ptFile->n18;
+    int nLocal4 = nArg4 + pArg2->ptFile->nSizeY;
     SKILLS_GameTileToSubtileCoords(&nLocal1, &nLocal2);
     SKILLS_GameTileToSubtileCoords(&nLocal3, &nLocal4);
     while (nLocal2 < nLocal4)
@@ -3625,9 +3625,9 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
     sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&((D2PresetRegionStrc_in42600*)pArg5)->ptFile), pLocal8);
     sub_0000000140B41330(nArg1, (D2PresetRegionStrc*)((D2PresetRegionStrc_in42600*)pArg5), (D2SeedStrc*)(&pArg2->tSeed));
 #line 2032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    BC_VERIFY_TEXT(((D2PresetRegionStrc_in42600*)pArg5)->ptFile->n14 == ((D2PresetRegionStrc_in42600*)pArg5)->n20, "ptRegion->ptFile->nSizeX == ptRegion->tCoords.nSizeTileX");
+    BC_VERIFY_TEXT(((D2PresetRegionStrc_in42600*)pArg5)->ptFile->nSizeX == ((D2PresetRegionStrc_in42600*)pArg5)->nSizeTileX, "ptRegion->ptFile->nSizeX == ptRegion->tCoords.nSizeTileX");
 #line 2033 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    BC_VERIFY_TEXT(((D2PresetRegionStrc_in42600*)pArg5)->ptFile->n18 == ((D2PresetRegionStrc_in42600*)pArg5)->n24, "ptRegion->ptFile->nSizeY == ptRegion->tCoords.nSizeTileY");
+    BC_VERIFY_TEXT(((D2PresetRegionStrc_in42600*)pArg5)->ptFile->nSizeY == ((D2PresetRegionStrc_in42600*)pArg5)->nSizeTileY, "ptRegion->ptFile->nSizeY == ptRegion->tCoords.nSizeTileY");
     if (nLocal6)
     {
         void* pLocal9 = sub_0000000141A00380();
@@ -3646,20 +3646,20 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
     sub_00000001409C3C80((Object_1409C3C80*)(&tLocal15));
     Object_140B42600_7 tLocal16;
     memset(&tLocal16, 0, 16);
-    tLocal16.n08 = pLocal13->n14 + 1;
-    tLocal16.n0C = pLocal13->n18 + 1;
+    tLocal16.n08 = pLocal13->nSizeX + 1;
+    tLocal16.n0C = pLocal13->nSizeY + 1;
     nLocal4 = 0;
     for (; nLocal4 < pLocal13->n1C; ++nLocal4)
     {
         Object_140B42600_9 tLocal17;
-        sub_0000000140B83330((Object_140B83330_1*)(&tLocal14), (void*)pLocal13->a28[nLocal4], (Object_140B83330*)(&tLocal16), pLocal13->n14 + 1, &tLocal17);
+        sub_0000000140B83330((Object_140B83330_1*)(&tLocal14), (void*)pLocal13->a28[nLocal4], (Object_140B83330*)(&tLocal16), pLocal13->nSizeX + 1, &tLocal17);
         Object_140B42600_10 tLocal18;
-        sub_0000000140B83330((Object_140B83330_1*)(&tLocal15), (void*)pLocal13->a48[nLocal4], (Object_140B83330*)(&tLocal16), pLocal13->n14 + 1, &tLocal18);
+        sub_0000000140B83330((Object_140B83330_1*)(&tLocal15), (void*)pLocal13->a48[nLocal4], (Object_140B83330*)(&tLocal16), pLocal13->nSizeX + 1, &tLocal18);
         int nLocal19 = 0;
-        for (; nLocal19 < pLocal13->n18; ++nLocal19)
+        for (; nLocal19 < pLocal13->nSizeY; ++nLocal19)
         {
             int nLocal20 = 0;
-            for (; nLocal20 < pLocal13->n14; ++nLocal20)
+            for (; nLocal20 < pLocal13->nSizeX; ++nLocal20)
             {
                 void* pLocal21 = GridGetVal((D2DrlgGridStrc*)(&tLocal14), nLocal20, nLocal19);
                 void* pLocal22 = pLocal21;
@@ -3958,11 +3958,11 @@ void sub_0000000140B48F00(Object_140B48F00* pArg1)
 }
 
 // 0x0000000140B49230
-void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int nArg2)
+void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int index)
 {
 #line 342 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\internal\\vector.inl"
-    BC_ASSERT_TEXT(nArg2 < pArg1->n10, "index < m_size");
-    return &((char*)pArg1->p08)[nArg2];
+    BC_ASSERT_TEXT(index < pArg1->m_size, "index < m_size");
+    return &((char*)pArg1->p08)[index];
 }
 
 // 0x0000000140B4A0A0

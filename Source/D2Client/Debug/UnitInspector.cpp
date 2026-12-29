@@ -1773,7 +1773,7 @@ void sub_000000014056A5C0(Object_140568570* pArg1, void* pArg2, unsigned char nA
         Object_14056A5C0_2* pLocal7 = (Object_14056A5C0_2*)(&pLocal5->n04);
         int nLocal8 = nLocal6 >> 16 & 0xFFFF;
         unsigned short nLocal9 = (unsigned short)(nLocal6 & 0xFFFF);
-        void* pLocal10 = sub_00000001419D95A0(pLocal1->p1270, nLocal8, 0);
+        void* pLocal10 = sub_00000001419D95A0(pLocal1->hStatsIdx, nLocal8, 0);
         Object_1439BA750* pLocal11 = (Object_1439BA750*)(&pArg1->n98);
         if (!sub_00000001439BA750(pLocal11, pLocal10))
             continue;
@@ -3284,12 +3284,12 @@ int sub_0000000140573970(void* pArg1, int nArg2, int nArg3)
 }
 
 // 0x0000000140573C30
-void* sub_0000000140573C30(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4)
+void* sub_0000000140573C30(void* pArg1, void* pArg2, unsigned long long align, unsigned char nArg4)
 {
 #line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    BC_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
+    BC_ASSERT_TEXT(align <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
     void* pLocal2;
-    if (nArg4 && pArg2 <= (void*)0x408 && nArg3 <= 8)
+    if (nArg4 && pArg2 <= (void*)0x408 && align <= 8)
     {
         pLocal2 = pArg1;
     }

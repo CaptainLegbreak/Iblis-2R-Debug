@@ -9,17 +9,17 @@
 
 
 
-extern Object_14065CA70 g_0000000145C65F50[];   // 0x0000000145C65F50
+extern D2QuestLogStrc s_QuestLogTbl[];   // 0x0000000145C65F50
 // iblis: differs this file reads it as another type
 
 
 // 0x000000014065CA70
-void* sub_000000014065CA70(int nArg1)
+void* sub_000000014065CA70(int qf)
 {
 #line 618 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Quest\\QuestData.cpp"
-    if (BC_VERIFY_TEXT(nArg1 < 41 && g_0000000145C65F50[nArg1].n14 == nArg1, "qf < MAX_QUEST_STATUS && s_QuestLogTbl[qf].qf == qf", "s_QuestLogTbl isn't ordered or qf >= MAX_QUEST_STATUS."))
+    if (BC_VERIFY_TEXT(qf < 41 && s_QuestLogTbl[qf].qf == qf, "qf < MAX_QUEST_STATUS && s_QuestLogTbl[qf].qf == qf", "s_QuestLogTbl isn't ordered or qf >= MAX_QUEST_STATUS."))
     {
-        return g_0000000145C65F50 + nArg1;
+        return s_QuestLogTbl + qf;
     }
     return 0;
 }

@@ -439,7 +439,7 @@ void sub_000000014057C350(UNIT* pArg1)
         return;
     memset(&tLocal1, 0, sizeof(D2MissileStrc));
     tLocal1.nFlags = 0x420;
-    tLocal1.n20 = 541;
+    tLocal1.eClass = 541;
     tLocal1.p08 = pArg1;
     tLocal1.p10 = pArg1;
     tLocal1.nDX = UnitGetGameX(pLocal2);

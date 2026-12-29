@@ -451,7 +451,7 @@ int Around(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5, in
     tLocal4.n3C = nArg7;
     tLocal4.n40 = nArg8;
     tLocal4.n68 = nArg9;
-    tLocal4.n20 = nArg4;
+    tLocal4.eClass = nArg4;
     if (nArg5 <= 1 || nArg6 < 2)
     {
         tLocal4.nDX = nLocal2;
@@ -771,7 +771,7 @@ int sub_0000000140E49260(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tMissile.p08 = hUnit;
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
-    tMissile.n20 = nMissile;
+    tMissile.eClass = nMissile;
     D2SeedStrc tSeed;
     D2SeedStrc* ptSeed = &tSeed;
     sub_0000000140A3EC10(ptSeed, nSeed);
@@ -840,7 +840,7 @@ int sub_0000000140E49620(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal9.n24 = nLocal6;
     tLocal9.n28 = nLocal5;
     tLocal9.p08 = pArg2;
-    tLocal9.n20 = nLocal7;
+    tLocal9.eClass = nLocal7;
     tLocal9.n3C = nArg3;
     tLocal9.n40 = nArg4;
     for (int nLocal10 = 0; nLocal10 < nLocal8; ++nLocal10)
@@ -1161,7 +1161,7 @@ int sub_0000000140E4ADD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         D2MissileStrc tLocal9;
         memset(&tLocal9, 0, sizeof(D2MissileStrc));
         tLocal9.nFlags = 32;
-        tLocal9.n20 = nLocal3;
+        tLocal9.eClass = nLocal3;
         tLocal9.p08 = pArg2;
         tLocal9.p10 = pArg2;
         tLocal9.n3C = nArg3;
@@ -1888,7 +1888,7 @@ static void SKILLS_CreateChargedBoltMissileRing(D2GameStrc* ptGame, UNIT* hUnit,
     tMissile.n24 = nX;
     tMissile.n28 = nY;
     tMissile.p08 = hUnit;
-    tMissile.n20 = nMissile;
+    tMissile.eClass = nMissile;
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
     tMissile.n70 = 2;
@@ -1928,7 +1928,7 @@ void SKILLS_CreateCurvingMissileRing(D2GameStrc* ptGame, UNIT* hUnit, int nSeed,
     tMissile.n24 = nX;
     tMissile.n28 = nY;
     tMissile.p08 = hUnit;
-    tMissile.n20 = nMissile;
+    tMissile.eClass = nMissile;
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
     tMissile.n70 = 3;
@@ -2034,38 +2034,38 @@ static void SKILLS_AllocDragonTalonCombat(D2GameStrc* ptGame, UNIT* hUnit, UNIT*
 }
 
 // 0x0000000140E50440
-static void* SKILLS_SummonSkillMonster(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, D2SkillsTxt* pArg5, int nArg6, int nArg7)
+static void* SKILLS_SummonSkillMonster(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4, D2SkillsTxt* pArg5, int nArg6, int nArg7)
 {
     int nLocal1;
-    int nLocal2 = sub_0000000140BF38C0(pArg2, 0, nArg6, nArg7, &nLocal1, nullptr, nullptr);
+    int nMonster = sub_0000000140BF38C0(hUnit, 0, nArg6, nArg7, &nLocal1, nullptr, nullptr);
 #line 1670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetMonsterCount(pArg1->gameVersion), "nMonster >= 0 && nMonster < DataTablesGetMonsterCount(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetMonsterCount(pArg1->gameVersion))
+    BC_ASSERT_TEXT(nMonster >= 0 && nMonster < DataTablesGetMonsterCount(pArg1->gameVersion), "nMonster >= 0 && nMonster < DataTablesGetMonsterCount(ptGame->gameVersion)");
+    if (nMonster < 0 || nMonster >= DataTablesGetMonsterCount(pArg1->gameVersion))
         return nullptr;
-    int nLocal3 = pArg5->bPetType;
+    int nPetType = pArg5->bPetType;
 #line 1677 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumPetTypes(pArg1->gameVersion), "nPetType >= 0 && nPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
-    if (nLocal3 < 0 || nLocal3 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
-        nLocal3 = 0;
-    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pArg5->petmax), nArg6, nArg7);
+    BC_ASSERT_TEXT(nPetType >= 0 && nPetType < DataTablesGetNumPetTypes(pArg1->gameVersion), "nPetType >= 0 && nPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(pArg1->gameVersion))
+        nPetType = 0;
+    int nLocal4 = sub_0000000140AE7590(pArg1->gameVersion, hUnit, (unsigned int)(pArg5->petmax), nArg6, nArg7);
     if (nArg3 == 0 || nArg4 == 0)
     {
-        nArg3 = UnitGetGameX(pArg2);
-        nArg4 = UnitGetGameY(pArg2);
+        nArg3 = UnitGetGameX(hUnit);
+        nArg4 = UnitGetGameY(hUnit);
     }
-    while (UnitGetType(pArg2) == 1)
+    while (UnitGetType(hUnit) == 1)
     {
-        pArg2 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
+        hUnit = (UNIT*)AIGENERAL_GetMinionOwner(hUnit);
 #line 1694 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillAss.cpp"
-        BC_ASSERT_TEXT(pArg2, "hUnit");
-        if (!pArg2)
+        BC_ASSERT(hUnit);
+        if (!hUnit)
             return nullptr;
     }
-    if ((nArg3 == 0 || nArg4 == 0) && !D2GAME_GetXAndYFromTargetUnit(pArg1, pArg2, &nArg3, &nArg4))
+    if ((nArg3 == 0 || nArg4 == 0) && !D2GAME_GetXAndYFromTargetUnit(pArg1, hUnit, &nArg3, &nArg4))
         return nullptr;
     int nLocal5 = nArg4;
     int nLocal6 = nArg3;
-    ROOM* pLocal7 = UnitGetRoom(pArg2);
+    ROOM* pLocal7 = UnitGetRoom(hUnit);
     ROOM* pLocal8 = COLLISION_GetRoomBySubTileCoordinates(pLocal7, nLocal6, nLocal5);
     if (!pLocal8)
         return nullptr;
@@ -2074,11 +2074,11 @@ static void* SKILLS_SummonSkillMonster(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
     Object_140E50440_1 tLocal9;
     memset(&tLocal9, 0, 48);
     tLocal9.n00 = 1;
-    tLocal9.p08 = pArg2;
-    tLocal9.n10 = (short)nLocal2;
+    tLocal9.p08 = hUnit;
+    tLocal9.n10 = (short)nMonster;
     tLocal9.n14 = 0;
     tLocal9.n18 = nLocal1;
-    tLocal9.n24 = nLocal3;
+    tLocal9.n24 = nPetType;
     tLocal9.n28 = nLocal4;
     tLocal9.n1C = nArg3;
     tLocal9.n20 = nArg4;
@@ -2086,8 +2086,8 @@ static void* SKILLS_SummonSkillMonster(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
     if (!pLocal10)
         return nullptr;
     SUNIT_SetAlignment((UNIT*)pLocal10, 2, 1);
-    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)pArg1), (UNIT*)((Unit*)pArg2), (UNIT*)pLocal10, 0, nArg7);
-    D2GAME_SetSummonPassiveStats(pArg1, pArg2, (UNIT*)pLocal10, nArg6, nArg7, GetUnitCastId(pArg2), 0);
+    D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)((Defaults_140377340_1404118E0*)pArg1), (UNIT*)((Unit*)hUnit), (UNIT*)pLocal10, 0, nArg7);
+    D2GAME_SetSummonPassiveStats(pArg1, hUnit, (UNIT*)pLocal10, nArg6, nArg7, GetUnitCastId(hUnit), 0);
     D2MonsterModeEvent tLocal11;
     MONSTERMODE_GetModeChangeInfo((UNIT*)pLocal10, nLocal1, &tLocal11);
     D2GAME_ModeChange(pArg1, &tLocal11, 1);

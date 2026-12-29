@@ -587,15 +587,15 @@ void sub_0000000140BE2760(D2ClientStrc* hClient, UNIT* item)
 }
 
 // 0x0000000140BE2980
-void sub_0000000140BE2980(void* pArg1, void* pArg2)
+void sub_0000000140BE2980(void* ptGame, void* pArg2)
 {
 #line 568 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg2, "ptGame && item");
-    if (!pArg1 || !pArg2 || !ITEMSDataTestFlagsDebug((UNIT*)pArg2, 0x10000000, 569, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"))
+    BC_ASSERT_TEXT(ptGame && pArg2, "ptGame && item");
+    if (!ptGame || !pArg2 || !ITEMSDataTestFlagsDebug((UNIT*)pArg2, 0x10000000, 569, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"))
     {
         return;
     }
-    SUNIT_IterateLivingPlayers((Object_140C9BA40*)pArg1, (void(*)(void*,void*,void*))sub_0000000140BE3920, pArg2);
+    SUNIT_IterateLivingPlayers((Object_140C9BA40*)ptGame, (void(*)(void*,void*,void*))sub_0000000140BE3920, pArg2);
     sub_0000000140A3F2E0(pArg2);
 }
 

@@ -662,9 +662,9 @@ int sub_0000000140B09040(Object_140B09040* pArg1)
     int nLocal3 = pArg1->n0C * pArg1->n18 >> 8;
     pArg1->n10 = nLocal2;
     pArg1->n14 = nLocal3;
-    int nLocal5 = ((int)(sub_000000014041DF40(nLocal2))) > sub_000000014041DF40(nLocal3) ? sub_000000014041DF40(nLocal2) : sub_000000014041DF40(nLocal3);
+    int nMaxVel = ((int)(sub_000000014041DF40(nLocal2))) > sub_000000014041DF40(nLocal3) ? sub_000000014041DF40(nLocal2) : sub_000000014041DF40(nLocal3);
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathUtil.cpp"
-    BC_ASSERT_TEXT(nLocal5 < 0x200000, "nMaxVel < (32 << GAME_FIXED_SHIFT)");
+    BC_ASSERT_TEXT(nMaxVel < 0x200000, "nMaxVel < (32 << GAME_FIXED_SHIFT)");
     int nLocal6 = sub_000000014041DF40(nLocal2);
     int nLocal7 = sub_000000014041DF40(pArg1->n00 - pArg1->n04) << 16;
     int nLocal8 = sub_000000014041DF40(nLocal3);

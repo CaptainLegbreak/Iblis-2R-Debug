@@ -93,7 +93,7 @@ struct Object_1409A2890
 };
 struct Object_1409A3C10
 {
-    int n00;                                // 0x00
+    int castId;                                // 0x00
     int n04;                                // 0x04
     int n08;                                // 0x08
     int n0C;                                // 0x0C
@@ -565,7 +565,7 @@ static int sub_00000001409A34E0(UNIT* pArg1, int nArg2)
 static bool sub_00000001409A3C10(Object_1409A3C10_1* pArg1, Object_1409A3C10* pArg2)
 {
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitUtil.cpp"
-    BC_ASSERT_TEXT(pArg2->n00 == *pArg1->p00, "e.castId == castId");
+    BC_ASSERT_TEXT(pArg2->castId == *pArg1->p00, "e.castId == castId");
     return pArg2->n04 == *pArg1->p08 && pArg2->n08 == *pArg1->p10 && pArg2->n0C >= *pArg1->p18;
 }
 

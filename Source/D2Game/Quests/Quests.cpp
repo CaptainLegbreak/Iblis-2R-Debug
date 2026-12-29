@@ -485,7 +485,7 @@ struct Object_140D9CA50_3
 struct Object_140D9CCB0_1
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int bPickedSet;                            // 0x0C
     void* p10;                          // 0x10
 };
 struct Object_140D9CCB0_2
@@ -590,7 +590,7 @@ struct Object_140D9DF40
 struct Object_140D9DFB0_1
 {
     char _unk0x00[0xC];
-    int n0C;                            // 0x0C
+    int bPickedSet;                            // 0x0C
     void* p10;                          // 0x10
 };
 struct Object_140D9E050
@@ -1655,12 +1655,12 @@ void sub_0000000140D9CA50(Object_140D9CD70_2* pArg1, UNIT* pArg2)
 // 0x0000000140D9CCB0
 void sub_0000000140D9CCB0(D2GameStrc* pArg1, void* pArg2)
 {
-    Object_140D9CCB0_1* pLocal1 = (Object_140D9CCB0_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140D9CCB0_1* pQuestHead = (Object_140D9CCB0_1*)(*(void**)&pArg1->pQuestControl);
 #line 2150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    BC_ASSERT_TEXT(pLocal1->n0C, "pQuestHead->bPickedSet");
+    BC_ASSERT(pQuestHead->bPickedSet);
     Object_140D9CCB0_2 tLocal2;
     tLocal2.n00 = 41;
-    sub_00000001409A55B0((void**)pLocal1->p10, &tLocal2.n01, 96, 0);
+    sub_00000001409A55B0((void**)pQuestHead->p10, &tLocal2.n01, 96, 0);
     sub_0000000140C78DF0((D2ClientStrc*)pArg2, &tLocal2);
 }
 
@@ -2043,10 +2043,10 @@ void sub_0000000140D9DF40(Object_140D9DF40* pArg1)
 // 0x0000000140D9DFB0
 int sub_0000000140D9DFB0(D2GameStrc* pArg1, int nArg2, int nArg3)
 {
-    Object_140D9DFB0_1* pLocal1 = (Object_140D9DFB0_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140D9DFB0_1* pQuestHead = (Object_140D9DFB0_1*)(*(void**)&pArg1->pQuestControl);
 #line 2226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-    BC_ASSERT_TEXT(pLocal1->n0C, "pQuestHead->bPickedSet");
-    return sub_00000001409A5180(pLocal1->p10, nArg2, nArg3);
+    BC_ASSERT(pQuestHead->bPickedSet);
+    return sub_00000001409A5180(pQuestHead->p10, nArg2, nArg3);
 }
 
 // 0x0000000140D9E050

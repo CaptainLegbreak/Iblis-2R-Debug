@@ -529,14 +529,14 @@ void SUNITMSG_SendOverlay(UNIT* pArg1, void* pArg2)
     if (!pLocal1)
         return;
     int nLocal2 = sub_00000001409154B0(UnitGetGameVersion((UNIT const*)pArg1), pLocal1, 178);
-    int nLocal3 = nLocal2;
+    int nOverlay = nLocal2;
 #line 711 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    BC_ASSERT_TEXT(nLocal3 >= 0 && nLocal3 < DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)), "nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(UnitGetGameVersion(hUnit))");
-    if (nLocal3 < 0 || nLocal3 > DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)))
+    BC_ASSERT_TEXT(nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)), "nOverlay >= 0 && nOverlay < DataTablesGetNumOverlays(UnitGetGameVersion(hUnit))");
+    if (nOverlay < 0 || nOverlay > DataTablesGetNumOverlays(UnitGetGameVersion((UNIT const*)pArg1)))
         return;
     int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 717);
     unsigned char nLocal5 = UnitGetType(pArg1);
-    D2GAME_PACKETS_SendPacket0x11(pArg2, nLocal5, nLocal4, (unsigned short)nLocal3);
+    D2GAME_PACKETS_SendPacket0x11(pArg2, nLocal5, nLocal4, (unsigned short)nOverlay);
 }
 
 // 0x0000000140DEDE30
@@ -608,16 +608,16 @@ void SUNITMSG_QueueItemSkillOnPosition(void* pArg1, unsigned int nArg2, int nArg
 }
 
 // 0x0000000140DEE160
-void D2GAME_MERCS_SendStat(UNIT* pArg1, unsigned short nArg2, int nArg3)
+void D2GAME_MERCS_SendStat(UNIT* pArg1, unsigned short wStat, int nArg3)
 {
 #line 867 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
-    BC_ASSERT_TEXT(nArg2 < 255, "wStat < ((BYTE)-1)");
+    BC_ASSERT_TEXT(wStat < 255, "wStat < ((BYTE)-1)");
     Object_140DEE160* pLocal1 = (Object_140DEE160*)sub_0000000140DF13E0(g_0000000149EAA440);
     sub_00000001403361E0(pLocal1, (void*)48);
     pLocal1->n08 = 158;
     pLocal1->p00 = nullptr;
     pLocal1->n10 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 872);
-    pLocal1->n14 = nArg2;
+    pLocal1->n14 = wStat;
     pLocal1->n18 = nArg3;
     SUNITMSG_AppendUnitMessage(pArg1, pLocal1);
 }

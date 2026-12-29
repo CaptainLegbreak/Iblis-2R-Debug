@@ -1051,7 +1051,7 @@ bool sub_0000000143EDD880(Object_143EDD880* pArg1, void* pArg2)
                         else
                         {
 #line 358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                            BC_ASSERT_SAY(false, (&c0 = *(Object_140411250*)(&pLocal2)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->n00)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
+                            BC_ASSERT_SAY(false, (&c0 = *(D2AutomapTilesetStrc*)(&pLocal2)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->tileChunkPaths)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                         }
                     }
                 }
@@ -1120,7 +1120,7 @@ void sub_0000000143EDDBF0(Object_143EDDBF0* pArg1, void* pArg2)
                                 {
                                 case 0:
 #line 413 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                                    BC_ASSERT_SAY(false, (&c0 = *(Object_140411250*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->n00)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
+                                    BC_ASSERT_SAY(false, (&c0 = *(D2AutomapTilesetStrc*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->tileChunkPaths)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                                 }
                             }
                         }
@@ -1192,7 +1192,7 @@ void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2)
                                 {
                                 case 0:
 #line 466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                                    BC_ASSERT_SAY(false, (&c0 = *(Object_140411250*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->n00)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
+                                    BC_ASSERT_SAY(false, (&c0 = *(D2AutomapTilesetStrc*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->tileChunkPaths)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                                 }
                             }
                         }
@@ -1307,7 +1307,7 @@ void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, Object_143EE5090* pArg2, int 
                             {
                             case 0:
 #line 549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-                                BC_ASSERT_SAY(false, (&c0 = *(Object_140411250*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->n00)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
+                                BC_ASSERT_SAY(false, (&c0 = *(D2AutomapTilesetStrc*)(&pLocal1)), "false", "\"Unsupported settings widget type\"", void* pLocal1 = sub_0000000140699950((*(void **)&(&c0)->tileChunkPaths)); return sub_00000001414ACE20(&record, (void*)"Unsupported settings widget type", &pLocal1););
                             }
                         }
                     }

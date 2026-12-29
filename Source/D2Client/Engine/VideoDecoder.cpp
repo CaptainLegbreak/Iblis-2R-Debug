@@ -295,7 +295,7 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
     BC_ASSERT(image);
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
-    BC_ASSERT_TEXT(image->n00 == 258, "image->fmt == VPX_IMG_FMT_I420");
+    BC_ASSERT_TEXT(image->fmt == 258, "image->fmt == VPX_IMG_FMT_I420");
     int nLocal2 = 4;
     unsigned int nLocal3 = image->n18 * 4 + 1023 & 0xFFFFFC00;
     pArg1->p80->n20 = nLocal3;
@@ -442,7 +442,7 @@ bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg
     }
     pArg1->p80->n24 = (*(int*)&pLocal4->n18);
     pArg1->p80->n28 = (*(int*)&pLocal4->n1C);
-    int nLocal7 = pLocal4->n00;
+    int nLocal7 = pLocal4->fmt;
     if (nLocal7 == 258)
     {
         if (pArg1->n78 && pLocal3)
@@ -475,14 +475,14 @@ static void sub_0000000143F99A90(void* pArg1)
 }
 
 // 0x0000000143F9A360
-static void* sub_0000000143F9A360(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
+static void* sub_0000000143F9A360(Object_14034EB50* pArg1, void* pArg2, void* pArg3, int pri, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->m_shutdown), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || pri == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
-        nArg4 = 0;
+        pri = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
     void* pLocal2 = operator new(72, pLocal1);
     void* pLocal3;
@@ -493,7 +493,7 @@ static void* sub_0000000143F9A360(Object_14034EB50* pArg1, void* pArg2, void* pA
     sub_0000000143F9A260(&((Object_14034EB50_1*)sub_0000000140357520(&pLocal3))->n08, pLocal5);
     void* pLocal6 = sub_0000000140357540(&pArg1->n1A0);
     void* pLocal7 = sub_0000000140363580(&pLocal3);
-    sub_0000000141975770(pLocal6, pLocal7, nArg4);
+    sub_0000000141975770(pLocal6, pLocal7, pri);
     sub_00000001403555E0((void**)pArg2, &pLocal3);
     sub_0000000140356950(&pLocal3);
     return pArg2;

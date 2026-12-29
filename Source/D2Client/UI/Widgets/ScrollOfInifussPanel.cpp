@@ -236,10 +236,10 @@ void sub_0000000140751CD0(void* pArg1)
     sub_000000014036ADF0();
     int nLocal1 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollOfInifussPanel.cpp", 38);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    int nLocal3 = ((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1))->code;
+    int itemCode = ((D2ItemsTxt*)DataTables_GetItemsTxt(nLocal2, nLocal1))->code;
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollOfInifussPanel.cpp"
-    BC_ASSERT_WITH((nLocal3 == 0x20646B62 || nLocal3 == 0x20736B62), "itemCode == MAKECODE('bkd ') || itemCode == MAKECODE('bks ')", "\"Item is not a Scroll of Inifuss\"", sub_00000001407526B0, "Item is not a Scroll of Inifuss", &pArg1, &nLocal3);
-    bool nLocal4 = nLocal3 == 0x20646B62;
+    BC_ASSERT_WITH((itemCode == 0x20646B62 || itemCode == 0x20736B62), "itemCode == MAKECODE('bkd ') || itemCode == MAKECODE('bks ')", "\"Item is not a Scroll of Inifuss\"", sub_00000001407526B0, "Item is not a Scroll of Inifuss", &pArg1, &itemCode);
+    bool nLocal4 = itemCode == 0x20646B62;
     void* pLocal5 = UISystem::GetPropertyStore();
     sub_00000001404A9F60(pLocal5, (void*)0xB333FDED06D182B4ULL, &nLocal4);
     sub_0000000140403610(15, 0);

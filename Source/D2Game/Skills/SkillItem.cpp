@@ -1040,40 +1040,40 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 59);
     unsigned char nLocal2 = pArg1->gameVersion;
-    D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-    BC_ASSERT_TEXT(pLocal3, "ptItemStats");
-    if (!pLocal3)
+    BC_ASSERT(ptItemStats);
+    if (!ptItemStats)
         return false;
-    int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(pLocal3->len));
-    int nLocal5 = pLocal3->state;
+    int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(ptItemStats->len));
+    int nState = ptItemStats->state;
     D2StatListStrc* pLocal6 = nullptr;
     int nLocal7 = 0;
     if (nLocal4 > 0)
     {
 #line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumStates(pArg1->gameVersion), "nState > 0 && nState < DataTablesGetNumStates(ptGame->gameVersion)");
-        if (nLocal5 <= 0 || nLocal5 >= DataTablesGetNumStates(pArg1->gameVersion))
+        BC_ASSERT_TEXT(nState > 0 && nState < DataTablesGetNumStates(pArg1->gameVersion), "nState > 0 && nState < DataTablesGetNumStates(ptGame->gameVersion)");
+        if (nState <= 0 || nState >= DataTablesGetNumStates(pArg1->gameVersion))
             return false;
-        pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal5);
+        pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nState);
         if (pLocal6)
             nLocal7 = sub_0000000140916490(pLocal6) - pArg1->nFrame;
     }
     int nLocal8 = 0;
     int nLocal9 = 0;
-    for (int nLocal10 = 0; nLocal10 < 3; ++nLocal10)
+    for (int ii = 0; ii < 3; ++ii)
     {
-        int nLocal11 = ((short*)&pLocal3->stat)[nLocal10];
+        int nLocal11 = ((short*)&ptItemStats->stat)[ii];
         if (nLocal11 < 0 || nLocal11 >= DataTablesGetNumStats(pArg1->gameVersion))
         {
 #line 94 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-            BC_ASSERT_TEXT(nLocal10 > 0, "ii > 0");
+            BC_ASSERT(ii > 0);
             break;
         }
         D2ItemStatCostTxt* pLocal12 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11));
         if (!pLocal12)
             continue;
-        int nLocal13 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&pLocal3->calc)[nLocal10]));
+        int nDelta = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&ptItemStats->calc)[ii]));
         int nLocal14;
         int nLocal15;
         int nLocal16;
@@ -1081,25 +1081,25 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         switch (nLocal11)
         {
         case 74:
-            nLocal13 <<= 8;
+            nDelta <<= 8;
         case 6:
-            nLocal13 = sub_0000000140A4A610((UNIT*)pArg2, nLocal13);
+            nDelta = sub_0000000140A4A610((UNIT*)pArg2, nDelta);
             nLocal17 = StatsGetCurrentStat((UNIT*)pArg2, 3, 0);
             if (nLocal17 > 0 && (nLocal15 = (unsigned int)sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal17) / 2, sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < nLocal15))
-                nLocal13 <<= 1;
+                nDelta <<= 1;
             break;
         case 26:
-            nLocal13 <<= 8;
+            nDelta <<= 8;
         case 8:
-            nLocal13 = sub_0000000140A4A6C0(pArg2, nLocal13);
+            nDelta = sub_0000000140A4A6C0(pArg2, nDelta);
             nLocal16 = StatsGetCurrentStat((UNIT*)pArg2, 1, 0);
             if (nLocal16 > 0 && (nLocal14 = (unsigned int)sub_0000000140491100(UNITS_GetSeed((UNIT*)pArg2), nLocal16) / 2, sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100) < nLocal14))
-                nLocal13 <<= 1;
+                nDelta <<= 1;
         }
-        nLocal13 <<= pLocal12->valshift;
+        nDelta <<= pLocal12->valshift;
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(nLocal13 > 0, "nDelta > 0");
-        if (nLocal13 <= 0)
+        BC_ASSERT(nDelta > 0);
+        if (nDelta <= 0)
             continue;
         switch (nLocal11)
         {
@@ -1107,7 +1107,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             nLocal9 = 1;
         case 74:
             if (!UnitGetType((UNIT*)pArg2))
-                nLocal13 = sub_0000000140E2A360(pArg1, (UNIT*)pArg2, nLocal13);
+                nDelta = sub_0000000140E2A360(pArg1, (UNIT*)pArg2, nDelta);
         }
         if (nLocal4 <= 0)
         {
@@ -1115,10 +1115,10 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             if (pLocal12->wMaxStat >= 0 && pLocal12->wMaxStat < DataTablesGetNumStats(pArg1->gameVersion))
             {
                 int nLocal19 = StatsGetCurrentStat((UNIT*)pArg2, pLocal12->wMaxStat, 0);
-                if (nLocal18 + nLocal13 > nLocal19)
-                    nLocal13 = nLocal19 - nLocal18;
+                if (nLocal18 + nDelta > nLocal19)
+                    nDelta = nLocal19 - nLocal18;
             }
-            sub_0000000140912830((UNIT*)pArg2, nLocal11, nLocal13, 0);
+            sub_0000000140912830((UNIT*)pArg2, nLocal11, nDelta, 0);
             nLocal8 = 1;
             continue;
         }
@@ -1130,8 +1130,8 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             pLocal6 = (D2StatListStrc*)sub_0000000140914660(2, nLocal20, nLocal22, nLocal21);
             if (!pLocal6)
                 continue;
-            sub_0000000140914A40(pLocal6, nLocal5);
-            SKILLS_GetPassiveState(pArg2, nLocal5, 1);
+            sub_0000000140914A40(pLocal6, nState);
+            SKILLS_GetPassiveState(pArg2, nState, 1);
             if (UnitGetType((UNIT*)pArg2))
             {
                 EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 3, 0);
@@ -1142,8 +1142,8 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         }
         sub_00000001409164B0(pLocal6, nLocal20);
         int nLocal23 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, nLocal11, 0);
-        int nLocal24 = nLocal7 * nLocal23 + nLocal13;
-        if (nLocal10 == 0)
+        int nLocal24 = nLocal7 * nLocal23 + nDelta;
+        if (ii == 0)
             EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal20, 0, 0, 0);
         int nLocal25 = nLocal7 + nLocal4;
         if (nLocal25 > 0)
@@ -1168,52 +1168,52 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 243);
     unsigned char nLocal2 = pArg1->gameVersion;
-    D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 244 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-    BC_ASSERT_TEXT(pLocal3, "ptItemStats");
-    if (!pLocal3)
+    BC_ASSERT(ptItemStats);
+    if (!ptItemStats)
         return false;
-    int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(pLocal3->len));
-    int nLocal5 = pLocal3->state;
+    int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(ptItemStats->len));
+    int nState = ptItemStats->state;
     D2StatListStrc* pLocal6 = nullptr;
     int nLocal7 = 0;
     if (nLocal4 > 0)
     {
 #line 258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumStates(pArg1->gameVersion), "nState > 0 && nState < DataTablesGetNumStates(ptGame->gameVersion)");
-        if (nLocal5 <= 0 || nLocal5 >= DataTablesGetNumStates(pArg1->gameVersion))
+        BC_ASSERT_TEXT(nState > 0 && nState < DataTablesGetNumStates(pArg1->gameVersion), "nState > 0 && nState < DataTablesGetNumStates(ptGame->gameVersion)");
+        if (nState <= 0 || nState >= DataTablesGetNumStates(pArg1->gameVersion))
             return false;
-        pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal5);
+        pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nState);
         if (pLocal6)
             nLocal7 = sub_0000000140916490(pLocal6) - pArg1->nFrame;
     }
     int nLocal8 = 0;
     int nLocal9 = 0;
-    for (int nLocal10 = 0; nLocal10 < 3; ++nLocal10)
+    for (int ii = 0; ii < 3; ++ii)
     {
-        int nLocal11 = ((short*)&pLocal3->stat)[nLocal10];
+        int nLocal11 = ((short*)&ptItemStats->stat)[ii];
         if (nLocal11 < 0 || nLocal11 >= DataTablesGetNumStats(pArg1->gameVersion))
         {
 #line 278 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-            BC_ASSERT_TEXT(nLocal10 > 0, "ii > 0");
+            BC_ASSERT(ii > 0);
             break;
         }
         D2ItemStatCostTxt* pLocal12 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11));
         if (!pLocal12)
             continue;
-        int nLocal13 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&pLocal3->calc)[nLocal10]));
+        int nDelta = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&ptItemStats->calc)[ii]));
         switch (nLocal11)
         {
         case 74:
-            nLocal13 <<= 8;
+            nDelta <<= 8;
             break;
         case 26:
-            nLocal13 <<= 8;
+            nDelta <<= 8;
         }
-        nLocal13 <<= pLocal12->valshift;
+        nDelta <<= pLocal12->valshift;
 #line 299 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(nLocal13 > 0, "nDelta > 0");
-        if (nLocal13 <= 0)
+        BC_ASSERT(nDelta > 0);
+        if (nDelta <= 0)
             continue;
         switch (nLocal11)
         {
@@ -1221,7 +1221,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             nLocal9 = 1;
         case 74:
             if (!UnitGetType((UNIT*)pArg2))
-                nLocal13 = sub_0000000140E2A360(pArg1, (UNIT*)pArg2, nLocal13);
+                nDelta = sub_0000000140E2A360(pArg1, (UNIT*)pArg2, nDelta);
         }
         if (nLocal4 <= 0)
         {
@@ -1229,10 +1229,10 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             if (pLocal12->wMaxStat >= 0 && pLocal12->wMaxStat < DataTablesGetNumStats(pArg1->gameVersion))
             {
                 int nLocal15 = StatsGetCurrentStat((UNIT*)pArg2, pLocal12->wMaxStat, 0);
-                if (nLocal14 + nLocal13 > nLocal15)
-                    nLocal13 = nLocal15 - nLocal14;
+                if (nLocal14 + nDelta > nLocal15)
+                    nDelta = nLocal15 - nLocal14;
             }
-            sub_0000000140912830((UNIT*)pArg2, nLocal11, nLocal13, 0);
+            sub_0000000140912830((UNIT*)pArg2, nLocal11, nDelta, 0);
             nLocal8 = 1;
             continue;
         }
@@ -1244,8 +1244,8 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             pLocal6 = (D2StatListStrc*)sub_0000000140914660(2, nLocal16, nLocal18, nLocal17);
             if (!pLocal6)
                 continue;
-            sub_0000000140914A40(pLocal6, nLocal5);
-            SKILLS_GetPassiveState(pArg2, nLocal5, 1);
+            sub_0000000140914A40(pLocal6, nState);
+            SKILLS_GetPassiveState(pArg2, nState, 1);
             if (UnitGetType((UNIT*)pArg2))
             {
                 EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 3, 0);
@@ -1256,8 +1256,8 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         }
         sub_00000001409164B0(pLocal6, nLocal16);
         int nLocal19 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, nLocal11, 0);
-        int nLocal20 = nLocal7 * nLocal19 + nLocal13;
-        if (nLocal10 == 0)
+        int nLocal20 = nLocal7 * nLocal19 + nDelta;
+        if (ii == 0)
             EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal16, 0, 0, 0);
         int nLocal21 = nLocal7 + nLocal4;
         if (nLocal21 > 0)
@@ -1282,51 +1282,51 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 398);
     unsigned char nLocal2 = pArg1->gameVersion;
-    D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 399 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-    BC_ASSERT_TEXT(pLocal3, "ptItemStats");
-    if (!pLocal3)
+    BC_ASSERT(ptItemStats);
+    if (!ptItemStats)
         return false;
-    int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(pLocal3->len));
-    int nLocal5 = pLocal3->state;
+    int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(ptItemStats->len));
+    int nState = ptItemStats->state;
     D2StatListStrc* pLocal6 = nullptr;
     int nLocal7 = 0;
     if (nLocal4 > 0)
     {
 #line 413 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(nLocal5 > 0 && nLocal5 < DataTablesGetNumStates(pArg1->gameVersion), "nState > 0 && nState < DataTablesGetNumStates(ptGame->gameVersion)");
-        if (nLocal5 <= 0 || nLocal5 >= DataTablesGetNumStates(pArg1->gameVersion))
+        BC_ASSERT_TEXT(nState > 0 && nState < DataTablesGetNumStates(pArg1->gameVersion), "nState > 0 && nState < DataTablesGetNumStates(ptGame->gameVersion)");
+        if (nState <= 0 || nState >= DataTablesGetNumStates(pArg1->gameVersion))
             return false;
-        pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal5);
+        pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nState);
         if (pLocal6)
             nLocal7 = sub_0000000140916490(pLocal6) - pArg1->nFrame;
     }
     int nLocal8 = 0;
     int nLocal9 = 0;
-    for (int nLocal10 = 0; nLocal10 < 3; ++nLocal10)
+    for (int ii = 0; ii < 3; ++ii)
     {
-        int nLocal11 = ((short*)&pLocal3->stat)[nLocal10];
+        int nLocal11 = ((short*)&ptItemStats->stat)[ii];
         if (nLocal11 < 0 || nLocal11 >= DataTablesGetNumStats(pArg1->gameVersion))
         {
 #line 433 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-            BC_ASSERT_TEXT(nLocal10 > 0, "ii > 0");
+            BC_ASSERT(ii > 0);
             continue;
         }
-        D2ItemStatCostTxt* pLocal12 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11);
-        if (!pLocal12)
+        D2ItemStatCostTxt* ptStatData = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal11);
+        if (!ptStatData)
             continue;
 #line 441 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(pLocal12->wMaxStat >= 0 && pLocal12->wMaxStat < DataTablesGetNumStats(pArg1->gameVersion), "ptStatData->wMaxStat >= 0 && ptStatData->wMaxStat < DataTablesGetNumStats(ptGame->gameVersion)");
-        if (pLocal12->wMaxStat < 0 || pLocal12->wMaxStat >= DataTablesGetNumStats(pArg1->gameVersion))
+        BC_ASSERT_TEXT(ptStatData->wMaxStat >= 0 && ptStatData->wMaxStat < DataTablesGetNumStats(pArg1->gameVersion), "ptStatData->wMaxStat >= 0 && ptStatData->wMaxStat < DataTablesGetNumStats(ptGame->gameVersion)");
+        if (ptStatData->wMaxStat < 0 || ptStatData->wMaxStat >= DataTablesGetNumStats(pArg1->gameVersion))
             continue;
-        int nLocal13 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&pLocal3->calc)[nLocal10]));
+        int nPct = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&ptItemStats->calc)[ii]));
 #line 449 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        BC_ASSERT_TEXT(nLocal13 > 0, "nPct > 0");
-        if (nLocal13 <= 0)
+        BC_ASSERT(nPct > 0);
+        if (nPct <= 0)
             continue;
-        int nLocal14 = StatsGetCurrentStat((UNIT*)pArg2, pLocal12->wMaxStat, 0);
-        int nLocal15 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal14, nLocal13, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 456);
-        if (nLocal13 == 100)
+        int nLocal14 = StatsGetCurrentStat((UNIT*)pArg2, ptStatData->wMaxStat, 0);
+        int nLocal15 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal14, nPct, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 456);
+        if (nPct == 100)
             nLocal15 = nLocal14;
         switch (nLocal11)
         {
@@ -1353,8 +1353,8 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
             pLocal6 = (D2StatListStrc*)sub_0000000140914660(2, nLocal17, nLocal19, nLocal18);
             if (!pLocal6)
                 continue;
-            sub_0000000140914A40(pLocal6, nLocal5);
-            SKILLS_GetPassiveState(pArg2, nLocal5, 1);
+            sub_0000000140914A40(pLocal6, nState);
+            SKILLS_GetPassiveState(pArg2, nState, 1);
             if (UnitGetType((UNIT*)pArg2))
             {
                 EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 3, 0);
@@ -1366,7 +1366,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         sub_00000001409164B0(pLocal6, nLocal17);
         int nLocal20 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, nLocal11, 0);
         int nLocal21 = nLocal7 * nLocal20 + nLocal15;
-        if (nLocal10 == 0)
+        if (ii == 0)
             EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal17, 0, 0, 0);
         int nLocal22 = nLocal7 + nLocal4;
         if (nLocal22 > 0)

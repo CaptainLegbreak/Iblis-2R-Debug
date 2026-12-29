@@ -6669,7 +6669,7 @@ struct Object_140CE1F10_13
 struct Object_140CE1F10_14
 {
     char _unk0x00[0x10];
-    void* p10;                          // 0x10
+    void* list;                          // 0x10
 };
 struct Object_140CE1F10_2
 {
@@ -8482,7 +8482,7 @@ struct Object_140D0C060_1
 struct Object_140D0C170
 {
     char _unk0x00[0x58];
-    unsigned char n58;                  // 0x58
+    unsigned char m_init;                  // 0x58
 };
 struct Object_140D0C1E0
 {
@@ -25584,29 +25584,29 @@ void sub_0000000140CD0D80(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140CD0DC0
-int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, int nArg4)
+int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, int len)
 {
 #line 2456 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_TEXT((unsigned long long)(long long)nArg4 > 3, "len > __builtin_offsetof(CCmdStringPacked,buf)");
-    nArg4 = (int)((long long)nArg4 - 3);
+    BC_ASSERT_TEXT((unsigned long long)(long long)len > 3, "len > __builtin_offsetof(CCmdStringPacked,buf)");
+    len = (int)((long long)len - 3);
     nArg3 += 3;
     void* pLocal1 = (void*)nArg3;
-    unsigned long long nLocal2 = (unsigned long long)sub_0000000143AB2EA0((void*)nArg3, (void*)(long long)nArg4);
-    if (nLocal2 != (long long)nArg4)
+    unsigned long long nLocal2 = (unsigned long long)sub_0000000143AB2EA0((void*)nArg3, (void*)(long long)len);
+    if (nLocal2 != (long long)len)
     {
         nArg3 = (unsigned long long)((char*)(void*)nArg3 + nLocal2 + 1);
-        nArg4 -= (int)(nLocal2 + 1);
+        len -= (int)(nLocal2 + 1);
     }
     else
     {
 #line 2466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
         BC_ASSERT_TEXT(false, "0");
     }
-    unsigned long long nLocal3 = (unsigned long long)sub_0000000143AB2EA0((void*)nArg3, (void*)(long long)nArg4);
-    if (nLocal3 != (long long)nArg4)
+    unsigned long long nLocal3 = (unsigned long long)sub_0000000143AB2EA0((void*)nArg3, (void*)(long long)len);
+    if (nLocal3 != (long long)len)
     {
         nArg3 = (unsigned long long)((char*)(void*)nArg3 + nLocal3 + 1);
-        nArg4 -= (int)(nLocal3 + 1);
+        len -= (int)(nLocal3 + 1);
     }
     else
     {
@@ -25614,20 +25614,20 @@ int Handle_CCMD_DEBUGCHEAT(void* pArg1, void* pArg2, unsigned long long nArg3, i
         BC_ASSERT_TEXT(false, "0");
     }
 #line 2474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_TEXT(nArg4 && nArg4 - 1 == ((Object_140CD0DC0*)nArg3)->n00, "len && len - 1 == *data");
+    BC_ASSERT_TEXT(len && len - 1 == ((Object_140CD0DC0*)nArg3)->n00, "len && len - 1 == *data");
     ++nArg3;
-    --nArg4;
-    if ((long long)nArg4 == 8)
+    --len;
+    if ((long long)len == 8)
     {
         memcpy(&g_0000000149E9D6F8, (const void*)nArg3, 4);
         nArg3 += 4;
-        nArg4 = (int)((long long)nArg4 - 4);
+        len = (int)((long long)len - 4);
         memcpy(&g_0000000149E9D6FC, (const void*)nArg3, 4);
         nArg3 += 4;
-        nArg4 = (int)((long long)nArg4 - 4);
+        len = (int)((long long)len - 4);
     }
 #line 2493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_TEXT(!nArg4, "!len");
+    BC_ASSERT(!len);
     sub_0000000140BBA980(pArg1, pArg2, pLocal1, g_0000000149E9D6F4);
     return 0;
 }
@@ -28622,13 +28622,13 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
         return sub_0000000140D20820((Object_140D20820_2*)sub_0000000140D008F0(&tLocal12, &pArg1, &pArg2, &tLocal1));
     }
     bool nLocal13 = tLocal1.n0D > 0x7FFFFFFF;
-    unsigned int nLocal14 = tLocal1.n0D > 0x7FFFFFFF ? ~tLocal1.n0D + 1 : tLocal1.n0D + 1;
+    unsigned int value = tLocal1.n0D > 0x7FFFFFFF ? ~tLocal1.n0D + 1 : tLocal1.n0D + 1;
 #line 5500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_TEXT(nLocal14 > 0, "value > 0");
-    if (nLocal14 > 0x7FFFFFFF)
+    BC_ASSERT(value > 0);
+    if (value > 0x7FFFFFFF)
     {
         Object_140CE1720_7 tLocal15;
-        return sub_0000000140D56350((Object_140D56350_2*)sub_0000000140D06B70(&tLocal15, &pArg1, &pArg2, &nLocal14));
+        return sub_0000000140D56350((Object_140D56350_2*)sub_0000000140D06B70(&tLocal15, &pArg1, &pArg2, &value));
     }
     if (pLocal8 != pArg2)
     {
@@ -28653,34 +28653,34 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
     }
     if (nLocal13)
     {
-        if (nLocal14 > tLocal1.n09)
+        if (value > tLocal1.n09)
         {
             Object_140CE1720_11 tLocal19;
-            return sub_0000000140D1A6C0((Object_140D1A6C0_2*)sub_0000000140CFFDD0(&tLocal19, &pArg1, &pArg2, &nLocal14, &tLocal1));
+            return sub_0000000140D1A6C0((Object_140D1A6C0_2*)sub_0000000140CFFDD0(&tLocal19, &pArg1, &pArg2, &value, &tLocal1));
         }
         int nLocal20;
-        if ((int)nLocal14 > (nLocal20 = sub_00000001409FF0E0(pLocal8)) - StatsGetCurrentStat((UNIT*)pLocal8, 15, 0))
+        if ((int)value > (nLocal20 = sub_00000001409FF0E0(pLocal8)) - StatsGetCurrentStat((UNIT*)pLocal8, 15, 0))
         {
             Object_140CE1720_12 tLocal21;
-            return sub_0000000140D3A8E0((Object_140D3A8E0_2*)sub_0000000140D03940(&tLocal21, &pArg1, &pArg2, &nLocal14, &pLocal8));
+            return sub_0000000140D3A8E0((Object_140D3A8E0_2*)sub_0000000140D03940(&tLocal21, &pArg1, &pArg2, &value, &pLocal8));
         }
     }
     else
     {
-        if (nLocal14 > tLocal1.n05)
+        if (value > tLocal1.n05)
         {
             Object_140CE1720_13 tLocal22;
-            return sub_0000000140D1B950((Object_140D1B950_2*)sub_0000000140D00030(&tLocal22, &pArg1, &pArg2, &nLocal14, &tLocal1));
+            return sub_0000000140D1B950((Object_140D1B950_2*)sub_0000000140D00030(&tLocal22, &pArg1, &pArg2, &value, &tLocal1));
         }
         int nLocal23;
-        if (nLocal14 > (unsigned int)((nLocal23 = UNITS_GetInventoryGoldLimit((UNIT*)pArg2)) - StatsGetCurrentStat((UNIT*)pArg2, 14, 0)))
+        if (value > (unsigned int)((nLocal23 = UNITS_GetInventoryGoldLimit((UNIT*)pArg2)) - StatsGetCurrentStat((UNIT*)pArg2, 14, 0)))
         {
             Object_140CE1720_14 tLocal24;
-            return sub_0000000140D221C0((Object_140D221C0_2*)sub_0000000140D00B90(&tLocal24, &pArg1, &pArg2, &nLocal14));
+            return sub_0000000140D221C0((Object_140D221C0_2*)sub_0000000140D00B90(&tLocal24, &pArg1, &pArg2, &value));
         }
     }
-    sub_0000000140BC3240((UNIT*)pLocal8, 15, nLocal13 ? (int)nLocal14 : -nLocal14);
-    sub_0000000140BC3240((UNIT*)pArg2, 14, nLocal13 ? -nLocal14 : (int)nLocal14);
+    sub_0000000140BC3240((UNIT*)pLocal8, 15, nLocal13 ? (int)value : -value);
+    sub_0000000140BC3240((UNIT*)pArg2, 14, nLocal13 ? -value : (int)value);
     if (pLocal8 != pArg2)
     {
         int nLocal25 = StatsGetCurrentStat((UNIT*)pLocal8, 15, 0);
@@ -28840,7 +28840,7 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
             {
                 sub_0000000140916380(pLocal38, pLocal20);
             }
-            sub_0000000140911120((UNIT*)pLocal20, (D2StatListExStrc*)originalRunewordStats->p10, 1);
+            sub_0000000140911120((UNIT*)pLocal20, (D2StatListExStrc*)originalRunewordStats->list, 1);
             if (pLocal38)
             {
                 sub_0000000140912FC0((UNIT*)pLocal38, (UNIT*)pLocal20, nLocal37);
@@ -28848,7 +28848,7 @@ static int sub_0000000140CE1F10(D2GameStrc* pArg1, void* pArg2, Object_140CE1F10
 #line 5666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
             BC_ASSERT_TEXT(ITEMSDataTestFlagsDebug((UNIT*)pLocal20, 0x4000000, 0x1622, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"), "ITEMSDataTestFlagsDebug(item, ITEM_FLAG_RUNEWORD, 5666u, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Player\\\\PlrMsg.cpp\")");
 #line 5667 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-            BC_ASSERT_TEXT(((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pLocal20, 171, 64) == originalRunewordStats->p10, "StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK) == originalRunewordStats->list");
+            BC_ASSERT_TEXT(((void*(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)((UNIT*)pLocal20, 171, 64) == originalRunewordStats->list, "StatsGetListWithStateOrFlag(item, UNIT_STATE_RUNEWORD, STATSLIST_ITEM_MASK) == originalRunewordStats->list");
             D2GAME_RechargeItem(pArg1, (UNIT*)pArg2, (UNIT*)pLocal20);
             sub_0000000140C7C240(UnitGetClient((UNIT*)pArg2), 41);
         }
@@ -32053,7 +32053,7 @@ void* sub_0000000140D0C060(Object_140D0C060* pArg1, Object_140D0C060_1* pArg2)
 void* sub_0000000140D0C170(Object_140D0C170* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n58, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }

@@ -712,31 +712,31 @@ void sub_0000000140722F80(BeltWidget* pThis)
     int nLocal14 = sub_0000000140725050(pThis);
     bool nLocal15 = sub_00000001415E72B0(pThis) && sub_0000000140536D40() != 5 && !sub_00000001408AD040();
     tFrame1.nLocal16 = sub_00000001407284B0(pThis);
-    int nLocal17 = 0;
-    for (; nLocal17 < tFrame1.nLocal16; ++nLocal17)
+    int slot = 0;
+    for (; slot < tFrame1.nLocal16; ++slot)
     {
-        void* pLocal18 = sub_0000000140A6E210(tFrame1.pLocal12, nLocal17);
+        void* pLocal18 = sub_0000000140A6E210(tFrame1.pLocal12, slot);
         if (!pLocal18)
         {
             if (sub_0000000140336790())
             {
-                sub_00000001407256A0(pThis, nLocal17, nLocal14);
+                sub_00000001407256A0(pThis, slot, nLocal14);
             }
             continue;
         }
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-        BC_ASSERT_TEXT(UnitGetGameX((UNIT*)pLocal18) == nLocal17, "UnitGetGameX(slotItem) == slot");
+        BC_ASSERT_TEXT(UnitGetGameX((UNIT*)pLocal18) == slot, "UnitGetGameX(slotItem) == slot");
         tFrame1.pLocal19 = sub_0000000140536350();
         bool nLocal20 = sub_0000000140536D40() == 5 && pLocal18 == tFrame1.pLocal19;
         if (nLocal20 || !ITEMS_CheckIfUseable((UNIT*)pLocal18) || sub_00000001406509C0(pLocal18))
         {
-            sub_0000000140725640(pThis, nLocal17, 0);
+            sub_0000000140725640(pThis, slot, 0);
         }
         else
         {
-            if (!pLocal13 && nLocal17 == nLocal14 && nLocal15)
+            if (!pLocal13 && slot == nLocal14 && nLocal15)
             {
-                sub_0000000140725640(pThis, nLocal17, 1);
+                sub_0000000140725640(pThis, slot, 1);
             }
         }
         sub_000000014088EA30(pThis, pLocal18);
@@ -1022,22 +1022,22 @@ void* sub_0000000140724220(BeltWidget* pThis, Object_140724220* pArg2)
 // 0x00000001407242A0
 void sub_00000001407242A0(BeltWidget* pThis, void* pArg2)
 {
-    void* pLocal1 = ((Interface_1407242A0*)pThis)->vf25(pArg2);
+    void* beltItem = ((Interface_1407242A0*)pThis)->vf25(pArg2);
 #line 485 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_TEXT(pLocal1 && !GetItemInCursor(), "beltItem && !InventoryItemManager::GetItemInCursor()") && !sub_00000001406509C0(pLocal1))
+    if (BC_VERIFY_TEXT(beltItem && !GetItemInCursor(), "beltItem && !InventoryItemManager::GetItemInCursor()") && !sub_00000001406509C0(beltItem))
     {
         if (sub_00000001404032B0(22))
         {
-            sub_0000000140553430((UNIT*)pLocal1);
+            sub_0000000140553430((UNIT*)beltItem);
             return;
         }
         Object_1407242A0 tLocal2;
-        sub_000000014064A870((Object_140656C00*)(&tLocal2), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 496), (UNIT*)pLocal1);
+        sub_000000014064A870((Object_140656C00*)(&tLocal2), UnitGetInventoryEx((UNIT*)sub_000000014088DBF0((Object_140533780*)pThis), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 496), (UNIT*)beltItem);
         void* pLocal3 = sub_0000000140560FA0(&tLocal2.n18);
         void* pLocal4 = sub_0000000140560FA0(&tLocal2.n0C);
         void* pLocal5 = sub_0000000140560FA0(&tLocal2);
         sub_0000000140482830(36, tLocal2.n28, tLocal2.n24, pLocal5, (Object_140482830_1*)pLocal4, (Object_140482830_1*)pLocal3);
-        sub_0000000140650900((D2UnitStrc*)pLocal1);
+        sub_0000000140650900((D2UnitStrc*)beltItem);
     }
 }
 
@@ -1525,16 +1525,16 @@ void* sub_0000000140725870(BeltWidget* pThis, void* pArg2, UNIT* pArg3)
 }
 
 // 0x0000000140725D60
-void* sub_0000000140725D60(void* pArg1, int nArg2, unsigned char nArg3, void* pArg4)
+void* sub_0000000140725D60(void* pArg1, int column, unsigned char nArg3, void* pArg4)
 {
     void* pLocal1 = 0;
     void* pLocal2;
 #line 945 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp"
-    if (BC_VERIFY_TEXT(nArg2 >= 0 && nArg2 < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_140533780*)pArg1), pLocal2))
+    if (BC_VERIFY_TEXT(column >= 0 && column < 4, "column >= 0 && column < INV_BELT_COLUMNS", "Belt column out of range") && (pLocal2 = sub_000000014088DBF0((Object_140533780*)pArg1), pLocal2))
     {
         void* pLocal3 = UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BeltWidget.cpp", 950);
         void* pLocal4 = 0;
-        void* pLocal5 = sub_0000000140A6E210(pLocal3, nArg2);
+        void* pLocal5 = sub_0000000140A6E210(pLocal3, column);
         unsigned short nLocal11;
         int nLocal12;
         if (pLocal5)
@@ -1558,8 +1558,8 @@ void* sub_0000000140725D60(void* pArg1, int nArg2, unsigned char nArg3, void* pA
                 sub_0000000140B10940(nLocal6, 2, (short*)aLocal9);
                 sub_0000000140B109D0(nLocal6, 2, (int*)aLocal10);
             }
-            nLocal11 = aLocal9[nArg2];
-            nLocal12 = aLocal10[nArg2];
+            nLocal11 = aLocal9[column];
+            nLocal12 = aLocal10[column];
         }
         void* pLocal13 = sub_0000000140536350();
         void* pLocal14 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal3);
@@ -1673,7 +1673,7 @@ void sub_00000001407263D0(int nArg1)
 // 0x0000000140727960
 void* sub_0000000140727960(Object_14040E680* pArg1, float* pArg2)
 {
-    pArg1->n04 = 1;
+    pArg1->m_init = 1;
     float* pLocal1 = (float*)operator new(4, &pArg1->n00);
     *pLocal1 = *pArg2;
     return pArg1;

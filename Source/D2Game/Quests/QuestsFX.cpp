@@ -74,7 +74,7 @@ void QUESTSFX_SpawnMephistoDeathControlMissile(D2GameStrc* pArg1, void* pArg2)
     D2MissileStrc tLocal1;
     memset(&tLocal1, 0, sizeof(D2MissileStrc));
     tLocal1.nFlags = 0x8000;
-    tLocal1.n20 = 299;
+    tLocal1.eClass = 299;
     (*(void**)&tLocal1.p08) = pArg2;
     (*(void**)&tLocal1.p10) = pArg2;
     tLocal1.n40 = 1;
@@ -92,7 +92,7 @@ void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pArg1, UNIT* pArg2)
     D2MissileStrc tLocal1;
     memset(&tLocal1, 0, sizeof(D2MissileStrc));
     tLocal1.nFlags = 0x420;
-    tLocal1.n20 = 368;
+    tLocal1.eClass = 368;
     tLocal1.p08 = pArg2;
     tLocal1.p10 = pArg2;
     tLocal1.nDX = UnitGetGameX(hStairs);

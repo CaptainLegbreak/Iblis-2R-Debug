@@ -245,10 +245,10 @@ int sub_0000000140E714D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
-    int nLocal2 = SKILLS_GetProgressiveSkillMissileId(pArg2, nArg3);
+    int nMissile = SKILLS_GetProgressiveSkillMissileId(pArg2, nArg3);
 #line 34 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
+    BC_ASSERT_TEXT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     int nLocal3;
     int nLocal4;
@@ -258,7 +258,7 @@ int sub_0000000140E714D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2MissileStrc tLocal5;
     memset(&tLocal5, 0, sizeof(D2MissileStrc));
     tLocal5.nFlags = 2;
-    tLocal5.n20 = nLocal2;
+    tLocal5.eClass = nMissile;
     tLocal5.p08 = pArg2;
     tLocal5.p10 = pArg2;
     tLocal5.n3C = nArg3;
@@ -522,12 +522,12 @@ int sub_0000000140E726E0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 // 0x0000000140E727F0
 int sub_0000000140E727F0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
-    if (!pLocal1)
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
+    if (!ptSkill)
         return 0;
 #line 679 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp"
-    BC_ASSERT_TEXT(pLocal1->wAuraTargetState >= 0 && pLocal1->wAuraTargetState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion)");
-    if (pLocal1->wAuraTargetState < 0 || pLocal1->wAuraTargetState >= DataTablesGetNumStates(pArg1->gameVersion))
+    BC_ASSERT_TEXT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion)");
+    if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 0;
     UNIT* pLocal2 = SUNIT_GetTargetUnit(pArg1, pArg2);
     if (!pLocal2 || UnitIsDead(pLocal2))
@@ -543,11 +543,11 @@ int sub_0000000140E727F0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             nLocal3 = 1;
         else
         {
-            int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
+            int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&ptSkill->calc)[0]), nArg3, nArg4);
             nLocal3 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < nLocal6 ? 1 : 0;
         }
     }
-    if (nLocal3 == 0 && StatsGetState(pLocal2, pLocal1->wAuraTargetState))
+    if (nLocal3 == 0 && StatsGetState(pLocal2, ptSkill->wAuraTargetState))
         nLocal3 = 1;
     if (nLocal3 != 0)
         sub_0000000140E74720((D2GameStrc*)((Object_140E74720*)pArg1), pArg2, pLocal2, nArg3, nArg4);
@@ -755,7 +755,7 @@ int sub_0000000140E73680(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal9.p10 = pArg2;
     tLocal9.n3C = nArg3;
     tLocal9.n40 = nArg4;
-    tLocal9.n20 = nLocal2;
+    tLocal9.eClass = nLocal2;
     tLocal9.n5C = nLocal8;
     for (int nLocal10 = 0; nLocal10 < nLocal7; ++nLocal10)
     {
@@ -820,7 +820,7 @@ int sub_0000000140E73B50(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     sub_0000000140A81DE0(hTarget);
     D2MissileStrc tMissile;
     memset(&tMissile, 0, sizeof(D2MissileStrc));
-    tMissile.n20 = nMissileId;
+    tMissile.eClass = nMissileId;
     tMissile.p08 = hOwner;
     tMissile.p10 = hTarget;
     tMissile.n3C = nSkillId;
@@ -972,7 +972,7 @@ static int sub_0000000140E74580(D2GameStrc* ptGame, UNIT* hUnit, int nMissile, i
     tMissile.p08 = hUnit;
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
-    tMissile.n20 = nMissile;
+    tMissile.eClass = nMissile;
     tMissile.n70 = 1;
     if (!D2GAME_GetXAndYFromTargetUnit(ptGame, hUnit, &tMissile.n24, &tMissile.n28))
         return 0;

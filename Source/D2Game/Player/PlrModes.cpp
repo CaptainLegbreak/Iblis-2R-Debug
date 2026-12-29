@@ -1044,19 +1044,19 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
     unsigned char nLocal76 = 1;
     if (sub_0000000140B97050() && UnitTestFlagEx((UNIT*)pArg2, 0x1000000))
     {
-        int nLocal77 = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
+        int nGoldBody = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
         int nLocal78 = 0;
         int nLocal79 = StatsGetCurrentStat((UNIT*)pArg2, 15, 0);
         int nLocal80 = sub_00000001409FF0E0(pArg2);
-        int nLocal81 = nLocal79 + nLocal77;
+        int nLocal81 = nLocal79 + nGoldBody;
         if (nLocal81 >= nLocal80)
         {
             nLocal78 = nLocal81 - nLocal80;
-            nLocal77 -= nLocal78;
+            nGoldBody -= nLocal78;
 #line 957 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp"
-            BC_ASSERT_TEXT(nLocal77 >= 0, "nGoldBody >= 0");
+            BC_ASSERT(nGoldBody >= 0);
         }
-        sub_0000000140BC3240((UNIT*)pArg2, 15, nLocal77);
+        sub_0000000140BC3240((UNIT*)pArg2, 15, nGoldBody);
         StatsSetCurrentStat((UNIT*)pArg2, 14, nLocal78);
         nLocal76 = 0;
     }

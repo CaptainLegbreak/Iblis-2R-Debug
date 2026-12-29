@@ -141,7 +141,7 @@ struct Value_140826B70
 };
 
 extern int g_000000014998661C;   // 0x000000014998661C
-extern int g_0000000149E8E82C;   // 0x0000000149E8E82C
+extern int animationCount;   // 0x0000000149E8E82C
 extern unsigned char g_0000000149E8E830;   // 0x0000000149E8E830
 
 namespace By_23980
@@ -269,21 +269,21 @@ void sub_0000000140827520(void* pArg1)
             if (!g_0000000149E8E830)
             {
                 g_0000000149E8E830 = 1;
-                ++g_0000000149E8E82C;
+                ++animationCount;
             }
             else if (pLocal1->dwFrameCountPrecise > g_000000014998661C)
-                ++g_0000000149E8E82C;
+                ++animationCount;
             g_000000014998661C = pLocal1->dwFrameCountPrecise;
         }
         else
         {
             if (g_0000000149E8E830)
             {
-                ++g_0000000149E8E82C;
+                ++animationCount;
                 g_0000000149E8E830 = 0;
             }
             else if (pLocal1->nSeqCurrentFramePrecise < g_000000014998661C)
-                ++g_0000000149E8E82C;
+                ++animationCount;
             g_000000014998661C = pLocal1->nSeqCurrentFramePrecise;
         }
         STATLIST_SetUnitStat(pLocal1, 8, sub_0000000140916110(pLocal1), 0);
@@ -297,9 +297,9 @@ void sub_00000001408276F0(Object_1408276F0* pArg1)
     sub_0000000140824A50(&pLocal1, (void*)"(", (int*)(&pArg1->n08));
     Object_1408276F0_1* pLocal2 = (Object_1408276F0_1*)sub_0000000140824AC0(&pArg1->n00, &pLocal1);
 #line 85 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
-    BC_ASSERT_SAY((long long)g_0000000149E8E82C <= (long long)(&pLocal2->n01), (&c0 = *(char*)(&pLocal2)), "animationCount <= expectedCasts + 1", "\"Too many casts occurred: %d > %d + 1\"", return sub_0000000140824D80(&record, (void*)"Too many casts occurred: %d > %d + 1", &g_0000000149E8E82C, (&c0)););
+    BC_ASSERT_SAY((long long)animationCount <= (long long)(&pLocal2->n01), (&c0 = *(char*)(&pLocal2)), "animationCount <= expectedCasts + 1", "\"Too many casts occurred: %d > %d + 1\"", return sub_0000000140824D80(&record, (void*)"Too many casts occurred: %d > %d + 1", &animationCount, (&c0)););
 #line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
-    BC_ASSERT_SAY((long long)g_0000000149E8E82C >= (long long)pLocal2, (&c0 = *(char*)(&pLocal2)), "animationCount >= expectedCasts", "\"Too few casts occurred: %d < %d\"", return sub_0000000140824BF0(&record, (void*)"Too few casts occurred: %d < %d", &g_0000000149E8E82C, (&c0)););
+    BC_ASSERT_SAY((long long)animationCount >= (long long)pLocal2, (&c0 = *(char*)(&pLocal2)), "animationCount >= expectedCasts", "\"Too few casts occurred: %d < %d\"", return sub_0000000140824BF0(&record, (void*)"Too few casts occurred: %d < %d", &animationCount, (&c0)););
 }
 
 // 0x0000000140827810

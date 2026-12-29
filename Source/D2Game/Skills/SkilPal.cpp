@@ -744,7 +744,7 @@ int SKILLS_SrvDo073_BlessedHammer(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId,
     tMissile.nDY = nY;
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
-    tMissile.n20 = nMissile;
+    tMissile.eClass = nMissile;
     UNIT* hMissile = MISSILES_CreateMissileFromParams(ptGame, (MissileParams*)&tMissile);
     if (!hMissile)
         return 0;
@@ -884,7 +884,7 @@ int SKILLS_SrvDo080_FistOfTheHeavens(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, 
     tLocal4.n28 = UnitGetGameY(pLocal3);
     tLocal4.n3C = nArg3;
     tLocal4.n40 = nArg4;
-    tLocal4.n20 = nLocal2;
+    tLocal4.eClass = nLocal2;
     UNIT* pLocal5 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal4));
     if (!pLocal5)
         return 0;

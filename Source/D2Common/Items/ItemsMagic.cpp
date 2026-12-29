@@ -130,11 +130,11 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     D2SetItemsTxt* pLocal3 = (D2SetItemsTxt*)sub_000000014040F000(nLocal2, nLocal1);
     if (!pLocal3)
         return 0;
-    int nLocal4 = pLocal3->set;
+    int nSet = pLocal3->set;
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    BC_ASSERT_TEXT(nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
-    if (nLocal4 < 0 || (unsigned long long)(long long)nLocal4 >= (unsigned long long)((void*)pLocal5->setsTbl.size()))
+    BC_ASSERT_TEXT(nSet >= 0 && (unsigned long long)(long long)nSet < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
+    if (nSet < 0 || (unsigned long long)(long long)nSet >= (unsigned long long)((void*)pLocal5->setsTbl.size()))
         return 0;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)hUnit);
     D2StatListStrc* pLocal7 = nullptr;
@@ -148,7 +148,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
         pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, nUnitState);
         if (pLocal7)
         {
-            if (nLocal4 == STATLIST_GetStatValue(nLocal6, pLocal7, 71, 0))
+            if (nSet == STATLIST_GetStatValue(nLocal6, pLocal7, 71, 0))
                 break;
             pLocal7 = nullptr;
         }
@@ -173,7 +173,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     switch (nArg3)
     {
     case 0:
-        StatListAddStat(nLocal6, (Object_140915220*)pLocal7, 71, nLocal4, 0);
+        StatListAddStat(nLocal6, (Object_140915220*)pLocal7, 71, nSet, 0);
         sub_0000000140B1C8A0(hUnit, pArg2, nUnitState);
         break;
     case 1:

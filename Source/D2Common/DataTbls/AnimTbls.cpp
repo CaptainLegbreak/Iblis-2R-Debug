@@ -86,7 +86,7 @@ struct Object_140B53280_2
 };
 struct Object_140B53280_3
 {
-    void* p00;                          // 0x00
+    void* pbMemBlock;                          // 0x00
     long long a08[257];
     int n810;                           // 0x810
     int n814;                           // 0x814
@@ -197,9 +197,9 @@ int sub_0000000140B53100(unsigned char nArg1, void* pArg2, unsigned int* pArg3, 
 void* sub_0000000140B53280(unsigned char nArg1)
 {
     void* pLocal2 = FOG_GetAllocator();
-    Object_140B53280_3* pLocal1 = (Object_140B53280_3*)((Interface_140B53280*)pLocal2)->vf1(0x8A8, 16);
+    Object_140B53280_3* ptTbl = (Object_140B53280_3*)((Interface_140B53280*)pLocal2)->vf1(0x8A8, 16);
     Object_140B53280 tLocal3 = {};
-    *(Object_140B53280*)pLocal1 = tLocal3;
+    *(Object_140B53280*)ptTbl = tLocal3;
     Object_140B53280_2 tLocal4;
     sub_0000000140495C10((char*)(&tLocal4), "%s\\AnimData.D2", (void*)"data\\global");
     void* file = FOpenFile(&tLocal4, 1);
@@ -207,22 +207,22 @@ void* sub_0000000140B53280(unsigned char nArg1)
     BC_ASSERT(file);
     void* pLocal6 = sub_00000001419A91C0((sub_00000001419A91C0_Object*)file);
     void* pLocal7 = FOG_GetAllocator();
-    pLocal1->p00 = ((Interface_140B53280_1*)pLocal7)->vf1(pLocal6, 16);
+    ptTbl->pbMemBlock = ((Interface_140B53280_1*)pLocal7)->vf1(pLocal6, 16);
 #line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\AnimTbls.cpp"
-    BC_ASSERT_TEXT(pLocal1->p00, "ptTbl->pbMemBlock");
-    FReadFile((Object_1419A8F70_1*)file, pLocal1->p00, pLocal6, 0);
+    BC_ASSERT(ptTbl->pbMemBlock);
+    FReadFile((Object_1419A8F70_1*)file, ptTbl->pbMemBlock, pLocal6, 0);
     sub_00000001419A8F50(file);
-    Object_140B53280_4* pLocal8 = (Object_140B53280_4*)pLocal1->p00;
+    Object_140B53280_4* pLocal8 = (Object_140B53280_4*)ptTbl->pbMemBlock;
     int nLocal9 = 0;
     for (; nLocal9 < 256; ++nLocal9)
     {
-        pLocal1->a08[nLocal9] = (long long)pLocal8;
+        ptTbl->a08[nLocal9] = (long long)pLocal8;
         int nLocal10 = pLocal8->n00;
         pLocal8 = (Object_140B53280_4*)(&pLocal8->a04[nLocal10]);
     }
-    pLocal1->n810 = 0x800;
-    pLocal1->n814 = 256;
-    return pLocal1;
+    ptTbl->n810 = 0x800;
+    ptTbl->n814 = 256;
+    return ptTbl;
 }
 
 // 0x0000000140B534A0

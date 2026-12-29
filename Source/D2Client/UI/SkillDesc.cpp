@@ -1295,17 +1295,17 @@ int sub_0000000140849F70(UNIT* pArg1, unsigned char nArg2)
     if (!pLocal2)
         return 0;
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
-    Object_1407054E0* pLocal4 = (Object_1407054E0*)sub_000000014038E6C0(nLocal3, *pLocal2);
+    D2SkillDescTxt* pLocal4 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal3, *pLocal2);
     if (!pLocal4)
         return 0;
     int nLocal5 = 0;
     int nLocal6 = 0;
-    if (pLocal4->n12 < 6 && g_00000001499897D8[(unsigned long long)(unsigned int)pLocal4->n12])
+    if (pLocal4->descatt < 6 && g_00000001499897D8[(unsigned long long)(unsigned int)pLocal4->descatt])
     {
         int nLocal7 = SkillsGetLevel(pArg1, pLocal1, 1, 0);
         int nLocal8;
         int nLocal9;
-        g_00000001499897D8[(unsigned long long)(unsigned int)pLocal4->n12](*(bool*)&nLocal3, pArg1, pLocal1, pLocal2, nLocal7, &nLocal5, &nLocal8, &nLocal6, &nLocal9);
+        g_00000001499897D8[(unsigned long long)(unsigned int)pLocal4->descatt](*(bool*)&nLocal3, pArg1, pLocal1, pLocal2, nLocal7, &nLocal5, &nLocal8, &nLocal6, &nLocal9);
     }
     return nLocal5;
 }
@@ -1323,7 +1323,7 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_1403D4810* pArg3)
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)unit);
     int nLocal3 = SkillsGetLevel((UNIT*)unit, (Object_1409D5AE0*)pArg2, 1, 0);
     int nLocal4 = sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x128C);
-    Object_1407054E0* pLocal5 = (Object_1407054E0*)sub_000000014038E6C0(nLocal2, nLocal4);
+    D2SkillDescTxt* pLocal5 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal2, nLocal4);
     if (!pLocal5)
     {
         return;
@@ -1350,11 +1350,11 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_1403D4810* pArg3)
     }
     default:
     {
-        if (pLocal5->n10 <= 0 || pLocal5->n10 >= 29 || !((long long*)g_00000001499896F0)[(unsigned int)pLocal5->n10])
+        if (pLocal5->descdam <= 0 || pLocal5->descdam >= 29 || !((long long*)g_00000001499896F0)[(unsigned int)pLocal5->descdam])
         {
             nLocal7 = 0;
         }
-        if (pLocal5->n12 <= 0 || pLocal5->n12 >= 6 || !((long long*)((Fn_01499897D8*)g_00000001499897D8))[(unsigned int)pLocal5->n12])
+        if (pLocal5->descatt <= 0 || pLocal5->descatt >= 6 || !((long long*)((Fn_01499897D8*)g_00000001499897D8))[(unsigned int)pLocal5->descatt])
         {
             nLocal8 = 0;
         }
@@ -1364,13 +1364,13 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_1403D4810* pArg3)
             sub_000000014033D8E0(pLocal10, StrGetStringByKey(blz::string_view("newline")));
             void* pLocal11 = pArg3;
             sub_000000014033D8E0(pLocal11, StrGetStringByKey(blz::string_view("strchrskm")));
-            ((void (*)(unsigned char, void*, void*, void*, int, void*, void*, void*, void*))((void*)((long long*)g_00000001499896F0)[(unsigned int)pLocal5->n10]))(nLocal2, unit, pArg2, pLocal1, nLocal3, &pArg3->n28, &pArg3->n50, &pArg3->n78, &pArg3->n7C);
+            ((void (*)(unsigned char, void*, void*, void*, int, void*, void*, void*, void*))((void*)((long long*)g_00000001499896F0)[(unsigned int)pLocal5->descdam]))(nLocal2, unit, pArg2, pLocal1, nLocal3, &pArg3->n28, &pArg3->n50, &pArg3->n78, &pArg3->n7C);
         }
         if (!nLocal8)
         {
             break;
         }
-        ((void (*)(unsigned char, void*, void*, void*, int, void*, void*, void*, void*))((void*)((long long*)((Fn_01499897D8*)g_00000001499897D8))[(unsigned int)pLocal5->n12]))(nLocal2, unit, pArg2, pLocal1, nLocal3, &pArg3->nA8, &pArg3->nB0, &pArg3->nAC, &pArg3->nB4);
+        ((void (*)(unsigned char, void*, void*, void*, int, void*, void*, void*, void*))((void*)((long long*)((Fn_01499897D8*)g_00000001499897D8))[(unsigned int)pLocal5->descatt]))(nLocal2, unit, pArg2, pLocal1, nLocal3, &pArg3->nA8, &pArg3->nB0, &pArg3->nAC, &pArg3->nB4);
         if (pArg3->nA8 || pArg3->nAC)
         {
                 Object_14084A110_3 tLocal12;
@@ -1391,167 +1391,167 @@ void sub_000000014084A110(void* unit, void* pArg2, Object_1403D4810* pArg3)
 // 0x000000014084A580
 unsigned short sub_000000014084A580(unsigned char nArg1, int nArg2)
 {
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
-    return (unsigned short)(pLocal1 ? pLocal1->a08[3] : 0x1506);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nArg2);
+    return (unsigned short)(pLocal1 ? ((unsigned short*)&pLocal1->strName)[3] : 0x1506);
 }
 
 // 0x000000014084A5E0
-bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, unsigned char nArg10)
+bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2SkillsTxt* skillData, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9, unsigned char nArg10)
 {
-    if (!pArg4)
+    if (!skillData)
     {
         return false;
     }
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg5);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nArg5);
     if (!pLocal1)
     {
         return false;
     }
-    int nLocal2 = sub_0000000140AE76A0(nArg1, pArg2, pLocal1->a98[nArg8], nArg5, nArg6);
-    int nLocal3 = sub_0000000140AE76A0(nArg1, pArg2, pLocal1->aE0[nArg8], nArg5, nArg6);
-    unsigned short nLocal4 = pLocal1->a50[nArg8];
-    unsigned short nLocal5 = pLocal1->a74[nArg8];
+    int nLocal2 = sub_0000000140AE76A0(nArg1, pArg2, pLocal1->desccalca[nArg8], nArg5, nArg6);
+    int nLocal3 = sub_0000000140AE76A0(nArg1, pArg2, pLocal1->desccalcb[nArg8], nArg5, nArg6);
+    unsigned short stringIndex1 = pLocal1->desctexta[nArg8];
+    unsigned short stringIndex2 = pLocal1->desctextb[nArg8];
     Object_14084A5E0_1 tLocal6;
     unsigned char nLocal7;
     String_143E5C680(&tLocal6, pArg3, (unsigned long long)Allocator_143E5C680(&nLocal7));
-    switch ((int)pLocal1->a3E[nArg8])
+    switch ((int)pLocal1->descline[nArg8])
     {
     case 1:
-        SKILLDESC_AppendManaCost(pArg3, nLocal4, pArg4, nArg6, nLocal2, nArg7);
+        SKILLDESC_AppendManaCost(pArg3, stringIndex1, skillData, nArg6, nLocal2, nArg7);
         break;
     case 2:
 #line 3580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084F680(pArg3, nLocal4, nLocal5, nLocal2, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084F680(pArg3, stringIndex1, stringIndex2, nLocal2, 1);
         break;
     case 3:
 #line 3584 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084F680(pArg3, nLocal4, nLocal5, nLocal2, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084F680(pArg3, stringIndex1, stringIndex2, nLocal2, 0);
         break;
     case 4:
 #line 3588 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084EFC0(pArg3, nLocal4, nLocal2, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084EFC0(pArg3, stringIndex1, nLocal2, 1);
         break;
     case 5:
 #line 3592 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084EFC0(pArg3, nLocal4, nLocal2, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084EFC0(pArg3, stringIndex1, nLocal2, 0);
         break;
     case 6:
 #line 3596 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084F2B0(pArg3, nLocal4, nLocal2, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084F2B0(pArg3, stringIndex1, nLocal2, 1);
         break;
     case 7:
 #line 3600 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084F2B0(pArg3, nLocal4, nLocal2, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084F2B0(pArg3, stringIndex1, nLocal2, 0);
         break;
     case 8:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        SKILLDESC_AddToHit((UNIT*)pArg2, pArg3, nArg5, pArg4, nArg6);
+        SKILLDESC_AddToHit((UNIT*)pArg2, pArg3, nArg5, skillData, nArg6);
         break;
     case 9:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        SKILLDESC_AddPhysDamage(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6, nLocal2, nLocal3);
+        SKILLDESC_AddPhysDamage(nArg1, pArg2, pArg3, nArg5, skillData, nArg6, nLocal2, nLocal3);
         break;
     case 10:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        SKILLDESC_AddSkillElemDamage(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6, 0);
+        SKILLDESC_AddSkillElemDamage(nArg1, pArg2, pArg3, nArg5, skillData, nArg6, 0);
         break;
     case 11:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        sub_00000001408503A0(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
+        sub_00000001408503A0(nArg1, pArg2, pArg3, nArg5, skillData, nArg6);
         break;
     case 12:
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
 #line 3652 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084E960(pArg3, nLocal4, nLocal2, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084E960(pArg3, stringIndex1, nLocal2, 0);
         break;
     case 13:
     {
 #line 3656 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(pArg4->wSummon >= 0, "skillData->wSummon >= 0");
+        BC_ASSERT(skillData->wSummon >= 0);
 #line 3657 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        SKILLDESC_AddSummonLife(nArg1, pArg3, nLocal4, pArg4->wSummon, nLocal2, nLocal3);
+        SKILLDESC_AddSummonLife(nArg1, pArg3, stringIndex1, skillData->wSummon, nLocal2, nLocal3);
         break;
     }
     case 14:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        sub_0000000140858760(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
+        sub_0000000140858760(nArg1, pArg2, pArg3, nArg5, skillData, nArg6);
         break;
     case 15:
 #line 3676 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("colon")));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("space")));
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
         break;
     case 16:
         SKILLDESC_AppendFrameRange(pArg3, 0x10B0, nLocal2, nLocal3);
         break;
     case 17:
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
 #line 3691 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084F760(pArg3, nLocal4, 0x10BE, nLocal2, nLocal3, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084F760(pArg3, stringIndex1, 0x10BE, nLocal2, nLocal3, 0);
         break;
     case 18:
 #line 3695 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
         Object_14084A5E0_3 tLocal9;
-        sub_000000014040D2A0(&tLocal9, StrGetStringById(nLocal4));
+        sub_000000014040D2A0(&tLocal9, StrGetStringById(stringIndex1));
         if (nLocal2 > 0)
         {
             sub_0000000140406C30((char*)(&tLocal9), nLocal2);
@@ -1562,32 +1562,32 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014040D240(pArg3, &tLocal9);
         break;
     case 19:
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
 #line 3714 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084FC30(pArg3, nLocal4, nLocal2);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084FC30(pArg3, stringIndex1, nLocal2);
         break;
     case 20:
 #line 3718 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084FB30(pArg3, nLocal4, 0x10B3, nLocal5, nLocal2, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084FB30(pArg3, stringIndex1, 0x10B3, stringIndex2, nLocal2, 1);
         break;
     case 21:
 #line 3722 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084FB30(pArg3, nLocal4, 0x10B3, nLocal5, nLocal2, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084FB30(pArg3, stringIndex1, 0x10B3, stringIndex2, nLocal2, 0);
         break;
     case 22:
 #line 3726 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT((short)pLocal1->a38[0] >= 0, "skillDesc->wDescMissile[0] >= 0");
-        SKILLDESC_AddMissileElemRate(nArg1, (UNIT*)pArg2, pArg3, nArg5, pArg4, (short)pLocal1->a38[0], nArg6);
+        BC_ASSERT_TEXT((short)pLocal1->descmissile[0] >= 0, "skillDesc->wDescMissile[0] >= 0");
+        SKILLDESC_AddMissileElemRate(nArg1, (UNIT*)pArg2, pArg3, nArg5, skillData, (short)pLocal1->descmissile[0], nArg6);
         break;
     case 23:
     {
-        int nLocal10 = (short)pLocal1->a38[0];
+        int nLocal10 = (short)pLocal1->descmissile[0];
         D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal10));
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
@@ -1597,27 +1597,27 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         }
         int nLocal13 = sub_0000000140AE7410(nArg1, 0, pArg2, (*(unsigned int*)&missileStats->Range), nLocal10, nArg6);
 #line 3739 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084E960(pArg3, nLocal4, nLocal13, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084E960(pArg3, stringIndex1, nLocal13, 0);
         break;
     }
     case 24:
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
 #line 3748 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        SKILLDESC_AddSkillElemDamage(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6, nLocal4);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        SKILLDESC_AddSkillElemDamage(nArg1, pArg2, pArg3, nArg5, skillData, nArg6, stringIndex1);
         break;
     case 25:
 #line 3752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
         Object_14084A5E0_5 tLocal14;
-        sub_000000014040D2A0(&tLocal14, StrGetStringById(nLocal4));
-        if (nLocal5 != 0x1506)
+        sub_000000014040D2A0(&tLocal14, StrGetStringById(stringIndex1));
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D210(&tLocal14, StrGetStringById(nLocal5));
+            sub_000000014040D210(&tLocal14, StrGetStringById(stringIndex2));
         }
         if (nLocal2 > 0)
         {
@@ -1629,30 +1629,30 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014040D240(pArg3, &tLocal14);
         break;
     case 26:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        SKILLDESC_AddSkillElemRateByType(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
+        SKILLDESC_AddSkillElemRateByType(nArg1, pArg2, pArg3, nArg5, skillData, nArg6);
         break;
     case 27:
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
-        SKILLDESC_AddSkillElemRate(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
+        SKILLDESC_AddSkillElemRate(nArg1, pArg2, pArg3, nArg5, skillData, nArg6);
         break;
     case 28:
     {
-        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
+        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->descmissile[0]));
 #line 3795 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
@@ -1664,7 +1664,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     }
     case 29:
     {
-        int nLocal17 = (short)pLocal1->a38[0];
+        int nLocal17 = (short)pLocal1->descmissile[0];
         D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, nLocal17));
 #line 3807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
@@ -1672,9 +1672,9 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             return false;
         }
-        if (nLocal4 != 0x1506)
+        if (stringIndex1 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         }
         int nLocal20 = (sub_0000000140AE7410(nArg1, 0, pArg2, (*(unsigned int*)&missileStats->Range), nLocal17, nArg6 - 1) << 1) / 3;
         sub_000000014084F2B0(pArg3, 0x10B6, nLocal20, 0);
@@ -1682,7 +1682,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     }
     case 30:
     {
-        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->a38[0]));
+        D2MissilesTxt* missileStats = (D2MissilesTxt*)((D2MissilesTxt*)DataTables_GetMissileTxt(nArg1, (short)pLocal1->descmissile[0]));
 #line 3823 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
         BC_ASSERT(missileStats);
         if (!missileStats)
@@ -1697,54 +1697,54 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         }
         int nLocal26 = sub_0000000140AE7410(nArg1, 0, pArg2, (*(unsigned int*)&missileStats->Range), nLocal23, nArg6);
 #line 3835 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084E960(pArg3, nLocal4, nLocal26, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084E960(pArg3, stringIndex1, nLocal26, 0);
         break;
     }
     case 31:
     {
         int nLocal27 = sub_000000014084D780(nArg1, nLocal2);
 #line 3842 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        sub_000000014084F450(pArg3, nLocal4, nLocal5, nLocal27, nLocal3);
+        sub_000000014084F450(pArg3, stringIndex1, stringIndex2, nLocal27, nLocal3);
         break;
         break;
     }
     case 32:
 #line 3853 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014084F680(pArg3, nLocal5, 0x10B3, nLocal2, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
+        sub_000000014084F680(pArg3, stringIndex2, 0x10B3, nLocal2, 1);
         break;
     case 33:
 #line 3860 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
         if (nArg6 > 1)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
             sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
         }
         break;
     case 34:
     {
 #line 3870 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        sub_0000000140859B80(pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nLocal4, nArg6);
+        sub_0000000140859B80(pArg2, pArg3, nArg5, (D2SkillsTxt*)skillData, stringIndex1, nArg6);
         break;
     }
     case 35:
 #line 3879 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("colon")));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("space")));
         Object_14084A5E0_9 tLocal30;
@@ -1755,37 +1755,37 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 36:
     {
 #line 3892 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        sub_000000014084F450(pArg3, nLocal4, nLocal5, nLocal2, nLocal3);
+        sub_000000014084F450(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3);
         break;
     }
     case 37:
 #line 3900 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084FF70(pArg3, nLocal4, nLocal2);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084FF70(pArg3, stringIndex1, nLocal2);
         break;
     case 38:
 #line 3904 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084F760(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084F760(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 0);
         break;
     case 39:
-        ((void(*)(void*, void*, int, D2SkillsTxt*, int, int))SKILLDESC_AddSummonDamage)(pArg2, pArg3, nArg5, (D2SkillsTxt*)pArg4, nArg6, nArg7);
+        ((void(*)(void*, void*, int, D2SkillsTxt*, int, int))SKILLDESC_AddSummonDamage)(pArg2, pArg3, nArg5, (D2SkillsTxt*)skillData, nArg6, nArg7);
         break;
     case 40:
     {
 #line 3912 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        void* pLocal33 = StrGetStringById(nLocal5);
-        void* pLocal34 = StrGetStringById(nLocal4);
+        void* pLocal33 = StrGetStringById(stringIndex2);
+        void* pLocal34 = StrGetStringById(stringIndex1);
             Object_14084A5E0_10 tLocal35;
         sub_00000001404C72F0(*(char(*)[0x400])&tLocal35, (char const*)pLocal34, pLocal33);
         if (nLocal2 > 0)
@@ -1801,26 +1801,26 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 41:
     {
 #line 3930 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(pArg4->wSummon >= 0, "skillData->wSummon >= 0");
+        BC_ASSERT(skillData->wSummon >= 0);
 #line 3931 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        sub_00000001408597A0((UNIT*)pArg2, pArg3, nArg5, pArg4, nLocal4, pArg4->wSummon, nLocal2, nLocal3);
+        sub_00000001408597A0((UNIT*)pArg2, pArg3, nArg5, skillData, stringIndex1, skillData->wSummon, nLocal2, nLocal3);
         break;
     }
     case 42:
 #line 3939 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140858B10(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 1, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_0000000140858B10(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 1, 0);
         break;
     case 43:
-        SKILLDESC_AppendScaledRange(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 10);
+        SKILLDESC_AppendScaledRange(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 10);
         break;
     case 44:
-        SKILLDESC_AppendScaledRange(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 100);
+        SKILLDESC_AppendScaledRange(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 100);
         break;
     case 45:
         SKILLDESC_AddNextLevelParam(nArg1, pArg3, nArg5, nArg6);
@@ -1832,13 +1832,13 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             return false;
         }
 #line 3958 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
-        void* pLocal39 = StrGetStringById(nLocal5);
-        void* pLocal40 = StrGetStringById(nLocal4);
+        void* pLocal39 = StrGetStringById(stringIndex2);
+        void* pLocal40 = StrGetStringById(stringIndex1);
             Object_14084A5E0_11 tLocal41;
         sub_00000001404C72F0(*(char(*)[0x400])&tLocal41, (char const*)pLocal40, pLocal39);
         if (nLocal2 > 0)
@@ -1853,31 +1853,31 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     }
     case 47:
 #line 3976 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084F9E0(pArg3, nLocal4, nLocal2, nLocal3, 0, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084F9E0(pArg3, stringIndex1, nLocal2, nLocal3, 0, 0);
         break;
     case 48:
-        SKILLDESC_AddAttackInfo(nArg1, pArg2, pArg3, nArg5, pArg4, nArg6);
+        SKILLDESC_AddAttackInfo(nArg1, pArg2, pArg3, nArg5, skillData, nArg6);
         break;
     case 49:
     {
         int nLocal42 = SKILLS_GetMinPhysDamage(nArg1, pArg2, nArg5, nArg6, 1) >> 8;
         int nLocal43 = SKILLS_GetMaxPhysDamage(nArg1, pArg2, nArg5, nArg6, 1) >> 8;
 #line 3986 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084F9E0(pArg3, nLocal4, nLocal42, nLocal43, 1, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084F9E0(pArg3, stringIndex1, nLocal42, nLocal43, 1, 1);
         break;
     }
     case 50:
 #line 3991 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        SKILLDESC_AddMissileElemDamage(nArg1, (UNIT*)pArg2, pArg3, nArg5, pArg4, (short)pLocal1->a38[0], nArg6, nLocal4);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        SKILLDESC_AddMissileElemDamage(nArg1, (UNIT*)pArg2, pArg3, nArg5, skillData, (short)pLocal1->descmissile[0], nArg6, stringIndex1);
         break;
     case 51:
-        sub_000000014084EEF0(pArg3, nLocal4, nLocal2);
+        sub_000000014084EEF0(pArg3, stringIndex1, nLocal2);
         break;
     case 52:
-        sub_000000014084F760(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 1);
+        sub_000000014084F760(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 1);
         break;
     case 53:
     case 54:
@@ -1885,28 +1885,28 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 56:
     {
 #line 4005 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140859FB0(pArg3, pArg2, nArg5, nLocal4);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_0000000140859FB0(pArg3, pArg2, nArg5, stringIndex1);
         return false;
     }
     case 57:
 #line 4009 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014084EAD0(pArg3, nLocal4, nLocal2);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014084EAD0(pArg3, stringIndex1, nLocal2);
         break;
     case 58:
 #line 4013 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084F8B0(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084F8B0(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 1);
         break;
     case 59:
-        if (nLocal5 != 0x1506)
+        if (stringIndex2 != 0x1506)
         {
-            sub_000000014040D240(pArg3, StrGetStringById(nLocal5));
+            sub_000000014040D240(pArg3, StrGetStringById(stringIndex2));
         }
 #line 4021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        SKILLDESC_AddElemRange(pArg3, nLocal2, nLocal3, pArg4->EType, nLocal4);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        SKILLDESC_AddElemRange(pArg3, nLocal2, nLocal3, skillData->EType, stringIndex1);
         break;
     case 60:
     {
@@ -1914,7 +1914,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             nLocal3 = 10;
         }
-        SKILLDESC_AppendScaledValue(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 1);
+        SKILLDESC_AppendScaledValue(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 1);
         break;
     }
     case 61:
@@ -1923,60 +1923,60 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         {
             nLocal3 = 10;
         }
-        SKILLDESC_AppendScaledValue(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 0);
+        SKILLDESC_AppendScaledValue(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 0);
         break;
     }
     case 62:
 #line 4039 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014084F8B0(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014084F8B0(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 0);
         break;
     case 63:
 #line 4043 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140858920(pArg3, nLocal4, nLocal5, nLocal2, 1, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_0000000140858920(pArg3, stringIndex1, stringIndex2, nLocal2, 1, 1);
         break;
     case 64:
 #line 4047 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140858D10(pArg3, nLocal4, nLocal5, nLocal2, nLocal3, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_0000000140858D10(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3, 1);
         break;
     case 65:
 #line 4051 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_0000000140858F10(pArg3, nLocal4, nLocal5);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_0000000140858F10(pArg3, stringIndex1, stringIndex2);
         break;
     case 66:
-        sub_0000000140859410(pArg3, nLocal4, nLocal2);
+        sub_0000000140859410(pArg3, stringIndex1, nLocal2);
         break;
     case 67:
-        sub_0000000140858920(pArg3, nLocal4, nLocal5, nLocal2, 1, 0);
+        sub_0000000140858920(pArg3, stringIndex1, stringIndex2, nLocal2, 1, 0);
         break;
     case 68:
-        sub_000000014084F370(pArg3, nLocal4, nLocal5, nLocal2, 0);
+        sub_000000014084F370(pArg3, stringIndex1, stringIndex2, nLocal2, 0);
         break;
     case 69:
 #line 4064 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_0000000140859030(pArg3, nLocal4, nLocal5, nLocal2, 0, 0);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_0000000140859030(pArg3, stringIndex1, stringIndex2, nLocal2, 0, 0);
         break;
     case 70:
 #line 4069 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
-        sub_000000014084EFC0(pArg3, nLocal5, nLocal2, 1);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
+        sub_000000014084EFC0(pArg3, stringIndex2, nLocal2, 1);
         break;
     case 71:
     {
 #line 4076 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        if (nLocal4 == 0x1506 || nLocal5 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        if (stringIndex1 == 0x1506 || stringIndex2 == 0x1506)
         {
             return false;
         }
             Object_14084A5E0_12 tLocal46;
-        sub_000000014085F530(*(char(*)[0xC8])&tLocal46, (char const*)StrGetStringById(nLocal5), nLocal2);
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+        sub_000000014085F530(*(char(*)[0xC8])&tLocal46, (char const*)StrGetStringById(stringIndex2), nLocal2);
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("colon")));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("space")));
         sub_000000014040D240(pArg3, &tLocal46);
@@ -1986,7 +1986,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 72:
     {
 #line 4094 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
         if (!nLocal2 || nLocal3 <= 0)
         {
             return false;
@@ -1998,14 +1998,14 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014084E5C0(&tLocal48, nLocal3, 0);
         sub_000000014040D240(pArg3, &tLocal48);
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("space")));
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
         break;
     }
     case 73:
     {
 #line 4113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
         if (!nLocal2 || nLocal3 <= 0)
         {
             return false;
@@ -2017,15 +2017,15 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
         sub_000000014084E5C0(&tLocal50, nLocal3, 0);
         sub_000000014040D240(pArg3, &tLocal50);
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("space")));
-        sub_000000014040D240(pArg3, StrGetStringById(nLocal4));
+        sub_000000014040D240(pArg3, StrGetStringById(stringIndex1));
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
         break;
     }
     case 74:
     {
 #line 4132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
@@ -2034,7 +2034,7 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
             return false;
         }
             Object_14084A5E0_15 tLocal53;
-        sub_000000014085F530(*(char(*)[0xC8])&tLocal53, (char const*)StrGetStringById(nLocal4), nLocal2);
+        sub_000000014085F530(*(char(*)[0xC8])&tLocal53, (char const*)StrGetStringById(stringIndex1), nLocal2);
         sub_000000014040D240(pArg3, &tLocal53);
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
         break;
@@ -2042,13 +2042,13 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 75:
     {
 #line 4151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        if (nLocal4 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        if (stringIndex1 == 0x1506)
         {
             return false;
         }
             Object_14084A5E0_16 tLocal55;
-        sub_000000014085F4E0(&tLocal55, StrGetStringById(nLocal4), nLocal2, nLocal3);
+        sub_000000014085F4E0(&tLocal55, StrGetStringById(stringIndex1), nLocal2, nLocal3);
         sub_000000014040D240(pArg3, &tLocal55);
         sub_000000014040D240(pArg3, StrGetStringByKey(blz::string_view("newline")));
         break;
@@ -2056,13 +2056,13 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 76:
     {
 #line 4165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        if (nLocal4 == 0x1506 || nLocal5 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        if (stringIndex1 == 0x1506 || stringIndex2 == 0x1506)
         {
             return false;
         }
-        void* pLocal57 = StrGetStringById(nLocal5);
-        void* pLocal58 = StrGetStringById(nLocal4);
+        void* pLocal57 = StrGetStringById(stringIndex2);
+        void* pLocal58 = StrGetStringById(stringIndex1);
             Object_14084A5E0_17 tLocal59;
         sub_000000014085F430(&tLocal59, pLocal58, pLocal57, nLocal2);
         sub_000000014040D240(pArg3, &tLocal59);
@@ -2072,13 +2072,13 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     case 77:
     {
 #line 4179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        if (nLocal4 == 0x1506 || nLocal5 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        if (stringIndex1 == 0x1506 || stringIndex2 == 0x1506)
         {
             return false;
         }
-        void* pLocal61 = StrGetStringById(nLocal5);
-        void* pLocal62 = StrGetStringById(nLocal4);
+        void* pLocal61 = StrGetStringById(stringIndex2);
+        void* pLocal62 = StrGetStringById(stringIndex1);
             Object_140859220_2 tLocal63;
         sub_000000014085F480(&tLocal63, pLocal62, pLocal61, nLocal2, nLocal3);
         sub_000000014040D240(pArg3, &tLocal63);
@@ -2087,18 +2087,18 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     }
     case 78:
 #line 4193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506, "stringIndex1 != strdummy");
-        sub_000000014085A630(pArg3, pArg2, pArg4, nLocal4, nLocal5, nArg10);
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506, "stringIndex1 != strdummy");
+        sub_000000014085A630(pArg3, pArg2, skillData, stringIndex1, stringIndex2, nArg10);
         break;
     case 79:
     {
 #line 4198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"
-        BC_ASSERT_TEXT(nLocal4 != 0x1506 && nLocal5 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
-        if (nLocal4 == 0x1506 || nLocal5 == 0x1506)
+        BC_ASSERT_TEXT(stringIndex1 != 0x1506 && stringIndex2 != 0x1506, "stringIndex1 != strdummy && stringIndex2 != strdummy");
+        if (stringIndex1 == 0x1506 || stringIndex2 == 0x1506)
         {
             return false;
         }
-        sub_0000000140859220(pArg3, nLocal4, nLocal5, nLocal2, nLocal3);
+        sub_0000000140859220(pArg3, stringIndex1, stringIndex2, nLocal2, nLocal3);
         break;
     }
     default:
@@ -2116,18 +2116,18 @@ bool sub_000000014084A5E0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
 // 0x000000014084D660
 static int sub_000000014084D660(unsigned char nArg1, int nArg2)
 {
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
-    return (unsigned short)(pLocal1 ? pLocal1->a08[0] : 0x1506);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nArg2);
+    return (unsigned short)(pLocal1 ? ((unsigned short*)&pLocal1->strName)[0] : 0x1506);
 }
 
 // 0x000000014084D6C0
 static int sub_000000014084D6C0(unsigned char nArg1, int nArg2)
 {
-    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
+    D2SkillDescTxt* pLocal2 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nArg2);
     int nLocal1;
     if (pLocal2)
     {
-        nLocal1 = pLocal2->a08[1];
+        nLocal1 = ((unsigned short*)&pLocal2->strName)[1];
     }
     else
     {
@@ -2139,11 +2139,11 @@ static int sub_000000014084D6C0(unsigned char nArg1, int nArg2)
 // 0x000000014084D720
 static int sub_000000014084D720(unsigned char nArg1, int nArg2)
 {
-    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nArg2);
+    D2SkillDescTxt* pLocal2 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nArg2);
     int nLocal1;
     if (pLocal2)
     {
-        nLocal1 = pLocal2->a08[2];
+        nLocal1 = ((unsigned short*)&pLocal2->strName)[2];
     }
     else
     {
@@ -2311,7 +2311,7 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
         int nLocal11 = STATLIST_GetStatValue(nLocal1, pLocal7, ((short*)&pLocal9->wAuraStat)[0], 0);
         if (nLocal11 <= 0)
             continue;
-        Object_1407054E0* pLocal12 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, nLocal8);
+        D2SkillDescTxt* pLocal12 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal1, nLocal8);
         if (!pLocal12)
         {
             int nLocal13 = SKILLS_GetMinElemDamage(nLocal1, pArg1, nLocal8, nLocal10, 1) >> 8;
@@ -2323,14 +2323,14 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
             continue;
         }
         nLocal11 = ((nLocal11 > 1 ? nLocal11 : 1) < 3 ? nLocal11 > 1 ? nLocal11 : 1 : 3) - 1;
-        int nLocal17 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(pLocal12->a20[nLocal11]), nLocal8, nLocal10);
+        int nLocal17 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(((int*)&pLocal12->p1dmmin)[nLocal11]), nLocal8, nLocal10);
         int nLocal18 = *pArg2;
         *pArg2 = nLocal18 + nLocal17;
-        int nLocal19 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(pLocal12->a2C[nLocal11]), nLocal8, nLocal10);
+        int nLocal19 = sub_0000000140AE76A0(nLocal1, pArg1, (unsigned int)(((int*)&pLocal12->p1dmmax)[nLocal11]), nLocal8, nLocal10);
         int nLocal20 = *pArg3;
         *pArg3 = nLocal20 + nLocal19;
-        if (pLocal12->a1C[nLocal11] > 0 && pLocal12->a1C[nLocal11] < 13)
-            *pArg4 = SKILLDESC_GetETypeColor(pLocal12->a1C[nLocal11]);
+        if (((unsigned char*)&pLocal12->p1dmelem)[nLocal11] > 0 && ((unsigned char*)&pLocal12->p1dmelem)[nLocal11] < 13)
+            *pArg4 = SKILLDESC_GetETypeColor(((unsigned char*)&pLocal12->p1dmelem)[nLocal11]);
     }
 }
 
@@ -3557,17 +3557,17 @@ static void sub_0000000140852C30(unsigned char nArg1, void* pArg2, void* pArg3, 
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->skill);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, pArg4->skill);
     if (!pLocal1)
         return;
     int nLocal2 = 0;
     int nLocal3 = 0;
     *pArg8 = 0;
     int nLocal4 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6CC);
-    int nLocal5 = pLocal1->a14[0];
+    int nLocal5 = pLocal1->ddamCalc[0];
     int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal5, nLocal4, nArg5);
     int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6CD);
-    int nLocal8 = pLocal1->a14[1];
+    int nLocal8 = pLocal1->ddamCalc[1];
     int nLocal9 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal2, &nLocal3, pArg8, nLocal6, nLocal9, pArg3, 128, nullptr);
     if (pArg4->SrcDam != 128)
@@ -3599,7 +3599,7 @@ void sub_0000000140853010(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->skill);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, pArg4->skill);
     if (!pLocal1)
     {
         return;
@@ -3607,10 +3607,10 @@ void sub_0000000140853010(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     if (sub_00000001409FF520(pArg2))
     {
         int nLocal2 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6EF);
-        unsigned int nLocal3 = pLocal1->a14[0];
+        unsigned int nLocal3 = pLocal1->ddamCalc[0];
         int nLocal4 = sub_0000000140AE76A0(nArg1, pArg2, nLocal3, nLocal2, nArg5);
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x6F0);
-        unsigned int nLocal6 = pLocal1->a14[1];
+        unsigned int nLocal6 = pLocal1->ddamCalc[1];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, nLocal6, nLocal5, nArg5);
         sub_0000000140852560(nArg1, pArg2, pArg3, pArg4, nArg5, (void*)SKILLDESC_WeaponDamageCallback, nLocal4, nLocal7, (LootFilterString*)pArg6, (LootFilterString*)pArg7, (int*)pArg8, (int*)pArg9, 1);
         return;
@@ -3625,7 +3625,7 @@ void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     {
         return;
     }
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->skill);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, pArg4->skill);
     if (!pLocal1)
     {
         return;
@@ -3633,10 +3633,10 @@ void sub_0000000140853260(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     if (sub_00000001409FF520(pArg2))
     {
         int nLocal2 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x709);
-        unsigned int nLocal3 = pLocal1->a14[0];
+        unsigned int nLocal3 = pLocal1->ddamCalc[0];
         int nLocal4 = sub_0000000140AE76A0(nArg1, pArg2, nLocal3, nLocal2, nArg5);
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x70A);
-        unsigned int nLocal6 = pLocal1->a14[1];
+        unsigned int nLocal6 = pLocal1->ddamCalc[1];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, nLocal6, nLocal5, nArg5);
         sub_0000000140852560(nArg1, pArg2, pArg3, pArg4, nArg5, (void*)SKILLDESC_WeaponDamageCallback, nLocal4, nLocal7, (LootFilterString*)pArg6, (LootFilterString*)pArg7, (int*)pArg8, (int*)pArg9, 0);
         return;
@@ -3649,16 +3649,16 @@ void sub_00000001408534B0(unsigned char nArg1, void* pArg2, void* pArg3, short* 
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, *pArg4);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, *pArg4);
     if (!pLocal1)
         return;
     if (sub_00000001409FF520(pArg2))
     {
         int nLocal2 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x723);
-        int nLocal3 = pLocal1->a14[0];
+        int nLocal3 = pLocal1->ddamCalc[0];
         int nLocal4 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal3, nLocal2, nArg5);
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x724);
-        int nLocal6 = pLocal1->a14[1];
+        int nLocal6 = pLocal1->ddamCalc[1];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal6, nLocal5, nArg5);
         sub_0000000140852560(nArg1, pArg2, pArg3, (D2SkillsTxt*)pArg4, nArg5, (void*)SKILLDESC_WeaponDamageCallback, nLocal4, nLocal7, pArg6, (LootFilterString*)pArg7, pArg8, (int*)pArg9, 1);
         return;
@@ -3667,10 +3667,10 @@ void sub_00000001408534B0(unsigned char nArg1, void* pArg2, void* pArg3, short* 
     int nLocal9 = 0;
     *pArg8 = 0;
     int nLocal10 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x72D);
-    int nLocal11 = pLocal1->a14[0];
+    int nLocal11 = pLocal1->ddamCalc[0];
     int nLocal12 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal11, nLocal10, nArg5);
     int nLocal13 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x72E);
-    int nLocal14 = pLocal1->a14[1];
+    int nLocal14 = pLocal1->ddamCalc[1];
     int nLocal15 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal14, nLocal13, nArg5);
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal8, &nLocal9, pArg8, nLocal12, nLocal15, pArg3, 0, nullptr);
     Object_1408534B0_1 tLocal16;
@@ -3963,14 +3963,14 @@ void sub_0000000140854CE0(unsigned char nArg1, void* pArg2, void* pArg3, short* 
     int nLocal1 = 0;
     int nLocal2 = 0;
     SKILLDESC_DrawWeaponPhysElemDamage(nArg1, (Object_1408548D0*)pArg4, (int**)(&pArg8), pArg2, (int*)(&nLocal1), (int*)(&nLocal2), pArg3, nArg5);
-    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, *pArg4);
+    D2SkillDescTxt* pLocal3 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, *pArg4);
     if (pLocal3)
     {
         int nLocal4 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x89A);
-        int nLocal5 = pLocal3->a14[0];
+        int nLocal5 = pLocal3->ddamCalc[0];
         float fLocal6 = (float)sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal5, nLocal4, nArg5);
         int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x89B);
-        int nLocal8 = pLocal3->a14[1];
+        int nLocal8 = pLocal3->ddamCalc[1];
         float fLocal9 = (float)sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
         nLocal1 = (int)((float)nLocal1 * ((1e+02f + fLocal6) / 1e+02f));
         nLocal2 = (int)((float)nLocal2 * ((1e+02f + fLocal9) / 1e+02f));
@@ -4061,7 +4061,7 @@ void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     {
         return;
     }
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
     {
         return;
@@ -4070,10 +4070,10 @@ void sub_00000001408554A0(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     int nLocal3 = 0;
     pArg8->n00 = 0;
     int nLocal4 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x902);
-    unsigned int nLocal5 = pLocal1->a14[0];
+    unsigned int nLocal5 = pLocal1->ddamCalc[0];
     int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, nLocal5, nLocal4, nArg5);
     int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x903);
-    unsigned int nLocal8 = pLocal1->a14[1];
+    unsigned int nLocal8 = pLocal1->ddamCalc[1];
     int nLocal9 = sub_0000000140AE76A0(nArg1, pArg2, nLocal8, nLocal7, nArg5);
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal2, &nLocal3, pArg8, nLocal6, nLocal9, pArg3, 0, 0);
     int nLocal10 = 0;
@@ -4116,19 +4116,19 @@ void SKILLDESC_DrawElemDamage(unsigned char nArg1, void* pArg2, void* pArg3, Obj
     int nLocal1 = 12;
     if (!pArg3 || !pArg4)
         return;
-    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    D2SkillDescTxt* pLocal2 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (pLocal2)
     {
         int nLocal3 = SKILLS_GetMinElemDamage(nArg1, pArg2, pArg4->n00, nArg5, 1);
         int nLocal4 = SKILLS_GetMaxElemDamage(nArg1, pArg2, pArg4->n00, nArg5, 1);
         *pArg8 = SKILLDESC_GetETypeColor(pArg4->n284);
         int nLocal5 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x93B);
-        int nLocal6 = pLocal2->a14[0];
+        int nLocal6 = pLocal2->ddamCalc[0];
         int nLocal7 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal6, nLocal5, nArg5);
         if (nLocal7 == 0)
             nLocal7 = 1;
         int nLocal8 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0x940);
-        int nLocal9 = pLocal2->a14[1];
+        int nLocal9 = pLocal2->ddamCalc[1];
         int nLocal10 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal9, nLocal8, nArg5);
         if (nLocal10 == 0)
             nLocal10 = 1;
@@ -4463,14 +4463,14 @@ void sub_0000000140857340(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     if (!pArg3 || !pArg4)
         return;
     int nLocal1 = pArg4->skill;
-    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nLocal1);
+    D2SkillDescTxt* pLocal2 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nLocal1);
     if (pLocal2)
     {
         int nLocal3 = 0;
         int nLocal4 = 0;
         *pArg8 = 0;
-        int nLocal5 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->a14[0]), nLocal1, nArg5);
-        int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->a14[1]), nLocal1, nArg5);
+        int nLocal5 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->ddamCalc[0]), nLocal1, nArg5);
+        int nLocal6 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)(pLocal2->ddamCalc[1]), nLocal1, nArg5);
         SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal3, &nLocal4, pArg8, nLocal5, nLocal6, pArg3, 128, nullptr);
         int nLocal7 = 0;
         int nLocal8 = 0;
@@ -4520,7 +4520,7 @@ void sub_00000001408576D0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     if (!pArg3 || !pArg4)
         return;
     int nLocal1 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xAF4);
-    Object_1407054E0* pLocal2 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, nLocal1);
+    D2SkillDescTxt* pLocal2 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, nLocal1);
     if (!pLocal2)
         return;
     int nLocal3 = 0;
@@ -4530,19 +4530,19 @@ void sub_00000001408576D0(unsigned char nArg1, void* pArg2, void* pArg3, D2Skill
     int nLocal5 = 0;
     int nLocal6 = 0;
     *pArg9 = 0;
-    if (((short*)pLocal2->a38)[0] >= 0)
+    if (((short*)pLocal2->descmissile)[0] >= 0)
     {
         int nLocal7 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB06);
-        int nLocal8 = pLocal2->a14[0];
+        int nLocal8 = pLocal2->ddamCalc[0];
         int nLocal9 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal8, nLocal7, nArg5);
         if (nLocal9 == 0)
             nLocal9 = 1;
         int nLocal10 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB0B);
-        int nLocal11 = pLocal2->a14[1];
+        int nLocal11 = pLocal2->ddamCalc[1];
         int nLocal12 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal11, nLocal10, nArg5);
         if (nLocal12 == 0)
             nLocal12 = 1;
-        sub_000000014084E3B0(nArg1, pArg2, ((short*)pLocal2->a38)[0], nArg5, nLocal9, nLocal12, (int*)(&nLocal5), (int*)(&nLocal6), pArg9);
+        sub_000000014084E3B0(nArg1, pArg2, ((short*)pLocal2->descmissile)[0], nArg5, nLocal9, nLocal12, (int*)(&nLocal5), (int*)(&nLocal6), pArg9);
     }
     if (nLocal3 == 0 && nLocal4 == 0)
     {
@@ -4572,7 +4572,7 @@ void sub_0000000140857A50(unsigned char nArg1, void* pArg2, void* pArg3, Object_
 {
     if (!pArg3 || !pArg4)
         return;
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg1, pArg4->n00);
+    D2SkillDescTxt* pLocal1 = (D2SkillDescTxt*)sub_000000014038E6C0(nArg1, pArg4->n00);
     if (!pLocal1)
         return;
     int nLocal2 = SKILLS_GetMinPhysDamage(nArg1, pArg2, sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB3C), nArg5, 0) >> 8;
@@ -4586,7 +4586,7 @@ void sub_0000000140857A50(unsigned char nArg1, void* pArg2, void* pArg3, Object_
     *pArg8 = 0;
     SKILLDESC_WeaponDamageCallback(nArg1, pArg2, &nLocal2, &nLocal3, pArg8, 0, 0, pArg3, pArg4->n24D, nullptr);
     int nLocal8 = sub_00000001409D54B0(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB45);
-    int nLocal9 = pLocal1->a14[0];
+    int nLocal9 = pLocal1->ddamCalc[0];
     int nLocal10 = sub_0000000140AE76A0(nArg1, pArg2, (unsigned int)nLocal9, nLocal8, nArg5);
     nLocal2 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal2, nLocal10, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB46);
     nLocal3 = (int)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal3, nLocal10, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xB47);

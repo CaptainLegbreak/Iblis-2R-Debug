@@ -1420,7 +1420,7 @@ struct Object_140DD62D0
 struct Object_140DD64F0
 {
     char _unk0x00[0x40];
-    unsigned char n40;                  // 0x40
+    unsigned char m_init;                  // 0x40
 };
 struct Object_140DD6800
 {
@@ -2472,7 +2472,7 @@ int sub_0000000140DC9D30(D2GameStrc* pArg1, void* pArg2, Object_140DC9D30* pArg3
             for (; nLocal7 < nLocal5; ++nLocal7)
             {
                 int nLocal8 = tLocal6.a00[nLocal7].n00 >> 16 & 0xFFFF;
-                unsigned short nLocal9 = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
+                unsigned short wParam = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal10 = tLocal6.a00[nLocal7].n04;
                 D2ItemStatCostTxt* pLocal11 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal8));
                 if (!pLocal11)
@@ -2554,13 +2554,13 @@ int sub_0000000140DC9D30(D2GameStrc* pArg1, void* pArg2, Object_140DC9D30* pArg3
                 ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nLocal8, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x436);
                 if (pLocal11->bCSaveParamBits)
                 {
-                    if (nLocal9 < 0 || nLocal9 >= 1 << pLocal11->bCSaveParamBits)
+                    if (wParam < 0 || wParam >= 1 << pLocal11->bCSaveParamBits)
                     {
-                        DebugTrace("Save error: stat:%d  param:%d", nLocal8, nLocal9);
+                        DebugTrace("Save error: stat:%d  param:%d", nLocal8, wParam);
                     }
 #line 1087 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-                    BC_ASSERT_TEXT(nLocal9 < 1 << pLocal11->bCSaveParamBits, "wParam < (1 << ptStat->bCSaveParamBits)");
-                    ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nLocal9, (void*)(unsigned long long)(unsigned int)pLocal11->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x440);
+                    BC_ASSERT_TEXT(wParam < 1 << pLocal11->bCSaveParamBits, "wParam < (1 << ptStat->bCSaveParamBits)");
+                    ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, wParam, (void*)(unsigned long long)(unsigned int)pLocal11->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x440);
                 }
                 ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nLocal10, (void*)(unsigned long long)(unsigned int)pLocal11->bCSaveBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x442);
             }
@@ -2595,7 +2595,7 @@ static int PLRSAVE2_WritePlayerStats(D2GameStrc* pArg1, UNIT* pArg2, Object_140D
             for (; nLocal7 < nLocal5; ++nLocal7)
             {
                 int nLocal8 = tLocal6.a00[nLocal7].n00 >> 16 & 0xFFFF;
-                unsigned short nLocal9 = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
+                unsigned short wParam = (unsigned short)(tLocal6.a00[nLocal7].n00 & 0xFFFF);
                 int nLocal10 = tLocal6.a00[nLocal7].n04;
                 D2ItemStatCostTxt* pLocal11 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal8));
                 if (!pLocal11)
@@ -2610,13 +2610,13 @@ static int PLRSAVE2_WritePlayerStats(D2GameStrc* pArg1, UNIT* pArg2, Object_140D
                 ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nLocal8, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x482);
                 if (pLocal11->bCSaveParamBits)
                 {
-                    if (nLocal9 < 0 || nLocal9 >= 1 << pLocal11->bCSaveParamBits)
+                    if (wParam < 0 || wParam >= 1 << pLocal11->bCSaveParamBits)
                     {
-                        DebugTrace("Save error: stat:%d  param:%d", nLocal8, nLocal9);
+                        DebugTrace("Save error: stat:%d  param:%d", nLocal8, wParam);
                     }
 #line 1163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-                    BC_ASSERT_TEXT(nLocal9 < 1 << pLocal11->bCSaveParamBits, "wParam < (1 << ptStat->bCSaveParamBits)");
-                    ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nLocal9, (void*)(unsigned long long)(unsigned int)pLocal11->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x48C);
+                    BC_ASSERT_TEXT(wParam < 1 << pLocal11->bCSaveParamBits, "wParam < (1 << ptStat->bCSaveParamBits)");
+                    ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, wParam, (void*)(unsigned long long)(unsigned int)pLocal11->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x48C);
                 }
                 ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(pLocal2, nLocal10, (void*)32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0x48E);
             }
@@ -3043,20 +3043,20 @@ int sub_0000000140DCBE00(void* pArg1, void* pArg2, unsigned long long nArg3, voi
         int nLocal7 = 0;
         for (; nLocal7 < nLocal5; ++nLocal7)
         {
-            unsigned int nLocal8 = ((int*)pLocal6)[nLocal7];
-            if (nLocal8 > 0)
+            unsigned int tabBufLength = ((int*)pLocal6)[nLocal7];
+            if (tabBufLength > 0)
             {
-                int nLocal9 = 0;
+                int lengthRead = 0;
                 void* pLocal10 = pLocal2;
                 void* pLocal11 = 0;
-                int nLocal12 = sub_0000000140BCB140((D2GameStrc*)pArg1, pArg2, nLocal4, (Object_140BCB140*)pLocal10, nLocal8, (Object_140BCB140_8*)(&nLocal9), (Object_140BCB140_1*)(&pLocal11));
+                int nLocal12 = sub_0000000140BCB140((D2GameStrc*)pArg1, pArg2, nLocal4, (Object_140BCB140*)pLocal10, tabBufLength, (Object_140BCB140_8*)(&lengthRead), (Object_140BCB140_1*)(&pLocal11));
                 if (nLocal12)
                 {
                     return 27;
                 }
 #line 2167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-                BC_ASSERT_TEXT(nLocal9 == nLocal8, "lengthRead == tabBufLength", "length of shared stash tab save did not match expected length");
-                pLocal2 = (Object_140DCBE00*)(&((char*)pLocal2)[nLocal9]);
+                BC_ASSERT(lengthRead == tabBufLength, "length of shared stash tab save did not match expected length");
+                pLocal2 = (Object_140DCBE00*)(&((char*)pLocal2)[lengthRead]);
             }
             else
             {
@@ -3685,29 +3685,29 @@ int PLRSAVE2_ReadStatsEx(D2GameStrc* pArg1, void* pArg2, Object_140DCE690* pArg3
     int nLocal5 = BITMANIP_Read(pLocal3, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xD8E);
     while (nLocal5 < 511)
     {
-        D2ItemStatCostTxt* pLocal6 = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal5);
-        if (!pLocal6)
+        D2ItemStatCostTxt* ptStat = (D2ItemStatCostTxt*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal5);
+        if (!ptStat)
         {
             DebugTrace("WARNING: sPLAYERSAVEReadStatsEx, Attempt to set an invalid stat!\n");
             return 18;
         }
 #line 3481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-        BC_ASSERT_TEXT(pLocal6->bCSaveBits > 0, "ptStat->bCSaveBits > 0");
-        if (pLocal6->bCSaveBits <= 0)
+        BC_ASSERT(ptStat->bCSaveBits > 0);
+        if (ptStat->bCSaveBits <= 0)
         {
             DebugTrace("WARNING: sPLAYERSAVEReadStatsEx, Attempt to set an invalid stat!\n");
             return 18;
         }
         unsigned short nLocal7 = 0;
-        if (pLocal6->bCSaveParamBits > 0)
+        if (ptStat->bCSaveParamBits > 0)
         {
-            nLocal7 = (unsigned short)BITMANIP_ReadSigned(pLocal3, (void*)(unsigned long long)(unsigned int)pLocal6->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDA4);
+            nLocal7 = (unsigned short)BITMANIP_ReadSigned(pLocal3, (void*)(unsigned long long)(unsigned int)ptStat->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDA4);
         }
         int nValue;
-        if (pLocal6->bCSaveBits < 32 && pLocal6->flags[1] & ((int*)gdwBitMasks)[4])
-            nValue = BITMANIP_ReadSigned(pLocal3, (void*)(unsigned long long)(unsigned int)pLocal6->bCSaveBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDA9);
+        if (ptStat->bCSaveBits < 32 && ptStat->flags[1] & ((int*)gdwBitMasks)[4])
+            nValue = BITMANIP_ReadSigned(pLocal3, (void*)(unsigned long long)(unsigned int)ptStat->bCSaveBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDA9);
         else
-            nValue = BITMANIP_Read(pLocal3, (void*)(unsigned long long)(unsigned int)pLocal6->bCSaveBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDAD);
+            nValue = BITMANIP_Read(pLocal3, (void*)(unsigned long long)(unsigned int)ptStat->bCSaveBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDAD);
         STATLIST_SetUnitStat((UNIT*)pArg2, nLocal5, nValue, nLocal7);
         nLocal5 = BITMANIP_Read(pLocal3, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xDB2);
     }
@@ -3789,23 +3789,23 @@ static int sub_0000000140DCEBB0(D2GameStrc* pArg1, UNIT* pArg2, Object_140DCEBB0
     int nLocal5 = BITMANIP_Read(pLocal3, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xE10);
     while (nLocal5 < 511)
     {
-        D2ItemStatCostTxt* pLocal6 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal5));
-        if (!pLocal6)
+        D2ItemStatCostTxt* ptStat = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pArg1->gameVersion, nLocal5));
+        if (!ptStat)
         {
             DebugTrace("WARNING: sPLAYERSAVEReadStatsEx, Attempt to set an invalid stat!\n");
             return 18;
         }
 #line 3611 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
-        BC_ASSERT_TEXT(pLocal6->bCSaveBits > 0, "ptStat->bCSaveBits > 0");
-        if (pLocal6->bCSaveBits <= 0)
+        BC_ASSERT(ptStat->bCSaveBits > 0);
+        if (ptStat->bCSaveBits <= 0)
         {
             DebugTrace("WARNING: sPLAYERSAVEReadStatsEx, Attempt to set an invalid stat!\n");
             return 18;
         }
         unsigned short nLocal7 = 0;
-        if (pLocal6->bCSaveParamBits > 0)
+        if (ptStat->bCSaveParamBits > 0)
         {
-            nLocal7 = (unsigned short)BITMANIP_ReadSigned(pLocal3, (void*)(unsigned long long)(unsigned int)pLocal6->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xE26);
+            nLocal7 = (unsigned short)BITMANIP_ReadSigned(pLocal3, (void*)(unsigned long long)(unsigned int)ptStat->bCSaveParamBits, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xE26);
         }
         int nLocal8 = 32;
         int nLocal9 = BITMANIP_Read(pLocal3, (void*)32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp", 0xE2D);
@@ -4813,7 +4813,7 @@ void sub_0000000140DD62D0(Object_140DD62D0* pArg1)
 void* sub_0000000140DD64F0(Object_140DD64F0* pArg1)
 {
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->n40, "m_init");
+    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
     void* pLocal1 = pArg1;
     return pLocal1;
 }

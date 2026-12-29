@@ -772,7 +772,7 @@ int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         BC_ASSERT_WITH(0, "false", "\"Skill has no associated data!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
         return 7;
     }
-    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, pLocal2->skill);
+    D2SkillDescTxt* pLocal3 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal1, pLocal2->skill);
     if (!pLocal3)
     {
 #line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectPanel.cpp"
@@ -791,13 +791,13 @@ int sub_0000000143F66380(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
             return 7;
         return 4;
     }
-    if (!pLocal3->n05)
+    if (!pLocal3->ListRow)
         return 0;
-    if (pLocal3->n05 >= 1 && pLocal3->n05 <= 3)
+    if (pLocal3->ListRow >= 1 && pLocal3->ListRow <= 3)
     {
         if (pLocal2->charclass != nArg3)
             return 6;
-        return 3 - pLocal3->n05 + 1;
+        return 3 - pLocal3->ListRow + 1;
     }
     return 7;
 }

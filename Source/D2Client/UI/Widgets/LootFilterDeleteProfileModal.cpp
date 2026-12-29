@@ -50,14 +50,14 @@ void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
     String_000000014005D040(&pThis->n2B8, sub_0000000143F38B10(pThis, &tLocal1));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
 #line 30 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteProfileModal.cpp"
-    if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
+    if (BC_VERIFY_TEXT(pThis->m_labelTextBox, "m_labelTextBox"))
     {
         D2StringStrc tLocal2;
         sub_0000000140339830(&tLocal2);
         void* pLocal3 = c_str(&pThis->n2B8);
         void* pLocal4 = ((void*(*)(Object_140384160_in3B100))StrGetStringByKey)(Object_140384160_in3B100((void*)"DeleteProfileWarning"));
         sub_00000001404109E0(&tLocal2, pLocal4, pLocal3);
-        void* pLocal5 = pThis->p2B0;
+        void* pLocal5 = pThis->m_labelTextBox;
         Object_143F3B100_3 tLocal6;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal6);
         sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal6);
@@ -86,7 +86,7 @@ void* sub_0000000143F3B600(LootFilterDeleteProfileModal* pThis, void* pArg2, voi
 {
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C2D18;
-    pThis->p2B0 = 0;
+    pThis->m_labelTextBox = 0;
     sub_0000000140339830(&pThis->n2B8);
     return (Object_143F3B600*)pThis;
 }

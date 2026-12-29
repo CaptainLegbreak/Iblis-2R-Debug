@@ -4571,8 +4571,8 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
             sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 50);
             return true;
         }
-        int nLocal3 = AIUTIL_GetDistanceToCoordinates((UNIT*)pArg2, pLocal1->nY, pLocal1->nTargetX);
-        if (nLocal3 > 0)
+        int nCurrentDist = AIUTIL_GetDistanceToCoordinates((UNIT*)pArg2, pLocal1->nY, pLocal1->nTargetX);
+        if (nCurrentDist > 0)
         {
             if (pLocal1->nTargetY > 0)
             {
@@ -4586,10 +4586,10 @@ bool sub_0000000140EE2520(void* pArg1, void* pArg2, void* pArg3)
             }
             else
             {
-                if (nLocal3 > 1)
+                if (nCurrentDist > 1)
                 {
 #line 4649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink3.cpp"
-                    BC_ASSERT_TEXT(nLocal3 > 1, "nCurrentDist > 1");
+                    BC_ASSERT(nCurrentDist > 1);
                     pLocal1->nX = 0;
                 }
             }

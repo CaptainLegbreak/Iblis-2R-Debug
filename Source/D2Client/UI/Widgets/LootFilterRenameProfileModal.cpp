@@ -72,14 +72,14 @@ void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
         sub_00000001415D8460((Object_140533780*)pLocal5, &tLocal6);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal2));
     }
-    if (pThis->p2B8)
+    if (pThis->m_profileNameTextBox)
     {
-        void* pLocal7 = pThis->p2B8;
+        void* pLocal7 = pThis->m_profileNameTextBox;
         Object_143F2D300_1 tLocal8;
         sub_0000000143F2F740(&tLocal8, (void*)sub_0000000140C555F0);
         sub_0000000140FC36C0((Object_140FC36C0*)pLocal7, &tLocal8);
         DestroyHeld((Tagged14005F1C0*)(&tLocal8));
-        void* pLocal9 = pThis->p2B8;
+        void* pLocal9 = pThis->m_profileNameTextBox;
         void* pLocal10 = &pThis->n2C8;
         D2StringViewStrc tLocal11;
         ((sub_00000001403C03E0_Pair*)pLocal10)->Make(&tLocal11);
@@ -113,10 +113,10 @@ void sub_0000000143F3A7B0(LootFilterRenameProfileModal* pThis)
 {
     if (!
 #line 71 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameProfileModal.cpp"
-        BC_VERIFY_TEXT(pThis->p2B8, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->p2B8)))
+        BC_VERIFY_TEXT(pThis->m_profileNameTextBox, "m_profileNameTextBox") || sub_00000001403975D0(sub_00000001408F4AF0(pThis->m_profileNameTextBox)))
         return;
-    void* pLocal1 = sub_00000001408F4AF0(pThis->p2B8);
-    Object_143FAB1A0* pLocal2 = (Object_143FAB1A0*)pThis->p2A8;
+    void* pLocal1 = sub_00000001408F4AF0(pThis->m_profileNameTextBox);
+    Object_143FAB1A0* pLocal2 = (Object_143FAB1A0*)pThis->m_viewModel;
     bool bLocal3 = sub_0000000143FABAF0(pLocal2, &pThis->n2C8, pLocal1);
     if (bLocal3 && 
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameProfileModal.cpp"
@@ -133,7 +133,7 @@ void* sub_0000000143F3AC50(LootFilterRenameProfileModal* pThis, void* pArg2, voi
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C2A08;
     pThis->p2B0 = nullptr;
-    pThis->p2B8 = nullptr;
+    pThis->m_profileNameTextBox = nullptr;
     pThis->p2C0 = nullptr;
     sub_0000000140339830(&pThis->n2C8);
     return (Object_143F3AC50*)pThis;

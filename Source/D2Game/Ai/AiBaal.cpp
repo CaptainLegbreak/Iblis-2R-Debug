@@ -143,7 +143,7 @@ struct Object_140EB4F80
 };
 struct Object_140EB4F80_1
 {
-    void* p00;                          // 0x00
+    void* hUnit;                          // 0x00
     char _unk0x08[0x8];
     void* p10;                          // 0x10
 };
@@ -632,8 +632,8 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
         if (pLocal5)
         {
 #line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiBaal.cpp"
-            BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal5->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
-            void* pLocal10 = pLocal5->p00;
+            BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal5->hUnit), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
+            void* pLocal10 = pLocal5->hUnit;
             if (((int (*)(void*, void*))pfnCull)(pArg2, pLocal10))
             {
                 int nLocal11 = UnitGetMode((UNIT const*)pLocal10);
@@ -657,7 +657,7 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
                     pLocal5 = (Object_140EB4F80_1*)pLocal5->p10;
                     if (pLocal5)
                     {
-                        pLocal10 = pLocal5->p00;
+                        pLocal10 = pLocal5->hUnit;
                         nLocal12 = AIBAAL_GetUberTargetScore((UNIT*)pArg2, (UNIT*)pLocal10);
                     }
                 }
@@ -670,7 +670,7 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
     {
         while (pLocal5)
         {
-            void* pLocal13 = pLocal5->p00;
+            void* pLocal13 = pLocal5->hUnit;
             if (nLocal8 == UnitGetAct((UNIT*)pLocal13))
             {
                 int nLocal14 = AIBAAL_GetUberTargetScore((UNIT*)pArg2, (UNIT*)pLocal13);
@@ -693,7 +693,7 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
     {
         while (pLocal5)
         {
-            void* pLocal17 = pLocal5->p00;
+            void* pLocal17 = pLocal5->hUnit;
             if (nLocal8 == UnitGetAct((UNIT*)pLocal17))
             {
                 int nLocal18 = AIBAAL_GetUberTargetScore((UNIT*)pArg2, (UNIT*)pLocal17);

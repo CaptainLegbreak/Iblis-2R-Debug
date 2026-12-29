@@ -114,9 +114,9 @@ struct Object_1404E1710_3
 #pragma pack(push, 1)
 struct Object_1404D8C00_1
 {
-    int n00;                                // 0x00
+    int cmd;                                // 0x00
     unsigned short n04;                     // 0x04
-    int n06;                                // 0x06
+    int type;                                // 0x06
 };
 #pragma pack(pop)
 struct Object_1404D5150_1
@@ -128,7 +128,7 @@ struct Object_1404D5150_1
 struct Object_1404D5150_3
 {
     int n00;                            // 0x00
-    int n04;                            // 0x04
+    int action;                            // 0x04
     int n08;                            // 0x08
 };
 struct Object_1404D53E0_1
@@ -258,7 +258,7 @@ struct Object_1404D83B0
     int n00;                            // 0x00
     char _unk0x04[0xC];
     unsigned short n10;                 // 0x10
-    Object_1404D5870 a12[139];
+    D2CmdMappingStrc a12[139];
 };
 struct Object_1404D8DF0_1
 {
@@ -425,8 +425,8 @@ struct sub_0000000140F540B0_Value
 };
 
 extern void* g_000000014995E908;   // 0x000000014995E908
-extern char g_0000000149960510[];   // 0x0000000149960510
-extern Object_1404D5870 g_00000001499605D0[];   // 0x00000001499605D0
+extern char s_defaultControllerMapping[];   // 0x0000000149960510
+extern D2CmdMappingStrc g_00000001499605D0[];   // 0x00000001499605D0
 // iblis: differs the same type under the one name it has in these files
 extern char g_000000014995E920[];   // 0x000000014995E920
 extern char g_000000014995DC00[];   // 0x000000014995DC00
@@ -612,14 +612,14 @@ void sub_00000001404D5150()
         if ((unsigned long long)(long long)nLocal10 < 15)
         {
 #line 2060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-            BC_ASSERT_TEXT(((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04 < 0xFFFF, "int(s_defaultControllerMapping[i].action) < CMDMAPPING_NONE", "ControllerAction value is too large to fit in a short.");
-            (*(int*)&((Object_1404D5870*)g_00000001499605D0)[nLocal10].n00) = ((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n00;
-            ((Object_1404D5870*)g_00000001499605D0)[nLocal10].n04 = *(unsigned short*)&((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n04;
-            ((Object_1404D5870*)g_00000001499605D0)[nLocal10].n06 = ((Object_1404D5150_3*)g_0000000149960510)[nLocal10].n08;
+            BC_ASSERT_TEXT(((Object_1404D5150_3*)s_defaultControllerMapping)[nLocal10].action < 0xFFFF, "int(s_defaultControllerMapping[i].action) < CMDMAPPING_NONE", "ControllerAction value is too large to fit in a short.");
+            (*(int*)&((D2CmdMappingStrc*)g_00000001499605D0)[nLocal10].cmd) = ((Object_1404D5150_3*)s_defaultControllerMapping)[nLocal10].n00;
+            ((D2CmdMappingStrc*)g_00000001499605D0)[nLocal10].n04 = *(unsigned short*)&((Object_1404D5150_3*)s_defaultControllerMapping)[nLocal10].action;
+            ((D2CmdMappingStrc*)g_00000001499605D0)[nLocal10].type = ((Object_1404D5150_3*)s_defaultControllerMapping)[nLocal10].n08;
         }
         else
         {
-            ((Object_1404D5870*)g_00000001499605D0)[nLocal10].n04 = 0xFFFF;
+            ((D2CmdMappingStrc*)g_00000001499605D0)[nLocal10].n04 = 0xFFFF;
         }
     }
     sub_00000001404D6190(1, 0);
@@ -723,9 +723,9 @@ bool sub_00000001404D5640(unsigned int nArg1, int nArg2, unsigned short nArg3, O
     int nLocal2 = 0;
     for (; nLocal2 < 138; ++nLocal2)
     {
-        if (((Object_1404D5870*)g_000000014995E920)[nLocal2].n04 == nArg3)
+        if (((D2CmdMappingStrc*)g_000000014995E920)[nLocal2].n04 == nArg3)
         {
-            ((Object_1404D5870*)g_000000014995E920)[nLocal2].n04 = 0xFFFF;
+            ((D2CmdMappingStrc*)g_000000014995E920)[nLocal2].n04 = 0xFFFF;
             nLocal1 = nLocal2;
             break;
         }
@@ -733,15 +733,15 @@ bool sub_00000001404D5640(unsigned int nArg1, int nArg2, unsigned short nArg3, O
     int nLocal3 = 0;
     for (; nLocal3 < 138; ++nLocal3)
     {
-        if ((*(int*)&((Object_1404D5870*)g_000000014995E920)[nLocal3].n00) == nArg1 && ((Object_1404D5870*)g_000000014995E920)[nLocal3].n06 == nArg2)
+        if ((*(int*)&((D2CmdMappingStrc*)g_000000014995E920)[nLocal3].cmd) == nArg1 && ((D2CmdMappingStrc*)g_000000014995E920)[nLocal3].type == nArg2)
         {
-            ((Object_1404D5870*)g_000000014995E920)[nLocal3].n04 = nArg3;
+            ((D2CmdMappingStrc*)g_000000014995E920)[nLocal3].n04 = nArg3;
             return true;
         }
     }
     if (nLocal1 != 138)
     {
-        ((Object_1404D5870*)g_000000014995E920)[nLocal1].n04 = nArg3;
+        ((D2CmdMappingStrc*)g_000000014995E920)[nLocal1].n04 = nArg3;
     }
     return false;
 }
@@ -759,8 +759,8 @@ bool sub_00000001404D5870(unsigned int nArg1, int nArg2)
     int nLocal2 = 0;
     for (; nLocal2 < 138; ++nLocal2)
     {
-        Object_1404D5870* pLocal3 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal2);
-        if ((*(int*)&pLocal3->n00) == nArg1 && pLocal3->n06 == nArg2)
+        D2CmdMappingStrc* pLocal3 = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal2);
+        if ((*(int*)&pLocal3->cmd) == nArg1 && pLocal3->type == nArg2)
         {
             nLocal1 = ((Object_1404D6360*)g_000000014995DC00)[nArg1].n12;
             break;
@@ -831,8 +831,8 @@ unsigned char sub_00000001404D5D70(int nArg1, int nArg2)
     int nLocal2 = 0;
     for (; nLocal2 < 138; ++nLocal2)
     {
-        Object_1404D5870* pLocal3 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal2);
-        if (nArg1 == (*(int*)&pLocal3->n00) && nArg2 == pLocal3->n06)
+        D2CmdMappingStrc* pLocal3 = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal2);
+        if (nArg1 == (*(int*)&pLocal3->cmd) && nArg2 == pLocal3->type)
         {
             nLocal1 = pLocal3->n04 != 0xFFFF;
             pLocal3->n04 = 0xFFFF;
@@ -885,16 +885,16 @@ bool sub_00000001404D5F40(unsigned short nArg1, unsigned char nArg2)
     int nLocal1 = 0;
     for (; nLocal1 < 138; ++nLocal1)
     {
-        Object_1404D5870* pLocal2 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal1);
-        if (pLocal2->n04 == nArg1 && (pLocal2->n06 == 1 || !pLocal2->n06))
+        D2CmdMappingStrc* pLocal2 = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal1);
+        if (pLocal2->n04 == nArg1 && (pLocal2->type == 1 || !pLocal2->type))
         {
             if (nArg2)
             {
-                return sub_00000001404E4980((Object_1404D5870*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 0);
+                return sub_00000001404E4980((D2CmdMappingStrc*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 0);
             }
             else
             {
-                return sub_00000001404E46E0((Object_1404D5870*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 0);
+                return sub_00000001404E46E0((D2CmdMappingStrc*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 0);
             }
         }
     }
@@ -987,13 +987,13 @@ void sub_00000001404D62B0(void* pArg1, unsigned char nArg2)
     {
         for (int nLocal1 = 0; nLocal1 < 138; ++nLocal1)
         {
-            Object_1404D5870* pLocal2 = &g_00000001499605D0[nLocal1];
-            if (sub_00000001404E4E60((Object_1404D5870*)pLocal2, (Object_1404DA450*)pArg1, 0))
+            D2CmdMappingStrc* pLocal2 = &g_00000001499605D0[nLocal1];
+            if (sub_00000001404E4E60((D2CmdMappingStrc*)pLocal2, (Object_1404DA450*)pArg1, 0))
             {
                 if (nArg2)
-                    sub_00000001404E46E0((Object_1404D5870*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 1);
+                    sub_00000001404E46E0((D2CmdMappingStrc*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 1);
                 else
-                    sub_00000001404E4980((Object_1404D5870*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 1);
+                    sub_00000001404E4980((D2CmdMappingStrc*)pLocal2, (Object_1404D6360*)g_000000014995DC00, 1);
                 break;
             }
         }
@@ -1893,37 +1893,37 @@ static void sub_00000001404D8090()
     int nLocal1 = 0;
     for (; nLocal1 < 138; ++nLocal1)
     {
-        Object_1404D5870* pLocal2 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal1);
-        if (pLocal2->n04 > 223 && (unsigned int)(*(int*)&pLocal2->n00) < 69)
+        D2CmdMappingStrc* pLocal2 = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal1);
+        if (pLocal2->n04 > 223 && (unsigned int)(*(int*)&pLocal2->cmd) < 69)
         {
             switch ((int)pLocal2->n04)
             {
             case 256:
-                if (!sub_00000001404D8010((*(int*)&pLocal2->n00), pLocal2->n04, 0))
+                if (!sub_00000001404D8010((*(int*)&pLocal2->cmd), pLocal2->n04, 0))
                 {
                     pLocal2->n04 = 0xFFFF;
                 }
                 break;
             case 257:
-                if (!sub_00000001404D8010((*(int*)&pLocal2->n00), pLocal2->n04, 0))
+                if (!sub_00000001404D8010((*(int*)&pLocal2->cmd), pLocal2->n04, 0))
                 {
                     pLocal2->n04 = 0xFFFF;
                 }
                 break;
             case 258:
-                if (!sub_00000001404D8010((*(int*)&pLocal2->n00), pLocal2->n04, 0))
+                if (!sub_00000001404D8010((*(int*)&pLocal2->cmd), pLocal2->n04, 0))
                 {
                     pLocal2->n04 = 0xFFFF;
                 }
                 break;
             case 259:
-                if (!sub_00000001404D8010((*(int*)&pLocal2->n00), pLocal2->n04, 0))
+                if (!sub_00000001404D8010((*(int*)&pLocal2->cmd), pLocal2->n04, 0))
                 {
                     pLocal2->n04 = 0xFFFF;
                 }
                 break;
             case 260:
-                if (!sub_00000001404D8010((*(int*)&pLocal2->n00), pLocal2->n04, 0))
+                if (!sub_00000001404D8010((*(int*)&pLocal2->cmd), pLocal2->n04, 0))
                 {
                     pLocal2->n04 = 0xFFFF;
                 }
@@ -1987,7 +1987,7 @@ static bool sub_00000001404D83B0(void* pArg1, void* pArg2, void* pArg3)
     int nLocal6 = nLocal4;
     for (; nLocal6 < 138; ++nLocal6)
     {
-        *(Object_1404D5870*)((char*)&tLocal1 + 18 + (long long)nLocal6 * 10) = *(Object_1404D5870*)((Object_1404D5870*)pArg3 + nLocal6);
+        *(D2CmdMappingStrc*)((char*)&tLocal1 + 18 + (long long)nLocal6 * 10) = *(D2CmdMappingStrc*)((D2CmdMappingStrc*)pArg3 + nLocal6);
         if (tLocal1.a12[nLocal6].n04 != 0xFFFF)
         {
             int nLocal7 = 0;
@@ -2008,7 +2008,7 @@ static bool sub_00000001404D83B0(void* pArg1, void* pArg2, void* pArg3)
         int nLocal10 = 0;
         for (; nLocal10 < 138 && !nLocal9; ++nLocal10)
         {
-            if ((*(int*)&tLocal1.a12[nLocal10].n00) == nLocal8)
+            if ((*(int*)&tLocal1.a12[nLocal10].cmd) == nLocal8)
             {
                 nLocal9 = 1;
                 break;
@@ -2042,9 +2042,9 @@ static bool sub_00000001404D83B0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x00000001404D86D0
-static void* sub_00000001404D86D0(unsigned int nArg1)
+static void* sub_00000001404D86D0(unsigned int binding)
 {
-    switch (nArg1)
+    switch (binding)
     {
     case 0:
         return (void*)"Character";
@@ -2184,7 +2184,7 @@ static void* sub_00000001404D86D0(unsigned int nArg1)
         return (void*)"Loot Filter";
     }
 #line 1912 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-    BC_ASSERT_WITH(nArg1 < 0 || nArg1 >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", nArg1);
+    BC_ASSERT_WITH(binding < 0 || binding >= 69, "binding < 0 || binding >= NUM_CMD", "\"A changeable binding is not accounted for!\"", sub_00000001404DBD50, "A changeable binding is not accounted for!", binding);
     return nullptr;
 }
 
@@ -2217,21 +2217,21 @@ float sub_00000001404D8C00()
     int nLocal2 = 0;
     for (; nLocal2 < 138; ++nLocal2)
     {
-        Object_1404D5870* pLocal3 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal2);
-        Object_1404D8C00_1* pLocal4 = (Object_1404D8C00_1*)((Object_1404D8C00_1*)g_000000014995EE90 + nLocal2);
+        D2CmdMappingStrc* currentMapping = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal2);
+        Object_1404D8C00_1* previousMapping = (Object_1404D8C00_1*)((Object_1404D8C00_1*)g_000000014995EE90 + nLocal2);
 #line 1941 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-        BC_ASSERT_TEXT(pLocal3->n00 == pLocal4->n00, "currentMapping.cmd == previousMapping.cmd");
+        BC_ASSERT_TEXT(currentMapping->cmd == previousMapping->cmd, "currentMapping.cmd == previousMapping.cmd");
 #line 1942 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
-        BC_ASSERT_TEXT(pLocal3->n06 == pLocal4->n06, "currentMapping.type == previousMapping.type");
-        if (pLocal3->n04 != pLocal4->n04)
+        BC_ASSERT_TEXT(currentMapping->type == previousMapping->type, "currentMapping.type == previousMapping.type");
+        if (currentMapping->n04 != previousMapping->n04)
         {
             void* pLocal5 = sub_00000001404E56F0(sub_00000001404E43E0(pLocal1));
-            void* pLocal6 = sub_00000001404D86D0(pLocal3->n00);
-            void* pLocal7 = sub_00000001404D8B70(pLocal3->n06);
+            void* pLocal6 = sub_00000001404D86D0(currentMapping->cmd);
+            void* pLocal7 = sub_00000001404D8B70(currentMapping->type);
             sub_00000001404E5CA0(pLocal5, pLocal6);
             sub_00000001404E5D50(pLocal5, pLocal7);
-            sub_00000001404E5F40((Object_1404E5F00*)pLocal5, pLocal4->n04);
-            sub_00000001404E5F00((Object_1404E5F00*)pLocal5, pLocal3->n04);
+            sub_00000001404E5F40((Object_1404E5F00*)pLocal5, previousMapping->n04);
+            sub_00000001404E5F00((Object_1404E5F00*)pLocal5, currentMapping->n04);
         }
     }
     void* pLocal8 = sub_00000001404E5A80(sub_00000001404E43E0(pLocal1));
@@ -2751,20 +2751,20 @@ bool sub_00000001404DA1B0(Object_1404DA450* pArg1)
         int nLocal8 = 0;
         for (; nLocal8 < 138; ++nLocal8)
         {
-            void* pLocal9 = (Object_1404D5870*)g_000000014995E920 + nLocal8;
-            if (sub_00000001404E4E60((Object_1404D5870*)pLocal9, (Object_1404DA450*)pArg1, nLocal4))
+            void* pLocal9 = (D2CmdMappingStrc*)g_000000014995E920 + nLocal8;
+            if (sub_00000001404E4E60((D2CmdMappingStrc*)pLocal9, (Object_1404DA450*)pArg1, nLocal4))
             {
-                return sub_00000001404E46E0((Object_1404D5870*)pLocal9, (Object_1404D6360*)g_000000014995DC00, 0);
+                return sub_00000001404E46E0((D2CmdMappingStrc*)pLocal9, (Object_1404D6360*)g_000000014995DC00, 0);
             }
         }
     }
     int nLocal10 = 0;
     for (; nLocal10 < 138; ++nLocal10)
     {
-        Object_1404D5870* pLocal11 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal10);
-        if (sub_00000001404E4E60((Object_1404D5870*)pLocal11, (Object_1404DA450*)pArg1, 0))
+        D2CmdMappingStrc* pLocal11 = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal10);
+        if (sub_00000001404E4E60((D2CmdMappingStrc*)pLocal11, (Object_1404DA450*)pArg1, 0))
         {
-            if (sub_0000000140336690() && (*(int*)&pLocal11->n00) != 5 && (*(int*)&pLocal11->n00) != 57)
+            if (sub_0000000140336690() && (*(int*)&pLocal11->cmd) != 5 && (*(int*)&pLocal11->cmd) != 57)
             {
                 return false;
             }
@@ -2772,16 +2772,16 @@ bool sub_00000001404DA1B0(Object_1404DA450* pArg1)
             {
                 return false;
             }
-            return sub_00000001404E46E0((Object_1404D5870*)pLocal11, (Object_1404D6360*)g_000000014995DC00, 0);
+            return sub_00000001404E46E0((D2CmdMappingStrc*)pLocal11, (Object_1404D6360*)g_000000014995DC00, 0);
         }
     }
     int nLocal12 = 0;
     for (; nLocal12 < 19; ++nLocal12)
     {
-        void* pLocal13 = (Object_1404D5870*)g_0000000149960450 + nLocal12;
-        if (sub_00000001404E4E60((Object_1404D5870*)pLocal13, (Object_1404DA450*)pArg1, 0))
+        void* pLocal13 = (D2CmdMappingStrc*)g_0000000149960450 + nLocal12;
+        if (sub_00000001404E4E60((D2CmdMappingStrc*)pLocal13, (Object_1404DA450*)pArg1, 0))
         {
-            return sub_00000001404E46E0((Object_1404D5870*)pLocal13, (Object_1404D6360*)g_000000014995E280, 0);
+            return sub_00000001404E46E0((D2CmdMappingStrc*)pLocal13, (Object_1404D6360*)g_000000014995E280, 0);
         }
     }
     return false;
@@ -2805,10 +2805,10 @@ unsigned char sub_00000001404DA4A0(Object_1404DA450* pArg1)
     int nLocal3 = 0;
     for (; nLocal3 < 138; ++nLocal3)
     {
-        Object_1404D5870* pLocal4 = (Object_1404D5870*)((Object_1404D5870*)g_000000014995E920 + nLocal3);
-        if (sub_00000001404E4E60((Object_1404D5870*)pLocal4, (Object_1404DA450*)pArg1, 0xF000) || (nLocal2 && sub_00000001404D64B0(pLocal4->n04, (*(unsigned short*)&pArg1->n10))))
+        D2CmdMappingStrc* pLocal4 = (D2CmdMappingStrc*)((D2CmdMappingStrc*)g_000000014995E920 + nLocal3);
+        if (sub_00000001404E4E60((D2CmdMappingStrc*)pLocal4, (Object_1404DA450*)pArg1, 0xF000) || (nLocal2 && sub_00000001404D64B0(pLocal4->n04, (*(unsigned short*)&pArg1->n10))))
         {
-            nLocal1 = sub_00000001404E4980((Object_1404D5870*)pLocal4, (Object_1404D6360*)g_000000014995DC00, 0) || nLocal1;
+            nLocal1 = sub_00000001404E4980((D2CmdMappingStrc*)pLocal4, (Object_1404D6360*)g_000000014995DC00, 0) || nLocal1;
         }
     }
     return (unsigned char)nLocal1;
@@ -3007,7 +3007,7 @@ int sub_00000001404DF300(void* pArg1, void* pArg2, Object_1404DCF40* pArg3, int 
 void* sub_00000001404E0AF0(void* pArg1, void* pArg2, unsigned long long nArg3)
 {
     memcpy(pArg1, pArg2, nArg3 * 10);
-    return &((Object_1404D5870*)pArg1)[nArg3];
+    return &((D2CmdMappingStrc*)pArg1)[nArg3];
 }
 
 // 0x00000001404E0B50
@@ -3361,23 +3361,23 @@ unsigned char sub_00000001404E3FF0(Object_1404E3FF0* pArg1, unsigned char nArg2)
 }
 
 // 0x00000001404E46E0
-bool sub_00000001404E46E0(Object_1404D5870* pArg1, Object_1404D6360* pArg2, unsigned char nArg3)
+bool sub_00000001404E46E0(D2CmdMappingStrc* pArg1, Object_1404D6360* pArg2, unsigned char nArg3)
 {
-    if (g_0000000149D60350 != 2 || pArg2[(unsigned long long)pArg1->n00].n11)
+    if (g_0000000149D60350 != 2 || pArg2[(unsigned long long)pArg1->cmd].n11)
     {
         Object_140356B90 tLocal1;
         void* pLocal2 = sub_0000000140355A80(&tLocal1, D2UINameStrc("InputMessage", 12), D2UINameStrc("BindingDown", 11));
-        UISystem::Broadcast(sub_00000001404DCD40(pLocal2, &pArg1->n00));
+        UISystem::Broadcast(sub_00000001404DCD40(pLocal2, &pArg1->cmd));
         sub_0000000140356B90(&tLocal1);
         if (sub_000000014158EA50())
         {
-            pArg2[(unsigned long long)pArg1->n00].n12 = 1;
+            pArg2[(unsigned long long)pArg1->cmd].n12 = 1;
             return true;
         }
-        else if (((Fn_1404E46E0)pArg2[(unsigned long long)pArg1->n00].p00) && (pArg2[(unsigned long long)pArg1->n00].n10 || nArg3 || !sub_0000000140336790()))
+        else if (((Fn_1404E46E0)pArg2[(unsigned long long)pArg1->cmd].p00) && (pArg2[(unsigned long long)pArg1->cmd].n10 || nArg3 || !sub_0000000140336790()))
         {
-            pArg2[(unsigned long long)pArg1->n00].n12 = 1;
-            ((Fn_1404E46E0)pArg2[(unsigned long long)pArg1->n00].p00)();
+            pArg2[(unsigned long long)pArg1->cmd].n12 = 1;
+            ((Fn_1404E46E0)pArg2[(unsigned long long)pArg1->cmd].p00)();
             return true;
         }
     }
@@ -3385,21 +3385,21 @@ bool sub_00000001404E46E0(Object_1404D5870* pArg1, Object_1404D6360* pArg2, unsi
 }
 
 // 0x00000001404E4980
-bool sub_00000001404E4980(Object_1404D5870* pArg1, Object_1404D6360* pArg2, unsigned char nArg3)
+bool sub_00000001404E4980(D2CmdMappingStrc* pArg1, Object_1404D6360* pArg2, unsigned char nArg3)
 {
-    unsigned char nLocal1 = pArg2[(unsigned long long)pArg1->n00].n12;
-    pArg2[(unsigned long long)pArg1->n00].n12 = 0;
-    if (g_0000000149D60350 != 2 || pArg2[(unsigned long long)pArg1->n00].n11)
+    unsigned char nLocal1 = pArg2[(unsigned long long)pArg1->cmd].n12;
+    pArg2[(unsigned long long)pArg1->cmd].n12 = 0;
+    if (g_0000000149D60350 != 2 || pArg2[(unsigned long long)pArg1->cmd].n11)
     {
         Object_140356B90 tLocal2;
         void* pLocal3 = sub_0000000140355A80(&tLocal2, D2UINameStrc("InputMessage", 12), D2UINameStrc("BindingUp", 9));
-        UISystem::Broadcast(sub_00000001404DCD40(pLocal3, &pArg1->n00));
+        UISystem::Broadcast(sub_00000001404DCD40(pLocal3, &pArg1->cmd));
         sub_0000000140356B90(&tLocal2);
         if (sub_000000014158EA50())
             return true;
-        else if (((Fn_1404E4980)pArg2[(unsigned long long)pArg1->n00].p08) && nLocal1 && (pArg2[(unsigned long long)pArg1->n00].n10 || nArg3 || !sub_0000000140336790()))
+        else if (((Fn_1404E4980)pArg2[(unsigned long long)pArg1->cmd].p08) && nLocal1 && (pArg2[(unsigned long long)pArg1->cmd].n10 || nArg3 || !sub_0000000140336790()))
         {
-            ((Fn_1404E4980)pArg2[(unsigned long long)pArg1->n00].p08)();
+            ((Fn_1404E4980)pArg2[(unsigned long long)pArg1->cmd].p08)();
             return true;
         }
     }
@@ -3407,10 +3407,10 @@ bool sub_00000001404E4980(Object_1404D5870* pArg1, Object_1404D6360* pArg2, unsi
 }
 
 // 0x00000001404E4E60
-bool sub_00000001404E4E60(Object_1404D5870* pArg1, Object_1404DA450* pArg2, unsigned short nArg3)
+bool sub_00000001404E4E60(D2CmdMappingStrc* pArg1, Object_1404DA450* pArg2, unsigned short nArg3)
 {
     bool nLocal1 = 0;
-    switch ((unsigned int)pArg1->n06)
+    switch ((unsigned int)pArg1->type)
     {
     case 0:
     case 1:
@@ -3445,14 +3445,14 @@ bool sub_00000001404E4E60(Object_1404D5870* pArg1, Object_1404DA450* pArg2, unsi
 #line 146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\CmdTbl.cpp"
         BC_ASSERT_HAND("Unknown command mapping type", (&c0 = *(const Reported*)pArg1), "\"Unknown command mapping type\"", "type", ((bool(*)(bcErrorRecord*, const void*))sub_00000001404DC0F0), &c0.n06);
     }
-    switch (pArg1->n06)
+    switch (pArg1->type)
     {
     case 6:
     {
         nLocal1 = (bool)(unsigned char)(nLocal1 & OsInputIsKeyDown(17) == 1);
     }
     }
-    return nLocal1 && pArg1->n00 != 0xFFFF && pArg1->n00 < 69 && pArg1->n00 <= 223;
+    return nLocal1 && pArg1->cmd != 0xFFFF && pArg1->cmd < 69 && pArg1->cmd <= 223;
 }
 
 // 0x00000001404E5250

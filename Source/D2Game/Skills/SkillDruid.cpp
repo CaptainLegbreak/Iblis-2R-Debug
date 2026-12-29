@@ -616,7 +616,7 @@ int SKILLS_SrvDo123_Volcano(D2GameStrc* pArg1, UNIT* pArg2, unsigned int nArg3, 
     tLocal6.n28 = nLocal4;
     (*(unsigned int*)&tLocal6.n3C) = nArg3;
     (*(unsigned int*)&tLocal6.n40) = nArg4;
-    tLocal6.n20 = nLocal2;
+    tLocal6.eClass = nLocal2;
     UNIT* pLocal7 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal6));
     if (!pLocal7)
         return 0;
@@ -970,7 +970,7 @@ int sub_0000000140E59890(D2GameStrc* ptGame, UNIT* hUnit, int nCount, int nMissi
     tMissile.n28 = UnitGetGameY(hUnit);
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
-    tMissile.n20 = nMissileId;
+    tMissile.eClass = nMissileId;
     tMissile.n70 = 1;
     if (!D2GAME_GetXAndYFromTargetUnit(ptGame, hUnit, &tMissile.nDX, &tMissile.nDY))
         return 1;
@@ -1064,7 +1064,7 @@ static void sub_0000000140E5A090(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, in
     D2MissileStrc tLocal3;
     memset(&tLocal3, 0, sizeof(D2MissileStrc));
     tLocal3.nFlags = 0x8000;
-    tLocal3.n20 = nLocal2;
+    tLocal3.eClass = nLocal2;
     (*(void**)&tLocal3.p08) = pArg3;
     (*(void**)&tLocal3.p10) = pArg3;
     tLocal3.n3C = nArg5;

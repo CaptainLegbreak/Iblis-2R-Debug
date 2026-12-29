@@ -94,12 +94,12 @@ inline int PATH_GetXPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); retur
 inline int PATH_GetYPosition(D2DynamicPathStrc* pPath) { BC_ASSERT(pPath); return pPath->nY; }
 
 // 0x0000000140CC7B00
-void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned short nArg4, int nArg5)
+void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned short wStringId, int nArg5)
 {
-    if (nArg4 <= 0 || nArg4 > 0xFFFF)
+    if (wStringId <= 0 || wStringId > 0xFFFF)
     {
 #line 773 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp"
-        BC_ASSERT_TEXT(nArg4 > 0 && nArg4 <= 0xFFFF, "(wStringId > 0) && (wStringId <= 0xffff)");
+        BC_ASSERT_TEXT(wStringId > 0 && wStringId <= 0xFFFF, "(wStringId > 0) && (wStringId <= 0xffff)");
         return;
     }
     if (nArg5)
@@ -111,13 +111,13 @@ void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned 
         tLocal2.n02 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp", 785);
         tLocal2.n01 = 1;
         tLocal2.a08[0].n00 = 3;
-        tLocal2.a08[0].n02 = nArg4;
+        tLocal2.a08[0].n02 = wStringId;
         tLocal2.n06 = 1;
         D2GAME_PACKETS_SendPacket0x27(pLocal1, &tLocal2);
         return;
     }
     Object_140CC7B00_2 tLocal3;
-    sub_0000000140367BA0(&tLocal3, (void*)"%d", nArg4);
+    sub_0000000140367BA0(&tLocal3, (void*)"%d", wStringId);
     void* pLocal4 = UNITS_GetHoverText((UNIT*)pArg2);
     if (pLocal4)
     {

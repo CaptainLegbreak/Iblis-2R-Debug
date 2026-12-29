@@ -80,7 +80,7 @@ struct UNIT
     int cachedSizeX;                        // 0x180
     int cachedSizeY;                        // 0x184
     int n188;                               // 0x188
-    unsigned char n18C;                     // 0x18C
+    unsigned char bInitialized;                     // 0x18C
     int n190;                               // 0x190
     int n194;                               // 0x194
     int n198;                               // 0x198

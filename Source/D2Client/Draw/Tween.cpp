@@ -10,7 +10,7 @@
 struct Object_14068CD10;
 struct Object_14068CD10_1;
 struct Object_14068CE50;
-struct Object_14068D0B0;
+struct D2TweenStrc;
 struct sub_000000014068CC60_Object;
 
 
@@ -38,14 +38,14 @@ struct Object_14068CE50
     void* p18;                              // 0x18
     char _unk0x20[0x8];
 };
-struct Object_14068D0B0
+struct D2TweenStrc
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
     float f08;                              // 0x08
     float f0C;                              // 0x0C
     void* p10;                              // 0x10
-    void* p18;                              // 0x18
+    void* duration;                              // 0x18
     int n20;                                // 0x20
     float f24;                              // 0x24
 };
@@ -63,10 +63,10 @@ extern void* g_0000000149E89A10;   // 0x0000000149E89A10
 
 static float sub_000000014068CEF0(float fArg1);
 static float sub_000000014068CF10(float fArg1);
-static float sub_000000014068D0B0(Object_14068D0B0* pArg1);
-static void sub_000000014068D190(Object_14068D0B0* pArg1);
+static float sub_000000014068D0B0(D2TweenStrc* pArg1);
+static void sub_000000014068D190(D2TweenStrc* pArg1);
 static float sub_000000014068D3C0(int nArg1, float fArg2, float fArg3, float fArg4);
-static void sub_000000014068D440(Object_14068D0B0* pArg1, unsigned char nArg2);
+static void sub_000000014068D440(D2TweenStrc* pArg1, unsigned char nArg2);
 
 extern "C" float cbrtf(float);
 extern "C" float sqrtf(float);
@@ -74,22 +74,22 @@ extern "C" float sqrtf(float);
 // 0x000000014068CC60
 float sub_000000014068CC60(sub_000000014068CC60_Object* pObject)
 {
-    sub_000000014068D190((Object_14068D0B0*)pObject);
+    sub_000000014068D190((D2TweenStrc*)pObject);
     return pObject->fField24;
 }
 
 // 0x000000014068CC90
 bool sub_000000014068CC90(sub_000000014068CC60_Object* pArg1)
 {
-    sub_000000014068D190((Object_14068D0B0*)((Object_14068D0B0*)pArg1));
-    return ((bool(*)(void*, void*))sub_0000000140388CB0)(((Object_14068D0B0*)pArg1)->p10, ((Object_14068D0B0*)pArg1)->p18);
+    sub_000000014068D190((D2TweenStrc*)((D2TweenStrc*)pArg1));
+    return ((bool(*)(void*, void*))sub_0000000140388CB0)(((D2TweenStrc*)pArg1)->p10, ((D2TweenStrc*)pArg1)->duration);
 }
 
 // 0x000000014068CCD0
 void sub_000000014068CCD0(sub_000000014068CC60_Object* pArg1, unsigned char nArg2)
 {
-    sub_000000014068D190((Object_14068D0B0*)pArg1);
-    sub_000000014068D440((Object_14068D0B0*)pArg1, nArg2);
+    sub_000000014068D190((D2TweenStrc*)pArg1);
+    sub_000000014068D440((D2TweenStrc*)pArg1, nArg2);
 }
 
 // 0x000000014068CD10
@@ -174,11 +174,11 @@ float sub_000000014068CFF0(int nArg1, float fArg2)
 }
 
 // 0x000000014068D0B0
-static float sub_000000014068D0B0(Object_14068D0B0* pArg1)
+static float sub_000000014068D0B0(D2TweenStrc* pArg1)
 {
 #line 61 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\Tween.cpp"
-    BC_ASSERT_TEXT(sub_000000014068DBC0(pArg1->p18), "bcToNanoseconds(tween->duration) != 0");
-    float fLocal1 = (float)(long long)sub_000000014068DBC0(pArg1->p10) / (float)(long long)sub_000000014068DBC0(pArg1->p18);
+    BC_ASSERT_TEXT(sub_000000014068DBC0(pArg1->duration), "bcToNanoseconds(tween->duration) != 0");
+    float fLocal1 = (float)(long long)sub_000000014068DBC0(pArg1->p10) / (float)(long long)sub_000000014068DBC0(pArg1->duration);
     float fLocal2 = 1.0f;
     float fLocal3 = 0.0f;
     fLocal1 = ((Object_14073BA90*)sub_0000000140539080(&fLocal1, &fLocal3, &fLocal2))->f00;
@@ -186,7 +186,7 @@ static float sub_000000014068D0B0(Object_14068D0B0* pArg1)
 }
 
 // 0x000000014068D190
-static void sub_000000014068D190(Object_14068D0B0* pArg1)
+static void sub_000000014068D190(D2TweenStrc* pArg1)
 {
     int nLocal1 = PrismGetFrameCount();
     void* pLocal2 = g_0000000149E89A10;
@@ -200,14 +200,14 @@ static void sub_000000014068D190(Object_14068D0B0* pArg1)
         g_0000000149E89A10 = pLocal2;
         g_0000000149E89A08 = pLocal3;
     }
-    if (pArg1->n20 == nLocal1 || sub_000000014068DA30(pArg1->p18, g_0000000145C6CDA8))
+    if (pArg1->n20 == nLocal1 || sub_000000014068DA30(pArg1->duration, g_0000000145C6CDA8))
     {
         return;
     }
     pArg1->n20 = nLocal1;
     void* pLocal6 = sub_000000014068DAB0(pArg1->p10, pLocal2);
     pArg1->p10 = pLocal6;
-    float fLocal7 = sub_000000014068D0B0((Object_14068D0B0*)pArg1);
+    float fLocal7 = sub_000000014068D0B0((D2TweenStrc*)pArg1);
     float fLocal8 = sub_000000014068DB60(pArg1->f08, pArg1->f0C, fLocal7);
     void* pLocal9 = sub_00000001403BE340((Object_1403BE340*)(&pArg1->f08), (Object_1403BE340*)(&pArg1->f0C));
     void* pLocal10 = sub_000000014060B0C0(&pArg1->f08, &pArg1->f0C);
@@ -240,12 +240,12 @@ static float sub_000000014068D3C0(int nArg1, float fArg2, float fArg3, float fAr
 }
 
 // 0x000000014068D440
-static void sub_000000014068D440(Object_14068D0B0* pArg1, unsigned char nArg2)
+static void sub_000000014068D440(D2TweenStrc* pArg1, unsigned char nArg2)
 {
     sub_000000014068D9C0(&pArg1->f0C, &pArg1->f08);
     if (!pArg1->n00)
     {
-        void* pLocal1 = sub_000000014068DA70(pArg1->p18, pArg1->p10);
+        void* pLocal1 = sub_000000014068DA70(pArg1->duration, pArg1->p10);
         pArg1->p10 = pLocal1;
     }
     else
@@ -267,11 +267,11 @@ static void sub_000000014068D440(Object_14068D0B0* pArg1, unsigned char nArg2)
                 pArg1->n00 = 2;
             }
         }
-        void* pLocal6 = (void*)(unsigned long long)(sub_000000014068D3C0(pArg1->n00, sub_000000014068CC60((sub_000000014068CC60_Object*)pArg1), pArg1->f08, pArg1->f0C) * (float)(long long)sub_000000014068DBC0(pArg1->p18));
+        void* pLocal6 = (void*)(unsigned long long)(sub_000000014068D3C0(pArg1->n00, sub_000000014068CC60((sub_000000014068CC60_Object*)pArg1), pArg1->f08, pArg1->f0C) * (float)(long long)sub_000000014068DBC0(pArg1->duration));
         void* pLocal7 = bcFromNanoseconds(pLocal6);
         pArg1->p10 = pLocal7;
     }
-    float fLocal8 = sub_000000014068D0B0((Object_14068D0B0*)pArg1);
+    float fLocal8 = sub_000000014068D0B0((D2TweenStrc*)pArg1);
     float fLocal9 = pArg1->f0C;
     float fLocal10 = pArg1->f08;
     float fLocal11 = sub_000000014068DB60(fLocal10, fLocal9, fLocal8);

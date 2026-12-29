@@ -70,7 +70,7 @@ struct Object_14053EBF0_12;
 struct Object_14053EBF0_2;
 struct Object_14053EBF0_4;
 struct Object_14053EBF0_5;
-struct Object_14053EBF0_6;
+struct D2CofDataStrc;
 struct Object_14053EBF0_7;
 struct Object_14053EBF0_8;
 struct Object_14053EBF0_9;
@@ -438,7 +438,7 @@ struct Object_14053E7C0_7
 struct Object_14053E7C0_8
 {
     char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
+    unsigned char bNumDirections;                  // 0x02
 };
 struct Object_14053EBF0_10
 {
@@ -468,12 +468,12 @@ struct Object_14053EBF0_5
 {
     void* _unk0x00[2];
 };
-struct Object_14053EBF0_6
+struct D2CofDataStrc
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
     unsigned int n08;                   // 0x08
-    unsigned char a0C[12];
+    unsigned char szFileName[12];
     unsigned char n18;                  // 0x18
 };
 struct Object_14053EBF0_7
@@ -2473,13 +2473,13 @@ static void* GFX_LoadHashedEntry(Object_14053EBF0* pArg1, void* pArg2)
         sub_00000001405478E0((Registry_1409A3300*)(&pLocal16->n10), &tLocal1);
         pLocal16->p18 = pLocal15;
         pLocal16->n0C = *(int*)((char*)&pLocal6 + 0);
-        Object_14053E7C0_8* pLocal17 = (Object_14053E7C0_8*)pLocal16->p18;
+        Object_14053E7C0_8* swapCofHeader = (Object_14053E7C0_8*)pLocal16->p18;
         if (false)
         {
-            sub_0000000140547050(&pLocal17);
+            sub_0000000140547050(&swapCofHeader);
         }
 #line 449 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_TEXT(pLocal17->n02 <= 64, "swapCofHeader->bNumDirections <= 64");
+        BC_ASSERT(swapCofHeader->bNumDirections <= 64);
         int nLocal18 = GFX_HashName(&tLocal1);
         pLocal16->p00 = (void*)pArg1->a18[nLocal18];
         pArg1->a18[nLocal18] = (long long)pLocal16;
@@ -2538,7 +2538,7 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
     unsigned int nLocal13 = 0;
     while (nLocal12)
     {
-        Object_14053EBF0_6* pLocal14 = (Object_14053EBF0_6*)pLocal11;
+        D2CofDataStrc* pLocal14 = (D2CofDataStrc*)pLocal11;
         if (pLocal14->n04)
         {
             pLocal14->n04 = 0;
@@ -2557,9 +2557,9 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
         pLocal11 = (Object_14053EBF0_12*)(&((char*)pLocal11)[nLocal17]);
         nLocal12 -= nLocal17;
 #line 560 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_TEXT(strlen((const char*)pLocal14->a0C) == 7, "bcStrLen(ptCofData->szFileName) == 7");
+        BC_ASSERT_TEXT(strlen((const char*)pLocal14->szFileName) == 7, "bcStrLen(ptCofData->szFileName) == 7");
 #line 561 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_TEXT((char)pLocal14->a0C[0], "ptCofData->szFileName[0] != '\\0'");
+        BC_ASSERT_TEXT((char)pLocal14->szFileName[0], "ptCofData->szFileName[0] != '\\0'");
         pLocal11 = (Object_14053EBF0_12*)(&((char*)pLocal11)[pLocal14->n08]);
         nLocal12 -= pLocal14->n08;
         nLocal13 += pLocal14->n08 + 32ULL;
@@ -2971,7 +2971,7 @@ static int sub_0000000140540260(void* pArg1, int nArg2)
     {
         Object_140540260 tLocal7;
 #line 1465 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal7), &c1 = *(Object_140411250*)(&nArg2), &c2 = *(Object_140411250*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by monster (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by monster (%i)", (&c1)->n00, (&c2)->n00); return ((bool(*)(void*, void*))sub_0000000140546760)(&record, &pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal7), &c1 = *(D2AutomapTilesetStrc*)(&nArg2), &c2 = *(D2AutomapTilesetStrc*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by monster (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by monster (%i)", (&c1)->tileChunkPaths, (&c2)->tileChunkPaths); return ((bool(*)(void*, void*))sub_0000000140546760)(&record, &pLocal1););
         exit(-1);
     }
     return 1;
@@ -3035,7 +3035,7 @@ static int GFX_LoadObjectGfx(void* pArg1, unsigned int nArg2)
     {
         Object_140540550_1 tLocal9;
 #line 1554 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal9), &c1 = *(Object_140411250*)(&nArg2), &c2 = *(Object_140411250*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by object (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by object (%i)", (&c1)->n00, (&c2)->n00); return ((bool(*)(void*, void*))sub_0000000140546760)(&record, &pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(char*)(&tLocal9), &c1 = *(D2AutomapTilesetStrc*)(&nArg2), &c2 = *(D2AutomapTilesetStrc*)(&nLocal2)), "0", "csprintf(szTemp, \"[GFX.CPP] Mode (%i) is not used by object (%i)\", nMode, nClass)", void* pLocal1 = sub_0000000140547950((&c0), (void*)"[GFX.CPP] Mode (%i) is not used by object (%i)", (&c1)->tileChunkPaths, (&c2)->tileChunkPaths); return ((bool(*)(void*, void*))sub_0000000140546760)(&record, &pLocal1););
         exit(-1);
     }
     return 1;

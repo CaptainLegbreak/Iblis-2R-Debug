@@ -1539,7 +1539,7 @@ struct Object_140BBF920_2
 };
 struct Object_140BBFBA0
 {
-    unsigned char n00;                      // 0x00
+    unsigned char m_shutdown;                      // 0x00
     char _unk0x01[0x19F];
     unsigned char n1A0;                     // 0x1A0
     char _unk0x1A1[0x7];
@@ -3727,7 +3727,7 @@ static int sub_0000000140BAFD90(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         return 1;
     }
     int nLocal2 = 1;
-    int nLocal3 = 0;
+    int nQuantity = 0;
     int aLocal17[] = { 0, 0, 0 };
     int aLocal18[] = { 0, 0, 0 };
     int nLocal4 = 0;
@@ -3764,7 +3764,7 @@ static int sub_0000000140BAFD90(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                 {
                     if (!sub_0000000143776CB0((char*)aLocal13, (char*)"qty"))
                     {
-                        nLocal3 = sub_0000000143A6B4B0((char const*)(&aLocal13[4]));
+                        nQuantity = sub_0000000143A6B4B0((char const*)(&aLocal13[4]));
                     }
                     else
                     {
@@ -3978,21 +3978,21 @@ static int sub_0000000140BAFD90(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                         {
                             UNITS_SetFlag((UNIT*)pLocal38, 0x8000, 1);
                         }
-                        if (nLocal3 > 0)
+                        if (nQuantity > 0)
                         {
-                            if (nLocal3 > 1000 && strcmp((const char*)pLocal11, "gld"))
+                            if (nQuantity > 1000 && strcmp((const char*)pLocal11, "gld"))
                             {
-                                nLocal3 = 100;
+                                nQuantity = 100;
                             }
 #line 4070 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-                            BC_ASSERT_TEXT(nLocal3 >= 0, "nQuantity >= 0");
+                            BC_ASSERT(nQuantity >= 0);
                             if (ITEMSIsA((UNIT*)pLocal38, 4))
                             {
-                                StatsSetCurrentStat((UNIT*)pLocal38, 14, nLocal3);
+                                StatsSetCurrentStat((UNIT*)pLocal38, 14, nQuantity);
                             }
                             else
                             {
-                                STATLIST_SetUnitStat((UNIT*)pLocal38, 70, nLocal3, 0);
+                                STATLIST_SetUnitStat((UNIT*)pLocal38, 70, nQuantity, 0);
                             }
                         }
                         sub_0000000140C099D0(pArg1, 0, (UNIT*)pLocal38, (ROOM*)pLocal30, tLocal31.n00, tLocal31.n04);
@@ -5837,7 +5837,7 @@ static void sub_0000000140BB8380(void* pArg1)
 int sub_0000000140BB8540(unsigned char nArg1, void* pArg2)
 {
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    int nLocal1 = sub_00000001419D9380((Object_1419D9380*)pLocal2->p1270, (char*)pArg2, 0);
+    int nLocal1 = sub_00000001419D9380((Object_1419D9380*)pLocal2->hStatsIdx, (char*)pArg2, 0);
     if (nLocal1 >= 0)
     {
         return nLocal1;
@@ -5858,7 +5858,7 @@ int sub_0000000140BB85A0(unsigned char nArg1, void* pArg2)
         if (!pLocal4)
             continue;
         int nLocal5 = pLocal4->skilldesc;
-        if (nLocal5 < 0 || (unsigned long long)(long long)nLocal5 >= (unsigned long long)((void*)pLocal1->tbl1190.size()))
+        if (nLocal5 < 0 || (unsigned long long)(long long)nLocal5 >= (unsigned long long)((void*)pLocal1->skillDescTbl.size()))
             continue;
         Object_140BB85A0* pLocal6 = (Object_140BB85A0*)sub_000000014038E6C0(nArg1, nLocal3);
         if (!pLocal6)
@@ -6223,7 +6223,7 @@ int sub_0000000140BB96D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
     tLocal1.n68 = nArg4;
     tLocal1.n24 = nLocal2 + nArg5;
     tLocal1.n28 = nLocal3 + nArg6;
-    tLocal1.n20 = nArg7;
+    tLocal1.eClass = nArg7;
     UNIT* pLocal4 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
     D2ClientStrc* pLocal5 = UnitGetClient(pArg2);
     MISSILES_SyncToClient(pLocal5, pArg1, pLocal4, 1);
@@ -6764,14 +6764,14 @@ void sub_0000000140BBF920(Object_140BBF920* pArg1, void* pArg2)
 }
 
 // 0x0000000140BBFBA0
-void* sub_0000000140BBFBA0(Object_140BBFBA0* pArg1, void* pArg2, void* pArg3, int nArg4, unsigned char nArg5)
+void* sub_0000000140BBFBA0(Object_140BBFBA0* pArg1, void* pArg2, void* pArg3, int pri, unsigned char nArg5)
 {
 #line 264 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->n00), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
+    BC_ASSERT_TEXT(!sub_000000014033AD00(&pArg1->m_shutdown), "!m_shutdown", "Cannot enqueue a job before initializing the job system or while shutting down!");
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\Jobs.h"
-    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || nArg4 == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
+    BC_ASSERT_NAMED(sub_0000000140356FE0(sub_0000000140357720(nArg5, 2)) || pri == 0, "!(flags & JobMask::FileOperation) || pri == JobPriority::Normal", "\"FileOperation jobs may never be higher priority than normal or they may starve other critical work!\\n\" \"Ensure that all calls to EnqueueJob in code do not violate this rule!\"\0", "FileOperation jobs may never be higher priority than normal or they may starve other critical work!\nEnsure that all calls to EnqueueJob in code do not violate this rule!");
     if (sub_0000000140357710(sub_0000000140357720(nArg5, 2)))
-        nArg4 = 0;
+        pri = 0;
     void* pLocal1 = sub_0000000141974F10((void*)72, (void*)8);
     void* pLocal2 = operator new(72, pLocal1);
     void* pLocal3;
@@ -6782,7 +6782,7 @@ void* sub_0000000140BBFBA0(Object_140BBFBA0* pArg1, void* pArg2, void* pArg3, in
     sub_0000000140BBF790(&((Object_140BBFBA0_3*)sub_0000000140357520(&pLocal3))->n08, pLocal5);
     void* pLocal6 = sub_0000000140357540(&pArg1->n1A0);
     void* pLocal7 = sub_0000000140363580(&pLocal3);
-    sub_0000000141975770(pLocal6, pLocal7, nArg4);
+    sub_0000000141975770(pLocal6, pLocal7, pri);
     sub_00000001403555E0((void**)pArg2, &pLocal3);
     sub_0000000140356950(&pLocal3);
     return pArg2;

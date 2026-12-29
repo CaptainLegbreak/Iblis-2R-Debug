@@ -172,7 +172,7 @@ struct Object_143FB48D0_1
 };
 struct Object_143FB49E0
 {
-    void* p00;                          // 0x00
+    void* m_rule;                          // 0x00
 };
 struct Object_143FB4AD0_1
 {
@@ -276,10 +276,10 @@ void sub_0000000143FB36B0(Object_143FB36B0* pArg1, void* rule)
 {
 #line 29 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
     BC_ASSERT(rule);
-    pArg1->p00 = rule;
+    pArg1->m_rule = rule;
     ((Object_143FB3810*)pArg1)->sub_0000000143FB3810();
 #line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    BC_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->n18), "!m_listData.empty()");
+    BC_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->m_listData), "!m_listData.empty()");
 }
 
 // 0x0000000143FB37C0
@@ -294,14 +294,14 @@ void sub_0000000143FB37C0(Object_143FB36B0* pArg1, unsigned char nArg2, void* pA
 void sub_0000000143FB3E50(Object_143FB35E0* pArg1)
 {
 #line 124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    BC_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->n18), "!m_listData.empty()");
+    BC_ASSERT_TEXT(!sub_0000000143FBC830(&pArg1->m_listData), "!m_listData.empty()");
     void* pLocal1 = sub_0000000143FBA550(pArg1);
     sub_0000000143FBC7D0(pLocal1);
     sub_0000000143FBD7F0(pLocal1, (void*)(long long)DataTablesGetNumItemUICategories(GetGlobalInitParams().gameVersion));
     bool nLocal2 = !pArg1->n10;
     void* pLocal3 = 0;
     sub_0000000143FBCD10(pLocal1, &pLocal3);
-    void* pLocal4 = &pArg1->n18;
+    void* pLocal4 = &pArg1->m_listData;
     void* pLocal5;
     sub_0000000143FBC530(pLocal4, &pLocal5);
     void* pLocal6;
@@ -406,16 +406,16 @@ bool sub_0000000143FB4320(Object_143FB35E0* pArg1, unsigned short nArg2)
 // 0x0000000143FB4580
 void sub_0000000143FB4580(Object_143FB35E0* pArg1, unsigned short nArg2, unsigned char nArg3)
 {
-    void* pLocal1 = sub_0000000143FB47B0(pArg1, nArg2);
+    void* listEntry = sub_0000000143FB47B0(pArg1, nArg2);
 #line 249 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    if (!BC_VERIFY_TEXT(pLocal1, "listEntry"))
+    if (!BC_VERIFY(listEntry))
     {
         return;
     }
     Object_143FB4580 tLocal2;
-    sub_0000000143FB8910((Object_143FB4580*)(&tLocal2), pLocal1, (unsigned char)sub_0000000143F20A80(pLocal1));
+    sub_0000000143FB8910((Object_143FB4580*)(&tLocal2), listEntry, (unsigned char)sub_0000000143F20A80(listEntry));
     unsigned char nLocal3 = 1;
-    ((Interface_143FB4580*)pLocal1)->vf2(nArg3, 1, &tLocal2);
+    ((Interface_143FB4580*)listEntry)->vf2(nArg3, 1, &tLocal2);
     void* pLocal4 = &pArg1->n60;
     void* pLocal6;
     void* pLocal5;
@@ -446,7 +446,7 @@ void* sub_0000000143FB47B0(void* pArg1, unsigned short nArg2)
 // 0x0000000143FB4820
 void sub_0000000143FB4820(Object_143FB35E0* pArg1)
 {
-    void* pLocal1 = &pArg1->n18;
+    void* pLocal1 = &pArg1->m_listData;
     void* pLocal2;
     sub_0000000143FBC530(pLocal1, &pLocal2);
     void* pLocal3;
@@ -473,7 +473,7 @@ void sub_0000000143FB48D0(Object_143FB35E0* pArg1)
 void sub_0000000143FB4930(Object_143FB36B0* pArg1)
 {
     sub_0000000143FBC7D0(&pArg1->n40);
-    sub_0000000143FBC760(&pArg1->n18);
+    sub_0000000143FBC760(&pArg1->m_listData);
     sub_0000000143FBD970(&pArg1->n40);
     sub_0000000143FBA1C0(&pArg1->n60);
 }
@@ -488,9 +488,9 @@ void* sub_0000000143FB4990(Object_143FB35E0* pArg1, int nArg2)
 void sub_0000000143FB49E0(Object_143FB49E0* pArg1, unsigned char nArg2, int nArg3)
 {
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    if (BC_VERIFY_TEXT(pArg1->p00, "m_rule"))
+    if (BC_VERIFY_TEXT(pArg1->m_rule, "m_rule"))
     {
-        void* pLocal1 = pArg1->p00;
+        void* pLocal1 = pArg1->m_rule;
         sub_0000000140641280((Object_140471D70*)pLocal1, nArg2, nArg3);
     }
 }
@@ -499,9 +499,9 @@ void sub_0000000143FB49E0(Object_143FB49E0* pArg1, unsigned char nArg2, int nArg
 void sub_0000000143FB4A60(Object_143FB36B0* pArg1, int nArg2)
 {
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleViewModel.cpp"
-    if (BC_VERIFY_TEXT(pArg1->p00, "m_rule"))
+    if (BC_VERIFY_TEXT(pArg1->m_rule, "m_rule"))
     {
-        void* pLocal1 = pArg1->p00;
+        void* pLocal1 = pArg1->m_rule;
         sub_00000001406FA9C0(pLocal1, nArg2);
     }
 }
@@ -592,7 +592,7 @@ void sub_0000000143FB4D00(Object_143FB35E0* pArg1, int nArg2, unsigned char nArg
         sub_0000000143FB8DC0(&pLocal7);
         sub_0000000143FB8F10(&tLocal4);
     }
-    void* pLocal8 = &pArg1->n18;
+    void* pLocal8 = &pArg1->m_listData;
     void* pLocal9;
     sub_0000000143FBC530(pLocal8, &pLocal9);
     void* pLocal10;
@@ -638,7 +638,7 @@ void sub_0000000143FB5070(void** pArg1, void* pArg2)
 unsigned short sub_0000000143FB50D0(Object_143FB36B0* pArg1, int nArg2)
 {
     unsigned short nLocal1 = 0;
-    void* pLocal2 = &pArg1->n18;
+    void* pLocal2 = &pArg1->m_listData;
     void* pLocal3;
     sub_0000000143FBC530(pLocal2, &pLocal3);
     void* pLocal4;
@@ -652,8 +652,8 @@ unsigned short sub_0000000143FB50D0(Object_143FB36B0* pArg1, int nArg2)
         else if (nArg2 == 1 && !sub_0000000143FBA600(pLocal6))
             nLocal1 += sub_0000000143FCCAD0(pLocal6);
     }
-    if (nArg2 == 1 && ((Object_140471D70 *)pArg1->p00))
-        nLocal1 += sub_00000001406463F0(((Object_140471D70 *)pArg1->p00)) ? 1 : 0;
+    if (nArg2 == 1 && ((Object_140471D70 *)pArg1->m_rule))
+        nLocal1 += sub_00000001406463F0(((Object_140471D70 *)pArg1->m_rule)) ? 1 : 0;
     return nLocal1;
 }
 
@@ -668,9 +668,9 @@ void sub_0000000143FB5220(void* pArg1, int nArg2)
 // 0x0000000143FB5330
 void sub_0000000143FB5330(Object_143FB36B0* pArg1)
 {
-    if (pArg1->p00 && sub_00000001406461D0(pArg1->p00))
+    if (pArg1->m_rule && sub_00000001406461D0(pArg1->m_rule))
     {
-        void* pLocal1 = &pArg1->n18;
+        void* pLocal1 = &pArg1->m_listData;
         void* pLocal2;
         sub_0000000143FBC530(pLocal1, &pLocal2);
         void* pLocal3;

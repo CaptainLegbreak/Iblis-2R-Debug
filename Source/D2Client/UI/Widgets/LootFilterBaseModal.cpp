@@ -63,7 +63,7 @@ void sub_0000000143F385F0(LootFilterBaseModal* pThis)
     pThis->m_parent = sub_0000000143F38FB0((void*)"LootFilterProfilePanel");
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterBaseModal.cpp"
     BC_ASSERT_TEXT(pThis->m_parent, "m_parent");
-    pThis->p2A8 = sub_0000000143F392C0(pThis->m_parent);
+    pThis->m_viewModel = sub_0000000143F392C0(pThis->m_parent);
     if (!sub_0000000140336790())
     {
         sub_00000001415B6180(pThis);
@@ -125,7 +125,7 @@ void sub_0000000143F38800(LootFilterBaseModal* pThis, Object_143F38800* pArg2)
 // 0x0000000143F38B10
 void* sub_0000000143F38B10(LootFilterBaseModal* pThis, void* pArg2)
 {
-    void* pLocal1 = pThis->p2A8 ? sub_0000000143F1D4A0(pThis->p2A8) : 0;
+    void* pLocal1 = pThis->m_viewModel ? sub_0000000143F1D4A0(pThis->m_viewModel) : 0;
     D2Value1414FAA90Strc(pArg2, (void*)&(const Temp_140335510&)(pLocal1 ? Temp_140335510(sub_0000000140479AF0((D2Record1403C3FE0Strc*)pLocal1)) : By_38B10::sub_0000000140339830()));
     return pArg2;
 }
@@ -146,7 +146,7 @@ void* sub_0000000143F38FE0(LootFilterBaseModal* pThis, void* pArg2, void* pArg3)
     sub_00000001406BCAF0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C21F8;
     pThis->m_parent = 0;
-    pThis->p2A8 = 0;
+    pThis->m_viewModel = 0;
     return (Object_143F38FE0*)pThis;
 }
 

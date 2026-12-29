@@ -30,8 +30,8 @@ void sub_0000000143FBDB10(Object_143FBDB10* pArg1, int valueStat, int maxValueSt
 {
 #line 9 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
     BC_ASSERT(valueStat != STATS_NONE && maxValueStat != STATS_NONE, "Must provide real stats");
-    pArg1->n00 = valueStat;
-    pArg1->n04 = maxValueStat;
+    pArg1->m_valueStat = valueStat;
+    pArg1->m_maxValueStat = maxValueStat;
     pArg1->p30 = pArg4;
     pArg1->p38 = pArg5;
     pArg1->n40 = nArg6;
@@ -42,7 +42,7 @@ void sub_0000000143FBDB10(Object_143FBDB10* pArg1, int valueStat, int maxValueSt
 void sub_0000000143FBDBC0(Object_143FBDB10* pArg1)
 {
 #line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
-    BC_ASSERT_TEXT(pArg1->n00 != -1 && pArg1->n04 != -1, "m_valueStat != STATS_NONE && m_maxValueStat != STATS_NONE", "Must call Initialize() before using");
+    BC_ASSERT_TEXT(pArg1->m_valueStat != -1 && pArg1->m_maxValueStat != -1, "m_valueStat != STATS_NONE && m_maxValueStat != STATS_NONE", "Must call Initialize() before using");
     void* pLocal1 = (void*)TIME_GetNanoseconds();
     if (!UnitGetControl(UnitGetControlIndex()))
     {
@@ -100,10 +100,10 @@ void sub_0000000143FBDDA0(Object_143FBDB10* pArg1, void* pArg2, int nArg3)
 int sub_0000000143FBDDF0(Object_143FBDB10* pArg1)
 {
 #line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
-    BC_ASSERT_TEXT(pArg1->n00 != -1, "m_valueStat != STATS_NONE", "Must call Initialize() before using");
+    BC_ASSERT_TEXT(pArg1->m_valueStat != -1, "m_valueStat != STATS_NONE", "Must call Initialize() before using");
     if (UnitGetControl(UnitGetControlIndex()))
     {
-        int nLocal1 = pArg1->n00;
+        int nLocal1 = pArg1->m_valueStat;
         void* pLocal2 = UnitGetControl(UnitGetControlIndex());
         return StatsGetCurrentStat((UNIT*)pLocal2, nLocal1, 0);
     }

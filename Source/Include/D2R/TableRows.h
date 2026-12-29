@@ -1924,3 +1924,91 @@ struct D2UniqueMonsterTxt                 // monumod.txt
     int constants;                          // 0x1C
 };
 static_assert(sizeof(D2UniqueMonsterTxt) == 0x20, "D2UniqueMonsterTxt");
+
+struct D2SkillDescTxt                 // skilldesc.txt
+{
+    short skilldesc;                        // 0x00
+    char skillpage;                         // 0x02
+    char skillrow;                          // 0x03
+    char skillcolumn;                       // 0x04
+    char ListRow;                           // 0x05
+    unsigned char iconcel;                  // 0x06
+    unsigned char hireableiconcel;          // 0x07
+    short strName;                          // 0x08
+    short strShort;                         // 0x0A
+    short strLong;                          // 0x0C
+    short strAlt;                           // 0x0E
+    unsigned short descdam;                 // 0x10
+    unsigned short descatt;                 // 0x12
+    int ddamCalc[2];                        // 0x14  ddam calc1 to ddam calc2
+    unsigned char p1dmelem;                 // 0x1C
+    unsigned char p2dmelem;                 // 0x1D
+    unsigned char p3dmelem;                 // 0x1E
+    char _unk0x1F[0x1];
+    int p1dmmin;                            // 0x20
+    int p2dmmin;                            // 0x24
+    int p3dmmin;                            // 0x28
+    int p1dmmax;                            // 0x2C
+    int p2dmmax;                            // 0x30
+    int p3dmmax;                            // 0x34
+    unsigned short descmissile[3];          // 0x38  descmissile1 to descmissile3
+    unsigned char descline[6];              // 0x3E  descline1 to descline6
+    union
+    {
+        unsigned char dsc2line[5];          // 0x44  dsc2line1 to dsc2line5
+        struct { unsigned char dsc2line1, dsc2line2, dsc2line3, dsc2line4, dsc2line5; };
+    };
+    union
+    {
+        unsigned char dsc3line[7];          // 0x49  dsc3line1 to dsc3line7
+        struct { unsigned char dsc3line1, dsc3line2, dsc3line3, dsc3line4, dsc3line5, dsc3line6, dsc3line7; };
+    };
+    unsigned short desctexta[6];            // 0x50  desctexta1 to desctexta6
+    union
+    {
+        short dsc2texta[5];                 // 0x5C  dsc2texta1 to dsc2texta5
+        struct { short dsc2texta1, dsc2texta2, dsc2texta3, dsc2texta4, dsc2texta5; };
+    };
+    union
+    {
+        short dsc3texta[7];                 // 0x66  dsc3texta1 to dsc3texta7
+        struct { short dsc3texta1, dsc3texta2, dsc3texta3, dsc3texta4, dsc3texta5, dsc3texta6, dsc3texta7; };
+    };
+    unsigned short desctextb[6];            // 0x74  desctextb1 to desctextb6
+    union
+    {
+        short dsc2textb[5];                 // 0x80  dsc2textb1 to dsc2textb5
+        struct { short dsc2textb1, dsc2textb2, dsc2textb3, dsc2textb4, dsc2textb5; };
+    };
+    union
+    {
+        short dsc3textb[7];                 // 0x8A  dsc3textb1 to dsc3textb7
+        struct { short dsc3textb1, dsc3textb2, dsc3textb3, dsc3textb4, dsc3textb5, dsc3textb6, dsc3textb7; };
+    };
+    int desccalca[6];                       // 0x98  desccalca1 to desccalca6
+    union
+    {
+        int dsc2calca[5];                   // 0xB0  dsc2calca1 to dsc2calca5
+        struct { int dsc2calca1, dsc2calca2, dsc2calca3, dsc2calca4, dsc2calca5; };
+    };
+    union
+    {
+        int dsc3calca[7];                   // 0xC4  dsc3calca1 to dsc3calca7
+        struct { int dsc3calca1, dsc3calca2, dsc3calca3, dsc3calca4, dsc3calca5, dsc3calca6, dsc3calca7; };
+    };
+    int desccalcb[6];                       // 0xE0  desccalcb1 to desccalcb6
+    union
+    {
+        int dsc2calcb[5];                   // 0xF8  dsc2calcb1 to dsc2calcb5
+        struct { int dsc2calcb1, dsc2calcb2, dsc2calcb3, dsc2calcb4, dsc2calcb5; };
+    };
+    union
+    {
+        int dsc3calcb[7];                   // 0x10C  dsc3calcb1 to dsc3calcb7
+        struct { int dsc3calcb1, dsc3calcb2, dsc3calcb3, dsc3calcb4, dsc3calcb5, dsc3calcb6, dsc3calcb7; };
+    };
+    unsigned short itemProcText;            // 0x128
+    unsigned char itemProcDesclineCount;    // 0x12A
+    char _unk0x12B[0x1];
+};
+static_assert(sizeof(D2SkillDescTxt) == 0x12C, "D2SkillDescTxt");

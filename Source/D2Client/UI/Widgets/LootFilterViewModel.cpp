@@ -85,7 +85,7 @@ struct Element_140473FA0
 };
 struct Object_143FAB100
 {
-    void* p00;                          // 0x00
+    void* m_lootFilterConfig;                          // 0x00
 };
 struct Object_143FAC1D0_9
 {
@@ -260,9 +260,9 @@ void* sub_0000000143FACB50(void* pArg1, void* pArg2);
 // 0x0000000143FAB100
 void sub_0000000143FAB100(Object_143FAB100* pArg1)
 {
-    pArg1->p00 = sub_00000001403A8980(sub_0000000140642760());
+    pArg1->m_lootFilterConfig = sub_00000001403A8980(sub_0000000140642760());
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    BC_ASSERT_TEXT(pArg1->p00, "m_lootFilterConfig");
+    BC_ASSERT_TEXT(pArg1->m_lootFilterConfig, "m_lootFilterConfig");
 }
 
 // 0x0000000143FAB1A0
@@ -314,15 +314,15 @@ bool sub_0000000143FAB320(void** pArg1)
 void sub_0000000143FAB5A0(Object_143FAB1A0* pArg1, void* pArg2)
 {
 #line 69 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
-    BC_ASSERT_TEXT(!sub_00000001403975D0(pArg2) && pArg1->p00, "!profileName.empty() && m_lootFilterConfig");
+    BC_ASSERT_TEXT(!sub_00000001403975D0(pArg2) && pArg1->m_lootFilterConfig, "!profileName.empty() && m_lootFilterConfig");
     if (((Class_1403BD260*)pArg2)->operator==(StrGetStringByKey(blz::string_view("SelectAProfile"))))
     {
-        sub_00000001406426B0((Object_140641D70*)pArg1->p00);
+        sub_00000001406426B0((Object_140641D70*)pArg1->m_lootFilterConfig);
         pArg1->p08 = 0;
     }
     else
     {
-        void* pLocal1 = pArg1->p00;
+        void* pLocal1 = pArg1->m_lootFilterConfig;
         pArg1->p08 = sub_0000000140641E80((Object_140641D70*)pLocal1, pArg2);
     }
     void* player = UnitGetControl(UnitGetControlIndex());
@@ -407,7 +407,7 @@ bool sub_0000000143FABAF0(Object_143FAB1A0* pArg1, void* pArg2, void* pArg3)
 {
     if (sub_0000000140642710(pArg3, 1))
         return false;
-    void* pLocal1 = pArg1->p00;
+    void* pLocal1 = pArg1->m_lootFilterConfig;
     if (sub_0000000140641FB0(pLocal1, pArg2, pArg3))
     {
         sub_0000000143FAB5A0((Object_143FAB1A0*)pArg1, pArg3);

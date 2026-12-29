@@ -505,7 +505,7 @@ void sub_00000001407455E0(BankPanel* pThis)
             for (; (void*)(long long)nLocal12 < sub_000000014069E350((Object_14069E350*)widget); ++nLocal12)
             {
                 void* pLocal13 = sub_000000014074AE30(widget, nLocal12);
-                int nLocal14 = sub_00000001408CB310((Object_140533780*)pLocal13);
+                int nLocal14 = sub_00000001408CB310((D2AdvancedStashSlotWidgetStrc*)pLocal13);
                 Object_140641070_1 tLocal15;
                 Insert(&tLocal7, &tLocal15, &nLocal14);
             }
@@ -870,26 +870,26 @@ void sub_0000000140746DF0(BankPanel* pThis)
     if (!pThis->m_horadricCube)
         return;
     void* pLocal1 = pThis->m_horadricCube;
-    Object_140746DF0_1* pLocal2 = (Object_140746DF0_1*)sub_000000014072BAE0(pLocal1, (void*)"horadriccube_grid");
+    Object_140746DF0_1* gridWidget = (Object_140746DF0_1*)sub_000000014072BAE0(pLocal1, (void*)"horadriccube_grid");
     void* pLocal3 = pThis->m_horadricCube;
-    Object_140746DF0_2* pLocal4 = (Object_140746DF0_2*)sub_0000000140699470(pLocal3, (void*)"convert");
+    Object_140746DF0_2* transmuteButton = (Object_140746DF0_2*)sub_0000000140699470(pLocal3, (void*)"convert");
     void* pLocal5 = pThis->m_horadricCube;
-    Object_140746DF0_3* pLocal6 = (Object_140746DF0_3*)sub_0000000140366710(pLocal5, (void*)"horadriccube_cover");
+    Object_140746DF0_3* cubeCover = (Object_140746DF0_3*)sub_0000000140366710(pLocal5, (void*)"horadriccube_cover");
     if (!
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_VERIFY_TEXT(pLocal2, "gridWidget") || !
+        BC_VERIFY(gridWidget) || !
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_VERIFY_TEXT(pLocal4, "transmuteButton") || !
+        BC_VERIFY(transmuteButton) || !
 #line 733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
-        BC_VERIFY_TEXT(pLocal6, "cubeCover"))
+        BC_VERIFY(cubeCover))
         return;
     bool bLocal7 = sub_0000000140749510();
-    pLocal2->Slot9(bLocal7);
-    pLocal2->Slot10(bLocal7);
-    pLocal4->Slot9(bLocal7);
-    pLocal4->Slot10(bLocal7);
-    pLocal6->Slot9(!bLocal7 ? true : false);
-    pLocal6->Slot10(!bLocal7 ? true : false);
+    gridWidget->Slot9(bLocal7);
+    gridWidget->Slot10(bLocal7);
+    transmuteButton->Slot9(bLocal7);
+    transmuteButton->Slot10(bLocal7);
+    cubeCover->Slot9(!bLocal7 ? true : false);
+    cubeCover->Slot10(!bLocal7 ? true : false);
 }
 
 // 0x0000000140747030

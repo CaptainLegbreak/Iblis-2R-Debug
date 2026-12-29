@@ -1037,10 +1037,10 @@ void ACT4Q2_Callback08_MonsterKilled(Quest* pArg1, D2QuestArgStrc* pArg2)
 // 0x0000000140F2F8A0
 void sub_0000000140F2F8A0(D2GameStrc** pArg1, unsigned char nArg2)
 {
-    D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(*pArg1, 24);
+    D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(*pArg1, 24);
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
-    BC_ASSERT_TEXT(pLocal1 && pLocal1->bNotIntro, "pQuestInfo && pQuestInfo->bInThisGame");
-    Object_140F2F8A0* pLocal2 = (Object_140F2F8A0*)(&pLocal1->tState);
+    BC_ASSERT_TEXT(pQuestInfo && pQuestInfo->bNotIntro, "pQuestInfo && pQuestInfo->bInThisGame");
+    Object_140F2F8A0* pLocal2 = (Object_140F2F8A0*)(&pQuestInfo->tState);
     pLocal2->n04 = 1;
     pLocal2->n03 = 1;
     pLocal2->n08 = 4;

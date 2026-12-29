@@ -526,33 +526,33 @@ static void sub_0000000140B85E60(unsigned char nArg1, DRLG_LEVEL* pArg2)
     }
     if (pLocal1->n00 & 32 && !(pLocal1->n00 & 64))
     {
-        int nLocal3 = 0;
+        int fAdded = 0;
         if ((int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pArg2->tSeed), 2, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"), 481)))
         {
             int nLocal4 = 0;
-            for (; nLocal4 < pLocal1->nB4 && !nLocal3; ++nLocal4)
+            for (; nLocal4 < pLocal1->nB4 && !fAdded; ++nLocal4)
             {
                 int nLocal5 = 0;
-                for (; nLocal5 < pLocal1->nB0 && !nLocal3; ++nLocal5)
+                for (; nLocal5 < pLocal1->nB0 && !fAdded; ++nLocal5)
                 {
-                    nLocal3 = sub_0000000140B85D10(nArg1, pArg2, nLocal4, nLocal5);
+                    fAdded = sub_0000000140B85D10(nArg1, pArg2, nLocal4, nLocal5);
                 }
             }
         }
         else
         {
             int nLocal6 = 0;
-            for (; nLocal6 < pLocal1->nB4 && !nLocal3; ++nLocal6)
+            for (; nLocal6 < pLocal1->nB4 && !fAdded; ++nLocal6)
             {
                 int nLocal7 = 0;
-                for (; nLocal7 < pLocal1->nB0 && !nLocal3; ++nLocal7)
+                for (; nLocal7 < pLocal1->nB0 && !fAdded; ++nLocal7)
                 {
-                    nLocal3 = sub_0000000140B85D10(nArg1, pArg2, nLocal7, nLocal6);
+                    fAdded = sub_0000000140B85D10(nArg1, pArg2, nLocal7, nLocal6);
                 }
             }
         }
 #line 502 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutWild.cpp"
-        BC_VERIFY_TEXT(nLocal3, "fAdded");
+        BC_VERIFY(fAdded);
     }
     if (pLocal1->n00 & 28 && !(pLocal1->n00 & 64))
     {

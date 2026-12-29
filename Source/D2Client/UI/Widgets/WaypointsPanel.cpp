@@ -487,12 +487,12 @@ Object_1406A3CB0* sub_00000001406A3CB0(void* pOwner, void* pFirst, void* pSecond
 void sub_000000014069F9E0(WaypointsPanel* pThis)
 {
     g_0000000149E89BA0 = -1;
-    pThis->p170 = sub_00000001406A2CF0(pThis, (void*)"Tabs");
+    pThis->m_tabBar = sub_00000001406A2CF0(pThis, (void*)"Tabs");
 #line 128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    if (BC_VERIFY_TEXT(pThis->p170, "m_tabBar", "No tabs specified for waypoints panel"))
+    if (BC_VERIFY_TEXT(pThis->m_tabBar, "m_tabBar", "No tabs specified for waypoints panel"))
     {
         int nLocal1 = 0;
-        for (; nLocal1 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal1)
+        for (; nLocal1 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->m_tabBar); ++nLocal1)
         {
             Object_14069F9E0_1 tLocal2;
             sub_00000001406A2E70(*(char(*)[0x14])&tLocal2, "Tab%d", nLocal1);
@@ -500,12 +500,12 @@ void sub_000000014069F9E0(WaypointsPanel* pThis)
             sub_00000001415B1300((Object_140533780*)pThis, pLocal3 ? Base_14064A530((Widget*)pLocal3, &tLocal2, pThis) : 0);
         }
     }
-    void* pLocal4 = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Templates");
+    void* templates = sub_00000001415B16D0((Object_1415B16D0*)pThis, (void*)"Templates");
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-    if (BC_VERIFY_TEXT(pLocal4, "templates", "Missing waypoints button templates"))
+    if (BC_VERIFY(templates, "Missing waypoints button templates"))
     {
-        ((Interface_14069F9E0*)pLocal4)->vf9(0);
-        ((Interface_14069F9E0*)pLocal4)->vf10(0);
+        ((Interface_14069F9E0*)templates)->vf9(0);
+        ((Interface_14069F9E0*)templates)->vf10(0);
         sub_00000001406A0A40(pThis);
     }
     sub_00000001415B01F0(pThis);
@@ -712,7 +712,7 @@ void sub_00000001406A0A40(WaypointsPanel* pThis)
     unsigned char nLocal1 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     void* pLocal2 = sub_00000001406A2C30(pThis, (void*)"UnselectableButtonTemplate");
     int nLocal3 = 0;
-    for (; nLocal3 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal3)
+    for (; nLocal3 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->m_tabBar); ++nLocal3)
     {
         sub_00000001406A1920(pThis, nLocal3);
         void* pLocal4 = sub_00000001406A18C0(pThis, nLocal3);
@@ -749,7 +749,7 @@ void sub_00000001406A0A40(WaypointsPanel* pThis)
     {
         sub_00000001415B6180(pThis);
         int nLocal12 = 0;
-        for (; nLocal12 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal12)
+        for (; nLocal12 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->m_tabBar); ++nLocal12)
         {
             void* pLocal13 = sub_00000001406A18C0(pThis, nLocal12);
             int nLocal14 = 0;
@@ -846,9 +846,9 @@ void sub_00000001406A12C0(WaypointsPanel* pThis)
 {
     void* pLocal1 = FindTile_140496060(pThis, "SelectableButton");
     void* pLocal2 = FindTile_140496060(pThis, "CurrentButton");
-    void* pLocal3 = 0;
+    void* currentLevelButton = 0;
     int nLocal4 = 0;
-    for (; nLocal4 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->p170); ++nLocal4)
+    for (; nLocal4 < sub_00000001406A3DD0((Object_1406A3DD0*)pThis->m_tabBar); ++nLocal4)
     {
         sub_00000001406A1920(pThis, nLocal4);
         void* pLocal5 = sub_00000001406A18C0(pThis, nLocal4);
@@ -877,9 +877,9 @@ void sub_00000001406A12C0(WaypointsPanel* pThis)
                     sub_00000001415DAAE0((Object_1415DAAE0*)pLocal8);
                     sub_00000001415DAC90((Object_140533780*)pLocal8);
 #line 403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\WaypointsPanel.cpp"
-                    if (BC_VERIFY_TEXT(!pLocal3, "!currentLevelButton", "Found more than one button for the current level."))
+                    if (BC_VERIFY(!currentLevelButton, "Found more than one button for the current level."))
                     {
-                        pLocal3 = pLocal8;
+                        currentLevelButton = pLocal8;
                     }
                 }
                 else
@@ -946,9 +946,9 @@ void sub_00000001406A12C0(WaypointsPanel* pThis)
             }
         }
     }
-    if (pLocal3 && sub_0000000140336790())
+    if (currentLevelButton && sub_0000000140336790())
     {
-        sub_00000001415E7330((Object_1415E7330**)pLocal3);
+        sub_00000001415E7330((Object_1415E7330**)currentLevelButton);
     }
 }
 
@@ -1207,11 +1207,11 @@ void* sub_00000001406A35C0(Object_1406A35C0* pArg1, Object_1406A35C0_2* pArg2)
 }
 
 // 0x00000001406A3670
-void* sub_00000001406A3670(void* pArg1, unsigned long long nArg2)
+void* sub_00000001406A3670(void* pArg1, unsigned long long n)
 {
 #line 155 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\array.h"
-    BC_ASSERT_WITH(nArg2 < 9, "n < N", "n", sub_0000000140334FE0, nArg2, 9);
-    return (char*)pArg1 + nArg2;
+    BC_ASSERT_WITH(n < 9, "n < N", "n", sub_0000000140334FE0, n, 9);
+    return (char*)pArg1 + n;
 }
 
 // 0x00000001406A38F0

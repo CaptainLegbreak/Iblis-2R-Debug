@@ -317,45 +317,45 @@ int sub_0000000143F21700(LootFilterRuleDetailsRecyclingList* pThis, void* pArg2)
 }
 
 // 0x0000000143F217B0
-void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_1403D44C0* pArg2, int nArg3)
+void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_1403D44C0* pArg2, int index)
 {
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    BC_ASSERT_TEXT(GetGeneratedItemCount(pThis) > 0 && nArg3 > 0 && nArg3 < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", "Index out of bounds");
+    BC_ASSERT_TEXT(GetGeneratedItemCount(pThis) > 0 && index > 0 && index < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", "Index out of bounds");
     void* pLocal2;
     if (pThis->p300)
     {
         void* pLocal1 = pThis->p300;
-        pLocal2 = sub_0000000143FB47B0(pLocal1, *(unsigned short*)&nArg3);
+        pLocal2 = sub_0000000143FB47B0(pLocal1, *(unsigned short*)&index);
     }
     else
     {
         pLocal2 = 0;
     }
-    void* pLocal3 = pLocal2;
+    void* listEntry = pLocal2;
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
-    if (!BC_VERIFY_TEXT(pLocal3 && pThis->pD0, "listEntry && m_template"))
+    if (!BC_VERIFY_TEXT(listEntry && pThis->m_template, "listEntry && m_template"))
     {
         __stosb((unsigned char*)pArg2, 0, 8);
         return pArg2;
     }
-    int nLocal4 = sub_0000000143F21700(pThis, pLocal3);
-    unsigned char nLocal5 = (unsigned char)((Interface_143F217B0*)pLocal3)->vf11();
+    int nLocal4 = sub_0000000143F21700(pThis, listEntry);
+    unsigned char nLocal5 = (unsigned char)((Interface_143F217B0*)listEntry)->vf11();
     unsigned char nLocal6 = (unsigned char)(nLocal5 % nLocal4);
     void* pLocal9;
-    if (!nLocal6 || ((E8)(unsigned char)sub_0000000143F20AA0(pLocal3) != (E8)2 && (E8)(unsigned char)sub_0000000143F20AA0(pLocal3) != (E8)3))
+    if (!nLocal6 || ((E8)(unsigned char)sub_0000000143F20AA0(listEntry) != (E8)2 && (E8)(unsigned char)sub_0000000143F20AA0(listEntry) != (E8)3))
     {
         Object_143F217B0_1 tLocal8;
-        void* pLocal7 = sub_0000000141687A80(pThis, (Object_141687A80_1*)(&tLocal8), nArg3 - 1);
+        void* pLocal7 = sub_0000000141687A80(pThis, (Object_141687A80_1*)(&tLocal8), index - 1);
         void* pLocal10;
         pLocal9 = ((Object_143F217B0_2*)sub_000000014160FC60(pLocal7, &pLocal10))->p00;
-        void* pLocal11 = pThis->pD0;
+        void* pLocal11 = pThis->m_template;
         D2RectStrc tLocal12;
-        *(int*)((char*)&pLocal9 + 0) = sub_000000014041E520(GetRect((Object_140533780*)pLocal11, (D2RectStrc*)(&tLocal12))) + sub_0000000143F22380(pThis, (unsigned char)sub_0000000143F20AA0(pLocal3));
+        *(int*)((char*)&pLocal9 + 0) = sub_000000014041E520(GetRect((Object_140533780*)pLocal11, (D2RectStrc*)(&tLocal12))) + sub_0000000143F22380(pThis, (unsigned char)sub_0000000143F20AA0(listEntry));
     }
     else
     {
         Object_141687A80_1 tLocal14;
-        void* pLocal13 = sub_0000000141687A80(pThis, (Object_141687A80_1*)(&tLocal14), nArg3 - 1);
+        void* pLocal13 = sub_0000000141687A80(pThis, (Object_141687A80_1*)(&tLocal14), index - 1);
         void* pLocal15;
         pLocal9 = ((Object_143F217B0_5*)sub_000000014168BE20(pLocal13, &pLocal15))->p00;
         *(int*)((char*)&pLocal9 + 0) += pThis->m_horizontalItemPadding;
@@ -631,10 +631,10 @@ Object_143F250C0* sub_0000000143F250C0(void* pOwner, void* pFirst, void* pSecond
 int sub_0000000143F25190(Object_143F25190* pArg1)
 {
     int nLocal1;
-    if (((Object_143F25190_1 *)pArg1->p10))
+    if (((Object_143F25190_1 *)pArg1->m_catDetails))
     {
         int nLocal2 = 1;
-        int nLocal3 = ((Object_143F25190_1 *)pArg1->p10)->n0B;
+        int nLocal3 = ((Object_143F25190_1 *)pArg1->m_catDetails)->n0B;
         nLocal1 = *(int*)sub_0000000141619E20(&nLocal3, &nLocal2, g_00000001489BFF1C);
     }
     else

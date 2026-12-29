@@ -448,59 +448,59 @@ static void sub_0000000140B512E0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
         pLocal12->n10 = nArg3;
         pLocal12->p18 = (*(Object_140B512E0_5 **)&pArg2->ptDrlgTiles)->p08;
         (*(Object_140B512E0_5 **)&pArg2->ptDrlgTiles)->p08 = pLocal12;
-        unsigned int nLocal14 = 0;
-        nLocal14 = 0;
-        for (; nLocal14 < nSize; ++nLocal14)
+        unsigned int jj = 0;
+        jj = 0;
+        for (; jj < nSize; ++jj)
         {
-            if (!sub_0000000143EAE510((sub_0000000143EAE510_Object*)aLocal11[nLocal14]))
+            if (!sub_0000000143EAE510((sub_0000000143EAE510_Object*)aLocal11[jj]))
             {
                 break;
             }
         }
         char aLocal15[100] = "";
 #line 204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"
-        BC_VERIFY_WITH(nLocal14 < nSize, "jj < nSize", "csprintf(pcTemp, \"Animating tiles missing Rarity 0 Tile - Style %d Seq %d\", bStyle, bSeq)", sub_0000000140546760, sub_0000000140B51FA0(aLocal15, (void*)"Animating tiles missing Rarity 0 Tile - Style %d Seq %d", nLocal7, nLocal9));
-        if (nLocal14 >= nSize)
+        BC_VERIFY_WITH(jj < nSize, "jj < nSize", "csprintf(pcTemp, \"Animating tiles missing Rarity 0 Tile - Style %d Seq %d\", bStyle, bSeq)", sub_0000000140546760, sub_0000000140B51FA0(aLocal15, (void*)"Animating tiles missing Rarity 0 Tile - Style %d Seq %d", nLocal7, nLocal9));
+        if (jj >= nSize)
         {
-            nLocal14 = 0;
+            jj = 0;
         }
-        pLocal2->p20 = (void*)aLocal11[nLocal14];
+        pLocal2->p20 = (void*)aLocal11[jj];
         ((long long*)pLocal12->p00)[0] = (long long)pLocal2;
         int nLocal16 = pLocal2->n08 + pArg2->tCoords.nBackCornerTileX;
         int nLocal17 = pLocal2->n0C + pArg2->tCoords.nBackCornerTileY;
         unsigned int nLocal18 = 1;
         for (; nLocal18 < nSize; ++nLocal18)
         {
-            nLocal14 = 0;
-            for (; nLocal14 < nSize; ++nLocal14)
+            jj = 0;
+            for (; jj < nSize; ++jj)
             {
-                if (sub_0000000143EAE510((sub_0000000143EAE510_Object*)aLocal11[nLocal14]) == nLocal18)
+                if (sub_0000000143EAE510((sub_0000000143EAE510_Object*)aLocal11[jj]) == nLocal18)
                 {
                     break;
                 }
             }
 #line 229 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"
-            BC_VERIFY_WITH(nLocal14 < nSize, "jj < nSize", "csprintf(pcTemp, \"Animating tiles missing Rarity %d Tile - Style %d Seq %d\", nRarity, bStyle, bSeq)", sub_0000000140546760, sub_0000000140B51FA0(aLocal15, (void*)"Animating tiles missing Rarity %d Tile - Style %d Seq %d", nLocal18, (unsigned char)nLocal7, nLocal9));
-            if (nLocal14 >= nSize)
+            BC_VERIFY_WITH(jj < nSize, "jj < nSize", "csprintf(pcTemp, \"Animating tiles missing Rarity %d Tile - Style %d Seq %d\", nRarity, bStyle, bSeq)", sub_0000000140546760, sub_0000000140B51FA0(aLocal15, (void*)"Animating tiles missing Rarity %d Tile - Style %d Seq %d", nLocal18, (unsigned char)nLocal7, nLocal9));
+            if (jj >= nSize)
             {
-                nLocal14 = 0;
+                jj = 0;
             }
             Object_140B512E0_6* ptTileNew = 0;
             switch (pLocal2->n28)
             {
             case 0:
             {
-                ptTileNew = (Object_140B512E0_6*)sub_0000000140B6FF90(nArg1, pArg2, 0, nLocal16, nLocal17, pLocal5, (void*)aLocal11[nLocal14]);
+                ptTileNew = (Object_140B512E0_6*)sub_0000000140B6FF90(nArg1, pArg2, 0, nLocal16, nLocal17, pLocal5, (void*)aLocal11[jj]);
                 break;
             }
             case 13:
             {
-                ptTileNew = (Object_140B512E0_6*)sub_0000000140B701A0(nArg1, pArg2, 0, nLocal16, nLocal17, (long long)pLocal5, (void*)aLocal11[nLocal14]);
+                ptTileNew = (Object_140B512E0_6*)sub_0000000140B701A0(nArg1, pArg2, 0, nLocal16, nLocal17, (long long)pLocal5, (void*)aLocal11[jj]);
                 break;
             }
             default:
             {
-                ptTileNew = (Object_140B512E0_6*)sub_0000000140B6FC50(nArg1, pArg2, 0, nLocal16, nLocal17, pLocal5, (void*)aLocal11[nLocal14], pLocal2->n28);
+                ptTileNew = (Object_140B512E0_6*)sub_0000000140B6FC50(nArg1, pArg2, 0, nLocal16, nLocal17, pLocal5, (void*)aLocal11[jj], pLocal2->n28);
             }
             }
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"

@@ -1072,10 +1072,10 @@ static void DRLGMAZE_PlaceAct5LavaPresets(DRLG_LEVEL* ptDrlgLevel)
 #line 856 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
     D2_HALT_ASSERT_TEXT(ptDrlgLevel->ptRoomFirst, "ptDrlgLevel->ptRoomFirst");
     DRLG_ROOM* pLocal1 = ptDrlgLevel->ptRoomFirst;
-    int nLocal2 = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pLocal1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 912)) << 1;
+    int nSet = (int)(long long)((void*)sub_0000000140490FC0((D2SeedStrc*)(&pLocal1->tSeed), 4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"), 912)) << 1;
 #line 914 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-    BC_ASSERT_TEXT(nLocal2 < 7, "nSet < scnLavaCombinations - 1");
-    Object_140B5C360_2* pLocal3 = &g_0000000145CF9930[nLocal2];
+    BC_ASSERT_TEXT(nSet < 7, "nSet < scnLavaCombinations - 1");
+    Object_140B5C360_2* pLocal3 = &g_0000000145CF9930[nSet];
     DRLGMAZE_InitRoomFixedPreset(pLocal1, pLocal3->n04, pLocal3->n00, pLocal3->n08, 1);
     ++pLocal3;
     DRLGMAZE_InitRoomFixedPreset(pLocal1, pLocal3->n04, pLocal3->n00, pLocal3->n08, 1);
@@ -1546,17 +1546,17 @@ static void DRLGMAZE_PlaceAct3MephistoStuff(DRLG_LEVEL* pArg1)
 // 0x0000000140B5E1C0
 static void DRLGMAZE_PlaceAct5TempleStuff(DRLG_LEVEL* pArg1)
 {
-    int nLocal1 = sub_0000000140491090((D2SeedStrc*)(&pArg1->tSeed), 3);
-    int nLocal2 = nLocal1;
+    int nDir = sub_0000000140491090((D2SeedStrc*)(&pArg1->tSeed), 3);
+    int nStartDir = nDir;
     if (pArg1->eLevelId != 124)
     {
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E1C0_1*)g_0000000145CFA770)[nLocal1 + 0]), (Object_140B5D0B0_1*)(&nLocal1));
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)(&((Object_140B5E1C0_1*)g_0000000145CFA770)[nDir + 0]), (Object_140B5D0B0_1*)(&nDir));
     }
     if (pArg1->eLevelId == 123)
     {
 #line 1846 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Maze.cpp"
-        BC_ASSERT_TEXT(nLocal1 != nLocal2, "nDir != nStartDir");
-        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E1C0_1*)g_0000000145CFA770 + (nLocal1 + 3)), (Object_140B5D0B0_1*)(&nLocal1));
+        BC_ASSERT(nDir != nStartDir);
+        DRLGMAZE_ScanReplaceSpecialPreset(pArg1, (Object_140B5D0B0*)((Object_140B5E1C0_1*)g_0000000145CFA770 + (nDir + 3)), (Object_140B5D0B0_1*)(&nDir));
     }
 }
 

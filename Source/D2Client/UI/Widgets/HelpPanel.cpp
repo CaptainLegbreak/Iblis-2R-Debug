@@ -410,7 +410,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         pThis->n1CCF1 = 1;
     }
     void* pLocal3 = 0;
-    int nLocal4 = 0;
+    int formatCount = 0;
     Object_143F0E9B0_4 tLocal5;
     if (sub_0000000140336790())
     {
@@ -424,7 +424,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 2:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsDualshock4;
-            nLocal4 = (int)pThis->m_childFormatsDualshock4Count;
+            formatCount = (int)pThis->m_childFormatsDualshock4Count;
             Erase(&tLocal6, &pThis->m_controllerDualshock4Filename.pData);
             Erase(&tLocal7, &pThis->m_controllerDualshock4String.pData);
             break;
@@ -432,7 +432,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 3:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsDualsense;
-            nLocal4 = (int)pThis->m_childFormatsDualsenseCount;
+            formatCount = (int)pThis->m_childFormatsDualsenseCount;
             Erase(&tLocal6, &pThis->m_controllerDualsenseFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerDualsenseString.pData);
             break;
@@ -440,7 +440,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 4:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchFullkey;
-            nLocal4 = (int)pThis->m_childFormatsSwitchFullkeyCount;
+            formatCount = (int)pThis->m_childFormatsSwitchFullkeyCount;
             Erase(&tLocal6, &pThis->m_controllerSwitchFullFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerSwitchFullString.pData);
             break;
@@ -448,7 +448,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 5:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchDualJoyCon;
-            nLocal4 = (int)pThis->m_childFormatsSwitchDualJoyConCount;
+            formatCount = (int)pThis->m_childFormatsSwitchDualJoyConCount;
             Erase(&tLocal6, &pThis->m_controllerSwitchDualFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerSwitchDualString.pData);
             break;
@@ -456,7 +456,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 6:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchSingleJoyCon;
-            nLocal4 = (int)pThis->m_childFormatsSwitchSingleJoyConCount;
+            formatCount = (int)pThis->m_childFormatsSwitchSingleJoyConCount;
             Erase(&tLocal6, &pThis->m_controllerSwitchSingleFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerSwitchSingleString.pData);
             break;
@@ -464,7 +464,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 7:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsSwitchHandheld;
-            nLocal4 = (int)pThis->m_childFormatsSwitchHandheldCount;
+            formatCount = (int)pThis->m_childFormatsSwitchHandheldCount;
             Erase(&tLocal6, &pThis->m_controllerSwitchHandheldFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerSwitchHandheldString.pData);
             break;
@@ -472,7 +472,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         case 1:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsXboxSeriesX;
-            nLocal4 = (int)pThis->m_childFormatsXboxSeriesXCount;
+            formatCount = (int)pThis->m_childFormatsXboxSeriesXCount;
             Erase(&tLocal6, &pThis->m_controllerXboxSeriesXFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerXboxSeriesXString.pData);
             break;
@@ -480,7 +480,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         default:
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormatsXbox;
-            nLocal4 = (int)pThis->m_childFormatsXboxCount;
+            formatCount = (int)pThis->m_childFormatsXboxCount;
             Erase(&tLocal6, &pThis->m_controllerXboxFilename.pData);
             Erase(&tLocal7, &pThis->m_controllerXboxString.pData);
         }
@@ -506,12 +506,12 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
         if (!UISystem::GetRenderingToHD() && sub_00000001416CC840() != 1)
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormats640;
-            nLocal4 = (int)pThis->m_childFormats640Count;
+            formatCount = (int)pThis->m_childFormats640Count;
         }
         else
         {
             pLocal3 = (unsigned char*)&pThis->m_childFormats;
-            nLocal4 = (int)pThis->m_childFormatsCount;
+            formatCount = (int)pThis->m_childFormatsCount;
         }
     }
     int nLocal11 = 0x1000;
@@ -539,31 +539,31 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
     Object_143F106A0 tLocal26;
     sub_0000000143F106A0((Object_143F106A0*)(&tLocal26), (Object_143F106A0_2*)sub_0000000143F10B50(&tLocal27, (void*)"HelpSkill6", &tLocal5));
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-    if (BC_VERIFY_TEXT(nLocal4 >= 0 && nLocal4 <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
+    if (BC_VERIFY_TEXT(formatCount >= 0 && formatCount <= 70, "0 <= formatCount && formatCount <= MaxChildrenWithFormatting", "Maximum amount of configurable children for HelpPanel exceeded, either remove children or increase MaxChildrenWithFormatting"))
     {
         int nLocal28 = 0;
-        for (; nLocal28 < nLocal4; ++nLocal28)
+        for (; nLocal28 < formatCount; ++nLocal28)
         {
             D2StringStrc tLocal29;
             D2Value1414FAA90Strc(&tLocal29, &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n00);
-            void* pLocal30 = FindDescendant(pThis, (char const*)c_str(&tLocal29));
+            void* child = FindDescendant(pThis, (char const*)c_str(&tLocal29));
 #line 190 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
-            if (BC_VERIFY_NAMED(pLocal30, "child", "\"Expected to find HelpPanel child %s\"\0name.c_str()\0", "Expected to find HelpPanel child %s", (char const*)c_str(&tLocal29)))
+            if (BC_VERIFY_NAMED(child, "child", "\"Expected to find HelpPanel child %s\"\0name.c_str()\0", "Expected to find HelpPanel child %s", (char const*)c_str(&tLocal29)))
             {
-                ((Interface_143F0E9B0_1*)pLocal30)->vf10(((Object_143F0E9B0_21*)pLocal3)[nLocal28].n7C);
+                ((Interface_143F0E9B0_1*)child)->vf10(((Object_143F0E9B0_21*)pLocal3)[nLocal28].n7C);
                 void* pLocal31 = &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n28;
                 void* pLocal32;
-                ((Object_1415B0AE0*)pLocal30)->sub_00000001415B0AE0((void**)sub_000000014041E570((Object_14041E570_1*)pLocal31, (Object_14041E570*)(&pLocal32)));
+                ((Object_1415B0AE0*)child)->sub_00000001415B0AE0((void**)sub_000000014041E570((Object_14041E570_1*)pLocal31, (Object_14041E570*)(&pLocal32)));
                 void* pLocal33 = &((Object_143F0E9B0_21*)pLocal3)[nLocal28].n28;
                 D2PointStrc tLocal34;
                 sub_000000014041E630((Object_14041E630_1*)pLocal33, (Object_14041E630*)(&tLocal34));
                 if (tLocal34.nX && tLocal34.nY)
                 {
-                    sub_00000001415B0B50(pLocal30, &tLocal34);
+                    sub_00000001415B0B50(child, &tLocal34);
                 }
                 if (((Object_143F0E9B0_21*)pLocal3)[nLocal28].n38)
                 {
-                    void* pLocal35 = sub_00000001406993F0(pLocal30);
+                    void* pLocal35 = sub_00000001406993F0(child);
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
                     if (BC_VERIFY_TEXT(pLocal35, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                     {
@@ -600,7 +600,7 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                         Object_143F0E9B0_27* pLocal45 = (Object_143F0E9B0_27*)sub_0000000143F10B20(pLocal44);
                         if (pLocal45->n00 == sub_000000014370A5D0())
                         {
-                            void* pLocal46 = sub_00000001406993F0(pLocal30);
+                            void* pLocal46 = sub_00000001406993F0(child);
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HelpPanel.cpp"
                             if (BC_VERIFY_TEXT(pLocal46, "textBox", "Expected HelpPanel child with command option set to be a TextBoxWidget"))
                             {

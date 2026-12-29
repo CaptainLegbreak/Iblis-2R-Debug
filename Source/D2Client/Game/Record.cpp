@@ -10,7 +10,7 @@
 struct D2DrlgActStrc;
 struct Group_1403F5880_4;
 struct Interface_1403F5BB0;
-struct Object_1403F56D0;
+struct D2RecordHolderStrc;
 struct Object_1403F5880;
 struct Object_1403F5C40_3;
 
@@ -32,12 +32,12 @@ struct Interface_1403F5BB0
     virtual void vf0();
     virtual void* vf1(int, int);
 };
-struct Object_1403F56D0
+struct D2RecordHolderStrc
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x3E7F];
     int n3E80;                              // 0x3E80
-    int n3E84;                              // 0x3E84
+    int nRecordReadCurr;                              // 0x3E84
     void* p3E88;                            // 0x3E88
 };
 struct Object_1403F5C40_3
@@ -45,7 +45,8 @@ struct Object_1403F5C40_3
     long long _unk0x00[3];
 };
 
-extern Object_1403F56D0* g_000000014994F6B0;   // 0x000000014994F6B0
+extern D2RecordHolderStrc* sgptHolderCurr;   // 0x000000014994F6B0
+// iblis: differs the same type under the name its use shows
 extern int g_0000000149D39C3C;   // 0x0000000149D39C3C
 extern int g_0000000149D39C50;   // 0x0000000149D39C50
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
@@ -72,7 +73,7 @@ void sub_00000001403F56D0()
     {
         return;
     }
-    if (!g_000000014994F6B0)
+    if (!sgptHolderCurr)
     {
         return;
     }
@@ -83,29 +84,29 @@ void sub_00000001403F56D0()
         return;
     }
 #line 421 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
-    BC_ASSERT_TEXT(g_000000014994F6B0->n3E84 < 500, "sgptHolderCurr->nRecordReadCurr < RECORDS_PER_HOLDER");
-    if (!g_000000014994F6B0->p3E88 && g_000000014994F6B0->n3E80 == g_000000014994F6B0->n3E84)
+    BC_ASSERT_TEXT(sgptHolderCurr->nRecordReadCurr < 500, "sgptHolderCurr->nRecordReadCurr < RECORDS_PER_HOLDER");
+    if (!sgptHolderCurr->p3E88 && sgptHolderCurr->n3E80 == sgptHolderCurr->nRecordReadCurr)
     {
         return;
     }
-    Object_1403F5FD0* pLocal2 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)g_000000014994F6B0)[g_000000014994F6B0->n3E84]);
-    while (pLocal2->n00 <= nLocal1)
+    Object_1403F5FD0* pLocal2 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)sgptHolderCurr)[sgptHolderCurr->nRecordReadCurr]);
+    while (pLocal2->nFrame <= nLocal1)
     {
         sub_00000001403F5FD0((Object_1403F5FD0*)pLocal2);
-        ++g_000000014994F6B0->n3E84;
-        if (!g_000000014994F6B0->p3E88 && g_000000014994F6B0->n3E80 == g_000000014994F6B0->n3E84)
+        ++sgptHolderCurr->nRecordReadCurr;
+        if (!sgptHolderCurr->p3E88 && sgptHolderCurr->n3E80 == sgptHolderCurr->nRecordReadCurr)
         {
             break;
         }
-        if (g_000000014994F6B0->n3E84 >= 500)
+        if (sgptHolderCurr->nRecordReadCurr >= 500)
         {
-            g_000000014994F6B0 = (Object_1403F56D0*)g_000000014994F6B0->p3E88;
+            sgptHolderCurr = (D2RecordHolderStrc*)sgptHolderCurr->p3E88;
         }
-        if (!g_000000014994F6B0)
+        if (!sgptHolderCurr)
         {
             break;
         }
-        pLocal2 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)g_000000014994F6B0)[g_000000014994F6B0->n3E84]);
+        pLocal2 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)sgptHolderCurr)[sgptHolderCurr->nRecordReadCurr]);
     }
 }
 
@@ -121,7 +122,7 @@ void sub_00000001403F5880()
         sub_0000000143790650(&pLocal1);
         return;
     }
-    Object_1403F56D0* pLocal3 = (Object_1403F56D0*)g_0000000149D35DA0;
+    D2RecordHolderStrc* pLocal3 = (D2RecordHolderStrc*)g_0000000149D35DA0;
     Group_1403F5880_4 tGroup4;
 
     tGroup4.tLocal4.n00 = 1;
@@ -129,7 +130,7 @@ void sub_00000001403F5880()
     while (pLocal3->p3E88)
     {
         ++tGroup4.tLocal4.n04;
-        pLocal3 = (Object_1403F56D0*)pLocal3->p3E88;
+        pLocal3 = (D2RecordHolderStrc*)pLocal3->p3E88;
     }
     tGroup4.nLocal5 = (tGroup4.tLocal4.n04 - 1) * 500 + pLocal3->n3E80;
     tGroup4.nLocal6 = GameGetFrameCount();
@@ -138,11 +139,11 @@ void sub_00000001403F5880()
     int nLocal10;
     int nLocal9 = bcWriteFile(&pLocal1, &nLocal8, 4, &nLocal10);
     int nLocal11 = bcWriteFile(&pLocal1, &tGroup4.tLocal4, 20, &nLocal10);
-    pLocal3 = (Object_1403F56D0*)g_0000000149D35DA0;
+    pLocal3 = (D2RecordHolderStrc*)g_0000000149D35DA0;
     while (pLocal3)
     {
         int nLocal12 = bcWriteFile(&pLocal1, &pLocal3->n00, (int)((long long)pLocal3->n3E80 * 32), &nLocal10);
-        pLocal3 = (Object_1403F56D0*)pLocal3->p3E88;
+        pLocal3 = (D2RecordHolderStrc*)pLocal3->p3E88;
     }
     sub_0000000143790650(&pLocal1);
 }
@@ -184,28 +185,28 @@ void sub_00000001403F5AD0()
 static void sub_00000001403F5BB0()
 {
     void* pLocal1 = sub_00000001436E8960();
-    Object_1403F56D0* pLocal2 = (Object_1403F56D0*)((Interface_1403F5BB0*)pLocal1)->vf1(0x3E90, 16);
+    D2RecordHolderStrc* pLocal2 = (D2RecordHolderStrc*)((Interface_1403F5BB0*)pLocal1)->vf1(0x3E90, 16);
     pLocal2->n3E80 = 0;
-    pLocal2->n3E84 = 0;
-    ((Object_1403F56D0*)g_000000014994F6B0)->p3E88 = pLocal2;
+    pLocal2->nRecordReadCurr = 0;
+    ((D2RecordHolderStrc*)sgptHolderCurr)->p3E88 = pLocal2;
     pLocal2->p3E88 = 0;
-    g_000000014994F6B0 = (Object_1403F56D0*)pLocal2;
+    sgptHolderCurr = (D2RecordHolderStrc*)pLocal2;
 }
 
 // 0x00000001403F5C40
 static void sub_00000001403F5C40(int nArg1, void* pArg2, void* pArg3, void* pArg4)
 {
-    if (((Object_1403F56D0*)g_000000014994F6B0)->n3E80 >= 500)
+    if (((D2RecordHolderStrc*)sgptHolderCurr)->n3E80 >= 500)
     {
         sub_00000001403F5BB0();
     }
-    Object_1403F5FD0* pLocal1 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)g_000000014994F6B0)[((Object_1403F56D0*)g_000000014994F6B0)->n3E80]);
-    ++((Object_1403F56D0*)g_000000014994F6B0)->n3E80;
+    Object_1403F5FD0* pLocal1 = (Object_1403F5FD0*)(&((Object_1403F5FD0*)sgptHolderCurr)[((D2RecordHolderStrc*)sgptHolderCurr)->n3E80]);
+    ++((D2RecordHolderStrc*)sgptHolderCurr)->n3E80;
     if (sub_0000000140368D00())
     {
         return;
     }
-    pLocal1->n00 = GameGetFrameCount();
+    pLocal1->nFrame = GameGetFrameCount();
     pLocal1->n04 = nArg1;
     switch ((unsigned int)nArg1)
     {
@@ -257,7 +258,7 @@ static void sub_00000001403F5DA0()
         sub_0000000143790650(&pLocal1);
         return;
     }
-    Object_1403F56D0* pLocal7 = (Object_1403F56D0*)g_0000000149D35DA0;
+    D2RecordHolderStrc* pLocal7 = (D2RecordHolderStrc*)g_0000000149D35DA0;
     int nLocal8 = 0;
     int nLocal9 = 0;
     for (; nLocal9 < g_0000000149D39C34; ++nLocal9)
@@ -268,27 +269,27 @@ static void sub_00000001403F5DA0()
         }
         if (nLocal8 + 500 >= g_0000000149D39C38)
         {
-            ((Object_1403F56D0*)g_000000014994F6B0)->n3E80 = g_0000000149D39C38 - nLocal8;
+            ((D2RecordHolderStrc*)sgptHolderCurr)->n3E80 = g_0000000149D39C38 - nLocal8;
 #line 267 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
             BC_ASSERT_TEXT(nLocal9 + 1 == g_0000000149D39C34, "i + 1 == sgtReadFileHeader.nHolders");
         }
         else
         {
-            ((Object_1403F56D0*)g_000000014994F6B0)->n3E80 = 500;
+            ((D2RecordHolderStrc*)sgptHolderCurr)->n3E80 = 500;
         }
-        nLocal8 += ((Object_1403F56D0*)g_000000014994F6B0)->n3E80;
-        int nLocal10 = bcReadFile(&pLocal1, &((Object_1403F56D0*)g_000000014994F6B0)->n00, (int)((long long)pLocal7->n3E80 * 32), &nLocal5);
+        nLocal8 += ((D2RecordHolderStrc*)sgptHolderCurr)->n3E80;
+        int nLocal10 = bcReadFile(&pLocal1, &((D2RecordHolderStrc*)sgptHolderCurr)->n00, (int)((long long)pLocal7->n3E80 * 32), &nLocal5);
     }
-    g_000000014994F6B0 = (Object_1403F56D0*)g_0000000149D35DA0;
+    sgptHolderCurr = (D2RecordHolderStrc*)g_0000000149D35DA0;
     sub_0000000143790650(&pLocal1);
 }
 
 // 0x00000001403F5FD0
-bool sub_00000001403F5FD0(Object_1403F5FD0* pArg1)
+bool sub_00000001403F5FD0(Object_1403F5FD0* ptRecord)
 {
 #line 309 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Record.cpp"
-    BC_ASSERT_TEXT(pArg1->n00 == GameGetFrameCount(), "ptRecord->nFrame == (int)GameGetFrameCount()");
-    switch ((unsigned int)pArg1->n04)
+    BC_ASSERT_TEXT(ptRecord->nFrame == GameGetFrameCount(), "ptRecord->nFrame == (int)GameGetFrameCount()");
+    switch ((unsigned int)ptRecord->n04)
     {
     case 1:
     case 6:
@@ -296,12 +297,12 @@ bool sub_00000001403F5FD0(Object_1403F5FD0* pArg1)
     case 11:
     case 12:
     case 14:
-        sub_00000001403E7F20(pArg1->n04, pArg1->p08, pArg1->p10, pArg1->p18, nullptr);
+        sub_00000001403E7F20(ptRecord->n04, ptRecord->p08, ptRecord->p10, ptRecord->p18, nullptr);
         break;
     case 2:
     case 8:
     case 9:
-        return sub_00000001403E7F20(pArg1->n04, &pArg1->p08, nullptr, nullptr, nullptr);
+        return sub_00000001403E7F20(ptRecord->n04, &ptRecord->p08, nullptr, nullptr, nullptr);
     }
 }
 

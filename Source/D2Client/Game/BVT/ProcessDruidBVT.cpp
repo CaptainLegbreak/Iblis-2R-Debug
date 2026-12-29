@@ -167,12 +167,12 @@ void sub_000000014080A4E0(Object_14080A4E0* pArg1)
 void sub_000000014080A5A0(Object_14080A5A0* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    int nLocal2 = UnitGetType((UNIT*)pLocal1);
-    int nLocal3 = UnitGetMode((UNIT const*)pLocal1);
-    int nLocal4 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp", 41);
-    D2COMMON_11013_ConvertMode(pLocal1, (Object_1409D7940_3*)(&nLocal2), (Object_1409D7940_4*)(&nLocal4), (Object_1409D7940_5*)(&nLocal3), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp", 42);
+    int transformedUnitType = UnitGetType((UNIT*)pLocal1);
+    int transformedUnitMode = UnitGetMode((UNIT const*)pLocal1);
+    int transformedUnitClass = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp", 41);
+    D2COMMON_11013_ConvertMode(pLocal1, (Object_1409D7940_3*)(&transformedUnitType), (Object_1409D7940_4*)(&transformedUnitClass), (Object_1409D7940_5*)(&transformedUnitMode), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp", 42);
 #line 45 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
-    BC_ASSERT_TEXT(nLocal2 == 1 && nLocal4 == 430 && nLocal3 == 1, "transformedUnitType == UNIT_MONSTER && transformedUnitClass == MONSTERCLASS_WOLF && transformedUnitMode == MMODE_NEUTRAL");
+    BC_ASSERT_TEXT(transformedUnitType == 1 && transformedUnitClass == 430 && transformedUnitMode == 1, "transformedUnitType == UNIT_MONSTER && transformedUnitClass == MONSTERCLASS_WOLF && transformedUnitMode == MMODE_NEUTRAL");
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"
     BC_ASSERT_TEXT(StatsUnitIsDisguised(pLocal1), "StatsUnitIsDisguised(player)");
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessDruidBVT.cpp"

@@ -270,7 +270,7 @@ struct Object_1403E8700_3
 struct Object_1403E8A00_1
 {
     void* _unk0x00[3];
-    unsigned char n18;                  // 0x18
+    unsigned char second;                  // 0x18
     unsigned char _unk0x19;
     unsigned short _unk0x1A;
     int _unk0x1C;
@@ -456,7 +456,7 @@ static int sub_00000001403E7430(unsigned long* pIndex, unsigned long long nMask)
 static int sub_00000001403E8A00(void* pArg1);
 static void sub_00000001403E8B60(int nArg1);
 static void* sub_00000001403E8CC0(int nArg1);
-static unsigned char sub_00000001403E8D40(Object_1403E7B90* pArg1, int nArg2, void* pArg3);
+static unsigned char sub_00000001403E8D40(D2EventManagerStrc* pArg1, int nArg2, void* pArg3);
 static bool sub_00000001403E8F30(Object_1403E8F30* pArg1);
 static unsigned char sub_00000001403E8F90(int* pArg1);
 static bool sub_00000001403E9010(void* pArg1);
@@ -472,7 +472,7 @@ static void sub_00000001403EAE20(Object_1403EAE20* pArg1, void* pArg2, unsigned 
 void* sub_00000001403EAF10(Object_1403EAF10* pArg1, void* pArg2, Object_1403EAF10* pArg3, unsigned char nArg4);
 void* sub_00000001403EAF90(void* pArg1, void* pArg2, Object_1403EAF90* pArg3, unsigned char nArg4);
 static void* sub_00000001403EB0A0(Object_1403EAE20* pArg1, Object_1403EAE20* pArg2, Object_1403EB0A0* pArg3, unsigned char nArg4);
-static void* sub_00000001403EB2A0(Object_1403E7B90* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);
+static void* sub_00000001403EB2A0(D2EventManagerStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);
 static void* sub_00000001403EB640(Object_1403EB640* pArg1, void* pArg2, void* pArg3);
 static void* sub_00000001403EB710(Object_1403EB640* pArg1, Object_1403EB640* pArg2, int* pArg3, unsigned char nArg4);
 static void* sub_00000001403EB950(void* pArg1, void* pArg2, void* pArg3);
@@ -493,7 +493,7 @@ void sub_00000001403EE260(Object_1403EDC20* pArg1, void* pArg2);
 void* sub_00000001403EE420(void* pArg1, void* pArg2);
 static void* sub_00000001403EE480(Object_1403EE480_1* pArg1);
 static void* sub_00000001403EE820(Object_1403EECA0* pArg1);
-void* sub_00000001403EE840(Object_1403E7B90* pArg1, Object_1403EB2A0_3* pArg2, Object_1403EE840_2* pArg3);
+void* sub_00000001403EE840(D2EventManagerStrc* pArg1, Object_1403EB2A0_3* pArg2, Object_1403EE840_2* pArg3);
 static void* sub_00000001403EEA50(Object_1403EECA0* pArg1, void* pArg2, void* pArg3);
 static void* sub_00000001403EECA0(Object_1403EECA0* pArg1, void* pArg2, void* pArg3);
 static void* sub_00000001403EED60(Object_1403EECA0* pArg1, Object_1403EED60_2* pArg2, Object_1403EB640* pArg3, long long nArg4);
@@ -641,47 +641,47 @@ void* sub_00000001403E7990(int nArg1, void* handler)
     sub_00000001403EC460(&tLocal1);
     tLocal1.p08 = handler;
     tLocal1.n00 = nArg1;
-    Object_1403E7B90* pLocal2 = (Object_1403E7B90*)sub_00000001403E8980();
+    D2EventManagerStrc* manager = (D2EventManagerStrc*)sub_00000001403E8980();
     Object_1403E7990_2 tLocal3;
     Object_1403E7990_3 tLocal4;
     tLocal4 = *(Object_1403E7990_3*)sub_00000001403EBED0(&tLocal3, &nArg1, &handler);
     Object_1403E7990_3 tLocal5;
     tLocal5 = tLocal4;
-    void* pLocal6 = sub_00000001403EE820((Object_1403EECA0*)(&pLocal2->n28));
-    void* pLocal7 = sub_00000001403EE5D0(&pLocal2->n28);
+    void* pLocal6 = sub_00000001403EE820((Object_1403EECA0*)(&manager->handlers));
+    void* pLocal7 = sub_00000001403EE5D0(&manager->handlers);
     Object_1403E7990_3 tLocal8;
     tLocal8 = tLocal5;
-    void* pLocal9 = sub_00000001403EB640((Object_1403EB640*)pLocal7, pLocal6, &tLocal8);
+    void* i = sub_00000001403EB640((Object_1403EB640*)pLocal7, pLocal6, &tLocal8);
 #line 331 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    BC_ASSERT_TEXT(pLocal9 == sub_00000001403EE820((Object_1403EECA0*)(&pLocal2->n28)), "i == manager.handlers.end()", "EventSystem is attempting to register a duplicate id and handler.");
+    BC_ASSERT_TEXT(i == sub_00000001403EE820((Object_1403EECA0*)(&manager->handlers)), "i == manager.handlers.end()", "EventSystem is attempting to register a duplicate id and handler.");
     Object_1403E7990_4 tLocal10 = {};
     unsigned char nLocal11 = tLocal10.n00;
     unsigned char nLocal12 = nLocal11;
-    void* pLocal13 = sub_00000001403EE820((Object_1403EECA0*)(&pLocal2->n28));
-    void* pLocal14 = sub_00000001403EE5D0(&pLocal2->n28);
-    pLocal9 = sub_00000001403EB7E0(pLocal14, pLocal13, &nArg1, nLocal12);
-    void* pLocal15 = &pLocal2->n28;
-    return sub_00000001403EECA0((Object_1403EECA0*)pLocal15, pLocal9, &tLocal1);
+    void* pLocal13 = sub_00000001403EE820((Object_1403EECA0*)(&manager->handlers));
+    void* pLocal14 = sub_00000001403EE5D0(&manager->handlers);
+    i = sub_00000001403EB7E0(pLocal14, pLocal13, &nArg1, nLocal12);
+    void* pLocal15 = &manager->handlers;
+    return sub_00000001403EECA0((Object_1403EECA0*)pLocal15, i, &tLocal1);
 }
 
 // 0x00000001403E7B90
 void sub_00000001403E7B90(int nArg1, void* pArg2)
 {
-    Object_1403E7B90* pLocal1 = (Object_1403E7B90*)sub_00000001403E8980();
-    if (sub_00000001403EE730(&pLocal1->n28))
+    D2EventManagerStrc* pLocal1 = (D2EventManagerStrc*)sub_00000001403E8980();
+    if (sub_00000001403EE730(&pLocal1->handlers))
         return;
     Object_1403EBE00 tLocal2;
     Object_1403EBE00 tLocal3;
     tLocal3 = *(Object_1403EBE00*)sub_00000001403EBE00(&tLocal2, &nArg1, &pArg2);
     Object_1403EBE00 tLocal4;
     tLocal4 = tLocal3;
-    void* pLocal5 = sub_00000001403EE820((Object_1403EECA0*)(&pLocal1->n28));
-    void* pLocal6 = sub_00000001403EE5D0(&pLocal1->n28);
+    void* pLocal5 = sub_00000001403EE820((Object_1403EECA0*)(&pLocal1->handlers));
+    void* pLocal6 = sub_00000001403EE5D0(&pLocal1->handlers);
     void* pLocal7 = sub_00000001403EBBF0(pLocal6, pLocal5, *(Object_1403EBE00*)(&tLocal4));
-    if (pLocal7 == sub_00000001403EE820((Object_1403EECA0*)(&pLocal1->n28)))
+    if (pLocal7 == sub_00000001403EE820((Object_1403EECA0*)(&pLocal1->handlers)))
         return;
-    Object_1403EECA0* pLocal8 = (Object_1403EECA0*)(&pLocal1->n28);
-    sub_00000001403EEA50(pLocal8, pLocal7, sub_00000001403EE820((Object_1403EECA0*)(&pLocal1->n28)));
+    Object_1403EECA0* pLocal8 = (Object_1403EECA0*)(&pLocal1->handlers);
+    sub_00000001403EEA50(pLocal8, pLocal7, sub_00000001403EE820((Object_1403EECA0*)(&pLocal1->handlers)));
 }
 
 // 0x00000001403E7CD0
@@ -723,20 +723,20 @@ void sub_00000001403E7DB0(Object_1403E7CD0* pTbl, int nArg2)
 // 0x00000001403E7E40
 void sub_00000001403E7E40()
 {
-    Object_1403E7B90* pLocal1 = (Object_1403E7B90*)sub_00000001403E8980();
-    void* pLocal2 = &pLocal1->n840;
-    sub_00000001403EF360((Object_1403EF360_1*)pLocal2, &pLocal1->n28);
+    D2EventManagerStrc* pLocal1 = (D2EventManagerStrc*)sub_00000001403E8980();
+    void* pLocal2 = &pLocal1->handlersStack;
+    sub_00000001403EF360((Object_1403EF360_1*)pLocal2, &pLocal1->handlers);
 }
 
 // 0x00000001403E7E80
 void sub_00000001403E7E80()
 {
-    Object_1403E7B90* pLocal1 = (Object_1403E7B90*)sub_00000001403E8980();
+    D2EventManagerStrc* manager = (D2EventManagerStrc*)sub_00000001403E8980();
 #line 409 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    if (!BC_VERIFY_TEXT(!sub_00000001403EE770(&pLocal1->n840), "!manager.handlersStack.empty()"))
+    if (!BC_VERIFY_TEXT(!sub_00000001403EE770(&manager->handlersStack), "!manager.handlersStack.empty()"))
         return;
-    sub_00000001403EC750(&pLocal1->n28, sub_00000001403EB920(sub_00000001403EE480((Object_1403EE480_1*)(&pLocal1->n840))));
-    ((void*(*)(void*))sub_00000001403EF2C0)(&pLocal1->n840);
+    sub_00000001403EC750(&manager->handlers, sub_00000001403EB920(sub_00000001403EE480((Object_1403EE480_1*)(&manager->handlersStack))));
+    ((void*(*)(void*))sub_00000001403EF2C0)(&manager->handlersStack);
 }
 
 // 0x00000001403E7F20
@@ -898,7 +898,7 @@ bool sub_00000001403E7F20(int nArg1, void* pArg2, void* pArg3, void* pArg4, void
         bool nLocal20 = nArg1 == 2 && g_0000000149D35D51;
         if (!nLocal20)
         {
-            g_0000000149D35D51 = sub_00000001403E8D40((Object_1403E7B90*)pLocal19, tLocal1.n00, &tLocal1);
+            g_0000000149D35D51 = sub_00000001403E8D40((D2EventManagerStrc*)pLocal19, tLocal1.n00, &tLocal1);
         }
     }
     else
@@ -972,29 +972,29 @@ void EventSystemRun(void* pArg1)
 // 0x00000001403E8A00
 static int sub_00000001403E8A00(void* pArg1)
 {
-    Object_1403E7B90* pLocal1 = (Object_1403E7B90*)sub_00000001403E8980();
+    D2EventManagerStrc* pLocal1 = (D2EventManagerStrc*)sub_00000001403E8980();
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    BC_ASSERT_TEXT(pLocal1->p20, "manager.idleOpIdMask != 0", "64 simultaneous idle ops ought to be enough for anybody!");
+    BC_ASSERT_TEXT(pLocal1->idleOpIdMask, "manager.idleOpIdMask != 0", "64 simultaneous idle ops ought to be enough for anybody!");
     int nLocal2;
-    ((void(*)(void*, void*))sub_00000001403E7430)(&nLocal2, pLocal1->p20);
-    pLocal1->p20 = (void*)((long long)pLocal1->p20 & ~((long long)((void*)1) << nLocal2));
+    ((void(*)(void*, void*))sub_00000001403E7430)(&nLocal2, pLocal1->idleOpIdMask);
+    pLocal1->idleOpIdMask = (void*)((long long)pLocal1->idleOpIdMask & ~((long long)((void*)1) << nLocal2));
     unsigned char nLocal4 = (unsigned char)sub_00000001403EB8B0();
     void* pLocal5 = pLocal1;
     int nLocal6 = nLocal2 + 1;
-    Object_1403E8A00_1 tLocal7;
+    Object_1403E8A00_1 emplaced;
     int nLocal8;
-    sub_00000001403EB2A0((Object_1403E7B90*)pLocal5, &tLocal7, (void*)"", sub_00000001403EB8C0(&nLocal8, &nLocal6), &nLocal4);
+    sub_00000001403EB2A0((D2EventManagerStrc*)pLocal5, &emplaced, (void*)"", sub_00000001403EB8C0(&nLocal8, &nLocal6), &nLocal4);
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
-    BC_ASSERT_TEXT(tLocal7.n18, "emplaced.second");
+    BC_ASSERT(emplaced.second);
     auto pLocal9 = sub_00000001403EB910(pArg1);
-    sub_00000001403EC710(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal7))->n08, pLocal9);
-    return ((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal7))->n00;
+    sub_00000001403EC710(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&emplaced))->n08, pLocal9);
+    return ((Object_1403E8A00_2*)sub_00000001403EC8D0(&emplaced))->n00;
 }
 
 // 0x00000001403E8B60
 static void sub_00000001403E8B60(int nArg1)
 {
-    Object_1403E7B90* pLocal1 = (Object_1403E7B90*)sub_00000001403E8980();
+    D2EventManagerStrc* pLocal1 = (D2EventManagerStrc*)sub_00000001403E8980();
     Object_1403E8B60 tLocal2;
     sub_00000001403EC1C0(&tLocal2);
 L_3E8B81:;
@@ -1002,7 +1002,7 @@ L_3E8B81:;
     *(Object_1403E8B60_1*)(&tLocal2) = ((Class_1403EEB40*)pLocal3)->sub_00000001403EEB40(&nArg1);
     if (sub_00000001403EC840(&tLocal2, (*(Class_1403EE840*)&pLocal1->tMap).sub_00000001403EE7B0()))
     {
-        pLocal1->p20 = (void*)((long long)pLocal1->p20 | 1ULL << nArg1 - 1);
+        pLocal1->idleOpIdMask = (void*)((long long)pLocal1->idleOpIdMask | 1ULL << nArg1 - 1);
         int nLocal6 = 0;
         nArg1 = sub_00000001403EB1D0((int*)(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal2))->n30), &nLocal6);
         Object_1403E8B60_1 tLocal8;
@@ -1028,23 +1028,23 @@ static void* sub_00000001403E8CC0(int nArg1)
 }
 
 // 0x00000001403E8D40
-static unsigned char sub_00000001403E8D40(Object_1403E7B90* pArg1, int nArg2, void* pArg3)
+static unsigned char sub_00000001403E8D40(D2EventManagerStrc* pArg1, int nArg2, void* pArg3)
 {
-    if (sub_00000001403EE730(&pArg1->n28))
+    if (sub_00000001403EE730(&pArg1->handlers))
     {
         return 0;
     }
     unsigned char nLocal2;
     unsigned char nLocal1 = nLocal2;
     unsigned char nLocal3 = nLocal1;
-    void* pLocal4 = sub_00000001403EE820((Object_1403EECA0*)(&pArg1->n28));
-    void* pLocal5 = sub_00000001403EE5D0(&pArg1->n28);
+    void* pLocal4 = sub_00000001403EE820((Object_1403EECA0*)(&pArg1->handlers));
+    void* pLocal5 = sub_00000001403EE5D0(&pArg1->handlers);
     void* pLocal6 = sub_00000001403EB710((Object_1403EB640*)pLocal5, (Object_1403EB640*)pLocal4, &nArg2, nLocal3);
     unsigned char nLocal8;
     unsigned char nLocal7 = nLocal8;
     unsigned char nLocal9 = nLocal7;
-    void* pLocal10 = sub_00000001403EE820((Object_1403EECA0*)(&pArg1->n28));
-    void* pLocal11 = sub_00000001403EE5D0(&pArg1->n28);
+    void* pLocal10 = sub_00000001403EE820((Object_1403EECA0*)(&pArg1->handlers));
+    void* pLocal11 = sub_00000001403EE5D0(&pArg1->handlers);
     void* pLocal12 = sub_00000001403EBD00(pLocal11, pLocal10, &nArg2, nLocal9);
     unsigned char nLocal14;
     Object_1403EECA0 tLocal13;
@@ -1455,7 +1455,7 @@ int sub_00000001403EB1D0(int* pArg1, int* pArg2)
 }
 
 // 0x00000001403EB2A0
-static void* sub_00000001403EB2A0(Object_1403E7B90* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
+static void* sub_00000001403EB2A0(D2EventManagerStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
 {
     unsigned char nLocal1;
     sub_00000001403EDFF0(pArg1, &nLocal1);
@@ -1552,11 +1552,11 @@ static void* sub_00000001403EB9C0(Object_1403EB640* pArg1, Object_1403EB640* pAr
 }
 
 // 0x00000001403EBA40
-bool sub_00000001403EBA40(int nArg1)
+bool sub_00000001403EBA40(int val)
 {
-    unsigned char nLocal1 = (unsigned char)nArg1;
+    unsigned char nLocal1 = (unsigned char)val;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    BC_ASSERT_TEXT(nLocal1 == nArg1 && ((int(*)(void*))sub_00000001403EBCF0)(&nLocal1) == ((int(*)(void*))sub_00000001403A6770)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT(nLocal1 == val && ((int(*)(void*))sub_00000001403EBCF0)(&nLocal1) == ((int(*)(void*))sub_00000001403A6770)(&val), "t_sourceType(result) == val && signof(result) == signof(val)");
     return *(bool*)&nLocal1;
 }
 
@@ -1770,7 +1770,7 @@ static void* sub_00000001403EE820(Object_1403EECA0* pArg1)
 }
 
 // 0x00000001403EE840
-void* sub_00000001403EE840(Object_1403E7B90* pArg1, Object_1403EB2A0_3* pArg2, Object_1403EE840_2* pArg3)
+void* sub_00000001403EE840(D2EventManagerStrc* pArg1, Object_1403EB2A0_3* pArg2, Object_1403EE840_2* pArg3)
 {
     unsigned char nLocal1;
     unsigned char nLocal2;

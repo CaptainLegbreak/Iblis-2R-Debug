@@ -59,20 +59,20 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
     sub_00000001415F20C0(pThis);
     void* pLocal1 = UISystem::GetPropertyStore();
     pThis->p2C8 = sub_0000000143F3D890(sub_00000001404C59E0(pLocal1, (void*)0x51F42ADB06DE3BB9ULL));
-    void* pLocal2 = pThis->p2A8;
+    void* pLocal2 = pThis->m_viewModel;
     D2StringStrc tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2C8);
 #line 38 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     BC_ASSERT_TEXT(!sub_00000001403975D0(&tLocal3), "!ruleName.empty()", "Unable to find loot filter rule to copy!");
 #line 41 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
+    if (BC_VERIFY_TEXT(pThis->m_labelTextBox, "m_labelTextBox"))
     {
         D2StringStrc tLocal4;
         sub_0000000140339830(&tLocal4);
         void* pLocal5 = c_str(&tLocal3);
         void* pLocal6 = ((void*(*)(Object_140384160_in3DEC0))StrGetStringByKey)(Object_140384160_in3DEC0((void*)"LootFilterCopyRuleLabel"));
         sub_00000001404109E0(&tLocal4, pLocal6, pLocal5);
-        void* pLocal7 = pThis->p2B0;
+        void* pLocal7 = pThis->m_labelTextBox;
         Object_143F3DEC0_3 tLocal8;
         ((sub_00000001403C03E0_Pair*)(&tLocal4))->Make(&tLocal8);
         sub_00000001415D8460((Object_140533780*)pLocal7, &tLocal8);
@@ -117,13 +117,13 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
 {
     void* pLocal1 = 0;
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
-    if (BC_VERIFY_TEXT(pThis->p2B8, "m_profileDropdownWidget") && BC_VERIFY_TEXT(pThis->p2A8, "m_viewModel"))
+    if (BC_VERIFY_TEXT(pThis->m_profileDropdownWidget, "m_profileDropdownWidget") && BC_VERIFY_TEXT(pThis->m_viewModel, "m_viewModel"))
     {
-        void* pLocal2 = pThis->p2B8;
+        void* pLocal2 = pThis->m_profileDropdownWidget;
         D2StringStrc tLocal3;
         sub_000000014169F850((Object_14169F850*)pLocal2, &tLocal3);
         void* pLocal4 = &tLocal3;
-        void* pLocal5 = pThis->p2A8;
+        void* pLocal5 = pThis->m_viewModel;
         pLocal1 = sub_0000000143FAB160(pLocal5, pLocal4);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
     }
@@ -131,7 +131,7 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
     {
         return;
     }
-    void* pLocal6 = pThis->p2A8;
+    void* pLocal6 = pThis->m_viewModel;
     void* ruleToCopy = sub_0000000143FAB1F0((Object_143FAB1A0*)pLocal6, pThis->p2C8);
 #line 91 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
     BC_ASSERT(ruleToCopy);
@@ -149,10 +149,10 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
 // 0x0000000143F3E630
 void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis)
 {
-    if ((Object_1415DAAE0*)pThis->p2C0 && (Object_14169F850*)pThis->p2B8)
+    if ((Object_1415DAAE0*)pThis->p2C0 && (Object_14169F850*)pThis->m_profileDropdownWidget)
     {
-        void* pLocal1 = pThis->p2A8;
-        Object_14169F850* pLocal2 = (Object_14169F850*)pThis->p2B8;
+        void* pLocal1 = pThis->m_viewModel;
+        Object_14169F850* pLocal2 = (Object_14169F850*)pThis->m_profileDropdownWidget;
         Buffer tLocal3;
         void* pLocal4 = sub_000000014169F850(pLocal2, &tLocal3);
         Object_143F3E630_1 tLocal5;

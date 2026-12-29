@@ -70,37 +70,37 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140B2B240
-int WaypointRecordTestFlag(void* pArg1, unsigned short nArg2)
+int WaypointRecordTestFlag(void* pArg1, unsigned short wField)
 {
     void* pHistory = pArg1;
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
     BC_ASSERT_TEXT(pHistory, "pHistory != nullptr");
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
     BC_ASSERT_TEXT(g_00000001499B8350 == 112, "MAX_WAYPOINT_FIELDS == sgNumAddress");
-    if (nArg2 >= 112)
+    if (wField >= 112)
     {
 #line 230 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-        BC_ASSERT_TEXT(nArg2 < 112, "wField < MAX_WAYPOINT_FIELDS");
+        BC_ASSERT_TEXT(wField < 112, "wField < MAX_WAYPOINT_FIELDS");
         return 0;
     }
-    return ((unsigned short*)pHistory)[((Object_140B2B240*)g_00000001499B8190)->a00[nArg2].n00] & ((Object_140B2B240*)g_00000001499B8190)->a00[nArg2].n02;
+    return ((unsigned short*)pHistory)[((Object_140B2B240*)g_00000001499B8190)->a00[wField].n00] & ((Object_140B2B240*)g_00000001499B8190)->a00[wField].n02;
 }
 
 // 0x0000000140B2B330
-void sub_0000000140B2B330(void* pArg1, unsigned short nArg2)
+void sub_0000000140B2B330(void* pArg1, unsigned short wField)
 {
     void* pHistory = pArg1;
 #line 242 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
     BC_ASSERT_TEXT(pHistory, "pHistory != nullptr");
 #line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
     BC_ASSERT_TEXT(g_00000001499B8350 == 112, "MAX_WAYPOINT_FIELDS == sgNumAddress");
-    if (nArg2 >= 112)
+    if (wField >= 112)
     {
 #line 246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\WayPoint\\Waypoint.cpp"
-        BC_ASSERT_TEXT(nArg2 < 112, "wField < MAX_WAYPOINT_FIELDS");
+        BC_ASSERT_TEXT(wField < 112, "wField < MAX_WAYPOINT_FIELDS");
         return;
     }
-    ((unsigned short*)pHistory)[(unsigned int)((Object_140B2B330*)g_00000001499B8190)->a00[(unsigned int)nArg2].n00] |= ((Object_140B2B330*)g_00000001499B8190)->a00[(unsigned int)nArg2].n02;
+    ((unsigned short*)pHistory)[(unsigned int)((Object_140B2B330*)g_00000001499B8190)->a00[(unsigned int)wField].n00] |= ((Object_140B2B330*)g_00000001499B8190)->a00[(unsigned int)wField].n02;
 }
 
 // 0x0000000140B2B440

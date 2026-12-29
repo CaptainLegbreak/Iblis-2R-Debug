@@ -169,7 +169,7 @@ struct Object_140A36AA0_11
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A36AA0_12
 {
@@ -192,7 +192,7 @@ struct Object_140A36AA0_5
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A36AA0_6
 {
@@ -204,7 +204,7 @@ struct Object_140A36AA0_7
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A36AA0_8
 {
@@ -216,7 +216,7 @@ struct Object_140A36AA0_9
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A37C60
 {
@@ -253,7 +253,7 @@ struct Object_140A38620
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A38620_1
 {
@@ -269,7 +269,7 @@ struct Object_140A392D0
     char _unk0x00[0x8];
     int n08;                            // 0x08
     char _unk0x0C[0x14];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A392D0_1
 {
@@ -280,7 +280,7 @@ struct Object_140A394F0
     char _unk0x00[0x8];
     int n08;                            // 0x08
     char _unk0x0C[0x14];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A394F0_1
 {
@@ -291,7 +291,7 @@ struct Object_140A39710
     char _unk0x00[0x8];
     int n08;                            // 0x08
     char _unk0x0C[0x14];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A39710_1
 {
@@ -348,7 +348,7 @@ struct Object_140A39E00
     int n04;                            // 0x04
     int n08;                            // 0x08
     char _unk0x0C[0x14];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A39E00_1
 {
@@ -360,7 +360,7 @@ struct Object_140A39F20
     int n04;                            // 0x04
     int n08;                            // 0x08
     char _unk0x0C[0x14];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A39F20_1
 {
@@ -372,7 +372,7 @@ struct Object_140A3A040
     int n04;                            // 0x04
     int n08;                            // 0x08
     char _unk0x0C[0x14];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A3A040_1
 {
@@ -382,10 +382,10 @@ struct Object_140A3A160
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int nSizeGameX;                            // 0x08
+    int nSizeGameY;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A3A160_1
 {
@@ -403,10 +403,10 @@ struct Object_140A3A3D0
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int nSizeGameX;                            // 0x08
+    int nSizeGameY;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A3A3D0_1
 {
@@ -424,10 +424,10 @@ struct Object_140A3A630
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int nSizeGameX;                            // 0x08
+    int nSizeGameY;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A3A630_1
 {
@@ -515,7 +515,7 @@ struct Object_140A3B210
     int n08;                            // 0x08
     int n0C;                            // 0x0C
     char _unk0x10[0x10];
-    void* p20;                          // 0x20
+    void* pwMap;                          // 0x20
 };
 struct Object_140A3B210_1
 {
@@ -834,15 +834,15 @@ void sub_0000000140A360B0(ROOM* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 }
 
 // 0x0000000140A36170
-void COLLISION_ResetMaskWithPattern(ROOM* pArg1, int nArg2, int nArg3, int nArg4, unsigned int nArg5)
+void COLLISION_ResetMaskWithPattern(ROOM* pArg1, int nArg2, int nArg3, int ePattern, unsigned int nArg5)
 {
 #line 1537 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nArg4 < 6, "ePattern < NUM_COLPAT");
+    BC_ASSERT_TEXT(ePattern < 6, "ePattern < NUM_COLPAT");
     if (!pArg1)
     {
         return;
     }
-    switch (nArg4)
+    switch (ePattern)
     {
     case 0:
         break;
@@ -916,11 +916,11 @@ void sub_0000000140A36420(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 }
 
 // 0x0000000140A364D0
-void sub_0000000140A364D0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
+void sub_0000000140A364D0(void* pArg1, int nArg2, int nArg3, int ePattern, int nArg5)
 {
 #line 1444 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nArg4 < 6, "ePattern < NUM_COLPAT");
-    switch (nArg4)
+    BC_ASSERT_TEXT(ePattern < 6, "ePattern < NUM_COLPAT");
+    switch (ePattern)
     {
     case 0:
         break;
@@ -1046,22 +1046,22 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
         nLocal6 = -nLocal6;
         nLocal8 = -1;
     }
-    int nLocal9 = pArg1->tCoords.nBackCornerGameX;
-    int nLocal10 = pArg1->tCoords.nBackCornerGameY;
-    int nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
-    int nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
-    if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+    int rx1 = pArg1->tCoords.nBackCornerGameX;
+    int ry1 = pArg1->tCoords.nBackCornerGameY;
+    int rx2 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+    int ry2 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
+    if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
     {
         pArg1 = (ROOM*)COLLISION_GetRoomBySubTileCoordinates(pArg1, nLocal1, nLocal2);
         if (!pArg1)
         {
             goto L_A37C2B;
         }
-        nLocal9 = pArg1->tCoords.nBackCornerGameX;
-        nLocal10 = pArg1->tCoords.nBackCornerGameY;
-        nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
-        nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
-        if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+        rx1 = pArg1->tCoords.nBackCornerGameX;
+        ry1 = pArg1->tCoords.nBackCornerGameY;
+        rx2 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+        ry2 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
+        if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
         {
             goto L_A37C2B;
         }
@@ -1072,7 +1072,7 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
         {
             Object_140A36AA0_3* pLocal13 = (Object_140A36AA0_3*)sub_000000014090D900(pArg1);
             int nLocal14 = pLocal13->n08;
-            Object_140A36AA0_4* pLocal15 = (Object_140A36AA0_4*)((short*)((short*)pLocal13->p20 + ((nLocal2 - nLocal10) * nLocal14)) + (nLocal1 - nLocal9));
+            Object_140A36AA0_4* pLocal15 = (Object_140A36AA0_4*)((short*)((short*)pLocal13->p20 + ((nLocal2 - ry1) * nLocal14)) + (nLocal1 - rx1));
             if (pLocal15->n00 & nArg4)
             {
                 goto L_A37C2B;
@@ -1085,33 +1085,33 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
             int nLocal16 = 0;
             if (nLocal8 > 0)
             {
-                if (nLocal4 >= nLocal12)
+                if (nLocal4 >= ry2)
                 {
-                    int nLocal17 = nLocal12 - nLocal2;
+                    int nLocal17 = ry2 - nLocal2;
                     nLocal16 = nLocal6 - nLocal17;
                     nLocal6 = nLocal17;
                 }
             }
             else
             {
-                if (nLocal4 < nLocal10)
+                if (nLocal4 < ry1)
                 {
-                    int nLocal18 = nLocal2 - nLocal10 + 1;
+                    int nLocal18 = nLocal2 - ry1 + 1;
                     nLocal16 = nLocal6 - nLocal18;
                     nLocal6 = nLocal18;
                 }
             }
 #line 2131 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-            BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+            BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
             Object_140A36AA0_5* pLocal19 = (Object_140A36AA0_5*)sub_000000014090D900(pArg1);
             int nLocal20 = pLocal19->n08;
-            Object_140A36AA0_6* pLocal21 = (Object_140A36AA0_6*)((short*)((short*)pLocal19->p20 + ((nLocal2 - nLocal10) * nLocal20)) + (nLocal1 - nLocal9));
+            Object_140A36AA0_6* pLocal21 = (Object_140A36AA0_6*)((short*)((short*)pLocal19->pwMap + ((nLocal2 - ry1) * nLocal20)) + (nLocal1 - rx1));
             int nLocal22 = pArg1->tCoords.nSizeGameX * nLocal8;
             void* pLocal23 = (short*)pLocal21 + (nLocal6 * nLocal22);
             while (pLocal21 != pLocal23)
             {
 #line 2141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                BC_ASSERT_TEXT(pLocal21 >= pLocal19->p20 && pLocal21 < (void*)((short*)pLocal19->p20 + (pLocal19->n08 * pLocal19->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                BC_ASSERT_TEXT(pLocal21 >= pLocal19->pwMap && pLocal21 < (void*)((short*)pLocal19->pwMap + (pLocal19->n08 * pLocal19->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                 if (pLocal21->n00 & nArg4)
                 {
                     goto L_A37C2B;
@@ -1128,13 +1128,13 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
             {
                 goto L_A37C2B;
             }
-            nLocal9 = pArg1->tCoords.nBackCornerGameX;
-            nLocal10 = pArg1->tCoords.nBackCornerGameY;
-            nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
-            nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
+            rx1 = pArg1->tCoords.nBackCornerGameX;
+            ry1 = pArg1->tCoords.nBackCornerGameY;
+            rx2 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+            ry2 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-            BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-            if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+            BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+            if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
             {
                 goto L_A37C2B;
             }
@@ -1151,32 +1151,32 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                 int nLocal24 = 0;
                 if (nLocal7 > 0)
                 {
-                    if (nLocal3 >= nLocal11)
+                    if (nLocal3 >= rx2)
                     {
-                        int nLocal25 = nLocal11 - nLocal1;
+                        int nLocal25 = rx2 - nLocal1;
                         nLocal24 = nLocal5 - nLocal25;
                         nLocal5 = nLocal25;
                     }
                 }
                 else
                 {
-                    if (nLocal3 < nLocal9)
+                    if (nLocal3 < rx1)
                     {
-                        int nLocal26 = nLocal1 - nLocal9 + 1;
+                        int nLocal26 = nLocal1 - rx1 + 1;
                         nLocal24 = nLocal5 - nLocal26;
                         nLocal5 = nLocal26;
                     }
                 }
 #line 2193 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
                 Object_140A36AA0_7* pLocal27 = (Object_140A36AA0_7*)sub_000000014090D900(pArg1);
                 int nLocal28 = pLocal27->n08;
-                Object_140A36AA0_8* pLocal29 = (Object_140A36AA0_8*)((short*)((short*)pLocal27->p20 + ((nLocal2 - nLocal10) * nLocal28)) + (nLocal1 - nLocal9));
+                Object_140A36AA0_8* pLocal29 = (Object_140A36AA0_8*)((short*)((short*)pLocal27->pwMap + ((nLocal2 - ry1) * nLocal28)) + (nLocal1 - rx1));
                 void* pLocal30 = (short*)pLocal29 + (nLocal5 * nLocal7);
                 while (pLocal29 != pLocal30)
                 {
 #line 2202 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    BC_ASSERT_TEXT(pLocal29 >= pLocal27->p20 && pLocal29 < (void*)((short*)pLocal27->p20 + (pLocal27->n08 * pLocal27->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                    BC_ASSERT_TEXT(pLocal29 >= pLocal27->pwMap && pLocal29 < (void*)((short*)pLocal27->pwMap + (pLocal27->n08 * pLocal27->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                     if (pLocal29->n00 & nArg4)
                     {
                         goto L_A37C2B;
@@ -1193,13 +1193,13 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                 {
                     goto L_A37C2B;
                 }
-                nLocal9 = pArg1->tCoords.nBackCornerGameX;
-                nLocal10 = pArg1->tCoords.nBackCornerGameY;
-                nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
-                nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
+                rx1 = pArg1->tCoords.nBackCornerGameX;
+                ry1 = pArg1->tCoords.nBackCornerGameY;
+                rx2 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+                ry2 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-                if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+                BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
                 {
                     goto L_A37C2B;
                 }
@@ -1219,35 +1219,35 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     int nLocal34;
                     if (nLocal7 < 0)
                     {
-                        nLocal34 = nLocal9 - 1;
+                        nLocal34 = rx1 - 1;
                     }
                     else
                     {
-                        nLocal34 = nLocal11;
+                        nLocal34 = rx2;
                     }
                     int nLocal35;
                     if (nLocal8 < 0)
                     {
-                        nLocal35 = nLocal10 - 1;
+                        nLocal35 = ry1 - 1;
                     }
                     else
                     {
-                        nLocal35 = nLocal12;
+                        nLocal35 = ry2;
                     }
 #line 2254 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-                    if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+                    BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
                     {
                         goto L_A37C2B;
                     }
                     Object_140A36AA0_9* pLocal36 = (Object_140A36AA0_9*)sub_000000014090D900(pArg1);
                     int nLocal37 = pLocal36->n08;
-                    Object_140A36AA0_10* pLocal38 = (Object_140A36AA0_10*)((short*)((short*)pLocal36->p20 + ((nLocal2 - nLocal10) * nLocal37)) + (nLocal1 - nLocal9));
+                    Object_140A36AA0_10* pLocal38 = (Object_140A36AA0_10*)((short*)((short*)pLocal36->pwMap + ((nLocal2 - ry1) * nLocal37)) + (nLocal1 - rx1));
                     int nLocal39 = pArg1->tCoords.nSizeGameX * nLocal8;
                     do
                     {
 #line 2266 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                        BC_ASSERT_TEXT(pLocal38 >= pLocal36->p20 && pLocal38 < (void*)((short*)pLocal36->p20 + (pLocal36->n08 * pLocal36->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                        BC_ASSERT_TEXT(pLocal38 >= pLocal36->pwMap && pLocal38 < (void*)((short*)pLocal36->pwMap + (pLocal36->n08 * pLocal36->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                         if (pLocal38->n00 & nArg4)
                         {
                             goto L_A37C2B;
@@ -1275,13 +1275,13 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     {
                         goto L_A37C2B;
                     }
-                    nLocal9 = pArg1->tCoords.nBackCornerGameX;
-                    nLocal10 = pArg1->tCoords.nBackCornerGameY;
-                    nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
-                    nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
+                    rx1 = pArg1->tCoords.nBackCornerGameX;
+                    ry1 = pArg1->tCoords.nBackCornerGameY;
+                    rx2 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+                    ry2 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2297 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-                    if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+                    BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
                     {
                         goto L_A37C2B;
                     }
@@ -1298,35 +1298,35 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     int nLocal43;
                     if (nLocal7 < 0)
                     {
-                        nLocal43 = nLocal9 - 1;
+                        nLocal43 = rx1 - 1;
                     }
                     else
                     {
-                        nLocal43 = nLocal11;
+                        nLocal43 = rx2;
                     }
                     int nLocal44;
                     if (nLocal8 < 0)
                     {
-                        nLocal44 = nLocal10 - 1;
+                        nLocal44 = ry1 - 1;
                     }
                     else
                     {
-                        nLocal44 = nLocal12;
+                        nLocal44 = ry2;
                     }
 #line 2329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-                    if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+                    BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
                     {
                         goto L_A37C2B;
                     }
                     Object_140A36AA0_11* pLocal45 = (Object_140A36AA0_11*)sub_000000014090D900(pArg1);
                     int nLocal46 = pLocal45->n08;
-                    Object_140A36AA0_12* pLocal47 = (Object_140A36AA0_12*)((short*)((short*)pLocal45->p20 + ((nLocal2 - nLocal10) * nLocal46)) + (nLocal1 - nLocal9));
+                    Object_140A36AA0_12* pLocal47 = (Object_140A36AA0_12*)((short*)((short*)pLocal45->pwMap + ((nLocal2 - ry1) * nLocal46)) + (nLocal1 - rx1));
                     int nLocal48 = pArg1->tCoords.nSizeGameX * nLocal8;
                     do
                     {
 #line 2341 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                        BC_ASSERT_TEXT(pLocal47 >= pLocal45->p20 && pLocal47 < (void*)((short*)pLocal45->p20 + (pLocal45->n08 * pLocal45->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
+                        BC_ASSERT_TEXT(pLocal47 >= pLocal45->pwMap && pLocal47 < (void*)((short*)pLocal45->pwMap + (pLocal45->n08 * pLocal45->n0C)), "pwCurr >= ptCol->pwMap && pwCurr < ptCol->pwMap + ptCol->tCoords.nSizeGameX * ptCol->tCoords.nSizeGameY");
                         if (pLocal47->n00 & nArg4)
                         {
                             goto L_A37C2B;
@@ -1354,13 +1354,13 @@ int sub_0000000140A36AA0(ROOM* pArg1, Object_140A36AA0* pArg2, Object_140A36AA0_
                     {
                         goto L_A37C2B;
                     }
-                    nLocal9 = pArg1->tCoords.nBackCornerGameX;
-                    nLocal10 = pArg1->tCoords.nBackCornerGameY;
-                    nLocal11 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
-                    nLocal12 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
+                    rx1 = pArg1->tCoords.nBackCornerGameX;
+                    ry1 = pArg1->tCoords.nBackCornerGameY;
+                    rx2 = pArg1->tCoords.nBackCornerGameX + pArg1->tCoords.nSizeGameX;
+                    ry2 = pArg1->tCoords.nBackCornerGameY + pArg1->tCoords.nSizeGameY;
 #line 2372 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-                    BC_ASSERT_TEXT(nLocal2 >= nLocal10 && nLocal1 >= nLocal9 && nLocal2 < nLocal12 && nLocal1 < nLocal11, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
-                    if (nLocal1 < nLocal9 || nLocal1 >= nLocal11 || nLocal2 < nLocal10 || nLocal2 >= nLocal12)
+                    BC_ASSERT_TEXT(nLocal2 >= ry1 && nLocal1 >= rx1 && nLocal2 < ry2 && nLocal1 < rx2, "y >= ry1 && x >= rx1 && y < ry2 && x < rx2");
+                    if (nLocal1 < rx1 || nLocal1 >= rx2 || nLocal2 < ry1 || nLocal2 >= ry2)
                     {
                         goto L_A37C2B;
                     }
@@ -1532,109 +1532,109 @@ static int sub_0000000140A38620(void* pArg1, int nArg2, int nArg3, int nArg4)
     {
         return 1;
     }
-    Object_140A38620* pLocal2 = (Object_140A38620*)sub_000000014090D900(pArg1);
+    Object_140A38620* ptCol = (Object_140A38620*)sub_000000014090D900(pArg1);
 #line 1037 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
-    if (!pLocal2 || !pLocal2->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return 1;
     }
     int nLocal3 = 0;
-    if (pLocal2->n00 >= nArg2)
+    if (ptCol->n00 >= nArg2)
     {
         ++nLocal3;
     }
-    if (pLocal2->n04 >= nArg3)
+    if (ptCol->n04 >= nArg3)
     {
         nLocal3 += 2;
     }
-    if (pLocal2->n00 + pLocal2->n08 <= nArg2 + 1)
+    if (ptCol->n00 + ptCol->n08 <= nArg2 + 1)
     {
         nLocal3 += 4;
     }
-    if (pLocal2->n04 + pLocal2->n0C <= nArg3 + 1)
+    if (ptCol->n04 + ptCol->n0C <= nArg3 + 1)
     {
         nLocal3 += 8;
     }
-    int nLocal4 = nArg2 - pLocal2->n00;
-    int nLocal5 = nArg3 - pLocal2->n04;
-    int nLocal6 = pLocal2->n08;
-    Object_140A38620_1* pLocal7 = (Object_140A38620_1*)((short*)((short*)pLocal2->p20 + (nLocal5 * nLocal6)) + nLocal4);
-    int nLocal8 = 1;
+    int nLocal4 = nArg2 - ptCol->n00;
+    int nLocal5 = nArg3 - ptCol->n04;
+    int nLocal6 = ptCol->n08;
+    Object_140A38620_1* pLocal7 = (Object_140A38620_1*)((short*)((short*)ptCol->pwMap + (nLocal5 * nLocal6)) + nLocal4);
+    int result = 1;
     switch (nLocal3)
     {
     case 0:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 1:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4);
+        result = pLocal7->n00 & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4);
         break;
     }
     case 2:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || pLocal7->n02 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4);
+        result = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || pLocal7->n02 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4);
         break;
     }
     case 3:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || pLocal7->n02 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4);
+        result = pLocal7->n00 & nLocal1 || pLocal7->n02 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4);
         break;
     }
     case 4:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4);
+        result = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4);
         break;
     }
     case 6:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4);
+        result = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || ((unsigned short*)pLocal7)[nLocal6] & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4);
         break;
     }
     case 8:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
+        result = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
         break;
     }
     case 9:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
+        result = pLocal7->n00 & nLocal1 || pLocal7->n02 & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
         break;
     }
     case 12:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
+        result = pLocal7->n00 & nLocal1 || *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 || ((Object_140A38620_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) || COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
         break;
     }
     default:
     {
 #line 1099 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
         BC_ASSERT_TEXT(false, "0");
-        nLocal8 = 1;
+        result = 1;
     }
     }
-    int nLocal9 = sTestCross(pArg1, nArg2, nArg3, nArg4) != 0;
+    int fTestCross = sTestCross(pArg1, nArg2, nArg3, nArg4) != 0;
 #line 1107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal9 == nLocal8, "fTestCross == result");
-    return nLocal8;
+    BC_ASSERT(fTestCross == result);
+    return result;
 }
 
 // 0x0000000140A391A0
 static void sub_0000000140A391A0(ROOM*room,int x,int y,unsigned mask){Set_2ACB80(room,x-1,y,(int)mask);Set_2ACB80(room,x,y,(int)mask);Set_2ACB80(room,x+1,y,(int)mask);Set_2ACB80(room,x,y-1,(int)mask);Set_2ACB80(room,x,y+1,(int)mask);}
 
 // 0x0000000140A392D0
-static void sub_0000000140A392D0(Object_140A392D0* pArg1, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140A392D0(Object_140A392D0* ptCol, void* pArg2, int nArg3, int nArg4)
 {
 #line 108 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
-    if (!pArg1 || !pArg1->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return;
     }
     void* pLocal1 = sub_0000000143EAE650(pArg2);
-    int nLocal2 = pArg1->n08;
+    int nLocal2 = ptCol->n08;
     int nLocal3 = nArg3 > 0 ? nArg3 : 0;
     int nLocal4 = nArg3 + 5;
     int nLocal5 = nArg4 > 0 ? nArg4 : 0;
@@ -1644,7 +1644,7 @@ static void sub_0000000140A392D0(Object_140A392D0* pArg1, void* pArg2, int nArg3
     int nLocal9 = nLocal5;
     for (; nLocal9 < nLocal6; ++nLocal9)
     {
-        void* pLocal10 = (short*)pArg1->p20 + nLocal8;
+        void* pLocal10 = (short*)ptCol->pwMap + nLocal8;
         unsigned long long nLocal11 = (unsigned long long)pLocal7;
         int nLocal12 = nLocal3;
         for (; nLocal12 < nLocal4; ++nLocal12)
@@ -1659,16 +1659,16 @@ static void sub_0000000140A392D0(Object_140A392D0* pArg1, void* pArg2, int nArg3
 }
 
 // 0x0000000140A394F0
-static void sub_0000000140A394F0(Object_140A394F0* pArg1, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140A394F0(Object_140A394F0* ptCol, void* pArg2, int nArg3, int nArg4)
 {
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
-    if (!pArg1 || !pArg1->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return;
     }
     void* pLocal1 = sub_0000000143EAE650(pArg2);
-    int nLocal2 = pArg1->n08;
+    int nLocal2 = ptCol->n08;
     int nLocal3 = nArg4 > 0 ? nArg4 : 0;
     int nLocal4 = nArg4 + 5;
     int nLocal5 = nArg3 > 0 ? nArg3 : 0;
@@ -1678,7 +1678,7 @@ static void sub_0000000140A394F0(Object_140A394F0* pArg1, void* pArg2, int nArg3
     int nLocal9 = nLocal3;
     for (; nLocal9 < nLocal4; ++nLocal9)
     {
-        void* pLocal10 = (short*)pArg1->p20 + nLocal8;
+        void* pLocal10 = (short*)ptCol->pwMap + nLocal8;
         unsigned long long nLocal11 = (unsigned long long)pLocal7;
         int nLocal12 = nLocal5;
         for (; nLocal12 < nLocal6; ++nLocal12)
@@ -1693,16 +1693,16 @@ static void sub_0000000140A394F0(Object_140A394F0* pArg1, void* pArg2, int nArg3
 }
 
 // 0x0000000140A39710
-static void sub_0000000140A39710(Object_140A39710* pArg1, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140A39710(Object_140A39710* ptCol, void* pArg2, int nArg3, int nArg4)
 {
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
-    if (!pArg1 || !pArg1->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return;
     }
     void* pLocal1 = sub_0000000143EAE650(pArg2);
-    int nLocal2 = pArg1->n08;
+    int nLocal2 = ptCol->n08;
     int nLocal3 = nArg4 > 0 ? nArg4 : 0;
     int nLocal4 = nArg4 + 5;
     int nLocal5 = nArg3 > 0 ? nArg3 : 0;
@@ -1712,7 +1712,7 @@ static void sub_0000000140A39710(Object_140A39710* pArg1, void* pArg2, int nArg3
     int nLocal9 = nLocal3;
     for (; nLocal9 < nLocal4; ++nLocal9)
     {
-        void* pLocal10 = (short*)pArg1->p20 + nLocal8;
+        void* pLocal10 = (short*)ptCol->pwMap + nLocal8;
         unsigned long long nLocal11 = (unsigned long long)pLocal7;
         int nLocal12 = nLocal5;
         for (; nLocal12 < nLocal6; ++nLocal12)
@@ -1817,14 +1817,14 @@ static unsigned short COLLISION_GetNearbyMaskedCell(ROOM* pArg1, int nArg2, int 
     pArg1 = COLLISION_GetRoomBySubTileCoordinates(pArg1, nArg2, nArg3);
     if (pArg1)
     {
-        Object_140A39E00* pLocal2 = (Object_140A39E00*)sub_000000014090D900(pArg1);
+        Object_140A39E00* ptCol = (Object_140A39E00*)sub_000000014090D900(pArg1);
 #line 461 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-        BC_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
-        if (pLocal2 && pLocal2->p20)
+        BC_ASSERT(ptCol && ptCol->pwMap);
+        if (ptCol && ptCol->pwMap)
         {
-            int nLocal3 = nArg3 - pLocal2->n04;
-            int nLocal4 = nArg2 - pLocal2->n00;
-            Object_140A39E00_1* pLocal5 = (Object_140A39E00_1*)((short*)((short*)pLocal2->p20 + (nLocal3 * pLocal2->n08)) + nLocal4);
+            int nLocal3 = nArg3 - ptCol->n04;
+            int nLocal4 = nArg2 - ptCol->n00;
+            Object_140A39E00_1* pLocal5 = (Object_140A39E00_1*)((short*)((short*)ptCol->pwMap + (nLocal3 * ptCol->n08)) + nLocal4);
             nLocal1 = pLocal5->n00;
         }
     }
@@ -1839,16 +1839,16 @@ static void Set_2ACB80(ROOM* pArg1, int nArg2, int nArg3, int nArg4)
     {
         return;
     }
-    Object_140A39F20* pLocal1 = (Object_140A39F20*)sub_000000014090D900(pArg1);
+    Object_140A39F20* ptCol = (Object_140A39F20*)sub_000000014090D900(pArg1);
 #line 490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pLocal1 && pLocal1->p20, "ptCol && ptCol->pwMap");
-    if (!pLocal1 || !pLocal1->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return;
     }
-    int nLocal2 = nArg3 - pLocal1->n04;
-    int nLocal3 = nArg2 - pLocal1->n00;
-    Object_140A39F20_1* pLocal4 = (Object_140A39F20_1*)((short*)((short*)pLocal1->p20 + (nLocal2 * pLocal1->n08)) + nLocal3);
+    int nLocal2 = nArg3 - ptCol->n04;
+    int nLocal3 = nArg2 - ptCol->n00;
+    Object_140A39F20_1* pLocal4 = (Object_140A39F20_1*)((short*)((short*)ptCol->pwMap + (nLocal2 * ptCol->n08)) + nLocal3);
     pLocal4->n00 &= ~*(unsigned short*)&nArg4;
 }
 
@@ -1860,45 +1860,45 @@ static void sub_0000000140A3A040(void* pArg1, int nArg2, int nArg3, int nArg4)
     {
         return;
     }
-    Object_140A3A040* pLocal1 = (Object_140A3A040*)sub_000000014090D900(pArg1);
+    Object_140A3A040* ptCol = (Object_140A3A040*)sub_000000014090D900(pArg1);
 #line 518 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pLocal1 && pLocal1->p20, "ptCol && ptCol->pwMap");
-    if (!pLocal1 || !pLocal1->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return;
     }
-    int nLocal2 = nArg3 - pLocal1->n04;
-    int nLocal3 = nArg2 - pLocal1->n00;
-    Object_140A3A040_1* pLocal4 = (Object_140A3A040_1*)((short*)((short*)pLocal1->p20 + (nLocal2 * pLocal1->n08)) + nLocal3);
+    int nLocal2 = nArg3 - ptCol->n04;
+    int nLocal3 = nArg2 - ptCol->n00;
+    Object_140A3A040_1* pLocal4 = (Object_140A3A040_1*)((short*)((short*)ptCol->pwMap + (nLocal2 * ptCol->n08)) + nLocal3);
     pLocal4->n00 |= *(unsigned short*)&nArg4;
 }
 
 // 0x0000000140A3A160
-static int sub_0000000140A3A160(Object_140A3A160* pArg1, Object_140A3A160_1* ptRect, int nArg3)
+static int sub_0000000140A3A160(Object_140A3A160* ptCol, Object_140A3A160_1* ptRect, int nArg3)
 {
 #line 571 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT(ptCol && ptCol->pwMap);
 #line 572 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptRect);
-    int nLocal2 = ptRect->n04 - pArg1->n04;
-    int nLocal3 = ptRect->n0C - pArg1->n04;
-    int nLocal4 = ptRect->n08 - pArg1->n00;
-    int nLocal5 = ptRect->n00 - pArg1->n00;
+    int top = ptRect->n04 - ptCol->n04;
+    int bottom = ptRect->n0C - ptCol->n04;
+    int right = ptRect->n08 - ptCol->n00;
+    int left = ptRect->n00 - ptCol->n00;
 #line 579 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal5 >= 0, "top >= 0 && left >= 0");
+    BC_ASSERT(top >= 0 && left >= 0);
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal3 < pArg1->n0C && nLocal4 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
+    BC_ASSERT_TEXT(bottom < ptCol->nSizeGameY && right < ptCol->nSizeGameX, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal3 >= nLocal2 && nLocal4 >= nLocal5, "bottom >= top && right >= left");
-    int nLocal6 = pArg1->n08;
-    Object_140A3A160_2* pLocal7 = (Object_140A3A160_2*)((short*)((short*)pArg1->p20 + (nLocal2 * nLocal6)) + nLocal5);
+    BC_ASSERT(bottom >= top && right >= left);
+    int nLocal6 = ptCol->nSizeGameX;
+    Object_140A3A160_2* pLocal7 = (Object_140A3A160_2*)((short*)((short*)ptCol->pwMap + (top * nLocal6)) + left);
     unsigned short nLocal1 = 0;
-    nLocal6 -= nLocal4 - nLocal5 + 1;
-    int nLocal8 = nLocal2;
-    for (; nLocal8 <= nLocal3; ++nLocal8)
+    nLocal6 -= right - left + 1;
+    int nLocal8 = top;
+    for (; nLocal8 <= bottom; ++nLocal8)
     {
-        int nLocal9 = nLocal5;
-        for (; nLocal9 <= nLocal4; ++nLocal9)
+        int nLocal9 = left;
+        for (; nLocal9 <= right; ++nLocal9)
         {
             int nLocal10 = (unsigned short)(pLocal7->n00 & *(unsigned short*)&nArg3);
             pLocal7 = (Object_140A3A160_2*)(&pLocal7->n02);
@@ -1910,31 +1910,31 @@ static int sub_0000000140A3A160(Object_140A3A160* pArg1, Object_140A3A160_1* ptR
 }
 
 // 0x0000000140A3A3D0
-static void sub_0000000140A3A3D0(Object_140A3A3D0* pArg1, Object_140A3A3D0_1* ptRect, int nArg3)
+static void sub_0000000140A3A3D0(Object_140A3A3D0* ptCol, Object_140A3A3D0_1* ptRect, int nArg3)
 {
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT(ptCol && ptCol->pwMap);
 #line 608 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptRect);
-    int nLocal1 = ptRect->n04 - pArg1->n04;
-    int nLocal2 = ptRect->n0C - pArg1->n04;
-    int nLocal3 = ptRect->n08 - pArg1->n00;
-    int nLocal4 = ptRect->n00 - pArg1->n00;
+    int top = ptRect->n04 - ptCol->n04;
+    int bottom = ptRect->n0C - ptCol->n04;
+    int right = ptRect->n08 - ptCol->n00;
+    int left = ptRect->n00 - ptCol->n00;
 #line 615 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal4 >= 0, "top >= 0 && left >= 0");
+    BC_ASSERT(top >= 0 && left >= 0);
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal2 < pArg1->n0C && nLocal3 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
+    BC_ASSERT_TEXT(bottom < ptCol->nSizeGameY && right < ptCol->nSizeGameX, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
 #line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= nLocal1 && nLocal3 >= nLocal4, "bottom >= top && right >= left");
-    int nLocal5 = pArg1->n08;
-    Object_140A3A3D0_2* pLocal6 = (Object_140A3A3D0_2*)((short*)((short*)pArg1->p20 + (nLocal1 * nLocal5)) + nLocal4);
-    nLocal5 -= nLocal3 - nLocal4 + 1;
+    BC_ASSERT(bottom >= top && right >= left);
+    int nLocal5 = ptCol->nSizeGameX;
+    Object_140A3A3D0_2* pLocal6 = (Object_140A3A3D0_2*)((short*)((short*)ptCol->pwMap + (top * nLocal5)) + left);
+    nLocal5 -= right - left + 1;
     unsigned short nLocal7 = (unsigned short)(~nArg3);
-    int nLocal8 = nLocal1;
-    for (; nLocal8 <= nLocal2; ++nLocal8)
+    int nLocal8 = top;
+    for (; nLocal8 <= bottom; ++nLocal8)
     {
-        int nLocal9 = nLocal4;
-        for (; nLocal9 <= nLocal3; ++nLocal9)
+        int nLocal9 = left;
+        for (; nLocal9 <= right; ++nLocal9)
         {
             pLocal6->n00 &= nLocal7;
             pLocal6 = (Object_140A3A3D0_2*)(&pLocal6->n02);
@@ -1944,30 +1944,30 @@ static void sub_0000000140A3A3D0(Object_140A3A3D0* pArg1, Object_140A3A3D0_1* pt
 }
 
 // 0x0000000140A3A630
-void sub_0000000140A3A630(Object_140A3A630* pArg1, Object_140A3A630_1* ptRect, int nArg3)
+void sub_0000000140A3A630(Object_140A3A630* ptCol, Object_140A3A630_1* ptRect, int nArg3)
 {
 #line 643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg1->p20, "ptCol && ptCol->pwMap");
+    BC_ASSERT(ptCol && ptCol->pwMap);
 #line 644 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
     BC_ASSERT(ptRect);
-    int nLocal1 = ptRect->n04 - pArg1->n04;
-    int nLocal2 = ptRect->n0C - pArg1->n04;
-    int nLocal3 = ptRect->n08 - pArg1->n00;
-    int nLocal4 = ptRect->n00 - pArg1->n00;
+    int top = ptRect->n04 - ptCol->n04;
+    int bottom = ptRect->n0C - ptCol->n04;
+    int right = ptRect->n08 - ptCol->n00;
+    int left = ptRect->n00 - ptCol->n00;
 #line 651 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal1 >= 0 && nLocal4 >= 0, "top >= 0 && left >= 0");
+    BC_ASSERT(top >= 0 && left >= 0);
 #line 652 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal2 < pArg1->n0C && nLocal3 < pArg1->n08, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
+    BC_ASSERT_TEXT(bottom < ptCol->nSizeGameY && right < ptCol->nSizeGameX, "bottom < ptCol->tCoords.nSizeGameY && right < ptCol->tCoords.nSizeGameX");
 #line 653 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= nLocal1 && nLocal3 >= nLocal4, "bottom >= top && right >= left");
-    int nLocal5 = pArg1->n08;
-    Object_140A3A630_2* pLocal6 = (Object_140A3A630_2*)((short*)((short*)pArg1->p20 + (nLocal1 * nLocal5)) + nLocal4);
-    nLocal5 -= nLocal3 - nLocal4 + 1;
-    int nLocal7 = nLocal1;
-    for (; nLocal7 <= nLocal2; ++nLocal7)
+    BC_ASSERT(bottom >= top && right >= left);
+    int nLocal5 = ptCol->nSizeGameX;
+    Object_140A3A630_2* pLocal6 = (Object_140A3A630_2*)((short*)((short*)ptCol->pwMap + (top * nLocal5)) + left);
+    nLocal5 -= right - left + 1;
+    int nLocal7 = top;
+    for (; nLocal7 <= bottom; ++nLocal7)
     {
-        int nLocal8 = nLocal4;
-        for (; nLocal8 <= nLocal3; ++nLocal8)
+        int nLocal8 = left;
+        for (; nLocal8 <= right; ++nLocal8)
         {
             pLocal6->n00 = (unsigned short)(pLocal6->n00 | nArg3);
             pLocal6 = (Object_140A3A630_2*)(&pLocal6->n02);
@@ -2131,80 +2131,80 @@ static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4)
     {
         return nLocal1;
     }
-    Object_140A3B210* pLocal2 = (Object_140A3B210*)sub_000000014090D900(pArg1);
+    Object_140A3B210* ptCol = (Object_140A3B210*)sub_000000014090D900(pArg1);
 #line 922 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(pLocal2 && pLocal2->p20, "ptCol && ptCol->pwMap");
-    if (!pLocal2 || !pLocal2->p20)
+    BC_ASSERT(ptCol && ptCol->pwMap);
+    if (!ptCol || !ptCol->pwMap)
     {
         return nLocal1;
     }
     int nLocal3 = 0;
-    if (pLocal2->n00 >= nArg2)
+    if (ptCol->n00 >= nArg2)
     {
         ++nLocal3;
     }
-    if (pLocal2->n04 >= nArg3)
+    if (ptCol->n04 >= nArg3)
     {
         nLocal3 += 2;
     }
-    if (pLocal2->n00 + pLocal2->n08 <= nArg2 + 1)
+    if (ptCol->n00 + ptCol->n08 <= nArg2 + 1)
     {
         nLocal3 += 4;
     }
-    if (pLocal2->n04 + pLocal2->n0C <= nArg3 + 1)
+    if (ptCol->n04 + ptCol->n0C <= nArg3 + 1)
     {
         nLocal3 += 8;
     }
-    int nLocal4 = nArg2 - pLocal2->n00;
-    int nLocal5 = nArg3 - pLocal2->n04;
-    int nLocal6 = pLocal2->n08;
-    Object_140A3B210_1* pLocal7 = (Object_140A3B210_1*)((short*)((short*)pLocal2->p20 + (nLocal5 * nLocal6)) + nLocal4);
-    int nLocal8 = 0;
+    int nLocal4 = nArg2 - ptCol->n00;
+    int nLocal5 = nArg3 - ptCol->n04;
+    int nLocal6 = ptCol->n08;
+    Object_140A3B210_1* pLocal7 = (Object_140A3B210_1*)((short*)((short*)ptCol->pwMap + (nLocal5 * nLocal6)) + nLocal4);
+    int result = 0;
     switch (nLocal3)
     {
     case 0:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 1:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 2:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | pLocal7->n02 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | pLocal7->n02 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 3:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) | pLocal7->n02 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) | pLocal7->n02 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 4:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 6:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
+        result = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 - 1, nArg4) | ((unsigned short*)pLocal7)[nLocal6] & nLocal1;
         break;
     }
     case 8:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
+        result = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
         break;
     }
     case 9:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
+        result = pLocal7->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 - 1, nArg3, nArg4) | pLocal7->n02 & nLocal1 | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
         break;
     }
     case 12:
     {
-        nLocal8 = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
+        result = pLocal7->n00 & nLocal1 | *(unsigned short*)((char*)pLocal7 + -2) & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2 + 1, nArg3, nArg4) | ((Object_140A3B210_2*)((char*)pLocal7 - ((long long)nLocal6 << 1)))->n00 & nLocal1 | COLLISION_GetNearbyMaskedCell((ROOM*)pArg1, nArg2, nArg3 + 1, nArg4);
         break;
     }
     default:
@@ -2212,8 +2212,8 @@ static int sub_0000000140A3B210(void* pArg1, int nArg2, int nArg3, int nArg4)
         BC_ASSERT_TEXT(false, "0");
     }
 #line 991 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Collisn\\Collisn.cpp"
-    BC_ASSERT_TEXT(nLocal8 == sTestCross(pArg1, nArg2, nArg3, nArg4), "result == sTestCross(hRoom, x, y, eMask)");
-    return *(unsigned short*)((char*)&nLocal8 + 0);
+    BC_ASSERT_TEXT(result == sTestCross(pArg1, nArg2, nArg3, nArg4), "result == sTestCross(hRoom, x, y, eMask)");
+    return *(unsigned short*)((char*)&result + 0);
 }
 
 // 0x0000000140A3BA50

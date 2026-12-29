@@ -505,26 +505,26 @@ void sub_0000000143F7F590(Object_140533780* pArg1)
 void sub_0000000143F7F790(Object_140533780* pArg1, void* pArg2)
 {
     void* pLocal1 = sub_0000000141600200(pArg1->p170);
-    void* pLocal2 = sub_00000001406994F0(pLocal1, (void*)"StatText");
+    void* textbox = sub_00000001406994F0(pLocal1, (void*)"StatText");
 #line 225 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStatsPanel.cpp"
-    if (BC_VERIFY_TEXT(pLocal2, "textbox"))
+    if (BC_VERIFY(textbox))
     {
         D2StringStrc tLocal4;
         void* pLocal3 = sub_0000000143F7FA20((Object_140533780*)pArg1, &tLocal4, (Object_1408E0D90*)pArg2);
         Object_143F7F790_2 tLocal5;
         ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
-        sub_00000001415D8460((Object_140533780*)pLocal2, &tLocal5);
+        sub_00000001415D8460((Object_140533780*)textbox, &tLocal5);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
         Object_1408F38A0_3 tLocal7;
-        int nLocal6 = (int)((float)((Object_143F7F790_3*)sub_00000001415D84B0((Object_140533780*)pLocal2, &tLocal7))->n0C / sub_000000014069E380((Object_14069E330*)pArg1));
+        int nLocal6 = (int)((float)((Object_143F7F790_3*)sub_00000001415D84B0((Object_140533780*)textbox, &tLocal7))->n0C / sub_000000014069E380((Object_14069E330*)pArg1));
         Object_143F7F790_5 tLocal8;
-        GetRect((Object_140533780*)pLocal2, (D2RectStrc*)(&tLocal8));
+        GetRect((Object_140533780*)textbox, (D2RectStrc*)(&tLocal8));
         if (nLocal6 > tLocal8.n0C)
         {
             tLocal8.n0C = nLocal6;
         }
         tLocal8.n04 += pArg1->n1D8;
-        sub_00000001415B0A30((Object_140533780*)pLocal2, &tLocal8);
+        sub_00000001415B0A30((Object_140533780*)textbox, &tLocal8);
         ((Object_1415B0CE0*)pLocal1)->sub_00000001415B0CE0(tLocal8.n0C + pArg1->n1D8 * 2);
         void* pLocal9 = sub_00000001415B16D0((Object_1415B16D0*)pLocal1, (void*)"TextContainer");
         if (pLocal9)
@@ -646,7 +646,7 @@ void sub_0000000143F80160(Object_140533780* pArg1, short* pArg2, Object_14053378
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     unsigned char nLocal2;
     void* pLocal3 = sub_0000000140335370(&nLocal2);
-    void* pLocal4 = sub_00000001419D95A0(pLocal1->p1270, *pArg2, 0);
+    void* pLocal4 = sub_00000001419D95A0(pLocal1->hStatsIdx, *pArg2, 0);
     Buffer tLocal5;
     ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal5, (void const*)pLocal4, (unsigned long long)pLocal3);
     sub_000000014033D8E0(&tLocal5, StrGetStringByKey(blz::string_view("newline")));

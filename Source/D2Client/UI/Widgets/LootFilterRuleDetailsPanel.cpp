@@ -508,7 +508,7 @@ void sub_0000000143F2D710(LootFilterRuleDetailsPanel* pThis, void* pArg2)
         sub_0000000143F31AA0(&pThis->m_viewModel, sub_0000000143F30770(&pLocal1->n10));
 #line 172 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsPanel.cpp"
         BC_ASSERT_TEXT(sub_0000000143F31BA0(&pThis->m_viewModel), "m_viewModel");
-        sub_0000000143F2D9F0((Object_143F2D9F0*)pThis, ((Object_143FB36B0*)sub_0000000143F31C10(&pThis->m_viewModel))->p00, !sub_0000000143F32980(sub_0000000143F31C10(&pThis->m_viewModel)) ? 0 : 1);
+        sub_0000000143F2D9F0((Object_143F2D9F0*)pThis, ((Object_143FB36B0*)sub_0000000143F31C10(&pThis->m_viewModel))->m_rule, !sub_0000000143F32980(sub_0000000143F31C10(&pThis->m_viewModel)) ? 0 : 1);
         if (pLocal1->n18 > -1)
         {
             void* pLocal2 = sub_0000000143F2E810(pThis);

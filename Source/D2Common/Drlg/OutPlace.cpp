@@ -636,7 +636,7 @@ struct Object_140B69FD0_4
     int n04;                            // 0x04
     char _unk0x08[0x8];
     int n10;                            // 0x10
-    int n14;                            // 0x14
+    int nBranch;                            // 0x14
     void* p18;                          // 0x18
     char _unk0x20[0x18];
     int n38;                            // 0x38
@@ -1756,11 +1756,11 @@ static void* DRLG_GenerateJungles(unsigned char nArg1, DRLG_LEVEL* pArg2)
         }
         if (nLocal14 >= nLocal4)
         {
-            ((Object_140B69FD0_5*)(&tLocal16.a00[nLocal17]))->a20[tLocal16.a00[nLocal17].n14] = (long long)(&tLocal16.a00[nLocal4]);
+            ((Object_140B69FD0_5*)(&tLocal16.a00[nLocal17]))->a20[tLocal16.a00[nLocal17].nBranch] = (long long)(&tLocal16.a00[nLocal4]);
             tLocal16.a00[nLocal4].p18 = &tLocal16.a00[nLocal17];
-            ++tLocal16.a00[nLocal17].n14;
+            ++tLocal16.a00[nLocal17].nBranch;
 #line 2135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutPlace.cpp"
-            BC_VERIFY_TEXT(tLocal16.a00[nLocal17].n14 <= 3, "ptJungle[nBaseOn].nBranch <= JUNGLE_MAX_ATTACH");
+            BC_VERIFY_TEXT(tLocal16.a00[nLocal17].nBranch <= 3, "ptJungle[nBaseOn].nBranch <= JUNGLE_MAX_ATTACH");
             Object_140B69FD0_6* pLocal19;
             if (nLocal10 > *(int*)((char*)(pLocal19 = (Object_140B69FD0_6*)(&tLocal16.a00[nLocal4])) + 0))
             {
@@ -1839,7 +1839,7 @@ L_B6A736:;
             ((int*)((int*)pLocal29 + (nLocal20 + (nLocal35 ? -1 : 1))))[nLocal22 * nLocal21] = 2;
         }
         nLocal15 = 0;
-        for (; nLocal15 < tLocal16.a00[nLocal14].n14; ++nLocal15)
+        for (; nLocal15 < tLocal16.a00[nLocal14].nBranch; ++nLocal15)
         {
             switch (((Object_140B69FD0_7*)((Object_140B69FD0_8*)(&tLocal16.a00[nLocal14]))->a20[nLocal15])->n10)
             {

@@ -68,7 +68,7 @@ struct Object_143F13530_5
 struct Object_143F14270
 {
     char _unk0x00[0x830];
-    void* p830;                         // 0x830
+    void* m_enabledToggle;                         // 0x830
     void* p838;                         // 0x838
     void* p840;                         // 0x840
 };
@@ -390,9 +390,9 @@ void sub_0000000143F141E0(LootFilterRuleSummaryListItem* pThis)
 void sub_0000000143F14270(Object_143F14270* pArg1, void* pArg2)
 {
 #line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleSummaryListItem.cpp"
-    if (BC_VERIFY_HAND(pArg1->p830, (&c0 = *(const Reported*)pArg1), "m_enabledToggle", "m_ruleTypeText", sub_0000000143F14A20, &c0.n838, &c0.n840))
+    if (BC_VERIFY_HAND(pArg1->m_enabledToggle, (&c0 = *(const Reported*)pArg1), "m_enabledToggle", "m_ruleTypeText", sub_0000000143F14A20, &c0.n838, &c0.n840))
     {
-        void* pLocal1 = pArg1->p830;
+        void* pLocal1 = pArg1->m_enabledToggle;
         unsigned char nLocal2 = (unsigned char)sub_00000001406463B0(pArg2);
         sub_00000001415FBDC0((Object_1415FD020*)pLocal1, nLocal2);
         unsigned char nLocal4;

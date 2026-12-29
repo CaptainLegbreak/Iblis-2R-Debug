@@ -487,14 +487,14 @@ void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
     BC_ASSERT_TEXT(ITEMSIsA(pArg1, 53), "ITEMSIsA(hItem, ITEMTYPE_SOCKETFILLER_TYPE)");
     int nLocal1 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp", 0x46D);
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2ItemsTxt* pLocal3 = DataTables_GetItemsTxt(nLocal2, nLocal1);
+    D2ItemsTxt* ptItemStats = DataTables_GetItemsTxt(nLocal2, nLocal1);
 #line 1134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-    BC_ASSERT_TEXT(pLocal3, "ptItemStats");
+    BC_ASSERT(ptItemStats);
     pArg2[0] = 0;
     char szLocal4[256];
     if (ITEMSIsA(pArg1, 20))
     {
-        int nLocal5 = pLocal3->gemoffset;
+        int nLocal5 = ptItemStats->gemoffset;
         unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
         void* pLocal7 = sub_000000014095ED90(nLocal6, nLocal5);
 #line 1141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
@@ -525,7 +525,7 @@ void sub_00000001408DF8A0(UNIT* pArg1, unsigned char* pArg2, int nArg3)
     }
     if (ITEMSIsA(pArg1, 75))
     {
-        int nLocal28 = pLocal3->gemoffset;
+        int nLocal28 = ptItemStats->gemoffset;
         unsigned char nLocal29 = UnitGetGameVersion((UNIT const*)pArg1);
         void* pLocal30 = sub_000000014095ED90(nLocal29, nLocal28);
 #line 1173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
@@ -2054,20 +2054,20 @@ static bool sub_00000001408E59C0(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
     case 14:
     {
         int nLocal15 = nArg4 >> 3;
-        int nLocal16 = nArg4 & 7;
+        int nTab = nArg4 & 7;
         D2CharStatsTxt* pLocal17 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal5, nLocal15);
         if (!pLocal17)
         {
             return false;
         }
 #line 1782 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        BC_ASSERT_TEXT(nLocal16 >= 0 && nLocal16 < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
-        if (nLocal16 < 0 || nLocal16 >= 3)
+        BC_ASSERT_TEXT(nTab >= 0 && nTab < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
+        if (nTab < 0 || nTab >= 3)
         {
             return false;
         }
         int nLocal18 = nArg3;
-        void* pLocal19 = StrGetStringById(pLocal17->StrSkillTab[nLocal16]);
+        void* pLocal19 = StrGetStringById(pLocal17->StrSkillTab[nTab]);
         bcSPrintf(pArg6, (void*)256, pLocal19, nLocal18);
         sub_000000014040D1B0(pArg6, pLocal9);
         sub_000000014040D1B0(pArg6, StrGetStringById(pLocal17->StrClassOnly));
@@ -2084,11 +2084,11 @@ static bool sub_00000001408E59C0(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
             return false;
         }
         void* pLocal24 = StrGetStringById((unsigned short)sub_0000000140848570(nLocal5, nLocal21, 0));
-        Object_1407054E0* pLocal25 = (Object_1407054E0*)sub_000000014038E6C0(nLocal5, nLocal21);
-        if (pLocal25 && pLocal25->n128 != 0x1506)
+        D2SkillDescTxt* pLocal25 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal5, nLocal21);
+        if (pLocal25 && pLocal25->itemProcText != 0x1506)
         {
             void* pLocal26 = (void*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal21);
-            void* pLocal27 = StrGetStringById(pLocal25->n128);
+            void* pLocal27 = StrGetStringById(pLocal25->itemProcText);
             if (pLocal26 && !bcIsStrNullOrEmpty((char*)pLocal27))
             {
                 void* pLocal28 = (void*)strlen((const char*)pLocal27);
@@ -2097,7 +2097,7 @@ static bool sub_00000001408E59C0(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
                 void* pLocal30 = StrGetStringById(0x109C);
                 int nLocal31 = 6;
                 int nLocal32 = 0;
-                int nLocal33 = pLocal25->n12A;
+                int nLocal33 = pLocal25->itemProcDesclineCount;
                 int nLocal34 = ((Object_1404FBF30_7*)sub_0000000140502C70(&nLocal33, &nLocal32, &nLocal31))->n00;
                 int nLocal35 = 0;
                 for (; nLocal35 < nLocal34; ++nLocal35)
@@ -2670,20 +2670,20 @@ static bool sub_00000001408E7910(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
     case 14:
     {
         int nLocal19 = nArg5 >> 3;
-        int nLocal20 = nArg5 & 7;
+        int nTab = nArg5 & 7;
         D2CharStatsTxt* pLocal21 = (D2CharStatsTxt*)sub_000000014038E4C0(nLocal5, nLocal19);
         if (!pLocal21)
         {
             return false;
         }
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\mods.cpp"
-        BC_ASSERT_TEXT(nLocal20 >= 0 && nLocal20 < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
-        if (nLocal20 < 0 || nLocal20 >= 3)
+        BC_ASSERT_TEXT(nTab >= 0 && nTab < 3, "nTab >= 0 && nTab < NUM_SKILLTABS");
+        if (nTab < 0 || nTab >= 3)
         {
             return false;
         }
         char aLocal22[256] = "";
-        sub_00000001403BE0C0(aLocal22, StrGetStringById(pLocal21->StrSkillTab[nLocal20]));
+        sub_00000001403BE0C0(aLocal22, StrGetStringById(pLocal21->StrSkillTab[nTab]));
             D2StringStrc tLocal23;
         sub_00000001408E2650(&tLocal23, (char*)aLocal22, 0);
         ((void(*)(void*, int, int, Object_140339790, unsigned char))sub_00000001408E5040)(aLocal11, nArg3, nArg4, Object_140339790(&tLocal23), 1);
@@ -2705,11 +2705,11 @@ static bool sub_00000001408E7910(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
             return false;
         }
         void* pLocal29 = StrGetStringById((unsigned short)sub_0000000140848570(nLocal5, nLocal25, 0));
-        Object_1407054E0* pLocal30 = (Object_1407054E0*)sub_000000014038E6C0(nLocal5, nLocal25);
-        if (pLocal30 && pLocal30->n128 != 0x1506)
+        D2SkillDescTxt* pLocal30 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal5, nLocal25);
+        if (pLocal30 && pLocal30->itemProcText != 0x1506)
         {
             void* pLocal31 = (void*)SKILLS_GetSkillsTxtRecord(nLocal5, nLocal25);
-            void* pLocal32 = StrGetStringById(pLocal30->n128);
+            void* pLocal32 = StrGetStringById(pLocal30->itemProcText);
             if (pLocal31 && !bcIsStrNullOrEmpty((char*)pLocal32))
             {
                 void* pLocal33 = (void*)strlen((const char*)pLocal32);
@@ -2718,7 +2718,7 @@ static bool sub_00000001408E7910(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
                 void* pLocal35 = StrGetStringById(0x109C);
                 int nLocal36 = 6;
                 int nLocal37 = 0;
-                int nLocal38 = pLocal30->n12A;
+                int nLocal38 = pLocal30->itemProcDesclineCount;
                 int nLocal39 = ((Object_1404FBF30_7*)sub_0000000140502C70(&nLocal38, &nLocal37, &nLocal36))->n00;
                 int nLocal40 = 0;
                 for (; nLocal40 < nLocal39; ++nLocal40)
@@ -3164,25 +3164,25 @@ void* sub_00000001408ED270(unsigned char nArg1, int nArg2)
     {
         return 0;
     }
-    int nLocal2 = (short)(*(unsigned short*)&nArg2);
+    int idx = (short)(*(unsigned short*)&nArg2);
 #line 1686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(nLocal2 >= 0 && (void*)(long long)nLocal2 < ((void*)pLocal1->magicPropGroupCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropGroupCodeTbl.size()");
-    if (nLocal2 < 0 || (void*)(long long)nLocal2 >= ((void*)pLocal1->magicPropGroupCodeTbl.size()))
+    BC_ASSERT_TEXT(idx >= 0 && (void*)(long long)idx < ((void*)pLocal1->magicPropGroupCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropGroupCodeTbl.size()");
+    if (idx < 0 || (void*)(long long)idx >= ((void*)pLocal1->magicPropGroupCodeTbl.size()))
     {
         return 0;
     }
-    return ((void*)&pLocal1->magicPropGroupCodeTbl[nLocal2]);
+    return ((void*)&pLocal1->magicPropGroupCodeTbl[idx]);
 }
 
 // 0x00000001408ED390
-void* sub_00000001408ED390(unsigned char nArg1, int nArg2)
+void* sub_00000001408ED390(unsigned char nArg1, int nIndex)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nIndex >= 0 && size_t(nIndex) < dataTable->monsterTypeTbl.size()");
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
+    BC_ASSERT_TEXT(nIndex >= 0 && (unsigned long long)(long long)nIndex < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nIndex >= 0 && size_t(nIndex) < dataTable->monsterTypeTbl.size()");
+    if (nIndex < 0 || (unsigned long long)(long long)nIndex >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
         return ((void*)pLocal1->monsterTypeTbl.data());
-    return ((void*)&pLocal1->monsterTypeTbl[nArg2]);
+    return ((void*)&pLocal1->monsterTypeTbl[nIndex]);
 }
 
 // 0x00000001408ED4A0

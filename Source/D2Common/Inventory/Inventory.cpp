@@ -387,7 +387,7 @@ struct Object_140A6C250
 };
 struct Object_140A6C5F0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6C5F0_1
 {
@@ -400,7 +400,7 @@ struct Object_140A6C5F0_2
 };
 struct Object_140A6C8B0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6C8B0_1
 {
@@ -415,7 +415,7 @@ struct Object_140A6CA10
 };
 struct Object_140A6CD30
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6CD30_1
 {
@@ -424,21 +424,21 @@ struct Object_140A6CD30_1
 };
 struct Object_140A6CF00
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6CF00_1
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* pGrid;                          // 0x18
 };
 struct Object_140A6D0B0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6D0B0_1
 {
     char _unk0x00[0x18];
-    void* p18;                          // 0x18
+    void* pGrid;                          // 0x18
 };
 struct Object_140A6D500
 {
@@ -479,7 +479,7 @@ struct Object_140A6DDF0_inventory
 };
 struct Object_140A6E210
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6E210_1
 {
@@ -544,7 +544,7 @@ struct Object_140A6EA40_2
 };
 struct Object_140A6EC70
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6EC70_1
 {
@@ -565,7 +565,7 @@ struct Object_140A6EC70_3
 };
 struct Object_140A6F5A0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
     char _unk0x04[0x14];
     void* p18;                          // 0x18
 };
@@ -592,7 +592,7 @@ struct Object_140A6F7B0_2
 };
 struct Object_140A6FAD0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6FAD0_1
 {
@@ -610,9 +610,9 @@ struct Object_140A6FAD0_3
 };
 struct Object_140A6FCE0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
     char _unk0x04[0x4];
-    void* p08;                          // 0x08
+    void* hUnit;                          // 0x08
 };
 struct Object_140A6FCE0_1
 {
@@ -630,7 +630,7 @@ struct Object_140A6FCE0_3
 };
 struct Object_140A6FF90
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A6FF90_1
 {
@@ -676,7 +676,7 @@ struct Object_140A70AE0_1
 };
 struct Object_140A70BE0
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
     char _unk0x04[0x5C];
     int n60;                            // 0x60
 };
@@ -806,9 +806,9 @@ struct Object_140A72C10_3
 };
 struct Object_140A73160
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
     char _unk0x04[0x1C];
-    unsigned char n20;                  // 0x20
+    unsigned char pages;                  // 0x20
 };
 struct Object_140A73160_1
 {
@@ -872,7 +872,7 @@ struct Object_140A73930
 };
 struct Object_140A73A20
 {
-    void* p00;                          // 0x00
+    void* hContainer;                          // 0x00
     char _unk0x08[0x10];
     unsigned char n18;                  // 0x18
     char _unk0x19[0x7];
@@ -883,20 +883,20 @@ struct Object_140A73A20_1
 {
     void* p00;                          // 0x00
     void* p08;                          // 0x08
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
+    unsigned char bWidth;                  // 0x10
+    unsigned char bHeight;                  // 0x11
     char _unk0x12[0x6];
     void* p18;                          // 0x18
 };
 struct Object_140A73A20_2
 {
-    void* p00;                          // 0x00
+    void* hContainer;                          // 0x00
     char _unk0x08[0x20];
     void* p28;                          // 0x28
 };
 struct Object_140A73A20_3
 {
-    void* p00;                          // 0x00
+    void* hContainer;                          // 0x00
     char _unk0x08[0x18];
     void* p20;                          // 0x20
 };
@@ -918,7 +918,7 @@ struct Object_140A73FE0_1
     UNIT* hUnit;                            // 0x08
     unsigned char n10;                      // 0x10
     char _unk0x11[0xF];
-    unsigned char n20;                      // 0x20
+    unsigned char pages;                      // 0x20
     char _unk0x21[0x17];
     int n38;                                // 0x38
     char _unk0x3C[0x4];
@@ -1009,13 +1009,13 @@ struct Object_140A74310_in6C250
 };
 struct Object_140A74310_in6D500
 {
-    int n00;                                // 0x00
+    int dwDebugMagicTag;                                // 0x00
     char _unk0x04[0x4];
     UNIT* p08;                              // 0x08
 };
 struct Object_140A74310_in6DA10
 {
-    int n00;                                // 0x00
+    int dwDebugMagicTag;                                // 0x00
     char _unk0x04[0x4];
     UNIT* p08;                              // 0x08
 };
@@ -1025,7 +1025,7 @@ struct Object_140A74310_in6E330
 };
 struct Object_140A74310_in6F7B0
 {
-    int n00;                                // 0x00
+    int dwDebugMagicTag;                                // 0x00
     char _unk0x04[0x4];
     UNIT* p08;                              // 0x08
 };
@@ -1054,7 +1054,7 @@ struct Object_140A74600_2
 };
 struct Object_140A747A0
 {
-    void* p00;                              // 0x00
+    void* hContainer;                              // 0x00
     char _unk0x08[0x18];
     void* p20;                              // 0x20
 };
@@ -1070,7 +1070,7 @@ struct Object_140A747A0_2
 };
 struct Object_140A74910
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
     char _unk0x04[0x4];
     void* p08;                          // 0x08
     char _unk0x10[0x3C];
@@ -1078,8 +1078,8 @@ struct Object_140A74910
 };
 struct Object_140A74910_1
 {
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
+    unsigned char bGridX;                  // 0x00
+    unsigned char bGridY;                  // 0x01
     char _unk0x02[0x16];
 };
 struct Object_140A74910_2
@@ -1125,7 +1125,7 @@ struct Object_140A755B0
 };
 struct Object_140A75910
 {
-    Object_140A75910_1* p00;                // 0x00
+    Object_140A75910_1* hContainer;                // 0x00
     char _unk0x08[0x10];
     char nInvPage;                          // 0x18
 };
@@ -1173,7 +1173,7 @@ struct Object_140A76450
 };
 struct Object_140A76C90
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A76C90_1
 {
@@ -1181,23 +1181,23 @@ struct Object_140A76C90_1
 };
 struct Object_140A76C90_2
 {
-    int n00;                            // 0x00
+    int dwDebugMagicTag;                            // 0x00
 };
 struct Object_140A76C90_3
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
+    unsigned char bWidth;                  // 0x10
+    unsigned char bHeight;                  // 0x11
     char _unk0x12[0x6];
-    void* p18;                          // 0x18
+    void* pGrid;                          // 0x18
 };
 struct Object_140A76C90_4
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
-    unsigned char n11;                  // 0x11
+    unsigned char bWidth;                  // 0x10
+    unsigned char bHeight;                  // 0x11
     char _unk0x12[0x6];
-    void* p18;                          // 0x18
+    void* pGrid;                          // 0x18
 };
 struct Object_140A77040
 {
@@ -1933,7 +1933,7 @@ void* sub_0000000140A6C250(Object_140A74310* hInventory, int x, int y, int* pArg
 }
 
 // 0x0000000140A6C510
-int sub_0000000140A6C510(void* hInventory, void* pArg2, int nArg3)
+int sub_0000000140A6C510(void* hInventory, void* pArg2, int eLocation)
 {
 #line 2060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -1942,12 +1942,12 @@ int sub_0000000140A6C510(void* hInventory, void* pArg2, int nArg3)
         return 0;
     }
 #line 2070 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 < 13, "eLocation >= 0 && eLocation < NUM_TOTAL_INVBODYLOCS");
-    if (nArg3 < 0 || nArg3 >= 13)
+    BC_ASSERT_TEXT(eLocation >= 0 && eLocation < 13, "eLocation >= 0 && eLocation < NUM_TOTAL_INVBODYLOCS");
+    if (eLocation < 0 || eLocation >= 13)
     {
         return 0;
     }
-    return ((int(*)(void*, void*, int, int, int, int, int))sub_0000000140A74910)(hInventory, pArg2, nArg3, 0, 0, 0, 0);
+    return ((int(*)(void*, void*, int, int, int, int, int))sub_0000000140A74910)(hInventory, pArg2, eLocation, 0, 0, 0, 0);
 }
 
 // 0x0000000140A6C5E0
@@ -1956,7 +1956,7 @@ void sub_0000000140A6C5E0(void* pArg1, int nArg2)
 }
 
 // 0x0000000140A6C5F0
-void sub_0000000140A6C5F0(void* pArg1, void* hInventory, Object_140A6C5F0_1* pArg3, int nArg4)
+void sub_0000000140A6C5F0(void* pArg1, void* hInventory, Object_140A6C5F0_1* pArg3, int eLocation)
 {
 #line 2139 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -1964,10 +1964,10 @@ void sub_0000000140A6C5F0(void* pArg1, void* hInventory, Object_140A6C5F0_1* pAr
     {
         return;
     }
-    Object_140A6C5F0* pLocal1 = (Object_140A6C5F0*)hInventory;
+    Object_140A6C5F0* pInventory = (Object_140A6C5F0*)hInventory;
 #line 2149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return;
     }
@@ -1976,36 +1976,36 @@ void sub_0000000140A6C5F0(void* pArg1, void* hInventory, Object_140A6C5F0_1* pAr
         return;
     }
 #line 2160 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(nArg4 >= 0 && nArg4 < 13, "eLocation >= 0 && eLocation < NUM_TOTAL_INVBODYLOCS");
-    if (nArg4 < 0 || nArg4 >= 13)
+    BC_ASSERT_TEXT(eLocation >= 0 && eLocation < 13, "eLocation >= 0 && eLocation < NUM_TOTAL_INVBODYLOCS");
+    if (eLocation < 0 || eLocation >= 13)
     {
         return;
     }
-    Object_140A6C5F0_2* pLocal2 = (Object_140A6C5F0_2*)sInventoryGetGrid((Object_140A74310*)pLocal1, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6C5F0_2* pLocal2 = (Object_140A6C5F0_2*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal2)
     {
         return;
     }
     unsigned char nLocal3 = 1;
     int nLocal4 = INVENTORY_GetWieldType(pArg1, hInventory, 1) == 2;
-    if (nArg4 == 4 && nLocal4)
+    if (eLocation == 4 && nLocal4)
     {
-        nArg4 = 5;
-        pArg3->p00 = (void*)((long long*)pLocal2->p18)[nArg4];
+        eLocation = 5;
+        pArg3->p00 = (void*)((long long*)pLocal2->p18)[eLocation];
     }
     else
     {
-        if (nArg4 == 5 && nLocal4)
+        if (eLocation == 5 && nLocal4)
         {
-            nArg4 = 4;
-            pArg3->p00 = (void*)((long long*)pLocal2->p18)[nArg4];
+            eLocation = 4;
+            pArg3->p00 = (void*)((long long*)pLocal2->p18)[eLocation];
         }
     }
     if (!pArg3->p00)
     {
         return;
     }
-    sub_0000000140A75910((Object_140A75910_1*)pLocal1, (UNIT*)pArg3->p00, 0, nArg4, 0);
+    sub_0000000140A75910((Object_140A75910_1*)pInventory, (UNIT*)pArg3->p00, 0, eLocation, 0);
 }
 
 // 0x0000000140A6C7E0
@@ -2025,7 +2025,7 @@ int sub_0000000140A6C7E0(void* hInventory, int nArg2)
 }
 
 // 0x0000000140A6C8B0
-void* sub_0000000140A6C8B0(void* hInventory, int nArg2)
+void* sub_0000000140A6C8B0(void* hInventory, int eLocation)
 {
 #line 2085 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -2033,30 +2033,30 @@ void* sub_0000000140A6C8B0(void* hInventory, int nArg2)
     {
         return 0;
     }
-    Object_140A6C8B0* pLocal1 = (Object_140A6C8B0*)hInventory;
+    Object_140A6C8B0* pInventory = (Object_140A6C8B0*)hInventory;
 #line 2095 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
 #line 2101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 13, "eLocation >= 0 && eLocation < NUM_TOTAL_INVBODYLOCS");
-    if (nArg2 < 0 || nArg2 >= 13)
+    BC_ASSERT_TEXT(eLocation >= 0 && eLocation < 13, "eLocation >= 0 && eLocation < NUM_TOTAL_INVBODYLOCS");
+    if (eLocation < 0 || eLocation >= 13)
     {
         return 0;
     }
-    Object_140A6C8B0_1* pLocal2 = (Object_140A6C8B0_1*)sInventoryGetGrid((Object_140A74310*)pLocal1, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6C8B0_1* pLocal2 = (Object_140A6C8B0_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal2)
     {
         return 0;
     }
-    void* pLocal3 = (void*)((long long*)pLocal2->p18)[nArg2];
+    void* pLocal3 = (void*)((long long*)pLocal2->p18)[eLocation];
     if (!pLocal3)
     {
         return 0;
     }
-    sub_0000000140A75910((Object_140A75910_1*)pLocal1, (UNIT*)pLocal3, 0, nArg2, 0);
+    sub_0000000140A75910((Object_140A75910_1*)pInventory, (UNIT*)pLocal3, 0, eLocation, 0);
     return pLocal3;
 }
 
@@ -2123,14 +2123,14 @@ UNIT* INVENTORY_GetCompositItem(void* hInventory, unsigned char nArg2)
     {
         return 0;
     }
-    Object_140A6CD30* pLocal1 = (Object_140A6CD30*)hInventory;
+    Object_140A6CD30* pInventory = (Object_140A6CD30*)hInventory;
 #line 2337 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
-    Object_140A6CD30_1* pLocal2 = (Object_140A6CD30_1*)sInventoryGetGrid((Object_140A74310*)pLocal1, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6CD30_1* pLocal2 = (Object_140A6CD30_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal2)
     {
         return 0;
@@ -2144,7 +2144,7 @@ UNIT* INVENTORY_GetCompositItem(void* hInventory, unsigned char nArg2)
         {
             continue;
         }
-        sub_0000000140A75910((Object_140A75910_1*)pLocal1, (UNIT*)pLocal5, 0, nLocal4, 0);
+        sub_0000000140A75910((Object_140A75910_1*)pInventory, (UNIT*)pLocal5, 0, nLocal4, 0);
         int nLocal6 = sub_0000000140A48A40(pLocal5);
         if (nLocal6 == 2 || nLocal6 == 3 || nLocal6 == 12)
         {
@@ -2172,7 +2172,7 @@ UNIT* INVENTORY_GetCompositItem(void* hInventory, unsigned char nArg2)
 }
 
 // 0x0000000140A6CF00
-int INVENTORYGetItemBodyLocation(void* hInventory, void* pArg2)
+int INVENTORYGetItemBodyLocation(void* hInventory, void* hItem)
 {
 #line 2398 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -2180,37 +2180,37 @@ int INVENTORYGetItemBodyLocation(void* hInventory, void* pArg2)
     {
         return 0;
     }
-    Object_140A6CF00* pLocal1 = (Object_140A6CF00*)hInventory;
+    Object_140A6CF00* pInventory = (Object_140A6CF00*)hInventory;
 #line 2408 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
 #line 2414 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return 0;
     }
-    int nLocal2 = UnitGetGameX((UNIT*)pArg2);
+    int nLocal2 = UnitGetGameX((UNIT*)hItem);
     if (nLocal2 >= 11)
     {
         return 0;
     }
-    Object_140A6CF00_1* pLocal3 = (Object_140A6CF00_1*)sInventoryGetGrid((Object_140A74310*)pLocal1, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6CF00_1* pLocal3 = (Object_140A6CF00_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal3)
     {
         return 0;
     }
 #line 2434 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT((void*)((long long*)pLocal3->p18)[nLocal2] == pArg2, "pPage->pGrid[eLoc] == hItem");
-    sub_0000000140A75910((Object_140A75910_1*)pLocal1, (UNIT*)pArg2, 0, nLocal2, 0);
+    BC_ASSERT_TEXT((void*)((long long*)pLocal3->pGrid)[nLocal2] == hItem, "pPage->pGrid[eLoc] == hItem");
+    sub_0000000140A75910((Object_140A75910_1*)pInventory, (UNIT*)hItem, 0, nLocal2, 0);
     return nLocal2;
 }
 
 // 0x0000000140A6D0B0
-int sub_0000000140A6D0B0(void* hInventory, void* pArg2)
+int sub_0000000140A6D0B0(void* hInventory, void* hItem)
 {
 #line 2448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -2218,55 +2218,55 @@ int sub_0000000140A6D0B0(void* hInventory, void* pArg2)
     {
         return 0;
     }
-    Object_140A6D0B0* pLocal2 = (Object_140A6D0B0*)hInventory;
+    Object_140A6D0B0* pInventory = (Object_140A6D0B0*)hInventory;
 #line 2458 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal2->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal2->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
 #line 2464 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return 0;
     }
-    int nLocal1 = UnitGetGameX((UNIT*)pArg2);
-    Object_140A6D0B0_1* pLocal3 = (Object_140A6D0B0_1*)sInventoryGetGrid((Object_140A74310*)pLocal2, 0, (Object_140A74310_3*)gtDefaultGrid);
+    int nLocal1 = UnitGetGameX((UNIT*)hItem);
+    Object_140A6D0B0_1* pLocal3 = (Object_140A6D0B0_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal3)
     {
         return 0;
     }
 #line 2479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT((void*)((long long*)pLocal3->p18)[nLocal1] == pArg2, "pPage->pGrid[eLoc] == hItem");
-    sub_0000000140A75910((Object_140A75910_1*)pLocal2, (UNIT*)pArg2, 0, nLocal1, 0);
+    BC_ASSERT_TEXT((void*)((long long*)pLocal3->pGrid)[nLocal1] == hItem, "pPage->pGrid[eLoc] == hItem");
+    sub_0000000140A75910((Object_140A75910_1*)pInventory, (UNIT*)hItem, 0, nLocal1, 0);
     return nLocal1;
 }
 
 // 0x0000000140A6D250
-void Inventory_SetContainer(D2InventoryStrc* pArg1, UNIT* pArg2)
+void Inventory_SetContainer(D2InventoryStrc* hInventory, UNIT* pArg2)
 {
 #line 2492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg1, "hInventory");
-    if (!pArg1)
+    BC_ASSERT(hInventory);
+    if (!hInventory)
         return;
-    D2InventoryStrc* pLocal1 = pArg1;
+    D2InventoryStrc* pInventory = hInventory;
 #line 2502 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->dwDebugMagicTag != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
         return;
     if (!pArg2)
     {
-        if (pLocal1->p40)
+        if (pInventory->p40)
         {
-            D2InventoryStrc** pLocal2 = (D2InventoryStrc**)ItemGetInvDataEx((UNIT*)(pLocal1->p40), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x9D0);
+            D2InventoryStrc** pLocal2 = (D2InventoryStrc**)ItemGetInvDataEx((UNIT*)(pInventory->p40), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x9D0);
 #line 2513 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
             BC_ASSERT_TEXT(pLocal2, "pInvData");
             if (!pLocal2)
                 return;
 #line 2518 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-            BC_ASSERT_TEXT(*pLocal2 == pArg1, "pInvData->hContainer == hInventory");
-            ItemRemoveFromInventory((UNIT*)(pLocal1->p40), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x9D7);
+            BC_ASSERT_TEXT(*pLocal2 == hInventory, "pInvData->hContainer == hInventory");
+            ItemRemoveFromInventory((UNIT*)(pInventory->p40), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 0x9D7);
         }
         return;
     }
@@ -2277,8 +2277,8 @@ void Inventory_SetContainer(D2InventoryStrc* pArg1, UNIT* pArg2)
     BC_ASSERT_TEXT(pLocal3, "pInvData");
     if (!pLocal3)
         return;
-    pLocal1->p40 = pArg2;
-    *pLocal3 = pArg1;
+    pInventory->p40 = pArg2;
+    *pLocal3 = hInventory;
 }
 
 // 0x0000000140A6D450
@@ -2303,21 +2303,21 @@ void* INVENTORY_FindBackPackItemForStack(Object_140A74310* pArg1, UNIT* pArg2, U
     BC_ASSERT_TEXT(((Object_140A74310_in6D500*)pArg1), "hInventory");
     if (!((Object_140A74310_in6D500*)pArg1))
         return nullptr;
-    Object_140A74310_in6D500* pLocal1 = ((Object_140A74310_in6D500*)pArg1);
+    Object_140A74310_in6D500* pInventory = ((Object_140A74310_in6D500*)pArg1);
 #line 2580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
         return nullptr;
     Object_140A74310_3_in6D500* pLocal2 = nullptr;
-    if (pLocal1->p08 && !UnitGetType(pLocal1->p08))
+    if (pInventory->p08 && !UnitGetType(pInventory->p08))
     {
-        int nLocal3 = sub_00000001409F8DC0(pLocal1->p08, 0, 1);
+        int nLocal3 = sub_00000001409F8DC0(pInventory->p08, 0, 1);
         Object_140A74310_3_in6D500 tLocal4;
-        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pLocal1->p08), nLocal3, 0, &tLocal4);
+        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pInventory->p08), nLocal3, 0, &tLocal4);
         pLocal2 = &tLocal4;
     }
     int nLocal5 = 2;
-    UNIT** pLocal6 = (UNIT**)sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nLocal5, (Object_140A74310_3*)pLocal2);
+    UNIT** pLocal6 = (UNIT**)sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nLocal5, (Object_140A74310_3*)pLocal2);
     if (!pLocal6)
         return nullptr;
     UNIT* pLocal7 = *pLocal6;
@@ -2402,21 +2402,21 @@ void* INVENTORY_FindFillableBook(Object_140A74310* pArg1, UNIT* pArg2, UNIT* pAr
     BC_ASSERT_TEXT(((Object_140A74310_in6DA10*)pArg1), "hInventory");
     if (!((Object_140A74310_in6DA10*)pArg1))
         return nullptr;
-    Object_140A74310_in6DA10* pLocal1 = ((Object_140A74310_in6DA10*)pArg1);
+    Object_140A74310_in6DA10* pInventory = ((Object_140A74310_in6DA10*)pArg1);
 #line 2735 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
         return nullptr;
     Object_140A74310_3_in6DA10* pLocal2 = nullptr;
-    if (pLocal1->p08 && !UnitGetType(pLocal1->p08))
+    if (pInventory->p08 && !UnitGetType(pInventory->p08))
     {
-        int nLocal3 = sub_00000001409F8DC0(pLocal1->p08, 0, 1);
+        int nLocal3 = sub_00000001409F8DC0(pInventory->p08, 0, 1);
         Object_140A74310_3_in6DA10 tLocal4;
-        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pLocal1->p08), nLocal3, 0, &tLocal4);
+        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pInventory->p08), nLocal3, 0, &tLocal4);
         pLocal2 = &tLocal4;
     }
     int nLocal5 = 2;
-    UNIT** pLocal6 = (UNIT**)sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nLocal5, (Object_140A74310_3*)pLocal2);
+    UNIT** pLocal6 = (UNIT**)sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nLocal5, (Object_140A74310_3*)pLocal2);
     if (!pLocal6)
         return nullptr;
     UNIT* pLocal7 = *pLocal6;
@@ -2538,7 +2538,7 @@ int sub_0000000140A6DDF0(Object_140A6DDF0_inventory* hInventory, UNIT* hItem, in
 }
 
 // 0x0000000140A6E210
-void* sub_0000000140A6E210(void* hInventory, int nArg2)
+void* sub_0000000140A6E210(void* hInventory, int slot)
 {
 #line 3032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -2546,22 +2546,22 @@ void* sub_0000000140A6E210(void* hInventory, int nArg2)
     {
         return 0;
     }
-    Object_140A6E210* pLocal1 = (Object_140A6E210*)hInventory;
+    Object_140A6E210* pInventory = (Object_140A6E210*)hInventory;
 #line 3042 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
-    Object_140A6E210_1* pLocal2 = (Object_140A6E210_1*)sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)1, (Object_140A74310_3*)g_00000001499A4C38);
+    Object_140A6E210_1* pLocal2 = (Object_140A6E210_1*)sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)1, (Object_140A74310_3*)g_00000001499A4C38);
     if (!pLocal2)
     {
         return 0;
     }
 #line 3054 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    if (BC_VERIFY_TEXT(nArg2 >= 0 && nArg2 < 16, "slot >= 0 && slot < MAX_INV_BELT_SLOTS"))
+    if (BC_VERIFY_TEXT(slot >= 0 && slot < 16, "slot >= 0 && slot < MAX_INV_BELT_SLOTS"))
     {
-        return (void*)((long long*)pLocal2->p18)[nArg2];
+        return (void*)((long long*)pLocal2->p18)[slot];
     }
     else
     {
@@ -2745,7 +2745,7 @@ int sub_0000000140A6EA40(void* pArg1, void* pArg2, void* pArg3, void* pArg4, Obj
 }
 
 // 0x0000000140A6EC70
-int sub_0000000140A6EC70(void* hInventory, void* pArg2, Object_140A6EC70_3* pArg3, void* pArg4)
+int sub_0000000140A6EC70(void* hInventory, void* hItem, Object_140A6EC70_3* pArg3, void* pArg4)
 {
 #line 3282 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -2753,32 +2753,32 @@ int sub_0000000140A6EC70(void* hInventory, void* pArg2, Object_140A6EC70_3* pArg
     {
         return 0;
     }
-    Object_140A6EC70* pLocal1 = (Object_140A6EC70*)hInventory;
+    Object_140A6EC70* pInventory = (Object_140A6EC70*)hInventory;
 #line 3292 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
 #line 3298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return 0;
     }
 #line 3304 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return 0;
     }
-    if (!ITEMSIsBeltable((UNIT*)pArg2))
+    if (!ITEMSIsBeltable((UNIT*)hItem))
     {
         return 0;
     }
     unsigned char nLocal2;
     unsigned char nLocal3;
-    ITEMS_GetDimensions(pArg2, &nLocal2, &nLocal3, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"), 0xCF3);
+    ITEMS_GetDimensions(hItem, &nLocal2, &nLocal3, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"), 0xCF3);
     if (nLocal2 != 1 || nLocal3 != 1)
     {
         return 0;
@@ -2790,21 +2790,21 @@ int sub_0000000140A6EC70(void* hInventory, void* pArg2, Object_140A6EC70_3* pArg
         nLocal5 = sub_00000001409F8A90((UNIT*)pLocal4);
     }
     Object_140A6EC70_1 tLocal6;
-    sub_0000000140B10880(UnitGetGameVersion((UNIT const*)pArg2), nLocal5, 0, (Object_140B10880*)(&tLocal6));
-    Object_140A6EC70_2* pLocal7 = (Object_140A6EC70_2*)sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)1, (Object_140A74310_3*)g_00000001499A4C38);
+    sub_0000000140B10880(UnitGetGameVersion((UNIT const*)hItem), nLocal5, 0, (Object_140B10880*)(&tLocal6));
+    Object_140A6EC70_2* pLocal7 = (Object_140A6EC70_2*)sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)1, (Object_140A74310_3*)g_00000001499A4C38);
     if (!pLocal7)
     {
         return 0;
     }
     unsigned short aLocal8[4];
-    sub_0000000140B10940(UnitGetGameVersion((UNIT const*)pArg2), nLocal5, (short*)aLocal8);
+    sub_0000000140B10940(UnitGetGameVersion((UNIT const*)hItem), nLocal5, (short*)aLocal8);
     int aLocal9[4];
-    sub_0000000140B109D0(UnitGetGameVersion((UNIT const*)pArg2), nLocal5, (int*)aLocal9);
+    sub_0000000140B109D0(UnitGetGameVersion((UNIT const*)hItem), nLocal5, (int*)aLocal9);
     int nLocal10 = 0;
     for (; nLocal10 < 4; ++nLocal10)
     {
         void* pLocal11 = (void*)((long long*)pLocal7->p18)[nLocal10];
-        unsigned char nLocal12 = (pLocal11 ? sub_0000000140A45500((UNIT*)pArg2, (UNIT*)pLocal11) : sub_0000000140A455E0(pArg2, (short)aLocal8[nLocal10], aLocal9[nLocal10])) ? true : false;
+        unsigned char nLocal12 = (pLocal11 ? sub_0000000140A45500((UNIT*)hItem, (UNIT*)pLocal11) : sub_0000000140A455E0(hItem, (short)aLocal8[nLocal10], aLocal9[nLocal10])) ? true : false;
         if (nLocal12)
         {
             short nLocal13 = (short)(*(unsigned short*)((char*)&nLocal10 + 0));
@@ -2949,14 +2949,14 @@ void* sub_0000000140A6F5A0(void* pArg1)
     {
         return 0;
     }
-    Object_140A6F5A0* pLocal1 = (Object_140A6F5A0*)pArg1;
+    Object_140A6F5A0* pInventory = (Object_140A6F5A0*)pArg1;
 #line 1299 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
-    return pLocal1->p18;
+    return pInventory->p18;
 }
 
 // 0x0000000140A6F620
@@ -2999,21 +2999,21 @@ void* Inventory_FindItemByState(Object_140A74310* pArg1, int nArg2, UNIT* pArg3)
     BC_ASSERT_TEXT(((Object_140A74310_in6F7B0*)pArg1), "hInventory");
     if (!((Object_140A74310_in6F7B0*)pArg1))
         return nullptr;
-    Object_140A74310_in6F7B0* pLocal1 = ((Object_140A74310_in6F7B0*)pArg1);
+    Object_140A74310_in6F7B0* pInventory = ((Object_140A74310_in6F7B0*)pArg1);
 #line 3614 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
         return nullptr;
     Object_140A74310_3_in6F7B0* pLocal2 = nullptr;
-    if (pLocal1->p08 && !UnitGetType(pLocal1->p08))
+    if (pInventory->p08 && !UnitGetType(pInventory->p08))
     {
-        int nLocal3 = sub_00000001409F8DC0(pLocal1->p08, 0, 1);
+        int nLocal3 = sub_00000001409F8DC0(pInventory->p08, 0, 1);
         Object_140A74310_3_in6F7B0 tLocal4;
-        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pLocal1->p08), nLocal3, 0, &tLocal4);
+        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pInventory->p08), nLocal3, 0, &tLocal4);
         pLocal2 = &tLocal4;
     }
     int nLocal5 = 2;
-    UNIT** pLocal6 = (UNIT**)sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nLocal5, (Object_140A74310_3*)pLocal2);
+    UNIT** pLocal6 = (UNIT**)sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nLocal5, (Object_140A74310_3*)pLocal2);
     if (!pLocal6)
         return nullptr;
     UNIT* pLocal7 = *pLocal6;
@@ -3062,14 +3062,14 @@ void* INVENTORY_GetEquippedItemByType(void* hInventory, int nArg2, void* pArg3)
     {
         return 0;
     }
-    Object_140A6FAD0* pLocal2 = (Object_140A6FAD0*)hInventory;
+    Object_140A6FAD0* pInventory = (Object_140A6FAD0*)hInventory;
 #line 3704 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal2->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal2->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
-    Object_140A6FAD0_1* pLocal3 = (Object_140A6FAD0_1*)sInventoryGetGrid((Object_140A74310*)pLocal2, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6FAD0_1* pLocal3 = (Object_140A6FAD0_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal3)
     {
         return 0;
@@ -3120,24 +3120,24 @@ void* sub_0000000140A6FCE0(void* hInventory, unsigned int nArg2, void* pArg3)
     {
         return 0;
     }
-    Object_140A6FCE0* pLocal2 = (Object_140A6FCE0*)hInventory;
+    Object_140A6FCE0* pInventory = (Object_140A6FCE0*)hInventory;
 #line 3775 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal2->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal2->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
 #line 3782 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal2->p08, "pInventory->hUnit");
+    BC_ASSERT(pInventory->hUnit);
     int nLocal4;
-    void* ptStats = DataTablesGetItemStatsByCode(UnitGetGameVersion((UNIT const*)pLocal2->p08), nArg2, (Object_14095E090_1*)(&nLocal4));
+    void* ptStats = DataTablesGetItemStatsByCode(UnitGetGameVersion((UNIT const*)pInventory->hUnit), nArg2, (Object_14095E090_1*)(&nLocal4));
 #line 3784 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(ptStats);
     if (!ptStats)
     {
         return 0;
     }
-    Object_140A6FCE0_1* pLocal5 = (Object_140A6FCE0_1*)sInventoryGetGrid((Object_140A74310*)pLocal2, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6FCE0_1* pLocal5 = (Object_140A6FCE0_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal5)
     {
         return 0;
@@ -3188,14 +3188,14 @@ int INVENTORY_GetSetItemEquipCountByFileIndex(void* hInventory, int nArg2)
     {
         return 0;
     }
-    Object_140A6FF90* pLocal2 = (Object_140A6FF90*)hInventory;
+    Object_140A6FF90* pInventory = (Object_140A6FF90*)hInventory;
 #line 3855 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal2->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal2->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
-    Object_140A6FF90_1* pLocal3 = (Object_140A6FF90_1*)sInventoryGetGrid((Object_140A74310*)pLocal2, 0, (Object_140A74310_3*)gtDefaultGrid);
+    Object_140A6FF90_1* pLocal3 = (Object_140A6FF90_1*)sInventoryGetGrid((Object_140A74310*)pInventory, 0, (Object_140A74310_3*)gtDefaultGrid);
     if (!pLocal3)
     {
         return 0;
@@ -3221,7 +3221,7 @@ int INVENTORY_GetSetItemEquipCountByFileIndex(void* hInventory, int nArg2)
 }
 
 // 0x0000000140A70130
-void INVENTORY_UpdateWeaponGUIDOnInsert(void* hInventory, void* pArg2)
+void INVENTORY_UpdateWeaponGUIDOnInsert(void* hInventory, void* hItem)
 {
 #line 3938 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -3230,47 +3230,47 @@ void INVENTORY_UpdateWeaponGUIDOnInsert(void* hInventory, void* pArg2)
         return;
     }
 #line 3947 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return;
     }
-    if (!ITEMSIsA((UNIT*)pArg2, 45))
+    if (!ITEMSIsA((UNIT*)hItem, 45))
     {
         return;
     }
-    unsigned char nLocal1 = ItemGetBodyLoc((UNIT*)pArg2);
+    unsigned char nLocal1 = ItemGetBodyLoc((UNIT*)hItem);
     if (nLocal1 != 4 && nLocal1 != 5)
     {
         return;
     }
-    if (!ITEMS_CanBeEquipped(pArg2))
+    if (!ITEMS_CanBeEquipped(hItem))
     {
-        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)pArg2, 0);
+        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)hItem, 0);
         return;
     }
     void* pLocal2 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)hInventory);
     if (!pLocal2)
     {
-        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)pArg2, 1);
+        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)hItem, 1);
         return;
     }
     if (!ITEMSIsA((UNIT*)pLocal2, 45))
     {
-        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)pArg2, 1);
+        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)hItem, 1);
         return;
     }
-    if (ITEMSIsA((UNIT*)pLocal2, 38) && !ITEMSIsA((UNIT*)pArg2, 38))
+    if (ITEMSIsA((UNIT*)pLocal2, 38) && !ITEMSIsA((UNIT*)hItem, 38))
     {
-        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)pArg2, 1);
+        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)hItem, 1);
         return;
     }
-    if (nLocal1 == 4 && (ITEMSIsA((UNIT*)pLocal2, 38) || !ITEMSIsA((UNIT*)pArg2, 38)))
+    if (nLocal1 == 4 && (ITEMSIsA((UNIT*)pLocal2, 38) || !ITEMSIsA((UNIT*)hItem, 38)))
     {
-        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)pArg2, 1);
+        sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)hItem, 1);
         return;
     }
-    sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)pArg2, 0);
+    sub_0000000140A75E30((Object_140A75E30*)hInventory, (UNIT*)hItem, 0);
 }
 
 // 0x0000000140A70340
@@ -3478,14 +3478,14 @@ int sub_0000000140A70BE0(void* hInventory)
     {
         return 0;
     }
-    Object_140A70BE0* pLocal1 = (Object_140A70BE0*)hInventory;
+    Object_140A70BE0* pInventory = (Object_140A70BE0*)hInventory;
 #line 4311 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
-    return pLocal1->n60;
+    return pInventory->n60;
 }
 
 // 0x0000000140A70CA0
@@ -4241,7 +4241,7 @@ static void* ItemGetInvDataEx(UNIT* hItem, void* pArg2, int nArg3)
 }
 
 // 0x0000000140A73160
-static void sub_0000000140A73160(void* hInventory, void* pArg2, int nArg3)
+static void sub_0000000140A73160(void* hInventory, void* page, int nArg3)
 {
 #line 163 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -4249,24 +4249,24 @@ static void sub_0000000140A73160(void* hInventory, void* pArg2, int nArg3)
     {
         return;
     }
-    Object_140A73160* pLocal1 = (Object_140A73160*)hInventory;
+    Object_140A73160* pInventory = (Object_140A73160*)hInventory;
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return;
     }
 #line 174 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(sub_0000000140A80510(&pLocal1->n20) > pArg2, "pInventory->pages.size() > page");
-    if (pArg2 >= sub_0000000140A80510(&pLocal1->n20))
+    BC_ASSERT_TEXT(sub_0000000140A80510(&pInventory->pages) > page, "pInventory->pages.size() > page");
+    if (page >= sub_0000000140A80510(&pInventory->pages))
     {
         return;
     }
-    void* pLocal2 = &pLocal1->n20;
-    Object_140A73160_1* pLocal3 = (Object_140A73160_1*)sub_0000000140A7B8F0(pLocal2, pArg2);
+    void* pLocal2 = &pInventory->pages;
+    Object_140A73160_1* pLocal3 = (Object_140A73160_1*)sub_0000000140A7B8F0(pLocal2, page);
     DebugTrace("Inventory Debug Output:");
     DebugTrace("Grid:");
-    DebugTrace("[%s]  Page:%zu  Width:%d  Height:%d", nArg3 ? "CLIENT" : "SERVER", pArg2, pLocal3->n10, pLocal3->n11);
+    DebugTrace("[%s]  Page:%zu  Width:%d  Height:%d", nArg3 ? "CLIENT" : "SERVER", page, pLocal3->n10, pLocal3->n11);
     if (pLocal3->p18)
     {
         int nLocal4 = 0;
@@ -4387,11 +4387,11 @@ static void sub_0000000140A73930(Object_140A73930* pArg1, int nArg2, int nArg3, 
 }
 
 // 0x0000000140A73A20
-static void sub_0000000140A73A20(void* pArg1, Object_140A73A20_1* pArg2, int nArg3)
+static void sub_0000000140A73A20(void* hItem, Object_140A73A20_1* pInvPage, int nArg3)
 {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    Object_140A73A20* pInvData = (Object_140A73A20*)ItemGetInvDataEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 351);
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    Object_140A73A20* pInvData = (Object_140A73A20*)ItemGetInvDataEx((UNIT*)hItem, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 351);
 #line 352 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(pInvData);
     if (!pInvData)
@@ -4400,9 +4400,9 @@ static void sub_0000000140A73A20(void* pArg1, Object_140A73A20_1* pArg2, int nAr
     }
     if (!pInvData->p20)
     {
-        if (pArg2->p00 == pArg1)
+        if (pInvPage->p00 == hItem)
         {
-            pArg2->p00 = pInvData->p28;
+            pInvPage->p00 = pInvData->p28;
         }
     }
     else
@@ -4411,7 +4411,7 @@ static void sub_0000000140A73A20(void* pArg1, Object_140A73A20_1* pArg2, int nAr
 #line 368 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
         BC_ASSERT(pPrevData);
 #line 369 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-        BC_ASSERT_TEXT(pPrevData->p00 == pInvData->p00, "pPrevData->hContainer == pInvData->hContainer");
+        BC_ASSERT(pPrevData->hContainer == pInvData->hContainer);
         if (pPrevData)
         {
             pPrevData->p28 = pInvData->p28;
@@ -4419,9 +4419,9 @@ static void sub_0000000140A73A20(void* pArg1, Object_140A73A20_1* pArg2, int nAr
     }
     if (!pInvData->p28)
     {
-        if (pArg2->p08 == pArg1)
+        if (pInvPage->p08 == hItem)
         {
-            pArg2->p08 = pInvData->p20;
+            pInvPage->p08 = pInvData->p20;
         }
     }
     else
@@ -4430,47 +4430,47 @@ static void sub_0000000140A73A20(void* pArg1, Object_140A73A20_1* pArg2, int nAr
 #line 385 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
         BC_ASSERT(pNextData);
 #line 386 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-        BC_ASSERT_TEXT(pNextData->p00 == pInvData->p00, "pNextData->hContainer == pInvData->hContainer");
+        BC_ASSERT(pNextData->hContainer == pInvData->hContainer);
         if (pNextData)
         {
             pNextData->p20 = pInvData->p20;
         }
     }
-    if (pArg2->p18)
+    if (pInvPage->p18)
     {
         if (nArg3)
         {
-            int nLocal4 = UnitGetGameX((UNIT*)pArg1);
-            int nLocal5 = UnitGetGameY((UNIT*)pArg1);
-            unsigned char nLocal6;
-            unsigned char nLocal7;
-            ITEMS_GetDimensions(pArg1, &nLocal6, &nLocal7, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"), 401);
+            int nLocal4 = UnitGetGameX((UNIT*)hItem);
+            int nLocal5 = UnitGetGameY((UNIT*)hItem);
+            unsigned char bWidth;
+            unsigned char bHeight;
+            ITEMS_GetDimensions(hItem, &bWidth, &bHeight, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"), 401);
 #line 402 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-            BC_ASSERT_TEXT(nLocal6 > 0 && nLocal7 > 0, "bWidth > 0 && bHeight > 0");
+            BC_ASSERT(bWidth > 0 && bHeight > 0);
 #line 403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-            BC_ASSERT_TEXT(nLocal4 >= 0 && nLocal4 + nLocal6 <= pArg2->n10, "x >= 0 && x + bWidth <= pInvPage->bWidth");
+            BC_ASSERT_TEXT(nLocal4 >= 0 && nLocal4 + bWidth <= pInvPage->bWidth, "x >= 0 && x + bWidth <= pInvPage->bWidth");
 #line 404 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-            BC_ASSERT_TEXT(nLocal5 >= 0 && nLocal5 + nLocal7 <= pArg2->n11, "y >= 0 && y + bHeight <= pInvPage->bHeight");
+            BC_ASSERT_TEXT(nLocal5 >= 0 && nLocal5 + bHeight <= pInvPage->bHeight, "y >= 0 && y + bHeight <= pInvPage->bHeight");
             int nLocal8 = nLocal5;
-            for (; nLocal8 < nLocal5 + nLocal7; ++nLocal8)
+            for (; nLocal8 < nLocal5 + bHeight; ++nLocal8)
             {
-                void* pLocal9 = (void**)pArg2->p18 + (nLocal8 * pArg2->n10);
+                void* pLocal9 = (void**)pInvPage->p18 + (nLocal8 * pInvPage->bWidth);
                 int nLocal10 = nLocal4;
-                for (; nLocal10 < nLocal4 + nLocal6; ++nLocal10)
+                for (; nLocal10 < nLocal4 + bWidth; ++nLocal10)
                 {
 #line 411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-                    BC_ASSERT_TEXT((void*)((long long*)pLocal9)[nLocal10] == pArg1, "cur[ii] == hItem");
+                    BC_ASSERT_TEXT((void*)((long long*)pLocal9)[nLocal10] == hItem, "cur[ii] == hItem");
                     ((long long*)pLocal9)[nLocal10] = 0;
                 }
             }
         }
         else
         {
-            int nLocal11 = UnitGetGameX((UNIT*)pArg1);
-            int nLocal12 = UnitGetGameY((UNIT*)pArg1);
-            Object_140A73A20_4* pLocal13 = (Object_140A73A20_4*)((void**)((void**)pArg2->p18 + (nLocal12 * pArg2->n10)) + nLocal11);
+            int nLocal11 = UnitGetGameX((UNIT*)hItem);
+            int nLocal12 = UnitGetGameY((UNIT*)hItem);
+            Object_140A73A20_4* pLocal13 = (Object_140A73A20_4*)((void**)((void**)pInvPage->p18 + (nLocal12 * pInvPage->bWidth)) + nLocal11);
 #line 422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-            BC_ASSERT_TEXT(pLocal13->p00 == pArg1, "*cur == hItem");
+            BC_ASSERT_TEXT(pLocal13->p00 == hItem, "*cur == hItem");
             pLocal13->p00 = 0;
         }
     }
@@ -4480,11 +4480,11 @@ static void sub_0000000140A73A20(void* pArg1, Object_140A73A20_1* pArg2, int nAr
 }
 
 // 0x0000000140A73F60
-int sub_0000000140A73F60(void* pArg1, void* pArg2)
+int sub_0000000140A73F60(void* hItem, void* pArg2)
 {
 #line 438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg1 || UnitGetType((UNIT*)pArg1) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return 0;
     }
@@ -4518,18 +4518,18 @@ int ItemRemoveFromInventory(UNIT* hItem, void* pArg2, int nArg3)
     }
     if (pLocal1->c18 > 0)
     {
-        void* pLocal3 = (void*)(long long)(pLocal1->c18 - 1);
+        void* page = (void*)(long long)(pLocal1->c18 - 1);
 #line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-        BC_ASSERT_TEXT(sub_0000000140A80510(&pInventory->n20) > pLocal3, "pInventory->pages.size() > page");
-        if (sub_0000000140A80510(&pInventory->n20) > pLocal3)
+        BC_ASSERT_TEXT(sub_0000000140A80510(&pInventory->pages) > page, "pInventory->pages.size() > page");
+        if (sub_0000000140A80510(&pInventory->pages) > page)
         {
             int nLocal4;
-            if (pLocal3 >= (void*)1)
+            if (page >= (void*)1)
                 nLocal4 = 1;
             else
                 nLocal4 = 0;
-            void* pLocal5 = &pInventory->n20;
-            sub_0000000140A73A20(hItem, (Object_140A73A20_1*)(sub_0000000140A7B8F0(pLocal5, pLocal3)), nLocal4);
+            void* pLocal5 = &pInventory->pages;
+            sub_0000000140A73A20(hItem, (Object_140A73A20_1*)(sub_0000000140A7B8F0(pLocal5, page)), nLocal4);
         }
     }
     if (pInventory->p40 == hItem)
@@ -4641,8 +4641,8 @@ static void sub_0000000140A747A0(void* pArg1, Object_140A747A0_1* pArg2, void* p
     if (!pInvData)
         return;
 #line 766 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pInvData->p00 == pArg1, "pInvData->hContainer == (HINVENTORY)pInventory");
-    if (pInvData->p00 != pArg1)
+    BC_ASSERT_TEXT(pInvData->hContainer == pArg1, "pInvData->hContainer == (HINVENTORY)pInventory");
+    if (pInvData->hContainer != pArg1)
         return;
     Object_140A747A0_1* pLocal1 = pArg2;
     if (pLocal1->p08)
@@ -4668,10 +4668,10 @@ static int sub_0000000140A74910(void* hInventory, void* pArg2, int nArg3, int nA
     {
         return 0;
     }
-    Object_140A74910* pLocal1 = (Object_140A74910*)hInventory;
+    Object_140A74910* pInventory = (Object_140A74910*)hInventory;
 #line 807 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
@@ -4682,44 +4682,44 @@ static int sub_0000000140A74910(void* hInventory, void* pArg2, int nArg3, int nA
     {
         return 0;
     }
-    unsigned char nLocal3;
-    unsigned char nLocal4;
-    ITEMS_GetDimensions(pArg2, &nLocal3, &nLocal4, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"), 821);
+    unsigned char bWidth;
+    unsigned char bHeight;
+    ITEMS_GetDimensions(pArg2, &bWidth, &bHeight, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"), 821);
 #line 822 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(nLocal3 > 0 && nLocal4 > 0, "bWidth > 0 && bHeight > 0");
-    if (nLocal3 <= 0 || nLocal4 <= 0)
+    BC_ASSERT(bWidth > 0 && bHeight > 0);
+    if (bWidth <= 0 || bHeight <= 0)
     {
         return 0;
     }
     void* pLocal5 = 0;
     if (nArg5 >= 2)
     {
-        Object_140A74910_1 tLocal6;
-        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pArg2), nArg6, 0, &tLocal6);
+        Object_140A74910_1 tInvStats;
+        sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pArg2), nArg6, 0, &tInvStats);
 #line 833 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-        BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 + nLocal3 <= tLocal6.n00, "x >= 0 && x + bWidth <= tInvStats.bGridX");
+        BC_ASSERT_TEXT(nArg3 >= 0 && nArg3 + bWidth <= tInvStats.bGridX, "x >= 0 && x + bWidth <= tInvStats.bGridX");
 #line 834 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-        BC_ASSERT_TEXT(nArg4 >= 0 && nArg4 + nLocal4 <= tLocal6.n01, "y >= 0 && y + bHeight <= tInvStats.bGridY");
-        if (nArg3 < 0 || nArg3 + nLocal3 > tLocal6.n00 || nArg4 < 0 || nArg4 + nLocal4 > tLocal6.n01)
+        BC_ASSERT_TEXT(nArg4 >= 0 && nArg4 + bHeight <= tInvStats.bGridY, "y >= 0 && y + bHeight <= tInvStats.bGridY");
+        if (nArg3 < 0 || nArg3 + bWidth > tInvStats.bGridX || nArg4 < 0 || nArg4 + bHeight > tInvStats.bGridY)
         {
             return 0;
         }
-        pLocal5 = sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nArg5, (Object_140A74310_3*)(&tLocal6));
+        pLocal5 = sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nArg5, (Object_140A74310_3*)(&tInvStats));
     }
     else
     {
-        nLocal3 = 1;
-        nLocal4 = 1;
+        bWidth = 1;
+        bHeight = 1;
         switch (nArg5)
         {
         case 0:
         {
-            pLocal5 = sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nArg5, (Object_140A74310_3*)gtDefaultGrid);
+            pLocal5 = sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nArg5, (Object_140A74310_3*)gtDefaultGrid);
             break;
         }
         case 1:
         {
-            pLocal5 = sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nArg5, (Object_140A74310_3*)g_00000001499A4C38);
+            pLocal5 = sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nArg5, (Object_140A74310_3*)g_00000001499A4C38);
         }
         }
     }
@@ -4727,21 +4727,21 @@ static int sub_0000000140A74910(void* hInventory, void* pArg2, int nArg3, int nA
     {
         return 0;
     }
-    if (!sub_0000000140A73880((Object_140A73880*)pLocal5, nArg3, nArg4, nLocal3, nLocal4))
+    if (!sub_0000000140A73880((Object_140A73880*)pLocal5, nArg3, nArg4, bWidth, bHeight))
     {
         return 0;
     }
     ItemRemoveFromInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 866);
-    Inventory_InsertItemIntoList((D2InventoryStrc*)pLocal1, pArg2);
-    sub_0000000140A747A0(pLocal1, (Object_140A747A0_1*)pLocal5, pArg2);
-    sub_0000000140A73930((Object_140A73930*)pLocal5, nArg3, nArg4, nLocal3, nLocal4, pArg2);
+    Inventory_InsertItemIntoList((D2InventoryStrc*)pInventory, pArg2);
+    sub_0000000140A747A0(pInventory, (Object_140A747A0_1*)pLocal5, pArg2);
+    sub_0000000140A73930((Object_140A73930*)pLocal5, nArg3, nArg4, bWidth, bHeight, pArg2);
     pInvData->n18 = (unsigned char)(nArg5 + 1);
-    ++pLocal1->n4C;
+    ++pInventory->n4C;
     UNITS_SetXForStaticUnit((UNIT*)pArg2, nArg3);
     UNITS_SetYForStaticUnit((UNIT*)pArg2, nArg4);
-    if (pLocal1->p08 && !UnitGetType((UNIT*)pLocal1->p08))
+    if (pInventory->p08 && !UnitGetType((UNIT*)pInventory->p08))
     {
-        ItemSetOwnerGUID((UNIT*)pArg2, UnitGetIdEx((UNIT*)pLocal1->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 879));
+        ItemSetOwnerGUID((UNIT*)pArg2, UnitGetIdEx((UNIT*)pInventory->p08, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 879));
     }
     else
     {
@@ -4946,7 +4946,7 @@ static void sub_0000000140A75910(Object_140A75910_1* pInventory, UNIT* pArg2, in
     if (pInventory->dwDebugMagicTag != 0x1020304)
         return;
 #line 1724 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pInvData->p00 == pInventory, "pInvData->hContainer == (HINVENTORY)pInventory");
+    BC_ASSERT_TEXT(pInvData->hContainer == pInventory, "pInvData->hContainer == (HINVENTORY)pInventory");
     if (pInventory->p40 == pArg2)
         return;
 #line 1731 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
@@ -4969,7 +4969,7 @@ static void sub_0000000140A75910(Object_140A75910_1* pInventory, UNIT* pArg2, in
 }
 
 // 0x0000000140A75B90
-static int sub_0000000140A75B90(void* hInventory, void* pArg2, int nArg3)
+static int sub_0000000140A75B90(void* hInventory, void* hItem, int slot)
 {
 #line 2815 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
     BC_ASSERT(hInventory);
@@ -4978,15 +4978,15 @@ static int sub_0000000140A75B90(void* hInventory, void* pArg2, int nArg3)
         return 0;
     }
 #line 2824 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pArg2 && UnitGetType((UNIT*)pArg2) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
-    if (!pArg2 || UnitGetType((UNIT*)pArg2) != 4)
+    BC_ASSERT_TEXT(hItem && UnitGetType((UNIT*)hItem) == 4, "hItem && UnitGetType(hItem) == UNIT_ITEM");
+    if (!hItem || UnitGetType((UNIT*)hItem) != 4)
     {
         return 0;
     }
 #line 2830 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    if (BC_VERIFY_TEXT(nArg3 >= 0 && nArg3 < 16, "slot >= 0 && slot < MAX_INV_BELT_SLOTS"))
+    if (BC_VERIFY_TEXT(slot >= 0 && slot < 16, "slot >= 0 && slot < MAX_INV_BELT_SLOTS"))
     {
-        return ((int(*)(void*, void*, int, int, int, int, int))sub_0000000140A74910)(hInventory, pArg2, nArg3, 0, 1, 0, 0);
+        return ((int(*)(void*, void*, int, int, int, int, int))sub_0000000140A74910)(hInventory, hItem, slot, 0, 1, 0, 0);
     }
     else
     {
@@ -5333,10 +5333,10 @@ static int sub_0000000140A76C90(void* hInventory, void* pArg2)
     {
         return 0;
     }
-    Object_140A76C90* pLocal1 = (Object_140A76C90*)hInventory;
+    Object_140A76C90* pInventory = (Object_140A76C90*)hInventory;
 #line 5527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pLocal1->n00 == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pLocal1->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pInventory->dwDebugMagicTag == 0x1020304, "pInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
@@ -5344,8 +5344,8 @@ static int sub_0000000140A76C90(void* hInventory, void* pArg2)
     Object_140A76C90_1 tLocal3;
     sub_0000000140B0CE20(UnitGetGameVersion((UNIT const*)pArg2), nLocal2, 0, &tLocal3);
     int nLocal4 = 2;
-    Object_140A76C90_4* pLocal5 = (Object_140A76C90_4*)sInventoryGetGrid((Object_140A74310*)pLocal1, (Object_140A74310_1*)(long long)nLocal4, (Object_140A74310_3*)(&tLocal3));
-    if (!pLocal5)
+    Object_140A76C90_4* pPage = (Object_140A76C90_4*)sInventoryGetGrid((Object_140A74310*)pInventory, (Object_140A74310_1*)(long long)nLocal4, (Object_140A74310_3*)(&tLocal3));
+    if (!pPage)
     {
         return 0;
     }
@@ -5357,8 +5357,8 @@ static int sub_0000000140A76C90(void* hInventory, void* pArg2)
         return 0;
     }
 #line 5551 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pSrcInventory->n00 == 0x1020304, "pSrcInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
-    if (pSrcInventory->n00 != 0x1020304)
+    BC_ASSERT_TEXT(pSrcInventory->dwDebugMagicTag == 0x1020304, "pSrcInventory->dwDebugMagicTag == DEBUG_MAGIC_TAG");
+    if (pSrcInventory->dwDebugMagicTag != 0x1020304)
     {
         return 0;
     }
@@ -5370,20 +5370,20 @@ static int sub_0000000140A76C90(void* hInventory, void* pArg2)
         return 0;
     }
 #line 5564 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pSrcPage->n10 > 0 && pSrcPage->n11 > 0, "pSrcPage->bWidth > 0 && pSrcPage->bHeight > 0");
+    BC_ASSERT(pSrcPage->bWidth > 0 && pSrcPage->bHeight > 0);
 #line 5565 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pSrcPage->n10 == pLocal5->n10 && pSrcPage->n11 == pLocal5->n11, "pSrcPage->bWidth == pPage->bWidth && pSrcPage->bHeight == pPage->bHeight");
-    if (pSrcPage->n10 <= 0 || pSrcPage->n11 <= 0 || pSrcPage->n10 != pLocal5->n10 || pSrcPage->n11 != pLocal5->n11)
+    BC_ASSERT(pSrcPage->bWidth == pPage->bWidth && pSrcPage->bHeight == pPage->bHeight);
+    if (pSrcPage->bWidth <= 0 || pSrcPage->bHeight <= 0 || pSrcPage->bWidth != pPage->bWidth || pSrcPage->bHeight != pPage->bHeight)
     {
         return 0;
     }
 #line 5570 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp"
-    BC_ASSERT_TEXT(pSrcPage->p18 && pLocal5->p18, "pSrcPage->pGrid && pPage->pGrid");
-    if (!pSrcPage->p18 || !pLocal5->p18)
+    BC_ASSERT(pSrcPage->pGrid && pPage->pGrid);
+    if (!pSrcPage->pGrid || !pPage->pGrid)
     {
         return 0;
     }
-    memcpy(pLocal5->p18, pSrcPage->p18, (long long)(pSrcPage->n10 * pSrcPage->n11) << 3);
+    memcpy(pPage->pGrid, pSrcPage->pGrid, (long long)(pSrcPage->bWidth * pSrcPage->bHeight) << 3);
     return 1;
 }
 

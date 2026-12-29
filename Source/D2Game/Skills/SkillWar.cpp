@@ -556,17 +556,17 @@ int sub_0000000140DDDF10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
-    int nLocal2 = sub_0000000140DEA920(pArg1->gameVersion, pArg2, nArg3, nArg4, (short*)((unsigned char*)&pLocal1->wSrvMissileEx));
+    int eMissile = sub_0000000140DEA920(pArg1->gameVersion, pArg2, nArg3, nArg4, (short*)((unsigned char*)&pLocal1->wSrvMissileEx));
 #line 43 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "eMissile >= 0 && eMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
+    BC_ASSERT_TEXT(eMissile >= 0 && eMissile < DataTablesGetNumMissileStats(pArg1->gameVersion), "eMissile >= 0 && eMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (eMissile < 0 || eMissile >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
-    if (!SKILLS_IsMissileTargetPositionClear(pArg1, pArg2, nLocal2))
+    if (!SKILLS_IsMissileTargetPositionClear(pArg1, pArg2, eMissile))
         return 0;
     int nLocal3 = GetUnitCastId(pArg2);
     D2GameStrc* pLocal4 = pArg1;
-    UNIT* pLocal5 = (UNIT*)D2GAME_CreateMissile(pLocal4, pArg2, nArg3, nArg4, nLocal3, nLocal2, 0, 0);
+    UNIT* pLocal5 = (UNIT*)D2GAME_CreateMissile(pLocal4, pArg2, nArg3, nArg4, nLocal3, eMissile, 0, 0);
     if (!pLocal5)
         return 0;
     int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[2]), nArg3, nArg4);
@@ -1053,10 +1053,10 @@ int sub_0000000140DE0460(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
-    int nLocal2 = SKILLS_GetProgressiveSkillMissileId(pArg2, nArg3);
+    int nMissile = SKILLS_GetProgressiveSkillMissileId(pArg2, nArg3);
 #line 1189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    BC_ASSERT_TEXT(nLocal2 >= 0 && nLocal2 < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (nLocal2 < 0 || nLocal2 >= DataTablesGetNumMissileStats(pArg1->gameVersion))
+    BC_ASSERT_TEXT(nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(pArg1->gameVersion), "nMissile >= 0 && nMissile < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 0;
     int nLocal3;
     int nLocal4;
@@ -1076,7 +1076,7 @@ int sub_0000000140DE0460(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal9.nDY = nLocal3;
     tLocal9.n3C = nArg3;
     tLocal9.n40 = nArg4;
-    tLocal9.n20 = nLocal2;
+    tLocal9.eClass = nMissile;
     tLocal9.n68 = GetUnitCastId(pArg2);
     if (nLocal6 > 0)
     {
@@ -1099,16 +1099,16 @@ int sub_0000000140DE0460(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 // 0x0000000140DE0780
 int sub_0000000140DE0780(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
-    if (!pLocal1)
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
+    if (!ptSkill)
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
     UNIT* pLocal2 = SUNIT_GetTargetUnit(pArg1, pArg2);
     if (!pLocal2)
         return 0;
 #line 712 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    BC_ASSERT_TEXT(pLocal1->wAuraState >= 0 && pLocal1->wAuraState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
-    if (pLocal1->wAuraState < 0 || pLocal1->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
+    BC_ASSERT_TEXT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
+    if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 0;
     if (!sub_0000000140DE3D30(pArg1, pArg2, pLocal2, nArg3))
         return 1;
@@ -1734,7 +1734,7 @@ int sub_0000000140DE38D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal5.nDY = nLocal3;
     tLocal5.n3C = nArg3;
     tLocal5.n40 = nArg4;
-    tLocal5.n20 = nLocal2;
+    tLocal5.eClass = nLocal2;
     UNIT* pLocal6 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal5));
     if (!pLocal6)
         return 0;

@@ -487,17 +487,17 @@ int PARTY_AddLivingMemberLevelCallback(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140D86FF0
-void PARTY_IteratePartyMembers(void* pArg1, unsigned short nArg2, void* pArg3, void* pArg4)
+void PARTY_IteratePartyMembers(void* pArg1, unsigned short wPartyId, void* pArg3, void* pArg4)
 {
-    Object_140D86FF0* pLocal1 = (Object_140D86FF0*)PARTY_FindParty((D2GameStrc*)pArg1, nArg2);
+    Object_140D86FF0* pLocal1 = (Object_140D86FF0*)PARTY_FindParty((D2GameStrc*)pArg1, wPartyId);
     if (!pLocal1)
     {
         return;
     }
-    if (nArg2 == 0xFFFF)
+    if (wPartyId == 0xFFFF)
     {
 #line 423 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
-        BC_VERIFY_TEXT(nArg2 == 0xFFFF, "wPartyId == 0xFFFF");
+        BC_VERIFY(wPartyId == 0xFFFF);
         return;
     }
     Object_140D86FF0_1* pLocal2 = (Object_140D86FF0_1*)pLocal1->p08;

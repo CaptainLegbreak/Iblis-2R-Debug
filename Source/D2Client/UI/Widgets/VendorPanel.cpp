@@ -450,7 +450,7 @@ void sub_000000014074D0F0(VendorPanel* pThis)
                 break;
             default:
 #line 210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp"
-                BC_ASSERT_SAY(false, (&c0 = *(Object_140411250*)(&pLocal1)), "false", "\"Unexpected NPC vendor class %d\"", unsigned short nLocal1 = (unsigned short)UnitGetClassEx((UNIT*)(*(void **)&(&c0)->n00), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 210); return sub_0000000140750350(&record, (void*)"Unexpected NPC vendor class %d", &nLocal1););
+                BC_ASSERT_SAY(false, (&c0 = *(D2AutomapTilesetStrc*)(&pLocal1)), "false", "\"Unexpected NPC vendor class %d\"", unsigned short nLocal1 = (unsigned short)UnitGetClassEx((UNIT*)(*(void **)&(&c0)->tileChunkPaths), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\VendorPanel.cpp", 210); return sub_0000000140750350(&record, (void*)"Unexpected NPC vendor class %d", &nLocal1););
             }
         }
         void* pLocal2 = ((void*(*)(Object_1415B16D0*, void*))sub_00000001415B16D0)((Object_1415B16D0*)pThis, (void*)"tabs");

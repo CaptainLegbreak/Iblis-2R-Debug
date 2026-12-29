@@ -9,6 +9,23 @@
 #include "D2UI/Widgets.h"
 #include "D2Client/Types.h"
 
+struct D2ChronicleCategoryListItemStrc                 // ChronicleCategoryListItem, as far as its file uses it
+{
+    void* p00;                              // 0x00
+    char _unk0x08[0x80];
+    unsigned char n88;                      // 0x88
+    char _unk0x89[0x7A7];
+    void* m_activeCategoryWidget;                             // 0x830
+    void* m_activeCategoryToggle;                             // 0x838
+    void* m_activeExpandToggle;                             // 0x840
+    void* m_activeCategoryNameText;                             // 0x848
+    void* p850;                             // 0x850
+    void* p858;                             // 0x858
+    void* p860;                             // 0x860
+    void* p868;                             // 0x868
+    unsigned char n870;                     // 0x870
+};
+
 
 struct Buffer;
 struct D2UIWidgetStrc;
@@ -305,73 +322,73 @@ Object_143EF9620* sub_0000000143EF9620(void* pOwner, void* pFirst, void* pSecond
 
 
 // 0x0000000143EF7690
-void sub_0000000143EF7690(Object_140533780* pArg1, Object_143EF7690* pArg2)
+void sub_0000000143EF7690(D2ChronicleCategoryListItemStrc* pArg1, Object_143EF7690* pArg2)
 {
-    sub_0000000143EF8410((Object_140533780*)pArg1);
+    sub_0000000143EF8410((D2ChronicleCategoryListItemStrc*)pArg1);
     if (pArg2->n04 == 2)
     {
-        pArg1->p830 = pArg1->p850;
-        void* pLocal1 = pArg1->p830;
-        pArg1->p838 = sub_000000014074ADB0(pLocal1, (void*)"CategoryButton");
-        void* pLocal2 = pArg1->p830;
-        pArg1->p848 = sub_000000014069D660(pLocal2, (void*)"CategoryText");
+        pArg1->m_activeCategoryWidget = pArg1->p850;
+        void* pLocal1 = pArg1->m_activeCategoryWidget;
+        pArg1->m_activeCategoryToggle = sub_000000014074ADB0(pLocal1, (void*)"CategoryButton");
+        void* pLocal2 = pArg1->m_activeCategoryWidget;
+        pArg1->m_activeCategoryNameText = sub_000000014069D660(pLocal2, (void*)"CategoryText");
         void* pLocal3 = &pArg1->n870;
-        sub_0000000143EF8E60(pLocal3, &pArg1->p838);
+        sub_0000000143EF8E60(pLocal3, &pArg1->m_activeCategoryToggle);
     }
     else
     {
         if (pArg2->n04 == 1)
         {
-            pArg1->p830 = pArg1->p858;
-            void* pLocal4 = pArg1->p830;
-            pArg1->p848 = sub_000000014069D660(pLocal4, (void*)"CategoryText");
-            void* pLocal5 = pArg1->p830;
-            pArg1->p838 = sub_000000014074ADB0(pLocal5, (void*)"CategoryButton");
+            pArg1->m_activeCategoryWidget = pArg1->p858;
+            void* pLocal4 = pArg1->m_activeCategoryWidget;
+            pArg1->m_activeCategoryNameText = sub_000000014069D660(pLocal4, (void*)"CategoryText");
+            void* pLocal5 = pArg1->m_activeCategoryWidget;
+            pArg1->m_activeCategoryToggle = sub_000000014074ADB0(pLocal5, (void*)"CategoryButton");
             void* pLocal6 = &pArg1->n870;
-            sub_0000000143EF8E60(pLocal6, &pArg1->p838);
+            sub_0000000143EF8E60(pLocal6, &pArg1->m_activeCategoryToggle);
         }
         else
         {
             if (!pArg2->n04)
             {
-                pArg1->p830 = pArg1->p860;
-                void* pLocal7 = pArg1->p830;
-                pArg1->p848 = sub_000000014069D660(pLocal7, (void*)"CategoryText");
-                void* pLocal8 = pArg1->p830;
-                pArg1->p838 = sub_000000014074ADB0(pLocal8, (void*)"CategoryButton");
+                pArg1->m_activeCategoryWidget = pArg1->p860;
+                void* pLocal7 = pArg1->m_activeCategoryWidget;
+                pArg1->m_activeCategoryNameText = sub_000000014069D660(pLocal7, (void*)"CategoryText");
+                void* pLocal8 = pArg1->m_activeCategoryWidget;
+                pArg1->m_activeCategoryToggle = sub_000000014074ADB0(pLocal8, (void*)"CategoryButton");
                 void* pLocal9 = &pArg1->n870;
-                sub_0000000143EF8E60(pLocal9, &pArg1->p838);
-                void* pLocal10 = pArg1->p830;
-                pArg1->p840 = sub_000000014074ADB0(pLocal10, (void*)"CategoryExpandButton");
+                sub_0000000143EF8E60(pLocal9, &pArg1->m_activeCategoryToggle);
+                void* pLocal10 = pArg1->m_activeCategoryWidget;
+                pArg1->m_activeExpandToggle = sub_000000014074ADB0(pLocal10, (void*)"CategoryExpandButton");
 #line 54 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleCategoryListItem.cpp"
-                BC_ASSERT_TEXT(pArg1->p840, "m_activeExpandToggle");
-                void* pLocal11 = pArg1->p840;
+                BC_ASSERT_TEXT(pArg1->m_activeExpandToggle, "m_activeExpandToggle");
+                void* pLocal11 = pArg1->m_activeExpandToggle;
                 sub_00000001415FBDC0((Object_1415FD020*)pLocal11, pArg2->n0A);
-                void* pLocal12 = pArg1->p840;
+                void* pLocal12 = pArg1->m_activeExpandToggle;
                 D2WidgetMessageStrc tLocal14;
                 void* pLocal13 = sub_0000000143EF8CB0(&tLocal14, By_F7690::sub_000000014035B680_Arg((void*)"ChronicleListPanelMessage", (void*)25), By_F7690::sub_000000014035B680_Arg((void*)"ExpandTabList", (void*)13), &pArg2->n08);
                 sub_00000001406A3DF0((Object_140533780*)pLocal12, pLocal13);
                 ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal14));
                 void* pLocal15 = &pArg1->n870;
-                sub_0000000143EF8E60(pLocal15, &pArg1->p840);
+                sub_0000000143EF8E60(pLocal15, &pArg1->m_activeExpandToggle);
             }
         }
     }
 #line 60 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleCategoryListItem.cpp"
-    BC_ASSERT_TEXT(pArg1->p830 && pArg1->p838 && pArg1->p848, "m_activeCategoryWidget && m_activeCategoryToggle && m_activeCategoryNameText");
-    if (!pArg1->p830 || !pArg1->p838 || !pArg1->p848)
+    BC_ASSERT_TEXT(pArg1->m_activeCategoryWidget && pArg1->m_activeCategoryToggle && pArg1->m_activeCategoryNameText, "m_activeCategoryWidget && m_activeCategoryToggle && m_activeCategoryNameText");
+    if (!pArg1->m_activeCategoryWidget || !pArg1->m_activeCategoryToggle || !pArg1->m_activeCategoryNameText)
     {
         return;
     }
     (*(int*)&pArg1->p868) = pArg2->n04;
-    void* pLocal16 = pArg1->p838;
+    void* pLocal16 = pArg1->m_activeCategoryToggle;
     sub_00000001415FBDC0((Object_1415FD020*)pLocal16, pArg2->n0B);
-    void* pLocal17 = pArg1->p848;
+    void* pLocal17 = pArg1->m_activeCategoryNameText;
     void* pLocal18 = &pArg2->n10;
     Object_143EF7690_4 tLocal19;
     ((sub_00000001403C03E0_Pair*)pLocal18)->Make(&tLocal19);
-    ((void(*)(Object_140533780*, void*))sub_00000001415D8460)((Object_140533780*)pLocal17, &tLocal19);
-    void* pLocal20 = pArg1->p838;
+    ((void(*)(D2ChronicleCategoryListItemStrc*, void*))sub_00000001415D8460)((D2ChronicleCategoryListItemStrc*)pLocal17, &tLocal19);
+    void* pLocal20 = pArg1->m_activeCategoryToggle;
     D2WidgetMessageStrc tLocal22;
     void* pLocal21 = sub_0000000143EF8CB0(&tLocal22, By_F7690::sub_000000014035B680_Arg((void*)"ChronicleListPanelMessage", (void*)25), By_F7690::sub_000000014035B680_Arg((void*)"FilterByCategory", (void*)16), &pArg2->n08);
     sub_00000001406A3DF0((Object_140533780*)pLocal20, pLocal21);
@@ -379,16 +396,16 @@ void sub_0000000143EF7690(Object_140533780* pArg1, Object_143EF7690* pArg2)
     if (sub_0000000140336790())
     {
         unsigned char nLocal23;
-        sub_0000000141614940((Object_140533780*)pArg1, (void*)&(sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->p848) ? *(const Value_140339790*)(void*)&(const Value_140339790&)Value_140339790(&pArg2->n10) : *(const Value_140339790*)(void*)&(const Value_1403353E0&)Value_1403353E0(g_00000001489B800F, (unsigned long long)sub_0000000140335370(&nLocal23))));
+        sub_0000000141614940((Object_140533780*)pArg1, (void*)&(sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->m_activeCategoryNameText) ? *(const Value_140339790*)(void*)&(const Value_140339790&)Value_140339790(&pArg2->n10) : *(const Value_140339790*)(void*)&(const Value_1403353E0&)Value_1403353E0(g_00000001489B800F, (unsigned long long)sub_0000000140335370(&nLocal23))));
     }
     else
     {
-        void* pLocal24 = pArg1->p838;
+        void* pLocal24 = pArg1->m_activeCategoryToggle;
         unsigned char nLocal25;
-        sub_0000000140699A10((Object_140699A10*)pLocal24, (void*)&(sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->p848) ? *(const Value_140339790*)(void*)&(const Value_140339790&)Value_140339790(&pArg2->n10) : *(const Value_140339790*)(void*)&(const Value_1403353E0&)Value_1403353E0(g_00000001489B801F, (unsigned long long)sub_0000000140335370(&nLocal25))));
+        sub_0000000140699A10((Object_140699A10*)pLocal24, (void*)&(sub_00000001415EF2B0((Object_1415EF2B0*)pArg1->m_activeCategoryNameText) ? *(const Value_140339790*)(void*)&(const Value_140339790&)Value_140339790(&pArg2->n10) : *(const Value_140339790*)(void*)&(const Value_1403353E0&)Value_1403353E0(g_00000001489B801F, (unsigned long long)sub_0000000140335370(&nLocal25))));
     }
-    ((Interface_143EF7690*)pArg1->p830)->vf10(1);
-    ((Interface_143EF7690*)pArg1->p830)->vf9(1);
+    ((Interface_143EF7690*)pArg1->m_activeCategoryWidget)->vf10(1);
+    ((Interface_143EF7690*)pArg1->m_activeCategoryWidget)->vf9(1);
 }
 
 // 0x0000000143EF80A0
@@ -457,7 +474,7 @@ void sub_0000000143EF8290(ChronicleCategoryListItem* pThis, Object_14069B370* pA
 }
 
 // 0x0000000143EF8410
-void sub_0000000143EF8410(Object_140533780* pArg1)
+void sub_0000000143EF8410(D2ChronicleCategoryListItemStrc* pArg1)
 {
     if (((Object_143EF8410_1 *)pArg1->p850))
     {

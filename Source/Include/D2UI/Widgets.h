@@ -500,7 +500,7 @@ struct WaypointsPanel : Panel
 {
     int n168;                                       // 0x168
     char _unk0x16C[0x4];
-    void* p170;                                     // 0x170
+    void* m_tabBar;                                     // 0x170
     int m_buttonOffset;                             // 0x178
     int n17C[2];                                    // 0x17C
     int m_selectableFrames[2];                      // 0x184
@@ -1132,7 +1132,7 @@ struct GameCreatorPanel : Panel
 
 struct RecyclingListWidget : ScrollViewWidget
 {
-    void* pD0;                                      // 0xD0
+    void* m_template;                                      // 0xD0
     void* pD8;                                      // 0xD8
     ListDirection m_direction;                      // 0xE0
     char _unk0xE4[0xC];
@@ -1867,7 +1867,7 @@ struct ChronicleBaseListPanel : OptionsPanel
     unsigned char n1D8;                             // 0x1D8
     char _unk0x1D9[0x1F];
     void* m_filterInputTextWidget;                  // 0x1F8
-    unsigned char n200;                             // 0x200
+    unsigned char m_viewModel;                             // 0x200
     char _unk0x201[0xD7];
     unsigned char n2D8;                             // 0x2D8
     unsigned char n2D9;                             // 0x2D9
@@ -1888,10 +1888,10 @@ struct ChronicleRunewordsListPanel : ChronicleBaseListPanel
 
 struct ChronicleRewardsPanel : OptionsPanel
 {
-    void* p1A0;                                     // 0x1A0
-    void* p1A8;                                     // 0x1A8
-    void* p1B0;                                     // 0x1B0
-    void* p1B8;                                     // 0x1B8
+    void* m_uniquesRewardEntry;                                     // 0x1A0
+    void* m_setsRewardEntry;                                     // 0x1A8
+    void* m_runewordsRewardEntry;                                     // 0x1B0
+    void* m_chronData;                                     // 0x1B8
 };
 
 struct ChronicleRewardsPanelEntry : FocusableWidget
@@ -2170,20 +2170,20 @@ struct LootFilterOptionsPanel : Panel
 struct LootFilterBaseModal : Modal
 {
     void* m_parent;                                 // 0x2A0
-    void* p2A8;                                     // 0x2A8
+    void* m_viewModel;                                     // 0x2A8
 };
 
 struct LootFilterNewProfileModal : LootFilterBaseModal
 {
-    void* p2B0;                                     // 0x2B0
-    void* p2B8;                                     // 0x2B8
+    void* m_profileDropdownWidget;                                     // 0x2B0
+    void* m_profileNameTextBox;                                     // 0x2B8
     void* p2C0;                                     // 0x2C0
 };
 
 struct LootFilterRenameProfileModal : LootFilterBaseModal
 {
     void* p2B0;                                     // 0x2B0
-    void* p2B8;                                     // 0x2B8
+    void* m_profileNameTextBox;                                     // 0x2B8
     void* p2C0;                                     // 0x2C0
     unsigned char n2C8;                             // 0x2C8
     char _unk0x2C9[0x27];
@@ -2191,7 +2191,7 @@ struct LootFilterRenameProfileModal : LootFilterBaseModal
 
 struct LootFilterDeleteProfileModal : LootFilterBaseModal
 {
-    void* p2B0;                                     // 0x2B0
+    void* m_labelTextBox;                                     // 0x2B0
     unsigned char n2B8;                             // 0x2B8
     char _unk0x2B9[0x27];
 };
@@ -2214,22 +2214,22 @@ struct LootFilterExportProfileModal : LootFilterBaseModal
 struct LootFilterRenameRuleModal : LootFilterBaseModal
 {
     void* p2B0;                                     // 0x2B0
-    void* p2B8;                                     // 0x2B8
+    void* m_ruleNameTextBox;                                     // 0x2B8
     void* p2C0;                                     // 0x2C0
     void* p2C8;                                     // 0x2C8
 };
 
 struct LootFilterCopyRuleModal : LootFilterBaseModal
 {
-    void* p2B0;                                     // 0x2B0
-    void* p2B8;                                     // 0x2B8
+    void* m_labelTextBox;                                     // 0x2B0
+    void* m_profileDropdownWidget;                                     // 0x2B8
     void* p2C0;                                     // 0x2C0
     void* p2C8;                                     // 0x2C8
 };
 
 struct LootFilterDeleteRuleModal : LootFilterBaseModal
 {
-    void* p2B0;                                     // 0x2B0
+    void* m_labelTextBox;                                     // 0x2B0
     void* p2B8;                                     // 0x2B8
 };
 
@@ -2464,7 +2464,7 @@ struct LevelUpButtonWidget : ButtonWidget
     unsigned char nD59;                             // 0xD59
     unsigned char nD5A;                             // 0xD5A
     char _unk0xD5B[0x1];
-    unsigned int nD5C;                              // 0xD5C
+    unsigned int m_activeTypesBitfield;                              // 0xD5C
     void* pD60;                                     // 0xD60
     void* pD68;                                     // 0xD68
 };
@@ -2733,7 +2733,7 @@ struct DropGoldModal : ConfirmationModal
 
 struct ScrollSpeechPanel : Panel
 {
-    void* p168;                                     // 0x168
+    void* m_scrollSpeechWidget;                                     // 0x168
     void* p170;                                     // 0x170
     int m_scrollStartOffset;                        // 0x178
     unsigned char n17C;                             // 0x17C

@@ -552,10 +552,10 @@ void sub_0000000140A0A230(unsigned char nArg1, D2DrlgActStrc* pArg2, ROOM* pArg3
 }
 
 // 0x0000000140A0A420
-void sub_0000000140A0A420(unsigned char nArg1, D2DrlgActStrc* pArg2, void* pArg3, int nArg4, float fArg5, int nArg6)
+void sub_0000000140A0A420(unsigned char nArg1, D2DrlgActStrc* pArg2, void* pArg3, int nArg4, float progress, int nArg6)
 {
 #line 654 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp"
-    BC_ASSERT_TEXT(fArg5 >= 0.0f && 1.0f >= fArg5, "progress >= 0.0f && progress <= 1.0f");
+    BC_ASSERT_TEXT(progress >= 0.0f && 1.0f >= progress, "progress >= 0.0f && progress <= 1.0f");
     Object_140A0A420_2* ptEnv = (Object_140A0A420_2*)sub_000000014090D9B0(pArg2);
 #line 657 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp"
     BC_ASSERT(ptEnv);
@@ -586,7 +586,7 @@ void sub_0000000140A0A420(unsigned char nArg1, D2DrlgActStrc* pArg2, void* pArg3
     }
     int nLocal5 = pLocal4->n00 * ptEnv->n2C;
     int nLocal6 = pLocal3->n00 * ptEnv->n2C;
-    int nLocal7 = (int)((float)(nLocal5 - nLocal6) * fArg5);
+    int nLocal7 = (int)((float)(nLocal5 - nLocal6) * progress);
     sub_0000000140A0A230(nArg1, pArg2, (ROOM*)pArg3, nArg4, nLocal7, nArg6);
 }
 

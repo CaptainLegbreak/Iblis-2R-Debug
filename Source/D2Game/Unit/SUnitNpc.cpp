@@ -700,11 +700,11 @@ void sub_0000000140DF2480(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pArg3)
     void* pLocal9 = sub_0000000140E00F20(&pLocal6->n18);
     int nLocal11;
     int nLocal12;
-    int nLocal10 = sub_0000000140DF9530(pArg1, (short)nLocal8, &nLocal11, &nLocal12);
+    int LastOffset = sub_0000000140DF9530(pArg1, (short)nLocal8, &nLocal11, &nLocal12);
 #line 387 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    BC_ASSERT_TEXT(nLocal10 != -1, "LastOffset != -1");
+    BC_ASSERT(LastOffset != -1);
     int nLocal13 = 0;
-    for (; nLocal13 < nLocal10; ++nLocal13)
+    for (; nLocal13 < LastOffset; ++nLocal13)
     {
         if (((Object_140DF2480_3*)pLocal9)[nLocal13].n0C && !((Object_140DF2480_3*)pLocal9)[nLocal13].n08)
         {
@@ -837,15 +837,15 @@ int sub_0000000140DF2860(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
     sub_0000000140E00810(&tLocal11);
     if (!nArg11 && ((sub_00000001404C8C10(&tLocal25) && !ITEMSDataTestFlagsDebug((UNIT*)pLocal16, 16, 759, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp")) || (sub_0000000140336850() && sub_0000000140A72A20((UNIT*)pLocal16) > 0)))
     {
-        int nLocal28 = UNITS_GetInventoryGoldLimit((UNIT*)pArg2);
-        int nLocal29 = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
+        int maxGold = UNITS_GetInventoryGoldLimit((UNIT*)pArg2);
+        int gold = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
 #line 763 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        BC_ASSERT_TEXT((unsigned int)nLocal28 <= 0x7FFFFFFF, "maxGold <= 2147483647");
+        BC_ASSERT_TEXT((unsigned int)maxGold <= 0x7FFFFFFF, "maxGold <= 2147483647");
 #line 764 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        BC_ASSERT_TEXT(nLocal28 >= nLocal29, "int(maxGold) >= gold");
-        if ((unsigned int)(nLocal28 - nLocal29) <= nArg9)
+        BC_ASSERT_TEXT(maxGold >= gold, "int(maxGold) >= gold");
+        if ((unsigned int)(maxGold - gold) <= nArg9)
         {
-            sub_0000000140BC3240((UNIT*)pArg2, 14, nLocal28 - nLocal29);
+            sub_0000000140BC3240((UNIT*)pArg2, 14, maxGold - gold);
         }
         else
         {
@@ -857,9 +857,9 @@ int sub_0000000140DF2860(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
         unsigned char added = (unsigned char)ITEMMODE_EquipCursorItem((UNIT*)pLocal31, (const D2ItemPlaceStrc*)pLocal30, &nArg4, (void*)1, 1);
 #line 774 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
         BC_ASSERT(added);
-        if ((unsigned int)(nLocal28 - nLocal29) <= nArg9)
+        if ((unsigned int)(maxGold - gold) <= nArg9)
         {
-            sub_0000000140BC3240((UNIT*)pArg2, 14, -(nLocal28 - nLocal29));
+            sub_0000000140BC3240((UNIT*)pArg2, 14, -(maxGold - gold));
         }
         else
         {
@@ -1593,10 +1593,10 @@ int sub_0000000140DF7530(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         sub_0000000140DFF140(&tLocal2);
         return nLocal12;
     }
-    int nLocal13 = StatsGetCurrentStat(pArg2, 14, 0);
-    int nLocal14 = StatsGetCurrentStat(pArg2, 15, 0);
+    int playerGold = StatsGetCurrentStat(pArg2, 14, 0);
+    int bankGold = StatsGetCurrentStat(pArg2, 15, 0);
     sub_0000000140E00870(&tLocal2);
-    if (nLocal13 < 0 || nLocal14 < 0 || 0x7FFFFFFF - nLocal13 < nLocal14 || (unsigned int)nArg4 > nLocal14 + nLocal13)
+    if (playerGold < 0 || bankGold < 0 || 0x7FFFFFFF - playerGold < bankGold || (unsigned int)nArg4 > bankGold + playerGold)
     {
         int nLocal15 = StatsGetCurrentStat(pArg2, 14, 0);
         D2ClientStrc* pLocal16 = UnitGetClient(pArg2);
@@ -1634,25 +1634,25 @@ int sub_0000000140DF7530(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         void* pLocal31 = *(void**)sub_0000000140DFEC70(&tLocal30, &pArg1);
         void* pLocal32 = sub_0000000140DFE780(&tLocal21);
         ((void*(*)(void*, void*, void*))sub_0000000140DFE890)(pLocal32, pLocal29, pLocal31);
-        if (nArg4 <= nLocal13)
+        if (nArg4 <= playerGold)
             sub_0000000140BC3240(pArg2, 14, -nArg4);
         else
         {
-            sub_0000000140BC3240(pArg2, 14, -nLocal13);
-            sub_0000000140BC3240(pArg2, 15, -(nArg4 - nLocal13));
+            sub_0000000140BC3240(pArg2, 14, -playerGold);
+            sub_0000000140BC3240(pArg2, 15, -(nArg4 - playerGold));
         }
         ((void(*)(void*))sub_0000000140B99950)(pArg1);
-        if (nArg4 <= nLocal13)
+        if (nArg4 <= playerGold)
             sub_0000000140BC3240(pArg2, 14, nArg4);
         else
         {
-            sub_0000000140BC3240(pArg2, 14, nLocal13);
-            sub_0000000140BC3240(pArg2, 15, nArg4 - nLocal13);
+            sub_0000000140BC3240(pArg2, 14, playerGold);
+            sub_0000000140BC3240(pArg2, 15, nArg4 - playerGold);
         }
 #line 1607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        BC_ASSERT_TEXT(nLocal13 == StatsGetCurrentStat(pArg2, 14, 0), "playerGold == StatsGetCurrentStat(player, STATS_GOLD)");
+        BC_ASSERT_TEXT(playerGold == StatsGetCurrentStat(pArg2, 14, 0), "playerGold == StatsGetCurrentStat(player, STATS_GOLD)");
 #line 1608 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-        BC_ASSERT_TEXT(nLocal14 == StatsGetCurrentStat(pArg2, 15, 0), "bankGold == StatsGetCurrentStat(player, STATS_GOLDBANK)");
+        BC_ASSERT_TEXT(bankGold == StatsGetCurrentStat(pArg2, 15, 0), "bankGold == StatsGetCurrentStat(player, STATS_GOLDBANK)");
         Object_140DF7530_6 tLocal33;
         void* pLocal34 = *(void**)sub_0000000140DFECE0(&tLocal33, &pArg1);
         void* pLocal35 = sub_0000000140DFE780(&tLocal21);
@@ -2065,9 +2065,9 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
     D2SeedStrc* pLocal1 = (D2SeedStrc*)sub_0000000140D7E850(pArg1);
     int nLocal2;
     int nLocal3;
-    int nLocal4 = sub_0000000140DF9530((D2GameStrc*)pArg1, nArg2, (int*)(&nLocal3), (int*)(&nLocal2));
+    int LastOffset = sub_0000000140DF9530((D2GameStrc*)pArg1, nArg2, (int*)(&nLocal3), (int*)(&nLocal2));
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    BC_ASSERT_TEXT(nLocal4 != -1, "LastOffset != -1");
+    BC_ASSERT(LastOffset != -1);
     int nLocal5 = nLocal3;
     void* pLocal6 = &pArg3->n18;
     sub_0000000140E01510(pLocal6, (void*)69);
@@ -2075,7 +2075,7 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
     while (nLocal5 <= nLocal2)
     {
         int nLocal8 = nLocal5 - nLocal3;
-        if (nLocal8 >= nLocal4)
+        if (nLocal8 >= LastOffset)
             break;
         pLocal7[nLocal8].n00 = (short)(nLocal8 + nLocal3);
         pLocal7[nLocal8].n04 = SEED_RollRandomNumber(pLocal1);
@@ -2085,12 +2085,12 @@ void sub_0000000140DF9660(Object_140D7E850_1* pArg1, unsigned short nArg2, Objec
     }
     for (int nLocal9 = 0; nLocal9 < 10; ++nLocal9)
     {
-        int nLocal10 = sub_0000000140491090(pLocal1, nLocal4);
+        int nLocal10 = sub_0000000140491090(pLocal1, LastOffset);
         int nLocal11 = nLocal10;
         while (pLocal7[nLocal10].n0C != 0 || pLocal7[nLocal10].n08 != 0)
         {
             ++nLocal10;
-            if (nLocal10 >= nLocal4)
+            if (nLocal10 >= LastOffset)
                 nLocal10 = 0;
             if (nLocal10 == nLocal11)
                 return;
@@ -2647,10 +2647,10 @@ void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, Object_140DFB5C0_1*
     int nLocal2 = 0;
     int nLocal3;
     int nLocal4;
-    int nLocal5 = sub_0000000140DF9530((D2GameStrc*)pArg1, nArg2, (int*)(&nLocal3), (int*)(&nLocal4));
+    int LastOffset = sub_0000000140DF9530((D2GameStrc*)pArg1, nArg2, (int*)(&nLocal3), (int*)(&nLocal4));
 #line 901 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    BC_ASSERT_TEXT(nLocal5 != -1, "LastOffset != -1");
-    for (int nLocal6 = 0; nLocal6 < nLocal5; ++nLocal6)
+    BC_ASSERT(LastOffset != -1);
+    for (int nLocal6 = 0; nLocal6 < LastOffset; ++nLocal6)
     {
         if (pLocal1[nLocal6].n0C != 0 && pLocal1[nLocal6].n08 == 0)
             ++nLocal2;

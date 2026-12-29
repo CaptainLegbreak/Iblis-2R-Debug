@@ -223,3 +223,9 @@ UNIT,0x160,ptRoomNext,blizzard,assert text
 UNIT,0x180,sizeX,community,accessor
 UNIT,0x184,sizeY,community,accessor
 UNIT,0x1BD,nGameVersion,community,accessor
+Object_1403DC950,0x0,size,blizzard,assert text
+Object_140C05090,0x0,nClass,blizzard,assert text
+D2PresetFileStrc,0x14,nSizeX,blizzard,assert text
+D2PresetFileStrc,0x18,nSizeY,blizzard,assert text
+D2StatListExStrc,0xA0,hUnit,blizzard,assert text
+D2StatListExStrc,0xA8,tAccrued,blizzard,assert text

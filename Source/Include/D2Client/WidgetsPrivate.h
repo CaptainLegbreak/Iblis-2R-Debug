@@ -17,6 +17,10 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct D2AdvancedStashSlotWidgetStrc;
+struct D2LootFilterRuleDetailsListItemStrc;
+struct D2ChronicleItemListItemStrc;
+struct D2ChronicleCategoryListItemStrc;
 struct Array_143FA6230;
 struct Buffer;
 struct D2ButtonWidgetStrc;
@@ -878,7 +882,7 @@ void sub_00000001408CAF40(AdvancedStashSlotWidget* pThis, void* pArg2, unsigned 
 void sub_00000001408CB050(Object_1408CBF00* pArg1, void* pArg2, unsigned char page, unsigned char nArg4);   // 0x00000001408CB050
 void sub_00000001408CB180(AdvancedStashSlotWidget* pThis);   // 0x00000001408CB180
 bool sub_00000001408CB280(AdvancedStashSlotWidget* pThis, void* pArg2);   // 0x00000001408CB280
-int sub_00000001408CB310(Object_140533780* pArg1);   // 0x00000001408CB310
+int sub_00000001408CB310(D2AdvancedStashSlotWidgetStrc* pArg1);   // 0x00000001408CB310
 void sub_00000001408CB3B0(AdvancedStashSlotWidget* pThis, void* pArg2);   // 0x00000001408CB3B0
 void* sub_00000001408CB5C0(AdvancedStashSlotWidget* pThis, void* pArg2);   // 0x00000001408CB5C0
 void* sub_00000001408CB6E0(AdvancedStashSlotWidget* pThis, void* pArg2, void* pArg3);   // 0x00000001408CB6E0
@@ -1125,13 +1129,13 @@ void sub_0000000143EEE9D0(Object_143EEE9D0* pArg1);   // 0x0000000143EEE9D0
 void sub_0000000143EEEFB0(void* pArg1, void* pArg2);   // 0x0000000143EEEFB0
 
 // ChronicleCategoryListItem.cpp
-void sub_0000000143EF7690(Object_140533780* pArg1, Object_143EF7690* pArg2);   // 0x0000000143EF7690
+void sub_0000000143EF7690(D2ChronicleCategoryListItemStrc* pArg1, Object_143EF7690* pArg2);   // 0x0000000143EF7690
 void* sub_0000000143EF80A0(ChronicleCategoryListItem* pThis, void* pArg2, void* pArg3);   // 0x0000000143EF80A0
 bool sub_0000000143EF8150(ChronicleCategoryListItem* pThis, void* pArg2);   // 0x0000000143EF8150
 unsigned char sub_0000000143EF81C0(ChronicleCategoryListItem* pThis, void* pArg2);   // 0x0000000143EF81C0
 void sub_0000000143EF8250(ChronicleCategoryListItem* pThis);   // 0x0000000143EF8250
 void sub_0000000143EF8290(ChronicleCategoryListItem* pThis, Object_14069B370* pArg2);   // 0x0000000143EF8290
-void sub_0000000143EF8410(Object_140533780* pArg1);   // 0x0000000143EF8410
+void sub_0000000143EF8410(D2ChronicleCategoryListItemStrc* pArg1);   // 0x0000000143EF8410
 void sub_0000000143EF85E0(ChronicleCategoryListItem* pThis);   // 0x0000000143EF85E0
 void* sub_0000000143EF8790(ChronicleCategoryListItem* pThis, Object_143EF81C0_1* pArg2, void* pArg3);   // 0x0000000143EF8790
 void* sub_0000000143EF8D80(D2WidgetMessageStrc* pThis, void* pArg2);   // 0x0000000143EF8D80
@@ -1144,9 +1148,9 @@ int sub_0000000143EF96F0(Object_143EF96F0* pArg1);   // 0x0000000143EF96F0
 void sub_0000000143EF4AE0(Object_143EF4AE0* pArg1, Object_143EF4AE0_1* pArg2);   // 0x0000000143EF4AE0
 void* sub_0000000143EF5140();   // 0x0000000143EF5140
 void sub_0000000143EF5390(Object_143EF5390* pArg1);   // 0x0000000143EF5390
-void sub_0000000143EF57C0(Object_140533780* pArg1, Object_143EF4AE0_1* pArg2);   // 0x0000000143EF57C0
-void* sub_0000000143EF5D40(Object_140533780* pArg1, void* pArg2, void* pArg3, unsigned char nArg4, void* pArg5);   // 0x0000000143EF5D40
-bool sub_0000000143EF6010(Object_140533780* pArg1, void* pArg2, unsigned char nArg3);   // 0x0000000143EF6010
+void sub_0000000143EF57C0(D2ChronicleItemListItemStrc* pArg1, Object_143EF4AE0_1* pArg2);   // 0x0000000143EF57C0
+void* sub_0000000143EF5D40(D2ChronicleItemListItemStrc* pArg1, void* pArg2, void* pArg3, unsigned char nArg4, void* pArg5);   // 0x0000000143EF5D40
+bool sub_0000000143EF6010(D2ChronicleItemListItemStrc* pArg1, void* pArg2, unsigned char nArg3);   // 0x0000000143EF6010
 void sub_0000000143EF6210(Object_143EF73F0* pArg1);   // 0x0000000143EF6210
 void* sub_0000000143EF6C30(void* pArg1, void* pArg2);   // 0x0000000143EF6C30
 void* sub_0000000143EF6E00(Object_1416144C0* pArg1, void* pArg2, void* pArg3);   // 0x0000000143EF6E00
@@ -1154,7 +1158,7 @@ int sub_0000000143EF73F0(Object_143EF73F0* pArg1);   // 0x0000000143EF73F0
 void* sub_0000000143EF7410(Object_143EF7410* pArg1);   // 0x0000000143EF7410
 void sub_0000000143EF7430(Object_140533780* pArg1, unsigned char nArg2, Object_14040DCE0* pArg3, Object_143EF7430_2* pArg4);   // 0x0000000143EF7430
 void sub_0000000143EF74A0(Object_140533780* pArg1, unsigned char nArg2);   // 0x0000000143EF74A0
-void* sub_0000000143EF74C0(Object_140533780* pArg1, void* pArg2);   // 0x0000000143EF74C0
+void* sub_0000000143EF74C0(D2ChronicleItemListItemStrc* pArg1, void* pArg2);   // 0x0000000143EF74C0
 
 // ChronicleListViewModel.cpp
 void sub_0000000143F9B3C0(Object_143EECFC0* pArg1, unsigned char nArg2);   // 0x0000000143F9B3C0
@@ -2040,8 +2044,8 @@ void sub_0000000143F1F3A0(LootFilterRuleDetailsListItem* pThis, Object_143F1F3A0
 void sub_0000000143F1F650(LootFilterRuleDetailsListItem* pThis);   // 0x0000000143F1F650
 void sub_0000000143F1F690(LootFilterRuleDetailsListItem* pThis);   // 0x0000000143F1F690
 void* sub_0000000143F1F700(Object_143F1FC50* pArg1, void* pArg2, unsigned char nArg3);   // 0x0000000143F1F700
-void sub_0000000143F1F7C0(Object_140533780* pArg1, void* pArg2);   // 0x0000000143F1F7C0
-void sub_0000000143F1FC00(Object_140533780* pArg1, unsigned char nArg2);   // 0x0000000143F1FC00
+void sub_0000000143F1F7C0(D2LootFilterRuleDetailsListItemStrc* pArg1, void* pArg2);   // 0x0000000143F1F7C0
+void sub_0000000143F1FC00(D2LootFilterRuleDetailsListItemStrc* pArg1, unsigned char nArg2);   // 0x0000000143F1FC00
 void* sub_0000000143F1FC50(Object_143F1FC50* pArg1, unsigned char nArg2);   // 0x0000000143F1FC50
 void sub_0000000143F1FD10(void* pArg1, Object_143F1FD10* pArg2, unsigned char nArg3);   // 0x0000000143F1FD10
 void sub_0000000143F1FF60(LootFilterRuleDetailsListItem* pThis);   // 0x0000000143F1FF60

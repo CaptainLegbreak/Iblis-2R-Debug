@@ -190,8 +190,8 @@ struct Object_143F16120
     char _unk0x00[0x168];
     unsigned char n168;                 // 0x168
     char _unk0x169[0x1F];
-    void* p188;                         // 0x188
-    void* p190;                         // 0x190
+    void* m_noRulesTextWidget;                         // 0x188
+    void* m_rulesList;                         // 0x190
     char _unk0x198[0x20];
     void* p1B8;                         // 0x1B8
 };
@@ -262,7 +262,7 @@ struct Object_143F16D50
 struct Object_143F16FB0
 {
     char _unk0x00[0x180];
-    void* p180;                         // 0x180
+    void* m_profileOptionsButton;                         // 0x180
 };
 struct Object_143F16FB0_1
 {
@@ -513,10 +513,10 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
 void sub_0000000143F16120(Object_143F16120* pArg1)
 {
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
-    if (BC_VERIFY_TEXT(pArg1->p190 && pArg1->p188, "m_rulesList && m_noRulesTextWidget"))
+    if (BC_VERIFY_TEXT(pArg1->m_rulesList && pArg1->m_noRulesTextWidget, "m_rulesList && m_noRulesTextWidget"))
     {
-        int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->p190);
-        ((Interface_143F16120*)pArg1->p190)->vf23();
+        int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->m_rulesList);
+        ((Interface_143F16120*)pArg1->m_rulesList)->vf23();
         int nLocal2 = sub_0000000143FAB1A0((Object_143FAB1A0*)(&pArg1->n168));
         if (pArg1->p1B8)
         {
@@ -535,11 +535,11 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
             int nLocal3 = 0;
             for (; nLocal3 < nLocal2; ++nLocal3)
             {
-                ((Interface_143F16120*)pArg1->p190)->vf20(nLocal3);
+                ((Interface_143F16120*)pArg1->m_rulesList)->vf20(nLocal3);
             }
-            void* pLocal4 = pArg1->p190;
+            void* pLocal4 = pArg1->m_rulesList;
             sub_00000001416872D0((Object_140533780*)pLocal4, nLocal1, 0, 2);
-            sub_0000000141687270((Object_140533780*)pArg1->p190);
+            sub_0000000141687270((Object_140533780*)pArg1->m_rulesList);
             return;
         }
         unsigned char nLocal5 = sub_0000000143F1D4A0(&pArg1->n168) ? true : false;
@@ -547,7 +547,7 @@ void sub_0000000143F16120(Object_143F16120* pArg1)
         unsigned char nLocal7;
         D2StringStrc tLocal6;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(blz::string_view("ProfileNoRules")) : StrGetStringByKey(blz::string_view("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
-        void* pLocal8 = pArg1->p188;
+        void* pLocal8 = pArg1->m_noRulesTextWidget;
         Object_143F16120_2 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal6))->Make(&tLocal9);
         sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
@@ -625,9 +625,9 @@ int sub_0000000143F16D50(Object_143F16D50* pArg1, int nArg2)
 void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2)
 {
 #line 310 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
-    if (BC_VERIFY_TEXT(pArg1->p180, "m_profileOptionsButton"))
+    if (BC_VERIFY_TEXT(pArg1->m_profileOptionsButton, "m_profileOptionsButton"))
     {
-        void* pLocal1 = pArg1->p180;
+        void* pLocal1 = pArg1->m_profileOptionsButton;
         Object_143F16FB0_1 tLocal3;
         void* pLocal2 = sub_000000014069E3F0(pLocal1, &tLocal3);
         void* pLocal4;

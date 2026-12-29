@@ -128,7 +128,7 @@ struct Object_140E8F560_1
 };
 struct Object_140E8F560_3
 {
-    void* p00;                          // 0x00
+    void* hUnit;                          // 0x00
     char _unk0x08[0x8];
     void* p10;                          // 0x10
 };
@@ -522,7 +522,7 @@ void sub_0000000140E8F190(UNIT* pArg1, int* pArg2, int* pArg3)
 }
 
 // 0x0000000140E8F280
-void sub_0000000140E8F280(void* pArg1, int nArg2)
+void sub_0000000140E8F280(void* pArg1, int thinkWrapperType)
 {
     D2AiControlStrc* pLocal1 = (D2AiControlStrc*)CMNACCESS_GetMonsterUnk30((UNIT*)pArg1);
     if (!pLocal1)
@@ -530,8 +530,8 @@ void sub_0000000140E8F280(void* pArg1, int nArg2)
         return;
     }
 #line 1894 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-    BC_ASSERT_TEXT(nArg2 >= -1 && nArg2 < 2, "thinkWrapperType >= AiThinkWrapperType::None && thinkWrapperType < AiThinkWrapperType::Count");
-    pLocal1->nSpecialState = nArg2;
+    BC_ASSERT_TEXT(thinkWrapperType >= -1 && thinkWrapperType < 2, "thinkWrapperType >= AiThinkWrapperType::None && thinkWrapperType < AiThinkWrapperType::Count");
+    pLocal1->nSpecialState = thinkWrapperType;
 }
 
 // 0x0000000140E8F300
@@ -662,8 +662,8 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
                 if (pLocal10)
                 {
 #line 1353 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
-                    BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal10->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
-                    void* pLocal16 = pLocal10->p00;
+                    BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal10->hUnit), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
+                    void* pLocal16 = pLocal10->hUnit;
                     if (nLocal12 == UnitGetAct((UNIT*)pLocal16) && UnitGetRoom((UNIT*)pLocal16) && !DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal16)))
                     {
                         unsigned int nLocal17 = sub_0000000140E904D0((UNIT*)pLocal16, nLocal13, nLocal14);
@@ -687,7 +687,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
                                 pLocal10 = (Object_140E8F560_3*)pLocal10->p10;
                                 if (pLocal10)
                                 {
-                                    pLocal16 = pLocal10->p00;
+                                    pLocal16 = pLocal10->hUnit;
                                     nLocal17 = sub_0000000140E904D0((UNIT*)pLocal16, nLocal13, nLocal14);
                                 }
                             }
@@ -701,7 +701,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
             {
                 while (pLocal10)
                 {
-                    void* pLocal18 = pLocal10->p00;
+                    void* pLocal18 = pLocal10->hUnit;
                     if (nLocal12 == UnitGetAct((UNIT*)pLocal18))
                     {
                         unsigned int nLocal19 = sub_0000000140E904D0((UNIT*)pLocal18, nLocal13, nLocal14);
@@ -723,7 +723,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140E8F5
             {
                 while (pLocal10)
                 {
-                    void* pLocal22 = pLocal10->p00;
+                    void* pLocal22 = pLocal10->hUnit;
                     if (nLocal12 == UnitGetAct((UNIT*)pLocal22))
                     {
                         unsigned int nLocal23 = sub_0000000140E904D0((UNIT*)pLocal22, nLocal13, nLocal14);

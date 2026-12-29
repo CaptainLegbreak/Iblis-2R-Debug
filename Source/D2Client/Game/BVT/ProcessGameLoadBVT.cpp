@@ -90,7 +90,7 @@ struct Object_140789D50;
 struct Object_140789D50_1;
 struct Object_14078A7F0;
 struct Object_14078A7F0_1;
-struct Object_14078ABE0;
+struct D2FrontEndCharacterStrc;
 struct Object_14078ABE0_1;
 struct Object_14078B010_1;
 struct Object_14078B590;
@@ -422,10 +422,10 @@ struct Object_140786290
     short n00;                              // 0x00
     unsigned char n02;                      // 0x02
 };
-struct Object_14078ABE0
+struct D2FrontEndCharacterStrc
 {
     char _unk0x00[0x124];
-    unsigned char n124;                     // 0x124
+    unsigned char gameVersion;                     // 0x124
 };
 struct Object_140787BD0
 {
@@ -826,8 +826,8 @@ void sub_0000000140787CD0(Object_140787CD0* pArg1)
 // 0x0000000140787DB0
 void sub_0000000140787DB0(Object_140787DB0* pArg1)
 {
-    Object_14078ABE0* pLocal1 = (Object_14078ABE0*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
-    if (pLocal1 && (*(E8*)&pLocal1->n124) == (E8)1)
+    D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
+    if (pLocal1 && (*(E8*)&pLocal1->gameVersion) == (E8)1)
     {
         LogWrite("Bvt", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 289, "Converting from Classic to Expansion: %s", sub_000000014033DC20(&pArg1->n28));
         sub_00000001408CF660();
@@ -1297,17 +1297,17 @@ void sub_000000014078A7F0(Object_14078A7F0_1* pArg1)
 // 0x000000014078ABE0
 void sub_000000014078ABE0(Object_14078ABE0_1* pArg1)
 {
-    Object_14078ABE0* pLocal1 = (Object_14078ABE0*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
+    D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->n124) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
+    BC_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
 }
 
 // 0x000000014078ACF0
 void sub_000000014078ACF0(void* pArg1)
 {
-    void* pLocal1 = UISystem::GetPanel("DismissableModal");
+    void* deceasedHardcoreModal = UISystem::GetPanel("DismissableModal");
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10((Object_14038FF10*)pLocal1), "deceasedHardcoreModal && deceasedHardcoreModal->GetVisible()");
+    BC_ASSERT_TEXT(deceasedHardcoreModal && sub_000000014038FF10((Object_14038FF10*)deceasedHardcoreModal), "deceasedHardcoreModal && deceasedHardcoreModal->GetVisible()");
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
     BC_ASSERT_TEXT(!UnitGetControl(UnitGetControlIndex()), "!UnitGetControl()");
 }
@@ -1315,17 +1315,17 @@ void sub_000000014078ACF0(void* pArg1)
 // 0x000000014078B010
 void sub_000000014078B010(Object_14078B010_1* pArg1)
 {
-    Object_14078ABE0* pLocal1 = (Object_14078ABE0*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
+    D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
     if (pLocal1)
     {
-        if (Byte(pLocal1->n124) == Byte(2))
+        if (Byte(pLocal1->gameVersion) == Byte(2))
         {
             LogWrite((char const*)"Bvt", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 322, (char const*)"Converting from Expansion to Garden: %s", sub_000000014033DC20(&pArg1->n28));
             sub_00000001408CF660();
             return;
         }
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-        BC_ASSERT_TEXT(Byte(pLocal1->n124) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
+        BC_ASSERT_TEXT(Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
     }
 }
 
@@ -1339,9 +1339,9 @@ void sub_000000014078B130(void* pArg1)
 // 0x000000014078B590
 void sub_000000014078B590(void* pArg1)
 {
-    Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("DeleteCharacterModal");
+    Object_14038FF10* deleteCharacterModal = (Object_14038FF10*)UISystem::GetPanel("DeleteCharacterModal");
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(pLocal1 && sub_000000014038FF10(pLocal1), "deleteCharacterModal && deleteCharacterModal->GetVisible()");
+    BC_ASSERT_TEXT(deleteCharacterModal && sub_000000014038FF10(deleteCharacterModal), "deleteCharacterModal && deleteCharacterModal->GetVisible()");
     Object_14078B590 tLocal2 = {};
     if (sub_0000000140336690())
     {

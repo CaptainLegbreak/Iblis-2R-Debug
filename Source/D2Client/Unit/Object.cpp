@@ -962,7 +962,7 @@ void OBJECT_SpawnMissileGrid(UNIT* pArg1, UNIT* pArg2, void* pArg3)
             else
                 tLocal4.nDY = -nLocal3 * 5;
             tLocal4.p08 = pArg2;
-            tLocal4.n20 = 62;
+            tLocal4.eClass = 62;
             int nLocal5 = StatsGetCurrentStat(pArg2, 12, 0);
             nLocal5 /= 5;
             if (nLocal5 < 1)
@@ -971,7 +971,7 @@ void OBJECT_SpawnMissileGrid(UNIT* pArg1, UNIT* pArg2, void* pArg3)
                 nLocal5 = 8;
             tLocal4.n40 = nLocal5;
             tLocal4.n68 = nLocal1;
-            sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
         }
     }
 }
@@ -1019,7 +1019,7 @@ void OBJECT_SpawnExplosivePotions(void* pArg1, void* pArg2, void* pArg3)
         }
         tLocal1.n40 = nLocal4;
         tLocal1.n68 = nLocal2;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     }
 }
 
@@ -1066,7 +1066,7 @@ void OBJECT_SpawnPoisonPotions(void* pArg1, void* pArg2, void* pArg3)
         }
         tLocal1.n40 = nLocal4;
         tLocal1.n68 = nLocal2;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal1), 0);
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal1), 0);
     }
 }
 

@@ -751,38 +751,38 @@ static int sub_0000000140AE8B10(unsigned char nArg1, void* pArg2)
 }
 
 // 0x0000000140AE8C70
-static bool sub_0000000140AE8C70(unsigned char nArg1, int nArg2, int nArg3, int nArg4)
+static bool sub_0000000140AE8C70(unsigned char nArg1, int opEx, int nArg3, int nArg4)
 {
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 9, "opEx >= 0 && opEx < SharedBBECalcTableSize");
-    if (((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)nArg2))->n08 == -1)
+    BC_ASSERT_TEXT(opEx >= 0 && opEx < 9, "opEx >= 0 && opEx < SharedBBECalcTableSize");
+    if (((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)opEx))->n08 == -1)
     {
-        switch (nArg2)
+        switch (opEx)
         {
         case 8:
             return nArg3 == ConditionGetNumParams(nArg4);
         }
 #line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-        BC_ASSERT_SAY(false, (&c0 = *(Object_140AECE90_1_inE8C70*)(&nArg2), &c1 = *(char*)(&nArg3), &c2 = *(char*)(&nArg4)), "false", "\"Function has variable operands but no support to parse them.\"", void* pLocal1 = &((Object_140AECE90*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)(&c0)->n00))->n08; void* pLocal2 = (&c2); void* pLocal3 = (&c1); void* pLocal4 = (&c0); return sub_0000000140AEB260(&record, (void*)"Function has variable operands but no support to parse them.", pLocal4, pLocal3, pLocal2, pLocal1););
+        BC_ASSERT_SAY(false, (&c0 = *(Object_140AECE90_1_inE8C70*)(&opEx), &c1 = *(char*)(&nArg3), &c2 = *(char*)(&nArg4)), "false", "\"Function has variable operands but no support to parse them.\"", void* pLocal1 = &((Object_140AECE90*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)(&c0)->n00))->n08; void* pLocal2 = (&c2); void* pLocal3 = (&c1); void* pLocal4 = (&c0); return sub_0000000140AEB260(&record, (void*)"Function has variable operands but no support to parse them.", pLocal4, pLocal3, pLocal2, pLocal1););
         return false;
     }
-    return nArg3 == ((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)nArg2))->n08;
+    return nArg3 == ((Object_140AE8C70*)&((Array_140AEC990*)g_0000000145CEE210)->operator[]((long long)opEx))->n08;
 }
 
 // 0x0000000140AE8D90
 static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_140AE8D90_1* pArg3, Object_140AE8D90_2* pArg4, int nArg5, int nArg6, void* operand, Object_140AE8D90_3* pArg8, void* pArg9)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 165 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    BC_ASSERT_TEXT(pLocal1->p1B8, "dataTable->hSkillNameIdx");
+    BC_ASSERT(dataTable->hSkillNameIdx);
 #line 166 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    BC_ASSERT_TEXT(pLocal1->p130, "dataTable->hSkillCalcIdx");
+    BC_ASSERT(dataTable->hSkillCalcIdx);
 #line 167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    BC_ASSERT_TEXT(pLocal1->hMissileStatsIdx, "dataTable->hMissileStatsIdx");
+    BC_ASSERT(dataTable->hMissileStatsIdx);
 #line 168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    BC_ASSERT_TEXT(pLocal1->p180, "dataTable->hMissCalcIdx");
+    BC_ASSERT(dataTable->hMissCalcIdx);
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
-    BC_ASSERT_TEXT(pLocal1->p1270, "dataTable->hStatsIdx");
+    BC_ASSERT(dataTable->hStatsIdx);
     if (nArg5 == 1)
     {
         switch (nArg6)
@@ -790,7 +790,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 3:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hSkillNameIdx, (char*)idenString, 0);
 #line 181 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"skill\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"skill\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -805,7 +805,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                 BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"skill\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"skill\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal2;
                 sub_0000000140AE7AA0(idenString, &nLocal2);
-                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p130, nLocal2, 1);
+                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hSkillCalcIdx, nLocal2, 1);
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"skill\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"skill\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -818,7 +818,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 4:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->hMissileStatsIdx, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hMissileStatsIdx, (char*)idenString, 0);
 #line 209 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile string in a \\\"miss\\\" function does not correspond to an existing missile.\"\0idenString\0", "Missile string in a \"miss\" function does not correspond to an existing missile.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -835,7 +835,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                 BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"miss\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"miss\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal3;
                 sub_0000000140AE7AA0(idenString, &nLocal3);
-                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p180, nLocal3, 1);
+                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hMissCalcIdx, nLocal3, 1);
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Missile identifier in a \\\"miss\\\" function does not correspond to an existing identifier in misscalc.txt.\"\0idenString\0", "Missile identifier in a \"miss\" function does not correspond to an existing identifier in misscalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -848,7 +848,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 5:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1270, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hStatsIdx, (char*)idenString, 0);
 #line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Stat string in a \\\"stat\\\" function does not correspond to an existing stat.\"\0idenString\0", "Stat string in a \"stat\" function does not correspond to an existing stat.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -892,7 +892,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 6:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hSkillNameIdx, (char*)idenString, 0);
 #line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sklvl\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"sklvl\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -916,7 +916,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                     BC_ASSERT_NAMED(*(int*)&operand == 2, "operand == 2", "\"Only two parameters are supported for \\\"sklvl\\\" functions\"\0idenString\0operand\0", "Only two parameters are supported for \"sklvl\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                     unsigned int nLocal4;
                     sub_0000000140AE7AA0(idenString, &nLocal4);
-                    pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p130, nLocal4, 1);
+                    pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hSkillCalcIdx, nLocal4, 1);
 #line 299 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                     BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sklvl\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"sklvl\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                     if (pArg3->n00 >= 0)
@@ -930,7 +930,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
         case 7:
             if (!*(int*)&operand)
             {
-                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)pLocal1->p1B8, (char*)idenString, 0);
+                pArg3->n00 = sub_00000001419D9380((Object_1419D9380*)dataTable->hSkillNameIdx, (char*)idenString, 0);
 #line 313 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill string in a \\\"sksrc\\\" function does not correspond to an existing skill.\"\0idenString\0", "Skill string in a \"sksrc\" function does not correspond to an existing skill.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -945,7 +945,7 @@ static bool sub_0000000140AE8D90(unsigned char nArg1, void* idenString, Object_1
                 BC_ASSERT_NAMED(*(int*)&operand == 1, "operand == 1", "\"Only one parameter is supported for \\\"sksrc\\\" functions\"\0idenString\0operand\0", "Only one parameter is supported for \"sksrc\" functions", *(char const* const*)&idenString, *(int const*)&operand);
                 unsigned int nLocal5;
                 sub_0000000140AE7AA0(idenString, &nLocal5);
-                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)pLocal1->p130, nLocal5, 1);
+                pArg3->n00 = FOG_GetLinkIndexByCode((Object_1419D8BC0*)dataTable->hSkillCalcIdx, nLocal5, 1);
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SharedBBE.cpp"
                 BC_ASSERT_NAMED(pArg3->n00 >= 0, "outIndex >= 0", "\"Skill identifier in a \\\"sksrc\\\" function does not correspond to an existing identifier in skillcalc.txt.\"\0idenString\0", "Skill identifier in a \"sksrc\" function does not correspond to an existing identifier in skillcalc.txt.", *(char const* const*)&idenString);
                 if (pArg3->n00 >= 0)
@@ -1018,7 +1018,7 @@ static int sub_0000000140AE99C0(unsigned char nArg1, void* pArg2, int* pArg3)
     int nLocal1;
     sub_0000000140AE7AA0(pArg2, &nLocal1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return FOG_GetLinkIndexByCode(pLocal2->p130, nLocal1, 1);
+    return FOG_GetLinkIndexByCode(pLocal2->hSkillCalcIdx, nLocal1, 1);
 }
 
 // 0x0000000140AE9A30
@@ -1030,7 +1030,7 @@ static int sub_0000000140AE9A30(unsigned char nArg1, void* pArg2, int* pArg3, in
     int nLocal2;
     sub_0000000140AE7AA0(pArg2, &nLocal2);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    nLocal1 = FOG_GetLinkIndexByCode(pLocal3->p130, nLocal2, 1);
+    nLocal1 = FOG_GetLinkIndexByCode(pLocal3->hSkillCalcIdx, nLocal2, 1);
     *pArg3 = 0;
     return nLocal1;
 }
@@ -1056,7 +1056,7 @@ static int sub_0000000140AE9BC0(unsigned char nArg1, void* pArg2, int* pArg3)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal2;
     sub_0000000140AE7AA0(pArg2, &nLocal2);
-    return FOG_GetLinkIndexByCode(pLocal1->p180, nLocal2, 1);
+    return FOG_GetLinkIndexByCode(pLocal1->hMissCalcIdx, nLocal2, 1);
 }
 
 // 0x0000000140AE9C30
@@ -1068,7 +1068,7 @@ static int sub_0000000140AE9C30(unsigned char nArg1, void* pArg2, int* pArg3, in
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int nLocal3;
     sub_0000000140AE7AA0(pArg2, &nLocal3);
-    nLocal1 = FOG_GetLinkIndexByCode(pLocal2->p180, nLocal3, 1);
+    nLocal1 = FOG_GetLinkIndexByCode(pLocal2->hMissCalcIdx, nLocal3, 1);
     *pArg3 = 0;
     return nLocal1;
 }

@@ -3030,13 +3030,13 @@ void* sub_000000014060AA60(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
 // 0x000000014060AB70
 void* sub_000000014060AB70(Object_14060AB70* pArg1)
 {
-    if ((*(long long*)&pArg1->n08) == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
+    if ((*(long long*)&pArg1->m_size) == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_000000014060F480(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_140604E10_2* pLocal1 = &((Object_140604E10_2 *)pArg1->p00)[(*(long long*)&pArg1->n08)];
+    Object_140604E10_2* pLocal1 = &((Object_140604E10_2 *)pArg1->p00)[(*(long long*)&pArg1->m_size)];
     void* pLocal2 = operator new(24, pLocal1);
     __stosb((unsigned char*)pLocal2, 0, 24);
     sub_000000014060BDB0((Object_14060BDB0*)pLocal2);
-    ++(*(long long*)&pArg1->n08);
+    ++(*(long long*)&pArg1->m_size);
     return pLocal1;
 }
 
@@ -3253,12 +3253,12 @@ unsigned char sub_000000014060C830(Object_14060C830_1* pArg1, Object_14060C830* 
 }
 
 // 0x000000014060CE40
-void* sub_000000014060CE40(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4)
+void* sub_000000014060CE40(void* pArg1, void* pArg2, unsigned long long align, unsigned char nArg4)
 {
 #line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    BC_ASSERT_TEXT(nArg3 <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
+    BC_ASSERT_TEXT(align <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
     void* pLocal2;
-    if (nArg4 && pArg2 <= (void*)520 && nArg3 <= 8)
+    if (nArg4 && pArg2 <= (void*)520 && align <= 8)
     {
         pLocal2 = pArg1;
     }
@@ -3298,7 +3298,7 @@ void sub_000000014060E420(void* pArg1, void* pArg2)
 // 0x000000014060E870
 void* sub_000000014060E870(Object_14060AB70* pArg1)
 {
-    return &((Object_14060E870 *)pArg1->p00)[(long long)(*(void **)&pArg1->n08)];
+    return &((Object_14060E870 *)pArg1->p00)[(long long)(*(void **)&pArg1->m_size)];
 }
 
 // 0x000000014060EB30
@@ -3310,14 +3310,14 @@ void* sub_000000014060EB30()
 // 0x000000014060F540
 void sub_000000014060F540(Object_14060F540* pArg1)
 {
-    if (pArg1->p08 < (void*)(pArg1->n10 & 0x7FFFFFFFFFFFFFFFLL) && !(pArg1->n10 >> 63 & 1))
+    if (pArg1->m_size < (void*)(pArg1->n10 & 0x7FFFFFFFFFFFFFFFLL) && !(pArg1->n10 >> 63 & 1))
     {
-        if (pArg1->p08 > (void*)0)
+        if (pArg1->m_size > (void*)0)
         {
-            void* pLocal1 = sub_000000014060E3C0(pArg1, pArg1->p08);
+            void* pLocal1 = sub_000000014060E3C0(pArg1, pArg1->m_size);
             sub_000000014060E1A0(pArg1, pLocal1);
             sub_000000014060E0B0(pArg1, pLocal1);
-            ((Bits64_0_63*)&pArg1->n10)->b = (long long)pArg1->p08;
+            ((Bits64_0_63*)&pArg1->n10)->b = (long long)pArg1->m_size;
             return;
         }
         sub_000000014060D710(pArg1);
@@ -3329,12 +3329,12 @@ void sub_000000014060F540(Object_14060F540* pArg1)
 void* sub_000000014060F6F0(Object_14060F540* pArg1, void** pArg2)
 {
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < (*(unsigned long long*)&pArg1->p08), "uintptr_t(position - m_elements) < m_size");
+    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < (*(unsigned long long*)&pArg1->m_size), "uintptr_t(position - m_elements) < m_size");
     void** pLocal1 = pArg2;
-    void** pLocal2 = &pArg1->p00[(*(unsigned long long*)&pArg1->p08) - 1];
+    void** pLocal2 = &pArg1->p00[(*(unsigned long long*)&pArg1->m_size) - 1];
     if (pLocal1 != pLocal2)
         *pLocal1 = *(void**)sub_000000014060B130(pLocal2);
-    --(*(unsigned long long*)&pArg1->p08);
+    --(*(unsigned long long*)&pArg1->m_size);
     unsigned char nLocal3;
     sub_0000000140609FA0(pLocal2, nLocal3);
     return pLocal1;
@@ -3344,12 +3344,12 @@ void* sub_000000014060F6F0(Object_14060F540* pArg1, void** pArg2)
 void* sub_000000014060F7F0(Object_14060AB70* pArg1, Object_14060C320* pArg2)
 {
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->n08, "uintptr_t(position - m_elements) < m_size");
+    BC_ASSERT_TEXT(pArg2 - pArg1->p00 < pArg1->m_size, "uintptr_t(position - m_elements) < m_size");
     Object_14060C320* pLocal1 = pArg2;
-    Object_14060C320* pLocal2 = (Object_14060C320*)((char*)(&pArg1->p00[pArg1->n08]) - 24);
+    Object_14060C320* pLocal2 = (Object_14060C320*)((char*)(&pArg1->p00[pArg1->m_size]) - 24);
     if (pLocal1 != pLocal2)
         sub_000000014060C320((Object_14060C320*)pLocal1, (Object_14060C320_1*)(sub_000000014060B150(pLocal2)));
-    --pArg1->n08;
+    --pArg1->m_size;
     unsigned char nLocal3;
     sub_000000014060A030(pLocal2, nLocal3);
     return pLocal1;

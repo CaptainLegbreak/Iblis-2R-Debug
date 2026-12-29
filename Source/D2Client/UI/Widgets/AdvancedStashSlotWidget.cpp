@@ -13,6 +13,14 @@
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
 
+struct D2AdvancedStashSlotWidgetStrc                 // AdvancedStashSlotWidget, as far as its file uses it
+{
+    char _unk0x00[0x1F7];
+    unsigned char n1F7;                     // 0x1F7
+    char _unk0x1F8[0x3E0];
+    unsigned char m_itemCode;                     // 0x5D8
+};
+
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
@@ -328,7 +336,7 @@ void sub_00000001408CA670(AdvancedStashSlotWidget* pThis)
     pThis->p600 = (UNIT*)CreateUnit(nLocal1, 4);
     sub_0000000140A3EF00((UNIT*)(UNIT*)pThis->p600);
     Object_1408CA670_2 tLocal2;
-    tLocal2.n00 = sub_00000001408CB310((Object_140533780*)pThis);
+    tLocal2.n00 = sub_00000001408CB310((D2AdvancedStashSlotWidgetStrc*)pThis);
     ((UNIT*)pThis->p600)->dwClassId = tLocal2.n00;
     (*(Object_1408CA670_4**)&((UNIT*)pThis->p600)->uTypeData)->nA4 = 0;
     sub_0000000140910DA0((UNIT*)pThis->p600, 0, 0, 0);
@@ -363,7 +371,7 @@ void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
         return;
     }
     sub_000000014088DB70((Object_140533780*)pThis, (UNIT*)pLocal1);
-    int nLocal2 = sub_00000001408CB310((Object_140533780*)pThis);
+    int nLocal2 = sub_00000001408CB310((D2AdvancedStashSlotWidgetStrc*)pThis);
     void* pLocal3 = AdvancedStashGetItem((UNIT*)pLocal1, nLocal2);
     pThis->p608 = pLocal3;
     if (!pLocal3)
@@ -378,7 +386,7 @@ void sub_00000001408CA870(AdvancedStashSlotWidget* pThis)
     void* pLocal7 = sub_000000014376F6D0(&tLocal8, nLocal4);
     Object_1408CA870_3 tLocal9;
     ((sub_00000001403C03E0_Pair*)pLocal7)->Make(&tLocal9);
-    sub_00000001415D8460((Object_140533780*)pLocal6, &tLocal9);
+    sub_00000001415D8460((D2AdvancedStashSlotWidgetStrc*)pLocal6, &tLocal9);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
     ((Interface_1408CA870*)(&pThis->m_textBox.pVTable))->vf2();
     sub_000000014088D060(pThis);
@@ -519,12 +527,12 @@ bool sub_00000001408CB280(AdvancedStashSlotWidget* pThis, void* pArg2)
 }
 
 // 0x00000001408CB310
-int sub_00000001408CB310(Object_140533780* pArg1)
+int sub_00000001408CB310(D2AdvancedStashSlotWidgetStrc* pArg1)
 {
 #line 151 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AdvancedStashSlotWidget.cpp"
-    BC_ASSERT_TEXT(sub_000000014033EFC0(&pArg1->n5D8) <= (void*)4, "m_itemCode.size() <= 4", "item codes must be atleast 4 characters long");
+    BC_ASSERT_TEXT(sub_000000014033EFC0(&pArg1->m_itemCode) <= (void*)4, "m_itemCode.size() <= 4", "item codes must be atleast 4 characters long");
     int nLocal1;
-    sub_00000001408CA430(c_str(&pArg1->n5D8), &nLocal1);
+    sub_00000001408CA430(c_str(&pArg1->m_itemCode), &nLocal1);
     int nLocal2 = nLocal1;
     unsigned char nLocal3 = GetGlobalInitParams().gameVersion;
     return DATATBLS_GetItemIdFromItemCode(nLocal3, nLocal2);

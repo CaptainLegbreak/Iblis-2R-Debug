@@ -270,8 +270,8 @@ struct Object_1409A7420_1
 {
     int n00;                            // 0x00
     int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int nSizeTileX;                            // 0x08
+    int nSizeTileY;                            // 0x0C
 };
 struct Object_1409A7420_2
 {
@@ -1180,17 +1180,17 @@ void sub_00000001409A7420(DRLG_LEVEL* ptDrlgLevel)
     int nLocal1;
     int nLocal3;
     DRLG_GetMinAndMaxCoordinatesFromLevel(ptDrlgLevel, &nLocal1, &nLocal2, &nLocal3, &nLocal4);
-    Object_1409A7420_1* pLocal5 = (Object_1409A7420_1*)(&ptDrlgLevel->tCoords);
+    Object_1409A7420_1* ptCoordsLevel = (Object_1409A7420_1*)(&ptDrlgLevel->tCoords);
     Object_1409A7420_2* pLocal6 = (Object_1409A7420_2*)ptDrlgLevel->ptRoomFirst;
 #line 861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    BC_VERIFY_SAY(pLocal5->n08 >= nLocal3 - nLocal1, (&c0 = *(Object_1409AB950_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB950_4*)(&pLocal5), &c2 = *(Object_1409AB950_inA7420*)(&nLocal3), &c3 = *(Object_1409AB950_2_inA7420*)(&nLocal1)), "ptCoordsLevel->nSizeTileX >= nTileMaxX - nTileMinX", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a width of \"\0ptCoordsLevel->nSizeTileX\0\" but a bounds width of \"\0nTileMaxX - nTileMinX", int nLocal1 = (&c2)->n00 - (&c3)->n00; return ((bool(*)(Object_1409A9540_2*, void*, void*, void*, void*, void*, void*))sub_00000001409A9540)((Object_1409A9540_2*)&record, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a width of ", &(&c1)->p00->n08, (void*)" but a bounds width of ", &nLocal1););
+    BC_VERIFY_SAY(ptCoordsLevel->nSizeTileX >= nLocal3 - nLocal1, (&c0 = *(Object_1409AB950_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB950_4*)(&ptCoordsLevel), &c2 = *(Object_1409AB950_inA7420*)(&nLocal3), &c3 = *(Object_1409AB950_2_inA7420*)(&nLocal1)), "ptCoordsLevel->nSizeTileX >= nTileMaxX - nTileMinX", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a width of \"\0ptCoordsLevel->nSizeTileX\0\" but a bounds width of \"\0nTileMaxX - nTileMinX", int nLocal1 = (&c2)->n00 - (&c3)->n00; return ((bool(*)(Object_1409A9540_2*, void*, void*, void*, void*, void*, void*))sub_00000001409A9540)((Object_1409A9540_2*)&record, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a width of ", &(&c1)->p00->n08, (void*)" but a bounds width of ", &nLocal1););
 #line 862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    BC_VERIFY_SAY(pLocal5->n0C >= nLocal4 - nLocal2, (&c0 = *(Object_1409AB7D0_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB7D0_4*)(&pLocal5), &c2 = *(Object_1409AB7D0_inA7420*)(&nLocal4), &c3 = *(Object_1409AB7D0_2_inA7420*)(&nLocal2)), "ptCoordsLevel->nSizeTileY >= nTileMaxY - nTileMinY", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a height of \"\0ptCoordsLevel->nSizeTileY\0\" but a bounds height of \"\0nTileMaxY - nTileMinY", int nLocal1 = (&c2)->n00 - (&c3)->n00; return sub_00000001409A9730(&record, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a height of ", &(&c1)->p00->n0C, (void*)" but a bounds height of ", &nLocal1););
+    BC_VERIFY_SAY(ptCoordsLevel->nSizeTileY >= nLocal4 - nLocal2, (&c0 = *(Object_1409AB7D0_3*)(&ptDrlgLevel), &c1 = *(Object_1409AB7D0_4*)(&ptCoordsLevel), &c2 = *(Object_1409AB7D0_inA7420*)(&nLocal4), &c3 = *(Object_1409AB7D0_2_inA7420*)(&nLocal2)), "ptCoordsLevel->nSizeTileY >= nTileMaxY - nTileMinY", "\"Level \"\0ptDrlgLevel->eLevelId\0\": has a height of \"\0ptCoordsLevel->nSizeTileY\0\" but a bounds height of \"\0nTileMaxY - nTileMinY", int nLocal1 = (&c2)->n00 - (&c3)->n00; return sub_00000001409A9730(&record, (void*)"Level ", &(&c0)->p00->n1F8, (void*)": has a height of ", &(&c1)->p00->n0C, (void*)" but a bounds height of ", &nLocal1););
     while (pLocal6)
     {
         Object_1409A7420_3* pLocal7 = (Object_1409A7420_3*)(&pLocal6->n68);
-        pLocal7->n00 = pLocal5->n00 - nLocal1 + pLocal7->n00;
-        pLocal7->n04 = pLocal5->n04 - nLocal2 + pLocal7->n04;
+        pLocal7->n00 = ptCoordsLevel->n00 - nLocal1 + pLocal7->n00;
+        pLocal7->n04 = ptCoordsLevel->n04 - nLocal2 + pLocal7->n04;
         pLocal6 = (Object_1409A7420_2*)pLocal6->p50;
     }
 }

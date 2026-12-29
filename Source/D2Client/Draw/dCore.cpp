@@ -1504,11 +1504,11 @@ void* sub_00000001404F07D0(Object_1404EFD00* pArg1, void* pArg2, void* pArg3, un
 }
 
 // 0x00000001404F0CE0
-unsigned long long sub_00000001404F0CE0(Object_1404F0CE0* pArg1, unsigned long long nArg2)
+unsigned long long sub_00000001404F0CE0(Object_1404F0CE0* pArg1, unsigned long long n)
 {
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    BC_ASSERT_TEXT(nArg2 < 0x401, "n < storage_length");
-    return (nArg2 < pArg1->n00 ? nArg2 + 0x401 : nArg2) - pArg1->n00;
+    BC_ASSERT_TEXT(n < 0x401, "n < storage_length");
+    return (n < pArg1->n00 ? n + 0x401 : n) - pArg1->n00;
 }
 
 // 0x00000001404F0E10
@@ -1554,11 +1554,11 @@ void* sub_00000001404F0FB0(void* pArg1)
 }
 
 // 0x00000001404F11D0
-static void* sub_00000001404F11D0(void* pArg1, unsigned long long nArg2)
+static void* sub_00000001404F11D0(void* pArg1, unsigned long long n)
 {
 #line 747 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    BC_ASSERT_TEXT(nArg2 < 0x401, "n < storage_length");
-    return (Object_1404F11D0*)sub_00000001404F0F90(pArg1) + (nArg2);
+    BC_ASSERT_TEXT(n < 0x401, "n < storage_length");
+    return (Object_1404F11D0*)sub_00000001404F0F90(pArg1) + (n);
 }
 
 // 0x00000001404F1300
@@ -1572,11 +1572,11 @@ static void* sub_00000001404F1300(void* pArg1)
 }
 
 // 0x00000001404F1360
-static void* sub_00000001404F1360(void* pArg1, void* pArg2, Object_1403D44C0* pArg3)
+static void* sub_00000001404F1360(void* pArg1, void* pArg2, Object_1403D44C0* i)
 {
 #line 195 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Storm\\Storm\\include\\CircularQueue.h"
-    BC_ASSERT_TEXT(pArg3->p00 == pArg1, "i.parent == this");
-    sub_00000001404EDB40(pArg2, pArg1, (*(void **)&pArg3->n08));
+    BC_ASSERT_TEXT(i->p00 == pArg1, "i.parent == this");
+    sub_00000001404EDB40(pArg2, pArg1, (*(void **)&i->n08));
     return pArg2;
 }
 

@@ -102,10 +102,10 @@ static bool sBBETest(unsigned char nArg1, int nArg2, void* string, int expected,
     Object_140395660 tLocal2;
     sub_0000000140385710(&tLocal2);
     unsigned char nLocal4;
-    unsigned char nLocal3 = (unsigned char)sub_0000000140AE7FC0(nArg1, string, &nLocal4, 0, &tLocal2, nArg2);
+    unsigned char parseResult = (unsigned char)sub_0000000140AE7FC0(nArg1, string, &nLocal4, 0, &tLocal2, nArg2);
 #line 29 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessBBEFunctionsBVT.cpp"
-    BC_ASSERT_NAMED(nLocal3, "parseResult", "\"Failed to parse.\"\0string\0", "Failed to parse.", *(char const* const*)&string);
-    if (!nLocal3)
+    BC_ASSERT_NAMED(parseResult, "parseResult", "\"Failed to parse.\"\0string\0", "Failed to parse.", *(char const* const*)&string);
+    if (!parseResult)
     {
         unsigned char nLocal5 = 0;
         sub_00000001403871B0(&tLocal2);

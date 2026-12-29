@@ -124,10 +124,10 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
 }
 
 // 0x0000000143F571A0
-static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* pArg2)
+static void sub_0000000143F571A0(Object_143F571A0_1* left, Object_143F571A0_2* right)
 {
 #line 57 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuPanel.cpp"
-    BC_ASSERT_TEXT(pArg1 && pArg2, "left && right", "Both out arguments must be set");
+    BC_ASSERT(left && right, "Both out arguments must be set");
     std::initializer_list<int>&& list60 = { 22, 24, 25, 11, 23, 3 };
     Object_143F571A0* pLocal1 = (Object_143F571A0*)std::begin(list60);
     void* pLocal2 = (void*)std::end(list60);
@@ -136,13 +136,13 @@ static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* 
         int nLocal3 = pLocal1->n00;
         if (sub_00000001404032B0(nLocal3))
         {
-            pArg1->n00 = 1;
-            pArg2->n00 = 1;
+            left->n00 = 1;
+            right->n00 = 1;
             return;
         }
     }
-    pArg1->n00 = 0;
-    pArg2->n00 = 0;
+    left->n00 = 0;
+    right->n00 = 0;
     std::initializer_list<int>&& list68 = { 15, 21, 30, 2, 14, 19, 30 };
     Object_143F571A0_3* pLocal4 = (Object_143F571A0_3*)std::begin(list68);
     void* pLocal5 = (void*)std::end(list68);
@@ -151,14 +151,14 @@ static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* 
         int nLocal6 = pLocal4->n00;
         if (sub_00000001404032B0(nLocal6))
         {
-            pArg1->n00 = 1;
+            left->n00 = 1;
             break;
         }
     }
     void* pLocal7 = UISystem::GetPropertyStore();
     if (sub_000000014040C970(pLocal7, (void*)0xFCD8050D13589CE6ULL))
     {
-        pArg2->n00 = 1;
+        right->n00 = 1;
         return;
     }
     std::initializer_list<int>&& list70 = { 1, 4 };
@@ -169,7 +169,7 @@ static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* 
         int nLocal10 = pLocal8->n00;
         if (sub_00000001404032B0(nLocal10))
         {
-            pArg2->n00 = 1;
+            right->n00 = 1;
             break;
         }
     }

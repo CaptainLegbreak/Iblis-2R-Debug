@@ -49,21 +49,21 @@ void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis)
     sub_00000001415F20C0(pThis);
     void* pLocal1 = UISystem::GetPropertyStore();
     pThis->p2B8 = sub_0000000143F3D890(sub_00000001404C59E0(pLocal1, (void*)0x51F42ADB06DE3BB9ULL));
-    void* pLocal2 = pThis->p2A8;
+    void* pLocal2 = pThis->m_viewModel;
     D2StringStrc tLocal3;
     sub_0000000143FAB260(pLocal2, &tLocal3, pThis->p2B8);
     void* pLocal4 = &tLocal3;
 #line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
     BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal4), "!ruleName.empty()", "Unable to find loot filter rule to delete!");
 #line 35 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
-    if (BC_VERIFY_TEXT(pThis->p2B0, "m_labelTextBox"))
+    if (BC_VERIFY_TEXT(pThis->m_labelTextBox, "m_labelTextBox"))
     {
         D2StringStrc tLocal5;
         sub_0000000140339830(&tLocal5);
         void* pLocal6 = c_str(pLocal4);
         void* pLocal7 = ((void*(*)(Object_140384160_in3EFF0))StrGetStringByKey)(Object_140384160_in3EFF0((void*)"LootFilterDeleteRuleWarning"));
         sub_00000001404109E0(&tLocal5, pLocal7, pLocal6);
-        void* pLocal8 = pThis->p2B0;
+        void* pLocal8 = pThis->m_labelTextBox;
         Object_143F3EFF0_3 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal9);
         sub_00000001415D8460((Object_140533780*)pLocal8, &tLocal9);
@@ -93,7 +93,7 @@ void* Object_143F3F8D0(LootFilterDeleteRuleModal* pThis, void* pArg2, void* pArg
 {
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C40D0;
-    pThis->p2B0 = 0;
+    pThis->m_labelTextBox = 0;
     pThis->p2B8 = 0;
     return (Object_143F3F5A0*)pThis;
 }

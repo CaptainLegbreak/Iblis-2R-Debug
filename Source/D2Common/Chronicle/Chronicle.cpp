@@ -676,7 +676,7 @@ struct Object_140B35660
 struct Object_140B35B00
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* m_index;                          // 0x08
 };
 struct Object_140B35B00_1
 {
@@ -686,7 +686,7 @@ struct Object_140B35B00_1
 struct Object_140B36BA0
 {
     char _unk0x00[0x8];
-    void* p08;                          // 0x08
+    void* m_index;                          // 0x08
 };
 struct Object_140B36BA0_1
 {
@@ -1728,7 +1728,7 @@ static bool sub_0000000140B35660(void* pArg1, Object_140B35660* pArg2)
 void sub_0000000140B35B00(Object_140B35B00* pArg1, Object_140B35B00_1* pArg2)
 {
 #line 737 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    BC_ASSERT_TEXT(pArg1->p08 == (void*)-1, "m_index == variant_npos");
+    BC_ASSERT_TEXT(pArg1->m_index == (void*)-1, "m_index == variant_npos");
     if (pArg2->p08 == (void*)-1)
     {
         sub_0000000140B36C90(pArg1);
@@ -1738,7 +1738,7 @@ void sub_0000000140B35B00(Object_140B35B00* pArg1, Object_140B35B00_1* pArg2)
     void* pLocal2 = pArg2->p08;
     unsigned char nLocal3;
     sub_0000000140B32920(pLocal2, &nLocal3, pLocal1, pArg2);
-    pArg1->p08 = pArg2->p08;
+    pArg1->m_index = pArg2->p08;
     sub_0000000140B36C90(pArg1);
 }
 
@@ -1746,7 +1746,7 @@ void sub_0000000140B35B00(Object_140B35B00* pArg1, Object_140B35B00_1* pArg2)
 void sub_0000000140B36BA0(Object_140B36BA0* pArg1, Object_140B36BA0_1* pArg2)
 {
 #line 748 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\variant.h"
-    BC_ASSERT_TEXT(pArg1->p08 == (void*)-1, "m_index == variant_npos");
+    BC_ASSERT_TEXT(pArg1->m_index == (void*)-1, "m_index == variant_npos");
     if (pArg2->p08 == (void*)-1)
     {
         sub_0000000140B36C90(pArg1);
@@ -1757,7 +1757,7 @@ void sub_0000000140B36BA0(Object_140B36BA0* pArg1, Object_140B36BA0_1* pArg2)
     void* pLocal3 = pArg2->p08;
     unsigned char nLocal4;
     sub_0000000140B32A10(pLocal3, &nLocal4, pLocal2, pLocal1);
-    pArg1->p08 = pArg2->p08;
+    pArg1->m_index = pArg2->p08;
     sub_0000000140B36C90(pArg1);
 }
 

@@ -901,12 +901,12 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
             for (; nLocal23 < SKILLS_GetPlayerSkillCount(nLocal3, nLocal2); ++nLocal23)
             {
                 int nLocal24 = SKILLS_GetClassSkillId(nLocal3, nLocal2, nLocal23);
-                Object_1407054E0* pLocal25 = (Object_1407054E0*)sub_000000014038E6C0(nLocal3, nLocal24);
+                D2SkillDescTxt* pLocal25 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal3, nLocal24);
                 int nLocal26 = 3 - nLocal17;
-                if (pLocal25->n02 == nLocal26)
+                if (pLocal25->skillpage == nLocal26)
                 {
-                    int nLocal27 = ((pLocal25->n04 > 1 ? pLocal25->n04 : 1) < 3 ? (pLocal25->n04 > 1 ? pLocal25->n04 : 1) : 3) - 1;
-                    int nLocal28 = ((pLocal25->n03 > 1 ? pLocal25->n03 : 1) < 6 ? (pLocal25->n03 > 1 ? pLocal25->n03 : 1) : 6) - 1;
+                    int nLocal27 = ((pLocal25->skillcolumn > 1 ? pLocal25->skillcolumn : 1) < 3 ? (pLocal25->skillcolumn > 1 ? pLocal25->skillcolumn : 1) : 3) - 1;
+                    int nLocal28 = ((pLocal25->skillrow > 1 ? pLocal25->skillrow : 1) < 6 ? (pLocal25->skillrow > 1 ? pLocal25->skillrow : 1) : 6) - 1;
                     sub_0000000140339830(&tLocal8.n288);
                     sub_00000001404109E0(&tLocal8.n288, (void*)"SkillButton%d %d,%d", nLocal26, nLocal27, nLocal28);
                     void* pLocal29 = ((void*(*)(void*))sub_0000000140367000)((void*)2952);
@@ -925,7 +925,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     void* pLocal34;
                     void* pLocal33 = &pLocal34;
                     void* pLocal35 = sub_0000000140385240((Object_140385240*)pLocal33, g_00000001489C5ADE);
-                    ((void(*)(D2UIWidgetStrc*, int, int, Object_140385240, void*))sub_00000001415DAFF0)((D2UIWidgetStrc*)pLocal32, pLocal25->n06, pLocal25->n06 + 1, Object_140385240(g_00000001489C5ADE), pLocal35);
+                    ((void(*)(D2UIWidgetStrc*, int, int, Object_140385240, void*))sub_00000001415DAFF0)((D2UIWidgetStrc*)pLocal32, pLocal25->iconcel, pLocal25->iconcel + 1, Object_140385240(g_00000001489C5ADE), pLocal35);
                     *(D2RectStrc*)(&tLocal8.n48) = *(D2RectStrc*)(&pThis->m_disabledButtonTint.r);
                     sub_00000001408F6D80((Object_140533780*)pLocal32, (D2RectStrc*)(&tLocal8.n48));
                     Object_143F45D90_10 tLocal36;
@@ -1358,7 +1358,7 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
         BC_ASSERT_WITH(0, "false", "\"Skill has no associated data!\"", ((bool(*)(bcErrorRecord*, const char*, D2SkillStrc*const&))sub_0000000140742F70), "Skill has no associated data!", pArg1);
         return 7;
     }
-    Object_1407054E0* pLocal3 = (Object_1407054E0*)sub_000000014038E6C0(nLocal1, pLocal2->skill);
+    D2SkillDescTxt* pLocal3 = (D2SkillDescTxt*)sub_000000014038E6C0(nLocal1, pLocal2->skill);
     if (!pLocal3)
     {
 #line 719 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
@@ -1377,13 +1377,13 @@ int sub_0000000143F482A0(D2SkillStrc* pArg1, unsigned char nArg2, int nArg3)
             return 7;
         return 4;
     }
-    if (!pLocal3->n05)
+    if (!pLocal3->ListRow)
         return 3;
-    if (pLocal3->n05 >= 1 && pLocal3->n05 <= 3)
+    if (pLocal3->ListRow >= 1 && pLocal3->ListRow <= 3)
     {
         if (pLocal2->charclass != nArg3)
             return 6;
-        return 2 - pLocal3->n05 + 1;
+        return 2 - pLocal3->ListRow + 1;
     }
     return 7;
 }

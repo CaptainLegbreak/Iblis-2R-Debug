@@ -367,7 +367,7 @@ struct Object_140EE88D0
 };
 struct Object_140EE88D0_1
 {
-    void* p00;                          // 0x00
+    void* hUnit;                          // 0x00
     char _unk0x08[0x8];
     void* p10;                          // 0x10
 };
@@ -1539,8 +1539,8 @@ UNIT* AIBAAL_GetTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE88D0_3* pArg3
         if (pLocal6)
         {
 #line 1021 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-            BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal6->p00), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
-            void* pLocal11 = pLocal6->p00;
+            BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal6->hUnit), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
+            void* pLocal11 = pLocal6->hUnit;
             if (((int (*)(void*, void*))pfnCull)(pArg2, pLocal11))
             {
                 int nLocal12 = UnitGetMode((UNIT const*)pLocal11);
@@ -1564,7 +1564,7 @@ UNIT* AIBAAL_GetTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE88D0_3* pArg3
                     pLocal6 = (Object_140EE88D0_1*)pLocal6->p10;
                     if (pLocal6)
                     {
-                        pLocal11 = pLocal6->p00;
+                        pLocal11 = pLocal6->hUnit;
                         nLocal13 = AIBAAL_GetTargetScore(pArg1, pArg2, (UNIT*)pLocal11, (D2AiCmdStrc*)pArg5);
                     }
                 }
@@ -1577,7 +1577,7 @@ UNIT* AIBAAL_GetTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE88D0_3* pArg3
     {
         while (pLocal6)
         {
-            void* pLocal14 = pLocal6->p00;
+            void* pLocal14 = pLocal6->hUnit;
             if (nLocal9 == UnitGetAct((UNIT*)pLocal14))
             {
                 int nLocal15 = AIBAAL_GetTargetScore(pArg1, pArg2, (UNIT*)pLocal14, (D2AiCmdStrc*)pArg5);
@@ -1600,7 +1600,7 @@ UNIT* AIBAAL_GetTarget(D2GameStrc* pArg1, UNIT* pArg2, Object_140EE88D0_3* pArg3
     {
         while (pLocal6)
         {
-            void* pLocal18 = pLocal6->p00;
+            void* pLocal18 = pLocal6->hUnit;
             if (nLocal9 == UnitGetAct((UNIT*)pLocal18))
             {
                 int nLocal19 = AIBAAL_GetTargetScore(pArg1, pArg2, (UNIT*)pLocal18, (D2AiCmdStrc*)pArg5);

@@ -285,51 +285,51 @@ int EVENT_GetEventFrame(void* pArg1, void* hUnit, int nArg3, int nArg4)
 }
 
 // 0x0000000140C94A50
-void EVENT_DeleteEvent(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+void EVENT_DeleteEvent(D2GameStrc* pArg1, UNIT* hUnit, int eEventType, int nArg4)
 {
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nArg3 != 14, "eEventType != EVENT_CALLBACK");
-    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
-    while (pLocal1)
+    BC_ASSERT_TEXT(eEventType != 14, "eEventType != EVENT_CALLBACK");
+    D2EventTimerStrc* ptEvent = (D2EventTimerStrc*)UnitGetEventList(hUnit);
+    while (ptEvent)
     {
-        D2EventTimerStrc* pLocal2 = pLocal1->pNext;
+        D2EventTimerStrc* pLocal2 = ptEvent->pNext;
 #line 356 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        BC_ASSERT_TEXT(pLocal1->pUnit == pArg2, "ptEvent->hUnit == hUnit");
-        if (pLocal1->n00 == nArg3 && (nArg4 == 0 || pLocal1->an18[0] == nArg4))
-            sub_0000000140C957A0(pArg1, pLocal1);
-        pLocal1 = pLocal2;
+        BC_ASSERT_TEXT(ptEvent->pUnit == hUnit, "ptEvent->hUnit == hUnit");
+        if (ptEvent->n00 == eEventType && (nArg4 == 0 || ptEvent->an18[0] == nArg4))
+            sub_0000000140C957A0(pArg1, ptEvent);
+        ptEvent = pLocal2;
     }
 }
 
 // 0x0000000140C94B50
-void sub_0000000140C94B50(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4)
+void sub_0000000140C94B50(D2GameStrc* pArg1, void* hUnit, int eEventType, void* pArg4)
 {
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nArg3 != 14, "eEventType != EVENT_CALLBACK");
-    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
+    BC_ASSERT_TEXT(eEventType != 14, "eEventType != EVENT_CALLBACK");
+    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(hUnit);
     while (pLocal1)
     {
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        BC_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
-        if (pLocal1->n00 == nArg3 && sub_0000000140C98710(pArg4, pLocal1->an18[0], pLocal1->an18[1], pLocal1->an18[2]))
+        BC_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == hUnit, "ptEvent->hUnit == hUnit");
+        if (pLocal1->n00 == eEventType && sub_0000000140C98710(pArg4, pLocal1->an18[0], pLocal1->an18[1], pLocal1->an18[2]))
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
     }
 }
 
 // 0x0000000140C94C80
-void sub_0000000140C94C80(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4)
+void sub_0000000140C94C80(D2GameStrc* pArg1, void* hUnit, int eEventType, void* pArg4)
 {
 #line 407 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nArg3 == 14, "eEventType == EVENT_CALLBACK");
-    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(pArg2);
+    BC_ASSERT_TEXT(eEventType == 14, "eEventType == EVENT_CALLBACK");
+    D2EventTimerStrc* pLocal1 = (D2EventTimerStrc*)UnitGetEventList(hUnit);
     while (pLocal1)
     {
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 412 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-        BC_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == pArg2, "ptEvent->hUnit == hUnit");
-        if (pLocal1->n00 == nArg3 && pArg4 == pLocal1->p48)
+        BC_ASSERT_TEXT((*(void**)&pLocal1->pUnit) == hUnit, "ptEvent->hUnit == hUnit");
+        if (pLocal1->n00 == eEventType && pArg4 == pLocal1->p48)
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
     }
@@ -420,33 +420,33 @@ static D2EventTimerQueueStrc* GameGetEvents(D2GameStrc* ptGame)
 }
 
 // 0x0000000140C95290
-static D2EventTimerStrc** sub_0000000140C95290(D2GameStrc* pArg1, int nArg2, int nArg3)
+static D2EventTimerStrc** sub_0000000140C95290(D2GameStrc* pArg1, int eTOU, int nArg3)
 {
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
-    int nLocal1 = g_0000000145D2C278[nArg2];
+    BC_ASSERT_TEXT(eTOU >= 0 && eTOU < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
+    int nUnitTypeIndex = g_0000000145D2C278[eTOU];
 #line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
+    BC_ASSERT_TEXT(nUnitTypeIndex != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
     Object_140C95290* pLocal2 = (Object_140C95290*)GameGetEvents(pArg1);
     if (nArg3 == -1)
     {
-        return (D2EventTimerStrc**)(&pLocal2->a1408[nLocal1]);
+        return (D2EventTimerStrc**)(&pLocal2->a1408[nUnitTypeIndex]);
     }
     else
     {
-        void* pLocal3 = &pLocal2->a08[nLocal1];
+        void* pLocal3 = &pLocal2->a08[nUnitTypeIndex];
         return (D2EventTimerStrc**)((void**)pLocal3 + (nArg3 % 64));
     }
 }
 
 // 0x0000000140C95390
-static D2EventTimerStrc** sub_0000000140C95390(D2GameStrc* pArg1, int nArg2, int nArg3)
+static D2EventTimerStrc** sub_0000000140C95390(D2GameStrc* pArg1, int eTOU, int nArg3)
 {
 #line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nArg2 >= 0 && nArg2 < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
-    int nLocal1 = g_0000000145D2C278[nArg2];
+    BC_ASSERT_TEXT(eTOU >= 0 && eTOU < 6, "eTOU >= 0 && eTOU < NUM_UNITTYPE");
+    int nUnitTypeIndex = g_0000000145D2C278[eTOU];
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
-    BC_ASSERT_TEXT(nLocal1 != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
+    BC_ASSERT_TEXT(nUnitTypeIndex != -1, "nUnitTypeIndex != EVENT_LIST_NONE");
     Object_140C95390* pLocal2 = (Object_140C95390*)GameGetEvents(pArg1);
     if (nArg3 == -1)
     {
@@ -454,7 +454,7 @@ static D2EventTimerStrc** sub_0000000140C95390(D2GameStrc* pArg1, int nArg2, int
     }
     else
     {
-        void* pLocal3 = &pLocal2->aA08[nLocal1];
+        void* pLocal3 = &pLocal2->aA08[nUnitTypeIndex];
         return (D2EventTimerStrc**)((void**)pLocal3 + (nArg3 % 64));
     }
 }

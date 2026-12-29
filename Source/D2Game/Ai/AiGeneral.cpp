@@ -65,7 +65,7 @@ struct Object_140CC4310
 };
 struct Object_140CC45A0
 {
-    int n00;                                // 0x00
+    int dwId;                                // 0x00
     char _unk0x04[0x4];
     Object_140CC45A0* p08;                  // 0x08
 };
@@ -344,10 +344,10 @@ void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, 
             D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pLocal1);
             if (pLocal2)
             {
-                for (Object_140CC45A0* pLocal3 = (*(Object_140CC45A0**)&pLocal2->ptParty); pLocal3; pLocal3 = pLocal3->p08)
+                for (Object_140CC45A0* partyNode = (*(Object_140CC45A0**)&pLocal2->ptParty); partyNode; partyNode = partyNode->p08)
                 {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp"
-                    BC_ASSERT_TEXT(pLocal3->n00 != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 459), "partyNode->dwId != UnitGetIdEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Ai\\\\AiGeneral.cpp\", 459u)");
+                    BC_ASSERT_TEXT(partyNode->dwId != UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiGeneral.cpp", 459), "partyNode->dwId != UnitGetIdEx(hUnit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Ai\\\\AiGeneral.cpp\", 459u)");
                 }
             }
         }

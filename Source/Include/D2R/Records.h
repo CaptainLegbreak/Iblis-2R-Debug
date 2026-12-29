@@ -359,7 +359,7 @@ struct D2MissileStrc
     UNIT* p08;                              // 0x08
     UNIT* p10;                              // 0x10
     UNIT* p18;                              // 0x18
-    int n20;                                // 0x20
+    int eClass;                                // 0x20
     int n24;                                // 0x24
     int n28;                                // 0x28
     int nDX;                                // 0x2C

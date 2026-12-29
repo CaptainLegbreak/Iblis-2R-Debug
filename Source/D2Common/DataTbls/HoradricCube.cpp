@@ -1001,9 +1001,9 @@ void sub_0000000140B56F60(unsigned char nArg1, char* pArg2, int* pArg3, int nArg
         return;
     }
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (pLocal2->p1270)
+    if (pLocal2->hStatsIdx)
     {
-        int nLocal3 = sub_00000001419D9380(pLocal2->p1270, pArg2, 0);
+        int nLocal3 = sub_00000001419D9380(pLocal2->hStatsIdx, pArg2, 0);
         if (nLocal3 >= 0)
         {
             *pLocal1 = nLocal3;

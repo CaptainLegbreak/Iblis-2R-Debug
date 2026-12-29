@@ -399,16 +399,16 @@ struct D2DataTablesStrc
     blz::vector<D2Table0100Row> tbl0100;            // 0x100
     unsigned char n118;                             // 0x118
     char _unk0x119[0x17];
-    void* p130;                                     // 0x130
+    void* hSkillCalcIdx;                                     // 0x130
     blz::vector<D2Table0138Row> tbl0138;            // 0x138
     blz::vector<D2Table0138Row> tbl0150;            // 0x150
     unsigned char n168;                             // 0x168
     char _unk0x169[0x17];
-    void* p180;                                     // 0x180
+    void* hMissCalcIdx;                                     // 0x180
     blz::vector<D2Table0138Row> tbl0188;            // 0x188
     unsigned char n1A0;                             // 0x1A0
     char _unk0x1A1[0x17];
-    void* p1B8;                                     // 0x1B8
+    void* hSkillNameIdx;                                     // 0x1B8
     unsigned char n1C0;                             // 0x1C0
     char _unk0x1C1[0x17];
     void* p1D8;                                     // 0x1D8
@@ -482,11 +482,11 @@ struct D2DataTablesStrc
     blz::vector<D2Table1158Row> tbl1158;            // 0x1158
     void* p1170;                                    // 0x1170
     blz::vector<D2Table1178Row> tbl1178;            // 0x1178
-    blz::vector<D2Table1190Row> tbl1190;            // 0x1190
+    blz::vector<D2Table1190Row> skillDescTbl;            // 0x1190
     void* p11A8;                                    // 0x11A8
     blz::vector<D2SkillsTxtRow> skillDataTbl;       // 0x11B0
     void* pSkillLink;                               // 0x11C8
-    blz::vector<D2Table1030Row> tbl11D0;            // 0x11D0
+    blz::vector<D2Table1030Row> numSkillsByClass;            // 0x11D0
     int n11E8;                                      // 0x11E8
     blz::vector<D2Table11F0Row> tbl11F0;            // 0x11F0
     blz::vector<D2Table11F0Row> passiveSkills;      // 0x1208
@@ -494,7 +494,7 @@ struct D2DataTablesStrc
     blz::vector<D2OverlayTxtRow> overlayStats;      // 0x1228
     blz::vector<D2CharStatsTxtRow> plrDataTbl;      // 0x1240
     blz::vector<D2ItemStatCostTxtRow> statsTbl;     // 0x1258
-    void* p1270;                                    // 0x1270
+    void* hStatsIdx;                                    // 0x1270
     blz::vector<D2Table0468Row> tbl1278;            // 0x1278
     blz::vector<D2Table1290Row> monEquipTbl;        // 0x1290
     blz::vector<D2Table12A8Row> tbl12A8;            // 0x12A8
@@ -546,7 +546,7 @@ struct D2DataTablesStrc
     void* p15C0;                                    // 0x15C0
     void* p15C8;                                    // 0x15C8
     blz::vector<D2Table15D0Row> tbl15D0;            // 0x15D0
-    blz::vector<D2Table15E8Row> tbl15E8;            // 0x15E8
+    blz::vector<D2Table15E8Row> itemMods;            // 0x15E8
     char _unk0x1600[0x18];
     blz::vector<D2Table1618Row> tbl1618;            // 0x1618
     char _unk0x1630[0x10];
@@ -559,9 +559,9 @@ struct D2DataTablesStrc
     char _unk0x16D0[0x190];
     blz::vector<D2Table1860Row> runeWords;          // 0x1860
     blz::vector<D2Table1878Row> tbl1878;            // 0x1878
-    blz::vector<D2Table1890Row> tbl1890;            // 0x1890
+    blz::vector<D2Table1890Row> warpDefs;            // 0x1890
     blz::vector<D2Table18A8Row> tbl18A8;            // 0x18A8
-    blz::vector<D2Table18C0Row> tbl18C0;            // 0x18C0
+    blz::vector<D2Table18C0Row> mazeDefs;            // 0x18C0
     blz::vector<D2Table18D8Row> tbl18D8;            // 0x18D8
     blz::vector<D2Table18F0Row> tbl18F0;            // 0x18F0
     blz::vector<D2Table1908Row> tbl1908;            // 0x1908

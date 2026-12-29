@@ -662,13 +662,13 @@ int DEBUG_GetMonsterCount()
 }
 
 // 0x0000000140BC4F70
-void* sub_0000000140BC4F70(unsigned char nArg1, int nArg2, int nArg3)
+void* sub_0000000140BC4F70(unsigned char bAct, int nArg2, int nArg3)
 {
     D2GameStrc* pLocal1 = (D2GameStrc*)sub_0000000140B9AAF0();
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
-    BC_ASSERT_TEXT(nArg1 < (int)(long long)DataTablesGetNumActs(pLocal1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(pLocal1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
     void* pLocal2 = &pLocal1->tActs;
-    void* pLocal3 = sub_000000014090BC00((Object_14090BC00*)((Object_140BC4F70_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nArg1))->p00, nArg2, nArg3);
+    void* pLocal3 = sub_000000014090BC00((Object_14090BC00*)((Object_140BC4F70_1*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)bAct))->p00, nArg2, nArg3);
     return pLocal3;
 }
 

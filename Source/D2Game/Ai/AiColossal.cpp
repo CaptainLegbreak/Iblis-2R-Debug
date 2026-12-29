@@ -396,7 +396,7 @@ struct Object_140E9C7E0_1
 struct Object_140E9C8A0
 {
     void* p00;                          // 0x00
-    void* p08;                          // 0x08
+    void* m_buckets;                          // 0x08
 };
 struct Object_140E9C930
 {
@@ -1463,8 +1463,8 @@ void* sub_0000000140E9C7E0(void* pArg1, void* pArg2, void* pArg3)
 void* sub_0000000140E9C8A0(Object_140E9C8A0* pArg1, void* pArg2)
 {
 #line 1120 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\internal\\chained_hash_table.h"
-    BC_ASSERT_TEXT(pArg1->p08, "m_buckets");
-    return (void**)pArg1->p08 + (((long long)pArg2 & (long long)((char*)pArg1->p00 - 1)));
+    BC_ASSERT_TEXT(pArg1->m_buckets, "m_buckets");
+    return (void**)pArg1->m_buckets + (((long long)pArg2 & (long long)((char*)pArg1->p00 - 1)));
 }
 
 // 0x0000000140E9C930

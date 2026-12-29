@@ -73,15 +73,15 @@ int sub_0000000143FBE470(int nArg1)
     Object_143FBE470 tLocal6;
     tLocal6 = tLocal5;
     Object_14039B4A0* pLocal7 = (Object_14039B4A0*)(&tLocal6);
-    int nLocal8 = sub_0000000143FBF450(pLocal7->n00);
+    int difficultyLevel = sub_0000000143FBF450(pLocal7->n00);
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    BC_ASSERT_TEXT(nLocal8 < 3, "difficultyLevel < (3)");
+    BC_ASSERT_TEXT(difficultyLevel < 3, "difficultyLevel < (3)");
     unsigned char nLocal9 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal10 = (short)sub_0000000140488EC0(nLocal1);
     D2MonStatsTxt* ptStats = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal9, nLocal10));
 #line 206 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
     BC_ASSERT(ptStats);
-    int nLocal12 = (short)((unsigned short*)ptStats->Level)[nLocal8];
+    int nLocal12 = (short)((unsigned short*)ptStats->Level)[difficultyLevel];
     void* pLocal13 = UnitGetRoom((UNIT*)pLocal2);
     if (pLocal13)
     {
@@ -95,7 +95,7 @@ int sub_0000000143FBE470(int nArg1)
         sub_0000000140446210(&tLocal15);
     }
     Object_1404078F0_5 tLocal16 = {};
-    DATATBLS_CalculateMonsterStatsByLevel(nLocal9, nLocal10, sub_000000014036B170(), nLocal8, nLocal12, 2, (Object_140A8D820_1*)(&tLocal16), 0);
+    DATATBLS_CalculateMonsterStatsByLevel(nLocal9, nLocal10, sub_000000014036B170(), difficultyLevel, nLocal12, 2, (Object_140A8D820_1*)(&tLocal16), 0);
     int nLocal17 = tLocal16.n08;
     if (ptStats->Align != 1 && (*(E8*)&pLocal7->n01) == (E8)1 && pLocal7->n00)
     {
@@ -138,9 +138,9 @@ int sub_0000000143FBE830()
     Object_143FBE830 tLocal7;
     tLocal7 = tLocal6;
     Object_14039B4A0* pLocal8 = (Object_14039B4A0*)(&tLocal7);
-    int nLocal9 = sub_0000000143FBF450(pLocal8->n00);
+    int nDifficultyLevel = sub_0000000143FBF450(pLocal8->n00);
 #line 288 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\char.cpp"
-    BC_ASSERT_TEXT(nLocal9 < 3, "nDifficultyLevel < (3)");
+    BC_ASSERT_TEXT(nDifficultyLevel < 3, "nDifficultyLevel < (3)");
     unsigned char nLocal10 = UnitGetGameVersion((UNIT const*)pLocal2);
     short nLocal11 = (short)sub_0000000140488EF0(nLocal1);
     D2MonStatsTxt* pLocal12 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal10, nLocal11));
@@ -148,7 +148,7 @@ int sub_0000000143FBE830()
     {
         return 0;
     }
-    int nLocal13 = (short)((unsigned short*)pLocal12->Level)[nLocal9];
+    int nLocal13 = (short)((unsigned short*)pLocal12->Level)[nDifficultyLevel];
     void* pLocal14 = UnitGetRoom((UNIT*)pLocal2);
     if (pLocal14)
     {
@@ -162,20 +162,20 @@ int sub_0000000143FBE830()
         ((Value*)(&tLocal16))->Value::~Value();
     }
     Object_1404078F0_5 tLocal17 = {};
-    DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nLocal9, nLocal13, 8, (Object_140A8D820_1*)(&tLocal17), 0);
+    DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nDifficultyLevel, nLocal13, 8, (Object_140A8D820_1*)(&tLocal17), 0);
     int nLocal18 = tLocal17.n0C;
     if (!nLocal18)
     {
         Object_1404078F0_5 tLocal19 = {};
         *(Object_1404078F0_5*)(&tLocal17) = tLocal19;
-        DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nLocal9, nLocal13, 16, (Object_140A8D820_1*)(&tLocal17), 0);
+        DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nDifficultyLevel, nLocal13, 16, (Object_140A8D820_1*)(&tLocal17), 0);
         nLocal18 = tLocal17.n0C;
     }
     if (!nLocal18)
     {
         Object_1404078F0_5 tLocal20 = {};
         *(Object_1404078F0_5*)(&tLocal17) = tLocal20;
-        DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nLocal9, nLocal13, 32, (Object_140A8D820_1*)(&tLocal17), 0);
+        DATATBLS_CalculateMonsterStatsByLevel(nLocal10, nLocal11, sub_000000014036B170(), nDifficultyLevel, nLocal13, 32, (Object_140A8D820_1*)(&tLocal17), 0);
         nLocal18 = tLocal17.n0C;
     }
     if (pLocal12->Align != 1 && (*(E8*)&pLocal8->n01) == (E8)1 && pLocal8->n00)
@@ -300,11 +300,11 @@ static int sub_0000000143FBF0A0(UNIT* pArg1, int nArg2)
 }
 
 // 0x0000000143FBF450
-int sub_0000000143FBF450(unsigned char nArg1)
+int sub_0000000143FBF450(unsigned char val)
 {
-    int nLocal1 = nArg1;
+    int nLocal1 = val;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    BC_ASSERT_TEXT((unsigned char)nLocal1 == nArg1 && ((int(*)(int*))sub_0000000140340C30)(&nLocal1) == ((int(*)(void*))sub_00000001403EBCF0)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((unsigned char)nLocal1 == val && ((int(*)(int*))sub_0000000140340C30)(&nLocal1) == ((int(*)(void*))sub_00000001403EBCF0)(&val), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

@@ -2033,7 +2033,7 @@ static void MONSTER_HandleSkillEvent(UNIT* pArg1)
     }
     tLocal2.p08 = pArg1;
     tLocal2.p10 = pArg1;
-    tLocal2.n20 = nLocal1;
+    tLocal2.eClass = nLocal1;
     tLocal2.n40 = 1;
     UNIT* pLocal3 = UnitGetEnemy(pArg1);
     if (!pLocal3)
@@ -2416,10 +2416,10 @@ static void MONSTER_CreateDeathMissiles(UNIT* pArg1)
         tLocal4.p10 = pArg1;
         tLocal4.n40 = 1;
         tLocal4.n68 = -1;
-        tLocal4.n20 = nLocal3;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
-        tLocal4.n20 = 275;
-        sub_000000014061AB90((Object_14061AB90*)(&tLocal4), 0);
+        tLocal4.eClass = nLocal3;
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
+        tLocal4.eClass = 275;
+        sub_000000014061AB90((D2MissileParamStrc*)(&tLocal4), 0);
         return;
     }
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -2433,10 +2433,10 @@ static void MONSTER_CreateDeathMissiles(UNIT* pArg1)
     tLocal8.p10 = pArg1;
     tLocal8.n40 = 1;
     tLocal8.n68 = -1;
-    tLocal8.n20 = nLocal7;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
-    tLocal8.n20 = 426;
-    sub_000000014061AB90((Object_14061AB90*)(&tLocal8), 0);
+    tLocal8.eClass = nLocal7;
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal8), 0);
+    tLocal8.eClass = 426;
+    sub_000000014061AB90((D2MissileParamStrc*)(&tLocal8), 0);
 }
 
 // 0x0000000140616020

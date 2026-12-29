@@ -533,17 +533,17 @@ static void* sub_000000014039A590(Object_14039A590* pArg1)
     void* pLocal5 = sub_00000001403A8A50(pLocal1->n08, 0);
     Object_14039A590_3 szName;
     sub_0000000140ADADD0(&szName, pLocal2, pLocal3, pLocal4, pLocal5, 0);
-    unsigned long long nLocal7 = strlen((const char*)(&szName));
+    unsigned long long len = strlen((const char*)(&szName));
 #line 477 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_NAMED(nLocal7 < 256, "len < 256", "\"Monster name exceeds maximum of 256 characters\"\0szName\0", "Monster name exceeds maximum of 256 characters", (const char (&)[1024])szName);
+    BC_ASSERT_NAMED(len < 256, "len < 256", "\"Monster name exceeds maximum of 256 characters\"\0szName\0", "Monster name exceeds maximum of 256 characters", (const char (&)[1024])szName);
     if (pLocal1->p10)
     {
         void* pLocal8 = FOG_GetAllocator();
         ((Interface_14039A590*)pLocal8)->vf4(Temp{ pLocal1->p10 });
     }
     void* pLocal9 = FOG_GetAllocator();
-    pLocal1->p10 = ((Interface_14039A590_1*)pLocal9)->vf1((void*)(nLocal7 + 1), 16);
-    ((void*(*)(void*, unsigned long long, void*))bcStrCopy)(pLocal1->p10, nLocal7 + 1, &szName);
+    pLocal1->p10 = ((Interface_14039A590_1*)pLocal9)->vf1((void*)(len + 1), 16);
+    ((void*(*)(void*, unsigned long long, void*))bcStrCopy)(pLocal1->p10, len + 1, &szName);
     return pLocal1->p10;
 }
 
@@ -599,7 +599,7 @@ void* sub_000000014039A910(int nArg1, int nArg2)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = 0;
-    void* pLocal3 = 0;
+    void* hFindRoom = 0;
     if (!nArg1 && !nArg2)
     {
         return 0;
@@ -607,21 +607,21 @@ void* sub_000000014039A910(int nArg1, int nArg2)
     if (pLocal1)
     {
         pLocal2 = UnitGetRoom((UNIT*)pLocal1);
-        pLocal3 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal2, nArg1, nArg2);
+        hFindRoom = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal2, nArg1, nArg2);
     }
-    if (!pLocal3)
+    if (!hFindRoom)
     {
-        pLocal3 = sub_000000014090BC00((Object_14090BC00*)gpGlobal_007A0634, nArg1, nArg2);
+        hFindRoom = sub_000000014090BC00((Object_14090BC00*)gpGlobal_007A0634, nArg1, nArg2);
     }
-    if (!pLocal3)
+    if (!hFindRoom)
     {
         Object_14039A910 szTemp;
         SStrPrintf((char*)(&szTemp), 512, "Unable to find room for unit...  hControlUnit:%p  hUnitRoom:%p  ghAct:%p  nX:%d  nY:%d", pLocal1, pLocal2, gpGlobal_007A0634, nArg1, nArg2);
 #line 380 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-        BC_VERIFY_NAMED(pLocal3, "hFindRoom", "szTemp\0", (const char (&)[512])szTemp);
-        pLocal3 || (_wassert(L"hFindRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 381), 0);
+        BC_VERIFY_NAMED(hFindRoom, "hFindRoom", "szTemp\0", (const char (&)[512])szTemp);
+        hFindRoom || (_wassert(L"hFindRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 381), 0);
     }
-    return pLocal3;
+    return hFindRoom;
 }
 
 // 0x000000014039AA90
@@ -1279,10 +1279,10 @@ int sub_000000014039CB00(void* pArg1, void* pArg2)
     D2SkillsTxt* pLocal4 = pLocal3 ? (D2SkillsTxt*)SKILLS_GetSkillsTxtRecordFromSkill(pLocal3) : 0;
     if (pLocal4 && pLocal4->flags[0] & ((int*)gdwBitMasks)[4])
     {
-        int nLocal5 = sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xAFA);
+        int currentSkillType = sub_00000001409D54B0(pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xAFA);
 #line 2811 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-        BC_ASSERT_TEXT((nLocal5 == 13 || nLocal5 == 18), "currentSkillType == SKILL_DODGE || currentSkillType == SKILL_AVOID");
-        if (sub_00000001403A9410(nLocal2, nLocal5) == 2)
+        BC_ASSERT_TEXT((currentSkillType == 13 || currentSkillType == 18), "currentSkillType == SKILL_DODGE || currentSkillType == SKILL_AVOID");
+        if (sub_00000001403A9410(nLocal2, currentSkillType) == 2)
         {
             return 1;
         }
@@ -1890,19 +1890,19 @@ void* UnitGetCenterRoom()
 }
 
 // 0x000000014039E770
-void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
+void sub_000000014039E770(void* pArg1, int nX, int nY, int nArg4)
 {
     int nLocal1 = sub_000000014039CF70((UNIT*)pArg1);
     if (nLocal1 != -1)
     {
         SELECT_ClearSelection(nLocal1);
     }
-    void* pLocal2 = sub_000000014039A910(nArg2, nArg3);
+    void* hDest = sub_000000014039A910(nX, nY);
     void* pLocal3 = UnitGetPath((UNIT*)pArg1);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     pLocal3 || (_wassert(L"hPath", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 425), 0);
 #line 427 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
-    BC_ASSERT_TEXT((!nArg2 || !nArg3 || pLocal2), "!nX || !nY || hDest", "Tried to warp to a room we didn't know about");
+    BC_ASSERT_TEXT((!nX || !nY || hDest), "!nX || !nY || hDest", "Tried to warp to a room we didn't know about");
     if (UnitIsDead((UNIT*)pArg1))
     {
         return;
@@ -1915,25 +1915,25 @@ void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
             !UnitGetType((UNIT*)pArg1) || (_wassert(L"UnitGetType(hUnit) == UNIT_PLAYER", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 441), 0);
             sub_000000014065C790();
         }
-        if (pLocal2)
+        if (hDest)
         {
-            sub_000000014090D630(pLocal2, nArg2, nArg3, pLocal5 != pLocal2);
-            int nLocal6 = !sub_00000001409AF320(nLocal4, RoomGetLevelID((ROOM*)pLocal2));
+            sub_000000014090D630(hDest, nX, nY, pLocal5 != hDest);
+            int nLocal6 = !sub_00000001409AF320(nLocal4, RoomGetLevelID((ROOM*)hDest));
             sub_00000001416CC970(nLocal6);
             sub_00000001403F2EE0(sub_00000001403F2ED0());
-            D2LevelsTxt* pLocal7 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal4, RoomGetLevelID((ROOM*)pLocal2));
+            D2LevelsTxt* pLocal7 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal4, RoomGetLevelID((ROOM*)hDest));
             sub_0000000140404170(pLocal7->Pal);
         }
     }
-    int nLocal8 = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A655B0)((D2DynamicPathStrc*)pLocal3, pArg1, pLocal2, nArg2, nArg3);
+    int nLocal8 = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A655B0)((D2DynamicPathStrc*)pLocal3, pArg1, hDest, nX, nY);
     if (!nLocal8)
     {
         Object_14072F020 tLocal9;
-        tLocal9.n00 = nArg2;
-        tLocal9.n04 = nArg3;
+        tLocal9.n00 = nX;
+        tLocal9.n04 = nY;
         int nLocal10 = GetCachedSizeX((UNIT*)pArg1);
-        COLLISION_FindFreeSpotWithStep((ROOM*)pLocal2, (D2CoordStrc*)(&tLocal9), nLocal10, 0x1C09, 1);
-        nLocal8 = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A65620)((D2DynamicPathStrc*)pLocal3, pArg1, pLocal2, tLocal9.n00, tLocal9.n04);
+        COLLISION_FindFreeSpotWithStep((ROOM*)hDest, (D2CoordStrc*)(&tLocal9), nLocal10, 0x1C09, 1);
+        nLocal8 = ((int(*)(D2DynamicPathStrc*, void*, void*, unsigned int, int))sub_0000000140A65620)((D2DynamicPathStrc*)pLocal3, pArg1, hDest, tLocal9.n00, tLocal9.n04);
     }
     nLocal8 || (_wassert(L"fRet", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 474), 0);
     sub_0000000140412560();
@@ -1943,7 +1943,7 @@ void sub_000000014039E770(void* pArg1, int nArg2, int nArg3, int nArg4)
         if (nArg4)
         {
             void* pLocal11 = (void*)sub_000000014038F990((char*)sub_000000014107FCD0());
-            unsigned char nLocal12 = !pLocal2 ? (unsigned char)0 : (unsigned char)((bool(*)(void*, void*))sub_00000001410A3B40)(pLocal11, pLocal2);
+            unsigned char nLocal12 = !hDest ? (unsigned char)0 : (unsigned char)((bool(*)(void*, void*))sub_00000001410A3B40)(pLocal11, hDest);
             if (!nLocal12)
             {
                 UIDrawLoadScreen(1);
@@ -2822,7 +2822,7 @@ float sub_00000001403A1070(UNIT* pArg1)
 // 0x00000001403A10D0
 void sub_00000001403A10D0(UNIT* pArg1)
 {
-    pArg1->n18C = 1;
+    pArg1->bInitialized = 1;
     pArg1->n190 = pArg1->nSeqCurrentFrame;
     pArg1->n194 = pArg1->n50;
     pArg1->n198 = pArg1->n58;
@@ -2839,7 +2839,7 @@ void sub_00000001403A10D0(UNIT* pArg1)
 // 0x00000001403A11C0
 void sub_00000001403A11C0(UNIT* pArg1)
 {
-    if (!pArg1->n18C)
+    if (!pArg1->bInitialized)
         return;
     pArg1->nSeqCurrentFrame = pArg1->n190;
     pArg1->n50 = pArg1->n194;
@@ -2859,7 +2859,7 @@ void sub_00000001403A11C0(UNIT* pArg1)
 // 0x00000001403A12F0
 void sub_00000001403A12F0(UNIT* pArg1)
 {
-    if (pArg1->n18C == 0)
+    if (pArg1->bInitialized == 0)
         return;
     sub_00000001409EDA10(pArg1);
 }
@@ -3685,15 +3685,15 @@ void* sub_00000001403A8A50(unsigned short nArg1, void* pArg2)
 }
 
 // 0x00000001403A9060
-void* sub_00000001403A9060(void* pArg1)
+void* sub_00000001403A9060(void* hUnit)
 {
 #line 492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(pArg1 && UnitGetType((UNIT*)pArg1) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
-    if (!pArg1 || UnitGetType((UNIT*)pArg1) != 1)
+    BC_ASSERT_TEXT(hUnit && UnitGetType((UNIT*)hUnit) == 1, "hUnit && UnitGetType(hUnit) == UNIT_MONSTER");
+    if (!hUnit || UnitGetType((UNIT*)hUnit) != 1)
     {
         return 0;
     }
-    Object_14039A590* pLocal1 = (Object_14039A590*)pArg1;
+    Object_14039A590* pLocal1 = (Object_14039A590*)hUnit;
     Object_1403A9060_1* monsterInfo = (Object_1403A9060_1*)pLocal1->p10;
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(monsterInfo);
@@ -3704,7 +3704,7 @@ void* sub_00000001403A9060(void* pArg1)
     Object_1403A9060_2* pLocal3 = (Object_1403A9060_2*)(&monsterInfo->n30);
     if (pLocal3->n04 != 0xFFFF)
     {
-        return sub_000000014039A590((Object_14039A590*)pArg1);
+        return sub_000000014039A590((Object_14039A590*)hUnit);
     }
     else
     {

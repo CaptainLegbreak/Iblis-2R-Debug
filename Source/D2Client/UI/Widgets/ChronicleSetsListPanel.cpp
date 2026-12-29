@@ -55,10 +55,10 @@ void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, in
     unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     D2SetItemsTxt* pLocal2 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, nArg3));
     int nLocal3 = pLocal2->set;
-    void* pLocal4 = &pThis->n200;
+    void* pLocal4 = &pThis->m_viewModel;
     sub_0000000143F9B600((Object_143EECFC0*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));
     ((Interface_143EEFA20*)pThis->m_itemListWidget)->vf24();
-    void* pLocal5 = sub_0000000143F9B9D0(&pThis->n200);
+    void* pLocal5 = sub_0000000143F9B9D0(&pThis->m_viewModel);
     int nLocal6 = 0;
     for (; (void*)(long long)nLocal6 < sub_0000000143EEF8E0(pLocal5); ++nLocal6)
     {

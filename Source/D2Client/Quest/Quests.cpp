@@ -15,7 +15,7 @@ struct Object_140736320
     unsigned char n01;                      // 0x01
 };
 
-extern int g_0000000149E8D928;   // 0x0000000149E8D928
+extern int sgbInit;   // 0x0000000149E8D928
 extern char g_0000000149E8D930[];   // 0x0000000149E8D930
 
 
@@ -23,15 +23,15 @@ extern char g_0000000149E8D930[];   // 0x0000000149E8D930
 int sub_0000000140736280(int nArg1)
 {
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Quest\\Quests.cpp"
-    BC_ASSERT_TEXT(g_0000000149E8D928, "sgbInit");
-    int nLocal1 = nArg1;
-    if (nLocal1 >= 37)
+    BC_ASSERT(sgbInit);
+    int idx = nArg1;
+    if (idx >= 37)
     {
 #line 97 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Quest\\Quests.cpp"
-        BC_ASSERT_TEXT(nLocal1 < 37, "idx < QUEST_NUMCLASS");
+        BC_ASSERT_TEXT(idx < 37, "idx < QUEST_NUMCLASS");
         return 0;
     }
-    return ((unsigned char*)g_0000000149E8D930)[nLocal1];
+    return ((unsigned char*)g_0000000149E8D930)[idx];
 }
 
 // 0x0000000140736320

@@ -165,7 +165,7 @@ struct Object_140341B30_1
 };
 struct Object_140341B30
 {
-    unsigned short n00;                 // 0x00
+    unsigned short m_type;                 // 0x00
     char _unk0x02[0x6];
     unsigned int n08;                   // 0x08
     char _unk0x0C[0x4];
@@ -210,7 +210,7 @@ struct Object_1403424B0_1
 };
 struct Object_1403424B0
 {
-    unsigned short n00;                 // 0x00
+    unsigned short m_type;                 // 0x00
     char _unk0x02[0xE];
     Object_1403424B0_1 a10[1];
 };
@@ -558,7 +558,7 @@ int sub_0000000140341AF0(void* pArg1)
 void sub_0000000140341B30(Object_140341B30* pArg1, void* pArg2, int nArg3)
 {
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
-    BC_ASSERT_TEXT(pArg1->n00 >= 20, "m_type >= XDM_LARGE_MESSAGE_START");
+    BC_ASSERT_TEXT(pArg1->m_type >= 20, "m_type >= XDM_LARGE_MESSAGE_START");
 #line 334 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
     BC_ASSERT_TEXT(pArg1->n08 + 1 <= 47, "m_largeDataInfo.dwLargeDataCount + 1 <= MAX_LARGE_DATA");
     void* pLocal1 = &pArg1->a10[pArg1->n08];
@@ -701,7 +701,7 @@ int sub_0000000140342400(Object_140342400* pArg1)
 void* sub_00000001403424B0(Object_1403424B0* pArg1, unsigned int nArg2)
 {
 #line 626 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
-    BC_ASSERT_TEXT(pArg1->n00 >= 20, "m_type >= XDM_LARGE_MESSAGE_START");
+    BC_ASSERT_TEXT(pArg1->m_type >= 20, "m_type >= XDM_LARGE_MESSAGE_START");
     return &pArg1->a10[nArg2];
 }
 
@@ -1347,7 +1347,7 @@ int sub_0000000140346EA0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140346EC0
-void sub_0000000140346EC0(Object_140346480* pArg1, unsigned long long nArg2)
+void sub_0000000140346EC0(Object_140346480* pArg1, unsigned long long itemsPerBlock)
 {
     void* pLocal1;
     ((ReadGuard_140782640*)(&pLocal1))->ReadGuard_140782640::ReadGuard_140782640((ReadWriteLock_140782640*)(&pArg1->n30));
@@ -1357,9 +1357,9 @@ void sub_0000000140346EC0(Object_140346480* pArg1, unsigned long long nArg2)
         return;
     }
 #line 122 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc_concurrent\\e4a2912\\include\\bc\\concurrent_freelist.h"
-    BC_ASSERT_TEXT(nArg2 > 0, "itemsPerBlock > 0");
+    BC_ASSERT(itemsPerBlock > 0);
     unsigned long long nLocal2 = (unsigned long long)sub_0000000140343850((*(void **)&pArg1->n60), (void*)pArg1->n68);
-    void* pLocal3 = (void*)(nLocal2 * nArg2 + 8);
+    void* pLocal3 = (void*)(nLocal2 * itemsPerBlock + 8);
     Object_140346EC0_1* pLocal4 = (Object_140346EC0_1*)((void*(*)(void*, void*, void*))sub_0000000140346450)(pArg1, (char*)pLocal3 + pArg1->n68, (void*)16);
     if (pLocal4)
     {
@@ -1372,7 +1372,7 @@ void sub_0000000140346EC0(Object_140346480* pArg1, unsigned long long nArg2)
         pLocal4 = pLocal4 + 1;
         pLocal4 = (Object_140346EC0_1*)sub_0000000140343810((unsigned char*)pLocal4, pArg1->n68);
         unsigned long long nLocal6 = 0;
-        for (; nLocal6 < nArg2; ++nLocal6)
+        for (; nLocal6 < itemsPerBlock; ++nLocal6)
         {
             void* pLocal7 = &pArg1->n10;
             sub_0000000140346D90((Object_140346B10_2*)pLocal7, (void**)pLocal4);

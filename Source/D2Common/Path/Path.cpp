@@ -872,7 +872,7 @@ struct Object_1409E98A0
     char _unk0x00[0x48];
     int n48;                                // 0x48
     char _unk0x4C[0x34];
-    float f80;                              // 0x80
+    float rDir;                              // 0x80
     float f84;                              // 0x84
     float f88;                              // 0x88
 };
@@ -2629,19 +2629,19 @@ void sub_00000001409E9840(void* pArg1, unsigned char nArg2)
 void sub_00000001409E98A0(Object_1409E98A0* pArg1, float fArg2)
 {
     Object_1409E98A0* pLocal1 = pArg1;
-    if (pLocal1->f80 == pLocal1->f84)
+    if (pLocal1->rDir == pLocal1->f84)
         return;
     if (pLocal1->n48 & 0x40)
         return;
     float fLocal2 = pLocal1->f88 * fArg2;
-    float fLocal3 = pLocal1->f84 - pLocal1->f80;
+    float fLocal3 = pLocal1->f84 - pLocal1->rDir;
     float fLocal4 = bcAbs(fLocal2);
     if (fLocal4 > bcAbs(fLocal3))
-        pLocal1->f80 = pLocal1->f84;
+        pLocal1->rDir = pLocal1->f84;
     else
-        pLocal1->f80 = sub_00000001409F3640(pLocal1->f80 + fLocal2, 0.0f, 64.0f);
+        pLocal1->rDir = sub_00000001409F3640(pLocal1->rDir + fLocal2, 0.0f, 64.0f);
 #line 1861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"
-    BC_ASSERT_TEXT((unsigned char)(int)pLocal1->f80 >= 0 && (unsigned char)(int)pLocal1->f80 < 64, "static_cast<BYTE>(ptPath->rDir) >= 0 && static_cast<BYTE>(ptPath->rDir) < PATH_NUM_DIRECTIONS");
+    BC_ASSERT_TEXT((unsigned char)(int)pLocal1->rDir >= 0 && (unsigned char)(int)pLocal1->rDir < 64, "static_cast<BYTE>(ptPath->rDir) >= 0 && static_cast<BYTE>(ptPath->rDir) < PATH_NUM_DIRECTIONS");
 }
 
 // 0x00000001409E9A00
@@ -4282,11 +4282,11 @@ float sub_00000001409F1D60(float fArg1, float fArg2, float fArg3, float fArg4, f
 }
 
 // 0x00000001409F1FB0
-int sub_00000001409F1FB0(unsigned short nArg1)
+int sub_00000001409F1FB0(unsigned short val)
 {
-    int nLocal1 = nArg1;
+    int nLocal1 = val;
 #line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\Fog\\include\\Fog\\NarrowCast.h"
-    BC_ASSERT_TEXT((unsigned short)nLocal1 == nArg1 && sub_00000001409F20D0(&nLocal1) == ((int(*)(void*))sub_00000001403A6760)(&nArg1), "t_sourceType(result) == val && signof(result) == signof(val)");
+    BC_ASSERT_TEXT((unsigned short)nLocal1 == val && sub_00000001409F20D0(&nLocal1) == ((int(*)(void*))sub_00000001403A6760)(&val), "t_sourceType(result) == val && signof(result) == signof(val)");
     return nLocal1;
 }
 

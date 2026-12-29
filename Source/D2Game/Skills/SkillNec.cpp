@@ -1079,7 +1079,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (!pLocal6 || DungeonTestRoomTown((Room*)pLocal6))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
-    D2SkillsTxt* pLocal7 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (nArg3 == 0)
         return 0;
     int nLocal8;
@@ -1088,9 +1088,9 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     BC_ASSERT(nMonster >= 0);
     if (nMonster < 0)
         return 0;
-    char cLocal9 = pLocal7->bPetType;
+    char cLocal9 = ptSkill->bPetType;
 #line 2257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    BC_ASSERT_TEXT(pLocal7->bPetType >= -1 && pLocal7->bPetType < DataTablesGetNumPetTypes(pArg1->gameVersion), "ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(pArg1->gameVersion), "ptSkill->bPetType >= -1 && ptSkill->bPetType < DataTablesGetNumPetTypes(ptGame->gameVersion)");
     if ((unsigned char)cLocal9 < 0 || (unsigned char)cLocal9 >= DataTablesGetNumPetTypes(pArg1->gameVersion))
         cLocal9 = 0;
     D2SummonStrc tLocal10;
@@ -1103,7 +1103,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal10.nX = nLocal2;
     tLocal10.nY = nLocal1;
     tLocal10.nPetType = (unsigned char)cLocal9;
-    tLocal10.nPetMax = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal7->petmax), nArg3, nArg4);
+    tLocal10.nPetMax = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(ptSkill->petmax), nArg3, nArg4);
     UNIT* pLocal11 = D2GAME_SummonPet(pArg1, &tLocal10);
     if (!pLocal11)
         return 0;
@@ -1117,12 +1117,12 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     nLocal1 = UnitGetGameY(pLocal11);
     if (!pLocal6 || DungeonTestRoomTown((Room*)pLocal6))
         return 0;
-    int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal7->calc)[1]), nArg3, nArg4) / 2;
+    int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&ptSkill->calc)[1]), nArg3, nArg4) / 2;
     if (nLocal14 <= 1)
         return 1;
 #line 2302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
-    BC_ASSERT_TEXT(((short*)&pLocal7->wSrvMissileEx)[0] >= 0 && ((short*)&pLocal7->wSrvMissileEx)[0] < DataTablesGetNumMissileStats(pArg1->gameVersion), "ptSkill->wSrvMissileEx[0] >= 0 && ptSkill->wSrvMissileEx[0] < DataTablesGetNumMissileStats(ptGame->gameVersion)");
-    if (((short*)&pLocal7->wSrvMissileEx)[0] < 0 || ((short*)&pLocal7->wSrvMissileEx)[0] >= DataTablesGetNumMissileStats(pArg1->gameVersion))
+    BC_ASSERT_TEXT(((short*)&ptSkill->wSrvMissileEx)[0] >= 0 && ((short*)&ptSkill->wSrvMissileEx)[0] < DataTablesGetNumMissileStats(pArg1->gameVersion), "ptSkill->wSrvMissileEx[0] >= 0 && ptSkill->wSrvMissileEx[0] < DataTablesGetNumMissileStats(ptGame->gameVersion)");
+    if (((short*)&ptSkill->wSrvMissileEx)[0] < 0 || ((short*)&ptSkill->wSrvMissileEx)[0] >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return 1;
     D2MissileStrc tLocal15;
     memset(&tLocal15, 0, sizeof(D2MissileStrc));
@@ -1132,7 +1132,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     tLocal15.n28 = nLocal1;
     tLocal15.n3C = nArg3;
     tLocal15.n40 = nArg4;
-    tLocal15.n20 = ((short*)&pLocal7->wSrvMissileEx)[0];
+    tLocal15.eClass = ((short*)&ptSkill->wSrvMissileEx)[0];
     int nLocal16 = UnitGetGameX(pArg2) - nLocal2;
     int nLocal17 = UnitGetGameY(pArg2) - nLocal1;
     if (nLocal16 == 0 && nLocal17 == 0)

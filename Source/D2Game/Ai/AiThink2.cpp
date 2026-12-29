@@ -3436,12 +3436,12 @@ void sub_0000000140EBC170(void* pArg1, void* pArg2, Object_140EBC170* pArg3)
     void* pLocal4 = UNITS_GetSeed((UNIT*)pArg2);
     Object_140EBC170_2* pLocal5 = (Object_140EBC170_2*)pArg3->p28;
     unsigned char nLocal6 = pArg3->n38;
-    D2AiCmdStrc* pLocal7 = (D2AiCmdStrc*)sub_0000000140CC5540((UNIT*)pArg2);
-    if (pLocal7)
+    D2AiCmdStrc* ptCmd = (D2AiCmdStrc*)sub_0000000140CC5540((UNIT*)pArg2);
+    if (ptCmd)
     {
 #line 1071 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
-        BC_ASSERT_TEXT(pLocal7->eCmd == 1, "ptCmd->eCmd == CMD_ATTACK");
-        void* pLocal8 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, pLocal7->nX, pLocal7->nY);
+        BC_ASSERT_TEXT(ptCmd->eCmd == 1, "ptCmd->eCmd == CMD_ATTACK");
+        void* pLocal8 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, ptCmd->nX, ptCmd->nY);
         if (pLocal8)
         {
             sub_0000000140CC9740((D2GameStrc*)pArg1, (UNIT*)pArg2, 5, (UNIT*)pLocal3);

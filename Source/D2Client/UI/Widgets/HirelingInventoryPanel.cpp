@@ -1346,12 +1346,12 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
 // 0x0000000143F87090
 bool sub_0000000143F87090(HirelingInventoryPanel* pThis, unsigned char nArg2, int skill)
 {
-    Object_1407054E0* pLocal1 = (Object_1407054E0*)sub_000000014038E6C0(nArg2, skill);
+    D2SkillDescTxt* skillDesc = (D2SkillDescTxt*)sub_000000014038E6C0(nArg2, skill);
 #line 890 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
-    BC_ASSERT_TEXT(pLocal1, "skillDesc", "Skill has no associated description!", skill);
+    BC_ASSERT(skillDesc, "Skill has no associated description!", skill);
     bool bLocal2 = false;
-    if (pLocal1)
-        bLocal2 = pLocal1->n07 >= 0;
+    if (skillDesc)
+        bLocal2 = skillDesc->hireableiconcel >= 0;
     return bLocal2;
 }
 

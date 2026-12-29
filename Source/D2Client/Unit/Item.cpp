@@ -75,7 +75,7 @@ struct Object_14064AAF0_2
     unsigned short n06;                     // 0x06
     unsigned char n08;                      // 0x08
     int n0C;                                // 0x0C
-    unsigned char n10;                      // 0x10
+    unsigned char bPage;                      // 0x10
     unsigned char n11;                      // 0x11
     char _unk0x12[0x6];
 };
@@ -524,11 +524,11 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
+    if (!BC_VERIFY_TEXT(!pArg1->bUnitTOU, "ptCmd->bUnitTOU == UNIT_PLAYER"))
     {
         return;
     }
-    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     if (!pLocal4)
     {
         return;
@@ -553,7 +553,7 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
         }
         else
         {
-            ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n06, tLocal3.n08, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n06, tLocal3.n08, 0, tLocal3.bPage);
             ItemSetFlags((UNIT*)pLocal5, -1, 0);
             ItemSetFlags((UNIT*)pLocal5, tLocal3.n0C, 1);
         }
@@ -562,13 +562,13 @@ void sub_000000014064AC50(Object_14064AC50* pArg1)
     {
         pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 1, 0);
     }
-    if (tLocal3.n10 == 255)
+    if (tLocal3.bPage == 255)
     {
-        DebugTrace(" Invalid page %d at line %d of file %s\n", tLocal3.n10, 0x4C2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
-        tLocal3.n10 != 255 || (_wassert(L"tInfo.bPage != INV_NO_PAGE", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4C5), 0);
+        DebugTrace(" Invalid page %d at line %d of file %s\n", tLocal3.bPage, 0x4C2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
+        tLocal3.bPage != 255 || (_wassert(L"tInfo.bPage != INV_NO_PAGE", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4C5), 0);
         return;
     }
-    ITEM_PlaceItemAt(tLocal3.n04, tLocal3.n06, tLocal3.n10, (UNIT*)pLocal4, (UNIT*)pLocal5);
+    ITEM_PlaceItemAt(tLocal3.n04, tLocal3.n06, tLocal3.bPage, (UNIT*)pLocal4, (UNIT*)pLocal5);
     if (sub_0000000140A4A520(pLocal5, pLocal4))
     {
         sub_0000000140651D90((UNIT*)pLocal4);
@@ -586,11 +586,11 @@ void sub_000000014064AFF0(Object_14064AC50* pArg1)
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
 #line 1247 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
+    if (!BC_VERIFY_TEXT(!pArg1->bUnitTOU, "ptCmd->bUnitTOU == UNIT_PLAYER"))
     {
         return;
     }
-    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4E5), 0);
     if (!pLocal4)
     {
@@ -606,7 +606,7 @@ void sub_000000014064AFF0(Object_14064AC50* pArg1)
     pLocal6 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4F5), 0);
     int nLocal7 = -1;
     void* pLocal8 = sub_0000000140A6B520(pLocal6, (UNIT*)pLocal5);
-    if (!pLocal8 && tLocal3.n10 == 1)
+    if (!pLocal8 && tLocal3.bPage == 1)
     {
         nLocal7 = sub_00000001406A50C0(UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x4FC));
         if (nLocal7 != -1)
@@ -620,7 +620,7 @@ void sub_000000014064AFF0(Object_14064AC50* pArg1)
     }
     if (!pLocal8)
     {
-        if (tLocal3.n10 == 2 && pLocal4 == UnitGetControl(UnitGetControlIndex()))
+        if (tLocal3.bPage == 2 && pLocal4 == UnitGetControl(UnitGetControlIndex()))
         {
             return;
         }
@@ -662,7 +662,7 @@ void sub_000000014064AFF0(Object_14064AC50* pArg1)
         }
         else
         {
-            ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n04, tLocal3.n08, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n04, tLocal3.n08, 0, tLocal3.bPage);
         }
         ItemSetInvPage((UNIT*)pLocal5, 255);
         Inventory_SetContainer((D2InventoryStrc*)pLocal6, (UNIT*)pLocal5);
@@ -685,7 +685,7 @@ void sub_000000014064AFF0(Object_14064AC50* pArg1)
         }
         if (pLocal4 == UnitGetControl(UnitGetControlIndex()))
         {
-            if (tLocal3.n10 == 1)
+            if (tLocal3.bPage == 1)
             {
                 SOUNDINST_PlaySound(1, 0, 0, 0, 0);
             }
@@ -755,7 +755,7 @@ void ITEM_HandleDropToGround(Object_14064AAF0* pArg1)
     }
     pLocal5 || (_wassert(L"hItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x40D), 0);
     ITEM_ClearUninterruptableState((UNIT*)pLocal5);
-    ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n06, 5, 1, tLocal3.n10);
+    ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n06, 5, 1, tLocal3.bPage);
 }
 
 // 0x000000014064B9D0
@@ -817,10 +817,10 @@ void ITEM_HandleEquipItem(Object_14064AC50* pArg1)
     {
         return;
     }
-    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     if (!pLocal5)
     {
-        DebugTrace("UnitItemInsertItemBodyEx() invalid unit type:%d  id:%u", pArg1->n08, pArg1->n09);
+        DebugTrace("UnitItemInsertItemBodyEx() invalid unit type:%d  id:%u", pArg1->bUnitTOU, pArg1->n09);
         return;
     }
     void* pLocal6 = UnitGetFromId(pArg1->n04, 4);
@@ -834,7 +834,7 @@ void ITEM_HandleEquipItem(Object_14064AC50* pArg1)
         }
         else
         {
-            ITEM_PlaceItem(pLocal6, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal6, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
         }
     }
     else
@@ -914,7 +914,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064AC50* pArg1)
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
-    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal5 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x63F), 0);
     if (!pLocal5)
     {
@@ -976,7 +976,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064AC50* pArg1)
                     g_0000000149E88918 = 0;
                 }
             }
-            ITEM_PlaceItem(pLocal8, 0, 0, 4, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal8, 0, 0, 4, 0, tLocal3.bPage);
             ItemSetBodyLoc((UNIT*)pLocal8, 0);
             Inventory_SetContainer((D2InventoryStrc*)pLocal7, (UNIT*)pLocal8);
             CURSOR_SetCursorItemState((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal7));
@@ -994,7 +994,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064AC50* pArg1)
         }
         else
         {
-            ITEM_PlaceItem(pLocal10, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal10, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
         }
     }
     else
@@ -1046,7 +1046,7 @@ void ITEM_HandleUnequipItem(Object_14064AC50* pArg1)
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
-    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal5 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x6BA), 0);
     if (!pLocal5)
     {
@@ -1097,7 +1097,7 @@ void ITEM_HandleUnequipItem(Object_14064AC50* pArg1)
             }
             else
             {
-                ITEM_PlaceItem(pLocal7, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+                ITEM_PlaceItem(pLocal7, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
             }
             ItemSetBodyLoc((UNIT*)pLocal7, 0);
             Inventory_SetContainer((D2InventoryStrc*)pLocal6, (UNIT*)pLocal7);
@@ -1191,7 +1191,7 @@ void ITEM_HandleShopItem(Object_14064AAF0* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n08, pLocal1, 0, &tLocal3);
-    if (tLocal3.n10 == 255)
+    if (tLocal3.bPage == 255)
     {
         DebugTrace("Invalid bpage in file %s\n", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
         return;
@@ -1252,15 +1252,15 @@ void ITEM_HandleShopItem(Object_14064AAF0* pArg1)
         sub_00000001404BA860(pArg1->n04);
         return;
     }
-    if (tLocal3.n10 == 255)
+    if (tLocal3.bPage == 255)
     {
-        DebugTrace(" Invalid page %d at line %d of file %s\n", tLocal3.n10, 0x880, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
+        DebugTrace(" Invalid page %d at line %d of file %s\n", tLocal3.bPage, 0x880, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
         return;
     }
     if (!pLocal7)
     {
         pLocal7 = ((void*(*)(unsigned char, Object_14064AAF0*, Object_14064AAF0_2*, unsigned short, unsigned short, int))ITEM_CreateWorldItem)(nLocal2, (Object_14064AAF0*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0);
-        ItemSetInvPage((UNIT*)pLocal7, tLocal3.n10);
+        ItemSetInvPage((UNIT*)pLocal7, tLocal3.bPage);
     }
     else
     {
@@ -1274,27 +1274,27 @@ void ITEM_HandleShopItem(Object_14064AAF0* pArg1)
                 DebugTrace("nullptr Error %d at line %d of file %s\n", nLocal11, 0x899, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
                 return;
             }
-            if (tLocal3.n10 != ItemGetInvPage((UNIT*)pLocal7))
+            if (tLocal3.bPage != ItemGetInvPage((UNIT*)pLocal7))
             {
                 int nLocal12 = nLocal11;
                 int nLocal13 = ItemGetInvPage((UNIT*)pLocal7);
-                DebugTrace(" Add Error page conflict %d:%d  %dat line %d of file %s\n", tLocal3.n10, nLocal13, nLocal12, 0x8A0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
+                DebugTrace(" Add Error page conflict %d:%d  %dat line %d of file %s\n", tLocal3.bPage, nLocal13, nLocal12, 0x8A0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp");
                 return;
             }
         }
         else
         {
-            ITEM_PlaceItem(pLocal7, 0, 0, 0, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal7, 0, 0, 0, 0, tLocal3.bPage);
         }
     }
-    ItemSetInvPage((UNIT*)pLocal7, tLocal3.n10);
+    ItemSetInvPage((UNIT*)pLocal7, tLocal3.bPage);
     void* pLocal14;
     int nLocal15;
-    if (!INVENTORY_CanItemBePlaced((Object_140A74310*)pLocal6, (UNIT*)pLocal7, tLocal3.n04, tLocal3.n06, sub_00000001409F8DC0((UNIT*)pLocal5, tLocal3.n10, !sub_000000014036B040()), (UNIT**)(&pLocal14), &nLocal15, tLocal3.n10))
+    if (!INVENTORY_CanItemBePlaced((Object_140A74310*)pLocal6, (UNIT*)pLocal7, tLocal3.n04, tLocal3.n06, sub_00000001409F8DC0((UNIT*)pLocal5, tLocal3.bPage, !sub_000000014036B040()), (UNIT**)(&pLocal14), &nLocal15, tLocal3.bPage))
     {
         return;
     }
-    ITEM_PlaceItemAt(tLocal3.n04, tLocal3.n06, tLocal3.n10, (UNIT*)pLocal5, (UNIT*)pLocal7);
+    ITEM_PlaceItemAt(tLocal3.n04, tLocal3.n06, tLocal3.bPage, (UNIT*)pLocal5, (UNIT*)pLocal7);
     sub_00000001404BA340();
     ITEM_ClearUninterruptableState((UNIT*)pLocal7);
 }
@@ -1311,7 +1311,7 @@ void ITEM_HandlePutInBelt(Object_14064AAF0* pArg1)
     void* pLocal5 = UnitGetFromId(pArg1->n04, 4);
     if (pLocal5)
     {
-        ITEM_PlaceItem(pLocal5, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+        ITEM_PlaceItem(pLocal5, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
     }
     else
     {
@@ -1358,7 +1358,7 @@ void ITEM_HandleRemoveFromBelt(Object_14064AAF0* pArg1)
     sub_000000014064A1A0(pLocal5, pLocal4, 0, 0);
     if (!ITEMS_CheckIfFlagIsSet(tLocal3.n0C, 32))
     {
-        ITEM_PlaceItem(pLocal5, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+        ITEM_PlaceItem(pLocal5, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
         Inventory_SetContainer(pLocal6, pLocal5);
         CURSOR_SetCursorItemState(INVENTORYGetHandItem(pLocal6));
         ITEM_ClearUninterruptableState(pLocal5);
@@ -1395,7 +1395,7 @@ void ITEM_HandleAutoUnequip(Object_14064AC50* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xA9D), 0);
     if (!pLocal4)
     {
@@ -1432,7 +1432,7 @@ void ITEM_HandleAutoUnequip(Object_14064AC50* pArg1)
     }
     else
     {
-        ITEM_PlaceItem(pLocal7, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+        ITEM_PlaceItem(pLocal7, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
     }
     if (pLocal4 == UnitGetControl(UnitGetControlIndex()))
     {
@@ -1500,7 +1500,7 @@ void ITEM_HandleItemToSocket(Object_14064AC50* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     if (!pLocal4)
     {
         return;
@@ -1508,7 +1508,7 @@ void ITEM_HandleItemToSocket(Object_14064AC50* pArg1)
     void* pLocal5 = UnitGetFromId(pArg1->n04, 4);
     if (pLocal5)
     {
-        ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n06, tLocal3.n08, 0, tLocal3.n10);
+        ITEM_PlaceItem(pLocal5, tLocal3.n04, tLocal3.n06, tLocal3.n08, 0, tLocal3.bPage);
     }
     else
     {
@@ -1538,7 +1538,7 @@ void ITEM_HandleGridItemToBody(Object_14064AC50* pArg1)
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
-    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal5 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB51), 0);
     if (!pLocal5)
     {
@@ -1577,7 +1577,7 @@ void ITEM_HandleGridItemToBody(Object_14064AC50* pArg1)
         }
         else
         {
-            ITEM_PlaceItem(pLocal7, 0, 0, tLocal3.n08, 0, tLocal3.n10);
+            ITEM_PlaceItem(pLocal7, 0, 0, tLocal3.n08, 0, tLocal3.bPage);
         }
     }
     ItemSetBodyLoc((UNIT*)pLocal7, tLocal3.n11);
@@ -1610,76 +1610,76 @@ void ITEM_HandleGridItemToBody(Object_14064AC50* pArg1)
 // 0x000000014064E8E0
 void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
 {
-    Object_14064AAF0_2 tLocal4 = {};
+    Object_14064AAF0_2 tInfo = {};
     void* pLocal2 = (void*)((unsigned long long)(unsigned int)pArg1->n02 - 13);
     unsigned char nLocal3 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
-    sub_0000000140A4B390(nLocal3, &pArg1->n0D, pLocal2, 0, &tLocal4);
+    sub_0000000140A4B390(nLocal3, &pArg1->n0D, pLocal2, 0, &tInfo);
 #line 3000 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_TEXT(!pArg1->n08, "ptCmd->bUnitTOU == UNIT_PLAYER"))
+    if (!BC_VERIFY_TEXT(!pArg1->bUnitTOU, "ptCmd->bUnitTOU == UNIT_PLAYER"))
     {
         return 0;
     }
-    void* pLocal5 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* hUnit = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
 #line 3005 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_TEXT(pLocal5, "hUnit"))
+    if (!BC_VERIFY(hUnit))
     {
         return 0;
     }
     void* pLocal6 = UnitGetControl(UnitGetControlIndex());
     pLocal6 || (_wassert(L"hCtrlUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBC3), 0);
-    void* pLocal7 = UnitGetInventoryEx((UNIT*)pLocal5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBC5);
+    void* pLocal7 = UnitGetInventoryEx((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBC5);
     pLocal7 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBC6), 0);
     void* pLocal1 = 0;
 #line 3019 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_TEXT(!StatsGetState((UNIT*)pLocal5, 7), "!StatsGetState(hUnit, UNIT_STATE_PLAYERBODY)"))
+    if (!BC_VERIFY_TEXT(!StatsGetState((UNIT*)hUnit, 7), "!StatsGetState(hUnit, UNIT_STATE_PLAYERBODY)"))
     {
         return 0;
     }
 #line 3024 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (StatsGetState((UNIT*)pLocal5, 186) && !BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal5, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0)) == UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0), "!StatsGetState(hUnit, UNIT_STATE_SHAREDSTASH) || INVENTORYGetLinkUnitId(UnitGetInventory(hUnit)) == UnitGetId(hCtrlUnit)"))
+    if (StatsGetState((UNIT*)hUnit, 186) && !BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0)) == UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0), "!StatsGetState(hUnit, UNIT_STATE_SHAREDSTASH) || INVENTORYGetLinkUnitId(UnitGetInventory(hUnit)) == UnitGetId(hCtrlUnit)"))
     {
         return 0;
     }
     unsigned char nLocal8 = 0;
-    if (!tLocal4.n08)
+    if (!tInfo.n08)
     {
-        void* pLocal9 = UnitGetFromId(pArg1->n04, 4);
-        if (pLocal9)
+        void* hGridItem = UnitGetFromId(pArg1->n04, 4);
+        if (hGridItem)
         {
-            if (tLocal4.n10 == 1 && ItemGetOwnerGUID((UNIT*)pLocal9) != UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBDC))
+            if (tInfo.bPage == 1 && ItemGetOwnerGUID((UNIT*)hGridItem) != UnitGetIdEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBDC))
             {
                 nLocal8 = 1;
-                int nLocal10 = sub_00000001406A50C0(UnitGetIdEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBE2));
+                int nLocal10 = sub_00000001406A50C0(UnitGetIdEx((UNIT*)hGridItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBE2));
                 if (nLocal10 != -1)
                 {
                     sub_000000014039AB00(nLocal10, 4);
-                    sub_00000001406A5160(UnitGetIdEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBE6));
+                    sub_00000001406A5160(UnitGetIdEx((UNIT*)hGridItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBE6));
                 }
             }
             else
             {
-                void* pLocal11 = sub_0000000140A6B520(pLocal7, (UNIT*)pLocal9);
+                void* hRemove = sub_0000000140A6B520(pLocal7, (UNIT*)hGridItem);
 #line 3052 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-                BC_VERIFY_TEXT(pLocal11 == pLocal9, "hRemove == hGridItem");
-                sub_000000014064A1A0(pLocal11, (UNIT*)pLocal5, 0, 0);
-                int nLocal12 = UnitGetType((UNIT*)pLocal9);
-                int nLocal13 = UnitGetIdEx((UNIT*)pLocal9, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBEE);
+                BC_VERIFY(hRemove == hGridItem);
+                sub_000000014064A1A0(hRemove, (UNIT*)hUnit, 0, 0);
+                int nLocal12 = UnitGetType((UNIT*)hGridItem);
+                int nLocal13 = UnitGetIdEx((UNIT*)hGridItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBEE);
                 CUNIT_RemoveClientSideUnit(nLocal13, nLocal12, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBEE);
             }
         }
 #line 3058 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-        if (!BC_VERIFY_TEXT(tLocal4.n10 != 255, "tInfo.bPage != INV_NO_PAGE"))
+        if (!BC_VERIFY_TEXT(tInfo.bPage != 255, "tInfo.bPage != INV_NO_PAGE"))
         {
             return 0;
         }
-        pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, nLocal8);
+        pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tInfo), 0, 0, 0, nLocal8);
 #line 3063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
         if (BC_VERIFY_TEXT(pLocal1, "hNewItem = sUnitItemAddNewUnitEx(ver, ptCmd, &tInfo, 0, 0, FALSE, createAsClientUnitForTrade)"))
         {
-            ITEM_PlaceItemAt(tLocal4.n04, tLocal4.n06, tLocal4.n10, (UNIT*)pLocal5, (UNIT*)pLocal1);
-            if (sub_0000000140A4A520(pLocal1, pLocal5))
+            ITEM_PlaceItemAt(tInfo.n04, tInfo.n06, tInfo.bPage, (UNIT*)hUnit, (UNIT*)pLocal1);
+            if (sub_0000000140A4A520(pLocal1, hUnit))
             {
-                sub_0000000140651D90((UNIT*)pLocal5);
+                sub_0000000140651D90((UNIT*)hUnit);
             }
             int nLocal14 = UnitGetIdEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC00);
             int nLocal15 = pArg1->n04;
@@ -1688,48 +1688,48 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
     }
     else
     {
-        if (tLocal4.n08 == 1)
+        if (tInfo.n08 == 1)
         {
-            void* pLocal16 = sub_0000000140A6C8B0(pLocal7, tLocal4.n11);
+            void* pLocal16 = sub_0000000140A6C8B0(pLocal7, tInfo.n11);
             if (!pLocal16)
             {
                 return 0;
             }
-            if (tLocal4.n11 == 4 || tLocal4.n11 == 5)
+            if (tInfo.n11 == 4 || tInfo.n11 == 5)
             {
-                sub_0000000140650DB0((UNIT*)pLocal5);
+                sub_0000000140650DB0((UNIT*)hUnit);
             }
             INVENTORY_UpdateWeaponGUIDOnRemoval((D2InventoryStrc*)pLocal7, (UNIT*)pLocal16);
-            sub_000000014053B9E0(pLocal5, pArg1->n03);
-            sub_0000000140A6C5F0(pLocal5, pLocal7, (Object_140A6C5F0_1*)(&pLocal16), tLocal4.n11);
+            sub_000000014053B9E0(hUnit, pArg1->n03);
+            sub_0000000140A6C5F0(hUnit, pLocal7, (Object_140A6C5F0_1*)(&pLocal16), tInfo.n11);
             void* pLocal17 = sub_0000000140A6B520(pLocal7, (UNIT*)pLocal16);
             pLocal17 == pLocal16 || (_wassert(L"hRemove == hBodyItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC11), 0);
-            sub_000000014064A1A0(pLocal17, (UNIT*)pLocal5, 0, 0);
-            sub_0000000140B2A730((UNIT*)pLocal5, (UNIT*)pLocal17, 1, 1);
-            sub_0000000140A6C5E0(pLocal7, tLocal4.n11);
-            sub_000000014053CA60(pLocal5, 0);
+            sub_000000014064A1A0(pLocal17, (UNIT*)hUnit, 0, 0);
+            sub_0000000140B2A730((UNIT*)hUnit, (UNIT*)pLocal17, 1, 1);
+            sub_0000000140A6C5E0(pLocal7, tInfo.n11);
+            sub_000000014053CA60(hUnit, 0);
             int nLocal18 = UnitGetType((UNIT*)pLocal16);
             int nLocal19 = UnitGetIdEx((UNIT*)pLocal16, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC16);
             CUNIT_RemoveClientSideUnit(nLocal19, nLocal18, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC16);
             pLocal16 = 0;
-            if (pLocal5 == pLocal6)
+            if (hUnit == pLocal6)
             {
-                if (tLocal4.n11 == 4)
+                if (tInfo.n11 == 4)
                 {
                     g_0000000149E88914 = 0;
                 }
                 else
                 {
-                    if (tLocal4.n11 == 5)
+                    if (tInfo.n11 == 5)
                     {
                         g_0000000149E88918 = 0;
                     }
                 }
             }
-            pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, 0);
-            ItemSetBodyLoc((UNIT*)pLocal1, tLocal4.n11);
+            pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tInfo), 0, 0, 0, 0);
+            ItemSetBodyLoc((UNIT*)pLocal1, tInfo.n11);
             int nLocal20 = 3;
-            if (tLocal4.n11 == 11 || tLocal4.n11 == 12)
+            if (tInfo.n11 == 11 || tInfo.n11 == 12)
             {
                 nLocal20 = 4;
             }
@@ -1738,33 +1738,33 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
                 DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
                 return 0;
             }
-            if (!sub_0000000140652DC0(pLocal7, pLocal1, tLocal4.n11))
+            if (!sub_0000000140652DC0(pLocal7, pLocal1, tInfo.n11))
             {
                 return 0;
             }
             INVENTORY_UpdateWeaponGUIDOnInsert(pLocal7, pLocal1);
-            GFX_FillGfxEntries(pLocal5, 0);
+            GFX_FillGfxEntries(hUnit, 0);
             if (!pArg1->n03 || pArg1->n03 == 1)
             {
-                sub_000000014053B9E0(pLocal5, pArg1->n03);
+                sub_000000014053B9E0(hUnit, pArg1->n03);
             }
-            sub_000000014053CA60(pLocal5, 0);
-            if (pLocal5 == pLocal6)
+            sub_000000014053CA60(hUnit, 0);
+            if (hUnit == pLocal6)
             {
-                ITEM_StoreHandWeaponClass(pLocal1, tLocal4.n11);
-                if (!ITEMS_CheckIfFlagIsSet(tLocal4.n0C, 8))
+                ITEM_StoreHandWeaponClass(pLocal1, tInfo.n11);
+                if (!ITEMS_CheckIfFlagIsSet(tInfo.n0C, 8))
                 {
                     Inventory_SetContainer((D2InventoryStrc*)pLocal7, 0);
                     CURSOR_SetCursorItemState((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal7));
                 }
             }
-            ITEM_ApplyItemStats((UNIT*)pLocal1, (UNIT*)pLocal5, 0, 0);
-            sub_0000000140652560(pLocal5, 1);
-            sub_0000000140652D30(pLocal5, 1);
+            ITEM_ApplyItemStats((UNIT*)pLocal1, (UNIT*)hUnit, 0, 0);
+            sub_0000000140652560(hUnit, 1);
+            sub_0000000140652D30(hUnit, 1);
         }
         else
         {
-            if (pLocal5 == pLocal6 && tLocal4.n08 == 2)
+            if (hUnit == pLocal6 && tInfo.n08 == 2)
             {
                 void* pLocal21 = UnitGetFromId(pArg1->n04, 4);
                 pLocal21 || (_wassert(L"hBeltItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC47), 0);
@@ -1776,16 +1776,16 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
                         sub_00000001403A6290(&pLocal22);
                     }
                     pLocal22 == pLocal21 || (_wassert(L"hRemove == hBeltItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC4C), 0);
-                    sub_000000014064A1A0(pLocal21, (UNIT*)pLocal5, 0, 0);
+                    sub_000000014064A1A0(pLocal21, (UNIT*)hUnit, 0, 0);
                     int nLocal23 = UnitGetType((UNIT*)pLocal21);
                     int nLocal24 = UnitGetIdEx((UNIT*)pLocal21, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC4E);
                     CUNIT_RemoveClientSideUnit(nLocal24, nLocal23, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC4E);
                     pLocal21 = 0;
                 }
-                pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, 0);
-                tLocal4.n08 == 2 || (_wassert(L"tInfo.bMode == ITEM_MODE_INVBELT", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC54), 0);
-                UNITS_SetXForStaticUnit((UNIT*)pLocal1, tLocal4.n04);
-                UNITS_SetYForStaticUnit((UNIT*)pLocal1, tLocal4.n06);
+                pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tInfo), 0, 0, 0, 0);
+                tInfo.n08 == 2 || (_wassert(L"tInfo.bMode == ITEM_MODE_INVBELT", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC54), 0);
+                UNITS_SetXForStaticUnit((UNIT*)pLocal1, tInfo.n04);
+                UNITS_SetYForStaticUnit((UNIT*)pLocal1, tInfo.n06);
                 if (Inventory_RemoveItem((Object_140A6B210*)pLocal7, (UNIT*)pLocal1, 2))
                 {
                     if (!INVENTORY_PlaceItemInBeltSlot(pLocal7, (UNIT*)pLocal1, UnitGetGameX((UNIT*)pLocal1)))
@@ -1796,9 +1796,9 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
                         BC_ASSERT_TEXT(false, "0", "Unable to insert item in belt.  Quitting game");
                         exit(-1);
                     }
-                    if (sub_0000000140A4A520(pLocal1, pLocal5))
+                    if (sub_0000000140A4A520(pLocal1, hUnit))
                     {
-                        ITEM_ApplyItemStats((UNIT*)pLocal1, (UNIT*)pLocal5, 0, 0);
+                        ITEM_ApplyItemStats((UNIT*)pLocal1, (UNIT*)hUnit, 0, 0);
                     }
                 }
                 else
@@ -1807,14 +1807,14 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
                     BC_ASSERT_TEXT(false, "0", "[RECREATE ITEM BELT] Could not add to inventory!");
                     exit(-1);
                 }
-                if (ITEMS_CheckIfFlagIsSet(tLocal4.n0C, 0x400))
+                if (ITEMS_CheckIfFlagIsSet(tInfo.n0C, 0x400))
                 {
                     sub_000000014053BCA0(pLocal1, 70, 2, 0, 0, 0, 0);
                 }
             }
             else
             {
-                if (pLocal5 == pLocal6 && tLocal4.n08 == 4)
+                if (hUnit == pLocal6 && tInfo.n08 == 4)
                 {
                     void* pLocal25 = UnitGetFromId(pArg1->n04, 4);
                     pLocal25 || (_wassert(L"hHandItem", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC76), 0);
@@ -1825,9 +1825,9 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
                         CUNIT_RemoveClientSideUnit(nLocal27, nLocal26, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC79);
                         pLocal25 = 0;
                     }
-                    pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal4), 0, 0, 0, 0);
-                    UNITS_SetXForStaticUnit((UNIT*)pLocal1, tLocal4.n04);
-                    UNITS_SetYForStaticUnit((UNIT*)pLocal1, tLocal4.n06);
+                    pLocal1 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal3, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tInfo), 0, 0, 0, 0);
+                    UNITS_SetXForStaticUnit((UNIT*)pLocal1, tInfo.n04);
+                    UNITS_SetYForStaticUnit((UNIT*)pLocal1, tInfo.n06);
                     Inventory_SetContainer((D2InventoryStrc*)pLocal7, (UNIT*)pLocal1);
                     CURSOR_SetCursorItemState((UNIT*)INVENTORYGetHandItem((D2InventoryStrc*)pLocal7));
                 }
@@ -1848,7 +1848,7 @@ void sub_000000014064F6A0(Object_14064AC50* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal4 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD17), 0);
     if (!pLocal4)
     {
@@ -1870,7 +1870,7 @@ void sub_000000014064F890(Object_14064AC50* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    UNIT* pLocal4 = (UNIT*)UnitGetFromId(pArg1->n09, pArg1->n08);
+    UNIT* pLocal4 = (UNIT*)UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     (void)(pLocal4 || (_wassert((wchar_t const*)L"proxy", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD3A), 0));
     if (!pLocal4)
         return;
@@ -1893,7 +1893,7 @@ void sub_000000014064FA50(Object_14064AC50* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    void* proxy = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* proxy = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
 #line 3422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
     if (!BC_VERIFY(proxy))
         return;
@@ -1914,9 +1914,9 @@ void sub_000000014064FC00(Object_14064AC50* pArg1)
     unsigned char nLocal2 = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion((UNIT const*)UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
     Object_14064AAF0_2 tLocal3;
     sub_0000000140A4B390(nLocal2, &pArg1->n0D, pLocal1, 0, &tLocal3);
-    void* pLocal4 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* proxy = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
 #line 3455 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (!BC_VERIFY_TEXT(pLocal4, "proxy"))
+    if (!BC_VERIFY(proxy))
     {
         return;
     }
@@ -1926,12 +1926,12 @@ void sub_000000014064FC00(Object_14064AC50* pArg1)
         pLocal5 = ((void*(*)(unsigned char, Object_14064AC50*, Object_14064AAF0_2*, unsigned short, unsigned short, int, int))sUnitItemAddNewUnitEx)(nLocal2, (Object_14064AC50*)pArg1, (Object_14064AAF0_2*)(&tLocal3), 0, 0, 0, 0);
     }
     int nLocal6 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xD8A);
-    if (!sub_0000000140C6BCC0(pLocal4, nLocal6))
+    if (!sub_0000000140C6BCC0(proxy, nLocal6))
     {
-        sub_0000000140C6BD10((UNIT*)pLocal4, (UNIT*)pLocal5);
+        sub_0000000140C6BD10((UNIT*)proxy, (UNIT*)pLocal5);
     }
     unsigned char nLocal7 = (unsigned char)sub_0000000140C6C240(tLocal3.n04, tLocal3.n06);
-    sub_0000000140C6BC20(pLocal4, nLocal6, nLocal7);
+    sub_0000000140C6BC20(proxy, nLocal6, nLocal7);
 }
 
 // 0x000000014064FDE0
@@ -2821,7 +2821,7 @@ int sub_0000000140652DC0(void* pArg1, void* pArg2, int nArg3)
 // 0x0000000140652E60
 static void ITEM_HandleItemToBody(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2)
 {
-    void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal1 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x70E), 0);
     if (!pLocal1)
     {
@@ -2838,7 +2838,7 @@ static void ITEM_HandleItemToBody(Object_14064AC50* pArg1, Object_14064AAF0_2* p
     }
     else
     {
-        ITEM_PlaceItem(pLocal2, 0, 0, pArg2->n08, 0, pArg2->n10);
+        ITEM_PlaceItem(pLocal2, 0, 0, pArg2->n08, 0, pArg2->bPage);
     }
     ItemSetBodyLoc((UNIT*)pLocal2, pArg2->n11);
     void* pLocal4 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x721);
@@ -2877,7 +2877,7 @@ static void ITEM_HandleItemToBody(Object_14064AC50* pArg1, Object_14064AAF0_2* p
 // 0x0000000140653140
 static void ITEM_HandleItemFromBody(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2)
 {
-    void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal1 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x74A), 0);
     if (!pLocal1)
     {
@@ -2914,7 +2914,7 @@ static void ITEM_HandleItemFromBody(Object_14064AC50* pArg1, Object_14064AAF0_2*
         }
         else
         {
-            ITEM_PlaceItem(pLocal4, 0, 0, pArg2->n08, 0, pArg2->n10);
+            ITEM_PlaceItem(pLocal4, 0, 0, pArg2->n08, 0, pArg2->bPage);
         }
         if (pLocal1 == UnitGetControl(UnitGetControlIndex()))
         {
@@ -2932,7 +2932,7 @@ static void ITEM_HandleItemFromBody(Object_14064AC50* pArg1, Object_14064AAF0_2*
 // 0x00000001406534E0
 static void sub_00000001406534E0(Object_14064AC50* pArg1, Object_14064AAF0_2* pArg2)
 {
-    void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->n08);
+    void* pLocal1 = UnitGetFromId(pArg1->n09, pArg1->bUnitTOU);
     pLocal1 || (_wassert(L"hUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x7B6), 0);
     if (!pLocal1)
     {
@@ -3001,7 +3001,7 @@ static void sub_0000000140653820(Object_14064AAF0* pArg1, Object_14064AAF0_2* pA
     (void)(pLocal2 || (_wassert((wchar_t const*)L"hHandItem", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x92A), 0));
     if (!pLocal2)
         return;
-    ITEM_PlaceItem(pLocal2, 0, 0, pArg2->n08, 0, pArg2->n10);
+    ITEM_PlaceItem(pLocal2, 0, 0, pArg2->n08, 0, pArg2->bPage);
     D2InventoryStrc* pLocal3 = UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"), 0x932);
     (void)(pLocal3 || (_wassert((wchar_t const*)L"hInventory", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x933), 0));
     UNITS_SetXForStaticUnit(pLocal2, pArg2->n04);
@@ -3031,7 +3031,7 @@ static void sub_00000001406539E0(Object_14064AAF0* pArg1, Object_14064AAF0_2* pA
     (void)(pLocal4 || (_wassert((wchar_t const*)L"hRemove", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x95A), 0));
     (void)(pLocal4 == pLocal2 || (_wassert((wchar_t const*)L"hRemove == hItem", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x95B), 0));
     sub_000000014064A1A0(pLocal2, pLocal1, 0, 0);
-    ITEM_PlaceItem(pLocal2, 0, 0, pArg2->n08, 0, pArg2->n10);
+    ITEM_PlaceItem(pLocal2, 0, 0, pArg2->n08, 0, pArg2->bPage);
     Inventory_SetContainer(pLocal3, pLocal2);
     CURSOR_SetCursorItemState(INVENTORYGetHandItem(pLocal3));
     ITEM_ClearUninterruptableState(pLocal2);

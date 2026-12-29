@@ -864,7 +864,7 @@ extern int gfGameRunning;   // 0x0000000149D2BB08
 extern int g_0000000149D2BB10;   // 0x0000000149D2BB10
 extern int gnGameType;   // 0x0000000149D2BB1C
 extern char g_0000000140000000[];   // 0x0000000140000000
-extern char g_0000000149D2C138[];   // 0x0000000149D2C138
+extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char g_0000000149D568B0[];   // 0x0000000149D568B0
 extern int g_0000000149D56B18;   // 0x0000000149D56B18
@@ -894,21 +894,21 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" int memcmp(const void*, const void*, unsigned long long);
 
 // 0x0000000140481A40
-void sub_0000000140481A40(Object_140481A40* pArg1)
+void sub_0000000140481A40(Object_140481A40* tCmd)
 {
 #line 488 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Msg.cpp"
-    BC_VERIFY_TEXT(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADEOFFER)", "Are you using the right overload?");
-    int nLocal1 = (int)((unsigned long long)(unsigned int)(*(unsigned short*)&pArg1->n01) + 3);
-    sub_0000000140484050((unsigned char*)pArg1, nLocal1);
+    BC_VERIFY_TEXT(tCmd->command == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADEOFFER)", "Are you using the right overload?");
+    int nLocal1 = (int)((unsigned long long)(unsigned int)(*(unsigned short*)&tCmd->n01) + 3);
+    sub_0000000140484050((unsigned char*)tCmd, nLocal1);
 }
 
 // 0x0000000140481AD0
-void sub_0000000140481AD0(Object_140481AD0* pArg1)
+void sub_0000000140481AD0(Object_140481AD0* tCmd)
 {
 #line 504 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Msg.cpp"
-    BC_VERIFY_TEXT(pArg1->n00 == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(44)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADESETTING)", "Are you using the right overload?");
-    int nLocal1 = (int)((unsigned long long)(unsigned int)pArg1->n01 + 3);
-    sub_0000000140484050((unsigned char*)pArg1, nLocal1);
+    BC_VERIFY_TEXT(tCmd->command == ((int(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(44)), "tCmd.command == ANTICHEAT_PROTECTED_CONSTANT(CCMD_TRADESETTING)", "Are you using the right overload?");
+    int nLocal1 = (int)((unsigned long long)(unsigned int)tCmd->n01 + 3);
+    sub_0000000140484050((unsigned char*)tCmd, nLocal1);
 }
 
 // 0x0000000140481B60
@@ -1499,9 +1499,9 @@ void sub_0000000140483680(int nArg1)
 // 0x0000000140483840
 void sub_0000000140483840()
 {
-    int nLocal1 = ((int*)&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->tMember130)[5] * 0x470E31C1;
-    int nLocal2 = ((int*)&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->tMember130)[6] * 0x470E31C1;
-    Object_140483840_1* pLocal3 = (Object_140483840_1*)(unsigned long long)(unsigned int)(((int*)&((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->tMember130)[7] * 0x470E31C1);
+    int nLocal1 = ((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[5] * 0x470E31C1;
+    int nLocal2 = ((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[6] * 0x470E31C1;
+    Object_140483840_1* pLocal3 = (Object_140483840_1*)(unsigned long long)(unsigned int)(((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[7] * 0x470E31C1);
     unsigned char aLocal4[9];
     *(int*)&aLocal4[0] = nLocal1;
     *(int*)&aLocal4[4] = nLocal2;

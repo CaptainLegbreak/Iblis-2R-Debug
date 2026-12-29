@@ -1028,8 +1028,8 @@ struct Object_140AD5DB0_7
 };
 struct Object_140AD6AF0
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int nXV;                                // 0x00
+    int nYV;                                // 0x04
 };
 struct Object_140AD6BD0
 {
@@ -1078,7 +1078,7 @@ struct Object_140AD6DB0
     char _unk0x00[0x29E];
     Object_140AD6DB0_1 at29E[1];            // 0x29E
     char _unk0x3EC[0x922];
-    int nD0E;                               // 0xD0E
+    int numReappliedSnapshots;                               // 0xD0E
 };
 #pragma pack(pop)
 struct Object_140AD6E80
@@ -1892,47 +1892,47 @@ bool sub_0000000140AD3320(Object_140AD3320* pArg1)
 }
 
 // 0x0000000140AD3560
-void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3, int nArg4, unsigned char nArg5)
+void sub_0000000140AD3560(void* pArg1, Object_140AD3560* hPath, PathTrail* pArg3, int nArg4, unsigned char nArg5)
 {
 #line 1898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    BC_ASSERT_TEXT(pArg2->snapshotCollection, "hPath->snapshotCollection");
-    if (PATH_GetType((Object_1409E96E0*)pArg2) == 17)
+    BC_ASSERT(hPath->snapshotCollection);
+    if (PATH_GetType((Object_1409E96E0*)hPath) == 17)
     {
         return;
     }
-    SnapshotCollection* pCollection = pArg2->snapshotCollection;
+    SnapshotCollection* pCollection = hPath->snapshotCollection;
     pCollection->t166 = PathCorrection{};
     pCollection->t166.n00 = 1;
     LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x782, "[%u] Path correction received for tick %u, going from (%lu, %lu) to (%lu, %lu)", sub_0000000140367DA0(), nArg4, pArg3->tStart.wX, pArg3->tStart.wY, pArg3->a04[pArg3->nCC - 1].wX, pArg3->a04[pArg3->nCC - 1].wY);
     D2Coord tCurrent;
-    tCurrent.wX = (unsigned short)sub_00000001409E8C20(pArg2);
-    tCurrent.wY = (unsigned short)sub_00000001409E8C70(pArg2);
+    tCurrent.wX = (unsigned short)sub_00000001409E8C20(hPath);
+    tCurrent.wY = (unsigned short)sub_00000001409E8C70(hPath);
     D2Vector tDirection;
-    tDirection.x = (float)pArg2->n8E;
-    tDirection.y = (float)pArg2->n92;
+    tDirection.x = (float)hPath->n8E;
+    tDirection.y = (float)hPath->n92;
     tDirection = ((D2Vector(*)(const D2Vector&))sub_0000000140534B80)(tDirection);
     pCollection->t166.tE68 = tCurrent;
-    ((void(*)(void*, int, D2Coord, D2Coord, PathState*))sub_0000000140AD6C90)(pArg2->aC8, pArg2->nPathLength - 1, tCurrent, pArg2->tTarget, &pCollection->t166.t02);
-    pCollection->t166.t02.nCount = pArg2->n30;
+    ((void(*)(void*, int, D2Coord, D2Coord, PathState*))sub_0000000140AD6C90)(hPath->aC8, hPath->nPathLength - 1, tCurrent, hPath->tTarget, &pCollection->t166.t02);
+    pCollection->t166.t02.nCount = hPath->n30;
     Object_140AD3560_9 tLocal7 = {};
-    ((void(*)(void*, void*, void*, void*))sub_0000000140AD7040)(pArg1, pArg2, pArg3, &tLocal7);
+    ((void(*)(void*, void*, void*, void*))sub_0000000140AD7040)(pArg1, hPath, pArg3, &tLocal7);
     D2Coord tFirst = {};
     unsigned char nLocal8 = 0;
-    unsigned char nLocal9 = ((unsigned char(*)(void*, void*, unsigned int, unsigned char*, D2Coord*))sub_0000000140AD7370)(pArg1, pArg2, nArg4, &nLocal8, &tFirst);
+    unsigned char nLocal9 = ((unsigned char(*)(void*, void*, unsigned int, unsigned char*, D2Coord*))sub_0000000140AD7370)(pArg1, hPath, nArg4, &nLocal8, &tFirst);
     unsigned char nLocal10 = 0;
     if (!nLocal9 && nArg5)
     {
         if (nLocal8)
         {
 #line 1963 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-            BC_ASSERT_TEXT(pArg2->nPathLength <= 50, "hPath->nPathLength <= PATH_MAX_BUFFER_NODES");
+            BC_ASSERT_TEXT(hPath->nPathLength <= 50, "hPath->nPathLength <= PATH_MAX_BUFFER_NODES");
             pArg3->tStart = tFirst;
-            pArg3->nCC = (unsigned char)((const int&(*)(const int&, const int&))sub_0000000140618580)(pArg2->nPathLength, 50);
-            memcpy(pArg3->a04, pArg2->aC8, (long long)pArg2->nPathLength << 2);
+            pArg3->nCC = (unsigned char)((const int&(*)(const int&, const int&))sub_0000000140618580)(hPath->nPathLength, 50);
+            memcpy(pArg3->a04, hPath->aC8, (long long)hPath->nPathLength << 2);
             pCollection->t166.nD12 = 1;
             ((void(*)(void*, int, D2Coord, D2Coord, PathState*))sub_0000000140AD6C90)(pArg3->a04, pArg3->nCC - 1, pArg3->tStart, pArg3->a04[pArg3->nCC - 1], &pCollection->t166.tD14);
         }
-        int nLocal11 = pArg2->n30;
+        int nLocal11 = hPath->n30;
         D2Coord tFrom = nLocal11 > 0 ? pArg3->a04[nLocal11 - 1] : pArg3->tStart;
         if (nLocal11 < pArg3->nCC && (tFrom.wX != pArg3->a04[pArg3->nCC - 1].wX || tFrom.wY != pArg3->a04[pArg3->nCC - 1].wY))
         {
@@ -1944,19 +1944,19 @@ void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3
         {
             pArg3->tStart = tFrom;
             pArg3->nCC = (unsigned char)(pArg3->nCC - nLocal11);
-            pArg2->t2B4 = *pArg3;
-            memcpy(pArg2->t2B4.a04, &pArg3->a04[nLocal11], (long long)pArg3->nCC << 2);
+            hPath->t2B4 = *pArg3;
+            memcpy(hPath->t2B4.a04, &pArg3->a04[nLocal11], (long long)pArg3->nCC << 2);
             nLocal10 = 1;
             pCollection->t166.tE64 = tFrom;
         }
     }
-    ((void(*)(void*, void*, void*))sub_0000000140AD7240)(pArg1, pArg2, &tLocal7);
+    ((void(*)(void*, void*, void*))sub_0000000140AD7240)(pArg1, hPath, &tLocal7);
     if (nLocal10)
     {
         if (!nLocal8)
         {
-            D2Coord tLast = pArg2->t2B4.a04[pArg2->t2B4.nCC - 1];
-            if (!pArg2->p70 && (tLast.wX != pArg2->tTarget.wX || tLast.wY != pArg2->tTarget.wY))
+            D2Coord tLast = hPath->t2B4.a04[hPath->t2B4.nCC - 1];
+            if (!hPath->p70 && (tLast.wX != hPath->tTarget.wX || tLast.wY != hPath->tTarget.wY))
             {
                 D2Vector tWay;
                 tWay.x = (float)(tLast.wX - tCurrent.wX);
@@ -1964,14 +1964,14 @@ void sub_0000000140AD3560(void* pArg1, Object_140AD3560* pArg2, PathTrail* pArg3
                 bool nLocal12 = 0.0f > ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tWay, tDirection);
                 if (!nLocal12)
                 {
-                    pArg2->tTarget = tLast;
+                    hPath->tTarget = tLast;
                 }
             }
         }
-        LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x80E, "[%u] Repathing from (%d, %d) to (%d, %d) using correction from tick %u", sub_0000000140367DA0(), sub_00000001409E8C20(pArg2), sub_00000001409E8C70(pArg2), sub_00000001409E9060((D2DynamicPathStrc*)pArg2), sub_00000001409E9090((D2DynamicPathStrc*)pArg2), nArg4);
-        PATH_CalculatePath(pArg2, pArg1, 0, 1);
+        LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x80E, "[%u] Repathing from (%d, %d) to (%d, %d) using correction from tick %u", sub_0000000140367DA0(), sub_00000001409E8C20(hPath), sub_00000001409E8C70(hPath), sub_00000001409E9060((D2DynamicPathStrc*)hPath), sub_00000001409E9090((D2DynamicPathStrc*)hPath), nArg4);
+        PATH_CalculatePath(hPath, pArg1, 0, 1);
         pCollection->t166.nE62 = 1;
-        ((void(*)(void*, int, D2Coord, D2Coord, PathState*))sub_0000000140AD6C90)(pArg2->aC8, pArg2->nPathLength - 1, tCurrent, pArg2->tTarget, &pCollection->t166.tE6C);
+        ((void(*)(void*, int, D2Coord, D2Coord, PathState*))sub_0000000140AD6C90)(hPath->aC8, hPath->nPathLength - 1, tCurrent, hPath->tTarget, &pCollection->t166.tE6C);
         return;
     }
     LogWrite("\"PathCorrections\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp", 0x823, "[%u] Correction from tick %u ultimately disregarded", sub_0000000140367DA0(), nArg4);
@@ -2621,10 +2621,10 @@ void PATH_GetScaledDirectionVector(int nArg1, int nArg2, int nArg3, Object_140AD
 {
     int nLocal1;
     sub_0000000140A66420(nArg2, nArg3, pArg4, &nLocal1);
-    pArg4->n00 = pArg4->n00 * nArg1 >> 8;
-    pArg4->n04 = pArg4->n04 * nArg1 >> 8;
+    pArg4->nXV = pArg4->nXV * nArg1 >> 8;
+    pArg4->nYV = pArg4->nYV * nArg1 >> 8;
 #line 1293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    BC_ASSERT_TEXT((sub_000000014041DF40(pArg4->n00) > sub_000000014041DF40(pArg4->n04) ? sub_000000014041DF40(pArg4->n00) : sub_000000014041DF40(pArg4->n04)) < 0x200000, "(((ABS(ptStep->nXV)) > (ABS(ptStep->nYV))) ? (ABS(ptStep->nXV)) : (ABS(ptStep->nYV))) < (32 << GAME_FIXED_SHIFT)");
+    BC_ASSERT_TEXT((sub_000000014041DF40(pArg4->nXV) > sub_000000014041DF40(pArg4->nYV) ? sub_000000014041DF40(pArg4->nXV) : sub_000000014041DF40(pArg4->nYV)) < 0x200000, "(((ABS(ptStep->nXV)) > (ABS(ptStep->nYV))) ? (ABS(ptStep->nXV)) : (ABS(ptStep->nYV))) < (32 << GAME_FIXED_SHIFT)");
 }
 
 // 0x0000000140AD6BD0
@@ -2665,12 +2665,12 @@ static void sub_0000000140AD6D10(Object_140AD6D10* pArg1, int nArg2, int nArg3)
 }
 
 // 0x0000000140AD6DB0
-static void sub_0000000140AD6DB0(Object_140AD6DB0* pArg1, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140AD6DB0(Object_140AD6DB0* debugCorrectionInfo, void* pArg2, int nArg3, int nArg4)
 {
 #line 1562 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
-    BC_ASSERT_TEXT(pArg1->nD0E < 8, "debugCorrectionInfo.numReappliedSnapshots < MaxPathSnapshots");
-    sub_0000000140AD6C90(pArg2, nArg3, pArg1->at29E[pArg1->nD0E].n140, nArg4, (Object_140AD6C90*)(&pArg1->at29E[pArg1->nD0E]));
-    ++pArg1->nD0E;
+    BC_ASSERT_TEXT(debugCorrectionInfo->numReappliedSnapshots < 8, "debugCorrectionInfo.numReappliedSnapshots < MaxPathSnapshots");
+    sub_0000000140AD6C90(pArg2, nArg3, debugCorrectionInfo->at29E[debugCorrectionInfo->numReappliedSnapshots].n140, nArg4, (Object_140AD6C90*)(&debugCorrectionInfo->at29E[debugCorrectionInfo->numReappliedSnapshots]));
+    ++debugCorrectionInfo->numReappliedSnapshots;
 }
 
 // 0x0000000140AD6E80

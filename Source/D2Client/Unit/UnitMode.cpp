@@ -91,7 +91,7 @@ struct sub_0000000140388900_UniquePtr
     void* _unk0x00[1];
 };
 
-extern char g_0000000149D2C138[];   // 0x0000000149D2C138
+extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern Object_14049CDE0 g_0000000145BF65A0[];   // 0x0000000145BF65A0
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
@@ -243,7 +243,7 @@ bool sub_000000014049B330(UNIT* pArg1)
 void sub_000000014049B390(void* pArg1)
 {
 #line 450 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18 == 1.0f, "sgpGame->rTimeScale == 1.0f");
+    BC_ASSERT_TEXT(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale == 1.0f, "sgpGame->rTimeScale == 1.0f");
     UNIT* pLocal1 = (UNIT*)pArg1;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
     if (pLocal2 != pArg1 && sub_00000001409F4400(pLocal1))
@@ -303,9 +303,9 @@ void sub_000000014049B390(void* pArg1)
 void sub_000000014049B5D0(UNIT* pArg1)
 {
 #line 530 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(1.0f > ((Object_1403690C0*)((sub_0000000140388900_UniquePtr*)g_0000000149D2C138)->operator->())->f18, "sgpGame->rTimeScale < 1.0f");
+    BC_ASSERT_TEXT(1.0f > ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale, "sgpGame->rTimeScale < 1.0f");
 #line 531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(pArg1->n18C, "hUnit->tSimulationStateCopy.bInitialized");
+    BC_ASSERT_TEXT(pArg1->bInitialized, "hUnit->tSimulationStateCopy.bInitialized");
     sub_00000001405F1D90(pArg1, sub_0000000140369130());
     switch (pArg1->dwUnitType)
     {
@@ -761,10 +761,10 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
     case 4:
     {
         void* pLocal28 = sub_000000014051D4C0();
-        bool nLocal29 = sub_0000000142A47E70((Object_14044F180*)sub_00000001404528A0()) && sub_00000001405EFB30(sub_00000001403A8960((Object_1403A8960*)pLocal28)) == pLocal2;
+        bool isAutoGold = sub_0000000142A47E70((Object_14044F180*)sub_00000001404528A0()) && sub_00000001405EFB30(sub_00000001403A8960((Object_1403A8960*)pLocal28)) == pLocal2;
 #line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-        BC_ASSERT_TEXT((!nLocal29 || ITEMSGetType(pLocal2) == 4), "!isAutoGold || ITEMSGetType(hTarget) == ITEMTYPE_GOLD");
-        if (!nLocal29)
+        BC_ASSERT_TEXT((!isAutoGold || ITEMSGetType(pLocal2) == 4), "!isAutoGold || ITEMSGetType(hTarget) == ITEMTYPE_GOLD");
+        if (!isAutoGold)
         {
             sub_000000014049EEB0(&tLocal6, (UNIT*)pLocal1);
         }

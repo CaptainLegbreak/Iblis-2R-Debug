@@ -388,12 +388,12 @@ struct NullOptStrc
 };
 struct Object_140BEE9F0
 {
-    UNIT* p00;                              // 0x00
+    UNIT* hUnit;                              // 0x00
     unsigned int n08;                       // 0x08
 };
 struct Object_140BEE9F0_1
 {
-    UNIT* p00;                              // 0x00
+    UNIT* hUnit;                              // 0x00
     unsigned int n08;                       // 0x08
 };
 struct Object_140BEEB80
@@ -950,20 +950,20 @@ void sub_0000000140C04050(Object_140C04050* pArg1);
 // 0x0000000140BEE9F0
 bool sub_0000000140BEE9F0(Object_140BEE9F0* pArg1, Object_140BEE9F0_1* pArg2)
 {
-    Object_140BEE9F0* pLocal1 = pArg1;
-    Object_140BEE9F0_1* pLocal2 = pArg2;
+    Object_140BEE9F0* lhs = pArg1;
+    Object_140BEE9F0_1* rhs = pArg2;
 #line 875 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_TEXT(pLocal1->p00, "lhs.hUnit != nullptr");
+    BC_ASSERT_TEXT(lhs->hUnit, "lhs.hUnit != nullptr");
 #line 876 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_TEXT(pLocal2->p00, "rhs.hUnit != nullptr");
+    BC_ASSERT_TEXT(rhs->hUnit, "rhs.hUnit != nullptr");
 #line 877 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_TEXT(pLocal1->p00 != pLocal2->p00, "lhs.hUnit != rhs.hUnit");
-    if (pLocal1->n08 < pLocal2->n08)
+    BC_ASSERT_TEXT(lhs->hUnit != rhs->hUnit, "lhs.hUnit != rhs.hUnit");
+    if (lhs->n08 < rhs->n08)
         return true;
-    else if (pLocal1->n08 > pLocal2->n08)
+    else if (lhs->n08 > rhs->n08)
         return false;
-    unsigned int lhsUnitId = UnitGetIdEx(pLocal1->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 889);
-    unsigned int rhsUnitId = UnitGetIdEx(pLocal2->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 890);
+    unsigned int lhsUnitId = UnitGetIdEx(lhs->hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 889);
+    unsigned int rhsUnitId = UnitGetIdEx(rhs->hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 890);
 #line 891 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
     BC_ASSERT(lhsUnitId != rhsUnitId);
     return lhsUnitId < rhsUnitId;
@@ -1551,7 +1551,7 @@ UNIT* SKILLS_CreateMissileAtOffset(D2GameStrc* ptGame, int nMissileId, UNIT* hUn
     tMissile.n3C = nSkillId;
     tMissile.n40 = nSkillLevel;
     tMissile.n68 = nArg6;
-    tMissile.n20 = nMissileId;
+    tMissile.eClass = nMissileId;
     if (nTargetX && nTargetY)
     {
         tMissile.nDX = nTargetX;
@@ -1609,7 +1609,7 @@ void* D2GAME_CreateMissile(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4,
     tLocal1.n3C = nArg3;
     tLocal1.n40 = nArg4;
     tLocal1.n68 = nArg5;
-    tLocal1.n20 = nArg6;
+    tLocal1.eClass = nArg6;
     return MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
 }
 
@@ -1626,7 +1626,7 @@ UNIT* SKILLS_CreateMissileFromOrigin(D2GameStrc* ptGame, int nMissileId, UNIT* h
     tParams.n68 = nArg6;
     tParams.n24 = UnitGetGameX(hUnit) + nOffsetX;
     tParams.n28 = UnitGetGameY(hUnit) + nOffsetY;
-    tParams.n20 = nMissileId;
+    tParams.eClass = nMissileId;
     if (nTargetX && nTargetY)
     {
         tParams.nDX = nTargetX;
@@ -2136,7 +2136,7 @@ void sub_0000000140BF3390(D2GameStrc* ptGame, UNIT* hOwner, UNIT* hOrigin, int n
     tParams.n24 = UnitGetGameX(hOrigin);
     tParams.n28 = UnitGetGameY(hOrigin);
     (*(void**)&tParams.p08) = hOwner;
-    tParams.n20 = nMissileId;
+    tParams.eClass = nMissileId;
     tParams.n3C = nSkillId;
     tParams.n40 = nSkillLevel;
     tParams.n68 = nArg7;
@@ -2162,7 +2162,7 @@ void sub_0000000140BF34E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4
     tLocal1.n24 = UnitGetGameX(pArg3);
     tLocal1.n28 = UnitGetGameY(pArg3);
     (*(void**)&tLocal1.p08) = pArg2;
-    tLocal1.n20 = nArg5;
+    tLocal1.eClass = nArg5;
     tLocal1.n3C = nArg6;
     tLocal1.n40 = nArg7;
     tLocal1.n68 = nArg8;
@@ -2355,7 +2355,7 @@ bool sub_0000000140BF4130(D2GameStrc* ptGame, UNIT* hUnit, D2MissileStrc* ptMiss
 {
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (hTarget)
-        return sub_0000000140AF4BF0(hUnit, hTarget, ptMissile->n20, ptMissile->n40, &ptMissile->nDX, &ptMissile->nDY);
+        return sub_0000000140AF4BF0(hUnit, hTarget, ptMissile->eClass, ptMissile->n40, &ptMissile->nDX, &ptMissile->nDY);
     return false;
 }
 
@@ -2621,7 +2621,7 @@ int sub_0000000140BF4EE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             D2MissileStrc tMissile;
             memset(&tMissile, 0, sizeof(D2MissileStrc));
             tMissile.nFlags = 1;
-            tMissile.n20 = nMissile;
+            tMissile.eClass = nMissile;
             tMissile.p08 = hUnit;
             tMissile.p10 = hTarget;
             tMissile.n3C = nSkillId;
@@ -4260,14 +4260,14 @@ int SKILLS_SrvDo001_Attack_LeftHandSwing(D2GameStrc* ptGame, UNIT* hUnit, int nS
 // 0x0000000140BFB160
 int SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_BearSmite_Vengeance_Berserk_FireClaws(D2GameStrc* pArg1, D2UnitStrc* pArg2, int nArg3, int nArg4)
 {
-    D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
-    if (!pLocal1)
+    D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
+    if (!ptSkill)
         return 0;
 #line 2496 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_TEXT(pLocal1->wAuraState >= -1 && pLocal1->wAuraState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
-    if (pLocal1->wAuraState > 0 && pLocal1->wAuraState < DataTablesGetNumStates(pArg1->gameVersion))
+    BC_ASSERT_TEXT(ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(pArg1->gameVersion), "ptSkill->wAuraState >= -1 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion)");
+    if (ptSkill->wAuraState > 0 && ptSkill->wAuraState < DataTablesGetNumStates(pArg1->gameVersion))
     {
-        D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal1->wAuraState);
+        D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(pArg2, ptSkill->wAuraState);
         if (!pLocal2)
         {
             int nLocal3 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x9C6);
@@ -4275,12 +4275,12 @@ int SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_Be
             pLocal2 = (D2StatListStrc*)sub_0000000140914660(4, 0, nLocal4, nLocal3);
             if (!pLocal2)
                 return 1;
-            sub_0000000140914A40(pLocal2, pLocal1->wAuraState);
+            sub_0000000140914A40(pLocal2, ptSkill->wAuraState);
             sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal2, 1);
             sub_0000000140915950((Object_140915950*)pLocal2, (void*)SKILLS_RemoveStateAndRefreshPassives);
         }
-        SKILLS_GetPassiveState(pArg2, pLocal1->wAuraState, 1);
-        SKILLS_ApplyAuraStatsToStatList((UNIT*)pArg2, pLocal2, pLocal1, nArg3, nArg4);
+        SKILLS_GetPassiveState(pArg2, ptSkill->wAuraState, 1);
+        SKILLS_ApplyAuraStatsToStatList((UNIT*)pArg2, pLocal2, ptSkill, nArg3, nArg4);
     }
     unsigned char nLocal5 = 0;
     if (!sub_0000000140BEFE10(pArg1, (UNIT*)pArg2, nArg4, (unsigned char*)(&nLocal5)))
@@ -4288,13 +4288,13 @@ int SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_Be
     UNIT* pLocal6 = SUNIT_GetTargetUnit(pArg1, (UNIT*)pArg2);
     if (nLocal5 && pLocal6)
     {
-        if (pLocal1->srvoverlay > 0 && pLocal1->srvoverlay <= DataTablesGetNumOverlays(pArg1->gameVersion))
-            UNITS_SetOverlay(pLocal6, (int)(pLocal1->srvoverlay), 0);
-        if (pLocal1->wAuraTargetState >= 0 && pLocal1->wAuraTargetState < DataTablesGetNumStates(pArg1->gameVersion))
+        if (ptSkill->srvoverlay > 0 && ptSkill->srvoverlay <= DataTablesGetNumOverlays(pArg1->gameVersion))
+            UNITS_SetOverlay(pLocal6, (int)(ptSkill->srvoverlay), 0);
+        if (ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(pArg1->gameVersion))
         {
-            int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, (unsigned int)(pLocal1->auralencalc), nArg3, nArg4);
+            int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)pArg2, (unsigned int)(ptSkill->auralencalc), nArg3, nArg4);
             int nLocal8 = pArg1->nFrame + (nLocal7 < 1 ? 1 : nLocal7);
-            D2StatListStrc* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal6, pLocal1->wAuraTargetState);
+            D2StatListStrc* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal6, ptSkill->wAuraTargetState);
             if (!pLocal9)
             {
                 int nLocal10 = UnitGetIdEx(pLocal6, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 0x9EA);
@@ -4304,11 +4304,11 @@ int SKILLS_SrvDo002_Kick_PowerStrike_MonIceSpear_Impale_Bash_Stun_Concentrate_Be
                     return 1;
             }
             EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal6, 12, nLocal8, 0, 0, 0);
-            SKILLS_GetPassiveState(pLocal6, pLocal1->wAuraTargetState, 1);
-            sub_0000000140914A40(pLocal9, pLocal1->wAuraTargetState);
+            SKILLS_GetPassiveState(pLocal6, ptSkill->wAuraTargetState, 1);
+            sub_0000000140914A40(pLocal9, ptSkill->wAuraTargetState);
             sub_0000000140911120(pLocal6, (D2StatListExStrc*)pLocal9, 1);
             sub_0000000140915950((Object_140915950*)pLocal9, (void*)SKILLS_RemoveStateAndRefreshPassives);
-            SKILLS_ApplyAuraStatsToStatList(pLocal6, pLocal9, pLocal1, nArg3, nArg4);
+            SKILLS_ApplyAuraStatsToStatList(pLocal6, pLocal9, ptSkill, nArg3, nArg4);
         }
     }
     return 1;

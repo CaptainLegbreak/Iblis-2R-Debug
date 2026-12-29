@@ -722,15 +722,15 @@ static int sub_00000001404D26D0()
 }
 
 // 0x00000001404D2760
-static void* sub_00000001404D2760(int nArg1)
+static void* sub_00000001404D2760(int index)
 {
 #line 51 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\spellsel.cpp"
-    BC_ASSERT_TEXT(nArg1 >= 0 && nArg1 < 16, "index >= 0 && index < MAX_HOTKEYS");
+    BC_ASSERT_TEXT(index >= 0 && index < 16, "index >= 0 && index < MAX_HOTKEYS");
     if (sub_0000000140336790())
     {
-        return (Object_1404D1610*)g_0000000149D5FC70 + (nArg1 + sub_00000001404D26D0());
+        return (Object_1404D1610*)g_0000000149D5FC70 + (index + sub_00000001404D26D0());
     }
-    return (Object_1404D1610*)g_0000000149D5FA60 + nArg1;
+    return (Object_1404D1610*)g_0000000149D5FA60 + index;
 }
 
 // 0x00000001404D27F0

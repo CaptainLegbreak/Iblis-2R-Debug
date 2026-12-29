@@ -1010,12 +1010,12 @@ void sub_00000001406F7010(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
 void* sub_00000001406F79B0(Object_140349160* pArg1, int nArg2, void* pArg3, void* pArg4, void* pArg5)
 {
     sub_00000001403D3440(pArg1, nArg2);
-    pArg1->p10 = pArg3;
+    pArg1->allocator_ = pArg3;
     pArg1->p18 = nullptr;
-    void* pLocal1 = &pArg1->n20;
+    void* pLocal1 = &pArg1->stack_;
     sub_0000000140354A00(pLocal1, pArg5, pArg4);
     sub_0000000140355B40((Object_140355B40*)(&pArg1->n50));
-    if (!pArg1->p10)
+    if (!pArg1->allocator_)
     {
         void* pLocal2 = sub_00000001437D54F0(40);
         void* pLocal3;
@@ -1023,7 +1023,7 @@ void* sub_00000001406F79B0(Object_140349160* pArg1, int nArg2, void* pArg3, void
             pLocal3 = sub_00000001403543D0(pLocal2, (void*)0x10000, nullptr);
         else
             pLocal3 = nullptr;
-        pArg1->p10 = pLocal3;
+        pArg1->allocator_ = pLocal3;
         pArg1->p18 = pLocal3;
     }
     return pArg1;
@@ -1053,8 +1053,8 @@ void* sub_00000001406F8890(Object_140471D70* pArg1)
 void sub_00000001406F9770(Object_1406F9770* pArg1, int nArg2)
 {
 #line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_00000001406FA6A0(&pArg1->n00), "m_func.Impl()");
-    Object_1406F9770_1** pLocal1 = (Object_1406F9770_1**)sub_00000001406FA6A0(&pArg1->n00);
+    BC_ASSERT_TEXT(sub_00000001406FA6A0(&pArg1->m_func), "m_func.Impl()");
+    Object_1406F9770_1** pLocal1 = (Object_1406F9770_1**)sub_00000001406FA6A0(&pArg1->m_func);
     ((*pLocal1)->p08)(pLocal1, sub_0000000140472BD0(&nArg2));
 }
 

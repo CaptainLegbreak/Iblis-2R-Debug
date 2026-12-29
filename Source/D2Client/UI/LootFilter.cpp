@@ -353,10 +353,10 @@ bool sub_0000000140640800(Object_140471D70* pArg1, void* pArg2)
 }
 
 // 0x00000001406408C0
-bool sub_00000001406408C0(Object_140471D70* pArg1, Object_1406408C0* pArg2)
+bool sub_00000001406408C0(Object_140471D70* pArg1, D2LootFilterItemDataStrc* lfItemData)
 {
 #line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    BC_ASSERT_TEXT(pArg2->p00 && pArg2->p08, "lfItemData.hItem && lfItemData.itemStats");
+    BC_ASSERT_TEXT(lfItemData->hItem && lfItemData->itemStats, "lfItemData.hItem && lfItemData.itemStats");
     unsigned char nLocal1 = !sub_0000000140646220((Object_140471D70*)pArg1) && !sub_00000001406463D0((Object_140471D70*)pArg1) ? false : true;
     unsigned char nLocal2 = (unsigned char)sub_0000000140646130((Object_140471D70*)pArg1);
     unsigned char nLocal3 = (unsigned char)sub_0000000140646180((Object_140471D70*)pArg1);
@@ -368,39 +368,39 @@ bool sub_00000001406408C0(Object_140471D70* pArg1, Object_1406408C0* pArg2)
         return false;
     }
     bool nLocal7 = 0;
-    E8 nLocal8 = (E8)(pArg2->p18 ? (unsigned char)sub_0000000140646110(pArg2->p18) : (unsigned char)0);
+    E8 nLocal8 = (E8)(lfItemData->p18 ? (unsigned char)sub_0000000140646110(lfItemData->p18) : (unsigned char)0);
 #line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    BC_ASSERT_TEXT((int)nLocal8 < DataTablesGetNumItemUICategories(UnitGetGameVersion((UNIT const*)pArg2->p00)), "static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))");
+    BC_ASSERT_TEXT((int)nLocal8 < DataTablesGetNumItemUICategories(UnitGetGameVersion((UNIT const*)lfItemData->hItem)), "static_cast<uint8>(uiCat) < DataTablesGetNumItemUICategories(UnitGetGameVersion(lfItemData.hItem))");
     if (nLocal8 == E8())
     {
-        if (sub_00000001406463F0((Object_140471D70*)pArg1) && pArg2->p08->n12E == 4)
+        if (sub_00000001406463F0((Object_140471D70*)pArg1) && lfItemData->itemStats->n12E == 4)
         {
-            nLocal7 = sub_0000000140646410((Object_140471D70*)pArg1) ? StatsGetCurrentStat((UNIT*)pArg2->p00, 14, 0) > pArg1->n104 : StatsGetCurrentStat((UNIT*)pArg2->p00, 14, 0) < pArg1->n104;
+            nLocal7 = sub_0000000140646410((Object_140471D70*)pArg1) ? StatsGetCurrentStat((UNIT*)lfItemData->hItem, 14, 0) > pArg1->n104 : StatsGetCurrentStat((UNIT*)lfItemData->hItem, 14, 0) < pArg1->n104;
         }
         return (bool)nLocal7;
     }
-    if (sub_00000001406413C0(pArg1, (Object_1406413C0*)pArg2->p18))
+    if (sub_00000001406413C0(pArg1, (Object_1406413C0*)lfItemData->p18))
     {
-        unsigned char nLocal9 = nLocal1 ? (unsigned char)sub_0000000140641480((Object_140471D70*)pArg1, (Object_140641480*)pArg2->p10) : (unsigned char)1;
+        unsigned char nLocal9 = nLocal1 ? (unsigned char)sub_0000000140641480((Object_140471D70*)pArg1, (Object_140641480*)lfItemData->p10) : (unsigned char)1;
         if (nLocal9)
         {
-            if (!pArg2->p18->n0A)
+            if (!lfItemData->p18->n0A)
             {
-                nLocal7 = (!nLocal2 && !nLocal3 && nLocal1) || (nLocal2 && (sub_0000000140641550((Object_140471D70*)pArg1, &nLocal8) || sub_0000000140641550((Object_140471D70*)pArg1, &pArg2->n24))) || (nLocal3 && sub_00000001406415D0((Object_140471D70*)pArg1, pArg2->p08->n80));
+                nLocal7 = (!nLocal2 && !nLocal3 && nLocal1) || (nLocal2 && (sub_0000000140641550((Object_140471D70*)pArg1, &nLocal8) || sub_0000000140641550((Object_140471D70*)pArg1, &lfItemData->n24))) || (nLocal3 && sub_00000001406415D0((Object_140471D70*)pArg1, lfItemData->itemStats->n80));
             }
             else
             {
-                unsigned char nLocal10 = nLocal4 ? (unsigned char)sub_00000001406412E0((Object_140471D70*)pArg1, pArg2->n20) : (unsigned char)1;
+                unsigned char nLocal10 = nLocal4 ? (unsigned char)sub_00000001406412E0((Object_140471D70*)pArg1, lfItemData->n20) : (unsigned char)1;
                 if (nLocal10)
                 {
-                    nLocal7 = (!nLocal2 && !nLocal3 && (nLocal1 || nLocal4)) || (nLocal2 && (sub_0000000140641550((Object_140471D70*)pArg1, &nLocal8) || sub_0000000140641550((Object_140471D70*)pArg1, &pArg2->n24))) || (nLocal3 && sub_00000001406415D0((Object_140471D70*)pArg1, pArg2->p08->n80));
+                    nLocal7 = (!nLocal2 && !nLocal3 && (nLocal1 || nLocal4)) || (nLocal2 && (sub_0000000140641550((Object_140471D70*)pArg1, &nLocal8) || sub_0000000140641550((Object_140471D70*)pArg1, &lfItemData->n24))) || (nLocal3 && sub_00000001406415D0((Object_140471D70*)pArg1, lfItemData->itemStats->n80));
                 }
             }
         }
     }
     else
     {
-        nLocal7 = (nLocal5 && (((bool(*)(Object_140471D70*, void*))sub_0000000140641690)((Object_140471D70*)pArg1, &nLocal8) || ((bool(*)(Object_140471D70*, void*))sub_0000000140641690)((Object_140471D70*)pArg1, &pArg2->n24))) || (nLocal6 && sub_0000000140641710((Object_140471D70*)pArg1, pArg2->p08->n80));
+        nLocal7 = (nLocal5 && (((bool(*)(Object_140471D70*, void*))sub_0000000140641690)((Object_140471D70*)pArg1, &nLocal8) || ((bool(*)(Object_140471D70*, void*))sub_0000000140641690)((Object_140471D70*)pArg1, &lfItemData->n24))) || (nLocal6 && sub_0000000140641710((Object_140471D70*)pArg1, lfItemData->itemStats->n80));
     }
     return (bool)nLocal7;
 }
@@ -672,7 +672,7 @@ void* sub_0000000140641790(Object_14046E160* pArg1, Object_14046E160* pArg2)
 {
     if (pArg1 != pArg2)
     {
-        sub_0000000140645840(&pArg1->n00, sub_0000000140473D30(&pArg2->n00));
+        sub_0000000140645840(&pArg1->m_rules, sub_0000000140473D30(&pArg2->m_rules));
         String_000000014005D040(&pArg1->n18, sub_00000001403352C0(&pArg2->n18));
     }
     return pArg1;
@@ -695,10 +695,10 @@ bool sub_0000000140641800(void* pArg1, void* pArg2)
 bool sub_0000000140641860(Object_140641860* pArg1, unsigned long long nArg2)
 {
 #line 350 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    if (BC_VERIFY_TEXT((void*)nArg2 < sub_0000000140480FC0(&pArg1->n00), "index < m_rules.size()"))
+    if (BC_VERIFY_TEXT((void*)nArg2 < sub_0000000140480FC0(&pArg1->m_rules), "index < m_rules.size()"))
     {
         void* pLocal1 = pArg1;
-        sub_0000000140648AC0((Object_140641860*)pLocal1, (Object_140648AC0*)((Object_140471D70*)sub_0000000140646A70(&pArg1->n00) + (nArg2)));
+        sub_0000000140648AC0((Object_140641860*)pLocal1, (Object_140648AC0*)((Object_140471D70*)sub_0000000140646A70(&pArg1->m_rules) + (nArg2)));
         return true;
     }
     else
@@ -708,13 +708,13 @@ bool sub_0000000140641860(Object_140641860* pArg1, unsigned long long nArg2)
 }
 
 // 0x00000001406418F0
-bool sub_00000001406418F0(Object_14046E160* pArg1, void* pArg2, void* pArg3)
+bool sub_00000001406418F0(Object_14046E160* pArg1, void* index, void* pArg3)
 {
 #line 363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
-    if (BC_VERIFY_TEXT(pArg2 < sub_0000000140480FC0(&pArg1->n00), "index < m_rules.size()"))
+    if (BC_VERIFY_TEXT(index < sub_0000000140480FC0(&pArg1->m_rules), "index < m_rules.size()"))
     {
         void* pLocal1 = pArg1;
-        void* pLocal2 = sub_0000000140645AB0(pLocal1, pArg2);
+        void* pLocal2 = sub_0000000140645AB0(pLocal1, index);
         return sub_0000000140640800((Object_140471D70*)pLocal2, pArg3);
     }
     else
@@ -989,9 +989,9 @@ bool sub_00000001406427E0(Object_1406427E0* pArg1, void* pArg2)
     void* pLocal1 = sub_0000000140641D70((Object_140641D70*)(&pArg1->n00));
     if (!sub_0000000140480FC0(sub_0000000140479BC0(pLocal1)))
         return true;
-    Object_1406408C0 tLocal2;
+    D2LootFilterItemDataStrc tLocal2;
     sub_00000001406405F0(&tLocal2, pArg2);
-    if (((Object_1406427E0_2 *)tLocal2.p08)->n13A)
+    if (((Object_1406427E0_2 *)tLocal2.itemStats)->n13A)
         return true;
     unsigned char nLocal3 = 0;
     Object_14046E160* pLocal4 = (Object_14046E160*)sub_0000000140479BC0(pLocal1);
@@ -1003,7 +1003,7 @@ bool sub_00000001406427E0(Object_1406427E0* pArg1, void* pArg2)
             continue;
         if (nLocal3 && !sub_0000000140646410((Object_140471D70*)pLocal7))
             continue;
-        bool bLocal8 = sub_00000001406408C0((Object_140471D70*)pLocal7, (Object_1406408C0*)(&tLocal2));
+        bool bLocal8 = sub_00000001406408C0((Object_140471D70*)pLocal7, (D2LootFilterItemDataStrc*)(&tLocal2));
         unsigned char* pLocal9 = (unsigned char*)(&bLocal8);
         if (*pLocal9)
         {
@@ -1196,7 +1196,7 @@ bool sub_0000000140646220(Object_140471D70* pArg1)
 // 0x0000000140646270
 bool sub_0000000140646270(Object_14046E160* pArg1)
 {
-    return sub_0000000140480FC0(&pArg1->n00) >= (void*)32;
+    return sub_0000000140480FC0(&pArg1->m_rules) >= (void*)32;
 }
 
 // 0x00000001406462C0
@@ -1248,16 +1248,16 @@ void sub_0000000140646910(Object_14047C180* pArg1, void* pArg2)
 // 0x0000000140646EC0
 void* sub_0000000140646EC0(Object_14046E160* pArg1)
 {
-    return &(*(Object_140471D70 **)&pArg1->n00)[(long long)(*(void **)&pArg1->n08)];
+    return &(*(Object_140471D70 **)&pArg1->m_rules)[(long long)(*(void **)&pArg1->n08)];
 }
 
 // 0x0000000140648AC0
 void* sub_0000000140648AC0(Object_140641860* pArg1, Object_140648AC0* pArg2)
 {
     Object_140648AC0* pLocal1 = pArg2;
-    void* pLocal2 = sub_0000000140644E60(&pLocal1->n108, &(*(Object_140471D70 **)&pArg1->n00)[pArg1->n08], pLocal1);
+    void* pLocal2 = sub_0000000140644E60(&pLocal1->n108, &(*(Object_140471D70 **)&pArg1->m_rules)[pArg1->n08], pLocal1);
     unsigned char nLocal3;
-    sub_0000000140471D70((Object_140471D70*)pLocal2, &(*(Object_140471D70 **)&pArg1->n00)[pArg1->n08], nLocal3);
+    sub_0000000140471D70((Object_140471D70*)pLocal2, &(*(Object_140471D70 **)&pArg1->m_rules)[pArg1->n08], nLocal3);
     --pArg1->n08;
     return pLocal1;
 }
@@ -1271,15 +1271,15 @@ void* sub_00000001406499E0(void* pArg1)
 // 0x0000000140649A00
 void sub_0000000140649A00(Object_14046E160* pArg1, void* pArg2)
 {
-    unsigned long long nLocal1 = (Object_140471D70*)sub_0000000140472350(pArg2) - (*(Object_140471D70 **)&pArg1->n00);
+    unsigned long long nLocal1 = (Object_140471D70*)sub_0000000140472350(pArg2) - (*(Object_140471D70 **)&pArg1->m_rules);
     if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
         sub_000000014064A020(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_140471D70* pLocal2 = &(*(Object_140471D70 **)&pArg1->n00)[pArg1->n08];
+    Object_140471D70* pLocal2 = &(*(Object_140471D70 **)&pArg1->m_rules)[pArg1->n08];
     if (nLocal1 < pArg1->n08)
     {
         unsigned char nLocal3;
         unsigned char nLocal4 = nLocal3;
-        Object_140471D70* pLocal5 = (Object_140471D70*)sub_0000000140644E40(&(*(Object_140471D70 **)&pArg1->n00)[nLocal1]);
+        Object_140471D70* pLocal5 = (Object_140471D70*)sub_0000000140644E40(&(*(Object_140471D70 **)&pArg1->m_rules)[nLocal1]);
         sub_0000000140643940(pLocal2, pLocal5, nLocal4);
     }
     else
