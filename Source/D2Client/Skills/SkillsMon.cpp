@@ -72,8 +72,8 @@ void* sub_000000014071AEA0(void* pArg1)
         {
             return pLocal1;
         }
-        int nSkill = STATLIST_GetStatValue(nLocal4, (D2StatListStrc*)pLocal5, 350, 0);
-        int nLevel = STATLIST_GetStatValue(nLocal4, (D2StatListStrc*)pLocal5, 351, 0);
+        int nSkill = STATLIST_GetStatValue(nLocal4, (TStats*)pLocal5, 350, 0);
+        int nLevel = STATLIST_GetStatValue(nLocal4, (TStats*)pLocal5, 351, 0);
 #line 1884 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsMon.cpp"
         BC_ASSERT_TEXT(nSkill > 0 && nSkill < DataTablesGetNumSkills(nLocal4), "nSkill > 0 && nSkill < DataTablesGetNumSkills(ver)");
         if (nSkill <= 0 || nSkill >= DataTablesGetNumSkills(nLocal4))
@@ -98,7 +98,7 @@ void* sub_000000014071AEA0(void* pArg1)
         {
             return pLocal1;
         }
-        int nLocal10 = STATLIST_GetStatValue(nLocal4, (D2StatListStrc*)pLocal5, 202, 0);
+        int nLocal10 = STATLIST_GetStatValue(nLocal4, (TStats*)pLocal5, 202, 0);
         if (!nLocal10)
         {
             nLocal10 = sub_000000014036B240();

@@ -56,7 +56,7 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
     if (pLocal2)
     {
         Object_140B91C50_1 tLocal3;
-        tLocal3.p10 = ClientGetControlUnit((D2ClientStrc*)(*(void**)&pLocal2->pClientList), 0);
+        tLocal3.p10 = ClientGetControlUnit((SCLIENT*)(*(void**)&pLocal2->pClientList), 0);
         if (tLocal3.p10)
         {
             tLocal1.n08 = UnitGetGameX((UNIT*)tLocal3.p10);

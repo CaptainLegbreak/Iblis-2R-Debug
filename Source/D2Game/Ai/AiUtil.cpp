@@ -1398,7 +1398,7 @@ static void* AIUTIL_FindPlayerTargetInAdjacentRooms(void* pArg1, UNIT* pArg2, vo
     RoomGetClientRooms(pLocal1, (ROOM***)(&pLocal2), (int*)(&nLocal3));
     for (unsigned int nLocal4 = 0; nLocal4 < nLocal3; ++nLocal4)
     {
-        D2ClientStrc** pLocal5;
+        SCLIENT** pLocal5;
         unsigned long long nLocal6;
         sub_000000014090DCB0((ROOM*)(pLocal2[(unsigned long long)nLocal4]), &pLocal5, &nLocal6);
         for (unsigned long long nLocal7 = 0; nLocal7 < nLocal6; ++nLocal7)

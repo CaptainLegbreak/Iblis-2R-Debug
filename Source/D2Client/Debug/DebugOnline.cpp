@@ -1486,7 +1486,7 @@ static void sub_00000001405D18D0(unsigned char nArg1)
         if (StatsGetState((UNIT*)pLocal1, 121))
         {
             void* pLocal2 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pLocal1), 121);
-            int nLocal3 = sub_0000000140914A00((D2StatListStrc*)pLocal2);
+            int nLocal3 = sub_0000000140914A00((TStats*)pLocal2);
             *(unsigned char*)g_0000000149969928 = 0;
             g_0000000149969930 = nLocal3;
         }
@@ -1529,7 +1529,7 @@ static void sub_00000001405D18D0(unsigned char nArg1)
             if (StatsGetState(pLocal17, 121))
             {
                 void* pLocal19 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pLocal17), 121);
-                int nLocal20 = sub_0000000140914A00((D2StatListStrc*)pLocal19) - pLocal18->n170;
+                int nLocal20 = sub_0000000140914A00((TStats*)pLocal19) - pLocal18->n170;
                 *(unsigned char*)g_0000000149969928 = 0;
                 g_0000000149969934 = nLocal20;
             }

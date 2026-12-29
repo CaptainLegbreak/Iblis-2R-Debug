@@ -32,9 +32,8 @@ struct Object_1409151A0;
 struct Object_140917C80;
 struct Object_14091D3F0;
 struct Object_14091DE30;
-struct Object_14091E560;
-struct Object_14091E590;
-struct Object_14091E830;
+struct TStats;
+struct D2StatListExStrc;
 struct Object_1409229A0_1;
 struct Object_140923BE0;
 struct Object_140923CC0;
@@ -625,25 +624,6 @@ struct Object_140906EB0
 struct Object_140924FB0
 {
     void* _unk0x00[3];
-};
-
-struct Object_14091E590
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x8F];
-    void* p90;                              // 0x90
-    void* p98;                              // 0x98
-    void* pA0;                              // 0xA0
-    unsigned char nA8;                      // 0xA8
-    char _unk0xA9[0x17];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0x17];
-    unsigned char nD8;                      // 0xD8
-    char _unk0xD9[0xA17];
-    int aAF0[1];                            // 0xAF0
-    char _unk0xAF4[0x7C];
-    void* pB70;                             // 0xB70
-    void* pB78;                             // 0xB78
 };
 
 struct Object_1409AC930
@@ -1856,52 +1836,6 @@ struct Object_140A66210_4
     unsigned char n00;                      // 0x00
     char _unk0x01;
     short _unk0x02;
-};
-
-struct Object_14091E560
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    float f24;                              // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    unsigned char n30;                      // 0x30
-    char _unk0x31[0x17];
-    unsigned char a48[28];                  // 0x48
-    void* p68;                              // 0x68
-    void* p70;                              // 0x70
-    void* p78;                              // 0x78
-    void* p80;                              // 0x80
-    void* p88;                              // 0x88
-};
-
-struct Object_14091E830
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    float f24;                              // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    unsigned char n30;                      // 0x30
-    char _unk0x31[0x17];
-    unsigned char a48[28];                  // 0x48
-    void* p68;                              // 0x68
-    void* p70;                              // 0x70
-    void* p78;                              // 0x78
-    void* p80;                              // 0x80
-    void* p88;                              // 0x88
 };
 
 struct Object_140A0D460

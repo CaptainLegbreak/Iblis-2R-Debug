@@ -18,23 +18,12 @@ struct Array_140921520;
 struct D2SkillStrc;
 struct D2StatEntryStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2StatStrc;
 struct D2UnitStrc;
 struct Element_140921520;
-struct Object_140914550;
-struct Object_1409148A0;
-struct Object_1409148F0;
-struct Object_140914910;
-struct Object_140914940;
-struct Object_140914C00;
-struct Object_140914CC0;
 struct Object_140914E60;
 struct Object_1409156D0_2;
-struct Object_140915840;
-struct Object_140915950;
-struct Object_140915990;
-struct Object_1409166D0;
 struct Object_140917C80;
 struct Object_140918E60;
 struct Object_14091C690;
@@ -45,20 +34,12 @@ struct Object_14091D3F0;
 struct Object_14091D5B0;
 struct Object_14091DAD0;
 struct Object_14091DE30;
-struct Object_14091E260;
-struct Object_14091E2F0;
-struct Object_14091E560;
-struct Object_14091E590;
 struct Object_14091E680;
 struct Object_14091E680_1;
-struct Object_14091E830;
 struct Object_14091ED20;
 struct Object_1409212C0;
 struct Object_1409229A0;
 struct Object_14379ECC0;
-struct sub_0000000140914D20_Object;
-struct sub_0000000140914D70_Object;
-struct sub_0000000140914DC0_Object;
 struct sub_0000000140915D60_Owner;
 
 // States.cpp
@@ -113,8 +94,8 @@ int sub_00000001409D3520(unsigned char ver, int nShift);   // 0x00000001409D3520
 void sub_0000000140910DA0(void* hUnit, int nArg2, void* pArg3, void* pArg4);   // 0x0000000140910DA0
 void sub_0000000140911060(UNIT* hUnit);   // 0x0000000140911060
 void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3);   // 0x0000000140911120
-void sub_00000001409116E0(unsigned char nArg1, D2StatListExStrc* pArg2);   // 0x00000001409116E0
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* hUnit, int nArg2);   // 0x0000000140911C30
+void sub_00000001409116E0(unsigned char nArg1, TStats* pArg2);   // 0x00000001409116E0
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* hUnit, int nArg2);   // 0x0000000140911C30
 void* sub_0000000140911CF0(UNIT* unit, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140911CF0
 void* sub_0000000140911E50(void* pArg1, UNIT* unit, int nArg3);   // 0x0000000140911E50
 int sub_0000000140911FB0(UNIT* unit, int nArg2);   // 0x0000000140911FB0
@@ -145,43 +126,43 @@ void* sub_0000000140913EA0(UNIT* hUnit);   // 0x0000000140913EA0
 void sub_0000000140913F90(UNIT* hUnit, int nArg2, float fArg3);   // 0x0000000140913F90
 void sub_00000001409142A0(UNIT* hUnit);   // 0x00000001409142A0
 void sub_00000001409143F0(UNIT* hUnit);   // 0x00000001409143F0
-int sub_0000000140914550(Object_140914550* hStats);   // 0x0000000140914550
+int sub_0000000140914550(TStats* hStats);   // 0x0000000140914550
 int sub_00000001409145D0(void* hUnit);   // 0x00000001409145D0
 void* sub_0000000140914660(int nArg1, int nArg2, int nArg3, int nArg4);   // 0x0000000140914660
-void sub_00000001409147C0(unsigned char nArg1, D2StatListStrc* pArg2);   // 0x00000001409147C0
-int sub_0000000140914810(D2StatListStrc* pArg1);   // 0x0000000140914810
-int sub_0000000140914850(D2StatListStrc* pArg1);   // 0x0000000140914850
-void* sub_00000001409148A0(Object_1409148A0* pArg1);   // 0x00000001409148A0
-void sub_00000001409148F0(Object_1409148F0* pArg1, int nArg2);   // 0x00000001409148F0
-void sub_0000000140914910(Object_140914910* pArg1, int nArg2, int* pArg3);   // 0x0000000140914910
-void sub_0000000140914940(Object_140914940* pArg1, int nArg2, int nArg3);   // 0x0000000140914940
-void sub_0000000140914970(D2StatListStrc* pArg1, int nArg2, int nArg3);   // 0x0000000140914970
-void sub_00000001409149A0(D2StatListStrc* pArg1, int nArg2);   // 0x00000001409149A0
-int sub_0000000140914A00(D2StatListStrc* pArg1);   // 0x0000000140914A00
-void sub_0000000140914A40(D2StatListStrc* pArg1, int nArg2);   // 0x0000000140914A40
-int sub_0000000140914A80(D2StatListStrc* pArg1);   // 0x0000000140914A80
+void sub_00000001409147C0(unsigned char nArg1, TStats* pArg2);   // 0x00000001409147C0
+int sub_0000000140914810(TStats* pArg1);   // 0x0000000140914810
+int sub_0000000140914850(TStats* pArg1);   // 0x0000000140914850
+void* sub_00000001409148A0(TStats* pArg1);   // 0x00000001409148A0
+void sub_00000001409148F0(TStats* pArg1, int nArg2);   // 0x00000001409148F0
+void sub_0000000140914910(TStats* pArg1, int nArg2, int* pArg3);   // 0x0000000140914910
+void sub_0000000140914940(TStats* pArg1, int nArg2, int nArg3);   // 0x0000000140914940
+void sub_0000000140914970(TStats* pArg1, int nArg2, int nArg3);   // 0x0000000140914970
+void sub_00000001409149A0(TStats* pArg1, int nArg2);   // 0x00000001409149A0
+int sub_0000000140914A00(TStats* pArg1);   // 0x0000000140914A00
+void sub_0000000140914A40(TStats* pArg1, int nArg2);   // 0x0000000140914A40
+int sub_0000000140914A80(TStats* pArg1);   // 0x0000000140914A80
 int sub_0000000140914AB0(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3, unsigned short nArg4);   // 0x0000000140914AB0
-int STATLIST_GetBaseStatValue(unsigned char nArg1, D2StatListStrc* pArg2, int nArg3, unsigned short nArg4);   // 0x0000000140914B70
-void sub_0000000140914C00(Object_140914C00* hStats, int nArg2);   // 0x0000000140914C00
+int STATLIST_GetBaseStatValue(unsigned char nArg1, TStats* pArg2, int nArg3, unsigned short nArg4);   // 0x0000000140914B70
+void sub_0000000140914C00(TStats* hStats, int nArg2);   // 0x0000000140914C00
 void SKILLS_SetFlags(D2SkillStrc* hStats, int nValue);   // 0x0000000140914C60
-void sub_0000000140914CC0(Object_140914CC0* hStats, int nArg2);   // 0x0000000140914CC0
-int sub_0000000140914D20(sub_0000000140914D20_Object* hStats);   // 0x0000000140914D20
-int sub_0000000140914D70(sub_0000000140914D70_Object* hStats);   // 0x0000000140914D70
-int sub_0000000140914DC0(sub_0000000140914DC0_Object* hStats);   // 0x0000000140914DC0
+void sub_0000000140914CC0(TStats* hStats, int nArg2);   // 0x0000000140914CC0
+int sub_0000000140914D20(TStats* hStats);   // 0x0000000140914D20
+int sub_0000000140914D70(TStats* hStats);   // 0x0000000140914D70
+int sub_0000000140914DC0(TStats* hStats);   // 0x0000000140914DC0
 void StatListSetStat(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x0000000140914E10
 int sub_0000000140914E60(unsigned char nArg1, Object_140914E60* pArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x0000000140914E60
 void sub_0000000140914FB0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, unsigned short nArg5, void* pArg6);   // 0x0000000140914FB0
 int sub_0000000140915010(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3, int nArg4, unsigned short nArg5, void* pArg6);   // 0x0000000140915010
 int sub_00000001409151A0(void* pArg1, int nArg2);   // 0x00000001409151A0
 void StatListAddStat(unsigned char nArg1, Object_140914E60* pArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x0000000140915220
-void sub_0000000140915380(unsigned char nArg1, D2StatListStrc* pArg2);   // 0x0000000140915380
+void sub_0000000140915380(unsigned char nArg1, TStats* pArg2);   // 0x0000000140915380
 void* sub_0000000140915440(void* pArg1, int nArg2);   // 0x0000000140915440
 int sub_00000001409154B0(unsigned char nArg1, void* pArg2, int nArg3);   // 0x00000001409154B0
 int sub_00000001409154F0(void* hUnit, D2StatEntryStrc* pArg2, int nArg3);   // 0x00000001409154F0
 int StatsGetStatsInList(void* pArg1, Object_1409156D0_2* ptBuf, int nArg3);   // 0x00000001409156D0
-void sub_0000000140915840(unsigned char nArg1, void* hSumList, Object_140915840* hAddList);   // 0x0000000140915840
-void sub_0000000140915950(Object_140915950* pArg1, void* pArg2);   // 0x0000000140915950
-void sub_0000000140915990(Object_140915990* pArg1, void* pArg2);   // 0x0000000140915990
+void sub_0000000140915840(unsigned char nArg1, void* hSumList, TStats* hAddList);   // 0x0000000140915840
+void sub_0000000140915950(TStats* pArg1, void* pArg2);   // 0x0000000140915950
+void sub_0000000140915990(TStats* pArg1, void* pArg2);   // 0x0000000140915990
 int sub_00000001409159D0(D2UnitStrc* pArg1, int nArg2, int nArg3);   // 0x00000001409159D0
 void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140915AD0
 void* sub_0000000140915D10(void* pArg1);   // 0x0000000140915D10
@@ -197,7 +178,7 @@ int sub_0000000140916200(void* pArg1, int nArg2);   // 0x0000000140916200
 void sub_0000000140916250(UNIT* pArg1);   // 0x0000000140916250
 void sub_0000000140916280(UNIT* pArg1);   // 0x0000000140916280
 void sub_00000001409162B0(UNIT* pArg1);   // 0x00000001409162B0
-int STATLIST_GetStatValue(unsigned char nDataFlag, D2StatListStrc* pStatList, int nStatId, unsigned short nLayer);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char nDataFlag, TStats* pStatList, int nStatId, unsigned short nLayer);   // 0x00000001409162E0
 int sub_0000000140916320(unsigned char nArg1, void* pArg2, D2StatStrc* pArg3);   // 0x0000000140916320
 void sub_0000000140916380(void* pArg1, void* hDye);   // 0x0000000140916380
 int sub_0000000140916410(unsigned char nArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140916410
@@ -207,7 +188,7 @@ void sub_0000000140916530(unsigned char nArg1, void* hStatsList, int nArg3);   /
 void sub_00000001409165B0(void* hStatsList, int nArg2);   // 0x00000001409165B0
 int sub_0000000140916610(void* hClient);   // 0x0000000140916610
 void sub_0000000140916670(void* hStatsList, int nArg2);   // 0x0000000140916670
-int sub_00000001409166D0(Object_1409166D0* hStatsList);   // 0x00000001409166D0
+int sub_00000001409166D0(TStats* hStatsList);   // 0x00000001409166D0
 int sub_0000000140916730(void* pArg1, int nArg2, void* pArg3, int nArg4);   // 0x0000000140916730
 int sub_0000000140916770(UNIT* pArg1, int nArg2, void* pArg3, int nArg4);   // 0x0000000140916770
 int sub_0000000140916820(UNIT* pArg1, int nArg2);   // 0x0000000140916820
@@ -222,10 +203,10 @@ bool sub_0000000140917E30(int nArg1, int nArg2);   // 0x0000000140917E30
 int sub_0000000140917ED0(D2StatListExStrc* pArg1, int nArg2);   // 0x0000000140917ED0
 int sub_0000000140918E60(D2StatListExStrc* pArg1, int nArg2, Object_140918E60* pArg3, void* pArg4);   // 0x0000000140918E60
 void sub_0000000140919340(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3, int nArg4, UNIT* pArg5);   // 0x0000000140919340
-void sub_00000001409198D0(unsigned char nArg1, D2StatListStrc* pArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x00000001409198D0
+void sub_00000001409198D0(unsigned char nArg1, TStats* pArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x00000001409198D0
 void sub_0000000140919970(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, unsigned short nArg5);   // 0x0000000140919970
-int sub_0000000140919A00(unsigned char nArg1, D2StatListStrc* pArg2, int nArg3, unsigned short nArg4);   // 0x0000000140919A00
-int sub_0000000140919A70(unsigned char nArg1, D2StatListStrc* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140919A70
+int sub_0000000140919A00(unsigned char nArg1, TStats* pArg2, int nArg3, unsigned short nArg4);   // 0x0000000140919A00
+int sub_0000000140919A70(unsigned char nArg1, TStats* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140919A70
 void* sub_0000000140919B40(D2StatListExStrc* pArg1, int dwState);   // 0x0000000140919B40
 void* sub_0000000140919C60(D2StatListExStrc* pArg1, int nArg2);   // 0x0000000140919C60
 long long sub_000000014091C4F0(void* pArg1, void* pArg2);   // 0x000000014091C4F0
@@ -244,13 +225,13 @@ void* sub_000000014091DAD0(Object_14091DAD0* pArg1, Object_14091DAD0* pArg2, int
 void sub_000000014091DD80(void*);   // 0x000000014091DD80
 void* sub_000000014091DE30(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014091DE30
 void* sub_000000014091DEC0(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014091DEC0
-void* sub_000000014091E260(Object_14091E260* pArg1);   // 0x000000014091E260
-void* sub_000000014091E2F0(Object_14091E2F0* pArg1);   // 0x000000014091E2F0
-void sub_000000014091E560(Object_14091E560* pArg1);   // 0x000000014091E560
-void sub_000000014091E590(Object_14091E590* pArg1);   // 0x000000014091E590
+void* sub_000000014091E260(TStats* pArg1);   // 0x000000014091E260
+void* sub_000000014091E2F0(D2StatListExStrc* pArg1);   // 0x000000014091E2F0
+void sub_000000014091E560(TStats* pArg1);   // 0x000000014091E560
+void sub_000000014091E590(D2StatListExStrc* pArg1);   // 0x000000014091E590
 void* sub_000000014091E680(Object_14091E680* pArg1, Object_14091E680_1* pArg2);   // 0x000000014091E680
-void* sub_000000014091E830(Object_14091E830* pArg1, Object_14091E560* pArg2);   // 0x000000014091E830
-void* sub_000000014091EA00(Object_14091E590* pArg1, Object_14091E590* pArg2);   // 0x000000014091EA00
+void* sub_000000014091E830(TStats* pArg1, TStats* pArg2);   // 0x000000014091E830
+void* sub_000000014091EA00(D2StatListExStrc* pArg1, D2StatListExStrc* pArg2);   // 0x000000014091EA00
 void* sub_000000014091ED20(Object_14091ED20** pArg1);   // 0x000000014091ED20
 bool sub_00000001409212C0(Object_1409212C0* pArg1);   // 0x00000001409212C0
 void sub_0000000140921520(Array_140921520* pThis, Array_140921520* pOther);   // 0x0000000140921520

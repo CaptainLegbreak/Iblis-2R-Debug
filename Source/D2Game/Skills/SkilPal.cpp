@@ -29,13 +29,9 @@ struct D2UnitStrc;
 struct Game;
 struct MissileParams;
 struct Object_1401B5340;
-struct D2StatListStrc;
+struct TStats;
 struct Object_140914850;
-struct Object_1409148F0;
-struct Object_140914910;
-struct Object_140914940;
 struct Object_140914A40;
-struct Object_140915950;
 struct Object_140914E60;
 struct Object_1409E9D90;
 struct Object_140BC19B0;
@@ -117,16 +113,16 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 void sub_0000000140BF3D20(D2GameStrc* ptGame, UNIT* hUnit, AuraCallback pfnCallback, void* pArgs);   // 0x0000000140BF3D20
 // iblis: differs the caller's types
 
-static void sub_0000000140E3A3A0(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList);
+static void sub_0000000140E3A3A0(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);
 static int sub_0000000140E3A410(Game* pArg1, UNIT* pArg2, int nArg3);
 static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static int sub_0000000140E3AFE0(UNIT* pArg1);
 static int sub_0000000140E3B360(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static UNIT* sub_0000000140E3B570(D2GameStrc* ptGame, UNIT* hUnit, int nIgnoredId);
 static int sub_0000000140E3B660(UNIT* pArg1);
-static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, D2StatListStrc* pArg4);
+static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, TStats* pArg4);
 static int SKILLS_CanConvertTarget(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5, void* pArg6, int nArg7);
-static void SKILLS_CurseStateCallback_HolyFreeze(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList);
+static void SKILLS_CurseStateCallback_HolyFreeze(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);
 static int SKILLS_AuraCallback_HolyFreeze(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static int sub_0000000140E3C000(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 
@@ -814,8 +810,8 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         hStatList = sub_0000000140914660(0x802, nExpire, nOwnerType, nOwnerId);
         if (!hStatList)
             return 0;
-        sub_0000000140914A40((D2StatListStrc*)((Object_140914A40*)hStatList), ptSkill->wAuraTargetState);
-        sub_0000000140915950((Object_140915950*)hStatList, (void*)((int(*)(unsigned char, UNIT*, int, Object_140914850*))sub_0000000140E3B7E0));
+        sub_0000000140914A40((TStats*)((Object_140914A40*)hStatList), ptSkill->wAuraTargetState);
+        sub_0000000140915950((TStats*)hStatList, (void*)((int(*)(unsigned char, UNIT*, int, Object_140914850*))sub_0000000140E3B7E0));
         sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_140914E60*)hStatList), 1);
         SKILLS_GetPassiveState(hTarget, ptSkill->wAuraTargetState, 1);
     }
@@ -834,7 +830,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     while (hOldList)
     {
         sub_00000001409160B0(hTarget, hOldList);
-        sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)((D2StatListStrc*)hOldList));
+        sub_00000001409147C0(ptGame->gameVersion, (TStats*)hOldList);
         hOldList = sub_0000000140912C50(hTarget, 8);
     }
     int nTargetLevel = StatsGetCurrentStat(hTarget, 12, 0);
@@ -847,7 +843,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         void* hLevelList = sub_0000000140914660(0, 0, nTargetType, nTargetId);
         if (!hLevelList)
             return 1;
-        sub_0000000140914A40((D2StatListStrc*)((Object_140914A40*)hLevelList), 109);
+        sub_0000000140914A40((TStats*)((Object_140914A40*)hLevelList), 109);
         sub_0000000140911120(hTarget, (D2StatListExStrc*)((Object_140914E60*)hLevelList), 1);
         int nLife = StatsGetCurrentStat(hTarget, 6, 0) >> 8;
         int nMaxLife = StatsGetCurrentMaxHP(hTarget) >> 8;
@@ -1039,7 +1035,7 @@ int sub_0000000140E39F00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 }
 
 // 0x0000000140E3A3A0
-static void sub_0000000140E3A3A0(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+static void sub_0000000140E3A3A0(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     SKILLS_GetPassiveState(hUnit, nState, 0);
     if (StatsGetState(hUnit, 85))
@@ -1060,7 +1056,7 @@ static int sub_0000000140E3A410(Game* pArg1, UNIT* pArg2, int nArg3)
         short nLocal6 = *pLocal4;
         if (StatsGetState(pArg2, nLocal6))
         {
-            D2StatListStrc* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nLocal6);
+            TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nLocal6);
             if (pLocal7)
             {
                 int nLocal8 = sub_0000000140916490(pLocal7) - pArg1->n170;
@@ -1099,16 +1095,16 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
     ptPulse->nCastId = sub_0000000140BF4DB0(pAuraCallback->pGame->gameVersion, hStatList, ptPulse->nCastId);
     unsigned int nFrame = SUNIT_GetGameFromUnit(hUnit)->nFrame;
 #line 341 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
-    if (sub_0000000140914850((D2StatListStrc*)hStatList) != UnitGetIdEx(pAuraCallback->pOwner, __FILE__, __LINE__))
+    if (sub_0000000140914850((TStats*)hStatList) != UnitGetIdEx(pAuraCallback->pOwner, __FILE__, __LINE__))
     {
-        sub_00000001409148F0((Object_1409148F0*)hStatList, nFrame + ptPulse->nLength);
+        sub_00000001409148F0((TStats*)hStatList, nFrame + ptPulse->nLength);
         for (int i = 0; i < 6; ++i)
         {
             if (!ptPulse->anValue[i])
                 continue;
             if (ptPulse->anStat[i] <= 0 || ptPulse->anStat[i] >= DataTablesGetNumStats(pAuraCallback->pGame->gameVersion))
                 continue;
-            sub_0000000140914940((Object_140914940*)hStatList, i, ptPulse->anStat[i]);
+            sub_0000000140914940((TStats*)hStatList, i, ptPulse->anStat[i]);
         }
     }
     unsigned int nEndFrame = sub_0000000140914880(hStatList);
@@ -1117,14 +1113,14 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         int nStat = 0;
         for (int i = 0; i < 6; ++i)
         {
-            sub_0000000140914910((Object_140914910*)hStatList, i, &nStat);
+            sub_0000000140914910((TStats*)hStatList, i, &nStat);
             if (nStat <= 0 || nStat >= DataTablesGetNumStats(pAuraCallback->pGame->gameVersion))
                 continue;
             int nValue = 0;
             D2ItemStatCostTxt* ptItemStatCostTxt = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(pAuraCallback->pGame->gameVersion, nStat));
             if (ptItemStatCostTxt && !(ptItemStatCostTxt->flags[0] & gdwBitMasks[3]))
             {
-                if (STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)hStatList, nStat, 0))
+                if (STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (TStats*)hStatList, nStat, 0))
                     sub_00000001409D1D40(hUnit, tCurse.nState, 1);
                 switch (nStat)
                 {
@@ -1182,7 +1178,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
             continue;
         if (!(ptItemStatCostTxt->flags[0] & gdwBitMasks[3]))
         {
-            int nOldValue = STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)hStatList, nStat, 0);
+            int nOldValue = STATLIST_GetStatValue(pAuraCallback->pGame->gameVersion, (TStats*)hStatList, nStat, 0);
             if (nOldValue != nValue)
                 sub_00000001409D1D40(hUnit, tCurse.nState, 1);
             switch (nStat)
@@ -1232,7 +1228,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
         if (hOldStatList)
         {
             sub_00000001409160B0(hUnit, hOldStatList);
-            sub_00000001409147C0(pAuraCallback->pGame->gameVersion, (D2StatListStrc*)hOldStatList);
+            sub_00000001409147C0(pAuraCallback->pGame->gameVersion, (TStats*)hOldStatList);
             sub_00000001409D1D40(hUnit, ptPulse->n90, 1);
         }
     }
@@ -1405,12 +1401,12 @@ static int sub_0000000140E3B660(UNIT* pArg1)
 }
 
 // 0x0000000140E3B7E0
-static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, D2StatListStrc* pArg4)
+static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, TStats* pArg4)
 {
     SKILLS_GetPassiveState(pArg2, nArg3, 0);
     SUNIT_SetAlignment(pArg2, 0, 1);
     sub_0000000140E7FC10(SUNIT_GetGameFromUnit(pArg2), pArg2);
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 109);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 109);
     if (pLocal1)
     {
         int nLocal2 = STATLIST_GetStatValue(nArg1, pLocal1, 176, 0);
@@ -1430,7 +1426,7 @@ static int sub_0000000140E3B7E0(unsigned char nArg1, UNIT* pArg2, int nArg3, D2S
         while (pLocal7)
         {
             sub_00000001409160B0(pArg2, pLocal7);
-            sub_00000001409147C0(nArg1, (D2StatListStrc*)pLocal7);
+            sub_00000001409147C0(nArg1, (TStats*)pLocal7);
             pLocal7 = sub_0000000140912C50(pArg2, 8);
         }
     }
@@ -1473,7 +1469,7 @@ static int SKILLS_CanConvertTarget(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
 }
 
 // 0x0000000140E3BC40
-static void SKILLS_CurseStateCallback_HolyFreeze(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+static void SKILLS_CurseStateCallback_HolyFreeze(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     if (UnitIsDead(hUnit) && sub_00000001409D2DB0(hUnit, nState))
         return;

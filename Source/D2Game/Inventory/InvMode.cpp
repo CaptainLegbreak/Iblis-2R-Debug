@@ -104,7 +104,7 @@ struct Object_140DDB6A0_2
 };
 
 
-static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, D2ClientStrc* pArg4);
+static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, SCLIENT* pArg4);
 static bool sub_0000000140DDB030(Object_140DDB030* pArg1, ROOM** pArg2, void* pArg3);
 static bool sub_0000000140DDB180(Object_140DDB180* pArg1, ROOM** pArg2, void* pArg3);
 void* sub_0000000140DDB2C0(Object_140DDB2C0* pArg1, UNIT* pArg2);
@@ -174,7 +174,7 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem
     ItemSetBodyLoc(hItem, nBodyLoc);
     UNITS_SetXForStaticUnit(hItem, tCell.nX);
     UNITS_SetYForStaticUnit(hItem, tCell.nY);
-    for (D2ClientStrc *ptClient = sub_0000000140C83BB0(ptGame), *ptNext = ptClient ? CLIENTS_GetNext(ptClient) : nullptr; ptClient; ptClient = ptNext, ptNext = ptClient ? CLIENTS_GetNext(ptClient) : nullptr)
+    for (SCLIENT *ptClient = sub_0000000140C83BB0(ptGame), *ptNext = ptClient ? CLIENTS_GetNext(ptClient) : nullptr; ptClient; ptClient = ptNext, ptNext = ptClient ? CLIENTS_GetNext(ptClient) : nullptr)
     {
         if (!ClientGetControlUnit(ptClient, 0))
             continue;
@@ -186,15 +186,15 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem
             if (hRoom)
                 RoomGetClientRooms(hRoom, &aphRooms, (int*)(&nRooms));
             if (hUnit == ClientGetControlUnit(ptClient, 0) || ((bool(*)(ROOM**, ROOM**, D2IsRoomOf))sub_0000000140DDB030)(aphRooms, aphRooms + nRooms, D2IsRoomOf(hUnit)))
-                ((void(*)(UNIT*, UNIT*, int, D2ClientStrc*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
+                ((void(*)(UNIT*, UNIT*, int, SCLIENT*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
         }
 #line 296 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp"
         else if (UnitGetType(hUnit) == 1 && MonsterClassTestFlag(ptGame->gameVersion, UnitGetClassEx(hUnit, __FILE__, __LINE__), 9))
-            ((void(*)(UNIT*, UNIT*, int, D2ClientStrc*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
+            ((void(*)(UNIT*, UNIT*, int, SCLIENT*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
         else if (StatsGetState(hUnit, 186))
         {
             if (UnitGetClient(hUnit) == ptClient)
-                ((void(*)(UNIT*, UNIT*, int, D2ClientStrc*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
+                ((void(*)(UNIT*, UNIT*, int, SCLIENT*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
         }
         else if (UnitGetType(hUnit) == 1 && AIGENERAL_GetMinionOwner(hUnit) && UnitGetType(AIGENERAL_GetMinionOwner(hUnit)) == 0)
         {
@@ -204,7 +204,7 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem
             if (hRoom)
                 RoomGetClientRooms(hRoom, &aphRooms, (int*)(&nRooms));
             if (AIGENERAL_GetMinionOwner(hUnit) == ClientGetControlUnit(ptClient, 0) || ((bool(*)(ROOM**, ROOM**, D2IsRoomOfOwner))sub_0000000140DDB180)(aphRooms, aphRooms + nRooms, D2IsRoomOfOwner(ptGame, hUnit)))
-                ((void(*)(UNIT*, UNIT*, int, D2ClientStrc*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
+                ((void(*)(UNIT*, UNIT*, int, SCLIENT*))INVMODE_SendItemToClient)(hUnit, hItem, 0, ptClient);
         }
         else
         {
@@ -217,8 +217,8 @@ void sub_0000000140DD98E0_PlaceItem(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hItem
 // 0x0000000140DD9E50
 void sub_0000000140DD9E50(void* pArg1, UNIT* pArg2)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0((D2GameStrc*)pArg1);
-    for (D2ClientStrc* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
+    SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C83BB0((D2GameStrc*)pArg1);
+    for (SCLIENT* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
     {
         void** pLocal3 = nullptr;
         unsigned int nLocal4 = 0;
@@ -242,8 +242,8 @@ void sub_0000000140DD9E50(void* pArg1, UNIT* pArg2)
 // 0x0000000140DD9FE0
 void sub_0000000140DD9FE0(void* pArg1, void* pArg2)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0((D2GameStrc*)pArg1);
-    for (D2ClientStrc* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
+    SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C83BB0((D2GameStrc*)pArg1);
+    for (SCLIENT* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
     {
         void** pLocal3 = nullptr;
         unsigned int nLocal4 = 0;
@@ -265,7 +265,7 @@ void sub_0000000140DD9FE0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140DDA160
-static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, D2ClientStrc* pArg4)
+static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, SCLIENT* pArg4)
 {
     int nLocal2 = 0;
     void* pLocal3 = ClientGetControlUnit(pArg4, 0);
@@ -495,7 +495,7 @@ void sub_0000000140DDB3A0(Object_140DDB2C0* pArg1)
 // 0x0000000140DDB500
 static bool sub_0000000140DDB500(Object_140DDB500_1* pArg1, void* pArg2)
 {
-    return pArg2 == ClientGetRoom((D2ClientStrc*)(UnitGetClient((UNIT*)pArg1->p00->p00)));
+    return pArg2 == ClientGetRoom((SCLIENT*)(UnitGetClient((UNIT*)pArg1->p00->p00)));
 }
 
 // 0x0000000140DDB5A0

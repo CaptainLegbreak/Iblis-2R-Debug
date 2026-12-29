@@ -30,7 +30,7 @@ struct GameCreateInfo;
 struct IAllocator;
 struct Local;
 struct Object_140914A00;
-struct Object_140915950;
+struct TStats;
 struct Object_14091D3F0;
 struct Object_1409F3E10;
 struct Object_140ADBD30;
@@ -1259,7 +1259,7 @@ void SUNITDMG_ExecuteMissileDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, 
             BC_ASSERT(hList);
             if (hList)
             {
-                int nLocal21 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)hList, 350, 0);
+                int nLocal21 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)hList, 350, 0);
                 void* pLocal22 = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg3, nLocal21, 0);
                 if (pLocal22)
                 {
@@ -2039,7 +2039,7 @@ bool sub_0000000140C23CB0(D2GameStrc* pArg1, void* pArg2)
     if (pLocal1)
     {
         sub_00000001409160B0_Forward((UNIT*)pArg2, pLocal1);
-        sub_00000001409147C0(pArg1->gameVersion, (D2StatListStrc*)pLocal1);
+        sub_00000001409147C0(pArg1->gameVersion, (TStats*)pLocal1);
         return true;
     }
     return false;
@@ -2052,7 +2052,7 @@ bool sub_0000000140C23D10(D2GameStrc* pArg1, void* pArg2)
     if (pLocal1)
     {
         sub_00000001409160B0_Forward((UNIT*)pArg2, pLocal1);
-        sub_00000001409147C0(pArg1->gameVersion, (D2StatListStrc*)pLocal1);
+        sub_00000001409147C0(pArg1->gameVersion, (TStats*)pLocal1);
         return true;
     }
     return false;
@@ -2065,7 +2065,7 @@ bool sub_0000000140C23D70(D2GameStrc* pArg1, void* pArg2)
     if (pLocal1)
     {
         sub_00000001409160B0_Forward((UNIT*)pArg2, pLocal1);
-        sub_00000001409147C0(pArg1->gameVersion, (D2StatListStrc*)pLocal1);
+        sub_00000001409147C0(pArg1->gameVersion, (TStats*)pLocal1);
         return true;
     }
     return false;
@@ -2327,13 +2327,13 @@ static void SUNITDMG_ApplyStun(UNIT* pArg1, UNIT* pArg2, int nArg3)
         int nLocal10 = UnitGetType(pArg1);
         pLocal6 = sub_0000000140914660(2, nLocal8, nLocal10, nLocal9);
         EVENT_SetEvent((D2GameStrc*)((Game*)pLocal7), (UNIT*)((Unit*)pArg2), 12, nLocal8, 0, 0, 0);
-        sub_0000000140914A40((D2StatListStrc*)pLocal6, 21);
-        sub_0000000140915950((Object_140915950*)pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140914A40((TStats*)pLocal6, 21);
+        sub_0000000140915950((TStats*)pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal6, 1);
         SKILLS_GetPassiveState(pArg2, 21, 1);
         return;
     }
-    sub_00000001409149A0((D2StatListStrc*)pLocal6, nLocal8);
+    sub_00000001409149A0((TStats*)pLocal6, nLocal8);
     EVENT_SetEvent((D2GameStrc*)((Game*)pLocal7), (UNIT*)((Unit*)pArg2), 12, nLocal8, 0, 0, 0);
 }
 
@@ -2357,9 +2357,9 @@ static void SUNITDMG_ApplyPoisonDamage(UNIT* pArg1, UNIT* pArg2, int nArg3, int 
     if (nArg4 <= 0 || nArg3 <= 0)
         return;
     D2GameStrc* pLocal1 = SUNIT_GetGameFromUnit(pArg1);
-    D2StatListStrc* pLocal2 = nullptr;
+    TStats* pLocal2 = nullptr;
     if (((bool(*)(unsigned char, int))sub_0000000140AFF8A0)(pLocal1->gameVersion, 2))
-        pLocal2 = (D2StatListStrc*)sub_0000000140911CF0(pArg2, 2, UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 355), nArg5, nArg6, nArg7);
+        pLocal2 = (TStats*)sub_0000000140911CF0(pArg2, 2, UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 355), nArg5, nArg6, nArg7);
     else
         pLocal2 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 2);
     if (UnitGetType(pArg2) == 1)
@@ -2373,7 +2373,7 @@ static void SUNITDMG_ApplyPoisonDamage(UNIT* pArg1, UNIT* pArg2, int nArg3, int 
         SKILLS_GetPassiveState(pArg2, 2, 1);
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 375);
         int nLocal5 = UnitGetType(pArg1);
-        pLocal2 = (D2StatListStrc*)sub_0000000140914660(2, nLocal3, nLocal5, nLocal4);
+        pLocal2 = (TStats*)sub_0000000140914660(2, nLocal3, nLocal5, nLocal4);
         sub_0000000140914C00(pLocal2, nArg5);
         SKILLS_SetFlags((D2SkillStrc*)pLocal2, nArg6);
         sub_0000000140914CC0(pLocal2, nArg7);
@@ -2381,9 +2381,9 @@ static void SUNITDMG_ApplyPoisonDamage(UNIT* pArg1, UNIT* pArg2, int nArg3, int 
         sub_0000000140914E60(pLocal1->gameVersion, pLocal2, 74, -nArg3, 0);
         sub_0000000140914A40(pLocal2, 2);
         if (((bool(*)(unsigned char, int))sub_0000000140AFF8A0)(pLocal1->gameVersion, 2))
-            sub_0000000140915950((Object_140915950*)pLocal2, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140C24A90));
+            sub_0000000140915950(pLocal2, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140C24A90));
         else
-            sub_0000000140915950((Object_140915950*)pLocal2, (void*)SKILLS_RemoveStateAndRefreshPassives);
+            sub_0000000140915950(pLocal2, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal2, 1);
         return;
     }
@@ -2434,7 +2434,7 @@ static void SUNITDMG_ApplyBurnDamage(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3, 
 {
     if (nArg4 <= 0 || nArg3 <= 0)
         return;
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 115);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 115);
     D2GameStrc* pLocal2 = SUNIT_GetGameFromUnit(pArg1);
     if (UnitGetType((UNIT*)pArg2) == 1)
     {
@@ -2447,11 +2447,11 @@ static void SUNITDMG_ApplyBurnDamage(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3, 
         SKILLS_GetPassiveState((UNIT*)pArg2, 115, 1);
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 496);
         int nLocal5 = UnitGetType(pArg1);
-        pLocal1 = (D2StatListStrc*)sub_0000000140914660(2, nLocal3, nLocal5, nLocal4);
+        pLocal1 = (TStats*)sub_0000000140914660(2, nLocal3, nLocal5, nLocal4);
         EVENT_SetEvent((D2GameStrc*)((Game*)pLocal2), (UNIT*)((Unit*)pArg2), 12, nLocal3, 0, 0, 0);
         sub_0000000140914E60(pLocal2->gameVersion, pLocal1, 74, -nArg3, 0);
         sub_0000000140914A40(pLocal1, 115);
-        sub_0000000140915950((Object_140915950*)pLocal1, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950(pLocal1, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal1, 1);
         return;
     }
@@ -2484,7 +2484,7 @@ static void SUNITDMG_ApplyColdState(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3)
 {
     if (nArg3 <= 0)
         return;
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 11);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 11);
     D2GameStrc* pLocal2 = SUNIT_GetGameFromUnit(pArg1);
     int nLocal3 = sub_0000000140C23C10(pLocal2, (UNIT*)pArg2);
     if (nLocal3 == 0)
@@ -2504,10 +2504,10 @@ static void SUNITDMG_ApplyColdState(UNIT* pArg1, D2UnitStrc* pArg2, int nArg3)
         SKILLS_GetPassiveState((UNIT*)pArg2, 11, 1);
         int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp", 593);
         int nLocal6 = UnitGetType(pArg1);
-        pLocal1 = (D2StatListStrc*)sub_0000000140914660(2, nLocal4, nLocal6, nLocal5);
+        pLocal1 = (TStats*)sub_0000000140914660(2, nLocal4, nLocal6, nLocal5);
         EVENT_SetEvent((D2GameStrc*)((Game*)pLocal2), (UNIT*)((Unit*)pArg2), 12, nLocal4, 0, 0, 0);
         sub_0000000140914A40(pLocal1, 11);
-        sub_0000000140915950((Object_140915950*)pLocal1, (void*)((void(*)(unsigned char, void*, int, void*))SUNITDMG_RemoveShatterState));
+        sub_0000000140915950(pLocal1, (void*)((void(*)(unsigned char, void*, int, void*))SUNITDMG_RemoveShatterState));
         sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal1, 1);
         sub_0000000140914E60(pLocal2->gameVersion, pLocal1, 67, nLocal3, 0);
         sub_0000000140914E60(pLocal2->gameVersion, pLocal1, 68, nLocal3, 0);
@@ -2606,7 +2606,7 @@ static void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLengt
         SKILLS_GetPassiveState(hTarget, 1, 1);
 #line 754 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
         ptStatList = sub_0000000140914660(2, nExpireFrame, UnitGetType(hAttacker), UnitGetIdEx(hAttacker, __FILE__, __LINE__));
-        sub_0000000140914A40((D2StatListStrc*)ptStatList, 1);
+        sub_0000000140914A40((TStats*)ptStatList, 1);
         sub_0000000140915950(ptStatList, (void*)SUNITDMG_RemoveFreezeState);
         sub_0000000140911120(hTarget, (D2StatListExStrc*)ptStatList, 1);
     }
@@ -2614,7 +2614,7 @@ static void SUNITDMG_ApplyFreezeState(UNIT* hAttacker, UNIT* hTarget, int nLengt
     {
         int nOldFrame = sub_0000000140914A00(ptStatList);
         if (nOldFrame < nExpireFrame)
-            sub_00000001409149A0((D2StatListStrc*)ptStatList, nExpireFrame);
+            sub_00000001409149A0((TStats*)ptStatList, nExpireFrame);
         else
             nExpireFrame = nOldFrame;
     }
@@ -3764,8 +3764,8 @@ static void* SUNITDMG_GetExperienceOwner(void* pArg1, void* pArg2, void* pArg3)
     }
     if (pLocal2)
     {
-        int nLocal3 = sub_0000000140914810((D2StatListStrc*)pLocal2);
-        int nLocal4 = sub_0000000140914850((D2StatListStrc*)pLocal2);
+        int nLocal3 = sub_0000000140914810((TStats*)pLocal2);
+        int nLocal4 = sub_0000000140914850((TStats*)pLocal2);
         pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, nLocal3, nLocal4);
     }
     if (!pLocal1 || UnitGetType((UNIT*)pLocal1))

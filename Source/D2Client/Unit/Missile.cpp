@@ -977,7 +977,7 @@ void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2)
         void* pLocal12 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1->p08, 87);
         if (pLocal12)
         {
-            nLocal10 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal12, 161, 0);
+            nLocal10 = STATLIST_GetStatValue(nLocal1, (TStats*)pLocal12, 161, 0);
             nLocal9 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal9, nLocal10, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x21FE);
             if (sub_0000000140388CA0(nLocal1) < sub_0000000140388CA0(3))
             {

@@ -1003,7 +1003,7 @@ float sub_000000014155CF80(void*, float);   // 0x000000014155CF80
 int D2SoundGetAttenuationMode();   // 0x000000014155D060
 void sub_00000001415624E0();   // 0x00000001415624E0
 void sub_00000001415626D0(float, float, float, void*, void*);   // 0x00000001415626D0
-void D2SOUNDUTIL_ListAddHead(D2ClientStrc*, void*);   // 0x00000001415628F0
+void D2SOUNDUTIL_ListAddHead(SCLIENT*, void*);   // 0x00000001415628F0
 void sub_00000001415629A0(void*, void*);   // 0x00000001415629A0
 bool sub_0000000141562AA0(void*, void*);   // 0x0000000141562AA0
 void sub_0000000141562B40(void*);   // 0x0000000141562B40

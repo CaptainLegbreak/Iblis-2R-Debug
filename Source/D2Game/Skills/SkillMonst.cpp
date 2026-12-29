@@ -140,9 +140,9 @@ void* sub_0000000140E5BD80(D2GameStrc* pArg1, void* pArg2)
         {
             return pLocal1;
         }
-        int nSkill = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 350, 0);
-        int nLevel = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 351, 0);
-        int nLocal7 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, 202, 0);
+        int nSkill = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal4, 350, 0);
+        int nLevel = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal4, 351, 0);
+        int nLocal7 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal4, 202, 0);
 #line 2668 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
         BC_ASSERT_TEXT(nSkill > 0 && nSkill < DataTablesGetNumSkills(pArg1->gameVersion), "nSkill > 0 && nSkill < DataTablesGetNumSkills(ptGame->gameVersion)");
         if (nSkill <= 0 || nSkill >= DataTablesGetNumSkills(pArg1->gameVersion))

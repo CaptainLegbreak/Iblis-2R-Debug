@@ -15,7 +15,7 @@
 struct Coords;
 struct D2DynamicPathStrc;
 struct D2SkillStrc;
-struct D2StatListStrc;
+struct TStats;
 struct Object_140391BE0;
 struct Object_1409E8A10;
 struct Object_1409F3E10;
@@ -2561,7 +2561,7 @@ void sub_0000000140AF6300(void* pArg1, UNIT* hMissile)
 }
 
 // 0x0000000140AF63E0
-bool sub_0000000140AF63E0(unsigned char nArg1, D2StatListStrc* pArg2, int* pArg3, int* pArg4)
+bool sub_0000000140AF63E0(unsigned char nArg1, TStats* pArg2, int* pArg3, int* pArg4)
 {
     int nLocal1 = STATLIST_GetStatValue(nArg1, pArg2, 354, 0);
     int nLocal2 = STATLIST_GetStatValue(nArg1, pArg2, 353, 0);

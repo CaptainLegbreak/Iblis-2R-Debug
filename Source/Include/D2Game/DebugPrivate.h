@@ -48,9 +48,7 @@ struct Object_140DAD7F0;
 struct Object_140DADC00;
 struct Object_140DABE70_2;
 struct Object_14379ECC0;
-struct sub_0000000140914D20_Object;
-struct sub_0000000140914D70_Object;
-struct sub_0000000140914DC0_Object;
+struct TStats;
 struct sub_0000000140BC9910_Allocator;
 
 // Debug.cpp
@@ -81,7 +79,7 @@ bool sub_0000000140BC6920(int* pArg1);   // 0x0000000140BC6920
 void sub_0000000140BC6980(UNIT* pArg1);   // 0x0000000140BC6980
 void sub_0000000140BC6AA0(void* pArg1);   // 0x0000000140BC6AA0
 void* sub_0000000140BC6EB0(void* pArg1, void* pArg2);   // 0x0000000140BC6EB0
-void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2, unsigned char* pArg3, unsigned char* pArg4);   // 0x0000000140BC7290
+void* sub_0000000140BC7290(D2GameStrc* pArg1, TStats* pArg2, unsigned char* pArg3, unsigned char* pArg4);   // 0x0000000140BC7290
 void* sub_0000000140BC80B0(Object_140BC80B0** pArg1, Object_140BC80B0* pArg2, void* pArg3, void* pArg4);   // 0x0000000140BC80B0
 void* sub_0000000140BC83A0(void*, void*, void*);   // 0x0000000140BC83A0
 void* sub_0000000140BC8640(void*, void*, void*);   // 0x0000000140BC8640
@@ -130,17 +128,17 @@ void* sub_00000001408D6900(void*);   // 0x00000001408D6900
 void* sub_000000014090BC00(Object_14090BC00*, int, int);   // 0x000000014090BC00
 int RoomGetLevelID(void*);   // 0x000000014090C630
 D2DrlgRoomStrc* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 void* sub_0000000140911E50(void*, void*, int);   // 0x0000000140911E50
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
-D2StatListStrc* sub_0000000140912C50(UNIT*, int);   // 0x0000000140912C50
-int sub_0000000140914A00(D2StatListStrc*);   // 0x0000000140914A00
-int sub_0000000140914D20(sub_0000000140914D20_Object*);   // 0x0000000140914D20
-int sub_0000000140914D70(sub_0000000140914D70_Object*);   // 0x0000000140914D70
-int sub_0000000140914DC0(sub_0000000140914DC0_Object*);   // 0x0000000140914DC0
+TStats* sub_0000000140912C50(UNIT*, int);   // 0x0000000140912C50
+int sub_0000000140914A00(TStats*);   // 0x0000000140914A00
+int sub_0000000140914D20(TStats*);   // 0x0000000140914D20
+int sub_0000000140914D70(TStats*);   // 0x0000000140914D70
+int sub_0000000140914DC0(TStats*);   // 0x0000000140914DC0
 int sub_00000001409154F0(UNIT*, D2StatEntryStrc*, int);   // 0x00000001409154F0
-int StatsGetStatsInList(D2StatListStrc*, D2StatEntryStrc*, int);   // 0x00000001409156D0
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int StatsGetStatsInList(TStats*, D2StatEntryStrc*, int);   // 0x00000001409156D0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 void sub_000000014091E4D0(void*);   // 0x000000014091E4D0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 unsigned char DrlgGetActNum(unsigned char, int);   // 0x00000001409A5C40
@@ -200,15 +198,15 @@ void* sub_0000000140BC9A10(void*);   // 0x0000000140BC9A10
 void* sub_0000000140BC9A40(void*, void*);   // 0x0000000140BC9A40
 void sub_0000000140BC9FC0(void*, void*);   // 0x0000000140BC9FC0
 void* sub_0000000140BCA1C0(void*);   // 0x0000000140BCA1C0
-void sub_0000000140C7C310(D2ClientStrc*, void*);   // 0x0000000140C7C310
-void sub_0000000140C7C340(D2ClientStrc*, void*);   // 0x0000000140C7C340
+void sub_0000000140C7C310(SCLIENT*, void*);   // 0x0000000140C7C310
+void sub_0000000140C7C340(SCLIENT*, void*);   // 0x0000000140C7C340
 int ClientGetID(void*);   // 0x0000000140C82180
 void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
 void* sub_0000000140C94130(void*);   // 0x0000000140C94130
 void* sub_0000000140C94150(void*);   // 0x0000000140C94150
 void* sub_0000000140C94170(void*);   // 0x0000000140C94170
 void* sub_0000000140C941A0(Object_140C92980*);   // 0x0000000140C941A0
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(UNIT*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 void* sub_0000000140CBBEF0(void*, void*);   // 0x0000000140CBBEF0

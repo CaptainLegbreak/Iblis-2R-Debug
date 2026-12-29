@@ -359,7 +359,7 @@ static int UNITSND_GetUnitSndType(UNIT* pArg1);
 static int UNITSND_GetUnitSndMode(UNIT* pArg1);
 static void* sub_00000001404B3010(unsigned int nArg1);
 static void* UNITSND_GetMonSoundsRecord(void* pArg1);
-static D2ClientStrc* UNITSND_GetUnitHintList(Object_14039A590* pArg1);
+static SCLIENT* UNITSND_GetUnitHintList(Object_14039A590* pArg1);
 static int sub_00000001404B36B0(void* pArg1);
 static void sub_00000001404B3700(void* pArg1, int nArg2);
 static int sub_00000001404B3760(Object_1404B3760* pArg1);
@@ -399,7 +399,7 @@ Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
     if (!sub_00000001406C3410())
         return nullptr;
     int nLocal1 = sub_0000000140421580(nArg2);
-    D2ClientStrc* pLocal2 = UNITSND_GetUnitHintList((Object_14039A590*)(pArg1));
+    SCLIENT* pLocal2 = UNITSND_GetUnitHintList((Object_14039A590*)(pArg1));
     for (Object_1404AFE40* pLocal3 = (*(Object_1404AFE40**)&pLocal2->nId); pLocal3; pLocal3 = pLocal3->p08)
     {
         void* pLocal4 = pLocal3->p00;
@@ -412,7 +412,7 @@ Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
 // 0x00000001404AFEE0
 void* sub_00000001404AFEE0(UNIT* pArg1)
 {
-    D2ClientStrc* pLocal1 = UNITSND_GetUnitHintList((Object_14039A590*)pArg1);
+    SCLIENT* pLocal1 = UNITSND_GetUnitHintList((Object_14039A590*)pArg1);
     void** pLocal2 = (*(void***)&pLocal1->nId);
     return pLocal2 ? *pLocal2 : nullptr;
 }
@@ -1293,7 +1293,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
         if (pLocal4)
         {
             unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pLocal1);
-            int nLocal6 = STATLIST_GetStatValue(nLocal5, (D2StatListStrc*)pLocal4, 350, 0);
+            int nLocal6 = STATLIST_GetStatValue(nLocal5, (TStats*)pLocal4, 350, 0);
             void* pLocal7 = SKILLS_GetHighestLevelSkillFromUnitAndId(pLocal1, nLocal6, 0);
             if (pLocal7)
             {
@@ -1769,11 +1769,11 @@ int UNITSND_GetModeSound(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B3660
-static D2ClientStrc* UNITSND_GetUnitHintList(Object_14039A590* pArg1)
+static SCLIENT* UNITSND_GetUnitHintList(Object_14039A590* pArg1)
 {
     Object_14039A590* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xD2C), 0));
-    return (D2ClientStrc*)(&pLocal1->nC0);
+    return (SCLIENT*)(&pLocal1->nC0);
 }
 
 // 0x00000001404B36B0

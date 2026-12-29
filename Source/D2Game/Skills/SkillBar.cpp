@@ -55,7 +55,7 @@ struct D2UnitStrc;
 struct Game;
 struct MissileParams;
 struct NullOptStrc;
-struct Object_140915950;
+struct TStats;
 struct Object_1409E85E0;
 struct Object_1409E8A10;
 struct Object_1409E9060;
@@ -200,16 +200,16 @@ int sub_0000000140E3DEC0(Game* pArg1, D2UnitStrc* pArg2, UNIT* pArg3, int nArg4,
     if (pLocal1->wAuraState < 0 || pLocal1->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 0;
     int nLocal2 = sub_0000000140AE7590(pArg1->gameVersion, pArg3, (unsigned int)(pLocal1->auralencalc), nArg4, nArg5) + pArg1->n170;
-    D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal1->wAuraState);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal1->wAuraState);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 366);
         int nLocal5 = UnitGetType(pArg3);
-        pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
+        pLocal3 = (TStats*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
         if (!pLocal3)
             return 0;
         sub_0000000140914A40(pLocal3, pLocal1->wAuraState);
-        sub_0000000140915950((Object_140915950*)pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950(pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal3, 1);
         SKILLS_GetPassiveState(pArg2, pLocal1->wAuraState, 1);
     }
@@ -294,9 +294,9 @@ int SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite(D2GameStrc* ptGame
         hStatList = sub_0000000140914660(4, 0, nUnitType, nUnitId);
         if (!hStatList)
             return 1;
-        sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkill->wAuraState);
+        sub_0000000140914A40((TStats*)hStatList, ptSkill->wAuraState);
         sub_0000000140911120(hUnit, (D2StatListExStrc*)hStatList, 1);
-        sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950((TStats*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
     }
     SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 1);
     SKILLS_ApplyAuraStatsToStatList(hUnit, hStatList, (D2SkillsTxt*)ptSkill, nSkillId, nSkillLevel);
@@ -926,8 +926,8 @@ int GAME_ProcessSkillBar(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         hStatList = sub_0000000140914660(2, nFrame, UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__));
         if (!hStatList)
             return 1;
-        sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkill->wAuraState);
-        sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140914A40((TStats*)hStatList, ptSkill->wAuraState);
+        sub_0000000140915950((TStats*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(hUnit, (D2StatListExStrc*)hStatList, 1);
         SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 1);
     }
@@ -1319,8 +1319,8 @@ int SKILLS_ApplyFrenzyStats(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int n
         hStatList = sub_0000000140914660(2, nExpireFrame, nOwnerType, nOwnerId);
         if (!hStatList)
             return 0;
-        sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkill->wAuraState);
-        sub_0000000140915950((Object_140915950*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140914A40((TStats*)hStatList, ptSkill->wAuraState);
+        sub_0000000140915950((TStats*)hStatList, (void*)&SKILLS_RemoveStateAndRefreshPassives);
         ((int(*)(GameVersion, StatList*, int, int, unsigned short))StatListSetStat)((GameVersion)ptGame->gameVersion, (StatList*)hStatList, 169, 0, 0);
         sub_0000000140911120(hUnit, (D2StatListExStrc*)hStatList, 1);
         SKILLS_GetPassiveState(hUnit, ptSkill->wAuraState, 1);
@@ -1328,7 +1328,7 @@ int SKILLS_ApplyFrenzyStats(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int n
     sub_00000001409164B0(hStatList, nExpireFrame);
     EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
     sub_00000001409D1D40(hUnit, ptSkill->wAuraState, 1);
-    int nNextLevel = STATLIST_GetStatValue(ptGame->gameVersion, (D2StatListStrc*)hStatList, 169, 0) + 1;
+    int nNextLevel = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 169, 0) + 1;
     int nLevel = *(int*)sub_0000000140618580((Object_140618580*)(&nNextLevel), (Object_140618580_1*)(&nSkillLevel));
     ((int(*)(GameVersion, StatList*, int, int, unsigned short))StatListSetStat)((GameVersion)ptGame->gameVersion, (StatList*)hStatList, 169, nLevel, 0);
     SKILLS_ApplyAuraStatsToStatList(hUnit, hStatList, (D2SkillsTxt*)ptSkill, nSkillId, nLevel);
@@ -1340,7 +1340,7 @@ int SKILLS_ApplyFrenzyStats(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int n
 }
 
 // 0x0000000140E43310
-void SKILLS_CurseStateCallback_Whirlwind(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+void SKILLS_CurseStateCallback_Whirlwind(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     SUNITEVENT_Unregister(SUNIT_GetGameFromUnit(hUnit), hUnit, 1, nState);
     if (UnitIsDead(hUnit) && sub_00000001409D2DB0(hUnit, nState))
@@ -1458,7 +1458,7 @@ int SKILLS_RemoveWhirlwindStats(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pAr
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
         return 1;
     SKILLS_GetPassiveState(pArg2, ptSkill->wAuraState, 0);
-    D2StatListStrc* pLocal8 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, ptSkill->wAuraState);
+    TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, ptSkill->wAuraState);
     if (pLocal8)
     {
         sub_00000001409160B0(pArg2, pLocal8);
@@ -1740,16 +1740,16 @@ bool sub_0000000140E44A30(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nA
     int nLocal1 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(skillData->auralencalc), nArg4, nArg5);
     int nLocal2 = 1;
     int nLocal3 = pArg1->n170 + *(int*)bcMax((int*)(&nLocal2), (int*)(&nLocal1));
-    D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nArg3);
+    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, nArg3);
     if (!pLocal4)
     {
         int nLocal5 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x92D);
         int nLocal6 = UnitGetType(pArg2);
-        pLocal4 = (D2StatListStrc*)sub_0000000140914660(2, nLocal3, nLocal6, nLocal5);
+        pLocal4 = (TStats*)sub_0000000140914660(2, nLocal3, nLocal6, nLocal5);
         if (!pLocal4)
             return false;
         sub_0000000140914A40(pLocal4, nArg3);
-        sub_0000000140915950((Object_140915950*)pLocal4, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950(pLocal4, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal4, 1);
         SKILLS_GetPassiveState(pArg2, nArg3, 1);
     }
@@ -1831,7 +1831,7 @@ static int SKILLS_ApplyLeapAttackDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSk
         if (hStatList)
         {
             sub_00000001409160B0(hTarget, hStatList);
-            sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)hStatList);
+            sub_00000001409147C0(ptGame->gameVersion, (TStats*)hStatList);
         }
     }
     return 1;

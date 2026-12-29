@@ -94,7 +94,7 @@ void sub_0000000140DB0280(D2GameStrc* pArg1, UNIT* pArg2)
     if (nLocal6 <= 0)
         return;
     UNIT* pLocal7 = pArg2;
-    for (D2ClientStrc* pLocal8 = UnitGetClient(pArg2); pLocal8; pLocal8 = CLIENTS_GetNext(pLocal8))
+    for (SCLIENT* pLocal8 = UnitGetClient(pArg2); pLocal8; pLocal8 = CLIENTS_GetNext(pLocal8))
     {
         UNIT* pLocal9 = ClientGetControlUnit(pLocal8, 0);
         if (pLocal9)

@@ -84,7 +84,7 @@ struct Game;
 struct MissileParams;
 struct NullOptStrc;
 struct Object_14063B800_1;
-struct Object_140915950;
+struct TStats;
 struct Object_1409E85E0;
 struct UNIT;
 struct Object_1409F7650_1;
@@ -1055,7 +1055,7 @@ struct ROOM_MISSMODE_SrvHit33_TowerChestSpawner
     int unused0x30;
     unsigned int dwFlags;
     int nLastDeadGUIDs[4];
-    D2ClientStrc** ppClients;
+    SCLIENT** ppClients;
     D2DrlgCoordsStrc tCoords;
     D2SeedStrc pSeed;
     UNIT* pUnitFirst;
@@ -1348,9 +1348,9 @@ void sub_0000000140C30350(UNIT* pArg1, UNIT** pArg2, unsigned char nArg3, void* 
         tLocal4.n10 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0xED5);
         Object_140C30350_1 tLocal5;
         sub_0000000140C4FD70(&tLocal5, &tLocal4, &nLocal3, &pArg2, &pArg4, &pArg5);
-        D2ClientStrc* pLocal6 = UnitGetClient(pArg1);
+        SCLIENT* pLocal6 = UnitGetClient(pArg1);
         D2GameStrc* pLocal7 = SUNIT_GetGameFromUnit(pArg1);
-        for (D2ClientStrc* pLocal8 = (D2ClientStrc*)sub_0000000140C83BB0(pLocal7); pLocal8; pLocal8 = CLIENTS_GetNext(pLocal8))
+        for (SCLIENT* pLocal8 = (SCLIENT*)sub_0000000140C83BB0(pLocal7); pLocal8; pLocal8 = CLIENTS_GetNext(pLocal8))
         {
             if (!pLocal6 || pLocal6->n270 != pLocal8->n270)
                 sub_0000000140C51820(&tLocal5, pLocal8);
@@ -4356,17 +4356,17 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* 
         return 1;
     int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(((int*)&pLocal3->calc)[3]), nLocal1, nLocal2);
     nLocal5 = nLocal5 < 5 ? 5 : nLocal5;
-    D2StatListStrc* pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
+    TStats* pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
     if (!pLocal6)
     {
         int nLocal7 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x10CE);
         int nLocal8 = UnitGetType(pLocal4);
         int nLocal9 = pArg1->nFrame + nLocal5;
-        D2StatListStrc* pLocal10 = (D2StatListStrc*)sub_0000000140914660(2, nLocal9, nLocal8, nLocal7);
+        TStats* pLocal10 = (TStats*)sub_0000000140914660(2, nLocal9, nLocal8, nLocal7);
         if (!pLocal10)
             return 1;
         sub_0000000140914A40(pLocal10, pLocal3->wAuraTargetState);
-        sub_0000000140915950((Object_140915950*)pLocal10, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950(pLocal10, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(pArg3, pLocal10, 1);
         SKILLS_GetPassiveState(pArg3, pLocal3->wAuraTargetState, 1);
     }
@@ -4435,16 +4435,16 @@ int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, D2UnitStr
     int nLocal5 = sub_0000000140AE7590(pArg1->gameVersion, pLocal4, (unsigned int)(pLocal3->auralencalc), nLocal1, nLocal2);
     nLocal5 = nLocal5 < 5 ? 5 : nLocal5;
     int nLocal6 = pArg1->nFrame + nLocal5;
-    D2StatListStrc* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
+    TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg3, pLocal3->wAuraTargetState);
     if (!pLocal7)
     {
         int nLocal8 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1149);
         int nLocal9 = UnitGetType(pLocal4);
-        D2StatListStrc* pLocal10 = (D2StatListStrc*)sub_0000000140914660(2, nLocal6, nLocal9, nLocal8);
+        TStats* pLocal10 = (TStats*)sub_0000000140914660(2, nLocal6, nLocal9, nLocal8);
         if (!pLocal10)
             return 1;
         sub_0000000140914A40(pLocal10, pLocal3->wAuraTargetState);
-        sub_0000000140915950((Object_140915950*)pLocal10, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950(pLocal10, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(pArg3, pLocal10, 1);
         SKILLS_GetPassiveState(pArg3, pLocal3->wAuraTargetState, 1);
     }

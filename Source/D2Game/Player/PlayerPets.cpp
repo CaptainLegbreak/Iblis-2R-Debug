@@ -360,7 +360,7 @@ struct Object_140D784D0_1
 struct Object_140D78760
 {
     UNIT* p00;                              // 0x00
-    D2ClientStrc* p08;                      // 0x08
+    SCLIENT* p08;                      // 0x08
 };
 struct Object_140D78760_1
 {
@@ -824,7 +824,7 @@ void sub_0000000140D76CE0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             int nLocal10 = sub_0000000140B00680(pArg3, bNew, pLocal7->nId);
             unsigned short nLocal11 = pLocal6->n0C;
             void* pLocal12 = UnitGetClient((UNIT*)pArg2);
-            sub_0000000140C7CD70((D2ClientStrc*)pLocal12, nLocal11, nLocal10);
+            sub_0000000140C7CD70((SCLIENT*)pLocal12, nLocal11, nLocal10);
             break;
         }
         pLocal6 = (Object_140D76CE0_3*)pLocal6->p18;
@@ -1137,7 +1137,7 @@ void sub_0000000140D77E60(D2GameStrc* pArg1, UNIT* pArg2)
     if (!pLocal2)
         return;
     sub_0000000140D7AB30(pArg1, pArg2, pLocal2);
-    D2ClientStrc* pLocal3 = UnitGetClient(pArg2);
+    SCLIENT* pLocal3 = UnitGetClient(pArg2);
     for (int nLocal4 = 1; nLocal4 < DataTablesGetNumPetTypes(pArg1->gameVersion); ++nLocal4)
     {
         Object_140D77E60** pLocal5 = (Object_140D77E60**)sub_0000000140D78CD0(pArg1->gameVersion, (D2PlayerPetListStrc*)pLocal2, nLocal4);
@@ -1596,7 +1596,7 @@ static void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D780D0* 
                         int nLocal10 = sub_0000000140B00680(pLocal3, bNew, pLocal7->nId);
                         unsigned short nLocal11 = pLocal1->n0C;
                         void* pLocal12 = UnitGetClient((UNIT*)pArg2);
-                        sub_0000000140C7CD70((D2ClientStrc*)pLocal12, nLocal11, nLocal10);
+                        sub_0000000140C7CD70((SCLIENT*)pLocal12, nLocal11, nLocal10);
                     }
                 }
             }

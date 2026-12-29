@@ -731,7 +731,7 @@ void UnitSetClient(UNIT* hUnit, void* pArg2)
 }
 
 // 0x0000000140C99910
-D2ClientStrc* UnitGetClient(UNIT* pPlayer)
+SCLIENT* UnitGetClient(UNIT* pPlayer)
 {
     if (!pPlayer || UnitGetType(pPlayer) != 0)
         return nullptr;
@@ -744,7 +744,7 @@ void sub_0000000140C99960(void* pArg1, void* pArg2)
 {
     if (UNITS_IsCurrentRoomInvalid((UNIT*)pArg1) && !sub_00000001409F4AB0((UNIT*)pArg1))
     {
-        sub_0000000140C82790((D2ClientStrc*)pArg2, (UNIT*)pArg1);
+        sub_0000000140C82790((SCLIENT*)pArg2, (UNIT*)pArg1);
     }
 }
 
@@ -1007,11 +1007,11 @@ void SUNIT_SynchronizeRoomClients(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3)
         return;
     if (UnitGetType(pArg2) == 1)
         sub_0000000140CA3CE0(pArg2, nullptr);
-    D2ClientStrc** phClientsCurr = nullptr;
+    SCLIENT** phClientsCurr = nullptr;
     unsigned long long nLocal2 = 0;
     if (pLocal1)
         sub_000000014090DCB0(pLocal1, &phClientsCurr, &nLocal2);
-    D2ClientStrc** phClientsPrev = nullptr;
+    SCLIENT** phClientsPrev = nullptr;
     unsigned long long nLocal3 = 0;
     if (pArg3)
         sub_000000014090DCB0(pArg3, &phClientsPrev, &nLocal3);
@@ -1026,7 +1026,7 @@ void SUNIT_SynchronizeRoomClients(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3)
         if (phClientsCurr[nLocal4] < phClientsPrev[nLocal5])
         {
             if (pArg2 != ClientGetControlUnit(phClientsCurr[nLocal4], 0))
-                SUNITMSG_SendUnitToClient(pArg1, pArg2, (D2ClientStrc*)(phClientsCurr[nLocal4]));
+                SUNITMSG_SendUnitToClient(pArg1, pArg2, (SCLIENT*)(phClientsCurr[nLocal4]));
             ++nLocal4;
         }
         else if (phClientsCurr[nLocal4] > phClientsPrev[nLocal5])
@@ -1046,7 +1046,7 @@ void SUNIT_SynchronizeRoomClients(D2GameStrc* pArg1, UNIT* pArg2, ROOM* pArg3)
 #line 250 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT(phClientsCurr);
         if (pArg2 != ClientGetControlUnit(phClientsCurr[nLocal4], 0))
-            SUNITMSG_SendUnitToClient(pArg1, pArg2, (D2ClientStrc*)(phClientsCurr[nLocal4]));
+            SUNITMSG_SendUnitToClient(pArg1, pArg2, (SCLIENT*)(phClientsCurr[nLocal4]));
     }
     for (; nLocal5 < nLocal3; ++nLocal5)
     {
@@ -2294,7 +2294,7 @@ int PlayerTrackMovement_ValidateMove(D2GameStrc* ptGame, UNIT* hUnit, ROOM* hRoo
         UNITS_SetFlag(hUnit, 0x40000000, 1);
     if (UnitGetType(hUnit) == 0)
     {
-        D2ClientStrc* hClient = UnitGetClient(hUnit);
+        SCLIENT* hClient = UnitGetClient(hUnit);
         D2RoomCoordsStrc tRoom;
         DUNGEON_GetRoomCoordinates(hRoom, &tRoom);
         sub_0000000140C78EA0(hClient, RoomGetLevelID(hRoom), tRoom.nTileX, tRoom.nTileY);
@@ -2377,12 +2377,12 @@ void SUNIT_SetAlignment(UNIT* pArg1, unsigned char nArg2, int nArg3)
     BC_ASSERT(eAlignNew < NUM_ALIGNMENT);
     if (UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 351 && UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 352 && UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBB8) != 353 && eAlignNew == 0 && UnitTestFlag(pArg1, (unsigned int)0x80000000))
         return;
-    D2StatListStrc* hList = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg1), 105);
+    TStats* hList = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg1), 105);
     if (!hList)
     {
         int nLocal2 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0xBC2);
         int nLocal3 = UnitGetType(pArg1);
-        hList = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
+        hList = (TStats*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
 #line 3011 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_VERIFY(hList);
         if (hList)
@@ -2409,7 +2409,7 @@ bool sub_0000000140C9E770(void* player)
         return false;
     }
     void* pLocal1 = UnitGetClient((UNIT*)player);
-    return pLocal1 && ClientGetControlUnit((D2ClientStrc*)pLocal1, 1) == player;
+    return pLocal1 && ClientGetControlUnit((SCLIENT*)pLocal1, 1) == player;
 }
 
 // 0x0000000140C9E810

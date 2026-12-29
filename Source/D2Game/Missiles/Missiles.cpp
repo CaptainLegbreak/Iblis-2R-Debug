@@ -279,7 +279,7 @@ UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCrea
         void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)ptCreate->hSource, 87);
         if (hStatList)
         {
-            int nSpeed = STATLIST_GetStatValue(ptGame->gameVersion, (D2StatListStrc*)hStatList, 161, 0);
+            int nSpeed = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 161, 0);
             nVelocity = nVelocity * nSpeed / 100;
         }
     }
@@ -450,7 +450,7 @@ bool sub_0000000140DDC830(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140DDC8E0
-void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMissile, int bDelta)
+void MISSILES_SyncToClient(SCLIENT* ptClient, D2GameStrc* ptGame, UNIT* hMissile, int bDelta)
 {
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\Missiles.cpp"
     BC_ASSERT(hMissile && UnitGetType(hMissile) == UNIT_MISSILE);
@@ -512,8 +512,8 @@ void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMi
 // 0x0000000140DDCD50
 void sub_0000000140DDCD50(void* pArg1, void* pArg2, void* pArg3)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0(pArg1);
-    for (D2ClientStrc* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
+    SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C83BB0(pArg1);
+    for (SCLIENT* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
     {
         if (sub_0000000140DDC830(pLocal1, pArg2))
             sub_0000000140C79F40(pLocal1, (UNIT*)pArg2, (UNIT*)pArg3);
@@ -523,8 +523,8 @@ void sub_0000000140DDCD50(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140DDCE20
 void sub_0000000140DDCE20(void* pArg1, void* pArg2)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0(pArg1);
-    for (D2ClientStrc* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
+    SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C83BB0(pArg1);
+    for (SCLIENT* pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr; pLocal1; pLocal1 = pLocal2, pLocal2 = pLocal1 ? CLIENTS_GetNext(pLocal1) : nullptr)
     {
         if (sub_0000000140DDC830(pLocal1, pArg2))
             ClientSend_SCMD_REMOVEMISSILE(pLocal1, pArg2);

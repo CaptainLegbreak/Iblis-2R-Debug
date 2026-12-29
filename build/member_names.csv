@@ -239,3 +239,8 @@ D2StatListExStrc,0x1C,dwFlags,blizzard,assert text
 D2PointFStrc,0x0,x,blizzard,assert text
 D2PointFStrc,0x4,y,blizzard,assert text
 D2GameStrc,0x1A5D4,heraldTier,blizzard,assert text
+SCLIENT,0xE,wPlayerFlags,blizzard,assert text
+SCLIENT,0x2B8,bAct,blizzard,assert text
+TStats,0x0,hCloth,blizzard,assert text
+TStats,0x1C,dwFlags,blizzard,assert text
+TStats,0x30,tBase,blizzard,assert text

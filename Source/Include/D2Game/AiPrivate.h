@@ -792,20 +792,20 @@ void sub_000000014090DCB0(ROOM*, void*, void*);   // 0x000000014090DCB0
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void* sub_000000014090E1C0(void*);   // 0x000000014090E1C0
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
-void sub_0000000140911120(UNIT*, D2StatListStrc*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
+void sub_0000000140911120(UNIT*, TStats*, int);   // 0x0000000140911120
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
-D2StatListStrc* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
-void StatListSetStat(unsigned char, D2StatListStrc*, int, int, unsigned short);   // 0x0000000140914E10
+TStats* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
+void StatListSetStat(unsigned char, TStats*, int, int, unsigned short);   // 0x0000000140914E10
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
-void sub_00000001409164B0(D2StatListStrc*, int);   // 0x00000001409164B0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
+void sub_00000001409164B0(TStats*, int);   // 0x00000001409164B0
 void* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
 void sub_000000014093DA00(void*, void*);   // 0x000000014093DA00
 void* sub_0000000140942120(void*, void*, void*);   // 0x0000000140942120
@@ -965,12 +965,12 @@ void MONSTERMODE_SetVelocityParams(D2AiParamStrc*, int, int, unsigned char);   /
 void SUNITDMG_KillMonster(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C1F650
 void sub_0000000140C77B90(void*, void*);   // 0x0000000140C77B90
 void D2GAME_PACKETS_SendPacket0x27(void*, void*);   // 0x0000000140C787E0
-UNIT* ClientGetControlUnit(D2ClientStrc*, int);   // 0x0000000140C82910
+UNIT* ClientGetControlUnit(SCLIENT*, int);   // 0x0000000140C82910
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void GameFreeUnit(D2GameStrc*, UNIT*);   // 0x0000000140C98F80
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* sub_0000000140C99B60(void*, void*, void*);   // 0x0000000140C99B60
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50

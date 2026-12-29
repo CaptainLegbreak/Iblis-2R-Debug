@@ -504,7 +504,7 @@ int sub_0000000140D872D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 // 0x0000000140D87550
 void PARTY_SynchronizeWithClient(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+    SCLIENT* pLocal1 = UnitGetClient(pArg2);
     unsigned short nLocal2 = sub_0000000140C9E490(pArg2);
     if (nLocal2 == 0xFFFF)
         return;

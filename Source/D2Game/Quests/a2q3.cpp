@@ -437,7 +437,7 @@ static int ACT2Q3_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, voi
 // 0x0000000140EA7EC0
 static int ACT2Q3_UnitIterate_UpdateClient(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
-    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+    SCLIENT* pLocal1 = UnitGetClient(pArg2);
     bool bLocal2 = ClientGetAct(pLocal1);
     if (bLocal2 != true)
         return 0;
@@ -463,7 +463,7 @@ static int ACT2Q3_UnitIterate_UpdateClient(D2GameStrc* pArg1, UNIT* pArg2, void*
 static int ACT2Q3_UnitIterate_SendPacket0x53ToClient(void* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = UnitGetClient((UNIT*)pArg2);
-    unsigned char nLocal2 = (unsigned char)ClientGetAct((D2ClientStrc*)pLocal1);
+    unsigned char nLocal2 = (unsigned char)ClientGetAct((SCLIENT*)pLocal1);
     if (nLocal2 != 1)
     {
         return 0;

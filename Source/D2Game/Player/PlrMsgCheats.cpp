@@ -60,7 +60,7 @@ struct Object_140339790;
 struct Object_14039A230;
 struct Object_1404819E0;
 struct Object_14090CB40;
-struct Object_140915950;
+struct TStats;
 struct Object_14095E090_1;
 struct Object_1409F7650_1;
 struct Object_140A0D9D0_1;
@@ -1419,7 +1419,7 @@ void sub_0000000140BAA550(void* pArg1, void* pArg2, void* pArg3, ...)
     SStrCopySafe(&tLocal2.a0A, g_0000000145D0501A, (void*)61);
     if (pArg2)
     {
-        sub_0000000140C78580((D2ClientStrc*)(UnitGetClient((UNIT*)pArg2)), (D2TextMessageStrc*)((Object_140BAA550*)(&tLocal2)));
+        sub_0000000140C78580((SCLIENT*)(UnitGetClient((UNIT*)pArg2)), (D2TextMessageStrc*)((Object_140BAA550*)(&tLocal2)));
         return;
     }
     ((void(*)(D2GameStrc*, void (*)(void*, void*), void*, bool (*)(void*)))GameIterateClients)((D2GameStrc*)pArg1, (void(*)(void*,void*))sub_0000000140BB9DC0, &tLocal2, 0);
@@ -1548,7 +1548,7 @@ int sub_0000000140BAACA0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     }
     int nLocal16 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x8D7);
     unsigned char nLocal17 = UnitGetType(pArg2);
-    D2ClientStrc* pLocal18 = UnitGetClient(pArg2);
+    SCLIENT* pLocal18 = UnitGetClient(pArg2);
     D2GAME_PACKETS_SendPacketSize06(pLocal18, 146, nLocal17, nLocal16);
     int nLocal19 = 1;
     sub_0000000140BC18E0(&tLocal2);
@@ -2928,7 +2928,7 @@ int PLRMSGCHEATS_CheatPlayerspawn(D2GameStrc* pGame, UNIT* pPlayer, const char* 
         return 0;
     }
 
-    D2ClientStrc* pClient = UnitGetClient(pPlayer);
+    SCLIENT* pClient = UnitGetClient(pPlayer);
     sub_0000000140C82E50(pClient, nClass);
     return 1;
 }
@@ -2970,7 +2970,7 @@ int sub_0000000140BAF8A0(void* pArg1, UNIT* pArg2, char* pArg3)
     default:
         return 0;
     }
-    D2ClientStrc* pLocal4 = UnitGetClient(pArg2);
+    SCLIENT* pLocal4 = UnitGetClient(pArg2);
     void* pLocal5 = sub_0000000140C83010(pLocal4, nLocal3, (void*)*(long long*)&tLocal2);
     if (!pLocal5)
         return 0;
@@ -3574,7 +3574,7 @@ int sub_0000000140BB1810(void* pArg1, void* pArg2, void* pArg3)
     tLocal1.n01 = 12;
     tLocal1.n02 = 0;
     tLocal1.n03 = 1;
-    ClientGetAccountId((D2ClientStrc*)UnitGetClient((UNIT*)pArg2), (void**)(&tLocal1.n08));
+    ClientGetAccountId((SCLIENT*)UnitGetClient((UNIT*)pArg2), (void**)(&tLocal1.n08));
     sub_0000000140C78770(UnitGetClient((UNIT*)pArg2), &tLocal1);
     return 1;
 }
@@ -3594,7 +3594,7 @@ int sub_0000000140BB18F0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140BB1950
 int PLRMSGCHEATS_CheatLevel(D2GameStrc* pGame, UNIT* pPlayer, const char* szArgs)
 {
-    D2ClientStrc* pClient = UnitGetClient(pPlayer);
+    SCLIENT* pClient = UnitGetClient(pPlayer);
     D2GAME_PACKETS_SendPacket0x61(pClient, sub_0000000143A6B4B0(szArgs));
     return 1;
 }
@@ -4439,13 +4439,13 @@ int sub_0000000140BB4520(Game* pArg1, D2UnitStrc* pArg2, void* pArg3)
 {
     int nLocal1 = sub_0000000143A6B4B0((char const*)pArg3);
     int nLocal2 = pArg1->n170 + 0x3A98;
-    D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 164);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg2, 164);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x1287);
         int nLocal5 = UnitGetType((UNIT*)pArg2);
-        pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
-        sub_0000000140915950((Object_140915950*)pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        pLocal3 = (TStats*)sub_0000000140914660(2, nLocal2, nLocal5, nLocal4);
+        sub_0000000140915950(pLocal3, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140914A40(pLocal3, 164);
         sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal3, 1);
     }
@@ -5139,7 +5139,7 @@ static void sub_0000000140BB82C0(void* pArg1, void* pArg2)
     tLocal1.a0A[0] = 73;
     tLocal1.a0A[1] = 0;
     bcStrNCopy(&tLocal1.bCustomText, 256, pArg2, (void*)256);
-    sub_0000000140C78580((D2ClientStrc*)(UnitGetClient((UNIT*)pArg1)), (D2TextMessageStrc*)((Object_140BAA550*)(&tLocal1)));
+    sub_0000000140C78580((SCLIENT*)(UnitGetClient((UNIT*)pArg1)), (D2TextMessageStrc*)((Object_140BAA550*)(&tLocal1)));
 }
 
 // 0x0000000140BB8380
@@ -5327,7 +5327,7 @@ int sub_0000000140BB8A40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     if (nLocal7 != -1)
     {
         SKILLS_AssignSkill((UNIT*)pArg2, nLocal7, nLocal6, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrCheats.h", 246);
-        ((void(*)(D2ClientStrc*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(UnitGetClient((UNIT*)pArg2), (UNIT*)pArg2, *(unsigned short*)((char*)&nLocal7 + 0), *(unsigned char*)((char*)&nLocal6 + 0), 0);
+        ((void(*)(SCLIENT*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(UnitGetClient((UNIT*)pArg2), (UNIT*)pArg2, *(unsigned short*)((char*)&nLocal7 + 0), *(unsigned char*)((char*)&nLocal6 + 0), 0);
     }
     else
     {
@@ -5367,7 +5367,7 @@ int sub_0000000140BB8C10(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         if (nLocal6)
         {
             SKILLS_AssignSkill((UNIT*)pArg2, nLocal7, nLocal6, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrCheats.h", 297);
-            ((void(*)(D2ClientStrc*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(UnitGetClient((UNIT*)pArg2), (UNIT*)pArg2, *(unsigned short*)((char*)&nLocal7 + 0), *(unsigned char*)((char*)&nLocal6 + 0), 0);
+            ((void(*)(SCLIENT*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(UnitGetClient((UNIT*)pArg2), (UNIT*)pArg2, *(unsigned short*)((char*)&nLocal7 + 0), *(unsigned char*)((char*)&nLocal6 + 0), 0);
         }
     }
     else
@@ -5395,7 +5395,7 @@ int sub_0000000140BB8DD0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     if (nLocal5 != -1)
     {
         SKILLS_AssignSkill((UNIT*)pArg2, nLocal5, 0, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrCheats.h", 338);
-        ((void(*)(D2ClientStrc*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(UnitGetClient((UNIT*)pArg2), (UNIT*)pArg2, *(unsigned short*)((char*)&nLocal5 + 0), 0, 1);
+        ((void(*)(SCLIENT*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(UnitGetClient((UNIT*)pArg2), (UNIT*)pArg2, *(unsigned short*)((char*)&nLocal5 + 0), 0, 1);
     }
     else
     {
@@ -5559,7 +5559,7 @@ int sub_0000000140BB96D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
     tLocal1.n28 = nLocal3 + nArg6;
     tLocal1.eClass = nArg7;
     UNIT* pLocal4 = MISSILES_CreateMissileFromParams(pArg1, (MissileParams*)(&tLocal1));
-    D2ClientStrc* pLocal5 = UnitGetClient(pArg2);
+    SCLIENT* pLocal5 = UnitGetClient(pArg2);
     MISSILES_SyncToClient(pLocal5, pArg1, pLocal4, 1);
     return 1;
 }

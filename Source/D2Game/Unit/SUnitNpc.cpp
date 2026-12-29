@@ -508,7 +508,7 @@ static bool sub_0000000140E00120(Object_140E00120* pArg1, int nArg2);
 
 
 // 0x0000000140DF2480
-void sub_0000000140DF2480(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pArg3)
+void sub_0000000140DF2480(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 359);
     unsigned char nLocal2 = pArg1->gameVersion;
@@ -712,7 +712,7 @@ int sub_0000000140DF2860(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
     int nLocal33 = nArg4;
     int nLocal34 = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
     void* pLocal35 = UnitGetClient((UNIT*)pArg2);
-    sub_0000000140C79870((D2ClientStrc*)pLocal35, 42, 1, nLocal34, nLocal33, 3);
+    sub_0000000140C79870((SCLIENT*)pLocal35, 42, 1, nLocal34, nLocal33, 3);
     UNITS_RefreshInventory((UNIT*)pArg2, 1);
     ItemSetFlags((UNIT*)pLocal16, 0x4000, 0);
     if (!((Object_140DF2860_8*)sub_00000001404C8C30(&tLocal21))->n00)
@@ -1182,7 +1182,7 @@ int sub_0000000140DF63C0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
     {
         int nGold = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
         void* pLocal10 = UnitGetClient((UNIT*)pArg2);
-        sub_0000000140C79870((D2ClientStrc*)pLocal10, 42, 12, nGold, -1, 0);
+        sub_0000000140C79870((SCLIENT*)pLocal10, 42, 12, nGold, -1, 0);
         return 1;
     }
     Object_140DF63C0_4 tLocal11;
@@ -1201,7 +1201,7 @@ int sub_0000000140DF63C0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
     int nUnitId = UnitGetIdEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 0x55B);
     int nGoldLeft = StatsGetCurrentStat((UNIT*)pArg2, 14, 0);
     void* pLocal12 = UnitGetClient((UNIT*)pArg2);
-    sub_0000000140C79870((D2ClientStrc*)pLocal12, 42, 5, nGoldLeft, nUnitId, 0);
+    sub_0000000140C79870((SCLIENT*)pLocal12, 42, 5, nGoldLeft, nUnitId, 0);
     return 0;
 }
 
@@ -1250,7 +1250,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         if (nLocal14 < 0 || nLocal15 < 0 || 0x7FFFFFFF - nLocal14 < nLocal15 || nLocal15 + nLocal14 < nArg6)
         {
             int nLocal16 = StatsGetCurrentStat(pArg2, 14, 0);
-            D2ClientStrc* pLocal17 = UnitGetClient(pArg2);
+            SCLIENT* pLocal17 = UnitGetClient(pArg2);
             sub_0000000140C79870(pLocal17, 42, 12, nLocal16, -1, 0);
             int nLocal18 = 1;
             sub_0000000140DFF0C0(&tLocal2);
@@ -1270,7 +1270,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
             sub_0000000140A4A900(pArg1, pLocal23, nLocal22, nLocal21, pLocal20, (void(*)(void*,void*,void*))(void*)SUNITNPC_RepairItemCallback);
         }
         int nLocal24 = StatsGetCurrentStat(pArg2, 14, 0);
-        D2ClientStrc* pLocal25 = UnitGetClient(pArg2);
+        SCLIENT* pLocal25 = UnitGetClient(pArg2);
         sub_0000000140C79870(pLocal25, 42, 2, nLocal24, -1, 1);
         int nLocal26 = 0;
         sub_0000000140DFF0C0(&tLocal2);
@@ -1280,7 +1280,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
     {
         sub_0000000140E00830(&tLocal2);
         int nLocal27 = StatsGetCurrentStat(pArg2, 14, 0);
-        D2ClientStrc* pLocal28 = UnitGetClient(pArg2);
+        SCLIENT* pLocal28 = UnitGetClient(pArg2);
         sub_0000000140C79870(pLocal28, 42, 12, nLocal27, -1, 0);
         int nLocal29 = 1;
         sub_0000000140DFF0C0(&tLocal2);
@@ -1343,7 +1343,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         BC_ASSERT_TEXT(nLocal47 != 0, "success");
         D2GAME_NPC_RepairItem(pArg1, pLocal31, pArg2);
         int nLocal48 = StatsGetCurrentStat(pArg2, 14, 0);
-        D2ClientStrc* pLocal49 = UnitGetClient(pArg2);
+        SCLIENT* pLocal49 = UnitGetClient(pArg2);
         sub_0000000140C79870(pLocal49, 42, 2, nLocal48, -1, 1);
         int nLocal50 = 0;
         sub_0000000140DFF0C0(&tLocal2);
@@ -1353,7 +1353,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
     if (nArg6 != nLocal38 || ITEMSDataTestFlagsDebug(pLocal31, 256, 0x5FA, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp") || nLocal38 <= 0)
     {
         int nLocal51 = StatsGetCurrentStat(pArg2, 14, 0);
-        D2ClientStrc* pLocal52 = UnitGetClient(pArg2);
+        SCLIENT* pLocal52 = UnitGetClient(pArg2);
         sub_0000000140C79870(pLocal52, 42, 12, nLocal51, -1, 0);
         int nLocal53 = 1;
         sub_0000000140DFF0C0(&tLocal2);
@@ -1372,10 +1372,10 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
             BC_ASSERT_TEXT(nLocal56 != 0, "success");
             int nLocal57 = nLocal34 + nLocal55;
             int nLocal58 = *(int*)sub_0000000140618580((Object_140618580*)(&nLocal33), (Object_140618580_1*)(&nLocal57));
-            D2ClientStrc* pLocal59 = UnitGetClient(pArg2);
+            SCLIENT* pLocal59 = UnitGetClient(pArg2);
             sub_0000000140C0A390(pLocal31, pLocal59, 1, 72, nLocal58, 0);
             int nLocal60 = StatsGetCurrentStat(pArg2, 14, 0);
-            D2ClientStrc* pLocal61 = UnitGetClient(pArg2);
+            SCLIENT* pLocal61 = UnitGetClient(pArg2);
             sub_0000000140C79870(pLocal61, 42, 2, nLocal60, -1, 1);
             int nLocal62 = 0;
             sub_0000000140DFF0C0(&tLocal2);
@@ -1383,7 +1383,7 @@ int sub_0000000140DF68D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
         }
     }
     int nLocal63 = StatsGetCurrentStat(pArg2, 14, 0);
-    D2ClientStrc* pLocal64 = UnitGetClient(pArg2);
+    SCLIENT* pLocal64 = UnitGetClient(pArg2);
     sub_0000000140C79870(pLocal64, 42, 12, nLocal63, -1, 0);
     int nLocal65 = 1;
     sub_0000000140DFF0C0(&tLocal2);
@@ -1437,7 +1437,7 @@ int sub_0000000140DF7530(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
     if (playerGold < 0 || bankGold < 0 || 0x7FFFFFFF - playerGold < bankGold || (unsigned int)nArg4 > bankGold + playerGold)
     {
         int nLocal15 = StatsGetCurrentStat(pArg2, 14, 0);
-        D2ClientStrc* pLocal16 = UnitGetClient(pArg2);
+        SCLIENT* pLocal16 = UnitGetClient(pArg2);
         ((void(*)(void*, unsigned char, unsigned char, int, int, unsigned char))sub_0000000140C79870)(pLocal16, 42, 12, nLocal15, -1, 0);
         int nLocal17 = 1;
         sub_0000000140DFF140(&tLocal2);
@@ -1511,7 +1511,7 @@ int sub_0000000140DF7530(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4,
             ((void(*)(void*, void*, void*, unsigned char))sub_0000000140C637A0)(pArg1, pArg2, pLocal37, 1);
     }
     int nLocal39 = StatsGetCurrentStat(pArg2, 14, 0);
-    D2ClientStrc* pLocal40 = UnitGetClient(pArg2);
+    SCLIENT* pLocal40 = UnitGetClient(pArg2);
     ((void(*)(void*, unsigned char, unsigned char, int, int, unsigned char))sub_0000000140C79870)(pLocal40, 42, 3, nLocal39, -1, 0);
     int nLocal41 = 0;
     sub_0000000140DFF140(&tLocal2);
@@ -1787,7 +1787,7 @@ void sub_0000000140DF8F60(UNIT* unit, Object_140DF9660* proxy)
 // 0x0000000140DF90D0
 bool sub_0000000140DF90D0(UNIT* pArg1)
 {
-    D2StatListStrc* pLocal1 = nullptr;
+    TStats* pLocal1 = nullptr;
     bool bLocal2 = false;
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
     Object_140420460* pLocal4 = (Object_140420460*)(&pLocal3->n450);
@@ -2353,7 +2353,7 @@ void SUNITNPC_DecreaseSkillQuantity(UNIT* pArg1, unsigned int nArg2, int nArg3)
         sub_00000001409D77E0(pLocal1, nLocal2);
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 678);
         unsigned char nLocal5 = UnitGetType(pArg1);
-        D2ClientStrc* pLocal6 = UnitGetClient(pArg1);
+        SCLIENT* pLocal6 = UnitGetClient(pArg1);
         D2GAME_PACKETS_SendPacket0x22(pLocal6, nLocal5, nLocal4, (unsigned short)nArg2, (unsigned char)nLocal2);
     }
 }

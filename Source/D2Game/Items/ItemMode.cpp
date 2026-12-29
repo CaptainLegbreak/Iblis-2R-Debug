@@ -1132,8 +1132,8 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
             ptSkill = SKILLS_AddSkill(hUnit, nSkill);
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
             SKILLS_AssignSkill(hUnit, nSkill, 0, 0, __FILE__, __LINE__);
-            D2ClientStrc* ptClient = UnitGetType(hUnit) == 0 ? UnitGetClient(hUnit) : nullptr;
-            ((void(*)(D2ClientStrc*, UNIT*, unsigned short, int, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(ptClient, hUnit, nSkill, 0, 0);
+            SCLIENT* ptClient = UnitGetType(hUnit) == 0 ? UnitGetClient(hUnit) : nullptr;
+            ((void(*)(SCLIENT*, UNIT*, unsigned short, int, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(ptClient, hUnit, nSkill, 0, 0);
         }
         SKILLS_RefreshSkill(hUnit, nSkill, 0);
         if (nNewValue <= 0)
@@ -1333,7 +1333,7 @@ void ITEMMODE_SendGroundItemToClient(void* pArg1, void* pArg2)
     {
         return;
     }
-    void* pLocal2 = ClientGetControlUnit((D2ClientStrc*)pArg2, 0);
+    void* pLocal2 = ClientGetControlUnit((SCLIENT*)pArg2, 0);
     if (sub_00000001409F57D0(pArg1))
     {
         D2GAME_SendP0x9C_ItemAction_DropToGround(pArg2, pLocal2, pArg1, 0);
@@ -1726,7 +1726,7 @@ int ITEMMODE_PlaceCursorItemInBelt(D2GameStrc* ptGame, UNIT* hPlayer, int nHandG
         return 1;
     if (StatsGetState(hPlayer, 186))
     {
-        D2ClientStrc* hClient = UnitGetClient(hPlayer);
+        SCLIENT* hClient = UnitGetClient(hPlayer);
         UNIT* player = ClientGetControlUnit(hClient, 0);
 #line 2036 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
         BC_ASSERT(player);
@@ -2020,7 +2020,7 @@ void ITEMMODE_ResetBookScrollSkillQuantity(UNIT* pArg1, UNIT* pArg2)
         sub_00000001409D77E0(pLocal4, nLocal2);
         int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x99B);
         unsigned char nLocal6 = UnitGetType(pArg1);
-        D2ClientStrc* pLocal7 = UnitGetClient(pArg1);
+        SCLIENT* pLocal7 = UnitGetClient(pArg1);
         D2GAME_PACKETS_SendPacket0x22(pLocal7, nLocal6, nLocal5, (unsigned short)nLocal1, (unsigned char)nLocal2);
     }
 }
@@ -2051,7 +2051,7 @@ bool sub_0000000140C65520(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
             BC_ASSERT(hPlayer);
             if (!StatsGetState(hPlayer, 7))
             {
-                D2ClientStrc* hClient = UnitGetClient(hPlayer);
+                SCLIENT* hClient = UnitGetClient(hPlayer);
 #line 2145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
                 BC_ASSERT(hClient);
                 sub_0000000140C7CFC0(hClient, pArg2, 1, nArg3, (unsigned int)nLocal1, 0);
@@ -3378,7 +3378,7 @@ bool sub_0000000140C6B6F0(Object_140C67940* pArg1, int nArg2, unsigned int nArg3
     unsigned int nLocal2 = 0;
     if (UnitGetType(pArg1->p00) || StatsGetState(pArg1->p00, 7))
         return false;
-    D2ClientStrc* pLocal3 = UnitGetClient(pArg1->p00);
+    SCLIENT* pLocal3 = UnitGetClient(pArg1->p00);
     if (!ClientGetControlUnit(pLocal3, 0) || !UnitGetRoom(ClientGetControlUnit(pLocal3, 0)))
         return false;
     RoomGetClientRooms(UnitGetRoom(ClientGetControlUnit(pLocal3, 0)), (ROOM***)(&pLocal1), (unsigned int*)((int*)(&nLocal2)));
@@ -3631,7 +3631,7 @@ static void sub_0000000140C6C380(UNIT* hUnit, void* hItem, int nArg3)
             sub_00000001409D77E0(pLocal2, nLocal3);
             int nLocal4 = UnitGetIdEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 537);
             unsigned char nLocal5 = UnitGetType(hUnit);
-            D2ClientStrc* pLocal6 = UnitGetClient(hUnit);
+            SCLIENT* pLocal6 = UnitGetClient(hUnit);
             D2GAME_PACKETS_SendPacket0x22(pLocal6, nLocal5, nLocal4, (unsigned short)nLocal1, (unsigned char)nLocal3);
         }
     }
@@ -3680,7 +3680,7 @@ static int sub_0000000140C6C4B0(unsigned char nArg1, UNIT* pArg2, UNIT* pArg3, i
         sub_00000001409D77E0(hSkill, nLocal2);
         int nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 590);
         unsigned char nLocal5 = UnitGetType(pArg2);
-        D2ClientStrc* pLocal6 = UnitGetClient(pArg2);
+        SCLIENT* pLocal6 = UnitGetClient(pArg2);
         D2GAME_PACKETS_SendPacket0x22(pLocal6, nLocal5, nLocal4, (unsigned short)nLocal1, (unsigned char)nLocal2);
         if (nLocal2 == 0)
         {
@@ -3911,7 +3911,7 @@ static bool sub_0000000140C6D1D0(void* pArg1, UNIT* pArg2, UNIT* pArg3)
     {
         int nLocal12 = StatsGetCurrentStat(pArg3, 70, 0);
         UNIT* pLocal13 = pArg3;
-        D2ClientStrc* pLocal14 = UnitGetClient(pArg2);
+        SCLIENT* pLocal14 = UnitGetClient(pArg2);
         sub_0000000140C7CFC0(pLocal14, pLocal13, 1, 70, (unsigned int)nLocal12, 0);
     }
     return bLocal4;
@@ -3925,7 +3925,7 @@ static int ITEMMODE_AddScrollToFillableBook(void* pArg1, UNIT* pArg2, void* pArg
     {
         ((void(*)(void*, int, int, unsigned short))sub_0000000140912830)(pLocal1, 70, 1, 0);
         int nLocal2 = ((int(*)(void*, int, unsigned short))StatsGetCurrentStat)(pLocal1, 70, 0);
-        D2ClientStrc* pLocal3 = UnitGetClient(pArg2);
+        SCLIENT* pLocal3 = UnitGetClient(pArg2);
         ((void(*)(void*, void*, unsigned char, int, int, unsigned short))sub_0000000140C7CFC0)(pLocal3, pLocal1, 1, 70, nLocal2, 0);
         ((void(*)(void*, void*, int))sub_0000000140C6C380)(pArg2, pLocal1, 1);
     }
@@ -3949,7 +3949,7 @@ static int sub_0000000140C6D580(void* pArg1, UNIT* pArg2, UNIT* pArg3)
         ((void(*)(void*, void*, void*, int))sub_0000000140C64DD0)(pArg1, pArg2, pLocal1, nLocal6);
         sub_0000000140912830(pArg3, 70, -nLocal6, 0);
         int nLocal8 = StatsGetCurrentStat(pArg3, 70, 0);
-        D2ClientStrc* pLocal9 = UnitGetClient(pArg2);
+        SCLIENT* pLocal9 = UnitGetClient(pArg2);
         ((void(*)(void*, void*, unsigned char, int, int, unsigned short))sub_0000000140C7CFC0)(pLocal9, pArg3, 1, 70, nLocal8, 0);
         return bLocal7;
     }

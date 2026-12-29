@@ -113,7 +113,7 @@ struct Object_140BED050_3;
 struct Object_140BED3D0;
 struct Object_140BED6A0;
 struct Object_140BEDD80;
-struct D2ClientStrc;
+struct SCLIENT;
 struct Room;
 struct Unit;
 
@@ -794,14 +794,14 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
         void* pLocal36 = UnitGetClient((UNIT*)pArg2);
         UNITS_SetUnitFlag04((UNIT*)hDeadBody, 0);
         UnitSetClient((UNIT*)hDeadBody, pLocal36);
-        UnitSetPlayerName((UNIT*)hDeadBody, ClientGetPlayerName((D2ClientStrc*)pLocal36));
+        UnitSetPlayerName((UNIT*)hDeadBody, ClientGetPlayerName((SCLIENT*)pLocal36));
         SUNIT_InitSeed((UNIT*)hDeadBody, (D2SeedStrc*)sub_0000000140BA5230(pArg1));
         UNITS_ChangeAnimMode((UNIT*)hDeadBody, 17);
         SKILLS_GetPassiveState((UNIT*)hDeadBody, 7, 1);
         UNITS_SetFlag((UNIT*)hDeadBody, 0x1000, 1);
         sub_00000001409F4720((UNIT*)hDeadBody, 1);
-        STATLIST_SetUnitStat((UNIT*)hDeadBody, 13, (int)((long long)ClientGetExpLoss((D2ClientStrc*)pLocal36) * 75 / 100), 0);
-        ClientSetExpLoss((D2ClientStrc*)pLocal36, 0);
+        STATLIST_SetUnitStat((UNIT*)hDeadBody, 13, (int)((long long)ClientGetExpLoss((SCLIENT*)pLocal36) * 75 / 100), 0);
+        ClientSetExpLoss((SCLIENT*)pLocal36, 0);
         int nLocal37 = UnitGetIdEx((UNIT*)hDeadBody, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 865);
         void* pLocal38 = UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 865);
         INVENTORY_CreateCorpseForPlayer((D2InventoryStrc*)pLocal38, nLocal37, 0, 1);
@@ -874,7 +874,7 @@ void* sub_0000000140BE5D50(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4,
         }
         else
         {
-            sub_0000000140C7D2F0((D2ClientStrc*)(UnitGetClient((UNIT*)pArg2)), (UNIT*)pArg2);
+            sub_0000000140C7D2F0((SCLIENT*)(UnitGetClient((UNIT*)pArg2)), (UNIT*)pArg2);
         }
     }
     unsigned long long nLocal63 = 0;
@@ -1405,14 +1405,14 @@ static int sub_0000000140BE81C0(D2GameStrc* pArg1, void* pArg2, int nArg3, void*
         if (!nLocal12 && StatsGetState((UNIT*)pArg2, 140))
         {
             void* pLocal13 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 140);
-            int nLocal14 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal13, 164, 0);
+            int nLocal14 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal13, 164, 0);
             int nLocal15 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100);
             nLocal12 = nLocal14 > nLocal15;
         }
         if (!nLocal12 && StatsGetState((UNIT*)pArg2, 42))
         {
             void* pLocal16 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 42);
-            int nLocal17 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal16, 164, 0);
+            int nLocal17 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal16, 164, 0);
             int nLocal18 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed((UNIT*)pArg2)), 100);
             nLocal12 = nLocal17 > nLocal18;
         }
@@ -1659,7 +1659,7 @@ static void PLRMODE_FinalizeDeath(D2GameStrc* pArg1, UNIT* pArg2)
     STATLIST_SetUnitStat(pArg2, 6, 0, 0);
     sub_00000001409142A0(pArg2);
     sub_00000001409D2070(pArg2, 0);
-    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+    SCLIENT* pLocal1 = UnitGetClient(pArg2);
     ClientSetCachedUnit(pLocal1, nullptr);
     sub_00000001409E8340(pArg2, 1);
     EVENT_DeleteEvent(pArg1, pArg2, 8, 0);
@@ -1727,7 +1727,7 @@ int sub_0000000140BE9570(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, void* pArg4)
         UNITS_SetFlag(pArg2, 0x1000000, 1);
     sub_0000000140BE2550(pArg1, pArg2, pArg4);
     SUNIT_SetCombatMode(pArg1, pArg2, 0);
-    D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+    SCLIENT* pLocal2 = UnitGetClient(pArg2);
     ClientToggleFlag(pLocal2, 8, 1);
     SUNIT_InitializeAnimation(pArg2);
     PLRMODE_FinalizeDeath(pArg1, pArg2);
@@ -1751,7 +1751,7 @@ static void PLRMODE_StartXY_Dead(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
     sub_0000000140BE5D50(pArg1, pArg2, nLocal3, nLocal2, pLocal1);
     UNITS_SetFlag(pArg2, 0x1000000, 0);
     sub_0000000140D76850(pArg1, pArg2);
-    D2ClientStrc* pLocal4 = UnitGetClient(pArg2);
+    SCLIENT* pLocal4 = UnitGetClient(pArg2);
     ClientToggleFlag(pLocal4, 8, 1);
     if (ClientTestFlag(pLocal4, 4))
         sub_0000000140B99950(pArg1);
@@ -1997,7 +1997,7 @@ static int EVENTS_HpRegen(D2GameStrc* pArg1, UNIT* pArg2)
     if (nLocal2 > nLocal3)
     {
         nLocal2 = nLocal3;
-        D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 100);
+        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 100);
         if (pLocal4)
         {
             sub_00000001409160B0(pArg2, pLocal4);
@@ -2043,7 +2043,7 @@ static bool EVENTS_ManaRegen(D2GameStrc* pArg1, UNIT* pArg2)
     nLocal3 += StatsGetCurrentStat(pArg2, 26, 0);
     if (nLocal2 <= nLocal1 && nLocal3 > 0)
     {
-        D2StatListStrc* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 106);
+        TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg2), 106);
         if (pLocal9)
         {
             sub_00000001409160B0(pArg2, pLocal9);

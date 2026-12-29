@@ -379,7 +379,7 @@ void GAME_SendDebugData(Object_140DAA7F0_3* pArg1, void* pArg2, int nArg3, int n
     sub_0000000140B15790(&tLocal2, &pArg1->p1AAA8->n00);
     sub_0000000140DAC260(pArg1, pArg2, &tLocal2, nArg3, nArg4, nArg5);
     tLocal1.n06 = (int)(long long)sub_0000000140DAF790(&tLocal2);
-    sub_0000000140C7C310((D2ClientStrc*)pArg2, &tLocal1);
+    sub_0000000140C7C310((SCLIENT*)pArg2, &tLocal1);
     tLocal1.n38 = 86;
     tLocal1.n39 = nArg3;
     tLocal1.a3D[0] = nArg4;
@@ -391,14 +391,14 @@ void GAME_SendDebugData(Object_140DAA7F0_3* pArg1, void* pArg2, int nArg3, int n
         tLocal1.n234 = 0;
         memset(&tLocal1.n49, 255, 491);
         sub_0000000140B159B0((Object_140B14680*)(&tLocal2), nLocal3, &tLocal1.n49, (Object_140B159B0_3*)(&tLocal1.n234));
-        sub_0000000140C7C340((D2ClientStrc*)pArg2, &tLocal1.n38);
+        sub_0000000140C7C340((SCLIENT*)pArg2, &tLocal1.n38);
     }
     tLocal1.n1A = nArg3;
     tLocal1.n18 = 85;
     tLocal1.n19 = 0;
     tLocal1.a22[0] = nArg4;
     tLocal1.a22[1] = nArg5;
-    sub_0000000140C7C310((D2ClientStrc*)pArg2, &tLocal1.n18);
+    sub_0000000140C7C310((SCLIENT*)pArg2, &tLocal1.n18);
     sub_0000000140DAD7C0(&tLocal2);
 }
 
@@ -460,7 +460,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
             unsigned int nFlag = 1 << i;
             if (nFlag > 0x10000)
                 break;
-            D2StatListStrc* ptStatList = sub_0000000140912C50(hUnit, sub_00000001403A66D0((unsigned int)nFlag));
+            TStats* ptStatList = sub_0000000140912C50(hUnit, sub_00000001403A66D0((unsigned int)nFlag));
             if (ptStatList)
             {
                 D2DebugString tName;
@@ -482,7 +482,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
             if (StatsGetState(hUnit, i))
             {
                 tWriter.WriteShort("State#State", i, nStates);
-                D2StatListStrc* ptStateList = STATLIST_GetStatListFromUnitAndState(hUnit, i);
+                TStats* ptStateList = STATLIST_GetStatListFromUnitAndState(hUnit, i);
                 if (ptStateList)
                 {
                     int nExpireFrame = sub_0000000140914A00(ptStateList);

@@ -34,7 +34,7 @@ struct MissileParams;
 struct D2CoordStrc;
 struct Object_14090BF60_2;
 struct Object_140914E60;
-struct Object_140915950;
+struct TStats;
 struct Object_1409FF260;
 struct Object_140A3EBC0;
 struct Object_140A74310;
@@ -141,9 +141,9 @@ void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
-void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
+void sub_0000000140915950(TStats*, void*);   // 0x0000000140915950
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 int STATLIST_GetMaxStaminaFromUnit(UNIT*);   // 0x0000000140916140
@@ -265,7 +265,7 @@ int sub_0000000140BE5800(D2GameStrc*, UNIT*, D2SkillStrc*, int, int, int, int, i
 void* D2GAME_CreateLinkPortal(void*, void*, void*, int, int);   // 0x0000000140BEFEA0
 int D2GAME_CreatePortalObject(void*, void*, void*, int, int, int, void*, int, int, int);   // 0x0000000140BF0390
 void* SKILLS_ApplyStateEffect(void*);   // 0x0000000140BF07A0
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, TStats*);   // 0x0000000140BF1460
 UNIT* GameGetActiveRoom(D2GameStrc*, ROOM*, D2CoordStrc*, D2CoordStrc*, unsigned char);   // 0x0000000140C05420
 UNIT* GAME_CreateItemEx(D2GameStrc*, D2ItemCreateStrc*, int);   // 0x0000000140C05F20
 UNIT* D2GAME_DropItemAtUnit(D2GameStrc*, UNIT*, int, void*, UNIT*, int, int);   // 0x0000000140C07240
@@ -288,15 +288,15 @@ void sub_0000000140C78580(void*, Object_140BAA550*);   // 0x0000000140C78580
 void sub_0000000140C78EA0(void*, int, unsigned short, unsigned short);   // 0x0000000140C78EA0
 void SCMD_SendUnitActionAtPosition(void*, unsigned char, int, unsigned short, unsigned short, int, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C78F60
 void SCMD_SendPortalState(void*, void*, unsigned char, unsigned short, unsigned short);   // 0x0000000140C79C70
-void sub_0000000140C79D60(D2ClientStrc*, void*);   // 0x0000000140C79D60
-void sub_0000000140C79DC0(D2ClientStrc*, unsigned int, int);   // 0x0000000140C79DC0
+void sub_0000000140C79D60(SCLIENT*, void*);   // 0x0000000140C79D60
+void sub_0000000140C79DC0(SCLIENT*, unsigned int, int);   // 0x0000000140C79DC0
 void LEVEL_WarpUnit(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C8F4B0
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140C94D70(void*, UNIT*);   // 0x0000000140C94D70
 void sub_0000000140C94DF0(void*, void*);   // 0x0000000140C94DF0
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 void GameFreeUnit(D2GameStrc*, D2UnitStrc*);   // 0x0000000140C98F80
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 void sub_0000000140C9A170(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140C9A170
@@ -345,7 +345,7 @@ void sub_0000000140D9BB60(void*, int, int, void*);   // 0x0000000140D9BB60
 void sub_0000000140D9C2E0(void*, void*, int, void*);   // 0x0000000140D9C2E0
 void sub_0000000140DD98E0(D2GameStrc*, UNIT*, UNIT*, int, int, int, unsigned char, unsigned char, D2ItemCellStrc);   // 0x0000000140DD98E0
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc*, MissileParams*);   // 0x0000000140DDB8E0
-void sub_0000000140DEDC30(UNIT*, D2ClientStrc*);   // 0x0000000140DEDC30
+void sub_0000000140DEDC30(UNIT*, SCLIENT*);   // 0x0000000140DEDC30
 bool sub_0000000140DF90D0(UNIT*);   // 0x0000000140DF90D0
 void sub_0000000140DFE360(void*);   // 0x0000000140DFE360
 void sub_0000000140E0B940(void*, void*);   // 0x0000000140E0B940

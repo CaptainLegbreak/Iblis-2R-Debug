@@ -29,7 +29,7 @@ struct IAllocator_415AEB00;
 struct Object_140472C10;
 struct Object_140C84B60;
 struct Object_14090BA80;
-struct D2ClientStrc;
+struct SCLIENT;
 struct Object_140A37C60;
 struct Object_140C831A0;
 struct Object_140C83200;
@@ -665,18 +665,18 @@ static void ClientSend_SCMD_UNITCTRL(void* pArg1, void* pArg2);
 static void sub_0000000140C87760(UNIT* pArg1, void* pArg2, unsigned int nArg3);
 static void sub_0000000140C87800(UNIT* pArg1, void* pArg2, unsigned int nArg3);
 static void sub_0000000140C878A0(void* ptClient, void* pArg2, void* pArg3);
-static void sub_0000000140C87DE0(D2ClientStrc* pArg1);
-static void sub_0000000140C87E80(D2ClientStrc* ptClient, ROOM* hRoomNew);
-static void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nArg3, int nArg4, unsigned int* pArg5, D2ClientStrc* pArg6, int nArg7);
-static void sub_0000000140C88580(D2ClientStrc* pArg1, Object_140C88210_1* pArg2);
+static void sub_0000000140C87DE0(SCLIENT* pArg1);
+static void sub_0000000140C87E80(SCLIENT* ptClient, ROOM* hRoomNew);
+static void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nArg3, int nArg4, unsigned int* pArg5, SCLIENT* pArg6, int nArg7);
+static void sub_0000000140C88580(SCLIENT* pArg1, Object_140C88210_1* pArg2);
 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140C82120
-D2GameStrc* ClientGetGame(D2ClientStrc* pArg1)
+D2GameStrc* ClientGetGame(SCLIENT* pArg1)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 2191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     return (D2GameStrc*)(ptClient->ptGame);
@@ -692,7 +692,7 @@ int ClientGetID(int* pArg1)
 }
 
 // 0x0000000140C821E0
-void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, D2GameStrc* ptGame, ROOM* hRoom, int nArg5, int nArg6)
+void sub_0000000140C821E0(SCLIENT* hClient, UNIT* hUnit, D2GameStrc* ptGame, ROOM* hRoom, int nArg5, int nArg6)
 {
 #line 442 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
@@ -703,7 +703,7 @@ void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, D2GameStrc* ptGame
     if (!ptGame || !hUnit || !hClient)
         return;
     bool bLocal1 = ((bool(*)(void*))ClientGetAct)(hClient);
-    D2ClientStrc* pLocal2 = hClient;
+    SCLIENT* pLocal2 = hClient;
     int nLocal3;
     int nLocal4;
     if (!hRoom)
@@ -768,9 +768,9 @@ void sub_0000000140C821E0(D2ClientStrc* hClient, UNIT* hUnit, D2GameStrc* ptGame
 }
 
 // 0x0000000140C82790
-void sub_0000000140C82790(D2ClientStrc* pArg1, UNIT* pArg2)
+void sub_0000000140C82790(SCLIENT* pArg1, UNIT* pArg2)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
     D2GameStrc* pLocal1 = ptClient->ptGame;
 #line 1990 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
@@ -799,9 +799,9 @@ void sub_0000000140C82790(D2ClientStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140C82910
-UNIT* ClientGetControlUnit(D2ClientStrc* pArg1, int nArg2)
+UNIT* ClientGetControlUnit(SCLIENT* pArg1, int nArg2)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 303 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (ptClient->dwFlags & 1)
@@ -817,9 +817,9 @@ UNIT* ClientGetControlUnit(D2ClientStrc* pArg1, int nArg2)
 }
 
 // 0x0000000140C82A00
-void* ClientGetCachedUnit(D2GameStrc* pArg1, D2ClientStrc* pArg2)
+void* ClientGetCachedUnit(D2GameStrc* pArg1, SCLIENT* pArg2)
 {
-    D2ClientStrc* ptClient = pArg2;
+    SCLIENT* ptClient = pArg2;
 #line 1893 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (!(ptClient->dwFlags & 2))
@@ -833,9 +833,9 @@ void* ClientGetCachedUnit(D2GameStrc* pArg1, D2ClientStrc* pArg2)
 }
 
 // 0x0000000140C82AE0
-void ClientSetCachedUnit(D2ClientStrc* pArg1, UNIT* pArg2)
+void ClientSetCachedUnit(SCLIENT* pArg1, UNIT* pArg2)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 1915 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (!pArg2)
@@ -871,9 +871,9 @@ int sub_0000000140C82BB0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140C82C40
-void ClientSetPlayerUnit(D2ClientStrc* pArg1, UNIT* pArg2)
+void ClientSetPlayerUnit(SCLIENT* pArg1, UNIT* pArg2)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (pArg2)
@@ -887,9 +887,9 @@ void ClientSetPlayerUnit(D2ClientStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140C82D00
-void sub_0000000140C82D00(void* pArg1, D2ClientStrc* pArg2, int nArg3)
+void sub_0000000140C82D00(void* pArg1, SCLIENT* pArg2, int nArg3)
 {
-    D2ClientStrc* pLocal1 = pArg2;
+    SCLIENT* pLocal1 = pArg2;
     UNIT* pLocal2 = ClientGetControlUnit(pArg2, 0);
     ROOM* pLocal3 = UnitGetRoom(pLocal2);
     pLocal1->nClass = (unsigned char)nArg3;
@@ -906,9 +906,9 @@ void sub_0000000140C82D00(void* pArg1, D2ClientStrc* pArg2, int nArg3)
 }
 
 // 0x0000000140C82E50
-void sub_0000000140C82E50(D2ClientStrc* pArg1, int nArg2)
+void sub_0000000140C82E50(SCLIENT* pArg1, int nArg2)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 2203 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ptClient->nClass = (unsigned char)nArg2;
@@ -931,9 +931,9 @@ void sub_0000000140C82E50(D2ClientStrc* pArg1, int nArg2)
 }
 
 // 0x0000000140C83010
-void* sub_0000000140C83010(D2ClientStrc* pArg1, int nArg2, void* pArg3)
+void* sub_0000000140C83010(SCLIENT* pArg1, int nArg2, void* pArg3)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 2240 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     UNIT* pLocal1 = ClientGetControlUnit(pArg1, 0);
@@ -973,30 +973,30 @@ int ClientGetClassId(void* pArg1)
 }
 
 // 0x0000000140C83260
-void ClientSetClassId(D2ClientStrc* pArg1, int nArg2)
+void ClientSetClassId(SCLIENT* pArg1, int nArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     pLocal1->nClass = (unsigned char)nArg2;
 }
 
 // 0x0000000140C83290
-void ClientSetSaveFlags(D2ClientStrc* pArg1, unsigned short nArg2)
+void ClientSetSaveFlags(SCLIENT* pArg1, unsigned short nArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     pLocal1->wPlayerFlags = nArg2;
 }
 
 // 0x0000000140C832C0
-unsigned short ClientGetSaveFlags(D2ClientStrc* pArg1)
+unsigned short ClientGetSaveFlags(SCLIENT* pArg1)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return pLocal1->wPlayerFlags;
 }
 
 // 0x0000000140C832F0
-void ClientToggleFlag(D2ClientStrc* pArg1, unsigned short nArg2, int nArg3)
+void ClientToggleFlag(SCLIENT* pArg1, unsigned short nArg2, int nArg3)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     if (nArg3 != 0)
     {
         pLocal1->wPlayerFlags |= nArg2;
@@ -1006,14 +1006,14 @@ void ClientToggleFlag(D2ClientStrc* pArg1, unsigned short nArg2, int nArg3)
 }
 
 // 0x0000000140C83360
-int ClientTestFlag(D2ClientStrc* pArg1, unsigned short nArg2)
+int ClientTestFlag(SCLIENT* pArg1, unsigned short nArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return pLocal1->wPlayerFlags & nArg2;
 }
 
 // 0x0000000140C833A0
-void CLIENTS_UpdateCharacterProgression(D2ClientStrc* pArg1, int nArg2, int nArg3)
+void CLIENTS_UpdateCharacterProgression(SCLIENT* pArg1, int nArg2, int nArg3)
 {
     int dwPlayerFlags = pArg1->wPlayerFlags & 0xFFFFE0FF;
     int nLocal2;
@@ -1030,9 +1030,9 @@ void CLIENTS_UpdateCharacterProgression(D2ClientStrc* pArg1, int nArg2, int nArg
 }
 
 // 0x0000000140C83480
-unsigned short ClientGetGuildFlags(D2ClientStrc* pArg1)
+unsigned short ClientGetGuildFlags(SCLIENT* pArg1)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return pLocal1->n572;
 }
 
@@ -1083,7 +1083,7 @@ void ClientGetGuildColorAndEmblem(void* pArg1, Object_140C83610* pArg2, Object_1
 // 0x0000000140C83680
 void ClientSetGuildColorAndEmblem(void* pArg1, unsigned char nArg2, unsigned char nArg3, unsigned char nArg4)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)pArg1;
+    SCLIENT* pLocal1 = (SCLIENT*)pArg1;
     pLocal1->n594 = nArg2;
     pLocal1->n595 = nArg3;
     pLocal1->n596 = nArg4;
@@ -1092,37 +1092,37 @@ void ClientSetGuildColorAndEmblem(void* pArg1, unsigned char nArg2, unsigned cha
 // 0x0000000140C836E0
 void ClientSetExpLoss(void* pArg1, int nExpLoss)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)pArg1;
+    SCLIENT* pLocal1 = (SCLIENT*)pArg1;
 #line 2675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(nExpLoss >= 0);
     pLocal1->n68C = nExpLoss;
 }
 
 // 0x0000000140C83740
-int ClientGetExpLoss(D2ClientStrc* pArg1)
+int ClientGetExpLoss(SCLIENT* pArg1)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return pLocal1->n68C;
 }
 
 // 0x0000000140C83770
-bool ClientGetSwitchWeapon(D2ClientStrc* pArg1)
+bool ClientGetSwitchWeapon(SCLIENT* pArg1)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return pLocal1->b570;
 }
 
 // 0x0000000140C837A0
-void ClientSetWeaponSwitch(D2ClientStrc* pArg1, unsigned char nArg2)
+void ClientSetWeaponSwitch(SCLIENT* pArg1, unsigned char nArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     (*(unsigned char*)&pLocal1->b570) = nArg2;
 }
 
 // 0x0000000140C837D0
-bool ClientGetAct(D2ClientStrc* pArg1)
+bool ClientGetAct(SCLIENT* pArg1)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     return (*(bool*)&ptClient->bAct);
@@ -1131,7 +1131,7 @@ bool ClientGetAct(D2ClientStrc* pArg1)
 // 0x0000000140C83830
 void ClientSetAct(void* pArg1, unsigned char bAct)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 1946 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     D2GameStrc* ptGame = (D2GameStrc*)ClientGetGame(ptClient);
@@ -1162,35 +1162,35 @@ void ClientSetActCopy(void* pArg1, unsigned char nArg2)
 }
 
 // 0x0000000140C83A00
-void ClientSetHotkeySkill(D2ClientStrc* hClient, int nArg2, unsigned int nArg3, int nArg4, int nArg5)
+void ClientSetHotkeySkill(SCLIENT* hClient, int nArg2, unsigned int nArg3, int nArg4, int nArg5)
 {
 #line 2559 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(hClient);
     if (!hClient)
         return;
-    D2ClientStrc* pLocal1 = hClient;
+    SCLIENT* pLocal1 = hClient;
 #line 2566 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
-    BC_ASSERT_TEXT((int)nArg3 >= -1 && (int)nArg3 < DataTablesGetNumSkills(((D2GameStrc*)ClientGetGame((D2ClientStrc*)pLocal1))->gameVersion), "nSkill >= -1 && nSkill < DataTablesGetNumSkills(ClientGetGame(ptClient)->gameVersion)");
+    BC_ASSERT_TEXT((int)nArg3 >= -1 && (int)nArg3 < DataTablesGetNumSkills(((D2GameStrc*)ClientGetGame((SCLIENT*)pLocal1))->gameVersion), "nSkill >= -1 && nSkill < DataTablesGetNumSkills(ClientGetGame(ptClient)->gameVersion)");
     ((Object_140C83A00_2*)&pLocal1->atHotkeys)[nArg2].n00 = (short)nArg3;
     ((Object_140C83A00_2*)&pLocal1->atHotkeys)[nArg2].n02 = (unsigned char)nArg4;
     ((Object_140C83A00_2*)&pLocal1->atHotkeys)[nArg2].n04 = nArg5;
 }
 
 // 0x0000000140C83B00
-void ClientGetHotkeySkill(D2ClientStrc* hClient, int nArg2, int* pArg3, int* pArg4, int* pArg5)
+void ClientGetHotkeySkill(SCLIENT* hClient, int nArg2, int* pArg3, int* pArg4, int* pArg5)
 {
 #line 2581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(hClient);
     if (!hClient)
         return;
-    D2ClientStrc* pLocal1 = hClient;
+    SCLIENT* pLocal1 = hClient;
     *pArg3 = ((Object_140C83B00_1*)&pLocal1->atHotkeys)[nArg2].n00;
     *pArg4 = ((Object_140C83B00_1*)&pLocal1->atHotkeys)[nArg2].n02;
     *pArg5 = ((Object_140C83B00_1*)&pLocal1->atHotkeys)[nArg2].n04;
 }
 
 // 0x0000000140C83BD0
-D2ClientStrc* CLIENTS_GetNext(D2ClientStrc* pClient)
+SCLIENT* CLIENTS_GetNext(SCLIENT* pClient)
 {
     return pClient->pNext;
 }
@@ -1252,23 +1252,23 @@ void* ClientGetTail2D0(Object_140C83DE0* pArg1)
 }
 
 // 0x0000000140C83E10
-void* sub_0000000140C83E10(D2ClientStrc* pArg1)
+void* sub_0000000140C83E10(SCLIENT* pArg1)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return pLocal1->p2C8;
 }
 
 // 0x0000000140C83E40
-void ClientGetCharacterId(D2ClientStrc* pArg1, void** pArg2)
+void ClientGetCharacterId(SCLIENT* pArg1, void** pArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     *pArg2 = (*(void**)&pLocal1->nSession);
 }
 
 // 0x0000000140C83E80
-void ClientGetAccountId(D2ClientStrc* pArg1, void** pArg2)
+void ClientGetAccountId(SCLIENT* pArg1, void** pArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     *pArg2 = (*(void**)&pLocal1->nAccountId);
 }
 
@@ -1294,21 +1294,21 @@ void sub_0000000140C83F30(Object_140C83F30* pArg1, int nArg2)
 }
 
 // 0x0000000140C83F60
-void ClientGetTradeState(D2ClientStrc* pArg1, void** pArg2)
+void ClientGetTradeState(SCLIENT* pArg1, void** pArg2)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     *pArg2 = &pLocal1->n6B8;
 }
 
 // 0x0000000140C83FA0
-void* sub_0000000140C83FA0(D2ClientStrc* pArg1)
+void* sub_0000000140C83FA0(SCLIENT* pArg1)
 {
-    D2ClientStrc* pLocal1 = pArg1;
+    SCLIENT* pLocal1 = pArg1;
     return &pLocal1->n748;
 }
 
 // 0x0000000140C83FD0
-void sub_0000000140C83FD0(D2ClientStrc* pArg1, UNIT* pArg2, unsigned short nArg3, unsigned short nArg4, int nArg5, int nArg6)
+void sub_0000000140C83FD0(SCLIENT* pArg1, UNIT* pArg2, unsigned short nArg3, unsigned short nArg4, int nArg5, int nArg6)
 {
     if (!pArg1 || !pArg2)
         return;
@@ -1325,7 +1325,7 @@ void sub_0000000140C83FD0(D2ClientStrc* pArg1, UNIT* pArg2, unsigned short nArg3
 // 0x0000000140C840B0
 void CLIENTS_SetPlayerUnitAlive(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 545 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ptClient->dwFlags |= 1;
@@ -1334,7 +1334,7 @@ void CLIENTS_SetPlayerUnitAlive(void* pArg1)
 // 0x0000000140C84120
 void* ClientGetSaveSectionData(void* pArg1, void* pArg2)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2443 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (pArg2 >= sub_0000000140C8EF90(&ptClient->n280))
@@ -1348,7 +1348,7 @@ void* ClientGetSaveSectionData(void* pArg1, void* pArg2)
 // 0x0000000140C84260
 void ClientClearSaveData(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2467 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     sub_0000000140C8EA50(&ptClient->n280);
@@ -1359,7 +1359,7 @@ void ClientClearSaveData(void* pArg1)
 // 0x0000000140C842F0
 void sub_0000000140C842F0(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2480 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ptClient->dwFlags |= 16;
@@ -1368,7 +1368,7 @@ void sub_0000000140C842F0(void* pArg1)
 // 0x0000000140C84360
 bool ClientSetSaveData(int nArg1, long long nArg2, long long nArg3, unsigned char nArg4)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)ClientOpenFromId(nArg1);
+    SCLIENT* pLocal1 = (SCLIENT*)ClientOpenFromId(nArg1);
     if (!pLocal1)
         return false;
     Object_140C8AD80* pLocal2 = (Object_140C8AD80*)(&pLocal1->n280);
@@ -1390,7 +1390,7 @@ bool ClientSetSaveData(int nArg1, long long nArg2, long long nArg3, unsigned cha
 // 0x0000000140C844B0
 int ClientHasSaveData(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2491 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (ptClient->dwFlags & 16 && !sub_0000000140C8ED30(&ptClient->n280))
@@ -1447,18 +1447,18 @@ void* sub_0000000140C84610(void* pArg1)
 }
 
 // 0x0000000140C846F0
-D2ClientStrc* GameGetClientByID(D2GameStrc* ptGame, int nArg2)
+SCLIENT* GameGetClientByID(D2GameStrc* ptGame, int nArg2)
 {
 #line 284 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)(*(void**)&ptGame->pClientList);
+    SCLIENT* pLocal1 = (SCLIENT*)(*(void**)&ptGame->pClientList);
     while (pLocal1)
     {
         if (pLocal1->nId == nArg2)
         {
-            return (D2ClientStrc*)(pLocal1);
+            return (SCLIENT*)(pLocal1);
         }
-        pLocal1 = (D2ClientStrc*)pLocal1->pNext;
+        pLocal1 = (SCLIENT*)pLocal1->pNext;
     }
     return 0;
 }
@@ -1485,7 +1485,7 @@ void sub_0000000140C847F0(int nArg1)
 }
 
 // 0x0000000140C84800
-void ClientSetQueuedPacketData(D2ClientStrc* ptClient, void* pArg2, int len, int nArg4)
+void ClientSetQueuedPacketData(SCLIENT* ptClient, void* pArg2, int len, int nArg4)
 {
 #line 262 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
@@ -1514,13 +1514,13 @@ void ClientSetQueuedPacketFrame(Object_140C84910* ptClient, int nArg2)
 }
 
 // 0x0000000140C84980
-void ClientResetQueuedPacketFrames(D2ClientStrc* pArg1)
+void ClientResetQueuedPacketFrames(SCLIENT* pArg1)
 {
     pArg1->n974 = 0;
 }
 
 // 0x0000000140C849A0
-bool ClientGetQueuedPacketData(D2ClientStrc* pArg1, Object_140C849A0_1* pArg2, Object_140C849A0_2* pArg3)
+bool ClientGetQueuedPacketData(SCLIENT* pArg1, Object_140C849A0_1* pArg2, Object_140C849A0_2* pArg3)
 {
     if (!pArg1)
     {
@@ -1582,7 +1582,7 @@ void GameDeallocateClients(D2GameStrc* pArg1)
 // 0x0000000140C84CA0
 void* GameCreateClient(Object_140C84CA0_1* pArg1, int nArg2, Object_140C84CA0_2* pArg3)
 {
-    D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C8A780(sub_0000000141A00380());
+    SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C8A780(sub_0000000141A00380());
     if (!pLocal1)
         return nullptr;
     pLocal1->nId = nArg2;
@@ -1626,12 +1626,12 @@ void* GameCreateClient(Object_140C84CA0_1* pArg1, int nArg2, Object_140C84CA0_2*
 }
 
 // 0x0000000140C84FB0
-int ClientAddPlayerToGame(D2ClientStrc* pArg1, D2GameStrc* ptGame)
+int ClientAddPlayerToGame(SCLIENT* pArg1, D2GameStrc* ptGame)
 {
     void* pLocal2 = 0;
 #line 605 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 608 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ptClient->dwFlags |= 1;
@@ -1649,9 +1649,9 @@ int ClientAddPlayerToGame(D2ClientStrc* pArg1, D2GameStrc* ptGame)
     sub_0000000140BA72B0(&ptGame->tListA);
     void* pLocal7 = pLocal2;
     void* pLocal8 = UnitGetClient((UNIT*)pLocal2);
-    for (; pLocal8; pLocal8 = CLIENTS_GetNext((D2ClientStrc*)pLocal8))
+    for (; pLocal8; pLocal8 = CLIENTS_GetNext((SCLIENT*)pLocal8))
     {
-        void* pLocal9 = ClientGetControlUnit((D2ClientStrc*)pLocal8, 0);
+        void* pLocal9 = ClientGetControlUnit((SCLIENT*)pLocal8, 0);
         if (pLocal9)
         {
             pLocal7 = pLocal9;
@@ -1752,12 +1752,12 @@ int ClientAddPlayerToGame(D2ClientStrc* pArg1, D2GameStrc* ptGame)
 }
 
 // 0x0000000140C85800
-int sub_0000000140C85800_AddPlayerToGame(D2ClientStrc* hClient, D2GameStrc* ptGame, void* pSave, int nSaveSize, int nFlags)
+int sub_0000000140C85800_AddPlayerToGame(SCLIENT* hClient, D2GameStrc* ptGame, void* pSave, int nSaveSize, int nFlags)
 {
     UNIT* hPlayer = nullptr;
 #line 747 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
-    D2ClientStrc* ptClient = hClient;
+    SCLIENT* ptClient = hClient;
 #line 750 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     (*(unsigned int*)&ptClient->dwFlags) |= 1;
@@ -1894,7 +1894,7 @@ void ClientDeallocate(D2GameStrc* ptGame, int nArg2)
 #line 1207 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
     sub_0000000140C84B60(nArg2);
-    D2ClientStrc* ptClient = (D2ClientStrc*)((void*(*)(void*, int))GameGetClientByID)(ptGame, nArg2);
+    SCLIENT* ptClient = (SCLIENT*)((void*(*)(void*, int))GameGetClientByID)(ptGame, nArg2);
 #line 1214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
 #line 1215 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
@@ -1905,14 +1905,14 @@ void ClientDeallocate(D2GameStrc* ptGame, int nArg2)
     if (pLocal1)
     {
         UNIT* pLocal2 = nullptr;
-        for (D2ClientStrc* pLocal3 = (D2ClientStrc*)((void*(*)(void*))sub_0000000140C83BB0)(ptGame); pLocal3 && ClientGetControlUnit(pLocal3, 0) != pLocal1; pLocal3 = CLIENTS_GetNext(pLocal3))
+        for (SCLIENT* pLocal3 = (SCLIENT*)((void*(*)(void*))sub_0000000140C83BB0)(ptGame); pLocal3 && ClientGetControlUnit(pLocal3, 0) != pLocal1; pLocal3 = CLIENTS_GetNext(pLocal3))
         {
             UNIT* pLocal4 = ClientGetControlUnit(pLocal3, 0);
             if (pLocal4)
                 pLocal2 = pLocal4;
         }
         UNIT* pLocal5 = pLocal1;
-        for (D2ClientStrc* pLocal6 = ptClient; pLocal6; pLocal6 = CLIENTS_GetNext(pLocal6))
+        for (SCLIENT* pLocal6 = ptClient; pLocal6; pLocal6 = CLIENTS_GetNext(pLocal6))
         {
             UNIT* pLocal7 = ClientGetControlUnit(pLocal6, 0);
             if (pLocal7)
@@ -1947,8 +1947,8 @@ void ClientDeallocate(D2GameStrc* ptGame, int nArg2)
             ptSrvClient->ptSrvNext = ptSrvClient->ptSrvNext->ptSrvNext;
         }
     }
-    D2ClientStrc* pLocal11 = ptGame->pClientList;
-    D2ClientStrc* pLocal12 = nullptr;
+    SCLIENT* pLocal11 = ptGame->pClientList;
+    SCLIENT* pLocal12 = nullptr;
     if (pLocal11)
     {
         if (pLocal11->nId == nArg2)
@@ -2035,20 +2035,20 @@ int ClientGetCLoopValue(Object_140C868E0* pArg1)
 }
 
 // 0x0000000140C86920
-int ClientGetPrevCLoopValue(D2ClientStrc* pArg1)
+int ClientGetPrevCLoopValue(SCLIENT* pArg1)
 {
     return pArg1 ? pArg1->n694 : 0;
 }
 
 // 0x0000000140C86960
-void ClientSetPrevCLoopValue(D2ClientStrc* pArg1, int nArg2)
+void ClientSetPrevCLoopValue(SCLIENT* pArg1, int nArg2)
 {
     if (pArg1)
         pArg1->n694 = nArg2;
 }
 
 // 0x0000000140C86990
-void ClientProcessUnitUpdates(D2ClientStrc* pArg1, int nArg2)
+void ClientProcessUnitUpdates(SCLIENT* pArg1, int nArg2)
 {
 #line 1720 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT_TEXT((*(void**)&pArg1->hRoom), "ptClient->hRoom");
@@ -2083,7 +2083,7 @@ void ClientProcessUnitUpdates(D2ClientStrc* pArg1, int nArg2)
 }
 
 // 0x0000000140C86B70
-void sub_0000000140C86B70(D2GameStrc* ptGame, D2ClientStrc* ptClient)
+void sub_0000000140C86B70(D2GameStrc* ptGame, SCLIENT* ptClient)
 {
 #line 1765 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
@@ -2095,13 +2095,13 @@ void sub_0000000140C86B70(D2GameStrc* ptGame, D2ClientStrc* ptClient)
     }
     void* pLocal1 = ptClient;
     void* pLocal2 = (*(void**)&ptClient->hRoom);
-    void* pLocal3 = ClientGetControlUnit((D2ClientStrc*)pLocal1, 0);
+    void* pLocal3 = ClientGetControlUnit((SCLIENT*)pLocal1, 0);
     if (!pLocal3 || !pLocal2)
     {
         return;
     }
     void* pLocal4 = UnitGetRoom((UNIT*)pLocal3);
-    LEVEL_RemoveUnitsExceptClientPlayer((ROOM*)pLocal2, (D2ClientStrc*)pLocal1);
+    LEVEL_RemoveUnitsExceptClientPlayer((ROOM*)pLocal2, (SCLIENT*)pLocal1);
     sub_0000000140C90A60(ptGame, (ROOM*)pLocal2, pLocal1);
     sub_00000001409133C0((UNIT*)pLocal3, (UNIT*)pLocal3, (void(*)(void*,int,int,void*,short))D2GAME_UpdateAttribute);
     if (UnitTestFlagEx((UNIT*)pLocal3, 0x200000))
@@ -2130,7 +2130,7 @@ void sub_0000000140C86B70(D2GameStrc* ptGame, D2ClientStrc* ptClient)
 // 0x0000000140C86D70
 void ClientSetRoom(void* pArg1, void* pArg2)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 1864 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     if (pArg2 != (*(void**)&ptClient->hRoom))
@@ -2143,7 +2143,7 @@ void ClientSetRoom(void* pArg1, void* pArg2)
 // 0x0000000140C86E00
 void* ClientGetRoom(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 1881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     return ((void *)ptClient->hRoom);
@@ -2221,7 +2221,7 @@ int ClientGetIDFromBattlenetAccountID(void* pArg1)
 // 0x0000000140C87090
 void ClientSetCharacterCreateTime(void* pArg1, void* pArg2)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2170 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     (*(void **)&ptClient->p598) = pArg2;
@@ -2230,7 +2230,7 @@ void ClientSetCharacterCreateTime(void* pArg1, void* pArg2)
 // 0x0000000140C87100
 void* ClientGetCharacterCreateTime(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2180 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     return ((void *)ptClient->p598);
@@ -2290,7 +2290,7 @@ int ClientGetHasShareData(void* hClient)
 // 0x0000000140C873F0
 void sub_0000000140C873F0(void* pArg1)
 {
-    D2ClientStrc* ptClient = (D2ClientStrc*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2508 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ptClient->dwFlags |= 32;
@@ -2320,7 +2320,7 @@ static void ClientSend_SCMD_UNITCTRL(void* pArg1, void* pArg2)
 {
     int nLocal1 = UnitGetType((UNIT*)pArg2);
     int nLocal2 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp", 536);
-    D2GAME_PACKETS_SendPacketSize06((D2ClientStrc*)pArg1, 11, *(unsigned char*)((char*)&nLocal1 + 0), nLocal2);
+    D2GAME_PACKETS_SendPacketSize06((SCLIENT*)pArg1, 11, *(unsigned char*)((char*)&nLocal1 + 0), nLocal2);
 }
 
 // 0x0000000140C87550
@@ -2414,7 +2414,7 @@ static void sub_0000000140C878A0(void* ptClient, void* pArg2, void* pArg3)
 {
 #line 1017 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    D2GameStrc* ptGame = (D2GameStrc*)ClientGetGame((D2ClientStrc*)ptClient);
+    D2GameStrc* ptGame = (D2GameStrc*)ClientGetGame((SCLIENT*)ptClient);
 #line 1019 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptGame);
     sub_000000014090C850(ptGame->gameVersion, pArg3, pArg2);
@@ -2422,7 +2422,7 @@ static void sub_0000000140C878A0(void* ptClient, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140C87960
-void CLIENTS_FillCharacterPreviewInfo(D2ClientStrc* ptClient, unsigned char* pData)
+void CLIENTS_FillCharacterPreviewInfo(SCLIENT* ptClient, unsigned char* pData)
 {
     unsigned char* pStart = pData;
     FOG_Encode14BitsToString(pData, 17);
@@ -2483,7 +2483,7 @@ void CLIENTS_FillCharacterPreviewInfo(D2ClientStrc* ptClient, unsigned char* pDa
 }
 
 // 0x0000000140C87DE0
-static void sub_0000000140C87DE0(D2ClientStrc* pArg1)
+static void sub_0000000140C87DE0(SCLIENT* pArg1)
 {
     if (!(*(void**)&pArg1->hRoom))
     {
@@ -2500,7 +2500,7 @@ static void sub_0000000140C87DE0(D2ClientStrc* pArg1)
 }
 
 // 0x0000000140C87E80
-static void sub_0000000140C87E80(D2ClientStrc* ptClient, ROOM* hRoomNew)
+static void sub_0000000140C87E80(SCLIENT* ptClient, ROOM* hRoomNew)
 {
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
@@ -2564,7 +2564,7 @@ static void sub_0000000140C87E80(D2ClientStrc* ptClient, ROOM* hRoomNew)
 }
 
 // 0x0000000140C88210
-static void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nArg3, int nArg4, unsigned int* pArg5, D2ClientStrc* pArg6, int nArg7)
+static void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nArg3, int nArg4, unsigned int* pArg5, SCLIENT* pArg6, int nArg7)
 {
     int nLocal1 = UnitGetType(pArg1);
     if (nLocal1 != 0)
@@ -2626,7 +2626,7 @@ static void sub_0000000140C88210(UNIT* pArg1, Object_140C88210_1* pArg2, int nAr
 }
 
 // 0x0000000140C88580
-static void sub_0000000140C88580(D2ClientStrc* pArg1, Object_140C88210_1* pArg2)
+static void sub_0000000140C88580(SCLIENT* pArg1, Object_140C88210_1* pArg2)
 {
     pArg1->n4D8 = 0;
     unsigned int nLocal1 = 0;
@@ -2642,9 +2642,9 @@ static void sub_0000000140C88580(D2ClientStrc* pArg1, Object_140C88210_1* pArg2)
 }
 
 // 0x0000000140C886F0
-void sub_0000000140C886F0(D2ClientStrc* pArg1, UNIT* pArg2)
+void sub_0000000140C886F0(SCLIENT* pArg1, UNIT* pArg2)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 2028 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ROOM* pLocal1 = UnitGetRoom(pArg2);

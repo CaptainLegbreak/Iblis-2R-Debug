@@ -273,7 +273,7 @@ static void ACT3Q6_SetCompletionStates(D2GameStrc* pArg1, UNIT* pArg2, void* pAr
     sub_00000001409A5220(pArg3, 22, 0);
     sub_00000001409A5220(pArg3, 22, 11);
     int nLocal1 = pArg1->bDifficultyLevel;
-    D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+    SCLIENT* pLocal2 = UnitGetClient(pArg2);
     CLIENTS_UpdateCharacterProgression(pLocal2, 3, nLocal1);
 }
 

@@ -16,7 +16,7 @@ struct D2UnitStrc;
 struct DynamicPath;
 struct Object_1407210D0;
 struct Object_14089DE10_1;
-struct Object_140915950;
+struct TStats;
 struct StaticPath;
 
 
@@ -383,7 +383,7 @@ int sub_000000014089E9B0(void* pArg1, int nArg2, int nArg3)
         nLocal5 = ptSkill->prgsound;
         goto L_89ED21;
     }
-    nLocal6 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal7, (short)((unsigned short*)ptSkill->wAuraStat)[0], 0);
+    nLocal6 = STATLIST_GetStatValue(nLocal1, (TStats*)pLocal7, (short)((unsigned short*)ptSkill->wAuraStat)[0], 0);
     nLocal6 = ((nLocal6 > 1 ? nLocal6 : 1) < 3 ? (nLocal6 > 1 ? nLocal6 : 1) : 3) - 1;
     nLocal4 = ptSkill->prgoverlay + nLocal6;
     nLocal5 = ptSkill->prgsound + nLocal6;
@@ -435,7 +435,7 @@ int sub_000000014089ED90(void* pArg1, int nArg2, int nArg3)
         nLocal4 = ptSkill->prgsound;
         goto L_89F0DA;
     }
-    nLocal6 = STATLIST_GetStatValue(nLocal1, (D2StatListStrc*)pLocal5, (short)((unsigned short*)ptSkill->wAuraStat)[0], 0);
+    nLocal6 = STATLIST_GetStatValue(nLocal1, (TStats*)pLocal5, (short)((unsigned short*)ptSkill->wAuraStat)[0], 0);
     nLocal6 = ((nLocal6 > 1 ? nLocal6 : 1) < 3 ? (nLocal6 > 1 ? nLocal6 : 1) : 3) - 1;
     nLocal3 = ptSkill->prgoverlay + nLocal6;
     nLocal4 = ptSkill->prgsound + nLocal6;
@@ -501,7 +501,7 @@ int sub_000000014089F2E0(UNIT* pArg1, int nArg2)
     BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
         return ((short*)&ptSkill->cltmissilea)[0];
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
     if (!pLocal1)
         return ((short*)&ptSkill->cltmissilea)[0];
     int nLocal2 = STATLIST_GetStatValue(ver, pLocal1, ((short*)&ptSkill->wAuraStat)[0], 0);
@@ -526,7 +526,7 @@ int sub_000000014089F5B0(UNIT* pArg1, int nArg2, int nArg3)
     BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= 0 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ver), "ptSkill->wAuraStat[0] >= 0 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ver)");
     if (((short*)&ptSkill->wAuraStat)[0] < 0 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ver))
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, ptSkill->wAuraState);
     if (!pLocal1)
         return sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&ptSkill->wProgCalc)[0]), nArg2, nArg3);
     int nLocal2 = STATLIST_GetStatValue(ver, pLocal1, ((short*)&ptSkill->wAuraStat)[0], 0);
@@ -548,12 +548,12 @@ int sub_000000014089F970(UNIT* pArg1, int nArg2, int nArg3)
         if (pLocal2->prgsound > 0)
             SOUNDINST_PlaySound(pLocal2->prgsound, nullptr, 0, 0, 0);
     }
-    D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 12);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 12);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsAss.cpp", 314);
         int nLocal5 = UnitGetType(pArg1);
-        pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, 20, nLocal5, nLocal4);
+        pLocal3 = (TStats*)sub_0000000140914660(2, 20, nLocal5, nLocal4);
         if (!pLocal3)
             return 0;
         D2SkillStrc* pLocal6 = (D2SkillStrc*)SKILLS_GetHighestLevelSkillFromUnitAndId(pArg1, nArg2, 0);
@@ -562,7 +562,7 @@ int sub_000000014089F970(UNIT* pArg1, int nArg2, int nArg3)
         D2SkillStrc* pLocal7 = pLocal6;
         pLocal7->nParam1 = 0;
         sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal3, 1);
-        sub_0000000140915950((Object_140915950*)pLocal3, (void*)sub_000000014089F930);
+        sub_0000000140915950((TStats*)pLocal3, (void*)sub_000000014089F930);
         sub_0000000140914A40(pLocal3, 12);
         SKILLS_GetPassiveState(pArg1, 12, 1);
     }

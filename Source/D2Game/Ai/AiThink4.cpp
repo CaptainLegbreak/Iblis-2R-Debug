@@ -2620,7 +2620,7 @@ void AITHINK_Fn106_143_ShadowMaster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStr
             {
                 if (skillData->wAuraState > 0 && StatsGetState(hUnit, skillData->wAuraState))
                 {
-                    D2StatListStrc* ptStatList = STATLIST_GetStatListFromUnitAndState(hUnit, skillData->wAuraState);
+                    TStats* ptStatList = STATLIST_GetStatListFromUnitAndState(hUnit, skillData->wAuraState);
                     if (ptStatList)
                     {
                         int nStatCharges = STATLIST_GetStatValue(ptGame->gameVersion, ptStatList, skillData->wAuraStat[0], 0);
@@ -2757,7 +2757,7 @@ void AITHINK_Fn106_143_ShadowMaster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStr
                 nScore += 10;
             if ((skillData->flags[0] & gdwBitMasks[2]) && skillData->wAuraState > 0 && StatsGetState(hUnit, skillData->wAuraState))
             {
-                D2StatListStrc* ptStatList = STATLIST_GetStatListFromUnitAndState(hUnit, skillData->wAuraState);
+                TStats* ptStatList = STATLIST_GetStatListFromUnitAndState(hUnit, skillData->wAuraState);
                 if (ptStatList)
                 {
                     int nStatCharges = STATLIST_GetStatValue(ptGame->gameVersion, ptStatList, skillData->wAuraStat[0], 0);
@@ -3686,9 +3686,9 @@ void AITHINK_Fn134_BaalThrone(D2GameStrc* pArg1, void* pArg2, Object_140EF21C0* 
             void* pLocal11 = sub_0000000140914660(0, 0, nLocal10, nLocal9);
             if (pLocal11)
             {
-                sub_0000000140911120((UNIT*)pArg2, (D2StatListStrc*)((D2StatListExStrc*)pLocal11), 1);
-                sub_0000000140914A40((D2StatListStrc*)pLocal11, 142);
-                StatListSetStat(pArg1->gameVersion, (D2StatListStrc*)pLocal11, 355, 559, 0);
+                sub_0000000140911120((UNIT*)pArg2, (TStats*)((D2StatListExStrc*)pLocal11), 1);
+                sub_0000000140914A40((TStats*)pLocal11, 142);
+                StatListSetStat(pArg1->gameVersion, (TStats*)pLocal11, 355, 559, 0);
             }
             sub_0000000140CC9980(pArg1, (UNIT*)pArg2, 5);
             return;
@@ -4615,7 +4615,7 @@ int sub_0000000140EF5BC0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4,
         void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)((D2UnitStrc*)pArg3), pLocal3->wAuraState);
         if (pLocal4)
         {
-            int nLocal5 = STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal4, (short)((unsigned short*)pLocal3->wAuraStat)[0], 0);
+            int nLocal5 = STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal4, (short)((unsigned short*)pLocal3->wAuraStat)[0], 0);
             if (nLocal5 >= 3)
             {
                 return 0;

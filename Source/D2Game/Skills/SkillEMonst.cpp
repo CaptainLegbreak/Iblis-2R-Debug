@@ -161,7 +161,7 @@ static void sub_0000000140E743D0(D2GameStrc* ptGame, UNIT* hImp, UNIT* hTower, i
 static int sub_0000000140E74580(D2GameStrc* ptGame, UNIT* hUnit, int nMissile, int nCount, int nSkillId, int nSkillLevel);
 static void sub_0000000140E74720(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5);
 static void sub_0000000140E74850(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5);
-static void sub_0000000140E74B50(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* hStatList);
+static void sub_0000000140E74B50(unsigned char nVersion, UNIT* hUnit, int nState, TStats* hStatList);
 static void sub_0000000140E74C80(UNIT* hUnit);
 static int sub_0000000140E74CE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillLevel);
 
@@ -170,7 +170,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 // 0x0000000140E712D0
 int sub_0000000140E712D0(D2UnitStrc* pArg1, int nArg2)
 {
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 114);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 114);
     int nLocal2 = sub_0000000140916610(pLocal1);
     int nLevel = sub_00000001409166D0(pLocal1);
 #line 1281 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp"
@@ -1011,7 +1011,7 @@ static void sub_0000000140E74850(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, in
     SKILLS_GetPassiveState(pArg3, 142, 1);
     int nLocal8 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillEMonst.cpp", 650);
     int nLocal9 = UnitGetType(pArg2);
-    D2StatListStrc* pLocal10 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal9, nLocal8);
+    TStats* pLocal10 = (TStats*)sub_0000000140914660(0, 0, nLocal9, nLocal8);
     if (pLocal10)
     {
         sub_0000000140911120(pArg3, (D2StatListExStrc*)pLocal10, 1);
@@ -1024,7 +1024,7 @@ static void sub_0000000140E74850(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, in
 }
 
 // 0x0000000140E74B50
-static void sub_0000000140E74B50(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* hStatList)
+static void sub_0000000140E74B50(unsigned char nVersion, UNIT* hUnit, int nState, TStats* hStatList)
 {
     SKILLS_GetPassiveState(hUnit, nState, 0);
     int nMonster = 551;
@@ -1052,7 +1052,7 @@ static void sub_0000000140E74C80(UNIT* hUnit)
     if (hStatList)
     {
         sub_00000001409160B0(hUnit, hStatList);
-        sub_00000001409147C0(UnitGetGameVersion(hUnit), (D2StatListStrc*)hStatList);
+        sub_00000001409147C0(UnitGetGameVersion(hUnit), (TStats*)hStatList);
     }
 }
 

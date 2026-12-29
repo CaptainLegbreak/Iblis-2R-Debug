@@ -574,24 +574,24 @@ void sub_0000000140C637A0(void*, void*, void*, unsigned char);   // 0x0000000140
 int D2GAME_RechargeItem(void*, void*, void*);   // 0x0000000140C656A0
 bool sub_0000000140C66C50(void*, void*, void*, void*, void*, unsigned long long, unsigned long long, bool);   // 0x0000000140C66C50
 bool ITEMMODE_EquipCursorItem(void*, void*, void*, int, unsigned char);   // 0x0000000140C67340
-void sub_0000000140C77B60(D2ClientStrc*, void*);   // 0x0000000140C77B60
+void sub_0000000140C77B60(SCLIENT*, void*);   // 0x0000000140C77B60
 void sub_0000000140C77B90(void*, void*);   // 0x0000000140C77B90
 void sub_0000000140C77C40(void*, void*);   // 0x0000000140C77C40
 void sub_0000000140C78770(void*, void*);   // 0x0000000140C78770
 void D2GAME_PACKETS_SendPacket0x27(void*, void*);   // 0x0000000140C787E0
 void D2GAME_SendPacket0x53(void*, void*);   // 0x0000000140C78870
-void sub_0000000140C78DC0(D2ClientStrc*, void*);   // 0x0000000140C78DC0
-void sub_0000000140C78DF0(D2ClientStrc*, void*);   // 0x0000000140C78DF0
+void sub_0000000140C78DC0(SCLIENT*, void*);   // 0x0000000140C78DC0
+void sub_0000000140C78DF0(SCLIENT*, void*);   // 0x0000000140C78DF0
 void SCMD_SendPacket0x5D(void*, void*);   // 0x0000000140C78E20
 void sub_0000000140C78E70(void*, void*);   // 0x0000000140C78E70
-void D2GAME_SendPacket0x28(D2ClientStrc*, unsigned char, unsigned char, int, void*, unsigned char);   // 0x0000000140C79760
+void D2GAME_SendPacket0x28(SCLIENT*, unsigned char, unsigned char, int, void*, unsigned char);   // 0x0000000140C79760
 void sub_0000000140C79BB0(void*, void*);   // 0x0000000140C79BB0
-void D2GAME_PACKETS_SendPacket0x61(D2ClientStrc*, unsigned char);   // 0x0000000140C79D20
+void D2GAME_PACKETS_SendPacket0x61(SCLIENT*, unsigned char);   // 0x0000000140C79D20
 void sub_0000000140C7D2F0(void*, UNIT*);   // 0x0000000140C7D2F0
 void* ClientGetGame(void*);   // 0x0000000140C82120
-UNIT* ClientGetControlUnit(D2ClientStrc*, int);   // 0x0000000140C82910
-void CLIENTS_UpdateCharacterProgression(D2ClientStrc*, int, int);   // 0x0000000140C833A0
-bool ClientGetAct(D2ClientStrc*);   // 0x0000000140C837D0
+UNIT* ClientGetControlUnit(SCLIENT*, int);   // 0x0000000140C82910
+void CLIENTS_UpdateCharacterProgression(SCLIENT*, int, int);   // 0x0000000140C833A0
+bool ClientGetAct(SCLIENT*);   // 0x0000000140C837D0
 void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 void LEVEL_WarpUnit(void*, void*, int, int);   // 0x0000000140C8F4B0
 bool sub_0000000140C8FFD0(void*);   // 0x0000000140C8FFD0
@@ -600,7 +600,7 @@ void sub_0000000140C90480(Object_140C903A0*, unsigned char);   // 0x0000000140C9
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 void SUNIT_AttachSound(UNIT*, unsigned short, UNIT*);   // 0x0000000140C9A500
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, void*);   // 0x0000000140C9B880

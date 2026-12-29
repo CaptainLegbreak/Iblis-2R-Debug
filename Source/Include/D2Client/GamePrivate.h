@@ -2960,7 +2960,7 @@ void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_0000000140913120(UNIT*, int*);   // 0x0000000140913120
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110

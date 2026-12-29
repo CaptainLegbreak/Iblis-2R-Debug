@@ -367,14 +367,14 @@ void MONSTERAI_CloseNpcInteractions(UNIT* pArg1, unsigned char nArg2)
                 {
                     sub_0000000140D7E670(SUNIT_GetGameFromUnit(pLocal4), pArg1, pLocal4, 0);
                     int nLocal5 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp", 441);
-                    D2ClientStrc* pLocal6 = UnitGetClient(pLocal4);
+                    SCLIENT* pLocal6 = UnitGetClient(pLocal4);
                     SCMD_SendInteractionTarget(pLocal6, 98, 1, nLocal5, 0);
                 }
             }
         }
     }
-    D2ClientStrc* pLocal7 = (D2ClientStrc*)sub_0000000140C83BB0(SUNIT_GetGameFromUnit(pArg1));
-    for (D2ClientStrc* pLocal8 = pLocal7 ? CLIENTS_GetNext(pLocal7) : nullptr; pLocal7; pLocal7 = pLocal8, pLocal8 = pLocal7 ? CLIENTS_GetNext(pLocal7) : nullptr)
+    SCLIENT* pLocal7 = (SCLIENT*)sub_0000000140C83BB0(SUNIT_GetGameFromUnit(pArg1));
+    for (SCLIENT* pLocal8 = pLocal7 ? CLIENTS_GetNext(pLocal7) : nullptr; pLocal7; pLocal7 = pLocal8, pLocal8 = pLocal7 ? CLIENTS_GetNext(pLocal7) : nullptr)
     {
         UNIT* pLocal9 = ClientGetControlUnit(pLocal7, 0);
         if (!pLocal9 || UnitGetPlayerInfo(pLocal9)->nF8 != UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterAI.cpp", 448))

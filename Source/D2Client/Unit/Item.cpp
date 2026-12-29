@@ -27,7 +27,7 @@ struct Object_1406519D0;
 struct Object_140651D90;
 struct Object_140656970;
 struct Object_140656C00;
-struct Object_140915950;
+struct TStats;
 struct Object_140A6B210;
 struct Object_140A6C5F0_1;
 struct Object_140A6CA10;
@@ -2034,7 +2034,7 @@ void ITEM_ClearUninterruptableState(UNIT* pArg1)
 {
     (void)(pArg1 || (_wassert((wchar_t const*)L"hItem", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC9D), 0));
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 54);
+    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 54);
     if (pLocal2)
     {
         SKILLS_GetPassiveState(pArg1, 54, 0);
@@ -2047,14 +2047,14 @@ void ITEM_ClearUninterruptableState(UNIT* pArg1)
 // 0x0000000140650900
 void sub_0000000140650900(D2UnitStrc* pArg1)
 {
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 54);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 54);
     if (!pLocal1)
     {
         int nLocal2 = UnitGetIdEx((UNIT*)pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"), 0xCC1);
         int nLocal3 = UnitGetType((UNIT*)pArg1);
-        pLocal1 = (D2StatListStrc*)sub_0000000140914660(2, 12, nLocal3, nLocal2);
+        pLocal1 = (TStats*)sub_0000000140914660(2, 12, nLocal3, nLocal2);
         sub_0000000140914A40(pLocal1, 54);
-        sub_0000000140915950((Object_140915950*)pLocal1, (void*)sub_0000000140653DF0);
+        sub_0000000140915950((TStats*)pLocal1, (void*)sub_0000000140653DF0);
         sub_0000000140911120(pArg1, pLocal1, 1);
         return;
     }
@@ -2935,7 +2935,7 @@ int sub_0000000140653BA0(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     int nLocal3 = (nArg2 << pLocal2->nShiftedStuff) + (nArg3 & pLocal2->nStuff);
-    D2StatListStrc* pLocal4 = (D2StatListStrc*)sub_0000000140912C50(pArg1, 64);
+    TStats* pLocal4 = (TStats*)sub_0000000140912C50(pArg1, 64);
     while (pLocal4)
     {
         int nLocal5 = STATLIST_GetStatValue(nLocal1, pLocal4, 204, (unsigned short)nLocal3);
@@ -2949,7 +2949,7 @@ int sub_0000000140653BA0(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
             sub_0000000140914FB0(nLocal1, pLocal4, 204, nLocal5, (unsigned short)nLocal3, pArg1);
             return 1;
         }
-        pLocal4 = (D2StatListStrc*)sub_0000000140915440(pLocal4, 64);
+        pLocal4 = (TStats*)sub_0000000140915440(pLocal4, 64);
     }
     D2InventoryStrc* pLocal7 = UnitGetInventoryEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"), 0x9B8);
     if (!pLocal7)

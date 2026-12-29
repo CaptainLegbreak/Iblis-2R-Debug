@@ -32,7 +32,7 @@ struct D2PlayerDataStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2StaticPathStrc_inF6E70;
 struct D2StaticPathStrc_inF6F10;
 struct D2UnitStrc;
@@ -3926,7 +3926,7 @@ void UNITS_StoreOwner(D2UnitStrc* hUnit, UNIT* pArg2)
     if (pLocal3->p88)
     {
         SKILLS_GetPassiveState(hUnit, 98, 0);
-        D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState(hUnit, 98);
+        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState(hUnit, 98);
         if (pLocal4)
         {
             sub_00000001409160B0((UNIT*)hUnit, pLocal4);
@@ -4258,8 +4258,8 @@ int UNITS_GetDefense(void* pArg1)
         void* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 101);
         if (pLocal4)
         {
-            int nLocal5 = STATLIST_GetStatValue(nLocal2, (D2StatListStrc*)pLocal4, 350, 0);
-            int nLocal6 = STATLIST_GetStatValue(nLocal2, (D2StatListStrc*)pLocal4, 351, 0);
+            int nLocal5 = STATLIST_GetStatValue(nLocal2, (TStats*)pLocal4, 350, 0);
+            int nLocal6 = STATLIST_GetStatValue(nLocal2, (TStats*)pLocal4, 351, 0);
             if (nLocal5 > 0 && nLocal6 > 0)
             {
                 D2SkillsTxt* pLocal7 = (D2SkillsTxt*)((const D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal2, nLocal5));
@@ -5530,12 +5530,12 @@ static void sub_0000000140A007E0(D2UnitStrc* hUnit, int nArg2, int nArg3)
     if (pLocal1->p88)
     {
         SKILLS_GetPassiveState(hUnit, 98, 1);
-        D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, 98);
+        TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, 98);
         if (!pLocal2)
         {
             int nLocal3 = UnitGetIdEx((UNIT*)hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Units.cpp", 0x1127);
             int nLocal4 = UnitGetType((UNIT*)hUnit);
-            pLocal2 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal4, nLocal3);
+            pLocal2 = (TStats*)sub_0000000140914660(0, 0, nLocal4, nLocal3);
             if (!pLocal2)
                 return;
             sub_0000000140914A40(pLocal2, 98);

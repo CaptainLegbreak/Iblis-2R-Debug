@@ -144,7 +144,7 @@ struct Object_140C7A360;
 struct Object_140C7A630;
 struct Object_140C7A630_1;
 struct Object_140C7A630_2;
-struct D2ClientStrc;
+struct SCLIENT;
 struct Object_140C7A8B0;
 struct Object_140C7A980;
 struct Object_140C7A9D0;
@@ -1729,15 +1729,15 @@ void SUNIT_IterateLivingPlayers(void*, void (*)(void*, void*, void*), void*);   
 // iblis: differs the caller's types
 
 static int sub_0000000140C7D9A0(int nArg1, long long nArg2, int nArg3);
-static void sub_0000000140C7DA10(D2ClientStrc* pArg1, long long nArg2, long long nArg3);
-static void D2GAME_PACKETS_SendPacket(D2ClientStrc* pArg1, long long nArg2, long long nArg3);
+static void sub_0000000140C7DA10(SCLIENT* pArg1, long long nArg2, long long nArg3);
+static void D2GAME_PACKETS_SendPacket(SCLIENT* pArg1, long long nArg2, long long nArg3);
 static int sub_0000000140C7DB00(void* pArg1, void* pArg2, Object_140C7DB00* pArg3, int nArg4);
 static int sub_0000000140C7DBB0(void* pArg1, void* pArg2, int nArg3);
 static int PlayerUpdateItemStateList(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4);
 static int sub_0000000140C7DDF0(void* hPlayer, UNIT* hUnit, int nArg3, int nArg4);
-static int sub_0000000140C7DEC0(D2ClientStrc* pArg1, UNIT* pArg2, int nArg3);
+static int sub_0000000140C7DEC0(SCLIENT* pArg1, UNIT* pArg2, int nArg3);
 static void D2GAME_SendPacket0x9D(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4, int nArg5, int nArg6);
-static unsigned char sub_0000000140C7E430(D2ClientStrc* pArg1, UNIT* pArg2);
+static unsigned char sub_0000000140C7E430(SCLIENT* pArg1, UNIT* pArg2);
 static void sub_0000000140C7E530(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket);
 static void sub_0000000140C7E570(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket);
 static void sub_0000000140C7E5B0(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket);
@@ -1795,13 +1795,13 @@ void sub_0000000140C75210(void* pArg1, unsigned char nArg2, unsigned char nArg3,
 }
 
 // 0x0000000140C75290
-void D2GAME_PACKETS_SendPacketSize06(D2ClientStrc* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4)
+void D2GAME_PACKETS_SendPacketSize06(SCLIENT* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4)
 {
     Object_140C75290 tLocal1;
     tLocal1.n00 = nArg2;
     tLocal1.n01 = nArg3;
     tLocal1.n02 = nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 6);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 6);
 }
 
 // 0x0000000140C752F0
@@ -1810,7 +1810,7 @@ void D2GAME_SendPacketSize05(void* pArg1, unsigned char nArg2, int nArg3)
     Object_140C752F0 tLocal1;
     tLocal1.n00 = nArg2;
     tLocal1.n01 = nArg3;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 5);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 5);
 }
 
 // 0x0000000140C75340
@@ -1906,7 +1906,7 @@ void sub_0000000140C756E0(void* pArg1, unsigned char nArg2, unsigned char bTOU, 
 }
 
 // 0x0000000140C757B0
-void D2GAME_PACKETS_SendPacket0x68(D2ClientStrc* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned char n0A, int nTargetId, unsigned char n0F)
+void D2GAME_PACKETS_SendPacket0x68(SCLIENT* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned char n0A, int nTargetId, unsigned char n0F)
 {
     D2MonsterTargetPacketStrc tPacket = {};
     tPacket.nCmd = nCmd;
@@ -1940,11 +1940,11 @@ void D2GAME_PACKETS_SendPacket0x68(D2ClientStrc* ptClient, unsigned char nCmd, i
     const bool bLimit = true;
     tPacket.nPathBytes = sub_0000000140AD1FE0(hPath, 23, &nSize, tPacket.abPath, bLimit);
     tPacket.b1 = ((bool(*)(D2PathStrc*))sub_00000001409EB290)(hPath);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
 }
 
 // 0x0000000140C75A00
-void D2GAME_PACKETS_SendPacket0x67(D2ClientStrc* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned short nTargetX, unsigned short nTargetY, unsigned char n0E, unsigned char n0F)
+void D2GAME_PACKETS_SendPacket0x67(SCLIENT* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned short nTargetX, unsigned short nTargetY, unsigned char n0E, unsigned char n0F)
 {
     D2MonsterPacketStrc tPacket = {};
     tPacket.nCmd = nCmd;
@@ -1985,7 +1985,7 @@ void D2GAME_PACKETS_SendPacket0x67(D2ClientStrc* ptClient, unsigned char nCmd, i
     const bool bLimit = true;
     tPacket.nPathBytes = sub_0000000140AD1FE0(hPath, 22, &nSize, tPacket.abPath, bLimit);
     tPacket.b1 = ((bool(*)(D2PathStrc*))sub_00000001409EB290)(hPath);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
 }
 
 // 0x0000000140C75CB0
@@ -1997,7 +1997,7 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     tLocal1.n05 = nArg4;
     tLocal1.n0A = nArg5;
     tLocal1.n0B = nArg6;
-    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
+    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), 1, nArg3);
 #line 507 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT(hUnit);
     if (!hUnit)
@@ -2024,11 +2024,11 @@ void D2GAME_PACKETS_SendPacket0x68Ex(void* pArg1, unsigned char nArg2, int nArg3
     unsigned char nLocal6 = 1;
     tLocal1.n15 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)pLocal3), 23, &nLocal5, &tLocal1.n17, (bool)1);
     tLocal1.n16 = (unsigned char)((bool(*)(void*))sub_00000001409EB290)(pLocal3);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)nLocal5);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)nLocal5);
 }
 
 // 0x0000000140C75F20
-void D2GAME_PACKETS_SendPacket0x67Ex(D2ClientStrc* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned short nTargetX, unsigned short nTargetY, unsigned char n0E, unsigned char nDistance, unsigned char n0F)
+void D2GAME_PACKETS_SendPacket0x67Ex(SCLIENT* ptClient, unsigned char nCmd, int nUnitId, unsigned char nMode, unsigned short nTargetX, unsigned short nTargetY, unsigned char n0E, unsigned char nDistance, unsigned char n0F)
 {
     D2MonsterPacketStrc tPacket = {};
     tPacket.nCmd = nCmd;
@@ -2069,7 +2069,7 @@ void D2GAME_PACKETS_SendPacket0x67Ex(D2ClientStrc* ptClient, unsigned char nCmd,
     const bool bLimit = true;
     tPacket.nPathBytes = sub_0000000140AD1FE0(hPath, 22, &nSize, tPacket.abPath, bLimit);
     tPacket.b1 = ((bool(*)(D2PathStrc*))sub_00000001409EB290)(hPath);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, nSize);
 }
 
 // 0x0000000140C761D0
@@ -2148,7 +2148,7 @@ void sub_0000000140C76550(void* pArg1, int nArg2, short nArg3, short nArg4)
 }
 
 // 0x0000000140C76590
-void sub_0000000140C76590(D2ClientStrc* pArg1)
+void sub_0000000140C76590(SCLIENT* pArg1)
 {
     D2GameStrc* pLocal1 = (D2GameStrc*)ClientGetGame(pArg1);
     void* pLocal2 = &pLocal1->n5830;
@@ -2190,7 +2190,7 @@ void sub_0000000140C76590(D2ClientStrc* pArg1)
 // 0x0000000140C767F0
 void sub_0000000140C767F0(void* pArg1, unsigned char nArg2, int nArg3, unsigned short nArg4, unsigned short nArg5, unsigned short nArg6, unsigned short nArg7, int nArg8, unsigned short nArg9, unsigned char nArg10)
 {
-    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
+    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), 1, nArg3);
 #line 2620 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT(hUnit);
     if (!hUnit)
@@ -2213,17 +2213,17 @@ void sub_0000000140C767F0(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
     unsigned char nLocal5 = 1;
     tLocal3.n15 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)pLocal2), 23, &nLocal4, &tLocal3.n17, (bool)1);
     tLocal3.n16 = (unsigned char)((bool(*)(void*))sub_00000001409EB290)(pLocal2);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal3), (unsigned long long)(unsigned int)nLocal4);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal3), (unsigned long long)(unsigned int)nLocal4);
 }
 
 // 0x0000000140C76980
 void sub_0000000140C76980(void* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4, int nArg5, unsigned short nArg6, unsigned short nArg7, unsigned short nArg8, unsigned short nArg9, unsigned char nArg10, int nArg11)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg4, nArg5);
-    unsigned char nLocal2 = sub_0000000140C7E430((D2ClientStrc*)pArg1, (UNIT*)pLocal1);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), nArg4, nArg5);
+    unsigned char nLocal2 = sub_0000000140C7E430((SCLIENT*)pArg1, (UNIT*)pLocal1);
     if (nLocal2)
     {
-        void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 1, nArg3);
+        void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), 1, nArg3);
 #line 2670 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
         BC_ASSERT(hUnit);
         if (!hUnit)
@@ -2246,7 +2246,7 @@ void sub_0000000140C76980(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
         unsigned char nLocal6 = 1;
         tLocal4.n24 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)tLocal4.p00), 22, &nLocal5, &tLocal4.n26, (bool)1);
         tLocal4.n25 = (unsigned char)((bool(*)(void*))sub_00000001409EB290)(tLocal4.p00);
-        D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal4.n10), (unsigned long long)(unsigned int)nLocal5);
+        D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal4.n10), (unsigned long long)(unsigned int)nLocal5);
         return;
     }
     ((void(*)(void*, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned short, int, unsigned short, unsigned char, int))sub_0000000140C767F0)(pArg1, nArg2, nArg3, (unsigned short)sub_00000001409F5770(pLocal1), (unsigned short)sub_00000001409F57A0(pLocal1), nArg7, nArg8, nArg6, nArg9, nArg10, nArg11);
@@ -2285,7 +2285,7 @@ void D2GAME_PACKETS_SendPacket0x09(void* pArg1, unsigned char nArg2, unsigned ch
 // 0x0000000140C76D90
 void D2GAME_PACKETS_SendPacket0x51(void* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4, unsigned short nArg5, unsigned short nArg6, unsigned short nArg7, unsigned char nArg8, unsigned char nArg9)
 {
-    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg3, nArg4);
+    void* hUnit = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), nArg3, nArg4);
 #line 908 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT(hUnit);
     Object_140C76D90 tLocal2;
@@ -2297,7 +2297,7 @@ void D2GAME_PACKETS_SendPacket0x51(void* pArg1, unsigned char nArg2, unsigned ch
     tLocal2.n0A = nArg7;
     tLocal2.n0C = nArg8;
     tLocal2.n0D = nArg9;
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal2), 14);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal2), 14);
 }
 
 // 0x0000000140C76EA0
@@ -2313,11 +2313,11 @@ void ClientSend_SCMD_REMOVEUNIT(void* pArg1, unsigned char nArg2, unsigned char 
     tLocal1.n00 = nArg2;
     tLocal1.n01 = bTOU;
     tLocal1.n02 = nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 6);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 6);
 }
 
 // 0x0000000140C76F30
-void ClientSendUpdateBeltGold(D2ClientStrc* pArg1, int nArg2, int nArg3)
+void ClientSendUpdateBeltGold(SCLIENT* pArg1, int nArg2, int nArg3)
 {
     int nLocal1 = nArg2 - nArg3;
     if (nLocal1 > 0 && nLocal1 < 255)
@@ -2340,23 +2340,23 @@ void ClientSend_SCMD_STATCHANGE_CONTROL_EXP(void* pArg1, int nArg2, int nArg3)
     {
         tLocal1.n0C = 28;
         tLocal1.n0D = nArg2;
-        ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1.n0C, 5);
+        ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1.n0C, 5);
         return;
     }
     if (tLocal1.n08 < 255)
     {
         tLocal1.n00 = 26;
         tLocal1.n01 = *(unsigned char*)((char*)&tLocal1 + 8);
-        ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 2);
+        ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 2);
         return;
     }
     tLocal1.n04 = 27;
     tLocal1.n05 = *(unsigned short*)((char*)&tLocal1 + 8);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1.n04, 3);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1.n04, 3);
 }
 
 // 0x0000000140C77070
-void ClientSend_SCMD_STATCHANGE_CONTROL(D2ClientStrc* ptClient, unsigned short nStat, unsigned int nValue, unsigned short nLayer)
+void ClientSend_SCMD_STATCHANGE_CONTROL(SCLIENT* ptClient, unsigned short nStat, unsigned int nValue, unsigned short nLayer)
 {
     int bByte = nValue < 255;
     int bWord = nValue < 0xFFFF;
@@ -2367,7 +2367,7 @@ void ClientSend_SCMD_STATCHANGE_CONTROL(D2ClientStrc* ptClient, unsigned short n
         tPacket.nStat = nStat;
         tPacket.nValue = (unsigned char)nValue;
         tPacket.nLayer = nLayer;
-        ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, sizeof(tPacket));
+        ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, sizeof(tPacket));
     }
     else if (bWord)
     {
@@ -2376,7 +2376,7 @@ void ClientSend_SCMD_STATCHANGE_CONTROL(D2ClientStrc* ptClient, unsigned short n
         tPacket.nStat = nStat;
         tPacket.nValue = (unsigned short)nValue;
         tPacket.nLayer = nLayer;
-        ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, sizeof(tPacket));
+        ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, sizeof(tPacket));
     }
     else
     {
@@ -2385,7 +2385,7 @@ void ClientSend_SCMD_STATCHANGE_CONTROL(D2ClientStrc* ptClient, unsigned short n
         tPacket.nStat = nStat;
         tPacket.nValue = nValue;
         tPacket.nLayer = nLayer;
-        ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, sizeof(tPacket));
+        ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(ptClient, &tPacket, sizeof(tPacket));
     }
 }
 
@@ -2475,7 +2475,7 @@ void D2GAME_PACKETS_SendPacket0xA3(void* pArg1, unsigned char nArg2, unsigned sh
 }
 
 // 0x0000000140C775E0
-void sub_0000000140C775E0(D2ClientStrc* pArg1, unsigned char nArg2, int nArg3, unsigned short nArg4, int nArg5)
+void sub_0000000140C775E0(SCLIENT* pArg1, unsigned char nArg2, int nArg3, unsigned short nArg4, int nArg5)
 {
     Object_140C775E0 tLocal1;
     memset(&tLocal1, 0, 12);
@@ -2499,16 +2499,16 @@ void sub_0000000140C776C0(void* pArg1, unsigned char nArg2, int nArg3, unsigned 
     tLocal1.n01 = nArg4;
     tLocal1.n09 = nArg5;
     tLocal1.n03 = nArg6;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 13);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 13);
 }
 
 // 0x0000000140C77750
-void sub_0000000140C77750(D2ClientStrc* pArg1, unsigned char nArg2)
+void sub_0000000140C77750(SCLIENT* pArg1, unsigned char nArg2)
 {
     Object_140C77750 tLocal1;
     tLocal1.n00 = 119;
     tLocal1.n01 = nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 2);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 2);
 }
 
 // 0x0000000140C77790
@@ -2516,7 +2516,7 @@ void sub_0000000140C77790(void* pArg1, void* pArg2)
 {
     Object_140C77790 tLocal1;
     tLocal1 = *(Object_140C77790*)pArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 66);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 66);
 }
 
 // 0x0000000140C77800
@@ -2544,13 +2544,13 @@ void SCMD_SendUnitLifeAndPositionUpdate(void* pArg1, void* hUnit)
     }
     tLocal2.n02 = *(unsigned short*)((char*)&nLocal3 + 0);
     tLocal2.n08 = (unsigned short)RoomGetLevelID((ROOM*)(UnitGetRoom((UNIT*)hUnit)));
-    if (sub_0000000140C7DDF0(ClientGetControlUnit((D2ClientStrc*)pArg1, 0), (UNIT*)hUnit, nLocal1, tLocal2.n08))
+    if (sub_0000000140C7DDF0(ClientGetControlUnit((SCLIENT*)pArg1, 0), (UNIT*)hUnit, nLocal1, tLocal2.n08))
     {
-        D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal2), 10);
+        D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal2), 10);
     }
     if (tLocal2.n01)
     {
-        void* pLocal5 = ClientGetControlUnit((D2ClientStrc*)pArg1, 0);
+        void* pLocal5 = ClientGetControlUnit((SCLIENT*)pArg1, 0);
         if (sub_00000001409A26A0((UNIT*)pLocal5, (UNIT*)hUnit) > 50)
         {
             memset(&tLocal2.n10, 0, 13);
@@ -2558,7 +2558,7 @@ void SCMD_SendUnitLifeAndPositionUpdate(void* pArg1, void* hUnit)
             tLocal2.n11 = UnitGetIdEx((UNIT*)hUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x7BB);
             tLocal2.n15 = UnitGetGameX((UNIT*)hUnit);
             tLocal2.n19 = UnitGetGameY((UNIT*)hUnit);
-            D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal2.n10), 13);
+            D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal2.n10), 13);
         }
     }
 }
@@ -2574,7 +2574,7 @@ void sub_0000000140C779D0(void* pArg1, unsigned char nArg2, int nArg3, int nArg4
     tLocal1.n03 = nArg6;
     tLocal1.n09 = nArg4;
     tLocal1.n05 = nArg5;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 13);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 13);
 }
 
 // 0x0000000140C77A70
@@ -2594,18 +2594,18 @@ void sub_0000000140C77A70(void* pArg1, unsigned char nArg2, int nArg3, int nArg4
 }
 
 // 0x0000000140C77B20
-void sub_0000000140C77B20(D2ClientStrc* pArg1, int nArg2)
+void sub_0000000140C77B20(SCLIENT* pArg1, int nArg2)
 {
     Object_140C77B20 tLocal1;
     tLocal1.n00 = 126;
     tLocal1.n01 = 0;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 5);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 5);
 }
 
 // 0x0000000140C77B60
-void sub_0000000140C77B60(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C77B60(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 2);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 2);
 }
 
 // 0x0000000140C77BE0
@@ -2614,7 +2614,7 @@ void sub_0000000140C77BE0(void* pArg1)
     Object_140C77BE0 tLocal1;
     tLocal1.n00 = 143;
     __stosb((unsigned char*)(&tLocal1.n01), 0, 32);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), 33);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), 33);
 }
 
 // 0x0000000140C77C40
@@ -2622,11 +2622,11 @@ void sub_0000000140C77C40(void* pArg1, void* pArg2)
 {
     Object_140C77C40 tLocal1;
     tLocal1 = *(Object_140C77C40*)pArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 26);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 26);
 }
 
 // 0x0000000140C77CB0
-void D2GAME_PACKETS_SendPacket0xAB(D2ClientStrc* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4)
+void D2GAME_PACKETS_SendPacket0xAB(SCLIENT* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4)
 {
     Object_140C77CB0 tLocal1;
     memset(&tLocal1, 0, 7);
@@ -2634,7 +2634,7 @@ void D2GAME_PACKETS_SendPacket0xAB(D2ClientStrc* pArg1, unsigned char nArg2, int
     tLocal1.n01 = nArg2;
     tLocal1.n02 = nArg3;
     tLocal1.n06 = nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
 }
 
 // 0x0000000140C77D20
@@ -2653,7 +2653,7 @@ void sub_0000000140C77D20(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
     ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(&tLocal2, nArg8, (void*)1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x4FE);
     tLocal1.n0A = nArg6;
     tLocal1.n0B = nArg9;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 12);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 12);
 }
 
 // 0x0000000140C77E70
@@ -2718,7 +2718,7 @@ void sub_0000000140C78410(void* pArg1, unsigned char nArg2, unsigned char nArg3,
     tLocal1.n02 = nArg4;
     tLocal1.n06 = nArg5;
     tLocal1.a0A[0] = 0;
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), 90);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), 90);
 }
 
 // 0x0000000140C784B0
@@ -2732,7 +2732,7 @@ void sub_0000000140C784B0(void* pArg1, unsigned char nArg2, void* pArg3)
     tLocal1.n02 = 0;
     tLocal1.n06 = 0;
     sub_00000001404C73C0((Registry_1409A3300*)(&tLocal1.n0A), pArg3);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), 90);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), 90);
 }
 
 // 0x0000000140C78580
@@ -2759,11 +2759,11 @@ void sub_0000000140C78580(void* pArg1, Object_140BAA550* pArg2)
 }
 
 // 0x0000000140C78770
-void sub_0000000140C78770(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C78770(SCLIENT* pArg1, void* pArg2)
 {
     Object_140BB1810 tLocal1;
     tLocal1 = *(Object_140BB1810*)pArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, 34);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, 34);
 }
 
 // 0x0000000140C787E0
@@ -2775,7 +2775,7 @@ void D2GAME_PACKETS_SendPacket0x27(void* pArg1, void* pArg2)
     for (; nLocal2 < 8; ++nLocal2)
     {
     }
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 40);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 40);
 }
 
 // 0x0000000140C78870
@@ -2783,13 +2783,13 @@ void D2GAME_SendPacket0x53(void* pArg1, void* pArg2)
 {
     Object_140C78870 tLocal1;
     tLocal1 = *(Object_140C78870*)pArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 10);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 10);
 }
 
 // 0x0000000140C788E0
-void D2GAME_PACKETS_SendPacketSize03(D2ClientStrc* pArg1, void* pArg2)
+void D2GAME_PACKETS_SendPacketSize03(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 3);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 3);
 }
 
 // 0x0000000140C78910
@@ -2814,7 +2814,7 @@ void sub_0000000140C78910(void* pArg1, int nArg2, unsigned char nArg3, unsigned 
         BC_ASSERT(false);
         tLocal1.n0E = 0;
     }
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 31);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 31);
 }
 
 // 0x0000000140C78A40
@@ -2828,9 +2828,9 @@ void sub_0000000140C78A40(void* pArg1, int nArg2, unsigned char nArg3, void* pAr
     sub_000000014037ECD0(&tLocal1.n06, pArg4);
     tLocal1.n43 = nArg5;
     tLocal1.n45 = nArg6;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 71);
-    void* pLocal2 = ClientGetControlUnit((D2ClientStrc*)pArg1, 0);
-    void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), 0, nArg2);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 71);
+    void* pLocal2 = ClientGetControlUnit((SCLIENT*)pArg1, 0);
+    void* pLocal3 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), 0, nArg2);
     if (pLocal3 && !StatsGetState((UNIT*)pLocal3, 186))
     {
         SCMD_Send0x75_PartyRosterUpdate(pLocal2, pLocal3);
@@ -2838,7 +2838,7 @@ void sub_0000000140C78A40(void* pArg1, int nArg2, unsigned char nArg3, void* pAr
 }
 
 // 0x0000000140C78B70
-void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, D2ClientStrc* pArg3)
+void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, SCLIENT* pArg3)
 {
     Object_140C78B70_2* pLocal1 = (Object_140C78B70_2*)UnitGetPlayerInfo((UNIT*)pArg2);
     Object_140C78B70 tLocal2;
@@ -2861,7 +2861,7 @@ void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, D2ClientStrc* pArg3)
     pLocal3 = (Object_140C78B70_3*)((char*)pLocal3 + strlen((const char*)pLocal3) + 1);
     void* pLocal4 = (void*)((char*)(&pLocal3->n5F) - (char*)(&tLocal2.n5F));
     tLocal2.n01 = *(unsigned short*)((char*)&pLocal4 + 0);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal2), (long long)sub_0000000140382210((unsigned long long)pLocal4));
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal2), (long long)sub_0000000140382210((unsigned long long)pLocal4));
     if (!UnitGetType((UNIT*)pArg2))
     {
         PLAYERPETS_SendPetsToClient(pArg1, (UNIT*)pArg2);
@@ -2869,24 +2869,24 @@ void ClientSend_SCMD_NEWCLIENT(void* pArg1, void* pArg2, D2ClientStrc* pArg3)
 }
 
 // 0x0000000140C78D80
-void ClientSend_SCMD_REMOVECLIENT(D2ClientStrc* pArg1, int nArg2)
+void ClientSend_SCMD_REMOVECLIENT(SCLIENT* pArg1, int nArg2)
 {
     Object_140C78D80 tLocal1;
     tLocal1.n00 = 92;
     tLocal1.n01 = nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 5);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 5);
 }
 
 // 0x0000000140C78DC0
-void sub_0000000140C78DC0(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C78DC0(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 42);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 42);
 }
 
 // 0x0000000140C78DF0
-void sub_0000000140C78DF0(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C78DF0(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 97);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 97);
 }
 
 // 0x0000000140C78E20
@@ -2896,9 +2896,9 @@ void SCMD_SendPacket0x5D(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140C78E70
-void sub_0000000140C78E70(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C78E70(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 38);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 38);
 }
 
 // 0x0000000140C78EA0
@@ -2909,7 +2909,7 @@ void sub_0000000140C78EA0(void* pArg1, int nArg2, unsigned short nArg3, unsigned
     tLocal1.n01 = nArg3;
     tLocal1.n03 = nArg4;
     tLocal1.n05 = *(unsigned char*)&nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 6);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 6);
 }
 
 // 0x0000000140C78F00
@@ -2920,7 +2920,7 @@ void sub_0000000140C78F00(void* pArg1, int nArg2, unsigned short nArg3, unsigned
     tLocal1.n01 = nArg3;
     tLocal1.n03 = nArg4;
     tLocal1.n05 = *(unsigned char*)&nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 6);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 6);
 }
 
 // 0x0000000140C78F60
@@ -2937,14 +2937,14 @@ void SCMD_SendUnitActionAtPosition(void* pArg1, unsigned char nArg2, int nArg3, 
     tLocal1.n11 = nArg8;
     tLocal1.n0A = nArg10;
     tLocal1.n13 = nArg9;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 21);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 21);
 }
 
 // 0x0000000140C79040
 void SCMD_SendSkillUseOnUnit(void* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4, int nArg5, unsigned short nArg6, unsigned short nArg7, unsigned short nArg8, unsigned short nArg9, unsigned char nArg10, int nArg11)
 {
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg4, nArg5);
-    unsigned char nLocal2 = sub_0000000140C7E430((D2ClientStrc*)pArg1, (UNIT*)pLocal1);
+    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), nArg4, nArg5);
+    unsigned char nLocal2 = sub_0000000140C7E430((SCLIENT*)pArg1, (UNIT*)pLocal1);
     if (nLocal2)
     {
         Object_140C79040 tLocal3;
@@ -2958,14 +2958,14 @@ void SCMD_SendSkillUseOnUnit(void* pArg1, unsigned char nArg2, int nArg3, unsign
         tLocal3.n10 = nArg8;
         tLocal3.n08 = nArg10;
         tLocal3.n12 = nArg9;
-        ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal3, 20);
+        ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal3, 20);
         return;
     }
     SCMD_SendUnitActionAtPosition(pArg1, nArg2, nArg3, (unsigned short)sub_00000001409F5770(pLocal1), (unsigned short)sub_00000001409F57A0(pLocal1), nArg6, nArg7, nArg8, nArg9, nArg10, nArg11);
 }
 
 // 0x0000000140C79240
-void D2GAME_PACKETS_SendPacket0x21_UpdateSkills(D2ClientStrc* pArg1, UNIT* pArg2, unsigned short nArg3, unsigned char nArg4, unsigned char nArg5)
+void D2GAME_PACKETS_SendPacket0x21_UpdateSkills(SCLIENT* pArg1, UNIT* pArg2, unsigned short nArg3, unsigned char nArg4, unsigned char nArg5)
 {
     if (!pArg2)
         return;
@@ -3003,7 +3003,7 @@ void D2GAME_PACKETS_SendPacket0x22(void* pArg1, unsigned char nArg2, int nArg3, 
     tLocal1.n07 = nArg4;
     tLocal1.n09 = nArg5;
     tLocal1.n0A = 0;
-    UNIT* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((D2ClientStrc*)pArg1), nArg2, nArg3);
+    UNIT* pLocal2 = SUNIT_GetServerUnit((D2GameStrc*)ClientGetGame((SCLIENT*)pArg1), nArg2, nArg3);
     if (pLocal2 && StatsGetState(pLocal2, 7))
         tLocal1.n0B = 1;
     else
@@ -3021,7 +3021,7 @@ void D2GAME_PACKETS_SendPacket0x23(void* pArg1, unsigned char nArg2, int nArg3, 
     tLocal1.n02 = nArg3;
     tLocal1.n07 = nArg5;
     tLocal1.n09 = nArg6;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 13);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 13);
 }
 
 // 0x0000000140C794C0
@@ -3083,18 +3083,18 @@ void D2GAME_SendPacket0x28(void* pArg1, unsigned char nArg2, unsigned char nArg3
     tLocal1.n02 = nArg4;
     tLocal1.n06 = nArg6;
     sub_00000001409A55B0((void**)pArg5, &tLocal1.n07, 96, 0);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 103);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 103);
 }
 
 // 0x0000000140C79810
-void SCMD_SendInteractionTarget(D2ClientStrc* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4)
+void SCMD_SendInteractionTarget(SCLIENT* pArg1, unsigned char nArg2, unsigned char nArg3, int nArg4)
 {
     Object_140C79810 tLocal1;
     tLocal1.n00 = nArg2;
     tLocal1.n01 = nArg3;
     tLocal1.n02 = nArg4;
     tLocal1.n06 = 0;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
 }
 
 // 0x0000000140C79870
@@ -3107,7 +3107,7 @@ void sub_0000000140C79870(void* pArg1, unsigned char nArg2, unsigned char nArg3,
     tLocal1.n0B = nArg4;
     tLocal1.n07 = nArg5;
     tLocal1.n01 = nArg6;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 15);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 15);
 }
 
 // 0x0000000140C79900
@@ -3120,7 +3120,7 @@ void sub_0000000140C79900(void* pArg1, unsigned char nArg2, void* pArg3)
     tLocal1.n15 = sub_0000000140AD1FE0((D2PathStrc*)((Object_1409E8A10*)pArg3), 6, (unsigned char*)(&tLocal1), &tLocal1.n16, 0);
     tLocal1.n11 = (unsigned short)sub_00000001409E8C20(pArg3);
     tLocal1.n13 = (unsigned short)sub_00000001409E8C70(pArg3);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1.n10), 206);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1.n10), 206);
 }
 
 // 0x0000000140C799D0
@@ -3145,10 +3145,10 @@ void D2GAME_SendP0x9C_ItemAction_AddOrRemoveFromShop(void* pArg1, void* pArg2, U
 }
 
 // 0x0000000140C79AC0
-void sub_0000000140C79AC0(D2ClientStrc* pArg1, void** pArg2)
+void sub_0000000140C79AC0(SCLIENT* pArg1, void** pArg2)
 {
     void* pLocal1 = *pArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&pLocal1), 8);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&pLocal1), 8);
 }
 
 // 0x0000000140C79B00
@@ -3158,14 +3158,14 @@ void sub_0000000140C79B00(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140C79B50
-void D2GAME_PACKETS_SendPacket0x11(D2ClientStrc* pArg1, unsigned char nArg2, int nArg3, unsigned short nArg4)
+void D2GAME_PACKETS_SendPacket0x11(SCLIENT* pArg1, unsigned char nArg2, int nArg3, unsigned short nArg4)
 {
     Object_140C79B50 tLocal1;
     tLocal1.n00 = 17;
     tLocal1.n01 = nArg2;
     tLocal1.n02 = nArg3;
     tLocal1.n06 = nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 8);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 8);
 }
 
 // 0x0000000140C79BB0
@@ -3173,7 +3173,7 @@ void sub_0000000140C79BB0(void* pArg1, void* pArg2)
 {
     Object_140C79BB0 tLocal1;
     tLocal1 = *(Object_140C79BB0*)pArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 15);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 15);
 }
 
 // 0x0000000140C79C70
@@ -3191,12 +3191,12 @@ void SCMD_SendPortalState(void* pArg1, UNIT* pArg2, unsigned char nArg3, unsigne
 }
 
 // 0x0000000140C79D20
-void D2GAME_PACKETS_SendPacket0x61(D2ClientStrc* pArg1, unsigned char nArg2)
+void D2GAME_PACKETS_SendPacket0x61(SCLIENT* pArg1, unsigned char nArg2)
 {
     Object_140C79D20 tLocal1;
     tLocal1.n00 = 97;
     tLocal1.n01 = nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 2);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 2);
 }
 
 // 0x0000000140C79D60
@@ -3205,17 +3205,17 @@ void sub_0000000140C79D60(void* pArg1, void* pArg2)
     Object_140C79D60 tLocal1;
     tLocal1.n00 = 99;
     sub_0000000140B2B5D0(pArg2, &tLocal1.n01);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), 17);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), 17);
 }
 
 // 0x0000000140C79DC0
-void sub_0000000140C79DC0(D2ClientStrc* pArg1, unsigned int nArg2, int nArg3)
+void sub_0000000140C79DC0(SCLIENT* pArg1, unsigned int nArg2, int nArg3)
 {
     Object_140C79DC0 tLocal1;
     tLocal1.n00 = 100;
     tLocal1.n01 = (unsigned char)nArg3;
     tLocal1.n02 = (short)nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 4);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 4);
 }
 
 // 0x0000000140C79E10
@@ -3241,7 +3241,7 @@ void sub_0000000140C79E60(void* pArg1, void* pArg2)
     {
         sub_0000000140C7E500(&tLocal1.a48[(unsigned int)nLocal3]);
     }
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (long long)pLocal2);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (long long)pLocal2);
 }
 
 // 0x0000000140C79F40
@@ -3265,13 +3265,13 @@ void sub_0000000140C79F40(void* pArg1, UNIT* pArg2, UNIT* pArg3)
 }
 
 // 0x0000000140C7A010
-void ClientSend_SCMD_REMOVEMISSILE(D2ClientStrc* pArg1, void* pArg2)
+void ClientSend_SCMD_REMOVEMISSILE(SCLIENT* pArg1, void* pArg2)
 {
     Object_140C7A010 tLocal1;
     memset(&tLocal1, 0, 5);
     tLocal1.n00 = 134;
     tLocal1.n01 = UnitGetIdEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC37);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 5);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 5);
 }
 
 // 0x0000000140C7A070
@@ -3297,13 +3297,13 @@ void D2GAME_PACKETS_SendPacket0x74(void* pArg1, void* pArg2, void* pArg3, int nA
     tLocal1.n01 = *(unsigned char*)&nArg4;
     tLocal1.n02 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC5D);
     tLocal1.n06 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xC5E);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 10);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 10);
 }
 
 // 0x0000000140C7A1C0
 void SCMD_Send0x75_PartyRosterUpdate(void* pArg1, void* pArg2)
 {
-    D2ClientStrc* pLocal1 = UnitGetClient((UNIT*)pArg1);
+    SCLIENT* pLocal1 = UnitGetClient((UNIT*)pArg1);
     Object_140C7A1C0 tLocal2;
     memset(&tLocal2, 0, 13);
     tLocal2.n00 = 117;
@@ -3329,11 +3329,11 @@ void D2GAME_PACKETS_SendPacket0x7B(unsigned char nArg1, void* pArg2, unsigned ch
     {
         tGroup1.nLocal3 = (unsigned short)(tGroup1.nLocal3 | 0x8000);
     }
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg2, (long long)(&tGroup1.nLocal1), 8);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg2, (long long)(&tGroup1.nLocal1), 8);
 }
 
 // 0x0000000140C7A360
-void sub_0000000140C7A360(D2ClientStrc* pArg1, UNIT* pArg2, unsigned char nArg3, int nArg4, unsigned char nArg5)
+void sub_0000000140C7A360(SCLIENT* pArg1, UNIT* pArg2, unsigned char nArg3, int nArg4, unsigned char nArg5)
 {
     Object_140C7A360 tLocal1 = {};
     UNIT* control = ClientGetControlUnit(pArg1, 0);
@@ -3349,7 +3349,7 @@ void sub_0000000140C7A360(D2ClientStrc* pArg1, UNIT* pArg2, unsigned char nArg3,
 }
 
 // 0x0000000140C7A470
-void D2GAME_PACKETS_SendPacket0x82(D2GameStrc* ptGame, D2ClientStrc* hClient, int nPortalId, int nArg4, unsigned char nArg5, unsigned short nArg6, unsigned short nArg7)
+void D2GAME_PACKETS_SendPacket0x82(D2GameStrc* ptGame, SCLIENT* hClient, int nPortalId, int nArg4, unsigned char nArg5, unsigned short nArg6, unsigned short nArg7)
 {
     D2GSPacketSrv82 msg;
     memset(&msg, 0, sizeof(msg));
@@ -3372,11 +3372,11 @@ void D2GAME_PACKETS_SendPacket0x82(D2GameStrc* ptGame, D2ClientStrc* hClient, in
     if (StatsGetState(hOwner, 220))
     {
         msg.n4F = 0;
-        D2StatListStrc* ptStatList = STATLIST_GetStatListFromUnitAndState(hOwner, 220);
+        TStats* ptStatList = STATLIST_GetStatListFromUnitAndState(hOwner, 220);
         if (ptStatList)
             msg.n4F = STATLIST_GetStatValue(ptGame->gameVersion, ptStatList, 364, 0);
     }
-    ((void(*)(D2ClientStrc*, const void*, unsigned long long))D2GAME_PACKETS_SendPacket)(hClient, &msg, sizeof(msg));
+    ((void(*)(SCLIENT*, const void*, unsigned long long))D2GAME_PACKETS_SendPacket)(hClient, &msg, sizeof(msg));
 }
 
 // 0x0000000140C7A630
@@ -3384,7 +3384,7 @@ void sub_0000000140C7A630(void* pArg1, Object_140C7A630_1* pArg2)
 {
     Object_140C7A630 tLocal1 = {};
     tLocal1.n00 = 132;
-    D2ClientStrc* pLocal2 = (D2ClientStrc*)pArg1;
+    SCLIENT* pLocal2 = (SCLIENT*)pArg1;
     int nLocal3 = 0;
     for (; (unsigned long long)(long long)nLocal3 < 4; ++nLocal3)
     {
@@ -3415,7 +3415,7 @@ void sub_0000000140C7A630(void* pArg1, Object_140C7A630_1* pArg2)
             if (((unsigned long long(*)(const char*))SStrLen)((char const*)(&pArg2->a1A6EC[nLocal3].n04)) > 0)
             {
                 sub_00000001404E7CE0(&tLocal1.n01, &pArg2->a1A6EC[nLocal3].n04);
-                D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), 129);
+                D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), 129);
             }
             break;
         }
@@ -3432,7 +3432,7 @@ void D2GAME_PACKETS_SendPacket0x88(void* pArg1, void* pArg2, unsigned short nArg
     tLocal1.n07 = nArg3;
     tLocal1.n09 = nArg5;
     memcpy(&tLocal1.n0B, pArg6, (unsigned long long)(unsigned int)nArg3);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)nArg3 + 11);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)nArg3 + 11);
 }
 
 // 0x0000000140C7A980
@@ -3442,7 +3442,7 @@ void D2GAME_PACKETS_SendPacket0x8B(void* pArg1, int nArg2, unsigned char nArg3)
     tLocal1.n00 = 139;
     tLocal1.n01 = nArg2;
     tLocal1.n05 = nArg3;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 6);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 6);
 }
 
 // 0x0000000140C7A9D0
@@ -3452,7 +3452,7 @@ void SCMD_SendPlayerRelationshipCallback(UNIT* pArg1, void* pArg2)
     tLocal1.n00 = 141;
     tLocal1.n01 = UnitGetIdEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0xD7E);
     tLocal1.n05 = sub_0000000140C9E490(pArg2);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pArg1), (void const*)(&tLocal1), 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pArg1), (void const*)(&tLocal1), 7);
 }
 
 // 0x0000000140C7AA40
@@ -3474,7 +3474,7 @@ void D2GAME_PACKETS_SendPacket0x8C(void* pArg1, int nArg2, int nArg3, unsigned s
     tLocal1.n01 = nArg2;
     tLocal1.n05 = nArg3;
     tLocal1.n09 = nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient((UNIT*)pArg1), &tLocal1, 11);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient((UNIT*)pArg1), &tLocal1, 11);
 }
 
 // 0x0000000140C7AB40
@@ -3506,16 +3506,16 @@ void D2GAME_PACKETS_SendPacket0x8E(void* pArg1, int nArg2, int nArg3, int nArg4)
     tLocal1.n02 = nArg2;
     tLocal1.n06 = nArg3;
     tLocal1.n01 = *(unsigned char*)&nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 10);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 10);
 }
 
 // 0x0000000140C7ACA0
-void D2GAME_PACKETS_SendPacket0xA4(D2ClientStrc* pArg1, unsigned short nArg2)
+void D2GAME_PACKETS_SendPacket0xA4(SCLIENT* pArg1, unsigned short nArg2)
 {
     Object_140C7ACA0 tLocal1;
     tLocal1.n00 = 164;
     tLocal1.n01 = nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 3);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 3);
 }
 
 // 0x0000000140C7ACE0
@@ -3530,11 +3530,11 @@ void D2GAME_PACKETS_SendPacket0xA6(void* pArg1, unsigned char nArg2, unsigned sh
     BC_ASSERT_TEXT(nMsgSize < 0xFFFF, "nMsgSize < 0xffff");
     tLocal1.n02 = *(unsigned short*)((char*)&nMsgSize + 0);
     memcpy(&tLocal1.n06, pArg5, (long long)nArg4);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (long long)nMsgSize);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (long long)nMsgSize);
 }
 
 // 0x0000000140C7ADD0
-void sub_0000000140C7ADD0(D2ClientStrc* hClient, unsigned char nArg2)
+void sub_0000000140C7ADD0(SCLIENT* hClient, unsigned char nArg2)
 {
 #line 3665 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT(hClient);
@@ -3559,11 +3559,11 @@ void ClientSendPacket(void* hClient, void* chCmd)
     {
         return;
     }
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)hClient, chCmd, 21);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)hClient, chCmd, 21);
 }
 
 // 0x0000000140C7AF30
-void sub_0000000140C7AF30(D2ClientStrc* hClient, unsigned char nArg2, unsigned int nArg3)
+void sub_0000000140C7AF30(SCLIENT* hClient, unsigned char nArg2, unsigned int nArg3)
 {
 #line 3639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT(hClient);
@@ -3581,7 +3581,7 @@ void sub_0000000140C7AF30(D2ClientStrc* hClient, unsigned char nArg2, unsigned i
 }
 
 // 0x0000000140C7B020
-void sub_0000000140C7B020_SendRows(D2ClientStrc* hClient, D2SkillRowsStrc* ptRows)
+void sub_0000000140C7B020_SendRows(SCLIENT* hClient, D2SkillRowsStrc* ptRows)
 {
 #line 3689 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     if (!BC_VERIFY(hClient))
@@ -3617,30 +3617,30 @@ void sub_0000000140C7B020_SendRows(D2ClientStrc* hClient, D2SkillRowsStrc* ptRow
         }
         msg.nRows = sub_0000000140618670(i);
         unsigned long long nSize = msg.nRows * sizeof(D2GSPacketRow) + 7;
-        ((void(*)(D2ClientStrc*, const void*, unsigned long long))D2GAME_PACKETS_SendPacket)(hClient, &msg, nSize);
+        ((void(*)(SCLIENT*, const void*, unsigned long long))D2GAME_PACKETS_SendPacket)(hClient, &msg, nSize);
     }
 }
 
 // 0x0000000140C7B2F0
-void D2GAME_PACKETS_SendPacket0xA7_StateOn(D2ClientStrc* pArg1, unsigned char nArg2, int nArg3, unsigned int nArg4)
+void D2GAME_PACKETS_SendPacket0xA7_StateOn(SCLIENT* pArg1, unsigned char nArg2, int nArg3, unsigned int nArg4)
 {
     Object_140C7B2F0 tLocal1;
     tLocal1.n00 = 167;
     tLocal1.n01 = nArg2;
     tLocal1.n04 = nArg3;
     tLocal1.n02 = (short)nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 8);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 8);
 }
 
 // 0x0000000140C7B350
-void D2GAME_PACKETS_SendPacket0xA9_StateOff(D2ClientStrc* pArg1, unsigned char nArg2, int nArg3, unsigned int nArg4)
+void D2GAME_PACKETS_SendPacket0xA9_StateOff(SCLIENT* pArg1, unsigned char nArg2, int nArg3, unsigned int nArg4)
 {
     Object_140C7B350 tLocal1;
     tLocal1.n00 = 169;
     tLocal1.n01 = nArg2;
     tLocal1.n04 = nArg3;
     tLocal1.n02 = (short)nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 8);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 8);
 }
 
 // 0x0000000140C7B3B0
@@ -3864,7 +3864,7 @@ void SCMD_SendMonsterAssign(void* pArg1, UNIT* pArg2)
 #line 4075 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT_TEXT(len < (void*)244, "len < SCMD_NEWMONSTER_BUF_SIZE");
     tLocal2.n0C = *(unsigned char*)((char*)&len + 0);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal2), (long long)len);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal2), (long long)len);
 }
 
 // 0x0000000140C7C140
@@ -3881,26 +3881,26 @@ int D2GAME_PACKETS_SendPacket0xAE(void* pArg1, void* pArg2, unsigned long long n
     pLocal1->n00 = 174;
     pLocal1->n01 = *(unsigned short*)&nLen;
     memcpy(&aLocal2[3], pArg2, nLen);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)aLocal2, nLen + 3);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)aLocal2, nLen + 3);
     return 1;
 }
 
 // 0x0000000140C7C240
-void sub_0000000140C7C240(D2ClientStrc* pArg1, unsigned char nArg2)
+void sub_0000000140C7C240(SCLIENT* pArg1, unsigned char nArg2)
 {
     Object_140C7C240 tLocal1;
     tLocal1.n00 = 74;
     tLocal1.n01 = nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 2);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 2);
 }
 
 // 0x0000000140C7C280
-void sub_0000000140C7C280(D2ClientStrc* pArg1)
+void sub_0000000140C7C280(SCLIENT* pArg1)
 {
     Object_140C7C280 tLocal1 = {};
     tLocal1.n00 = 121;
     tLocal1.n01 = 2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, 5);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, &tLocal1, 5);
 }
 
 // 0x0000000140C7C2D0
@@ -3910,19 +3910,19 @@ void sub_0000000140C7C2D0(void* pArg1, Object_140C7C2D0* pArg2)
 }
 
 // 0x0000000140C7C310
-void sub_0000000140C7C310(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C7C310(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 18);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 18);
 }
 
 // 0x0000000140C7C340
-void sub_0000000140C7C340(D2ClientStrc* pArg1, void* pArg2)
+void sub_0000000140C7C340(SCLIENT* pArg1, void* pArg2)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 512);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)pArg2, 512);
 }
 
 // 0x0000000140C7C370
-void sub_0000000140C7C370(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned char nArg4)
+void sub_0000000140C7C370(SCLIENT* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned char nArg4)
 {
     if (!pArg2 || pArg2 != ClientGetControlUnit(pArg1, 0))
         return;
@@ -3959,7 +3959,7 @@ void sub_0000000140C7C370(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigne
 // 0x0000000140C7C530
 void sub_0000000140C7C530(void* pArg1, void* pArg2)
 {
-    if (!pArg2 || pArg2 != ClientGetControlUnit((D2ClientStrc*)pArg1, 0))
+    if (!pArg2 || pArg2 != ClientGetControlUnit((SCLIENT*)pArg1, 0))
     {
         return;
     }
@@ -3984,16 +3984,16 @@ void sub_0000000140C7C530(void* pArg1, void* pArg2)
     }
     if (nLocal2)
     {
-        sub_0000000140C7C240((D2ClientStrc*)pArg1, 40);
+        sub_0000000140C7C240((SCLIENT*)pArg1, 40);
     }
     if (nLocal4 == 10)
     {
-        sub_0000000140C7C240((D2ClientStrc*)pArg1, 34);
+        sub_0000000140C7C240((SCLIENT*)pArg1, 34);
     }
 }
 
 // 0x0000000140C7C650
-void ClientSend_SCMD_ECHOCLOOP(D2ClientStrc* pArg1)
+void ClientSend_SCMD_ECHOCLOOP(SCLIENT* pArg1)
 {
     if (ClientGetPrevCLoopValue(pArg1) != ClientGetCLoopValue((Object_140C868E0*)pArg1))
     {
@@ -4046,7 +4046,7 @@ int D2GAME_SendP0x9C_ItemAction_OnGround(void* hClient, void* pArg2, void* pArg3
 void sub_0000000140C7C930(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     D2GAME_SendPacket0x9D(pArg1, pArg2, pArg3, 4, nArg4, 0);
-    sub_0000000140C7C370((D2ClientStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pArg3, 1);
+    sub_0000000140C7C370((SCLIENT*)pArg1, (UNIT*)pArg2, (UNIT*)pArg3, 1);
 }
 
 // 0x0000000140C7C9A0
@@ -4059,7 +4059,7 @@ void sub_0000000140C7C9A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 }
 
 // 0x0000000140C7CA20
-void sub_0000000140C7CA20(D2ClientStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
+void sub_0000000140C7CA20(SCLIENT* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
 {
     D2GAME_SendPacket0x9D(pArg1, pArg2, pArg3, 6, nArg4, 0);
     sub_0000000140C7C370(pArg1, pArg2, pArg3, 1);
@@ -4114,31 +4114,31 @@ void sub_0000000140C7CCC0(void* pClient, void* pItem, void* pArg, int nValue)
 }
 
 // 0x0000000140C7CD10
-void sub_0000000140C7CD10(D2ClientStrc* pArg1, int nArg2, unsigned short nArg3)
+void sub_0000000140C7CD10(SCLIENT* pArg1, int nArg2, unsigned short nArg3)
 {
     Object_140C7CD10 tLocal1;
     memset(&tLocal1, 0, 7);
     tLocal1.n00 = 152;
     tLocal1.n01 = nArg2;
     tLocal1.n05 = nArg3;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
 }
 
 // 0x0000000140C7CD70
-void sub_0000000140C7CD70(D2ClientStrc* pArg1, unsigned short nArg2, int nArg3)
+void sub_0000000140C7CD70(SCLIENT* pArg1, unsigned short nArg2, int nArg3)
 {
     Object_140C7CD70 tLocal1;
     tLocal1.n00 = 155;
     tLocal1.n01 = nArg2;
     tLocal1.n03 = nArg3;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 7);
 }
 
 // 0x0000000140C7CDC0
-void sub_0000000140C7CDC0(D2ClientStrc* pArg1)
+void sub_0000000140C7CDC0(SCLIENT* pArg1)
 {
     unsigned char nLocal1 = 151;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&nLocal1), 1);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&nLocal1), 1);
 }
 
 // 0x0000000140C7CDF0
@@ -4194,17 +4194,17 @@ void sub_0000000140C7CFC0(void* pArg1, void* pArg2, unsigned char nArg3, int nSt
 #line 2323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT_TEXT(len < (void*)32, "len < 32");
     tLocal1.n01 = *(unsigned char*)((char*)&len + 0);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (long long)len);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (long long)len);
 }
 
 // 0x0000000140C7D1B0
-void sub_0000000140C7D1B0(D2ClientStrc* pArg1, unsigned short nArg2)
+void sub_0000000140C7D1B0(SCLIENT* pArg1, unsigned short nArg2)
 {
     Object_140C7D1B0 tLocal1;
     memset(&tLocal1, 0, 3);
     tLocal1.n00 = 63;
     tLocal1.n01 = nArg2;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 3);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(pArg1, (void const*)(&tLocal1), 3);
 }
 
 // 0x0000000140C7D200
@@ -4216,7 +4216,7 @@ void sub_0000000140C7D200(void* pArg1, void* pArg2, int nArg3, int nArg4)
     tLocal1.n01 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x930);
     tLocal1.n05 = nArg3;
     tLocal1.n09 = nArg4;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 13);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 13);
 }
 
 // 0x0000000140C7D2A0
@@ -4237,7 +4237,7 @@ void sub_0000000140C7D2F0(void* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140C7D360
-void sub_0000000140C7D360(D2ClientStrc* pClient, UNIT* pUnused, UNIT* pArg)
+void sub_0000000140C7D360(SCLIENT* pClient, UNIT* pUnused, UNIT* pArg)
 {
     ((void(*)(void*, void*, unsigned char, void*, int))D2GAME_SendPacket0x9C)(pClient, pArg, 0x11, nullptr, 0);
 }
@@ -4262,7 +4262,7 @@ void sub_0000000140C7D440(void* pArg1, void* pArg2)
     tLocal1.n00 = 71;
     tLocal1.n01 = (unsigned char)UnitGetType((UNIT*)pArg2);
     tLocal1.n03 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x98D);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 11);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 11);
 }
 
 // 0x0000000140C7D4D0
@@ -4274,14 +4274,14 @@ void sub_0000000140C7D4D0(void* pArg1, void* pArg2, int nArg3)
     tLocal1.n02 = *(unsigned char*)&nArg3;
     tLocal1.n01 = (unsigned char)UnitGetType((UNIT*)pArg2);
     tLocal1.n03 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp", 0x99E);
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 11);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 11);
 }
 
 // 0x0000000140C7D570
 void sub_0000000140C7D570(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 {
     D2GAME_SendPacket0x9D(pArg1, pArg2, pArg3, 20, nArg4, 0);
-    sub_0000000140C7C370((D2ClientStrc*)pArg1, (UNIT*)pArg2, (UNIT*)pArg3, 1);
+    sub_0000000140C7C370((SCLIENT*)pArg1, (UNIT*)pArg2, (UNIT*)pArg3, 1);
 }
 
 // 0x0000000140C7D5E0
@@ -4334,9 +4334,9 @@ int ClientSend_D2SRVSYS_ERROR(int nArg1, int nArg2)
 }
 
 // 0x0000000140C7D800
-void sub_0000000140C7D800(D2ClientStrc* pArg1)
+void sub_0000000140C7D800(SCLIENT* pArg1)
 {
-    D2ClientStrc* ptClient = pArg1;
+    SCLIENT* ptClient = pArg1;
 #line 3582 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
     BC_ASSERT(ptClient);
     int nLocal1 = (*(int*)&ptClient->n4D8);
@@ -4365,7 +4365,7 @@ void sub_0000000140C7D950(void* pArg1, int nArg2, unsigned short nArg3)
     tLocal1.n00 = 101;
     tLocal1.n01 = nArg2;
     tLocal1.n05 = nArg3;
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)((D2ClientStrc*)pArg1, &tLocal1, 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)((SCLIENT*)pArg1, &tLocal1, 7);
 }
 
 // 0x0000000140C7D9A0
@@ -4378,7 +4378,7 @@ static int sub_0000000140C7D9A0(int nArg1, long long nArg2, int nArg3)
 }
 
 // 0x0000000140C7DA10
-static void sub_0000000140C7DA10(D2ClientStrc* pArg1, long long nArg2, long long nArg3)
+static void sub_0000000140C7DA10(SCLIENT* pArg1, long long nArg2, long long nArg3)
 {
     Object_140B99F20_1* pLocal1 = (Object_140B99F20_1*)sub_0000000140FC3E80();
     Object_140C7D720_2 tLocal4;
@@ -4386,7 +4386,7 @@ static void sub_0000000140C7DA10(D2ClientStrc* pArg1, long long nArg2, long long
 }
 
 // 0x0000000140C7DA80
-static void D2GAME_PACKETS_SendPacket(D2ClientStrc* pArg1, long long nArg2, long long nArg3)
+static void D2GAME_PACKETS_SendPacket(SCLIENT* pArg1, long long nArg2, long long nArg3)
 {
     void* ptClient = pArg1;
 #line 167 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
@@ -4395,8 +4395,8 @@ static void D2GAME_PACKETS_SendPacket(D2ClientStrc* pArg1, long long nArg2, long
     {
         return;
     }
-    ClientSend_SCMD_ECHOCLOOP((D2ClientStrc*)ptClient);
-    sub_0000000140C7DA10((D2ClientStrc*)ptClient, nArg2, nArg3);
+    ClientSend_SCMD_ECHOCLOOP((SCLIENT*)ptClient);
+    sub_0000000140C7DA10((SCLIENT*)ptClient, nArg2, nArg3);
 }
 
 // 0x0000000140C7DB00
@@ -4500,7 +4500,7 @@ static int sub_0000000140C7DDF0(void* hPlayer, UNIT* hUnit, int nArg3, int nArg4
 }
 
 // 0x0000000140C7DEC0
-static int sub_0000000140C7DEC0(D2ClientStrc* pArg1, UNIT* pArg2, int nArg3)
+static int sub_0000000140C7DEC0(SCLIENT* pArg1, UNIT* pArg2, int nArg3)
 {
     if (ITEMS_CheckIfSocketable(pArg2) && !ITEMS_CheckIfFlagIsSet(nArg3, 32))
     {
@@ -4521,7 +4521,7 @@ static int sub_0000000140C7DEC0(D2ClientStrc* pArg1, UNIT* pArg2, int nArg3)
 }
 
 // 0x0000000140C7DFA0
-void D2GAME_SendPacket0x9C(D2ClientStrc* hClient, UNIT* hItem, unsigned char nAction, int nFlags, int nArg5)
+void D2GAME_SendPacket0x9C(SCLIENT* hClient, UNIT* hItem, unsigned char nAction, int nFlags, int nArg5)
 {
     UNIT* hUnit = ClientGetControlUnit(hClient, 0);
 #line 2030 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
@@ -4542,7 +4542,7 @@ void D2GAME_SendPacket0x9C(D2ClientStrc* hClient, UNIT* hItem, unsigned char nAc
     msg.nSize = len;
     ItemSetFlags(hItem, -1, 0);
     ItemSetFlags(hItem, nItemFlags, 1);
-    ((void(*)(D2ClientStrc*, const void*, unsigned long long))D2GAME_PACKETS_SendPacket)(hClient, &msg, msg.nSize);
+    ((void(*)(SCLIENT*, const void*, unsigned long long))D2GAME_PACKETS_SendPacket)(hClient, &msg, msg.nSize);
     sub_0000000140C7DEC0(hClient, hItem, nFlags);
 }
 
@@ -4576,12 +4576,12 @@ static void D2GAME_SendPacket0x9D(void* pArg1, void* pArg2, void* pArg3, unsigne
     ItemSetFlags((UNIT*)pArg3, -1, 0);
     ItemSetFlags((UNIT*)pArg3, nLocal2, 1);
     tLocal1.n02 = *(unsigned char*)((char*)&nLocal5 + 0);
-    D2GAME_PACKETS_SendPacket((D2ClientStrc*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)tLocal1.n02);
-    sub_0000000140C7DEC0((D2ClientStrc*)pArg1, (UNIT*)pArg3, nArg5);
+    D2GAME_PACKETS_SendPacket((SCLIENT*)pArg1, (long long)(&tLocal1), (unsigned long long)(unsigned int)tLocal1.n02);
+    sub_0000000140C7DEC0((SCLIENT*)pArg1, (UNIT*)pArg3, nArg5);
 }
 
 // 0x0000000140C7E430
-static unsigned char sub_0000000140C7E430(D2ClientStrc* pArg1, UNIT* pArg2)
+static unsigned char sub_0000000140C7E430(SCLIENT* pArg1, UNIT* pArg2)
 {
     if (!pArg2)
         return 1;
@@ -4605,19 +4605,19 @@ static unsigned char sub_0000000140C7E430(D2ClientStrc* pArg1, UNIT* pArg2)
 // 0x0000000140C7E530
 static void sub_0000000140C7E530(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pUnit), pPacket, 11);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pUnit), pPacket, 11);
 }
 
 // 0x0000000140C7E570
 static void sub_0000000140C7E570(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pUnit), pPacket, 7);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pUnit), pPacket, 7);
 }
 
 // 0x0000000140C7E5B0
 static void sub_0000000140C7E5B0(D2GameStrc* pGame, UNIT* pUnit, const void* pPacket)
 {
-    ((void(*)(D2ClientStrc*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pUnit), pPacket, 10);
+    ((void(*)(SCLIENT*, const void*, int))D2GAME_PACKETS_SendPacket)(UnitGetClient(pUnit), pPacket, 10);
 }
 
 // 0x0000000140C7E5F0

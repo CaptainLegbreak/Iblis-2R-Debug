@@ -1068,7 +1068,7 @@ void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             if (!sub_0000000140C08760((D2GameStrc*)(pArgs->ptGame), pArgs->hPlayer, ' eci') && !pState->nPotions && QUESTS_CreateItem((D2GameStrc*)(pArgs->ptGame), (UNIT*)(pArgs->hPlayer), ' eci', 0, 2, 1))
             {
                 ++pState->nPotions;
-                D2ClientStrc* hClient = UnitGetClient(pArgs->hPlayer);
+                SCLIENT* hClient = UnitGetClient(pArgs->hPlayer);
                 D2QuestStatePacketStrc tPacket = {};
                 tPacket.nHeader = 93;
                 tPacket.nQuest = 33;
@@ -1089,7 +1089,7 @@ void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                         sub_00000001409A52B0(hQuestRecord, 37, 8);
                     return;
                 }
-                D2ClientStrc* hClient = UnitGetClient(pArgs->hPlayer);
+                SCLIENT* hClient = UnitGetClient(pArgs->hPlayer);
                 D2QuestStatePacketStrc tPacket = {};
                 tPacket.nHeader = 93;
                 tPacket.nQuest = 33;

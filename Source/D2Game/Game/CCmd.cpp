@@ -32,7 +32,7 @@ struct Object_140DA5BB0_10;
 struct Object_140906EB0;
 struct Object_140DA5BB0_12;
 struct Object_1404819E0;
-struct D2ClientStrc;
+struct SCLIENT;
 struct Object_140DA5BB0_16;
 struct Object_140DA5BB0_6;
 struct Object_140DA5BB0_7;
@@ -357,7 +357,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         return;
     case 108:
     {
-        D2ClientStrc* pLocal3 = (D2ClientStrc*)ClientOpenFromId(nLocal1);
+        SCLIENT* pLocal3 = (SCLIENT*)ClientOpenFromId(nLocal1);
         if (pLocal3 && ClientGetState(pLocal3) == 1 && !(pLocal3->dwFlags & 8))
         {
             ClientSetSaveData(nLocal1, (long long)((char*)pArg1 + 3), (unsigned long long)(unsigned int)((unsigned char*)pArg1)[1], *(E8*)&((unsigned char*)pArg1)[2] != E8() ? true : false);
@@ -407,7 +407,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
         BC_ASSERT_TEXT((long long)nArg2 == 13, "sizeof(D2NETCLTHEARTBEAT) == nLen");
-        D2ClientStrc* pLocal8 = (D2ClientStrc*)ClientOpenFromId(nLocal1);
+        SCLIENT* pLocal8 = (SCLIENT*)ClientOpenFromId(nLocal1);
         if (pLocal8)
         {
             sub_0000000140C77BE0(pLocal8);
@@ -548,7 +548,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
     {
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
         BC_ASSERT_TEXT((long long)nArg2 == 5, "nLen == sizeof(D2NETCLTSYSCLOOP)");
-        D2ClientStrc* pLocal22 = (D2ClientStrc*)ClientOpenFromId(nLocal1);
+        SCLIENT* pLocal22 = (SCLIENT*)ClientOpenFromId(nLocal1);
         if (pLocal22)
         {
             memcpy(&pLocal22->n690, (char*)pArg1 + 1, 4);
@@ -563,16 +563,16 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             break;
         }
 #line 390 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
-        BC_ASSERT_TEXT((!ClientGetControlUnit((D2ClientStrc*)pLocal23, 0) || ClientGetState(pLocal23) > 2), "!ClientGetControlUnit(pClient) || ClientGetState(pClient) > CS_RECV_ACTDATA");
-        void* pGame = ClientGetGame((D2ClientStrc*)pLocal23);
+        BC_ASSERT_TEXT((!ClientGetControlUnit((SCLIENT*)pLocal23, 0) || ClientGetState(pLocal23) > 2), "!ClientGetControlUnit(pClient) || ClientGetState(pClient) > CS_RECV_ACTDATA");
+        void* pGame = ClientGetGame((SCLIENT*)pLocal23);
 #line 395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
         BC_ASSERT(pGame);
-        if (ClientGetControlUnit((D2ClientStrc*)pLocal23, 0) && ClientGetState(pLocal23) >= 4)
+        if (ClientGetControlUnit((SCLIENT*)pLocal23, 0) && ClientGetState(pLocal23) >= 4)
         {
             void* pLocal25 = 0;
             void* pLocal26 = 0;
-            ClientGetCharacterId((D2ClientStrc*)pLocal23, &pLocal25);
-            ClientGetAccountId((D2ClientStrc*)pLocal23, &pLocal26);
+            ClientGetCharacterId((SCLIENT*)pLocal23, &pLocal25);
+            ClientGetAccountId((SCLIENT*)pLocal23, &pLocal26);
             Object_140DA5BB0_16 tLocal27 = {};
             tLocal27.n00 = 90;
             tLocal27.n01 = 3;
@@ -602,7 +602,7 @@ void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const
         SrvPrint(9, "[ProcessClientMessage] Client %u is not in any game", nClientId);
         return;
     }
-    D2ClientStrc* ptClient = GameGetClientByID(ptGame, nClientId);
+    SCLIENT* ptClient = GameGetClientByID(ptGame, nClientId);
 #line 555 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp"
     BC_ASSERT(ptClient);
     if (!bKeepTime)
@@ -653,7 +653,7 @@ void sub_0000000140DA6B90()
         {
             void* pLocal9 = GameGetClientByID((D2GameStrc*)pLocal8, nLocal7);
             if (pLocal9)
-                ClientSend_SCMD_ECHOCLOOP((D2ClientStrc*)pLocal9);
+                ClientSend_SCMD_ECHOCLOOP((SCLIENT*)pLocal9);
         }
     }
     sub_0000000140366F40(&tLocal1);
@@ -811,7 +811,7 @@ void sub_0000000140DA95C0(void** pArg1, int nArg2)
         sub_0000000140DAA4F0(pLocal2, &nArg2);
         return;
     }
-    D2ClientStrc* pLocal3 = (D2ClientStrc*)GameGetClientByID(pLocal1, nArg2);
+    SCLIENT* pLocal3 = (SCLIENT*)GameGetClientByID(pLocal1, nArg2);
     if (!pLocal3)
     {
         void* pLocal4 = *pArg1;

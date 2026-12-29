@@ -28,7 +28,7 @@ struct D2UnknownStrc;
 struct Game;
 struct MissileParams;
 struct Object_14063B800_1;
-struct Object_140915950;
+struct TStats;
 struct Object_1409F7650_1;
 struct Object_140A3EC90;
 struct Object_140AF4810;
@@ -222,7 +222,7 @@ void MISSILES_RemoveAll(D2GameStrc* pArg1);   // 0x0000000140DDB860
 UNIT* MISSILES_CreateMissileFromParams(D2GameStrc* ptGame, MissileParams* ptCreate);   // 0x0000000140DDB8E0
 UNIT* sub_0000000140DDC790(void* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140DDC790
 bool sub_0000000140DDC830(void* pArg1, void* pArg2);   // 0x0000000140DDC830
-void MISSILES_SyncToClient(D2ClientStrc* ptClient, D2GameStrc* ptGame, UNIT* hMissile, int bDelta);   // 0x0000000140DDC8E0
+void MISSILES_SyncToClient(SCLIENT* ptClient, D2GameStrc* ptGame, UNIT* hMissile, int bDelta);   // 0x0000000140DDC8E0
 void sub_0000000140DDCD50(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140DDCD50
 void sub_0000000140DDCE20(void* pArg1, void* pArg2);   // 0x0000000140DDCE20
 
@@ -245,7 +245,7 @@ int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void DUNGEON_ToggleHasPortalFlag(ROOM*, int);   // 0x000000014090DBA0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void* sub_0000000140912480(UNIT*, int, unsigned short);   // 0x0000000140912480
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
@@ -253,11 +253,11 @@ void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912
 int STATLIST_GetUnitBaseStat(UNIT*, int, unsigned short);   // 0x0000000140912920
 int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
-void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
+void sub_0000000140915950(TStats*, void*);   // 0x0000000140915950
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 int sub_0000000140916490(void*);   // 0x0000000140916490
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
@@ -429,7 +429,7 @@ void SKILLS_FreeUnitSearch(void*, void*);   // 0x0000000140BEEEB0
 int D2GAME_CreatePortalObject(void*, void*, void*, int, int, int, void*, int, int, int);   // 0x0000000140BF0390
 void* SKILLS_ApplyStateEffect(void*);   // 0x0000000140BF07A0
 void* D2GAME_CreateMissile(D2GameStrc*, UNIT*, int, int, int, int, int, int);   // 0x0000000140BF10E0
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, TStats*);   // 0x0000000140BF1460
 void SKILLS_CreateMissilePattern(D2GameStrc*, int, void*);   // 0x0000000140BF23B0
 UNIT* D2GAME_SummonPet(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
@@ -491,11 +491,11 @@ unsigned char& sub_0000000140C52BB0(unsigned char&, unsigned char);   // 0x00000
 void* sub_0000000140C543D0(void*);   // 0x0000000140C543D0
 bool sub_0000000140C543E0(void*);   // 0x0000000140C543E0
 void sub_0000000140C54420(void*, void*, void*);   // 0x0000000140C54420
-void sub_0000000140C79E60(D2ClientStrc*, D2MissilePacketStrc*);   // 0x0000000140C79E60
+void sub_0000000140C79E60(SCLIENT*, D2MissilePacketStrc*);   // 0x0000000140C79E60
 void sub_0000000140C79F40(void*, UNIT*, UNIT*);   // 0x0000000140C79F40
 void ClientSend_SCMD_REMOVEMISSILE(void*, void*);   // 0x0000000140C7A010
 void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
-D2ClientStrc* CLIENTS_GetNext(D2ClientStrc*);   // 0x0000000140C83BD0
+SCLIENT* CLIENTS_GetNext(SCLIENT*);   // 0x0000000140C83BD0
 void* ClientGetRoom(void*);   // 0x0000000140C86E00
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
 void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -503,7 +503,7 @@ void sub_0000000140C94D70(void*, void*);   // 0x0000000140C94D70
 void sub_0000000140C94DF0(void*, void*);   // 0x0000000140C94DF0
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 void GameFreeUnit(void*, void*);   // 0x0000000140C98F80
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50

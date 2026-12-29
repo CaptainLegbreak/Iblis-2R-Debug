@@ -37,7 +37,7 @@ struct MissileParams;
 struct D2CoordStrc;
 struct Object_14090BF60_2;
 struct Object_140914E60;
-struct Object_140915950;
+struct TStats;
 struct Object_1409F7650_1;
 struct Object_140A6CA10;
 struct Object_140A74310;
@@ -758,8 +758,8 @@ int D2GAME_SHRINES_CombatBoost(unsigned char nArg1, Object_140E89F70_2* pArg2, O
 int D2GAME_SHRINES_Stamina(unsigned char nArg1, Object_140E8A0A0_2* pArg2, Object_140E89DE0* pArg3);
 static void sub_0000000140E8A230(unsigned char nArg1, UNIT* pArg2, int* pArg3, int nArg4, void* hSkill, void* pArg6);
 static int sub_0000000140E8A3F0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5);
-static void OBJMODE_RemoveStaminaShrine(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList);
-static void sub_0000000140E8A7A0(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList);
+static void OBJMODE_RemoveStaminaShrine(unsigned char nDataSet, UNIT* pUnit, int nState, TStats* pStatList);
+static void sub_0000000140E8A7A0(unsigned char nDataSet, UNIT* pUnit, int nState, TStats* pStatList);
 static void* sub_0000000140E8A7F0(D2ObjectParamStrc* pArg1);
 int OBJMODE_ExplodeBarrel(D2ObjectParamStrc* pArg1);
 static bool sub_0000000140E8AA10(void* pArg1, void* pArg2, void* pArg3, void* pArg4);
@@ -933,7 +933,7 @@ void sub_0000000140E81790(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     unsigned char nLocal7;
     if (pLocal2 && (void*)pLocal2 == (void*)(pLocal3 = *(void**)(pLocal4 = &pArg1->tActs, sub_0000000140BA3D00(pLocal4, (void*)(unsigned long long)((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nArg3))), (nLocal7 = pArg1->gameVersion, sub_000000014090C0D0(nLocal7, pLocal3, nArg3, nLocal1, &nLocal5, &nLocal6))))
     {
-        D2ClientStrc* pLocal8 = UnitGetClient(pArg2);
+        SCLIENT* pLocal8 = UnitGetClient(pArg2);
         int nLocal9 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xC4D);
         Object_1409F7650_1 tLocal10;
         UNITS_GetCoords(pArg2, (D2CoordStrc*)(&tLocal10));
@@ -2069,13 +2069,13 @@ int sub_0000000140E85C60(Object_140E85C60_1* pObjectParam)
         GameFreeUnit((D2GameStrc*)pObjectParam->p00, (D2UnitStrc*)other);
         DUNGEON_ToggleHasPortalFlag(pLocal23, 1);
     }
-    D2StatListStrc* pLocal24 = (D2StatListStrc*)sub_0000000140914660(2, pObjectParam->p00->nFrame + 75, 0, UnitGetIdEx(pObjectParam->hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xBDF));
+    TStats* pLocal24 = (TStats*)sub_0000000140914660(2, pObjectParam->p00->nFrame + 75, 0, UnitGetIdEx(pObjectParam->hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp", 0xBDF));
     if (pLocal24)
     {
         EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->p00), (UNIT*)((Unit*)pObjectParam->hPlayer), 12, pObjectParam->p00->nFrame + 75, 0, 0, 0);
         SKILLS_GetPassiveState(pObjectParam->hPlayer, 102, 1);
         sub_0000000140914A40(pLocal24, 102);
-        sub_0000000140915950((Object_140915950*)pLocal24, (void*)SKILLS_RemoveStateAndRefreshPassives);
+        sub_0000000140915950(pLocal24, (void*)SKILLS_RemoveStateAndRefreshPassives);
         sub_0000000140911120(pObjectParam->hPlayer, pLocal24, 1);
     }
     int nLocal25 = 1;
@@ -2371,7 +2371,7 @@ static void sub_0000000140E87DE0(UNIT* pArg1, UNIT* pArg2, ROOM* pArg3)
     Object_140A37C60 tLocal2;
     DUNGEON_GetRoomCoordinates(pArg3, (D2RoomCoordsStrc*)(&tLocal2));
     int nLocal3 = RoomGetLevelID(pArg3);
-    D2ClientStrc* pLocal4 = UnitGetClient(pArg1);
+    SCLIENT* pLocal4 = UnitGetClient(pArg1);
     sub_0000000140C78EA0(pLocal4, nLocal3, (*(short*)&tLocal2.n10), (*(short*)&tLocal2.n14));
     sub_00000001409F5BD0(pArg1, 1);
 }
@@ -3133,7 +3133,7 @@ static int sub_0000000140E8A3F0(unsigned char nArg1, void* pArg2, int nArg3, int
 }
 
 // 0x0000000140E8A720
-static void OBJMODE_RemoveStaminaShrine(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList)
+static void OBJMODE_RemoveStaminaShrine(unsigned char nDataSet, UNIT* pUnit, int nState, TStats* pStatList)
 {
     SKILLS_RemoveStateAndRefreshPassives(nDataSet, pUnit, nState, pStatList);
     const int nMaxStamina = STATLIST_GetMaxStaminaFromUnit(pUnit);
@@ -3141,7 +3141,7 @@ static void OBJMODE_RemoveStaminaShrine(unsigned char nDataSet, UNIT* pUnit, int
 }
 
 // 0x0000000140E8A7A0
-static void sub_0000000140E8A7A0(unsigned char nDataSet, UNIT* pUnit, int nState, D2StatListStrc* pStatList)
+static void sub_0000000140E8A7A0(unsigned char nDataSet, UNIT* pUnit, int nState, TStats* pStatList)
 {
     SKILLS_RemoveStateAndRefreshPassives(nDataSet, pUnit, nState, pStatList);
     sub_0000000140E8A780(pUnit);

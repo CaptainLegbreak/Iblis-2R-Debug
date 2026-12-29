@@ -4228,7 +4228,7 @@ void AITHINK_Fn_HellBovine(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
             {
                 int nExpires = ptGame->nFrame + 1728000;
 #line 3025 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink2.cpp"
-                D2StatListStrc* ptStatList = sub_0000000140914660(2, nExpires, UnitGetType(hTarget), UnitGetIdEx(hTarget, __FILE__, __LINE__));
+                TStats* ptStatList = sub_0000000140914660(2, nExpires, UnitGetType(hTarget), UnitGetIdEx(hTarget, __FILE__, __LINE__));
                 if (ptStatList)
                 {
                     StatListSetStat(ptGame->gameVersion, ptStatList, 80, (nDifficulty + 1) * 50, 0);

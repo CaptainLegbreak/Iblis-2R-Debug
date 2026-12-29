@@ -16,7 +16,7 @@ struct D2Act4Quest2StateStrc;
 struct D2QuestObjectArgStrc;
 struct D2SealClosedStrc;
 struct D2UnitStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 struct Object_140F26F30;
 struct Object_140F26F30_1;
 struct Object_140F29A10;
@@ -580,7 +580,7 @@ static int ACT4Q2_UnitIterate_AttachCompletionSound(void* pArg1, UNIT* pArg2, vo
     void* pLocal1 = sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2);
     if (sub_00000001409A5180(pLocal1, 26, 13))
     {
-        D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+        SCLIENT* pLocal2 = UnitGetClient(pArg2);
         Object_140F29FD0 tLocal3 = {};
         tLocal3.n00 = 93;
         tLocal3.n01 = 23;
@@ -714,8 +714,8 @@ static void ACT4Q2_SetQuestCompleted(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3
         sub_00000001409A5220(pArg3, 26, 6);
         sub_00000001409A5220(pArg3, 26, 7);
         int nLocal1 = pArg1->bDifficultyLevel;
-        D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
-        CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(pLocal2), 4, nLocal1);
+        SCLIENT* pLocal2 = UnitGetClient(pArg2);
+        CLIENTS_UpdateCharacterProgression((SCLIENT*)(pLocal2), 4, nLocal1);
     }
     D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(pArg1, 23);
     if (pLocal3)

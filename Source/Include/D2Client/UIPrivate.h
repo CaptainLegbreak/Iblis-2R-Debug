@@ -234,7 +234,7 @@ struct Object_1408ED4A0;
 struct Object_1408F7190_1;
 struct Object_14090B890;
 struct Object_14090C6D0;
-struct Object_140915840;
+struct TStats;
 struct Object_1409D76F0;
 struct Object_1409F7770;
 struct Object_1409F7770_1;
@@ -2364,7 +2364,7 @@ void* sub_000000014090E3B0(Object_1404AEA20*);   // 0x000000014090E3B0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911060_FreeStats(UNIT*);   // 0x0000000140911060
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
@@ -2375,14 +2375,14 @@ void* sub_0000000140912DF0(UNIT*, int, int);   // 0x0000000140912DF0
 void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_0000000140913120(UNIT*, void*);   // 0x0000000140913120
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
-void sub_0000000140915840(unsigned char, void*, Object_140915840*);   // 0x0000000140915840
+void sub_00000001409147C0(unsigned char, TStats*);   // 0x00000001409147C0
+void sub_0000000140915840(unsigned char, void*, TStats*);   // 0x0000000140915840
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int StatsGetCurrentMaxDurability(UNIT*);   // 0x0000000140916170
 int sub_00000001409161B0(void*, int);   // 0x00000001409161B0
 int sub_0000000140916200(void*, int);   // 0x0000000140916200
 int sub_00000001409162B0(UNIT*);   // 0x00000001409162B0
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
 int sub_0000000140916460(void*, void*, int);   // 0x0000000140916460
 int sub_0000000140916730(void*, int, void*, int);   // 0x0000000140916730

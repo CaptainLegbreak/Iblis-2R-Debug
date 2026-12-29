@@ -10,7 +10,7 @@
 
 struct D2StatListExStrc;
 struct Game;
-struct Object_140915950;
+struct TStats;
 struct Object_140E94630;
 struct Object_140E94630_1;
 struct Object_140E94870_1;
@@ -98,7 +98,7 @@ extern char g_000000014A890E30[];   // 0x000000014A890E30
 extern char g_0000000145D73C0D[];   // 0x0000000145D73C0D
 
 
-static void sub_0000000140E94D70(unsigned char nArg1, UNIT* hUnit, int nArg3, D2StatListStrc* pArg4);
+static void sub_0000000140E94D70(unsigned char nArg1, UNIT* hUnit, int nArg3, TStats* pArg4);
 static bool sub_0000000140E95240(Object_140E95240_2* pArg1, Object_140E95240* pArg2);
 static bool sub_0000000140E95820(Object_140E95240* pArg1, void* pArg2, void* pArg3);
 static void* sub_0000000140E95DA0(Object_140E95DA0* pArg1, void* pArg2);
@@ -159,7 +159,7 @@ int UnitApplyLimitedTimeEventBonuses(UNIT* pArg1, void* pArg2)
 }
 
 // 0x0000000140E94870
-void GameApplyClientBonuses(D2GameStrc* game, D2ClientStrc* hClient, UNIT* hPlayer)
+void GameApplyClientBonuses(D2GameStrc* game, SCLIENT* hClient, UNIT* hPlayer)
 {
 #line 123 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
     BC_ASSERT(game);
@@ -228,7 +228,7 @@ void GameApplyClientBonuses(D2GameStrc* game, D2ClientStrc* hClient, UNIT* hPlay
 }
 
 // 0x0000000140E94D70
-static void sub_0000000140E94D70(unsigned char nArg1, UNIT* hUnit, int nArg3, D2StatListStrc* pArg4)
+static void sub_0000000140E94D70(unsigned char nArg1, UNIT* hUnit, int nArg3, TStats* pArg4)
 {
 #line 94 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrBonuses.cpp"
     BC_ASSERT(UnitGetType(hUnit) == UNIT_PLAYER);
@@ -365,7 +365,7 @@ static void* sub_0000000140E95DA0(Object_140E95DA0* pArg1, void* pArg2)
             void* pLocal9 = pArg1->p00;
             ((Object_140E95DA0_5*)sub_0000000140E95BC0((Object_140E95BC0*)pLocal9, &pArg2))->p00 = pLocal8;
             sub_0000000140911120((UNIT*)pArg1->p10->p00, (D2StatListExStrc*)pLocal8, 1);
-            sub_0000000140915950((Object_140915950*)pLocal8, (void*)sub_0000000140E94D70);
+            sub_0000000140915950((TStats*)pLocal8, (void*)sub_0000000140E94D70);
             EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->p08->p00), (UNIT*)((Unit*)pArg1->p10->p00), 12, nLocal5, 0, 0, 0);
         }
     }

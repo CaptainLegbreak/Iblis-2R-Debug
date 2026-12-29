@@ -368,7 +368,7 @@ int sub_0000000140E0A070(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     if (!pArg2 && Byte((*(unsigned char*)&pArg1->nGameType)) == Byte(3))
     {
-        D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0(pArg1);
+        SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C83BB0(pArg1);
         if (pLocal1)
             pArg2 = ClientGetControlUnit(pLocal1, 0);
     }

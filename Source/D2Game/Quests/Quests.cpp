@@ -1037,7 +1037,7 @@ void sub_0000000140D9BD00(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         void* pLocal1 = sub_0000000140C83BB0(pArg1);
         if (pLocal1)
         {
-            pArg3 = ClientGetControlUnit((D2ClientStrc*)pLocal1, 0);
+            pArg3 = ClientGetControlUnit((SCLIENT*)pLocal1, 0);
         }
     }
     Object_140D9BA50 tLocal2;
@@ -1190,7 +1190,7 @@ void sub_0000000140D9C2E0(void* pArg1, UNIT* pArg2, int nArg3, void* pArg4)
         sub_00000001409A5220(pLocal1, 23, 13);
         sub_0000000140DA2BA0(pArg1, pArg2, 2);
         ((void(*)(void*, void*))QUESTS_UpdatePlayerFlags)(pArg1, pArg2);
-        D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+        SCLIENT* pLocal2 = UnitGetClient(pArg2);
         D2GAME_PACKETS_SendPacket0x61(pLocal2, 4);
     }
 }
@@ -1312,7 +1312,7 @@ void QUESTS_RunTimers(D2GameStrc* ptGame)
 void sub_0000000140D9CA50(Object_140D9CD70_2* pArg1, UNIT* pArg2)
 {
     QUESTS_UpdatePlayerFlags((D2GameStrc*)((D2GameStrc*)pArg1), pArg2);
-    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+    SCLIENT* pLocal1 = UnitGetClient(pArg2);
     Object_140D9CA50 tLocal2;
     Object_140D9CD70_in9CA50 tLocal3;
     tLocal2 = *(Object_140D9CA50*)sub_0000000140D9CD70((Object_140D9CD70*)(&tLocal3), (Object_140D9CD70_2*)((D2GameStrc*)pArg1), pArg2);
@@ -1364,7 +1364,7 @@ void sub_0000000140D9CCB0(D2GameStrc* pArg1, void* pArg2)
     Object_140D9CCB0_2 tLocal2;
     tLocal2.n00 = 41;
     sub_00000001409A55B0((void**)pQuestHead->p10, &tLocal2.n01, 96, 0);
-    sub_0000000140C78DF0((D2ClientStrc*)pArg2, &tLocal2);
+    sub_0000000140C78DF0((SCLIENT*)pArg2, &tLocal2);
 }
 
 // 0x0000000140D9CD70
@@ -1407,7 +1407,7 @@ void sub_0000000140D9CF70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
             sub_00000001409A5220(pLocal1, 7, 0);
             sub_00000001409A5220(pLocal1, 7, 13);
             ((void(*)(void*, void*))QUESTS_UpdatePlayerFlags)(pArg1, pArg2);
-            D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+            SCLIENT* pLocal2 = UnitGetClient(pArg2);
             D2GAME_PACKETS_SendPacket0x61(pLocal2, 2);
             sub_0000000140DA2BA0(pArg1, pArg2, 0);
         }
@@ -1446,7 +1446,7 @@ void sub_0000000140D9CF70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
             sub_00000001409A5220(pLocal1, 15, 13);
             sub_0000000140DA2BA0(pArg1, pArg2, 1);
             ((void(*)(void*, void*))QUESTS_UpdatePlayerFlags)(pArg1, pArg2);
-            D2ClientStrc* pLocal5 = UnitGetClient(pArg2);
+            SCLIENT* pLocal5 = UnitGetClient(pArg2);
             D2GAME_PACKETS_SendPacket0x61(pLocal5, 3);
         }
         return;
@@ -1457,7 +1457,7 @@ void sub_0000000140D9CF70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
         sub_00000001409A5220(pLocal1, 28, 13);
         sub_0000000140DA2BA0(pArg1, pArg2, 1);
         ((void(*)(void*, void*))QUESTS_UpdatePlayerFlags)(pArg1, pArg2);
-        D2ClientStrc* pLocal6 = UnitGetClient(pArg2);
+        SCLIENT* pLocal6 = UnitGetClient(pArg2);
         Object_140D9CF70_1 tLocal7 = {};
         tLocal7.n00 = 93;
         tLocal7.n01 = 23;
@@ -1867,7 +1867,7 @@ void QUESTS_PlayerJoinedGame(D2GameStrc* ptGame, UNIT* hPlayer, int bNoPick)
             tIntro.abNotIntro[Index] = 0;
         }
     }
-    D2ClientStrc* hClient = UnitGetClient(hPlayer);
+    SCLIENT* hClient = UnitGetClient(hPlayer);
     sub_0000000140C78E70(hClient, &tIntro);
     QUESTS_UpdatePlayerFlags(ptGame, hPlayer);
     sub_0000000140D9CCB0(ptGame, hClient);
@@ -2009,8 +2009,8 @@ int QUESTS_ActiveCycler(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNPC)
     D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->pQuestControl);
 #line 2173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(pQuestHead->bPickedSet);
-    D2ClientStrc* hClient = UnitGetClient(hPlayer);
-    unsigned char nAct = ((unsigned char(*)(D2ClientStrc*))ClientGetAct)(hClient);
+    SCLIENT* hClient = UnitGetClient(hPlayer);
+    unsigned char nAct = ((unsigned char(*)(SCLIENT*))ClientGetAct)(hClient);
     D2QuestStrc* pQuest = pQuestHead->pFirst;
     while (pQuest)
     {
@@ -2380,7 +2380,7 @@ void QUESTS_StatusCyclerEx(D2GameStrc* pArg1, UNIT* pArg2, unsigned char nArg3)
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, nArg3);
     if (!pLocal1)
         return;
-    D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+    SCLIENT* pLocal2 = UnitGetClient(pArg2);
     ROOM* pLocal3 = UnitGetRoom(pArg2);
     if (pLocal3)
     {
@@ -2609,7 +2609,7 @@ void QUESTS_RemoveItemFromRoom(void* pArg1, void* pArg2)
 void QUESTS_UpdatePlayerFlags(D2GameStrc* ptGame, UNIT* hUnit)
 {
     void* pQuestFlags = sub_0000000140BC9360(ptGame, hUnit);
-    D2ClientStrc* pClient = UnitGetClient(hUnit);
+    SCLIENT* pClient = UnitGetClient(hUnit);
     D2GAME_SendPacket0x28(pClient, 0x28, 6, 0, pQuestFlags, 0);
 }
 
@@ -3037,28 +3037,28 @@ static bool QUESTS_CompleteUpTo(D2GameStrc* ptGame, UNIT* hPlayer, const char* s
         }
         if (nLast >= 7)
         {
-            CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(UnitGetClient(hPlayer)), 1, ptGame->bDifficultyLevel);
+            CLIENTS_UpdateCharacterProgression((SCLIENT*)(UnitGetClient(hPlayer)), 1, ptGame->bDifficultyLevel);
             sub_0000000140912830(hPlayer, 5, 1, 0);
         }
         if (nLast >= 15)
         {
-            CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(UnitGetClient(hPlayer)), 2, ptGame->bDifficultyLevel);
+            CLIENTS_UpdateCharacterProgression((SCLIENT*)(UnitGetClient(hPlayer)), 2, ptGame->bDifficultyLevel);
             sub_0000000140912830(hPlayer, 5, 1, 0);
         }
         if (nLast >= 23)
         {
-            CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(UnitGetClient(hPlayer)), 3, ptGame->bDifficultyLevel);
+            CLIENTS_UpdateCharacterProgression((SCLIENT*)(UnitGetClient(hPlayer)), 3, ptGame->bDifficultyLevel);
             sub_0000000140912830(hPlayer, 7, 0x1400, 0);
         }
         if (nLast >= 28)
         {
-            CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(UnitGetClient(hPlayer)), 4, ptGame->bDifficultyLevel);
+            CLIENTS_UpdateCharacterProgression((SCLIENT*)(UnitGetClient(hPlayer)), 4, ptGame->bDifficultyLevel);
             sub_0000000140912830(hPlayer, 5, 2, 0);
             sub_00000001409A5220(hQuestRecord, 26, 5);
         }
         if (nLast >= 40)
         {
-            CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(UnitGetClient(hPlayer)), 5, ptGame->bDifficultyLevel);
+            CLIENTS_UpdateCharacterProgression((SCLIENT*)(UnitGetClient(hPlayer)), 5, ptGame->bDifficultyLevel);
             sub_00000001409A52B0(hQuestRecord, 35, 0);
             sub_00000001409A5220(hQuestRecord, 35, 1);
             sub_00000001409A52B0(hQuestRecord, 38, 0);

@@ -22,7 +22,7 @@ struct D2DynamicPathStrc;
 struct D2SpellStatCheck;
 struct D2UnitStrc;
 struct Game;
-struct Object_140915950;
+struct TStats;
 struct UNIT;
 struct Object_140ADBD30;
 struct Object_140C92980;
@@ -249,7 +249,7 @@ void SKILLITEM_DeactivateAura(D2GameStrc* pArg1, D2UnitStrc* hUnit, int nArg3, i
     if (pLocal1->wAuraState < 0 || pLocal1->wAuraState >= DataTablesGetNumStates(pArg1->gameVersion))
         return;
     SKILLS_GetPassiveState(hUnit, pLocal1->wAuraState, 0);
-    D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, pLocal1->wAuraState);
+    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState(hUnit, pLocal1->wAuraState);
     if (pLocal2)
     {
         sub_00000001409160B0((UNIT*)hUnit, pLocal2);
@@ -976,7 +976,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         return false;
     int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(ptItemStats->len));
     int nState = ptItemStats->state;
-    D2StatListStrc* pLocal6 = nullptr;
+    TStats* pLocal6 = nullptr;
     int nLocal7 = 0;
     if (nLocal4 > 0)
     {
@@ -1056,7 +1056,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         {
             int nLocal21 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 184);
             int nLocal22 = UnitGetType((UNIT*)pArg2);
-            pLocal6 = (D2StatListStrc*)sub_0000000140914660(2, nLocal20, nLocal22, nLocal21);
+            pLocal6 = (TStats*)sub_0000000140914660(2, nLocal20, nLocal22, nLocal21);
             if (!pLocal6)
                 continue;
             sub_0000000140914A40(pLocal6, nState);
@@ -1066,7 +1066,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
                 EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 3, 0);
                 EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
             }
-            sub_0000000140915950((Object_140915950*)pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
+            sub_0000000140915950(pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal6, 1);
         }
         sub_00000001409164B0(pLocal6, nLocal20);
@@ -1104,7 +1104,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         return false;
     int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(ptItemStats->len));
     int nState = ptItemStats->state;
-    D2StatListStrc* pLocal6 = nullptr;
+    TStats* pLocal6 = nullptr;
     int nLocal7 = 0;
     if (nLocal4 > 0)
     {
@@ -1170,7 +1170,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         {
             int nLocal17 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 339);
             int nLocal18 = UnitGetType((UNIT*)pArg2);
-            pLocal6 = (D2StatListStrc*)sub_0000000140914660(2, nLocal16, nLocal18, nLocal17);
+            pLocal6 = (TStats*)sub_0000000140914660(2, nLocal16, nLocal18, nLocal17);
             if (!pLocal6)
                 continue;
             sub_0000000140914A40(pLocal6, nState);
@@ -1180,7 +1180,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
                 EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 3, 0);
                 EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
             }
-            sub_0000000140915950((Object_140915950*)pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
+            sub_0000000140915950(pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal6, 1);
         }
         sub_00000001409164B0(pLocal6, nLocal16);
@@ -1218,7 +1218,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         return false;
     int nLocal4 = sub_0000000140AE77B0(pArg1->gameVersion, pArg2, pArg3, (unsigned int)(ptItemStats->len));
     int nState = ptItemStats->state;
-    D2StatListStrc* pLocal6 = nullptr;
+    TStats* pLocal6 = nullptr;
     int nLocal7 = 0;
     if (nLocal4 > 0)
     {
@@ -1279,7 +1279,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
         {
             int nLocal18 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 493);
             int nLocal19 = UnitGetType((UNIT*)pArg2);
-            pLocal6 = (D2StatListStrc*)sub_0000000140914660(2, nLocal17, nLocal19, nLocal18);
+            pLocal6 = (TStats*)sub_0000000140914660(2, nLocal17, nLocal19, nLocal18);
             if (!pLocal6)
                 continue;
             sub_0000000140914A40(pLocal6, nState);
@@ -1289,7 +1289,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
                 EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 3, 0);
                 EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
             }
-            sub_0000000140915950((Object_140915950*)pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
+            sub_0000000140915950(pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal6, 1);
         }
         sub_00000001409164B0(pLocal6, nLocal17);
@@ -1329,19 +1329,19 @@ static bool sub_0000000140E6AA60(Game* game, D2UnitStrc* pArg2, UNIT* pArg3)
     if (!BC_VERIFY(frameLength > 0))
         return false;
     int nLocal3 = 0;
-    D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState(pArg2, spellState);
+    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState(pArg2, spellState);
     if (pLocal4)
         nLocal3 = sub_0000000140916490(pLocal4) - game->n170;
     else
     {
         int nLocal5 = UnitGetIdEx((UNIT*)pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 555);
         int nLocal6 = UnitGetType((UNIT*)pArg2);
-        pLocal4 = (D2StatListStrc*)sub_0000000140914660(2, 0, nLocal6, nLocal5);
+        pLocal4 = (TStats*)sub_0000000140914660(2, 0, nLocal6, nLocal5);
         if (pLocal4)
         {
             sub_0000000140914A40(pLocal4, spellState);
             SKILLS_GetPassiveState(pArg2, spellState, 1);
-            sub_0000000140915950((Object_140915950*)pLocal4, (void*)SKILLS_RemoveStateAndRefreshPassives);
+            sub_0000000140915950(pLocal4, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120((UNIT*)pArg2, (D2StatListExStrc*)pLocal4, 1);
         }
         else
@@ -1543,7 +1543,7 @@ bool sub_0000000140E6B660(D2GameStrc* pArg1, D2UnitStrc* pArg2, UNIT* pArg3)
 #line 744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
         if (BC_VERIFY_TEXT(pLocal7->n00 > 0 && pLocal7->n00 < DataTablesGetNumStates(pArg1->gameVersion), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
         {
-            D2StatListStrc* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal7->n00);
+            TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal7->n00);
             if (pLocal8)
             {
                 sub_00000001409160B0((UNIT*)pArg2, pLocal8);

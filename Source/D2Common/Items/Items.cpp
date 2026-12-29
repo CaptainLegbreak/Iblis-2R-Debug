@@ -17,7 +17,7 @@
 struct Code;
 struct D2InventoryStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2StringStrc;
 struct Interface_140A55890;
 struct Interface_140A55E60;
@@ -6713,7 +6713,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 {
                     pLocal53 = sub_0000000140914660(nLocal55, 0, 4, UnitGetIdEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1C18));
                     sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal53, 1);
-                    sub_0000000140914A40((D2StatListStrc*)pLocal53, nLocal54);
+                    sub_0000000140914A40((TStats*)pLocal53, nLocal54);
                 }
             }
             int nLocal56 = -1;
@@ -7186,7 +7186,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                 }
             }
             int nLocal91;
-            if (nArg6 <= 92 && (nLocal91 = STATLIST_GetStatValue(nLocal5, (D2StatListStrc*)pLocal53, 83, 0), nLocal91 > 0) && nLocal91 == STATLIST_GetStatValue(nLocal5, (D2StatListStrc*)pLocal53, 83, 1) && nLocal91 == STATLIST_GetStatValue(nLocal5, (D2StatListStrc*)pLocal53, 83, 2) && nLocal91 == STATLIST_GetStatValue(nLocal5, (D2StatListStrc*)pLocal53, 83, 3) && nLocal91 == STATLIST_GetStatValue(nLocal5, (D2StatListStrc*)pLocal53, 83, 4))
+            if (nArg6 <= 92 && (nLocal91 = STATLIST_GetStatValue(nLocal5, (TStats*)pLocal53, 83, 0), nLocal91 > 0) && nLocal91 == STATLIST_GetStatValue(nLocal5, (TStats*)pLocal53, 83, 1) && nLocal91 == STATLIST_GetStatValue(nLocal5, (TStats*)pLocal53, 83, 2) && nLocal91 == STATLIST_GetStatValue(nLocal5, (TStats*)pLocal53, 83, 3) && nLocal91 == STATLIST_GetStatValue(nLocal5, (TStats*)pLocal53, 83, 4))
             {
                 int nLocal92 = 0;
                 for (; nLocal92 < DataTablesGetNumPlayerClass(UnitGetGameVersion((UNIT const*)pArg1)); ++nLocal92)
@@ -7776,7 +7776,7 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int fSave, int
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8410u)", 0);
                         nLocal40 = 18;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 18));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8415u)", 0);
                         break;
@@ -7786,7 +7786,7 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int fSave, int
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8418u)", 0);
                         nLocal40 = 49;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 49));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8423u)", 0);
                         break;
@@ -7796,7 +7796,7 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int fSave, int
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8426u)", 0);
                         nLocal40 = 51;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 51));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8431u)", 0);
                         break;
@@ -7806,7 +7806,7 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int fSave, int
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8434u)", 0);
                         nLocal40 = 53;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 53));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8439u)", 0);
                         break;
@@ -7816,12 +7816,12 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int fSave, int
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8442u)", 0);
                         nLocal40 = 55;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 55));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8447u)", 0);
                         nLocal40 = 56;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 56));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8452u)", 0);
                         break;
@@ -7831,12 +7831,12 @@ static void ITEMS_SerializeItemComplete(void* pArg1, void* pArg2, int fSave, int
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8455u)", 0);
                         nLocal40 = 58;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 58));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8460u)", 0);
                         nLocal40 = 59;
                         pLocal20 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(UnitGetGameVersion((UNIT const*)pArg1), 59));
-                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (D2StatListStrc*)pLocal34, nLocal40, 0);
+                        nLocal42 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), (TStats*)pLocal34, nLocal40, 0);
                         tLocal44[nLocal40] = nLocal42;
                         sub_0000000140A55100(pArg2, (nLocal42 + ((int*)&pLocal20->saveAdd)[0]), (void*)(unsigned long long)(unsigned int)((unsigned char*)&pLocal20->saveBits)[0], (void*)"D2Common/ITEMS/Items.cpp(8465u)", 0);
                         break;

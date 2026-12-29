@@ -19,7 +19,7 @@ struct D2ItemKindFlagsStrc;
 struct D2ItemTypesTxt;
 struct D2ItemsTxt;
 struct D2StatListExStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2StringStrc;
 struct D2UniqueItemsTxt;
 struct D2UnitStrc;
@@ -66,7 +66,7 @@ struct Object_140B2A000;
 struct Object_1419F3B90;
 
 // ItemMods.cpp
-int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2StatListStrc** pArg5);   // 0x0000000140B1A600
+int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, TStats** pArg5);   // 0x0000000140B1A600
 int sub_0000000140B1A8E0(UNIT* hItem, int nArg2, int nArg3, int nArg4);   // 0x0000000140B1A8E0
 void sub_0000000140B1AB80(int nArg1, int* pArg2, int* pArg3);   // 0x0000000140B1AB80
 int sub_0000000140B1ABC0(int nArg1, int nArg2);   // 0x0000000140B1ABC0
@@ -386,7 +386,7 @@ void* sub_00000001408B8010(void*, void*);   // 0x00000001408B8010
 void* sub_00000001408B8430(unsigned char, int);   // 0x00000001408B8430
 void* sub_00000001408ED270(unsigned char, int);   // 0x00000001408ED270
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
@@ -400,13 +400,13 @@ void sub_0000000140912FC0(UNIT*, UNIT*, int);   // 0x0000000140912FC0
 void* sub_0000000140913120(UNIT*, int*);   // 0x0000000140913120
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
 int StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
 void sub_0000000140914FB0(unsigned char, void*, int, int, unsigned short, void*);   // 0x0000000140914FB0
 int sub_0000000140915160(unsigned char, void*, int, unsigned short);   // 0x0000000140915160
 void StatListAddStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140915220
-void sub_0000000140915380(unsigned char, D2StatListStrc*);   // 0x0000000140915380
+void sub_0000000140915380(unsigned char, TStats*);   // 0x0000000140915380
 void* sub_0000000140915440(void*, int);   // 0x0000000140915440
 int sub_00000001409154F0(void*, void*, int);   // 0x00000001409154F0
 int StatsGetStatsInList(void*, Object_1409156D0_2*, int);   // 0x00000001409156D0
@@ -414,7 +414,7 @@ int sub_00000001409159D0(D2UnitStrc*, int, int);   // 0x00000001409159D0
 void sub_0000000140915DB0(void*, void*);   // 0x0000000140915DB0
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int StatsGetCurrentMaxDurability(UNIT*);   // 0x0000000140916170
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
 int DATATBLS_GetMaxLevel(unsigned char, int);   // 0x0000000140924C10

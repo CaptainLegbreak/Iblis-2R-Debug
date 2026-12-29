@@ -865,7 +865,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, D2UnitStrc
             if (ptStatList)
             {
                 sub_00000001409160B0_Forward(hUnit, ptStatList);
-                sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)ptStatList);
+                sub_00000001409147C0(ptGame->gameVersion, (TStats*)ptStatList);
             }
         }
     }

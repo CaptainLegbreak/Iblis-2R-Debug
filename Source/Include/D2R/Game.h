@@ -5,7 +5,7 @@
 enum class GameType : unsigned char { Local = 0 };
 struct UNIT;
 struct ROOM;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2MonsterRegionStrc;
 struct D2ObjectControlStrc;
 struct D2QuestInfoStrc;
@@ -33,7 +33,7 @@ struct D2GameStrc
     int dwSeed;                             // 0x12C
     int dwSeedInit;                         // 0x130
     int dwSeedForced;                       // 0x134
-    D2ClientStrc* pClientList;              // 0x138
+    SCLIENT* pClientList;              // 0x138
     int nNumClients;                        // 0x140
     int n144;                               // 0x144
     int n148;                               // 0x148
@@ -135,7 +135,7 @@ struct D2GameStrc
     unsigned char eventTable;               // 0x1AAB0
 };
 
-struct D2ClientStrc
+struct SCLIENT
 {
     int nId;                                // 0x00
     int eState;                             // 0x04
@@ -197,7 +197,7 @@ struct D2ClientStrc
     void* p5A0;                             // 0x5A0
     unsigned char atExp;                    // 0x5A8
     char _unk0x5A9[0x7F];
-    D2ClientStrc* pNext;                    // 0x628
+    SCLIENT* pNext;                    // 0x628
     void* p630;                             // 0x630
     char _unk0x638[0x54];
     int n68C;                               // 0x68C

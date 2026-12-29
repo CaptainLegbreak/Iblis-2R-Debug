@@ -10,7 +10,7 @@
 #include "D2Game/Types.h"
 
 
-struct D2ClientStrc;
+struct SCLIENT;
 struct Object_140C903A0;
 struct Object_140E17400;
 struct Object_140E17400_1;
@@ -348,7 +348,7 @@ void ACT5Q6_UnitIterate_SetPrimaryGoalDone(D2GameStrc* pArg1, void* pArg2, void*
     sub_00000001409A5220((void**)pLocal1, 40, 13);
     int nLocal4 = pArg1->bDifficultyLevel;
     void* pLocal5 = UnitGetClient((UNIT*)pArg2);
-    CLIENTS_UpdateCharacterProgression((D2ClientStrc*)pLocal5, 5, nLocal4);
+    CLIENTS_UpdateCharacterProgression((SCLIENT*)pLocal5, 5, nLocal4);
 }
 
 // 0x0000000140E17E40
@@ -357,8 +357,8 @@ static void ACT5Q6_CompleteQuestForPlayer(D2GameStrc* pArg1, UNIT* pArg2, void* 
     sub_00000001409A5220(pArg3, 40, 13);
     sub_00000001409A5220(pArg3, 40, 0);
     int nLocal1 = pArg1->bDifficultyLevel;
-    D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
-    CLIENTS_UpdateCharacterProgression((D2ClientStrc*)(pLocal2), 5, nLocal1);
+    SCLIENT* pLocal2 = UnitGetClient(pArg2);
+    CLIENTS_UpdateCharacterProgression((SCLIENT*)(pLocal2), 5, nLocal1);
     D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(pArg1, 36);
     if (pLocal3)
     {
@@ -399,7 +399,7 @@ static int ACT5Q6_UnitIterate_AttachCompletionSound(void* pArg1, UNIT* pArg2, vo
     void* pLocal1 = sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2);
     if (sub_00000001409A5180(pLocal1, 40, 13))
     {
-        D2ClientStrc* pLocal2 = UnitGetClient(pArg2);
+        SCLIENT* pLocal2 = UnitGetClient(pArg2);
         Object_140E18010 tLocal3 = {};
         tLocal3.n00 = 93;
         tLocal3.n01 = 36;

@@ -637,7 +637,7 @@ void sub_0000000140BCBCC0(void*, void*, void*, void*, unsigned int);   // 0x0000
 void PLAYER_SetUniqueIdInPlayerData(void*, int);   // 0x0000000140BE1D40
 void PLAYER_RemoveTownPortal(D2GameStrc*, UNIT*);   // 0x0000000140BE1E70
 int sub_0000000140BE24C0(D2GameStrc*);   // 0x0000000140BE24C0
-void sub_0000000140BE2760(D2ClientStrc*, UNIT*);   // 0x0000000140BE2760
+void sub_0000000140BE2760(SCLIENT*, UNIT*);   // 0x0000000140BE2760
 void sub_0000000140BE2980(void*, void*);   // 0x0000000140BE2980
 void sub_0000000140BE7A20(D2GameStrc*, UNIT*);   // 0x0000000140BE7A20
 void D2GAME_AssignSkill(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
@@ -695,14 +695,14 @@ void* GetData(void*);   // 0x0000000140C74C90
 bool sub_0000000140C74CA0(void*);   // 0x0000000140C74CA0
 void* End(void*);   // 0x0000000140C74CE0
 void* sub_0000000140C75030(Object_140C67940*);   // 0x0000000140C75030
-void D2GAME_PACKETS_SendPacket0x21_UpdateSkills(D2ClientStrc*, UNIT*, unsigned short, unsigned char, unsigned char);   // 0x0000000140C79240
+void D2GAME_PACKETS_SendPacket0x21_UpdateSkills(SCLIENT*, UNIT*, unsigned short, unsigned char, unsigned char);   // 0x0000000140C79240
 void D2GAME_PACKETS_SendPacket0x22(void*, unsigned char, int, unsigned short, unsigned char);   // 0x0000000140C79350
 void D2GAME_SendP0x9C_ItemAction_DropToGround(void*, void*, void*, int);   // 0x0000000140C7C830
 int D2GAME_SendP0x9C_ItemAction_OnGround(void*, void*, void*, int);   // 0x0000000140C7C8B0
 void sub_0000000140C7CFC0(void*, void*, unsigned char, int, unsigned int, unsigned short);   // 0x0000000140C7CFC0
 void sub_0000000140C7D4D0(void*, void*, int);   // 0x0000000140C7D4D0
-UNIT* ClientGetControlUnit(D2ClientStrc*, int);   // 0x0000000140C82910
-int ClientTestFlag(D2ClientStrc*, unsigned short);   // 0x0000000140C83360
+UNIT* ClientGetControlUnit(SCLIENT*, int);   // 0x0000000140C82910
+int ClientTestFlag(SCLIENT*, unsigned short);   // 0x0000000140C83360
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 bool sub_0000000140C94700(void*, void*, int, void*, void*, void*);   // 0x0000000140C94700
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
@@ -711,7 +711,7 @@ void sub_0000000140C94D70(void*, void*);   // 0x0000000140C94D70
 void sub_0000000140C94DF0(void*, void*);   // 0x0000000140C94DF0
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 void GameFreeUnit(D2GameStrc*, UNIT*);   // 0x0000000140C98F80
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(void*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80
 UNIT* SUNIT_GetOwner(D2GameStrc*, UNIT*);   // 0x0000000140C99D50

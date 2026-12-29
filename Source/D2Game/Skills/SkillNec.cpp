@@ -249,10 +249,10 @@ int sub_0000000140BF6D90(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, int nArg4, F
 
 static int sub_0000000140E311F0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 static int sub_0000000140E313E0(unsigned char nVersion, unsigned char nDifficulty, int nLength);
-static void SKILLS_CurseStateCallback_EndAttract(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList);
+static void SKILLS_CurseStateCallback_EndAttract(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);
 static int SKILLS_AuraCallback_SetAttractTarget(Unit* pArg1, Object_140E314A0* pArg2);
 static void sub_0000000140E31580(D2GameStrc* ptGame, UNIT* hUnit);
-static void SKILLS_CurseStateCallback_ResetAlignment(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList);
+static void SKILLS_CurseStateCallback_ResetAlignment(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);
 static int SKILLS_AuraCallback_ApplyConfuse(UNIT* pArg1, Object_140E316B0* pArg2);
 static void D2GAME_SetUnitComponent(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);
 static void SKILLS_SetSkeletonComponents(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6);
@@ -380,7 +380,7 @@ int D2GAME_SetSummonPassiveStats(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hPet, in
     {
         SKILLS_GetPassiveState(hPet, ptSkillsTxt->wAuraState, 1);
         if (hStatList)
-            sub_0000000140914A40((D2StatListStrc*)hStatList, ptSkillsTxt->wAuraState);
+            sub_0000000140914A40((TStats*)hStatList, ptSkillsTxt->wAuraState);
     }
     int nLifePercent = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
     int nLife = StatsGetCurrentMaxHP(hPet);
@@ -1278,7 +1278,7 @@ int sub_0000000140E2F7C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     if (!hStatList)
         return 0;
     D2DamageStrc* ptDamage = ptEventDamage;
-    UNIT* hOwner = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((D2StatListStrc*)hStatList), sub_0000000140914850((D2StatListStrc*)hStatList));
+    UNIT* hOwner = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((TStats*)hStatList), sub_0000000140914850((TStats*)hStatList));
     int nReflected = 0;
     int nBonus = 0;
     if (ptDamage->nPhysicalDamage > 0)
@@ -1349,7 +1349,7 @@ int sub_0000000140E2FD70(D2GameStrc* pArg1, int nArg2, UNIT* pArg3, UNIT* pArg4,
         return 0;
     if (!StatsGetState(pArg3, pLocal3->wAuraTargetState))
         return 0;
-    D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg3, pLocal3->wAuraTargetState);
+    TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg3, pLocal3->wAuraTargetState);
     if (!pLocal4)
         return 0;
     int nLocal5 = sub_0000000140914850(pLocal4);
@@ -1389,7 +1389,7 @@ int sub_0000000140E30140(Object_140E30140_1* ptGame, int nArg2, D2UnitStrc* hUni
     BC_ASSERT(ptSkill->wAuraState >= 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraState < 0 || ptSkill->wAuraState >= DataTablesGetNumStates(ptGame->gameVersion))
         return 0;
-    D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(hUnit, ptSkill->wAuraState);
     if (!pLocal3)
         return 0;
     int nLocal4 = ((short*)&ptSkill->wAuraStat)[1];
@@ -1533,7 +1533,7 @@ int sub_0000000140E309B0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
 }
 
 // 0x0000000140E30BC0
-void SKILLS_CurseStateCallback_ResetAi(unsigned char nArg1, UNIT* pArg2, int nArg3, D2StatListStrc* pArg4)
+void SKILLS_CurseStateCallback_ResetAi(unsigned char nArg1, UNIT* pArg2, int nArg3, TStats* pArg4)
 {
     if (!pArg2)
         return;
@@ -1697,7 +1697,7 @@ static int sub_0000000140E313E0(unsigned char nVersion, unsigned char nDifficult
 }
 
 // 0x0000000140E31440
-static void SKILLS_CurseStateCallback_EndAttract(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+static void SKILLS_CurseStateCallback_EndAttract(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     SUNIT_SetAlignment(hUnit, 0, 1);
     SKILLS_GetPassiveState(hUnit, nState, 0);
@@ -1730,7 +1730,7 @@ static void sub_0000000140E31580(D2GameStrc* ptGame, UNIT* hUnit)
 }
 
 // 0x0000000140E31620
-static void SKILLS_CurseStateCallback_ResetAlignment(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+static void SKILLS_CurseStateCallback_ResetAlignment(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     SKILLS_GetPassiveState(hUnit, nState, 0);
     if (UnitGetType(hUnit) == 1 && STATLIST_GetStatValue(nVersion, ptStatList, 84, 0) == 1)
@@ -1762,7 +1762,7 @@ static int SKILLS_AuraCallback_ApplyConfuse(UNIT* pArg1, Object_140E316B0* pArg2
     tLocal5.nStat = -1;
     tLocal5.nState = pLocal1->n58;
     tLocal5.pfnRemove = (void*)((void(*)(unsigned char, void*, int, void*))SKILLS_CurseStateCallback_ResetAlignment);
-    D2StatListStrc* pLocal6 = (D2StatListStrc*)SKILLS_ApplyStateEffect((D2CurseStrc*)(&tLocal5));
+    TStats* pLocal6 = (TStats*)SKILLS_ApplyStateEffect((D2CurseStrc*)(&tLocal5));
     if (!pLocal6)
         return 0;
     int nLocal7 = sub_0000000140BF4DB0(nLocal2, pLocal6, pLocal1->n20);
@@ -1844,7 +1844,7 @@ static void SKILLS_SetSkeletonComponents(D2GameStrc* pArg1, UNIT* pArg2, void* p
     int nLocal3 = 1;
     if (StatsGetState(pArg2, 97))
     {
-        D2StatListStrc* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 97);
+        TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 97);
         if (pLocal4)
         {
             nLocal2 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pLocal4, 350, 0);
@@ -1865,7 +1865,7 @@ static void SKILLS_SetSkeletonMageComponents(UNIT* pArg1, void* pArg2, int nArg3
     int nLocal2 = 1;
     if (StatsGetState(pArg1, 97))
     {
-        D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 97);
+        TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 97);
         if (pLocal3)
         {
             nLocal1 = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg1), pLocal3, 350, 0);

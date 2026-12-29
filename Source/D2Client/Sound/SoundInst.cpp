@@ -1151,7 +1151,7 @@ void* SOUNDINST_PlaySound(int nArg1, UNIT* pArg2, int nArg3, int nArg4, unsigned
         pLocal7->n48 += 80;
     if (pArg2)
     {
-        D2SOUNDUTIL_ListAddHead((D2ClientStrc*)(&pLocal7->n2C), pArg2);
+        D2SOUNDUTIL_ListAddHead((SCLIENT*)(&pLocal7->n2C), pArg2);
         sub_00000001404AFDE0(pArg2, pLocal7->p0C);
     }
     if (sub_0000000142A47E70(sub_0000000140451D80()) && !nArg5)

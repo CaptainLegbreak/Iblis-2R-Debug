@@ -96,7 +96,7 @@ struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
 struct Object_14090C6D0;
 struct Object_14090DB00;
-struct Object_140915950;
+struct TStats;
 struct Object_1409D4600;
 struct Object_1409E8A10;
 struct Object_1409E8EC0;
@@ -577,7 +577,7 @@ void sub_000000014063BED0(int nArg1, int nArg2, int nArg3);   // 0x000000014063B
 int sub_000000014070C7A0(UNIT* pArg1, void* pArg2);   // 0x000000014070C7A0
 void PLRSKILLS_BeginState(UNIT* hUnit, int nArg2);   // 0x000000014070C850
 void sub_000000014070CB10(UNIT* hUnit, int nArg2);   // 0x000000014070CB10
-void* PLRSKILLS_SetStateStat(UNIT* hUnit, D2StatListStrc* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6);   // 0x000000014070CE40
+void* PLRSKILLS_SetStateStat(UNIT* hUnit, TStats* pArg2, int nArg3, int nArg4, int nArg5, unsigned short nArg6);   // 0x000000014070CE40
 void PLRSKILLS_StartClientState(UNIT* hUnit, int nArg2);   // 0x000000014070D040
 void sub_000000014070D2E0(UNIT* hUnit, int nArg2);   // 0x000000014070D2E0
 void PLRSKILLS_SkillSeqDoForward(UNIT* pArg1, int nArg2);   // 0x000000014070D400
@@ -1216,7 +1216,7 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
 void sub_0000000140910DA0(void*, int, void*, void*);   // 0x0000000140910DA0
 void sub_0000000140911120(void*, void*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_0000000140912270(UNIT*);   // 0x0000000140912270
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
@@ -1231,16 +1231,16 @@ void sub_0000000140913F90(UNIT*, int, float);   // 0x0000000140913F90
 void sub_00000001409143F0(void*);   // 0x00000001409143F0
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
-int sub_0000000140914A80(D2StatListStrc*);   // 0x0000000140914A80
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
+int sub_0000000140914A80(TStats*);   // 0x0000000140914A80
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 void sub_0000000140914FB0(unsigned char, void*, int, int, unsigned short, void*);   // 0x0000000140914FB0
-void sub_0000000140915380(unsigned char, D2StatListStrc*);   // 0x0000000140915380
+void sub_0000000140915380(unsigned char, TStats*);   // 0x0000000140915380
 void* sub_0000000140915440(void*, int);   // 0x0000000140915440
-void sub_0000000140915950(Object_140915950*, void*);   // 0x0000000140915950
+void sub_0000000140915950(TStats*, void*);   // 0x0000000140915950
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
 bool sub_0000000140923CC0(void*);   // 0x0000000140923CC0
 void* sub_0000000140924740(unsigned char, UNIT*, unsigned char*, int);   // 0x0000000140924740
@@ -1747,7 +1747,7 @@ void sub_00000001411354D0(int, int, int, int*, int*, int);   // 0x00000001411354
 int sub_0000000141135660(int, int);   // 0x0000000141135660
 void sub_00000001411356D0();   // 0x00000001411356D0
 void* sub_000000014113B8C0(void*, void*, void*);   // 0x000000014113B8C0
-void D2SOUNDUTIL_ListAddHead(D2ClientStrc*, void*);   // 0x00000001415628F0
+void D2SOUNDUTIL_ListAddHead(SCLIENT*, void*);   // 0x00000001415628F0
 float GetScale_14019F160();   // 0x000000014158F060
 void sub_0000000141599C20(void*, void*, void*);   // 0x0000000141599C20
 void* sub_00000001415BA5F0();   // 0x00000001415BA5F0

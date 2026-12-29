@@ -199,7 +199,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode)
     void* hStatList = sub_0000000140912C50(hMonster, 1);
     if (!hStatList)
         return;
-    sub_0000000140915380(UnitGetGameVersion(hMonster), (D2StatListStrc*)hStatList);
+    sub_0000000140915380(UnitGetGameVersion(hMonster), (TStats*)hStatList);
     D2GameStrc* ptGame = SUNIT_GetGameFromUnit(hMonster);
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hMonster);
     int nDifficulty = gameCreateInfo.bDifficultyLevel;

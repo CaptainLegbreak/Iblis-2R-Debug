@@ -3722,12 +3722,12 @@ static void sub_0000000140CB4600(void* pArg1, int nArg2)
 // 0x0000000140CB46B0
 void* sub_0000000140CB46B0(D2UnitStrc* pArg1)
 {
-    D2StatListStrc* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 189);
+    TStats* pLocal1 = STATLIST_GetStatListFromUnitAndState(pArg1, 189);
     if (!pLocal1)
     {
         int nLocal2 = UnitGetIdEx((UNIT*)pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp", 0x11A7);
         int nLocal3 = UnitGetType((UNIT*)pArg1);
-        pLocal1 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
+        pLocal1 = (TStats*)sub_0000000140914660(0, 0, nLocal3, nLocal2);
         if (pLocal1)
         {
             sub_0000000140914A40(pLocal1, 189);

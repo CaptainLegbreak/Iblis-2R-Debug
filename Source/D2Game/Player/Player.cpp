@@ -243,7 +243,7 @@ void PLAYER_CreateStartItemsFromCharStatsTxt(void* pArg1, D2GameStrc* pArg2, uns
 }
 
 // 0x0000000140BE1990
-void sub_0000000140BE1990(UNIT* pArg1, D2ClientStrc* pArg2)
+void sub_0000000140BE1990(UNIT* pArg1, SCLIENT* pArg2)
 {
     D2InventoryStrc* hInventory = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 320);
 #line 322 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
@@ -511,7 +511,7 @@ void sub_0000000140BE26F0(D2GameStrc* pGame, UNIT* pUnit)
 }
 
 // 0x0000000140BE2760
-void sub_0000000140BE2760(D2ClientStrc* hClient, UNIT* item)
+void sub_0000000140BE2760(SCLIENT* hClient, UNIT* item)
 {
 #line 524 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
     BC_ASSERT(hClient && item);
@@ -551,14 +551,14 @@ void sub_0000000140BE2980(void* ptGame, void* pArg2)
 }
 
 // 0x0000000140BE2A30
-void sub_0000000140BE2A30(D2ClientStrc* pArg1, unsigned char nArg2, int nArg3)
+void sub_0000000140BE2A30(SCLIENT* pArg1, unsigned char nArg2, int nArg3)
 {
     sub_00000001409FD9B0(ClientGetControlUnit(pArg1, 0), nArg2, nArg3);
     sub_0000000140C7AF30(pArg1, nArg2, nArg3);
 }
 
 // 0x0000000140BE2A80
-void sub_0000000140BE2A80(D2ClientStrc* pClient)
+void sub_0000000140BE2A80(SCLIENT* pClient)
 {
     sub_00000001409FDA70(ClientGetControlUnit(pClient, 0), 3);
     sub_0000000140C7ADD0(pClient, 3);
@@ -659,7 +659,7 @@ void sub_0000000140BE2E20(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4
 // 0x0000000140BE3030
 int GameSetClientHotkeySkill(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
-    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+    SCLIENT* pLocal1 = UnitGetClient(pArg2);
     if (!pLocal1)
         return 0;
     ClientSetHotkeySkill(pLocal1, nArg3, nArg4, nArg5, nArg6);
@@ -788,7 +788,7 @@ static void* sub_0000000140BE34F0(D2GameStrc* pArg1, UNIT* hPlayer, D2CharStatsT
             if (pLocal2)
             {
                 sub_00000001409160B0(hItem, pLocal2);
-                sub_00000001409147C0(pArg1->gameVersion, (D2StatListStrc*)pLocal2);
+                sub_00000001409147C0(pArg1->gameVersion, (TStats*)pLocal2);
             }
             if (nArg5 == 0 && pArg3->StartSkill >= 0 && pArg3->StartSkill < DataTablesGetNumSkills(pArg1->gameVersion))
             {
@@ -855,7 +855,7 @@ static void sub_0000000140BE3920(Object_140BE3920* pArg1, UNIT* pArg2, UNIT* pAr
         return;
     if (Byte(pArg1->n101) != Byte(3) && Byte(pArg1->n101) != Byte(2))
     {
-        D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+        SCLIENT* pLocal1 = UnitGetClient(pArg2);
         if (!pLocal1)
             return;
         int nLocal2 = sub_0000000140C083A0((*(void**)&pLocal1->nAccountId), item);

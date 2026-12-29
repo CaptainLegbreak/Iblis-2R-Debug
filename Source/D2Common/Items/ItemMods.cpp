@@ -16,7 +16,7 @@ struct D2InventoryStrc;
 struct D2ItemKindFlagsStrc;
 struct D2ItemKindStrc;
 struct D2PropertyStrc;
-struct D2StatListStrc;
+struct TStats;
 struct Object_140914E60;
 struct Object_140949BF0;
 struct Object_140A7FFC0;
@@ -481,7 +481,7 @@ static void sub_0000000140B24300(unsigned char nArg1, int nArg2, void* pArg3, vo
 
 
 // 0x0000000140B1A600
-int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2StatListStrc** pArg5)
+int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, TStats** pArg5)
 {
     if (pArg4)
         *pArg4 = 0;
@@ -498,7 +498,7 @@ int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2Stat
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
     int nLocal2 = (nSkill << pLocal1->nShiftedStuff) + (nLevel & pLocal1->nStuff);
-    D2StatListStrc* pLocal3 = (D2StatListStrc*)sub_0000000140912C50(hItem, 64);
+    TStats* pLocal3 = (TStats*)sub_0000000140912C50(hItem, 64);
     while (pLocal3)
     {
         int nLocal4 = STATLIST_GetStatValue(ver, pLocal3, 204, (unsigned short)nLocal2);
@@ -511,7 +511,7 @@ int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, D2Stat
                 *pArg5 = pLocal3;
             return 1;
         }
-        pLocal3 = (D2StatListStrc*)sub_0000000140915440(pLocal3, 64);
+        pLocal3 = (TStats*)sub_0000000140915440(pLocal3, 64);
     }
     D2InventoryStrc* pLocal6 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 286);
     if (!pLocal6)
@@ -537,7 +537,7 @@ int sub_0000000140B1A8E0(UNIT* hItem, int nArg2, int nArg3, int nArg4)
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hItem);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
     int nLocal3 = (nArg2 << pLocal2->nShiftedStuff) + (nArg3 & pLocal2->nStuff);
-    D2StatListStrc* pLocal4 = (D2StatListStrc*)sub_0000000140912C50(hItem, 64);
+    TStats* pLocal4 = (TStats*)sub_0000000140912C50(hItem, 64);
     while (pLocal4)
     {
         int nLocal5 = STATLIST_GetStatValue(nLocal1, pLocal4, 204, (unsigned short)nLocal3);
@@ -551,7 +551,7 @@ int sub_0000000140B1A8E0(UNIT* hItem, int nArg2, int nArg3, int nArg4)
             sub_0000000140914FB0(nLocal1, pLocal4, 204, nLocal5, (unsigned short)nLocal3, hItem);
             return 1;
         }
-        pLocal4 = (D2StatListStrc*)sub_0000000140915440(pLocal4, 64);
+        pLocal4 = (TStats*)sub_0000000140915440(pLocal4, 64);
     }
     D2InventoryStrc* pLocal7 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UnitGetInventoryEx)(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 344);
     if (!pLocal7)
@@ -1218,23 +1218,23 @@ static void* ITEMMODS_GetModsProperty(void* pArg1, int nArg2, int nArg3, int nAr
 // 0x0000000140B1D160
 static void* ITEMMODS_GetOrCreateStatList(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
-    D2StatListStrc* hStatsList = nullptr;
+    TStats* hStatsList = nullptr;
     if (pArg1)
     {
-        hStatsList = (D2StatListStrc*)((unsigned long long(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)(pArg1, nArg3, nArg4);
+        hStatsList = (TStats*)((unsigned long long(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)(pArg1, nArg3, nArg4);
         if (!hStatsList)
         {
-            hStatsList = (D2StatListStrc*)sub_0000000140914660(nArg4, 0, 4, UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 482));
+            hStatsList = (TStats*)sub_0000000140914660(nArg4, 0, 4, UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 482));
             sub_0000000140911120(pArg1, (D2StatListExStrc*)hStatsList, 1);
             sub_0000000140914A40(hStatsList, nArg3);
         }
     }
     else
     {
-        hStatsList = (D2StatListStrc*)((unsigned long long(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)(pArg2, nArg3, nArg4);
+        hStatsList = (TStats*)((unsigned long long(*)(UNIT*, int, int))StatsGetListWithStateOrFlag)(pArg2, nArg3, nArg4);
         if (!hStatsList)
         {
-            hStatsList = (D2StatListStrc*)sub_0000000140914660(nArg4, 0, 4, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 493));
+            hStatsList = (TStats*)sub_0000000140914660(nArg4, 0, 4, UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp", 493));
             sub_0000000140911120(pArg2, (D2StatListExStrc*)hStatsList, 1);
             sub_0000000140914A40(hStatsList, nArg3);
         }
@@ -1339,7 +1339,7 @@ static int ITEMMODS_AddRolledStatEx(unsigned char nArg1, int nArg2, void* pArg3,
     if (nLocal1 == 0)
         return 0;
     ITEMMODS_ShiftStatValue(nArg6, (int*)(&nLocal1));
-    D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, pArg4, nArg9, nArg10);
+    TStats* hStatsList = (TStats*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, pArg4, nArg9, nArg10);
 #line 649 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     BC_ASSERT(hStatsList);
     if (nArg7 != 0)
@@ -1361,7 +1361,7 @@ static int ITEMMODS_AddValueStatEx(unsigned char nArg1, int nArg2, void* pArg3, 
     if (nArg5 == 0)
         return 0;
     ITEMMODS_ShiftStatValue(nArg6, (int*)(&nArg5));
-    D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg9, nArg10);
+    TStats* hStatsList = (TStats*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg9, nArg10);
 #line 691 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     BC_ASSERT(hStatsList);
     if (nArg7 != 0)
@@ -1384,7 +1384,7 @@ int ITEMMODS_AssignLayerStat(unsigned char nArg1, int nArg2, void* pArg3, void* 
     if (ITEMMODS_IsPercentArmorOrDamageStat(nArg6) || nArg2 == 1)
         ITEMMODS_SetItemBaseStats(nArg1, (UNIT*)pArg4, nArg6);
     ITEMMODS_ShiftStatValue(nArg6, (int*)(&nLocal1));
-    D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
+    TStats* hStatsList = (TStats*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 734 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     BC_ASSERT(hStatsList);
     if (nArg7 != 0)
@@ -1748,8 +1748,8 @@ int ITEMMODS_AssignStatPair(unsigned char nArg1, int nArg2, void* pArg3, void* p
     BC_ASSERT(hStatsList);
     if (nArg7)
     {
-        nLocal1 = -STATLIST_GetStatValue(nArg1, (D2StatListStrc*)hStatsList, nLocal3, 0);
-        nLocal2 = -STATLIST_GetStatValue(nArg1, (D2StatListStrc*)hStatsList, nLocal4, 0);
+        nLocal1 = -STATLIST_GetStatValue(nArg1, (TStats*)hStatsList, nLocal3, 0);
+        nLocal2 = -STATLIST_GetStatValue(nArg1, (TStats*)hStatsList, nLocal4, 0);
     }
     StatListAddStat(nArg1, (Object_140914E60*)hStatsList, nLocal3, nLocal1, 0);
     StatListAddStat(nArg1, (Object_140914E60*)hStatsList, nLocal4, nLocal2, 0);
@@ -1772,7 +1772,7 @@ int ITEMMODS_AssignStatTriple(unsigned char nArg1, int nArg2, void* pArg3, void*
     ITEMMODS_ShiftStatValue(nLocal1, (int*)(&nLocal4));
     ITEMMODS_ShiftStatValue(nLocal2, (int*)(&nLocal5));
     ITEMMODS_ShiftStatValue(nLocal3, (int*)(&nLocal6));
-    D2StatListStrc* hStatsList = (D2StatListStrc*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
+    TStats* hStatsList = (TStats*)ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
 #line 1157 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
     BC_ASSERT(hStatsList);
     if (nArg7 != 0)
@@ -1994,7 +1994,7 @@ static int ItemModsAddProperty(GameVersion ver, int nUnused, UNIT* hUnit, UNIT* 
     if (bSet)
     {
         StatListSetStat((unsigned char)ver, hList, nStat, nValue << ptStat->valshift, nParam);
-        if (nStat == 58 && !STATLIST_GetStatValue((unsigned char)ver, (D2StatListStrc*)hList, 326, 0))
+        if (nStat == 58 && !STATLIST_GetStatValue((unsigned char)ver, (TStats*)hList, 326, 0))
             StatListSetStat((unsigned char)ver, hList, 326, 1, 0);
     }
     else

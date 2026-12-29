@@ -2388,9 +2388,9 @@ void* DUNGEON_GetRoomCoordinates(Object_14090B9F0*, void*);   // 0x000000014090B
 void RoomGetClientRooms(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void* sub_000000014090E3B0(Object_1404AEA20*);   // 0x000000014090E3B0
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 void* sub_0000000140912C50(void*, int);   // 0x0000000140912C50
-int sub_0000000140914A00(D2StatListStrc*);   // 0x0000000140914A00
+int sub_0000000140914A00(TStats*);   // 0x0000000140914A00
 int sub_00000001409154F0(void*, void*, int);   // 0x00000001409154F0
 int StatsGetStatsInList(void*, void*, int);   // 0x00000001409156D0
 int sub_0000000140916320(unsigned char, void*, D2StatStrc*);   // 0x0000000140916320

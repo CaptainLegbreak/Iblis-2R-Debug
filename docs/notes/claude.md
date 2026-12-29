@@ -405,3 +405,15 @@
 - 26 more asserts read word for word as Blizzard's and are plain `BC_ASSERT(...)`. The rest that name these members use constants, types or variable names our file doesn't have.
 - Left alone: `D2SkillDescTxt` descmissile (the column's name), `D2SkillStrc`+0xAF0 `pdwStateFlags`, which an assert calls `ptStats->pdwState`: that function's record is a stat list, not a skill, so the type there is wrong rather than the name.
 - The proven names of shared records are in `build/member_names.csv`. The asserts also name two of these types: `SCLIENT` (our D2ClientStrc) and `TStats` (our D2StatListExStrc).
+
+**2026-12-29: one stat list, `TStats`; the client is `SCLIENT`** (owner's yes in chat, 09:29 Pacific)
+
+- `SCLIENT` is D2ClientStrc's name in the program's text; every use has it now.
+- `TStats` is every stat list, 0x90 bytes (it was D2StatListStrc and 28 private views). A unit's own list, 0xB80 bytes, is a second record: `D2StatListExStrc` keeps our name, since the asserts only call a pointer to one `ptUnitStats`.
+  Yesterday's entry said TStats was that second one; that was wrong. The asserts cast to `TStats*` to read `dwFlags`, whose bit 31 says which of the two a list is.
+- D2StatListExStrc holds a TStats as a member, it doesn't derive from it: its constructor, destructor and assignment load the address of the first part in two steps, as for a member. As a base class the same three functions come out 3 bytes off.
+- Both are real classes in `D2R/Records.h` now, with the initializers that give the original's code: `*list = TStats{}` and `*list = D2StatListExStrc{}` replace two copies written out by hand. One of those was the type called D2SkillStrc in Stats.cpp.
+- The asserts' names: hCloth, dwFlags, tBase, hUnit, tAccrued, pdwState. A list is a "dye", the unit it is on the "cloth". `pChildren` and `pInactive` follow the messages "added to the children list" and "added to the inactive list".
+  The others (nSourceSkill, nSourceMissile, nSourceItem, nState, fExpireFrame, pfnRemoved, ...) are ours, after what the callers put there and the words "skill", "missile" and "item" that Debug.cpp prints for them.
+- 20 variables have the names their assert gives them (`ptStats`, `ptUnitStats`, `ptParent`), and those asserts are plain now.
+- Open: `SKILLS_SetFlags` (0x140914C60) sits in Stats.cpp, its parameter is `hStats` and it writes TStats+0x14, yet the skill code calls it on skills, whose flags are at the same offset. The name is ours and probably wrong; both uses are kept as they are.

@@ -8,7 +8,7 @@ struct D2AiCmdStrc;
 struct D2AiControlStrc;
 struct D2AiTickStrc;
 struct D2AuraCallbackStrc;
-struct D2ClientStrc;
+struct SCLIENT;
 struct D2CoordStrc;
 struct D2CurseStrc;
 struct D2EventTimerStrc;
@@ -26,7 +26,7 @@ struct D2RegionMonsterStrc;
 struct D2SeedStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2SummonStrc;
 struct ROOM;
 struct UNIT;
@@ -258,18 +258,78 @@ struct D2EventTimerStrc
     void* p48;                              // 0x48
 };
 
-struct D2StatListStrc
+// A stat list. TStats is the asserts' name for it; hCloth, dwFlags, tBase, hUnit, tAccrued and pdwState are the asserts' members; the other names are ours, after what
+// the code puts there.
+struct D2StatListExStrc;
+typedef void (*StatListRemovedFn)(bool, void*, int, void*);
+typedef bool (*StatListExpireFn)(void*, int, void*);
+typedef void (*StatChangedFn)(void*, void*, void*, int, int, int);
+// Three of its members have constructors of their own in Stats.cpp.
+struct StatArray
 {
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0xC];
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    float f24;                              // 0x24
-    char _unk0x28[0x8];
-    unsigned char n30;                      // 0x30
+    StatArray();                            // 0x000000014091E1D0
+    long long _unk0x00[3];
 };
+struct StatListInts
+{
+    int an00[6] = {};                       // 0x00
+    int n18 = 0;                            // 0x18
+};
+struct StatListVectorC0
+{
+    StatListVectorC0();                     // 0x00000001403857A0
+    long long _unk0x00[3];
+};
+struct StatListMapD8
+{
+    StatListMapD8();                        // 0x000000014091DF50
+    char _unk0x00[0xA18];
+};
+struct TStats
+{
+    UNIT* hCloth = nullptr;                 // 0x00  the unit the list is on: a list is a dye, the unit the cloth
+    int nOwnerType;                         // 0x08  who made it, 6 for nobody
+    int nOwnerId;                           // 0x0C
+    int nSourceSkill;                       // 0x10  what made it, -1 where it was something else: a skill,
+    int nSourceMissile;                     // 0x14  a missile
+    int nSourceItem;                        // 0x18  or an item (its unit id)
+    int dwFlags;                            // 0x1C  bit 31 (STATS_UNITSTATS_FLAG): the list is a D2StatListExStrc
+    int nState;                             // 0x20
+    float fExpireFrame;                     // 0x24  with flag 0x8000
+    int nSkillId;                           // 0x28
+    int nSkillLevel;                        // 0x2C
+    StatArray tBase;                        // 0x30
+    StatListInts t48;                       // 0x48
+    TStats* pPrevious = nullptr;            // 0x68
+    TStats* pNext = nullptr;                // 0x70
+    D2StatListExStrc* pParent = nullptr;    // 0x78
+    StatListRemovedFn pfnRemoved;           // 0x80
+    StatListExpireFn pfnExpire;             // 0x88
+
+    TStats& operator=(TStats&&);            // 0x000000014091E830
+    ~TStats();                              // 0x000000014091E560
+};
+
+// The stat list of a unit itself, with the others hanging off it. The name isn't Blizzard's: the asserts only call a pointer to one ptUnitStats.
+struct D2StatListExStrc
+{
+    TStats tStats;                          // 0x00  a member, not a base class: its constructor and assignment are called on the address of one
+    TStats* pChildren = nullptr;            // 0x90
+    TStats* pInactive = nullptr;            // 0x98  those with flag 0x2000. "children list" and "inactive list" are the program's own words
+    UNIT* hUnit = nullptr;                  // 0xA0
+    StatArray tAccrued;                     // 0xA8
+    StatListVectorC0 tC0;                   // 0xC0
+    StatListMapD8 tD8;                      // 0xD8
+    int pdwState[32] = {};                  // 0xAF0  two bit fields of the states
+    StatChangedFn pfnStatChanged = nullptr; // 0xB70
+    void* pStatChangedArg = nullptr;        // 0xB78
+
+    D2StatListExStrc& operator=(D2StatListExStrc&&); // 0x000000014091EA00
+    ~D2StatListExStrc();                    // 0x000000014091E590
+};
+#ifndef NDEBUG
+static_assert(sizeof(TStats) == 0x90 && sizeof(D2StatListExStrc) == 0xB80, "TStats");
+#endif
 
 struct D2CoordStrc
 {
@@ -307,7 +367,7 @@ struct D2PlayerDataStrc
     int nSwitchRightSkillItemId;            // 0xDC
     int nSwitchLeftSkillItemId;             // 0xE0
     void* pItemStateList;                   // 0xE8
-    D2ClientStrc* pClient;                  // 0xF0
+    SCLIENT* pClient;                  // 0xF0
     int nF8;                                // 0xF8
     int nFC;                                // 0xFC
     unsigned char n100;                     // 0x100

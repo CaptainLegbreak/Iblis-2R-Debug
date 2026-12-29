@@ -68,9 +68,7 @@ struct Object_140BC9360;
 struct Object_140BC9360_2;
 struct Object_140BC9B00_1;
 struct Object_140BC9B00_2;
-struct sub_0000000140914D20_Object;
-struct sub_0000000140914D70_Object;
-struct sub_0000000140914DC0_Object;
+struct TStats;
 
 
 struct Class_140BA3D00
@@ -417,7 +415,7 @@ extern void* g_00000001499C2F60;   // 0x00000001499C2F60
 
 static void sub_0000000140BC71D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);
 static void* sub_0000000140BC84A0(void* pArg1, Object_140BC84A0* pArg2, void* pArg3, void* pArg4);
-static void sub_0000000140BC90F0(Object_140BC90F0* pArg1, D2StatListStrc* pArg2);
+static void sub_0000000140BC90F0(Object_140BC90F0* pArg1, TStats* pArg2);
 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
@@ -1106,7 +1104,7 @@ static void sub_0000000140BC71D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, in
 }
 
 // 0x0000000140BC7290
-void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2, unsigned char* pArg3, unsigned char* pArg4)
+void* sub_0000000140BC7290(D2GameStrc* pArg1, TStats* pArg2, unsigned char* pArg3, unsigned char* pArg4)
 {
     pArg3[0] = 0;
     pArg4[0] = 0;
@@ -1117,13 +1115,13 @@ void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2
         Object_140BC7290* pLocal2 = (Object_140BC7290*)sub_000000014038E6C0(pArg1->gameVersion, nLocal1);
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById(pLocal2->an08[0]));
     }
-    int nLocal3 = sub_0000000140914D70((sub_0000000140914D70_Object*)pArg2);
+    int nLocal3 = sub_0000000140914D70(pArg2);
     if (nLocal3 != -1)
     {
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"missile");
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, sub_00000001419D95A0(((D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion))->hMissileStatsIdx, nLocal3, 0));
     }
-    int nLocal4 = sub_0000000140914DC0((sub_0000000140914DC0_Object*)pArg2);
+    int nLocal4 = sub_0000000140914DC0(pArg2);
     if (nLocal4 != -1)
     {
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"item");
@@ -1158,7 +1156,7 @@ static void* sub_0000000140BC84A0(void* pArg1, Object_140BC84A0* pArg2, void* pA
 {
     for (; pArg2 != pArg3; pArg2 = pArg2 + 1)
     {
-        sub_0000000140BC90F0((Object_140BC90F0*)pArg4, (D2StatListStrc*)pArg2->p00);
+        sub_0000000140BC90F0((Object_140BC90F0*)pArg4, (TStats*)pArg2->p00);
     }
     *(Object_140BC90F0*)pArg1 = *(Object_140BC90F0*)pArg4;
     return pArg1;
@@ -1202,7 +1200,7 @@ void* sub_0000000140BC8C10(Object_140BC8C10* pArg1, Object_140BC8C10_2* pArg2)
 }
 
 // 0x0000000140BC90F0
-static void sub_0000000140BC90F0(Object_140BC90F0* pArg1, D2StatListStrc* pArg2)
+static void sub_0000000140BC90F0(Object_140BC90F0* pArg1, TStats* pArg2)
 {
     int nLocal1 = STATLIST_GetStatValue((*pArg1->p00)->gameVersion, pArg2, 74, 0);
     Object_140BC5190 tLocal2;
@@ -1210,7 +1208,7 @@ static void sub_0000000140BC90F0(Object_140BC90F0* pArg1, D2StatListStrc* pArg2)
     sub_0000000140BC6EB0(*pArg1->p08, &tLocal2);
     Object_140BC90F0_3 tLocal3;
     Object_140BC90F0_4 tLocal4;
-    sub_0000000140BC7290((D2GameStrc*)(*pArg1->p00), (sub_0000000140914D20_Object*)pArg2, (unsigned char*)(&tLocal3), (unsigned char*)(&tLocal4));
+    sub_0000000140BC7290((D2GameStrc*)(*pArg1->p00), pArg2, (unsigned char*)(&tLocal3), (unsigned char*)(&tLocal4));
     Object_140BC90F0_5 tLocal5;
     sub_0000000140381040(&tLocal5, (void*)"POISON: %s takes %d poison damage from %s %s", sub_000000014033DC20(&tLocal2), nLocal1, &tLocal3, &tLocal4);
     sub_0000000140BC71D0((D2GameStrc*)(*pArg1->p00), nullptr, &tLocal5, 4);

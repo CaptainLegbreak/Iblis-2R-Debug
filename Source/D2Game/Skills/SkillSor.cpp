@@ -21,7 +21,7 @@ struct D2UnitLevelSettingsStrc;
 struct D2UnitStrc;
 struct Game;
 struct MissileParams;
-struct Object_140915950;
+struct TStats;
 struct Object_140BF7980;
 struct Object_140E1E4D0;
 struct D2SkillStrc;
@@ -110,7 +110,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 UNIT* SUNIT_IterateUnitsOfType(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*));   // 0x0000000140C9B880
 // iblis: differs the caller's types
 
-static void sub_0000000140E229A0(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList);
+static void sub_0000000140E229A0(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);
 static void sub_0000000140E22A40(D2GameStrc* pArg1, UNIT* pArg2);
 static int sub_0000000140E22BC0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static int sub_0000000140E22F10(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hOwner);
@@ -126,7 +126,7 @@ void sub_0000000140E1DE80(D2GameStrc* pArg1, UNIT* pArg2)
         return;
     if (!sub_0000000140A65920(pLocal1))
         return;
-    D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 13);
+    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 13);
     if (!pLocal2)
         return;
     int nSkill = STATLIST_GetStatValue(UnitGetGameVersion((UNIT const*)pArg2), pLocal2, 350, 0);
@@ -719,7 +719,7 @@ int SKILLS_SrvDo029_ThunderStorm(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
         void* hStatList = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)hUnit, ptSkill->wAuraState);
         if (hStatList)
         {
-            nUsedSkillCastId = STATLIST_GetStatValue(ptGame->gameVersion, (D2StatListStrc*)hStatList, 202, 0);
+            nUsedSkillCastId = STATLIST_GetStatValue(ptGame->gameVersion, (TStats*)hStatList, 202, 0);
 #line 1261 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp"
             BC_ASSERT(nUsedSkillCastId);
         }
@@ -1027,7 +1027,7 @@ int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
         if (hStatList)
         {
             sub_00000001409160B0(hUnit, hStatList);
-            sub_00000001409147C0(ptGame->gameVersion, (D2StatListStrc*)hStatList);
+            sub_00000001409147C0(ptGame->gameVersion, (TStats*)hStatList);
         }
         else
         {
@@ -1052,19 +1052,19 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
         pSkill->n28 = pArg1->n170 + nLocal2;
     }
-    D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 12);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg2, 12);
     if (!pLocal3)
     {
         int nLocal4 = pArg1->n170 + 20;
         int nLocal5 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp", 163);
         int nLocal6 = UnitGetType(pArg2);
-        pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, nLocal4, nLocal6, nLocal5);
+        pLocal3 = (TStats*)sub_0000000140914660(2, nLocal4, nLocal6, nLocal5);
         if (!pLocal3)
             return 0;
         EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal4, 0, 0, 0);
         sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal3, 1);
         StatListSetStat(pArg1->gameVersion, pLocal3, 350, nArg3, 0);
-        sub_0000000140915950((Object_140915950*)pLocal3, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140E229A0));
+        sub_0000000140915950(pLocal3, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140E229A0));
         sub_0000000140914A40(pLocal3, 12);
         SKILLS_GetPassiveState(pArg2, 12, 1);
     }
@@ -1125,7 +1125,7 @@ int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
 }
 
 // 0x0000000140E229A0
-static void sub_0000000140E229A0(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+static void sub_0000000140E229A0(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     SKILLS_GetPassiveState(hUnit, nState, 0);
     int nSkillId = STATLIST_GetStatValue(nVersion, ptStatList, 350, 0);
@@ -1150,7 +1150,7 @@ static void sub_0000000140E22A40(D2GameStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140E22B20
-void sub_0000000140E22B20(unsigned char nVersion, UNIT* hUnit, int nState, D2StatListStrc* ptStatList)
+void sub_0000000140E22B20(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList)
 {
     SUNITEVENT_Unregister(SUNIT_GetGameFromUnit(hUnit), hUnit, 1, nState);
     if (UnitIsDead(hUnit) && sub_00000001409D2DB0(hUnit, nState))

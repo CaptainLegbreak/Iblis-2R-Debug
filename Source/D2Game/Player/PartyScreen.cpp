@@ -143,7 +143,7 @@ static bool PARTYSCREEN_SetPlayerListFlag(void* pArg1, UNIT* pArg2, UNIT* pArg3,
 // 0x0000000140F249B0
 bool GAME_HardcoreCheck(Game* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4)
 {
-    D2ClientStrc* pLocal1 = UnitGetClient(pArg2);
+    SCLIENT* pLocal1 = UnitGetClient(pArg2);
     if (!ClientTestFlag(pLocal1, 4))
         return false;
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp"
@@ -169,7 +169,7 @@ bool GAME_HardcoreCheck(Game* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4)
         nLocal2 = 10;
     }
     int nLocal3 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 109);
-    D2ClientStrc* pLocal4 = UnitGetClient((UNIT*)pArg3);
+    SCLIENT* pLocal4 = UnitGetClient((UNIT*)pArg3);
     PARTYSCREEN_SendEventUpdateToClient(pLocal4, nLocal3, nLocal2);
     return true;
 }
@@ -220,7 +220,7 @@ static void PARTYSCREEN_PlayerIterate_PartyJoined(void* pArg1, UNIT* pArg2, Obje
     if (nLocal2 == pLocal1->n10 && nLocal2 != 0xFFFF && pArg2 != pLocal1->p08)
     {
         int nLocal3 = UnitGetIdEx(pLocal1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 194);
-        D2ClientStrc* pLocal4 = UnitGetClient(pArg2);
+        SCLIENT* pLocal4 = UnitGetClient(pArg2);
         PARTYSCREEN_SendEventUpdateToClient(pLocal4, nLocal3, 7);
     }
     PLAYERLIST_SendPartyState(pArg2, pLocal1->p00);
@@ -256,7 +256,7 @@ bool PARTYSCREEN_AcceptInvitation(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, i
         PLAYERLIST_ResetPendingPartyInvitations(pArg1, pArg2);
     }
     int nLocal2 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 248);
-    D2ClientStrc* pLocal3 = UnitGetClient(pArg2);
+    SCLIENT* pLocal3 = UnitGetClient(pArg2);
     PARTYSCREEN_SendEventUpdateToClient(pLocal3, nLocal2, 8);
     Object_140F24DF0 tLocal4;
     memset(&tLocal4, 0, 24);
@@ -289,7 +289,7 @@ bool PARTYSCREEN_InvitationCancelled(void* pArg1, UNIT* pArg2, UNIT* pArg3, int 
     else
         PLAYERLIST_SetPartyState(pArg3, pArg2, 1);
     int nLocal1 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 292);
-    D2ClientStrc* pLocal2 = UnitGetClient(pArg3);
+    SCLIENT* pLocal2 = UnitGetClient(pArg3);
     PARTYSCREEN_SendEventUpdateToClient(pLocal2, nLocal1, 6);
     PLAYERLIST_SendPartyState(pArg2, pArg3);
     PLAYERLIST_SendPartyState(pArg3, pArg2);
@@ -312,7 +312,7 @@ bool PARTYSCREEN_ReceivedInvitation(void* pArg1, UNIT* pArg2, UNIT* pArg3, int n
     PLAYERLIST_SetPartyState(pArg2, pArg3, 4);
     PLAYERLIST_SetPartyState(pArg3, pArg2, 2);
     int nLocal1 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 326);
-    D2ClientStrc* pLocal2 = UnitGetClient(pArg3);
+    SCLIENT* pLocal2 = UnitGetClient(pArg3);
     PARTYSCREEN_SendEventUpdateToClient(pLocal2, nLocal1, 5);
     PLAYERLIST_SendPartyState(pArg2, pArg3);
     PLAYERLIST_SendPartyState(pArg3, pArg2);
@@ -372,7 +372,7 @@ static void PARTYSCREEN_PartyIterate_OpenHostility(void* pArg1, UNIT* pArg2, UNI
         sub_0000000140F2FC80(pArg1, pLocal1, pArg2);
         sub_0000000140F2FC80(pArg1, pArg2, pLocal1);
         int nLocal2 = UnitGetIdEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 413);
-        D2ClientStrc* pLocal3 = UnitGetClient(pArg2);
+        SCLIENT* pLocal3 = UnitGetClient(pArg2);
         PARTYSCREEN_SendEventUpdateToClient(pLocal3, nLocal2, 3);
     }
 }
@@ -386,7 +386,7 @@ static void PARTYSCREEN_OpenHostilityWithPlayerOrParty(void* pArg1, UNIT* pArg2,
         sub_0000000140F2FC80(pArg1, pArg2, pArg3);
         sub_0000000140F2FC80(pArg1, pArg3, pArg2);
         int nLocal2 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 434);
-        D2ClientStrc* pLocal3 = UnitGetClient(pArg3);
+        SCLIENT* pLocal3 = UnitGetClient(pArg3);
         PARTYSCREEN_SendEventUpdateToClient(pLocal3, nLocal2, 3);
         return;
     }
@@ -431,7 +431,7 @@ bool PARTYSCREEN_ToggleHostile(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
     {
         sub_0000000140F2FBF0(pArg1, pArg2, pArg3);
         int nLocal3 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 528);
-        D2ClientStrc* pLocal4 = UnitGetClient(pArg3);
+        SCLIENT* pLocal4 = UnitGetClient(pArg3);
         PARTYSCREEN_SendEventUpdateToClient(pLocal4, nLocal3, 4);
     }
     if (nArg4 != 0)

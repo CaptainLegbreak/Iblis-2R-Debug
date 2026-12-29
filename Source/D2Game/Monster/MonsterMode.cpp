@@ -28,7 +28,7 @@ struct Game;
 struct GameCreateInfo;
 struct IAllocator;
 struct Local;
-struct D2StatListStrc;
+struct TStats;
 struct Object_1409E8EF0;
 struct Object_1409E97E0;
 struct Object_140A3EBC0;
@@ -963,8 +963,8 @@ static void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3
                 hStatList = sub_0000000140912C50(hKiller, 0x800);
             if (hStatList)
             {
-                int nOwnerType = sub_0000000140914810((D2StatListStrc*)hStatList);
-                int nOwnerId = sub_0000000140914850((D2StatListStrc*)hStatList);
+                int nOwnerType = sub_0000000140914810((TStats*)hStatList);
+                int nOwnerId = sub_0000000140914850((TStats*)hStatList);
                 hOwner = (UNIT*)SUNIT_GetServerUnit(ptGame, nOwnerType, nOwnerId);
             }
             if (hOwner)
@@ -1043,7 +1043,7 @@ void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int 
         UNIT* hKiller = nullptr;
         if (hStatList)
         {
-            hKiller = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((D2StatListStrc*)((D2StatListStrc*)hStatList)), sub_0000000140914850((D2StatListStrc*)hStatList));
+            hKiller = (UNIT*)SUNIT_GetServerUnit(ptGame, sub_0000000140914810((TStats*)hStatList), sub_0000000140914850((TStats*)hStatList));
         }
         if (StatsGetState(hUnit, 54))
         {

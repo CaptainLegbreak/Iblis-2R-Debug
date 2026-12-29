@@ -28,7 +28,7 @@ struct D2PlayerDataStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2UnitStrc;
 struct Object_1402B3DB0;
 struct Object_140385C00;
@@ -200,7 +200,7 @@ bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, void* pArg3, void* pArg4);   /
 void sub_0000000140AF6210(void* pArg1, Object_140AF6210* pArg2);   // 0x0000000140AF6210
 void sub_0000000140AF6290(void* pArg1, int nArg2, int nArg3);   // 0x0000000140AF6290
 void sub_0000000140AF6300(void* pArg1, UNIT* hMissile);   // 0x0000000140AF6300
-bool sub_0000000140AF63E0(unsigned char nArg1, D2StatListStrc* pArg2, int* pArg3, int* pArg4);   // 0x0000000140AF63E0
+bool sub_0000000140AF63E0(unsigned char nArg1, TStats* pArg2, int* pArg3, int* pArg4);   // 0x0000000140AF63E0
 void sub_0000000140AF64D0(void* pArg1);   // 0x0000000140AF64D0
 void MISSILE_GetSpecialParamValue(Object_140AF6500* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5, unsigned char nArg6, unsigned char nArg7);   // 0x0000000140AF6500
 void sub_0000000140AF76A0(void* pArg1, void* pArg2, Object_140AF6500* pArg3, int nArg4);   // 0x0000000140AF76A0
@@ -607,7 +607,7 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 void* sub_000000014090E5C0(void*, int);   // 0x000000014090E5C0
 void sub_0000000140911060(void*);   // 0x0000000140911060
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 void sub_0000000140912270(UNIT*);   // 0x0000000140912270
 int StatsGetCurrentStat(UNIT*, int, unsigned short);   // 0x0000000140912380
 int sub_0000000140912590(UNIT*, int, unsigned short);   // 0x0000000140912590
@@ -619,14 +619,14 @@ int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 void sub_0000000140913780(UNIT*);   // 0x0000000140913780
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
 void sub_00000001409147C0(unsigned char, void*);   // 0x00000001409147C0
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 int sub_0000000140914E60(unsigned char, Object_140914E60*, int, int, unsigned short);   // 0x0000000140914E60
 void* sub_0000000140915D10(void*);   // 0x0000000140915D10
 int sub_00000001409160B0(UNIT*, void*);   // 0x00000001409160B0
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 int sub_0000000140916410(unsigned char, void*, int, int, int);   // 0x0000000140916410
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
 void* sub_000000014091D1D0(void*);   // 0x000000014091D1D0

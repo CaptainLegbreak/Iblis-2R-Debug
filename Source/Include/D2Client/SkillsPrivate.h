@@ -439,18 +439,18 @@ void RoomGetClientRooms(Object_14090BA80*, void**, int*);   // 0x000000014090BA8
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(D2UnitStrc*, int);   // 0x0000000140911C30
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 int sub_0000000140912590(void*, int, unsigned short);   // 0x0000000140912590
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620
 void sub_0000000140912830(UNIT*, int, int, unsigned short);   // 0x0000000140912830
 void* sub_0000000140913120(void*, void*);   // 0x0000000140913120
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
 void StatListSetStat(unsigned char, void*, int, int, unsigned short);   // 0x0000000140914E10
 void sub_0000000140915950(void*, void*);   // 0x0000000140915950
 int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 int sub_00000001409A1EA0(void*, int, int, int, ...);   // 0x00000001409A1EA0
 int sub_00000001409A2420(UNIT*, int, int, int);   // 0x00000001409A2420

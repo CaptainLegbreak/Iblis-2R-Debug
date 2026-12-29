@@ -5880,7 +5880,7 @@ void sSCmd_NewMonsterEx(void* pArg1)
                     int nLocal39 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)((UNIT*)pLocal32, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1443);
                     int nLocal40 = UnitGetType((UNIT*)pLocal32);
                     pLocal34 = sub_0000000140914660(64, 0, nLocal40, nLocal39);
-                    sub_0000000140914A40((D2StatListStrc*)pLocal34, 0);
+                    sub_0000000140914A40((TStats*)pLocal34, 0);
                     sub_0000000140911120((UNIT*)pLocal32, (D2StatListExStrc*)pLocal34, 1);
                 }
             }

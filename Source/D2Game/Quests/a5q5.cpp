@@ -482,7 +482,7 @@ __forceinline Tables_140383AF0* GetTables(unsigned char nVersion)
     BC_ASSERT(nVersion >= 1 && nVersion <= 3);
     return g_aDataTables[nVersion].pDataTables;
 }
-__forceinline unsigned int* StateBits(D2StatListStrc* pStats)
+__forceinline unsigned int* StateBits(TStats* pStats)
 {
     return reinterpret_cast<unsigned int*>(reinterpret_cast<unsigned char*>(pStats) + 0xAF0);
 }

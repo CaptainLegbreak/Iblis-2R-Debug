@@ -303,7 +303,7 @@ static void SUNITMSG_AppendUnitMessage(void* pArg1, void* pArg2);
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140DED050
-void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hClient)
+void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient)
 {
     D2UnitStrc* ptUnit = (D2UnitStrc*)hUnit;
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
@@ -392,7 +392,7 @@ void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hC
                 void* hSkill = SKILLS_GetHighestLevelSkillFromUnitAndId(hUnit, nSkillId, 0);
                 if (!hSkill)
                     continue;
-                ((void(*)(D2ClientStrc*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(hClient, hUnit, nSkillId, SkillsGetLevel(hUnit, hSkill, 0, 0), 0);
+                ((void(*)(SCLIENT*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(hClient, hUnit, nSkillId, SkillsGetLevel(hUnit, hSkill, 0, 0), 0);
             }
         }
         D2GAME_STATES_SendStates((D2UnitStrc*)hUnit, hClient, 1);
@@ -472,7 +472,7 @@ void UnitSendRemoveToClient(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140DEDC30
-void sub_0000000140DEDC30(UNIT* pArg1, D2ClientStrc* pArg2)
+void sub_0000000140DEDC30(UNIT* pArg1, SCLIENT* pArg2)
 {
     UNIT* pLocal1 = pArg1;
     UNIT* pLocal2 = pLocal1->pB8;
@@ -487,7 +487,7 @@ void sub_0000000140DEDC30(UNIT* pArg1, D2ClientStrc* pArg2)
 }
 
 // 0x0000000140DEDCD0
-void D2GAME_STATES_SendStates(D2UnitStrc* pUnit, D2ClientStrc* pClient, int bPlayer)
+void D2GAME_STATES_SendStates(D2UnitStrc* pUnit, SCLIENT* pClient, int bPlayer)
 {
     if (bPlayer)
     {
@@ -517,7 +517,7 @@ void SUNITMSG_SendOverlay(UNIT* pArg1, void* pArg2)
 }
 
 // 0x0000000140DEDE30
-void SUNITMSG_SendHoverText(UNIT* pArg1, D2ClientStrc* pArg2)
+void SUNITMSG_SendHoverText(UNIT* pArg1, SCLIENT* pArg2)
 {
     void* pLocal1 = UNITS_GetHoverText(pArg1);
     if (pLocal1)
@@ -660,7 +660,7 @@ void D2GAME_SUNITMSG_FreeUnitMessages(UNIT* pArg1)
 }
 
 // 0x0000000140DEE4A0
-void SUNITMSG_SendQueuedMessages(UNIT* pArg1, D2ClientStrc* pArg2)
+void SUNITMSG_SendQueuedMessages(UNIT* pArg1, SCLIENT* pArg2)
 {
     if (!pArg1->p168)
     {
@@ -717,7 +717,7 @@ void SUNITMSG_SendQueuedMessages(UNIT* pArg1, D2ClientStrc* pArg2)
             D2GAME_PACKETS_SendPacket0x23(pArg2, (unsigned char)UnitGetType(pArg1), UnitGetIdEx(pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 0x494), *(unsigned char*)((char*)pLocal1 + 22), *(unsigned short*)((char*)pLocal1 + 20), *(int*)((char*)pLocal1 + 16));
             break;
         case 33:
-            ((void(*)(D2ClientStrc*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(pArg2, pArg1, pLocal1->n10, pLocal1->n12, pLocal1->n13);
+            ((void(*)(SCLIENT*, UNIT*, unsigned short, unsigned char, int))D2GAME_PACKETS_SendPacket0x21_UpdateSkills)(pArg2, pArg1, pLocal1->n10, pLocal1->n12, pLocal1->n13);
         }
         pLocal1 = (Object_140DEE410_1*)pLocal1->p00;
     }
@@ -809,7 +809,7 @@ void SUNITMSG_QueueMonsterPrecache(void* pArg1, unsigned short nArg2)
 }
 
 // 0x0000000140DEEFB0
-void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
+void UnitSendStates(UNIT* hUnit, SCLIENT* hClient)
 {
 #line 378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
     BC_ASSERT(DataTablesGetNumStates(UnitGetGameVersion(hUnit)) <= MAX_STATES);
@@ -964,7 +964,7 @@ void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient)
 }
 
 // 0x0000000140DEFC30
-void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient)
+void UnitSendStatesChangeEx(UNIT* hUnit, SCLIENT* hClient)
 {
 #line 550 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
     BC_ASSERT(DataTablesGetNumStateBlocks(UnitGetGameVersion(hUnit)) <= MAX_STATE_BLOCKS);

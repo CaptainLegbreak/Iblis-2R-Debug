@@ -45,7 +45,7 @@ struct Object_140BCB140;
 struct Object_140BCB140_1;
 struct Object_140BCB140_4;
 struct Object_140C680E0;
-struct D2ClientStrc;
+struct SCLIENT;
 struct Object_140BCB140_8;
 struct Object_140BCBB20;
 struct Object_140BCBB20_1;
@@ -676,7 +676,7 @@ static int PLRSAVE_ClearValue(void* pArg1, void* pArg2, void* pArg3, int nArg4, 
 static int PLRSAVE_ReadCorpse(D2GameStrc* pArg1, UNIT* pArg2, Object_140BD9EB0_1* pArg3, int nArg4, int nArg5, int* pArg6);
 static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BD4A90_1* pArg3, unsigned int nArg4, int nArg5, Object_140BD3C20* pArg6);
 static int PLRSAVE_ReadHotkeySection(void* pArg1, void* pArg2, void* pArg3, unsigned int nArg4, void*, Object_140BD3C20* pArg6);
-static int PLRSAVE_ReadSaveFromClient(void* pArg1, D2ClientStrc* pArg2, void** phUnit, void* pArg4, int nArg5, int nArg6);
+static int PLRSAVE_ReadSaveFromClient(void* pArg1, SCLIENT* pArg2, void** phUnit, void* pArg4, int nArg5, int nArg6);
 void sub_0000000140BE0BA0(Object_140BE0BA0* pArg1);
 static void sub_0000000140BE0F30(Object_140BD0490* pArg1);
 static void sub_0000000140BE12E0(Object_140BE12E0* pArg1);
@@ -694,7 +694,7 @@ void GameSaveClients(void* ptGame, void* pArg2)
 {
 #line 2730 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
     BC_ASSERT(ptGame);
-    for (D2ClientStrc* pLocal1 = (D2ClientStrc*)sub_0000000140C83BB0(ptGame); pLocal1; pLocal1 = CLIENTS_GetNext(pLocal1))
+    for (SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C83BB0(ptGame); pLocal1; pLocal1 = CLIENTS_GetNext(pLocal1))
     {
         UNIT* pLocal2 = ClientGetControlUnit(pLocal1, 0);
         if (pLocal2)
@@ -707,7 +707,7 @@ void GameSaveClients(void* ptGame, void* pArg2)
 int sub_0000000140BCAED0(void* pArg1, void* pArg2, void* pArg3, void** pArg4)
 {
     int nLocal1 = 0;
-    nLocal1 = PLRSAVE_ReadSaveFromClient(pArg1, (D2ClientStrc*)pArg2, (void**)pArg4, nullptr, 0, 0);
+    nLocal1 = PLRSAVE_ReadSaveFromClient(pArg1, (SCLIENT*)pArg2, (void**)pArg4, nullptr, 0, 0);
     if (nLocal1 != 0)
         return nLocal1;
 #line 6339 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
@@ -871,7 +871,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
                     if (StatsGetState((UNIT*)pArg2, 186))
                     {
                         void* pLocal24 = UnitGetClient((UNIT*)pArg2);
-                        void* pLocal25 = ClientGetControlUnit((D2ClientStrc*)pLocal24, 0);
+                        void* pLocal25 = ClientGetControlUnit((SCLIENT*)pLocal24, 0);
                         int nLocal26 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x14E8);
                         void* pLocal27 = UNITS_GetInventory((UNIT*)pLocal25, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x14E8);
                         void* pLocal28 = sub_0000000140A6AB90(pLocal27, nLocal26);
@@ -896,7 +896,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
                 ITEMS_RemoveFromAllPlayers(pArg1, (UNIT*)pLocal17);
                 pLocal10 = 0;
                 pLocal17 = 0;
-                D2ClientStrc* pLocal32 = UnitGetType((UNIT*)pArg2) == 1 ? (D2ClientStrc*)UnitGetClient((UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2)) : (D2ClientStrc*)UnitGetClient((UNIT*)pArg2);
+                SCLIENT* pLocal32 = UnitGetType((UNIT*)pArg2) == 1 ? (SCLIENT*)UnitGetClient((UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2)) : (SCLIENT*)UnitGetClient((UNIT*)pArg2);
                 if (pLocal32)
                 {
                     LOGMANAGER_LogWritePrefixedLine("ITEM", "5E67D28D-4FE0-4B63-B302-83767B9B9DB5 Game Account Id: %llu, NameId: %04X", (*(void **)&pLocal32->nAccountId), pLocal23 ? pLocal23->wRuneId : (unsigned short)65535);
@@ -912,7 +912,7 @@ int sub_0000000140BCB140(D2GameStrc* pArg1, void* pArg2, int nArg3, Object_140BC
     STATLIST_SetUnitStat((UNIT*)sharedStashUnit, 15, nLocal2, 0);
     int nLocal33 = UnitGetIdEx((UNIT*)sharedStashUnit, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x1506);
     void* pLocal34 = UnitGetClient((UNIT*)pArg2);
-    sub_0000000140C776C0((D2ClientStrc*)pLocal34, 32, nLocal33, 15, nLocal2, 0);
+    sub_0000000140C776C0((SCLIENT*)pLocal34, 32, nLocal33, 15, nLocal2, 0);
     return 0;
 }
 
@@ -2870,9 +2870,9 @@ static void GameSaveClient(D2GameStrc* pArg1, void* pArg2, void* pArg3, void* pA
 // 0x0000000140BD38E0
 static void PLRSAVE_AttachPlayerToClient(void* pArg1, void* pArg2, void* pArg3)
 {
-    ClientSetPlayerUnit((D2ClientStrc*)pArg3, (UNIT*)pArg2);
+    ClientSetPlayerUnit((SCLIENT*)pArg3, (UNIT*)pArg2);
     UnitSetClient((UNIT*)pArg2, pArg3);
-    UnitSetPlayerName((UNIT*)pArg2, ClientGetPlayerName((D2ClientStrc*)pArg3));
+    UnitSetPlayerName((UNIT*)pArg2, ClientGetPlayerName((SCLIENT*)pArg3));
     SUNIT_InitSeed((UNIT*)pArg2, (D2SeedStrc*)sub_0000000140BA5230(pArg1));
     UNITS_ChangeAnimMode((UNIT*)pArg2, 1);
 }
@@ -2889,8 +2889,8 @@ static int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BDB
     int nLocal1 = ClientGetClassId(pArg2);
     void* pLocal2 = sub_0000000140C98E50(0, nLocal1, 0, 0, pArg1, 0, 0, 0, 0, 0);
     PLRSAVE_AttachPlayerToClient(pArg1, pLocal2, pArg2);
-    SUNITMSG_SendUnitToClient(pArg1, (UNIT*)pLocal2, (D2ClientStrc*)pArg2);
-    unsigned char nLocal3 = (unsigned char)ClientGetAct((D2ClientStrc*)pArg2);
+    SUNITMSG_SendUnitToClient(pArg1, (UNIT*)pLocal2, (SCLIENT*)pArg2);
+    unsigned char nLocal3 = (unsigned char)ClientGetAct((SCLIENT*)pArg2);
     sub_0000000140DAFF50(pArg1, pLocal2, nLocal3);
     PLAYER_CreateStartItemsFromCharStatsTxt(pLocal2, pArg1, nLocal3);
     D2PlayerDataStrc* pLocal4 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pLocal2);
@@ -2909,7 +2909,7 @@ static int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BDB
     }
     if (sub_0000000140336860() && (*(E8*)&pArg1->gameVersion) != (E8)1)
     {
-        int nLocal8 = sub_0000000140DC7590(pArg1, (D2ClientStrc*)pArg2, pLocal2);
+        int nLocal8 = sub_0000000140DC7590(pArg1, (SCLIENT*)pArg2, pLocal2);
         if (nLocal8)
         {
             return nLocal8;
@@ -2922,7 +2922,7 @@ static int PLRSAVE_CreateNewPlayer(D2GameStrc* pArg1, void* pArg2, Object_140BDB
 }
 
 // 0x0000000140BD3C20
-int PLRSAVE_ReadLegacyHeader(D2GameStrc* pArg1, D2ClientStrc* pArg2, void* pArg3, Object_140BD3C20_9* pArg4, Object_140BD3C20_5* pArg5, Object_140BD3C20_7* pArg6, Object_140BD3C20_10* pArg7, Object_140BD3C20_11* pArg8, Object_140BD3C20_13* pArg9, Object_140BD3C20_14* pArg10, Object_140BD3C20* pArg11, Object_140BD3C20_4* pArg12)
+int PLRSAVE_ReadLegacyHeader(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3, Object_140BD3C20_9* pArg4, Object_140BD3C20_5* pArg5, Object_140BD3C20_7* pArg6, Object_140BD3C20_10* pArg7, Object_140BD3C20_11* pArg8, Object_140BD3C20_13* pArg9, Object_140BD3C20_14* pArg10, Object_140BD3C20* pArg11, Object_140BD3C20_4* pArg12)
 {
     pArg11->n00 = 0;
     Object_140BD3C20_1 tLocal1;
@@ -3023,7 +3023,7 @@ int PLRSAVE_ReadLegacyHeader(D2GameStrc* pArg1, D2ClientStrc* pArg2, void* pArg3
     strncpy((char*)((unsigned char*)&pArg2->szName), (const char*)(&tLocal1.n08), 61);
     ClientSetSaveFlags(pArg2, *(unsigned short*)((char*)&tLocal1 + 24));
     pArg6->n00 = tLocal1.n04;
-    ((void(*)(D2ClientStrc*, unsigned char))ClientSetWeaponSwitch)(pArg2, tLocal1.n18 & 0x2000 ? true : false);
+    ((void(*)(SCLIENT*, unsigned char))ClientSetWeaponSwitch)(pArg2, tLocal1.n18 & 0x2000 ? true : false);
     int nLocal5;
     if (pArg1->bDifficultyLevel == nLocal3)
     {
@@ -3072,7 +3072,7 @@ int PLRSAVE_ReadLegacyHeader(D2GameStrc* pArg1, D2ClientStrc* pArg2, void* pArg3
                 nLocal9 = -1;
             }
         }
-        ClientSetHotkeySkill((D2ClientStrc*)(pArg2), nLocal8, nLocal9, tLocal1.a46[nLocal8].n01, -1);
+        ClientSetHotkeySkill((SCLIENT*)(pArg2), nLocal8, nLocal9, tLocal1.a46[nLocal8].n01, -1);
     }
     int nLocal10 = tLocal1.n56;
     if (nLocal10 >= 156 && nLocal10 <= 216)
@@ -3241,7 +3241,7 @@ int PLRSAVE_ReadLegacyStats(D2GameStrc* pArg1, void* pArg2, Object_140BD4A90_1* 
 }
 
 // 0x0000000140BD4CA0
-void PLRSAVE_SetSkillIfLevelSet(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pArg3, int nArg4, unsigned char nArg5)
+void PLRSAVE_SetSkillIfLevelSet(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3, int nArg4, unsigned char nArg5)
 {
     if (nArg5)
     {
@@ -3250,7 +3250,7 @@ void PLRSAVE_SetSkillIfLevelSet(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pA
 }
 
 // 0x0000000140BD4CF0
-int PLRSAVE_ReadLegacySkills(D2GameStrc* ptGame, D2ClientStrc* ptClient, UNIT* hPlayer, unsigned short* pData, int nArg5, int nArg6, int* pnRead)
+int PLRSAVE_ReadLegacySkills(D2GameStrc* ptGame, SCLIENT* ptClient, UNIT* hPlayer, unsigned short* pData, int nArg5, int nArg6, int* pnRead)
 {
     int nRead = 0;
     *pnRead = 0;
@@ -3605,7 +3605,7 @@ int sub_0000000140BD6380_IsDuplicateItem(D2GameStrc* ptGame, UNIT* hUnit, const 
             hOwner = AIGENERAL_GetMinionOwner(hOwner);
         if (hOwner)
         {
-            D2ClientStrc* ptClient = UnitGetClient(hOwner);
+            SCLIENT* ptClient = UnitGetClient(hOwner);
             if (ptClient)
             {
                 ClientGetCharacterId(ptClient, &nCharacterId);
@@ -3665,22 +3665,22 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
         }
         void* pLocal8 = sub_0000000140912DF0((UNIT*)pArg3, 0, 64);
         int nLocal9 = ItemGetFileIndex((UNIT*)pArg3);
-        if (ITEMSIsA((UNIT*)pArg3, 10) && nLocal9 == 122 && !STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal8, 127, 0))
+        if (ITEMSIsA((UNIT*)pArg3, 10) && nLocal9 == 122 && !STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal8, 127, 0))
         {
             nLocal1 = 1;
             nLocal3 = 0xFBD;
         }
-        if (ITEMSIsA((UNIT*)pArg3, 19) && nLocal9 == 242 && STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal8, 127, 0) > 0)
+        if (ITEMSIsA((UNIT*)pArg3, 19) && nLocal9 == 242 && STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal8, 127, 0) > 0)
         {
             nLocal1 = 1;
             nLocal3 = 0xFC3;
         }
-        if (ITEMSIsA((UNIT*)pArg3, 10) && nLocal9 == 122 && STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal8, 105, 0) > 0 && STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal8, 127, 0) != 1)
+        if (ITEMSIsA((UNIT*)pArg3, 10) && nLocal9 == 122 && STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal8, 105, 0) > 0 && STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal8, 127, 0) != 1)
         {
             nLocal1 = 1;
             nLocal3 = 0xFC9;
         }
-        if (ITEMSIsA((UNIT*)pArg3, 37) && nLocal9 == 205 && STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal8, 127, 0) > 0)
+        if (ITEMSIsA((UNIT*)pArg3, 37) && nLocal9 == 205 && STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal8, 127, 0) > 0)
         {
             nLocal1 = 1;
             nLocal3 = 0xFCF;
@@ -3806,7 +3806,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                 nLocal1 = 1;
                 nLocal3 = 0x1049;
             }
-            int nLocal40 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 39, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 43, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 41, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 45, 0);
+            int nLocal40 = STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 39, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 43, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 41, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 45, 0);
             if (nLocal40 > 0)
             {
                 if ((nLocal35 && ITEMS_GetClassOfClassSpecificItem((UNIT*)pArg3) != 3) || (nLocal34 && nLocal40 > 60) || (nLocal27 && nLocal40 > 300) || (!nLocal27 && nLocal40 > 300))
@@ -3820,7 +3820,7 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                     nLocal3 = 0x105C;
                 }
             }
-            nLocal40 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 36, 0);
+            nLocal40 = STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 36, 0);
             if (nLocal40 > 20)
             {
                 if (nLocal28)
@@ -3867,13 +3867,13 @@ int sub_0000000140BD6700(Object_140BD6700* pArg1, void* pArg2, void* pArg3, unsi
                     nLocal3 = 0x107F;
                 }
             }
-            nLocal40 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 143, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 149, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 145, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 147, 0);
+            nLocal40 = STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 143, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 149, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 145, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 147, 0);
             if (nLocal40 > 0 && (nLocal35 || nLocal25 || nLocal34 || nLocal40 > 110))
             {
                 nLocal1 = 1;
                 nLocal3 = 0x108A;
             }
-            nLocal40 = STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 142, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 148, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 144, 0) + STATLIST_GetStatValue(pArg1->n106, (D2StatListStrc*)pLocal20, 146, 0);
+            nLocal40 = STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 142, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 148, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 144, 0) + STATLIST_GetStatValue(pArg1->n106, (TStats*)pLocal20, 146, 0);
             if (nLocal40 > 0 && (nLocal35 || nLocal25 || nLocal34 || nLocal40 > 30))
             {
                 nLocal1 = 1;
@@ -4739,7 +4739,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 unsigned short nLocal32 = 373;
                 for (; nLocal32 < 426; ++nLocal32)
                 {
-                    if (STATLIST_GetStatValue(pArg1->gameVersion, (D2StatListStrc*)pLocal31, 107, nLocal32) > 0)
+                    if (STATLIST_GetStatValue(pArg1->gameVersion, (TStats*)pLocal31, 107, nLocal32) > 0)
                     {
                         nLocal20 = 1;
                         break;
@@ -4896,7 +4896,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                     if (StatsGetState((UNIT*)pArg2, 186))
                     {
                         void* pLocal66 = UnitGetClient((UNIT*)pArg2);
-                        void* pLocal67 = ClientGetControlUnit((D2ClientStrc*)pLocal66, 0);
+                        void* pLocal67 = ClientGetControlUnit((SCLIENT*)pLocal66, 0);
                         int nLocal68 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x141F);
                         void* pLocal69 = UNITS_GetInventory((UNIT*)pLocal67, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp", 0x141F);
                         void* pLocal70 = sub_0000000140A6AB90(pLocal69, nLocal68);
@@ -4921,7 +4921,7 @@ int PLRSAVE_ReadItems(D2GameStrc* pArg1, void* pArg2, Object_140BD8740* pArg3, u
                 ITEMS_RemoveFromAllPlayers(pArg1, (UNIT*)pLocal59);
                 pLocal21 = 0;
                 pLocal59 = 0;
-                D2ClientStrc* pLocal74 = UnitGetType((UNIT*)pArg2) == 1 ? (D2ClientStrc*)UnitGetClient((UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2)) : (D2ClientStrc*)UnitGetClient((UNIT*)pArg2);
+                SCLIENT* pLocal74 = UnitGetType((UNIT*)pArg2) == 1 ? (SCLIENT*)UnitGetClient((UNIT*)AIGENERAL_GetMinionOwner((UNIT*)pArg2)) : (SCLIENT*)UnitGetClient((UNIT*)pArg2);
                 if (pLocal74)
                 {
                     LOGMANAGER_LogWritePrefixedLine("ITEM", "03662289-16C3-4080-B4B9-AD13AC8182ED Game Account Id: %llu, NameId: %04X", (*(void **)&pLocal74->nAccountId), pLocal65 ? pLocal65->wRuneId : (unsigned short)65535);
@@ -4997,7 +4997,7 @@ static int PLRSAVE_ReadCorpse(D2GameStrc* pArg1, UNIT* pArg2, Object_140BD9EB0_1
     }
     UNITS_SetUnitFlag04(pLocal3, 0);
     sub_00000001409F4720(pLocal3, 1);
-    D2ClientStrc* pLocal4 = UnitGetClient(pArg2);
+    SCLIENT* pLocal4 = UnitGetClient(pArg2);
     ((void(*)(void*, void*))UnitSetClient)(pLocal3, pLocal4);
     UnitSetPlayerName(pLocal3, ((void*(*)(void*))ClientGetPlayerName)(pLocal4));
     SUNIT_InitSeed(pLocal3, (D2SeedStrc*)sub_0000000140BA5230(pArg1));
@@ -5318,7 +5318,7 @@ static int PLRSAVE_ReadHotkeySection(void* pArg1, void* pArg2, void* pArg3, unsi
                 nLocal5 = -1;
             }
         }
-        ClientSetHotkeySkill((D2ClientStrc*)((D2ClientStrc*)pLocal1), nLocal3, nLocal5, ((Object_140BDAE60_1*)pLocal2)[nLocal4].n01, -1);
+        ClientSetHotkeySkill((SCLIENT*)pLocal1, nLocal3, nLocal5, ((Object_140BDAE60_1*)pLocal2)[nLocal4].n01, -1);
     }
     if (nArg4 > 81)
     {
@@ -5352,7 +5352,7 @@ int D2GAME_SAVE_ProcessSaveFile(D2GameStrc* pArg1, void* pArg2, void* pArg3, int
     int nLocal8;
     unsigned int nLocal10;
     int nLocal5;
-    tLocal4.n00 = PLRSAVE_ReadLegacyHeader(pArg1, (D2ClientStrc*)pArg2, pLocal2, (Object_140BD3C20_9*)(&pLocal1), (Object_140BD3C20_5*)(&nLocal5), (Object_140BD3C20_7*)(&nLocal6), (Object_140BD3C20_10*)(&pLocal7), (Object_140BD3C20_11*)(&nLocal8), (Object_140BD3C20_13*)(&nLocal9), (Object_140BD3C20_14*)(&nLocal10), (Object_140BD3C20*)(&tLocal4.n04), (Object_140BD3C20_4*)(&nLocal3));
+    tLocal4.n00 = PLRSAVE_ReadLegacyHeader(pArg1, (SCLIENT*)pArg2, pLocal2, (Object_140BD3C20_9*)(&pLocal1), (Object_140BD3C20_5*)(&nLocal5), (Object_140BD3C20_7*)(&nLocal6), (Object_140BD3C20_10*)(&pLocal7), (Object_140BD3C20_11*)(&nLocal8), (Object_140BD3C20_13*)(&nLocal9), (Object_140BD3C20_14*)(&nLocal10), (Object_140BD3C20*)(&tLocal4.n04), (Object_140BD3C20_4*)(&nLocal3));
     if (tLocal4.n00)
     {
         return tLocal4.n00;
@@ -5407,7 +5407,7 @@ int D2GAME_SAVE_ProcessSaveFile(D2GameStrc* pArg1, void* pArg2, void* pArg3, int
     }
     nArg4 -= tLocal4.n04;
     pLocal2 = &((char*)pLocal2)[tLocal4.n04];
-    tLocal4.n00 = PLRSAVE_ReadLegacySkills(pArg1, (D2ClientStrc*)pArg2, (UNIT*)pLocal1, (unsigned short*)pLocal2, nLocal8, nLocal6, (int*)(&tLocal4.n04));
+    tLocal4.n00 = PLRSAVE_ReadLegacySkills(pArg1, (SCLIENT*)pArg2, (UNIT*)pLocal1, (unsigned short*)pLocal2, nLocal8, nLocal6, (int*)(&tLocal4.n04));
     if (tLocal4.n00)
     {
         return tLocal4.n00;
@@ -5426,7 +5426,7 @@ int D2GAME_SAVE_ProcessSaveFile(D2GameStrc* pArg1, void* pArg2, void* pArg3, int
     (*(unsigned int*)&pLocal15->nRightSkillId) = nLocal10;
     if (sub_0000000140336860() && (*(E8*)&pArg1->gameVersion) != (E8)1)
     {
-        tLocal4.n00 = sub_0000000140DC7590(pArg1, (D2ClientStrc*)pArg2, pLocal1);
+        tLocal4.n00 = sub_0000000140DC7590(pArg1, (SCLIENT*)pArg2, pLocal1);
         if (tLocal4.n00)
         {
             goto L_BDB7D6;
@@ -5482,9 +5482,9 @@ L_BDB7D6:;
     unsigned char nLocal18 = (unsigned char)(*(E8*)&pArg1->gameVersion);
     int nLocal19 = DATATBLS_GetLevelThreshold(nLocal18, nLocal17, nLocal16);
     STATLIST_SetUnitStat((UNIT*)pLocal1, 30, nLocal19, 0);
-    if (ClientGetSwitchWeapon((D2ClientStrc*)((D2ClientStrc*)pArg2)))
+    if (ClientGetSwitchWeapon((SCLIENT*)pArg2))
     {
-        sub_0000000140C7CDC0((D2ClientStrc*)pArg2);
+        sub_0000000140C7CDC0((SCLIENT*)pArg2);
     }
     return 0;
 }
@@ -5613,7 +5613,7 @@ int PLRSAVE_ReadSaveData(void* pArg1, void* pArg2, void* pArg3, int nArg4, void*
 }
 
 // 0x0000000140BDC070
-static int PLRSAVE_ReadSaveFromClient(void* pArg1, D2ClientStrc* pArg2, void** phUnit, void* pArg4, int nArg5, int nArg6)
+static int PLRSAVE_ReadSaveFromClient(void* pArg1, SCLIENT* pArg2, void** phUnit, void* pArg4, int nArg5, int nArg6)
 {
 #line 6293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave.cpp"
     BC_ASSERT(phUnit);

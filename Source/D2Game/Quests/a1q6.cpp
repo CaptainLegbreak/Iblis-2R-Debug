@@ -430,7 +430,7 @@ static void ACT1Q6_SetPrimaryGoalDone(D2GameStrc* pArg1, void* pArg2, void* pArg
     sub_00000001409A5220(pArg3, 6, 1);
     int nLocal1 = pArg1->bDifficultyLevel;
     void* pLocal2 = UnitGetClient((UNIT*)pArg2);
-    CLIENTS_UpdateCharacterProgression((D2ClientStrc*)pLocal2, 1, nLocal1);
+    CLIENTS_UpdateCharacterProgression((SCLIENT*)pLocal2, 1, nLocal1);
 }
 
 // 0x0000000140F1DBF0

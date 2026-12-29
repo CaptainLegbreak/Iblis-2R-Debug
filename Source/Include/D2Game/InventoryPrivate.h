@@ -78,12 +78,12 @@ void D2GAME_SendP0x9C_ItemAction_ToCursor(void*, void*, void*, int);   // 0x0000
 void sub_0000000140C7D570(void*, void*, void*, int);   // 0x0000000140C7D570
 void sub_0000000140C7D5E0(void*, UNIT*, UNIT*, int, int);   // 0x0000000140C7D5E0
 void* ClientGetGame(void*);   // 0x0000000140C82120
-UNIT* ClientGetControlUnit(D2ClientStrc*, int);   // 0x0000000140C82910
-D2ClientStrc* sub_0000000140C83BB0(D2GameStrc*);   // 0x0000000140C83BB0
-D2ClientStrc* CLIENTS_GetNext(D2ClientStrc*);   // 0x0000000140C83BD0
-ROOM* ClientGetRoom(D2ClientStrc*);   // 0x0000000140C86E00
+UNIT* ClientGetControlUnit(SCLIENT*, int);   // 0x0000000140C82910
+SCLIENT* sub_0000000140C83BB0(D2GameStrc*);   // 0x0000000140C83BB0
+SCLIENT* CLIENTS_GetNext(SCLIENT*);   // 0x0000000140C83BD0
+ROOM* ClientGetRoom(SCLIENT*);   // 0x0000000140C86E00
 void GameFreeUnit(void*, void*);   // 0x0000000140C98F80
-D2ClientStrc* UnitGetClient(UNIT*);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* sub_0000000140C9E3B0(D2GameStrc*, UNIT*);   // 0x0000000140C9E3B0
 bool sub_0000000140C9E770(void*);   // 0x0000000140C9E770
 UNIT* AIGENERAL_GetMinionOwner(UNIT*);   // 0x0000000140CC44A0

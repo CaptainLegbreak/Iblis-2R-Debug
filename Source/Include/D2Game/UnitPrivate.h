@@ -152,7 +152,7 @@ void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStr
 void GameFreeUnit(D2GameStrc* ptGame, D2UnitStrc* pArg2);   // 0x0000000140C98F80
 void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pArg3);   // 0x0000000140C992A0
 void UnitSetClient(UNIT* hUnit, void* pArg2);   // 0x0000000140C99860
-D2ClientStrc* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
+SCLIENT* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140C99960(void* pArg1, void* pArg2);   // 0x0000000140C99960
 void sub_0000000140C999B0(Object_140C999B0* pArg1, void* pArg2);   // 0x0000000140C999B0
 void* SUNIT_GetNextUnitFromList(UNIT* pArg1);   // 0x0000000140C99A20
@@ -283,12 +283,12 @@ int sub_0000000140D860C0(void* pArg1);   // 0x0000000140D860C0
 void* sub_0000000140D86140(Object_140D83140* pArg1);   // 0x0000000140D86140
 
 // SUnitMsg.cpp
-void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, D2ClientStrc* hClient);   // 0x0000000140DED050
+void SUNITMSG_SendUnitToClient(D2GameStrc* ptGame, UNIT* hUnit, SCLIENT* hClient);   // 0x0000000140DED050
 void UnitSendRemoveToClient(void* pArg1, void* pArg2);   // 0x0000000140DEDBA0
-void sub_0000000140DEDC30(UNIT* pArg1, D2ClientStrc* pArg2);   // 0x0000000140DEDC30
-void D2GAME_STATES_SendStates(D2UnitStrc* pUnit, D2ClientStrc* pClient, int bPlayer);   // 0x0000000140DEDCD0
+void sub_0000000140DEDC30(UNIT* pArg1, SCLIENT* pArg2);   // 0x0000000140DEDC30
+void D2GAME_STATES_SendStates(D2UnitStrc* pUnit, SCLIENT* pClient, int bPlayer);   // 0x0000000140DEDCD0
 void SUNITMSG_SendOverlay(UNIT* pArg1, void* pArg2);   // 0x0000000140DEDD20
-void SUNITMSG_SendHoverText(UNIT* pArg1, D2ClientStrc* pArg2);   // 0x0000000140DEDE30
+void SUNITMSG_SendHoverText(UNIT* pArg1, SCLIENT* pArg2);   // 0x0000000140DEDE30
 void SUNITMSG_QueueItemSkillOnUnit(void* pArg1, unsigned int nArg2, int nArg3, int nArg4, int nArg5, unsigned char nArg6);   // 0x0000000140DEE000
 void SUNITMSG_QueueItemSkillOnPosition(void* pArg1, unsigned int nArg2, int nArg3, unsigned short nArg4, unsigned short nArg5, unsigned char nArg6);   // 0x0000000140DEE0B0
 void D2GAME_MERCS_SendStat(UNIT* pArg1, unsigned short nArg2, int nArg3);   // 0x0000000140DEE160
@@ -296,18 +296,18 @@ void sub_0000000140DEE230(UNIT* pArg1, unsigned short nArg2, int nArg3, int nArg
 void sub_0000000140DEE2F0(void* pArg1, int nArg2, unsigned short nArg3, int nArg4);   // 0x0000000140DEE2F0
 void sub_0000000140DEE380(void* pArg1, unsigned short nArg2, unsigned char nArg3, unsigned char nArg4);   // 0x0000000140DEE380
 void D2GAME_SUNITMSG_FreeUnitMessages(UNIT* pArg1);   // 0x0000000140DEE410
-void SUNITMSG_SendQueuedMessages(UNIT* pArg1, D2ClientStrc* pArg2);   // 0x0000000140DEE4A0
+void SUNITMSG_SendQueuedMessages(UNIT* pArg1, SCLIENT* pArg2);   // 0x0000000140DEE4A0
 void SUNITMSG_QueueSkillEvent(UNIT* pArg1, UNIT* pArg2, unsigned short nArg3, unsigned short nArg4, int nArg5, int nArg6, unsigned char nArg7);   // 0x0000000140DEEBB0
 void SUNITMSG_QueueSkillStop(UNIT* pArg1, unsigned int nArg2);   // 0x0000000140DEECE0
 void sub_0000000140DEEDD0(void* pArg1, unsigned char nArg2);   // 0x0000000140DEEDD0
 void sub_0000000140DEEE70(UNIT* pArg1, UNIT* pArg2, unsigned char nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140DEEE70
 void SUNITMSG_QueueMonsterPrecache(void* pArg1, unsigned short nArg2);   // 0x0000000140DEEF40
-void UnitSendStates(UNIT* hUnit, D2ClientStrc* hClient);   // 0x0000000140DEEFB0
-void UnitSendStatesChangeEx(UNIT* hUnit, D2ClientStrc* hClient);   // 0x0000000140DEFC30
+void UnitSendStates(UNIT* hUnit, SCLIENT* hClient);   // 0x0000000140DEEFB0
+void UnitSendStatesChangeEx(UNIT* hUnit, SCLIENT* hClient);   // 0x0000000140DEFC30
 void* sub_0000000140DF1520(Object_140DF1520* pArg1);   // 0x0000000140DF1520
 
 // SUnitNpc.cpp
-void sub_0000000140DF2480(D2GameStrc* pArg1, D2ClientStrc* pArg2, UNIT* pArg3);   // 0x0000000140DF2480
+void sub_0000000140DF2480(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3);   // 0x0000000140DF2480
 int sub_0000000140DF2770(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140DF2770
 int sub_0000000140DF2860(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, unsigned short nArg8, unsigned int nArg9, unsigned char nArg10, unsigned char nArg11);   // 0x0000000140DF2860
 int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID, int nInvPage, D2ItemCellStrc tCell, D2ItemPlaceStrc tPlace, unsigned int cost, bool bGamble, bool bFillStack, bool bForce);   // 0x0000000140DF3700
@@ -418,7 +418,7 @@ void* sub_000000014090E170(void*);   // 0x000000014090E170
 void* sub_0000000140910040(void*, void*);   // 0x0000000140910040
 int sub_0000000140910CB0(void*, void*);   // 0x0000000140910CB0
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120
-D2StatListStrc* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
+TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 void* sub_0000000140911CF0(UNIT*, int, int, int, int, int);   // 0x0000000140911CF0
 int sub_0000000140911FB0(UNIT*, int);   // 0x0000000140911FB0
 void sub_00000001409120C0(void*, int, void*);   // 0x00000001409120C0
@@ -436,12 +436,12 @@ int StatsGetAlignment(UNIT*);   // 0x00000001409136A0
 int sub_0000000140913800(void*);   // 0x0000000140913800
 void sub_0000000140913890(UNIT*);   // 0x0000000140913890
 void* sub_0000000140914660(int, int, int, int);   // 0x0000000140914660
-void sub_00000001409147C0(unsigned char, D2StatListStrc*);   // 0x00000001409147C0
-int sub_0000000140914810(D2StatListStrc*);   // 0x0000000140914810
-int sub_0000000140914850(D2StatListStrc*);   // 0x0000000140914850
-void sub_00000001409149A0(D2StatListStrc*, int);   // 0x00000001409149A0
+void sub_00000001409147C0(unsigned char, TStats*);   // 0x00000001409147C0
+int sub_0000000140914810(TStats*);   // 0x0000000140914810
+int sub_0000000140914850(TStats*);   // 0x0000000140914850
+void sub_00000001409149A0(TStats*, int);   // 0x00000001409149A0
 int sub_0000000140914A00(void*);   // 0x0000000140914A00
-void sub_0000000140914A40(D2StatListStrc*, int);   // 0x0000000140914A40
+void sub_0000000140914A40(TStats*, int);   // 0x0000000140914A40
 void sub_0000000140914C00(void*, int);   // 0x0000000140914C00
 void SKILLS_SetFlags(D2SkillStrc*, int);   // 0x0000000140914C60
 void sub_0000000140914CC0(void*, int);   // 0x0000000140914CC0
@@ -457,7 +457,7 @@ int StatsGetCurrentMaxHP(UNIT*);   // 0x00000001409160E0
 int sub_0000000140916110(UNIT*);   // 0x0000000140916110
 int STATLIST_GetMaxStaminaFromUnit(UNIT*);   // 0x0000000140916140
 int StatsGetCurrentMaxDurability(UNIT*);   // 0x0000000140916170
-int STATLIST_GetStatValue(unsigned char, D2StatListStrc*, int, unsigned short);   // 0x00000001409162E0
+int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x00000001409162E0
 void sub_0000000140916380(void*, void*);   // 0x0000000140916380
 void sub_00000001409164B0(void*, int);   // 0x00000001409164B0
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
@@ -760,7 +760,7 @@ void* sub_0000000140BC9360(D2GameStrc*, UNIT*);   // 0x0000000140BC9360
 void PLAYER_Create(void*, void*, int);   // 0x0000000140BE14F0
 void PLAYER_Destroy(void*, void*);   // 0x0000000140BE1610
 void PLAYER_InitializePosition(Game*, Unit*, int, int);   // 0x0000000140BE17A0
-void sub_0000000140BE1990(UNIT*, D2ClientStrc*);   // 0x0000000140BE1990
+void sub_0000000140BE1990(UNIT*, SCLIENT*);   // 0x0000000140BE1990
 void PLAYER_RemoveTownPortal(void*, void*);   // 0x0000000140BE1E70
 UNIT* sub_0000000140BE2AC0(UNIT*);   // 0x0000000140BE2AC0
 void PLAYER_ApplyWeaponStatsForSkill(UNIT*, int);   // 0x0000000140BE2AE0
@@ -770,7 +770,7 @@ int sub_0000000140BE5800(void*, void*, void*, int, int, int, int, int);   // 0x0
 unsigned char sub_0000000140BE7C70(UNIT*);   // 0x0000000140BE7C70
 void D2GAME_AssignSkill(void*, int, unsigned int, int);   // 0x0000000140BEF0B0
 void* SKILLS_ApplyStateEffect(void*);   // 0x0000000140BF07A0
-void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, D2StatListStrc*);   // 0x0000000140BF1460
+void SKILLS_RemoveStateAndRefreshPassives(unsigned char, UNIT*, int, TStats*);   // 0x0000000140BF1460
 void D2GAME_RollPhysicalDamage(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1EA0
 int D2GAME_RollElementalDamage(UNIT*, D2DamageStrc*, int, int);   // 0x0000000140BF1F90
 void SKILLS_RefreshPassivesAndPetLimits(void*);   // 0x0000000140BF4550
@@ -813,7 +813,7 @@ void* sub_0000000140C2F7D0(void*);   // 0x0000000140C2F7D0
 void* sub_0000000140C2F800(void*);   // 0x0000000140C2F800
 void sub_0000000140C2F840(void*, void*);   // 0x0000000140C2F840
 void MISSMODE_SetDamageFlags(D2GameStrc*, UNIT*, UNIT*, Object_140E770C0_1*);   // 0x0000000140C305C0
-void ITEMMODE_SendGroundItemToClient(UNIT*, D2ClientStrc*);   // 0x0000000140C62AE0
+void ITEMMODE_SendGroundItemToClient(UNIT*, SCLIENT*);   // 0x0000000140C62AE0
 void D2GAME_ITEMS_UpdateInventoryItems(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C633E0
 void sub_0000000140C637A0(D2GameStrc*, UNIT*, UNIT*, unsigned char);   // 0x0000000140C637A0
 void sub_0000000140C64DD0(D2GameStrc*, UNIT*, UNIT*, int);   // 0x0000000140C64DD0
@@ -824,55 +824,55 @@ D2FoundPlaceStrc ITEMMODE_FindPlace(D2GameStrc*, UNIT*, UNIT*);   // 0x000000014
 bool ITEMMODE_MoveItems(void*, void*, void*, void*, void*, unsigned long long, unsigned long long, bool);   // 0x0000000140C66C50
 bool ITEMMODE_EquipCursorItem(UNIT*, const D2ItemPlaceStrc*, void*, void*, unsigned char);   // 0x0000000140C67340
 void D2GAME_PACKETS_SendHeaderOnlyPacket(void*, unsigned char);   // 0x0000000140C750D0
-void D2GAME_PACKETS_SendPacketSize06(D2ClientStrc*, unsigned char, unsigned char, int);   // 0x0000000140C75290
+void D2GAME_PACKETS_SendPacketSize06(SCLIENT*, unsigned char, unsigned char, int);   // 0x0000000140C75290
 void D2GAME_PACKETS_SendPacket0x0D(void*, unsigned char, unsigned char, int, unsigned char, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C75460
-void D2GAME_PACKETS_SendPacket0x09(D2ClientStrc*, unsigned char, unsigned char, int, unsigned char, unsigned short, unsigned short);   // 0x0000000140C76D00
-void D2GAME_PACKETS_SendPacket0x51(D2ClientStrc*, unsigned char, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C76D90
+void D2GAME_PACKETS_SendPacket0x09(SCLIENT*, unsigned char, unsigned char, int, unsigned char, unsigned short, unsigned short);   // 0x0000000140C76D00
+void D2GAME_PACKETS_SendPacket0x51(SCLIENT*, unsigned char, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned char, unsigned char);   // 0x0000000140C76D90
 void ClientSend_SCMD_REMOVEUNIT(void*, unsigned char, unsigned char, int);   // 0x0000000140C76EA0
 void D2GAME_PACKETS_SendPacket0x9E_9F_A0(void*, UNIT*, unsigned short, unsigned int);   // 0x0000000140C771D0
 void D2GAME_PACKETS_SendPacket0xA0_A1_A2(void*, UNIT*, unsigned short, int, unsigned int);   // 0x0000000140C77360
 void D2GAME_PACKETS_SendPacket0xA3(void*, unsigned char, unsigned short, unsigned short, unsigned char, int, unsigned char, int, int, int);   // 0x0000000140C77510
-void sub_0000000140C775E0(D2ClientStrc*, unsigned char, int, unsigned short, int);   // 0x0000000140C775E0
+void sub_0000000140C775E0(SCLIENT*, unsigned char, int, unsigned short, int);   // 0x0000000140C775E0
 void SCMD_SendUnitLifeAndPositionUpdate(void*, void*);   // 0x0000000140C77800
-void D2GAME_PACKETS_SendPacket0xAB(D2ClientStrc*, unsigned char, int, unsigned char);   // 0x0000000140C77CB0
+void D2GAME_PACKETS_SendPacket0xAB(SCLIENT*, unsigned char, int, unsigned char);   // 0x0000000140C77CB0
 void sub_0000000140C77D20(void*, int, int, int, int, unsigned char, int, int, unsigned char);   // 0x0000000140C77D20
 void sub_0000000140C78580(void*, Object_140BAA550*);   // 0x0000000140C78580
-void sub_0000000140C78A40(D2ClientStrc*, int, unsigned char, void*, unsigned short, unsigned short);   // 0x0000000140C78A40
-void sub_0000000140C78EA0(D2ClientStrc*, int, unsigned short, unsigned short);   // 0x0000000140C78EA0
+void sub_0000000140C78A40(SCLIENT*, int, unsigned char, void*, unsigned short, unsigned short);   // 0x0000000140C78A40
+void sub_0000000140C78EA0(SCLIENT*, int, unsigned short, unsigned short);   // 0x0000000140C78EA0
 void SCMD_SendUnitActionAtPosition(void*, unsigned char, int, unsigned short, unsigned short, int, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C78F60
 void SCMD_SendSkillUseOnUnit(void*, unsigned char, int, unsigned char, int, unsigned short, unsigned short, unsigned short, unsigned short, unsigned char, int);   // 0x0000000140C79040
-void D2GAME_PACKETS_SendPacket0x21_UpdateSkills(D2ClientStrc*, UNIT*, unsigned short, unsigned char, unsigned char);   // 0x0000000140C79240
+void D2GAME_PACKETS_SendPacket0x21_UpdateSkills(SCLIENT*, UNIT*, unsigned short, unsigned char, unsigned char);   // 0x0000000140C79240
 void D2GAME_PACKETS_SendPacket0x22(void*, unsigned char, int, unsigned short, unsigned char);   // 0x0000000140C79350
 void D2GAME_PACKETS_SendPacket0x23(void*, unsigned char, int, int, unsigned short, int);   // 0x0000000140C79430
-void sub_0000000140C79870(D2ClientStrc*, unsigned char, unsigned char, int, int, unsigned char);   // 0x0000000140C79870
+void sub_0000000140C79870(SCLIENT*, unsigned char, unsigned char, int, int, unsigned char);   // 0x0000000140C79870
 void sub_0000000140C79AC0(void*, void*);   // 0x0000000140C79AC0
 void sub_0000000140C79B00(void*, void*);   // 0x0000000140C79B00
 void D2GAME_PACKETS_SendPacket0x11(void*, unsigned char, int, unsigned short);   // 0x0000000140C79B50
 void sub_0000000140C79BB0(void*, void*);   // 0x0000000140C79BB0
-void SCMD_SendPortalState(D2ClientStrc*, UNIT*, unsigned char, unsigned short, unsigned short);   // 0x0000000140C79C70
+void SCMD_SendPortalState(SCLIENT*, UNIT*, unsigned char, unsigned short, unsigned short);   // 0x0000000140C79C70
 void ClientSend_SCMD_REMOVEMISSILE(void*, void*);   // 0x0000000140C7A010
-void D2GAME_PACKETS_SendPacket0x74(D2ClientStrc*, UNIT*, UNIT*, int);   // 0x0000000140C7A120
-void sub_0000000140C7A360(D2ClientStrc*, UNIT*, bool, int, unsigned char);   // 0x0000000140C7A360
-void D2GAME_PACKETS_SendPacket0x82(D2GameStrc*, D2ClientStrc*, int, int, unsigned char, unsigned short, unsigned short);   // 0x0000000140C7A470
+void D2GAME_PACKETS_SendPacket0x74(SCLIENT*, UNIT*, UNIT*, int);   // 0x0000000140C7A120
+void sub_0000000140C7A360(SCLIENT*, UNIT*, bool, int, unsigned char);   // 0x0000000140C7A360
+void D2GAME_PACKETS_SendPacket0x82(D2GameStrc*, SCLIENT*, int, int, unsigned char, unsigned short, unsigned short);   // 0x0000000140C7A470
 void D2GAME_PACKETS_SendPacket0x8B(void*, int, unsigned char);   // 0x0000000140C7A980
 void SCMD_SendPlayerRelationshipCallback(UNIT*, void*);   // 0x0000000140C7A9D0
 void SCMD_BroadcastPlayerRelationship(void*, int, int, unsigned short);   // 0x0000000140C7AA40
 void D2GAME_PACKETS_SendPacket0x8C(void*, int, int, unsigned short);   // 0x0000000140C7AAC0
 void SCMD_BroadcastPlayerParty(void*, void*);   // 0x0000000140C7AB40
-void D2GAME_PACKETS_SendPacket0xA4(D2ClientStrc*, unsigned short);   // 0x0000000140C7ACA0
-void D2GAME_PACKETS_SendPacket0xA7_StateOn(D2ClientStrc*, unsigned char, int, unsigned int);   // 0x0000000140C7B2F0
-void D2GAME_PACKETS_SendPacket0xA9_StateOff(D2ClientStrc*, unsigned char, int, unsigned int);   // 0x0000000140C7B350
-void SCMD_SendMonsterAssign(D2ClientStrc*, UNIT*);   // 0x0000000140C7B3B0
-void SCMD_SendRawPacket(D2ClientStrc*, void*, unsigned long long);   // 0x0000000140C7C710
-int D2GAME_SendP0x9C_ItemAction_AddToGround(D2ClientStrc*, UNIT*, int);   // 0x0000000140C7C750
-void D2GAME_SendP0x9C_ItemAction_DropToGround(D2ClientStrc*, UNIT*, UNIT*, int);   // 0x0000000140C7C830
-void sub_0000000140C7CD10(D2ClientStrc*, int, unsigned short);   // 0x0000000140C7CD10
+void D2GAME_PACKETS_SendPacket0xA4(SCLIENT*, unsigned short);   // 0x0000000140C7ACA0
+void D2GAME_PACKETS_SendPacket0xA7_StateOn(SCLIENT*, unsigned char, int, unsigned int);   // 0x0000000140C7B2F0
+void D2GAME_PACKETS_SendPacket0xA9_StateOff(SCLIENT*, unsigned char, int, unsigned int);   // 0x0000000140C7B350
+void SCMD_SendMonsterAssign(SCLIENT*, UNIT*);   // 0x0000000140C7B3B0
+void SCMD_SendRawPacket(SCLIENT*, void*, unsigned long long);   // 0x0000000140C7C710
+int D2GAME_SendP0x9C_ItemAction_AddToGround(SCLIENT*, UNIT*, int);   // 0x0000000140C7C750
+void D2GAME_SendP0x9C_ItemAction_DropToGround(SCLIENT*, UNIT*, UNIT*, int);   // 0x0000000140C7C830
+void sub_0000000140C7CD10(SCLIENT*, int, unsigned short);   // 0x0000000140C7CD10
 void sub_0000000140C7CD70(void*, unsigned short, int);   // 0x0000000140C7CD70
-void sub_0000000140C7CFC0(D2ClientStrc*, UNIT*, unsigned char, int, unsigned int, unsigned short);   // 0x0000000140C7CFC0
+void sub_0000000140C7CFC0(SCLIENT*, UNIT*, unsigned char, int, unsigned int, unsigned short);   // 0x0000000140C7CFC0
 void sub_0000000140C7D2F0(void*, UNIT*);   // 0x0000000140C7D2F0
 void* ClientGetGame(void*);   // 0x0000000140C82120
-void sub_0000000140C82790(D2ClientStrc*, UNIT*);   // 0x0000000140C82790
-UNIT* ClientGetControlUnit(D2ClientStrc*, int);   // 0x0000000140C82910
+void sub_0000000140C82790(SCLIENT*, UNIT*);   // 0x0000000140C82790
+UNIT* ClientGetControlUnit(SCLIENT*, int);   // 0x0000000140C82910
 bool ClientGetAct(void*);   // 0x0000000140C837D0
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
@@ -910,9 +910,9 @@ void sub_0000000140CC5060(void*, void*);   // 0x0000000140CC5060
 void* sub_0000000140CC51D0(void*, void*, int, int);   // 0x0000000140CC51D0
 D2MapAIStrc** AIGENERAL_GetMapAiFromUnit(UNIT*);   // 0x0000000140CC5370
 int sub_0000000140CC5410(UNIT*);   // 0x0000000140CC5410
-void sub_0000000140CCAE30(D2GameStrc*, UNIT*, D2ClientStrc*);   // 0x0000000140CCAE30
+void sub_0000000140CCAE30(D2GameStrc*, UNIT*, SCLIENT*);   // 0x0000000140CCAE30
 void D2GAME_UpdateAttribute(UNIT*, int, int, UNIT*, unsigned short);   // 0x0000000140CCAEA0
-void PLRMSG_SendUnitBaseStats(UNIT*, D2ClientStrc*);   // 0x0000000140CCB940
+void PLRMSG_SendUnitBaseStats(UNIT*, SCLIENT*);   // 0x0000000140CCB940
 int GameBroadcastSystemMessage(D2GameStrc*, void*);   // 0x0000000140CCBBA0
 void* sub_0000000140D0A530(Object_140D0A530*);   // 0x0000000140D0A530
 void* sub_0000000140D762B0(void*);   // 0x0000000140D762B0
@@ -981,7 +981,7 @@ void sub_0000000140DD97C0(void*, D2InventoryStrc*);   // 0x0000000140DD97C0
 void sub_0000000140DD98E0(D2GameStrc*, UNIT*, UNIT*, int, int, int, unsigned char, unsigned char, int);   // 0x0000000140DD98E0
 void sub_0000000140DDB700(void*, UNIT*, int);   // 0x0000000140DDB700
 void sub_0000000140DDB7C0(void*, void*);   // 0x0000000140DDB7C0
-void MISSILES_SyncToClient(D2ClientStrc*, D2GameStrc*, UNIT*, int);   // 0x0000000140DDC8E0
+void MISSILES_SyncToClient(SCLIENT*, D2GameStrc*, UNIT*, int);   // 0x0000000140DDC8E0
 void* sub_0000000140DF13E0(void*);   // 0x0000000140DF13E0
 void sub_0000000140DF1E00(void*, void*);   // 0x0000000140DF1E00
 void sub_0000000140DF23C0(void*, void*);   // 0x0000000140DF23C0
@@ -1044,7 +1044,7 @@ void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
 void sub_0000000140E7F9F0(void*, void*);   // 0x0000000140E7F9F0
 void sub_0000000140E7FC10(void*, void*);   // 0x0000000140E7FC10
 int AIUTIL_TeleportToUnit(void*, void*, void*);   // 0x0000000140E8EEB0
-void MONSTERMSG_SendMonsterModeUpdate(D2GameStrc*, UNIT*, D2ClientStrc*);   // 0x0000000140E9DEE0
+void MONSTERMSG_SendMonsterModeUpdate(D2GameStrc*, UNIT*, SCLIENT*);   // 0x0000000140E9DEE0
 void sub_0000000140F0F8E0(D2GameStrc*, UNIT*);   // 0x0000000140F0F8E0
 void sub_0000000140F24710(void*, void*);   // 0x0000000140F24710
 int sub_0000000140F26210(D2GameStrc*);   // 0x0000000140F26210

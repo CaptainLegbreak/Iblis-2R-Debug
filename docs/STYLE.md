@@ -47,7 +47,7 @@ those names; `D2Common/Inlines.h` holds the small ones whose header isn't known 
 `python tools/file_check.py --headers` compares every one with Debug. A unit that includes `CmnAccess.h` takes `UNIT` and `D2DataTablesStrc` from it,
 so it can't include `D2R/Structs.h` or define them itself.
 
-D2Game shares `D2R/Game.h` (D2GameStrc, D2ClientStrc, D2MonsterModeEvent), `D2R/Quest.h` (D2QuestDataStrc, D2QuestArgStrc) and `D2Game/Damage.h` (D2DamageStrc: one flat struct, its constructor, copy, move and destructor left to the compiler;
+D2Game shares `D2R/Game.h` (D2GameStrc, SCLIENT, D2MonsterModeEvent), `D2R/Quest.h` (D2QuestDataStrc, D2QuestArgStrc) and `D2Game/Damage.h` (D2DamageStrc: one flat struct, its constructor, copy, move and destructor left to the compiler;
 never write tHead/tTail parts). `D2R/Records.h` has one complete definition of each record many files read: the skill, item, missile, monster, object, level and state rows, D2MissileStrc,
 D2ItemPlaceStrc, D2PlayerDataStrc, D2AiControlStrc and others. Include it; don't write a partial one. D2Client uses it too.
 `D2UI/UISystem.h` has the `UISystem` functions (Broadcast, GetPanel, GetPropertyStore and so on) and D2UINameStrc, the name a widget or message is looked up by.

@@ -232,7 +232,7 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
 }
 
 // 0x0000000140E9E7A0
-void MONSTERMSG_SendMonsterUpdates(D2GameStrc* pArg1, UNIT* pArg2, D2ClientStrc* pArg3, int nArg4)
+void MONSTERMSG_SendMonsterUpdates(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, int nArg4)
 {
     if (nArg4 != 0 && (UnitIsDead(pArg2) && sub_00000001409D2F20(pArg2) || sub_0000000140C9D7B0(pArg2) && sub_00000001409D2F70(pArg2)))
         return;

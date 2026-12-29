@@ -15,7 +15,7 @@ struct D2DynamicPathStrc;
 struct D2UnitStrc;
 struct Object_140718140;
 struct Object_140719CA0_1;
-struct Object_140915950;
+struct TStats;
 struct Room;
 
 
@@ -43,7 +43,7 @@ void sub_0000000140717C90(UNIT* pArg1)
         return;
     if (!sub_0000000140A65920(pLocal1))
         return;
-    D2StatListStrc* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 13);
+    TStats* pLocal2 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 13);
     if (!pLocal2)
         return;
     unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
@@ -229,16 +229,16 @@ int sub_0000000140718680(UNIT* pArg1, int nArg2, int nArg3)
         if (pLocal2->prgsound > 0)
             SOUNDINST_PlaySound(pLocal2->prgsound, nullptr, 0, 0, 0);
     }
-    D2StatListStrc* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 12);
+    TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, 12);
     if (!pLocal3)
     {
         int nLocal4 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsSor.cpp", 103);
         int nLocal5 = UnitGetType(pArg1);
-        pLocal3 = (D2StatListStrc*)sub_0000000140914660(2, 20, nLocal5, nLocal4);
+        pLocal3 = (TStats*)sub_0000000140914660(2, 20, nLocal5, nLocal4);
         if (!pLocal3)
             return 0;
         sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal3, 1);
-        sub_0000000140915950((Object_140915950*)pLocal3, (void*)sub_000000014071A000);
+        sub_0000000140915950((TStats*)pLocal3, (void*)sub_000000014071A000);
         sub_0000000140914A40(pLocal3, 12);
         SKILLS_GetPassiveState(pArg1, 12, 1);
     }

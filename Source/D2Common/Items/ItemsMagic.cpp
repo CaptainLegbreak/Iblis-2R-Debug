@@ -10,7 +10,7 @@
 
 
 struct D2InventoryStrc;
-struct D2StatListStrc;
+struct TStats;
 struct D2UnitStrc;
 struct Object_140914E60;
 struct D2SetItemsTxt;
@@ -133,7 +133,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     if (nSet < 0 || (unsigned long long)(long long)nSet >= (unsigned long long)((void*)pLocal5->setsTbl.size()))
         return 0;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)hUnit);
-    D2StatListStrc* pLocal7 = nullptr;
+    TStats* pLocal7 = nullptr;
     int nLocal8 = -1;
     int nUnitState = g_0000000145CF5178[0];
     for (int nLocal9 = 0; nLocal9 < 6; ++nLocal9)
@@ -160,7 +160,7 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
         nUnitState = g_0000000145CF5178[nLocal8];
         int nLocal10 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp", 244);
         int nLocal11 = UnitGetType(pArg2);
-        pLocal7 = (D2StatListStrc*)sub_0000000140914660(0, 0, nLocal11, nLocal10);
+        pLocal7 = (TStats*)sub_0000000140914660(0, 0, nLocal11, nLocal10);
         sub_0000000140911120(hUnit, (D2StatListExStrc*)pLocal7, 1);
         sub_0000000140914A40(pLocal7, nUnitState);
     }

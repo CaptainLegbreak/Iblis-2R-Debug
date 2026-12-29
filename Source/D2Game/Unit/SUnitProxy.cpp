@@ -457,7 +457,7 @@ void sub_0000000140D7E670(void* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned char n
     if (Byte(pLocal1->n100) == Byte(3) || Byte(pLocal1->n100) == Byte(2))
     {
         int nLocal2 = pLocal1->nF8;
-        D2ClientStrc* pLocal3 = UnitGetClient(pArg3);
+        SCLIENT* pLocal3 = UnitGetClient(pArg3);
         D2GAME_PACKETS_SendPacketSize06(pLocal3, 146, 1, nLocal2);
     }
     if (sub_0000000140A7B960(&pLocal1->n108))

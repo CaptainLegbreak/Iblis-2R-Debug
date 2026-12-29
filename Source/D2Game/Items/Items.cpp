@@ -955,7 +955,7 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
             }
             ItemSetPlayerName(hNewItem, ptKilledInfo->szName);
             ItemSetEarLevel(hNewItem, (unsigned char)StatsGetCurrentStat(ptCreate->hSpawner, 12, 0));
-            D2ClientStrc* hClient = UnitGetClient(ptCreate->hSpawner);
+            SCLIENT* hClient = UnitGetClient(ptCreate->hSpawner);
 #line 2432 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
             BC_ASSERT(hClient);
             if (hClient)
@@ -4081,7 +4081,7 @@ void sub_0000000140C164D0(void* pArg1, void* pArg2, UNIT* ptUnit, void* pArg4)
     BC_ASSERT(chronPtr);
     if (chronPtr && sub_0000000140B2F0F0(chronPtr, *pLocal6))
         return;
-    D2ClientStrc* pLocal7 = UnitGetClient(ptUnit);
+    SCLIENT* pLocal7 = UnitGetClient(ptUnit);
     (*pLocal5)[*pLocal3] = (*(void**)&pLocal7->nAccountId);
     ++*pLocal3;
 }

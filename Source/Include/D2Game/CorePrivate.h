@@ -32,7 +32,7 @@ void* sub_0000000140B91170();   // 0x0000000140B91170
 void sub_0000000140B919E0(void*, void*, int, int, void*);   // 0x0000000140B919E0
 void D2GAME_AssignSkill(UNIT*, int, unsigned int, int);   // 0x0000000140BEF0B0
 void sub_0000000140BF28F0(UNIT*, int, int, int);   // 0x0000000140BF28F0
-UNIT* ClientGetControlUnit(D2ClientStrc*, int);   // 0x0000000140C82910
+UNIT* ClientGetControlUnit(SCLIENT*, int);   // 0x0000000140C82910
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void SUNIT_SetAlignment(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void* D2GAME_SpawnMonster(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0

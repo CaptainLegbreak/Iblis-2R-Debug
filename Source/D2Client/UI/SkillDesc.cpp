@@ -2252,7 +2252,7 @@ static int SKILLDESC_SumProgressiveBonus()
         short nLocal8 = *pLocal6;
         if (!StatsGetState(pLocal1, nLocal8))
             continue;
-        D2StatListStrc* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, nLocal8);
+        TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pLocal1, nLocal8);
         if (!pLocal9)
             continue;
         int nLocal10 = STATLIST_GetStatValue(nLocal2, pLocal9, 350, 0);
@@ -2292,7 +2292,7 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
         short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
-        D2StatListStrc* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal6);
+        TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((D2UnitStrc*)pArg1, nLocal6);
         if (!pLocal7)
             continue;
         int nLocal8 = STATLIST_GetStatValue(nLocal1, pLocal7, 350, 0);
