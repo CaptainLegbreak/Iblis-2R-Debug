@@ -3278,15 +3278,15 @@ void sub_00000001404F3670(UNIT* pArg1, Object_1404F3670* pArg2)
     D2PointFStrc tLocal13;
     bool bLocal14 = sub_0000000140AD4470(pArg1, *(int*)&tLocal11, &pLocal10, &pLocal12, &tLocal13);
     D2DynamicPathStrc* pLocal15 = UnitGetPath(pArg1);
-    PATH_SetTargetPos(pLocal15, (int)tLocal13.fX, (int)tLocal13.fY);
+    PATH_SetTargetPos(pLocal15, (int)tLocal13.x, (int)tLocal13.y);
     if (bLocal14)
     {
         tLocal5.n00 = sub_0000000140AE7010((Object_140AE7010*)(&pLocal12), fLocal8, nLocal9);
         sub_000000014049C1C0(30, pArg1, &tLocal5, 1, 0);
         return;
     }
-    tLocal5.n00 = (int)tLocal13.fX;
-    tLocal5.n08 = (int)tLocal13.fY;
+    tLocal5.n00 = (int)tLocal13.x;
+    tLocal5.n08 = (int)tLocal13.y;
     int nLocal16 = nLocal9 ? 23 : 1;
     sub_000000014049C1C0(nLocal16, pArg1, &tLocal5, 1, 0);
 }
@@ -5711,7 +5711,7 @@ void sSCmd_AttackResult(Object_1404FBCF0* pArg1)
     UNIT* pLocal10 = UnitGetControl(UnitGetControlIndex());
     unsigned char nLocal11 = pLocal7 && pLocal8 && pLocal10 && pLocal10 == pLocal8 && !UnitGetType(pLocal8) && pLocal7 != pLocal10 ? true : false;
     if (nLocal11)
-        sub_0000000143E35C80(pLocal7->dwUnitId, pLocal7->dwUnitType);
+        sub_0000000143E35C80(pLocal7->dwId, pLocal7->eType);
     Object_1404FBCF0_2 tLocal12;
     tLocal12.p00 = pLocal7;
     tLocal12.p08 = pLocal8;

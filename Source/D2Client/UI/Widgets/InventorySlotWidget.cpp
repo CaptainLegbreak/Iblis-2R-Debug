@@ -119,8 +119,8 @@ struct Object_14041E570_1
 };
 struct Object_1408C4750
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
+    int x;                            // 0x00
+    int y;                            // 0x04
 };
 struct Object_1408C52E0_3
 {
@@ -375,7 +375,7 @@ void sub_00000001408C4600(InventorySlotWidget* pThis, void* pArg2, unsigned char
 void sub_00000001408C4750(InventorySlotWidget* pThis, Object_1408C4750* pArg2)
 {
 #line 226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventorySlotWidget.cpp"
-    BC_ASSERT_TEXT(!pArg2->n00 && !pArg2->n04, "elementIndex.x == 0 && elementIndex.y == 0");
+    BC_ASSERT_TEXT(!pArg2->x && !pArg2->y, "elementIndex.x == 0 && elementIndex.y == 0");
     ((Interface_1408C4750*)pThis)->vf32((void*)(*(long long*)((char*)pArg2 + 0)));
 }
 

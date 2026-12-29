@@ -325,8 +325,8 @@ void sub_0000000140D80700(D2GameStrc* pArg1, UNIT* pArg2)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
     UNIT* pLocal2 = pArg2;
-    int nLocal3 = pLocal2->dwUnitType;
-    int nLocal4 = pLocal2->dwClassId;
+    int nLocal3 = pLocal2->eType;
+    int nLocal4 = pLocal2->nClass;
     int nLocal5 = 0;
     int nLocal6 = 0;
     if (nLocal3 == 1)
@@ -473,7 +473,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
 #line 389 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
             BC_ASSERT(hUnit);
             UNIT* pLocal8 = (UNIT*)hUnit;
-            D2ObjectsTxt* pLocal9 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->dwClassId));
+            D2ObjectsTxt* pLocal9 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->nClass));
             if (sub_00000001409F8C20(hUnit) && ptInactiveUnitPrev->n14)
             {
                 int nLocal10 = ptInactiveUnitPrev->n24 | *(unsigned short*)((char*)ptInactiveUnitPrev + 32) << 16;
@@ -507,7 +507,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                         {
                             nLocal16 = nLocal11;
                         }
-                        if (nLocal16 > ((bool(*)(D2ObjectsTxt*))OBJECTS_GetRegenerateMax)((D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->dwClassId))) / 2)
+                        if (nLocal16 > ((bool(*)(D2ObjectsTxt*))OBJECTS_GetRegenerateMax)((D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (*(unsigned int*)&pLocal8->nClass))) / 2)
                         {
                             UNITS_ChangeAnimMode(pLocal8, 0);
                         }
@@ -1018,7 +1018,7 @@ static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2
         else
             nLocal6 = 0;
     }
-    if (nLocal5 != 0 && (pLocal3->dwClassId == 363 || pLocal3->dwClassId == 364))
+    if (nLocal5 != 0 && (pLocal3->nClass == 363 || pLocal3->nClass == 364))
         nLocal6 = 0;
     if (MonsterUniqueTestFlag(pArg2, 24) && nLocal5 != 0)
         nLocal6 = 0;
@@ -1026,7 +1026,7 @@ static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2
         nLocal6 = 0;
     if (sub_00000001409F5900(pArg2))
         nLocal6 = 0;
-    D2MonStatsExTxt* pLocal13 = (D2MonStatsExTxt*)sub_00000001403A83B0(pArg1->gameVersion, pLocal3->dwClassId);
+    D2MonStatsExTxt* pLocal13 = (D2MonStatsExTxt*)sub_00000001403A83B0(pArg1->gameVersion, pLocal3->nClass);
     if (!pLocal13 || !pLocal13->restore)
         nLocal6 = 0;
     else if (pLocal13->restore == 2)
@@ -1224,7 +1224,7 @@ static void sub_0000000140D83780(void* pArg1, void* pArg2, Object_140D82BF0* pAr
 // 0x0000000140D83910
 static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    if (pArg2->dwUnitType == 1)
+    if (pArg2->eType == 1)
     {
         SUNITINACTIVE_CompressInactiveMonster(pArg1, (D2UnitStrc*)pArg2);
         return;
@@ -1262,7 +1262,7 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
         }
         pLocal7 = pLocal9;
     }
-    int nLocal11 = pArg2->dwUnitType;
+    int nLocal11 = pArg2->eType;
     if (nLocal11 == 4)
     {
         sub_0000000140D83780(pArg1, pLocal1, pLocal7, nullptr);
@@ -1272,12 +1272,12 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
     pLocal12->n00 = UnitGetGameX(pLocal1);
     pLocal12->n04 = UnitGetGameY(pLocal1);
     pLocal12->n08 = nLocal11;
-    pLocal12->n0C = pArg2->dwClassId;
+    pLocal12->n0C = pArg2->nClass;
     D2ObjectsTxt* pLocal13;
     switch (nLocal11)
     {
     case 2:
-        pLocal13 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (unsigned int)(pArg2->dwClassId));
+        pLocal13 = (D2ObjectsTxt*)sub_0000000140A82780(pArg1->gameVersion, (unsigned int)(pArg2->nClass));
         if (pArg2->dwAnimMode == 1 && !pLocal13->CycleAnim[1] && pLocal13->Mode[2])
             pArg2->dwAnimMode = 2;
         pLocal12->n10 = pArg2->dwAnimMode;
@@ -1286,15 +1286,15 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
             pLocal12->n20 = (unsigned short)(EVENT_GetEventFrame(pArg1, pLocal1, 5, 0) >> 16);
             pLocal12->n24 = (unsigned short)EVENT_GetEventFrame(pArg1, pLocal1, 5, 0);
         }
-        else if (pArg2->dwClassId == 59 || pArg2->dwClassId == 60 || pArg2->dwClassId == 100)
-            pLocal12->n20 = pArg2->dwUnitId;
+        else if (pArg2->nClass == 59 || pArg2->nClass == 60 || pArg2->nClass == 100)
+            pLocal12->n20 = pArg2->dwId;
         else
             pLocal12->n24 = pArg2->nC8;
         pLocal12->n2C = UnitGetTickCount(pLocal1);
         pLocal12->n28 = sub_00000001409F4EF0((UNIT*)((Unit*)pLocal1));
         break;
     case 0:
-        pLocal12->n20 = pArg2->dwUnitId;
+        pLocal12->n20 = pArg2->dwId;
         pLocal12->n10 = pArg2->dwAnimMode;
         break;
     default:
@@ -1403,7 +1403,7 @@ static void sub_0000000140D84110(D2GameStrc* pArg1, ROOM* pArg2, int nArg3)
 // 0x0000000140D841C0
 static void sub_0000000140D841C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140D83140* pArg3)
 {
-    short nLocal1 = (*(short*)&pArg2->dwClassId);
+    short nLocal1 = (*(short*)&pArg2->nClass);
     UNIT* pLocal2 = pArg2;
     D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1);
     if (pLocal3->pdwFlags[1] & gdwBitMasks[1] || pLocal3->pdwFlags[1] & gdwBitMasks[0] || pLocal3->pdwFlags[1] & gdwBitMasks[2])
@@ -1451,7 +1451,7 @@ static void sub_0000000140D841C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140D8314
 // 0x0000000140D844C0
 static void sub_0000000140D844C0(D2GameStrc* pArg1, UNIT* pArg2, Object_140D83140* pArg3)
 {
-    short nLocal1 = (*(short*)&pArg2->dwClassId);
+    short nLocal1 = (*(short*)&pArg2->nClass);
     UNIT* pLocal2 = pArg2;
     D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nLocal1);
     if (pLocal3->pdwFlags[1] & gdwBitMasks[1] || pLocal3->pdwFlags[1] & gdwBitMasks[0] || pLocal3->pdwFlags[1] & gdwBitMasks[2])

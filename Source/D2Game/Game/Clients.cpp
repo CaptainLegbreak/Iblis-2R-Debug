@@ -983,14 +983,14 @@ void ClientSetClassId(D2ClientStrc* pArg1, int nArg2)
 void ClientSetSaveFlags(D2ClientStrc* pArg1, unsigned short nArg2)
 {
     D2ClientStrc* pLocal1 = pArg1;
-    pLocal1->nCharFlags = nArg2;
+    pLocal1->wPlayerFlags = nArg2;
 }
 
 // 0x0000000140C832C0
 unsigned short ClientGetSaveFlags(D2ClientStrc* pArg1)
 {
     D2ClientStrc* pLocal1 = pArg1;
-    return pLocal1->nCharFlags;
+    return pLocal1->wPlayerFlags;
 }
 
 // 0x0000000140C832F0
@@ -999,34 +999,34 @@ void ClientToggleFlag(D2ClientStrc* pArg1, unsigned short nArg2, int nArg3)
     D2ClientStrc* pLocal1 = pArg1;
     if (nArg3 != 0)
     {
-        pLocal1->nCharFlags |= nArg2;
+        pLocal1->wPlayerFlags |= nArg2;
         return;
     }
-    pLocal1->nCharFlags &= ~nArg2;
+    pLocal1->wPlayerFlags &= ~nArg2;
 }
 
 // 0x0000000140C83360
 int ClientTestFlag(D2ClientStrc* pArg1, unsigned short nArg2)
 {
     D2ClientStrc* pLocal1 = pArg1;
-    return pLocal1->nCharFlags & nArg2;
+    return pLocal1->wPlayerFlags & nArg2;
 }
 
 // 0x0000000140C833A0
 void CLIENTS_UpdateCharacterProgression(D2ClientStrc* pArg1, int nArg2, int nArg3)
 {
-    int dwPlayerFlags = pArg1->nCharFlags & 0xFFFFE0FF;
+    int dwPlayerFlags = pArg1->wPlayerFlags & 0xFFFFE0FF;
     int nLocal2;
     if (Byte(pArg1->nVersion) != Byte(1))
         nLocal2 = 5;
     else
         nLocal2 = 4;
     int nLocal3 = nArg2 + nArg3 * nLocal2;
-    if (nLocal3 < sub_0000000140BE1320(pArg1->nCharFlags))
+    if (nLocal3 < sub_0000000140BE1320(pArg1->wPlayerFlags))
         return;
-    sub_000000014057B090(&pArg1->nCharFlags, nArg2 + nArg3 * nLocal2);
+    sub_000000014057B090(&pArg1->wPlayerFlags, nArg2 + nArg3 * nLocal2);
 #line 2149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
-    BC_ASSERT_TEXT(dwPlayerFlags == (pArg1->nCharFlags & 0xFFFFE0FF), "dwPlayerFlags == (DWORD)(((SCLIENT*)hClient)->wPlayerFlags & (~SAVE_MASK_LEVEL))");
+    BC_ASSERT_TEXT(dwPlayerFlags == (pArg1->wPlayerFlags & 0xFFFFE0FF), "dwPlayerFlags == (DWORD)(((SCLIENT*)hClient)->wPlayerFlags & (~SAVE_MASK_LEVEL))");
 }
 
 // 0x0000000140C83480
@@ -1125,7 +1125,7 @@ bool ClientGetAct(D2ClientStrc* pArg1)
     D2ClientStrc* ptClient = pArg1;
 #line 1935 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    return (*(bool*)&ptClient->n2B8);
+    return (*(bool*)&ptClient->bAct);
 }
 
 // 0x0000000140C83830
@@ -1139,8 +1139,8 @@ void ClientSetAct(void* pArg1, unsigned char bAct)
     BC_ASSERT(ptGame);
 #line 1953 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT_TEXT(bAct < ((int(*)(unsigned char))DataTablesGetNumActs)(ptGame->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
-    ClientSetActCopy(pArg1, ptClient->n2B8);
-    ptClient->n2B8 = bAct;
+    ClientSetActCopy(pArg1, ptClient->bAct);
+    ptClient->bAct = bAct;
 }
 
 // 0x0000000140C83930

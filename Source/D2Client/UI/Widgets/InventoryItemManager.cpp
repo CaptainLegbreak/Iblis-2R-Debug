@@ -1112,7 +1112,7 @@ void* sub_000000014054D320(void* pArg1, int nArg2, unsigned char nArg3, int nArg
             if (sub_0000000140A70FE0(pLocal2, nArg2, pArg1, nArg3, 1))
             {
                 int nLocal8 = ITEMS_GetClassOfClassSpecificItem((UNIT*)pArg1);
-                if (nLocal8 != 8 && nLocal8 != pLocal2->dwClassId)
+                if (nLocal8 != 8 && nLocal8 != pLocal2->nClass)
                 {
                     UNITSND_PlayPlayerSpeech(pLocal2, 20);
                 }

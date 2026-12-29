@@ -332,7 +332,7 @@ struct Object_140DE4C10
     Object_140DE4C10_2* p00;                // 0x00
     int n08;                                // 0x08
     int n0C;                                // 0x0C
-    int n10;                                // 0x10
+    int petDamageCalcFieldIndex;                                // 0x10
 };
 struct Object_140DE4C10_2
 {
@@ -1945,10 +1945,10 @@ static void sub_0000000140DE4C10(D2GameStrc* pArg1, Object_1401B5340* pArg2, UNI
     int nLocal2 = 2;
     int nLocal3 = 0;
 #line 1500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp"
-    BC_ASSERT_TEXT(sub_0000000140B09870(&pLocal1->n10, &nLocal3, &nLocal2), "bcInRange(data.petDamageCalcFieldIndex, 0, 2)");
+    BC_ASSERT_TEXT(sub_0000000140B09870(&pLocal1->petDamageCalcFieldIndex, &nLocal3, &nLocal2), "bcInRange(data.petDamageCalcFieldIndex, 0, 2)");
     int nLocal4 = StatsGetCurrentMaxHP(pArg3);
     int nLocal5 = StatsGetCurrentStat(pArg3, 6, 0);
-    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)((Object_1401B5340*)pArg3), (unsigned int)(pLocal1->p00->an190[pLocal1->n10]), pLocal1->n08, pLocal1->n0C);
+    int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, (UNIT*)((Object_1401B5340*)pArg3), (unsigned int)(pLocal1->p00->an190[pLocal1->petDamageCalcFieldIndex]), pLocal1->n08, pLocal1->n0C);
     if (nLocal5 <= (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal4, nLocal6, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0x5E3) + 1)
         return;
     sub_0000000140DE4800(pArg1, (UNIT*)pArg2, pArg3, nLocal6);

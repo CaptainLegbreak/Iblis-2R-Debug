@@ -432,7 +432,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
     void* pLocal4 = &ptGame->n190;
     UNITS_SetDrlgAct(pArg1, bLocal3, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal4, (void*)(unsigned long long)bLocal3));
     D2ObjectsTxt* pLocal5;
-    switch (ptUnit->dwUnitType)
+    switch (ptUnit->eType)
     {
     case 0:
         PATH_AllocDynamicPath(hRoom, (int)nArg2, (int)nArg3, pArg1, 0);
@@ -447,7 +447,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
             SUNIT_ClearUpdateData(ptGame, ptUnit);
         break;
     case 2:
-        pLocal5 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(ptUnit->dwClassId));
+        pLocal5 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(ptUnit->nClass));
         sub_00000001409F84E0((Object_1409F84E0*)pArg1, hRoom, nArg2, nArg3);
         if (pLocal5->HasCollision[(unsigned long long)(*(unsigned int*)&ptUnit->dwAnimMode)])
             UNITS_BlockCollisionPath(pArg1, hRoom, nArg2, nArg3);
@@ -658,8 +658,8 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
         return pLocal13;
     }
     ++g_0000000149EAA2C8[nLocal1];
-    pLocal12->dwUnitType = nLocal1;
-    (*(unsigned int*)&pLocal12->dwClassId) = nClass;
+    pLocal12->eType = nLocal1;
+    (*(unsigned int*)&pLocal12->nClass) = nClass;
     (*(D2GameStrc**)&pLocal12->pGame) = pArg1;
     UnitSetGameVersion(pLocal12, pArg1->gameVersion);
     UNITS_SetFlag(pLocal12, 0x4000000, 1);
@@ -687,10 +687,10 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
         nLocal18 = sub_0000000140C9EC90(pArg1, nLocal1);
     if (sub_0000000140CA1E10(pArg3))
         sub_0000000140CA3680(pArg3, pArg1, pLocal12, nLocal18, pArg2);
-    pLocal12->cachedType = pLocal12->dwUnitType;
-    (*(unsigned int*)&pLocal12->cachedKind) = (*(unsigned int*)&pLocal12->dwClassId);
-    pLocal12->cachedSizeX = UnitCalculateSizeX(pLocal12);
-    pLocal12->cachedSizeY = UnitCalculateSizeY(pLocal12);
+    pLocal12->tCachedSizeInfo.eType = pLocal12->eType;
+    (*(unsigned int*)&pLocal12->tCachedSizeInfo.nClass) = (*(unsigned int*)&pLocal12->nClass);
+    pLocal12->tCachedSizeInfo.nSizeX = UnitCalculateSizeX(pLocal12);
+    pLocal12->tCachedSizeInfo.nSizeY = UnitCalculateSizeY(pLocal12);
     if (nLocal6 & 1)
     {
         sub_0000000140C98890(pLocal12, nLocal3, nLocal4, (Game*)pArg1, pLocal5, 1);
@@ -773,8 +773,8 @@ void sub_0000000140C99A80(UNIT* pArg1, D2GameStrc* pArg2, int nArg3)
 #line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptUnit);
 #line 874 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
-    BC_ASSERT_TEXT(ptUnit->dwUnitType < 6, "ptUnit->eType < NUM_UNITTYPE");
-    switch (ptUnit->dwUnitType)
+    BC_ASSERT(ptUnit->eType < NUM_UNITTYPE);
+    switch (ptUnit->eType)
     {
     case 0:
     case 1:
@@ -823,7 +823,7 @@ UNIT* SUNIT_GetServerUnit(D2GameStrc* ptGame, int nArg2, int nArg3)
     UNIT* pLocal2 = *pLocal1;
     while (pLocal2)
     {
-        if (pLocal2->dwUnitId == nArg3)
+        if (pLocal2->dwId == nArg3)
             return (UNIT*)(pLocal2);
         pLocal2 = pLocal2->pListNext;
     }
@@ -1067,9 +1067,9 @@ void SUNIT_InitializeAnimation(UNIT* pArg1)
     BC_ASSERT(ptUnit);
     UNITS_ClearActionFrame(pArg1);
     int nLocal1 = 0;
-    if (ptUnit->dwUnitType == 0 && ptUnit->dwAnimMode == 18)
+    if (ptUnit->eType == 0 && ptUnit->dwAnimMode == 18)
         nLocal1 = 1;
-    if (ptUnit->dwUnitType == 1 && ptUnit->dwAnimMode == 14)
+    if (ptUnit->eType == 1 && ptUnit->dwAnimMode == 14)
         nLocal1 = 1;
     if (nLocal1 != 0 && DATATBLS_GetMonSeqTxtRecordFromUnit((UNIT const*)pArg1))
     {
@@ -1090,7 +1090,7 @@ void SUNIT_InitializeAnimation(UNIT* pArg1)
         UNITS_SetAnimData(pArg1, nLocal4, nLocal3, nLocal2);
     }
     UNIT* pLocal5 = (UNIT*)UnitGetUpdateUnit(pArg1);
-    ptUnit->dwFrameCountPrecise = pLocal5->dwUnitId << 8;
+    ptUnit->dwFrameCountPrecise = pLocal5->dwId << 8;
 }
 
 // 0x0000000140C9AB00
@@ -1880,9 +1880,9 @@ void SUNIT_FillUnitInfo(UNIT* pArg1, Object_140B98EB0* ptInfo)
     default:
         ptInfo->a24[0] = 0;
     }
-    ptInfo->n00 = ptUnit->dwUnitType;
-    ptInfo->n04 = ptUnit->dwClassId;
-    ptInfo->n08 = ptUnit->dwUnitId;
+    ptInfo->n00 = ptUnit->eType;
+    ptInfo->n04 = ptUnit->nClass;
+    ptInfo->n08 = ptUnit->dwId;
     ptInfo->n0C = ptUnit->dwAnimMode;
     ptInfo->n10 = UnitGetGameX(pArg1);
     ptInfo->n14 = UnitGetGameY(pArg1);
@@ -2001,7 +2001,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
     UNITS_SetDrlgAct(hUnit, bLocal4, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal4));
     UNITS_SetFlag(hUnit, 256, 0);
     D2ObjectsTxt* pLocal6;
-    switch (pLocal1->dwUnitType)
+    switch (pLocal1->eType)
     {
     case 0:
         PATH_FreeDynamicPath(UnitGetPath(hUnit));
@@ -2032,7 +2032,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         }
         break;
     case 2:
-        pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(pLocal1->dwClassId));
+        pLocal6 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, (unsigned int)(pLocal1->nClass));
         sub_00000001409F84E0((Object_1409F84E0*)hUnit, pArg3, nArg4, nArg5);
         if (pLocal6->HasCollision[(unsigned long long)(*(unsigned int*)&pLocal1->dwAnimMode)])
             UNITS_BlockCollisionPath(hUnit, pArg3, nArg4, nArg5);
@@ -2585,11 +2585,11 @@ static void SUNIT_AddToList(D2GameStrc* ptGame, D2UnitStrc* ptUnit)
 static void sub_0000000140C9EF80(D2GameStrc* pArg1, UNIT* pArg2)
 {
     UNIT** pLocal1;
-    if (pArg2->dwUnitType == 5)
+    if (pArg2->eType == 5)
         pLocal1 = (UNIT**)(&pArg1->pTileList);
     else
     {
-        int nLocal2 = pArg2->dwUnitId;
+        int nLocal2 = pArg2->dwId;
         int nLocal3 = UnitGetType(pArg2);
         pLocal1 = (UNIT**)sub_0000000140C9ED20(nLocal3, pArg1, nLocal2);
     }

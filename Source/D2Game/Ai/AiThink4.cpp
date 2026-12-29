@@ -915,7 +915,7 @@ struct Object_140EF7F70
     char _unk0x9E[0x4];
     short anA2[1];                          // 0xA2
     char _unk0xA4[0x120];
-    short an1C4[1];                         // 0x1C4
+    short nSkills[1];                         // 0x1C4
     char _unk0x1C6[0xE];
     char ac1D4[1];                          // 0x1D4
 };
@@ -950,7 +950,7 @@ struct Object_140EF8870
     char _unk0x98[0x4];
     short an9C[1];                          // 0x9C
     char _unk0x9E[0x126];
-    short an1C4[1];                         // 0x1C4
+    short nSkills[1];                         // 0x1C4
 };
 struct Object_140EF8B40
 {
@@ -5170,11 +5170,11 @@ void AITHINK_AncientBarb1SkillHandler(D2GameStrc* pArg1, UNIT* pArg2, Object_140
     int nLocal8 = sub_00000001409A26A0(pArg2, pLocal4);
     do
     {
-        if (pLocal1->an1C4[0] <= 0)
+        if (pLocal1->nSkills[0] <= 0)
             break;
 #line 5848 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
-        if (!AiHasSkill(pArg2, pLocal1->an1C4[0]))
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->nSkills[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        if (!AiHasSkill(pArg2, pLocal1->nSkills[0]))
             break;
         if (nLocal8 >= pLocal1->an90[(unsigned long long)(unsigned int)nLocal2])
             break;
@@ -5190,7 +5190,7 @@ void AITHINK_AncientBarb1SkillHandler(D2GameStrc* pArg1, UNIT* pArg2, Object_140
         nLocal12 = nLocal12 * pLocal1->anA2[(unsigned long long)(unsigned int)nLocal2] / nLocal14;
         D2MonsterModeEvent tLocal15;
         MONSTERMODE_GetModeChangeInfo(pArg2, pLocal1->ac1D4[0], (D2ModeChangeStrc*)(&tLocal15));
-        UNITS_SetUsedSkill(pArg2, (D2SkillStrc*)(SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, pLocal1->an1C4[0], 0)), GameGetNextCastId(pArg1));
+        UNITS_SetUsedSkill(pArg2, (D2SkillStrc*)(SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, pLocal1->nSkills[0], 0)), GameGetNextCastId(pArg1));
         PATH_SetStepNum(UnitGetPath(pArg2), (unsigned char)true);
         tLocal15.nX = nLocal9 + nLocal11;
         tLocal15.nY = nLocal10 + nLocal12;
@@ -5286,13 +5286,13 @@ void AITHINK_AncientBarb3SkillHandler(D2GameStrc* pArg1, UNIT* pArg2, Object_140
     }
     int nLocal7 = UNITS_IsInMeleeRange(pArg2, pLocal6, 0, nullptr);
     int nLocal8 = sub_00000001409A26A0(pArg2, pLocal6);
-    if (pLocal1->an1C4[0] > 0 && nLocal8 < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140491090(pLocal3, 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal2])
+    if (pLocal1->nSkills[0] > 0 && nLocal8 < pLocal1->an90[(unsigned long long)(unsigned int)nLocal2] && sub_0000000140491090(pLocal3, 100) < pLocal1->an96[(unsigned long long)(unsigned int)nLocal2])
     {
 #line 6045 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink4.cpp"
-        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
-        if (AiHasSkill(pArg2, pLocal1->an1C4[0]))
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->nSkills[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        if (AiHasSkill(pArg2, pLocal1->nSkills[0]))
         {
-            sub_0000000140CC9800(pArg1, pArg2, pLocal1->an1C4[0], pLocal6, 0, 0);
+            sub_0000000140CC9800(pArg1, pArg2, pLocal1->nSkills[0], pLocal6, 0, 0);
             return;
         }
     }

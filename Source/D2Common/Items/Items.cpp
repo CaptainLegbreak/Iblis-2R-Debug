@@ -1582,7 +1582,7 @@ int ITEMSGetType(UNIT* hItem)
 // 0x0000000140A426B0
 int sub_0000000140A426B0(UNIT* pArg1)
 {
-    if (pArg1->dwUnitType == 4 && ITEMSGetType(pArg1) == 4)
+    if (pArg1->eType == 4 && ITEMSGetType(pArg1) == 4)
     {
         int nLocal1 = StatsGetCurrentStat(pArg1, 14, 0);
         if (nLocal1 < 100)

@@ -456,7 +456,7 @@ void sub_0000000140EA5FC0(D2GameStrc* pArg1)
     if (pLocal1)
     {
         void* pLocal2 = &pLocal1->tState;
-        if (pLocal1->bNotIntro)
+        if (pLocal1->bInThisGame)
         {
             if (!pLocal1->fState)
                 ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 831);
@@ -506,7 +506,7 @@ void ACT2Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EA8C60* p
     }
     if (nLocal2 == 396)
     {
-        if (pLocal3->bNotIntro && pLocal3->fLastState < 5)
+        if (pLocal3->bInThisGame && pLocal3->fLastState < 5)
         {
             pLocal3->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal3, 5, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140EA9390, false);
@@ -836,7 +836,7 @@ static bool ACT2Q4_RunSeqFilter(D2QuestDataStrc* pArg1)
 // 0x0000000140EAA040
 bool ACT2Q4_SeqCallback(D2QuestDataStrc* pArg1)
 {
-    if (!pArg1->fState && pArg1->bNotIntro == 1)
+    if (!pArg1->fState && pArg1->bInThisGame == 1)
     {
         QUESTS_StateDebug(pArg1, 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q4.cpp", 735);
         ACT2Q4_RunSeqFilter(pArg1);
@@ -912,7 +912,7 @@ bool ACT2Q4_IsGuardMoving(D2GameStrc* pArg1)
     Object_140EAA300* pLocal2 = (Object_140EAA300*)(&pLocal1->tState);
     if (!pLocal2->n11)
         return true;
-    if (pLocal2->n11 && !((bool(*)(void*))sub_0000000140EA3230)((*(void**)&pLocal1->pGame)) && !sub_0000000140EA2FD0((*(void**)&pLocal1->pGame)) && pLocal1->bNotIntro == 1 && pLocal1->fState < 2)
+    if (pLocal2->n11 && !((bool(*)(void*))sub_0000000140EA3230)((*(void**)&pLocal1->pGame)) && !sub_0000000140EA2FD0((*(void**)&pLocal1->pGame)) && pLocal1->bInThisGame == 1 && pLocal1->fState < 2)
         return false;
     return true;
 }

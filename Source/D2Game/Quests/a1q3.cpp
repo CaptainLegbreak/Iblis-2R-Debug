@@ -272,7 +272,7 @@ int sub_0000000140F11250(Object_140F11250* pObjectParam)
     Object_140F11250_2 tLocal2;
     sub_0000000140F23390(&tLocal2, sub_0000000140F23250(&tLocal1, &pObjectParam));
     D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(pObjectParam->p00, 3);
-    if (!pLocal3->bNotIntro)
+    if (!pLocal3->bInThisGame)
     {
         int nLocal4 = 0;
         sub_0000000140F234E0(&tLocal2);
@@ -428,7 +428,7 @@ void ACT1Q3_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F17180* p
                 unsigned short nLocal12 = sub_0000000140C9E490(pArg2->p18);
                 if (nLocal12 != 0xFFFF)
                     PARTY_IteratePartyMembers(pArg2->p00, nLocal12, (void*)((void(*)(void*, void*, void*))ACT1Q3_UnitIterate_SetPrimaryGoalDone), nullptr);
-                if (pLocal1->bNotIntro)
+                if (pLocal1->bInThisGame)
                 {
                     if (pLocal1->fState == 4)
                     {
@@ -493,7 +493,7 @@ void ACT1Q3_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F17690* pA
 {
     D2QuestDataStrc* pLocal1 = pArg1;
     int nLocal2 = pArg2->n28;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
     {
         ((void**)&pLocal1->apfnCallbacks)[3] = nullptr;
         return;
@@ -518,7 +518,7 @@ void ACT1Q3_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F17690* pA
 static bool ACT1Q3_ResetMalus(void* pArg1)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
     {
         return false;
     }
@@ -601,7 +601,7 @@ void sub_0000000140F179E0(Object_140F179C0* pArg1, Object_140F179E0* pArg2)
 void ACT1Q3_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pArg1, void* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     if (pLocal1->fState == 5)
         return;
@@ -626,7 +626,7 @@ void ACT1Q3_Callback10_PlayerLeavesGame(D2QuestDataStrc* pQuestData, D2QuestArgS
 void ACT1Q3_Callback06_MalusRemoved(void* pArg1, void* pArg2)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
     {
         return;
     }
@@ -732,12 +732,12 @@ bool ACT1Q3_StatusFilterCallback(Object_140F17E20_1* pArg1, UNIT* pArg2, void* p
 // 0x0000000140F18060
 bool sub_0000000140F18060(D2QuestDataStrc* pArg1)
 {
-    if (!pArg1->fState && pArg1->bNotIntro == 1)
+    if (!pArg1->fState && pArg1->bInThisGame == 1)
     {
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pArg1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q3.cpp", 777);
         return true;
     }
-    if (pArg1->fState == 5 || !pArg1->bNotIntro)
+    if (pArg1->fState == 5 || !pArg1->bInThisGame)
     {
         D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->pGame, pArg1->n18);
         if (pLocal1)

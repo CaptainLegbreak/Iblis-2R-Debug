@@ -400,7 +400,7 @@ static int ACT5Q1_UnitIterate_AttachCompletionSound(D2GameStrc* ptGame, UNIT* hU
 void ACT5Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140E0F5D0* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     ROOM* pLocal2 = UnitGetRoom(pArg2->p10);
     if (pLocal2)
@@ -429,7 +429,7 @@ void ACT5Q1_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     int nLocal3 = pArg2->nNewLevelId;
     if (nLocal3 >= 110 && nLocal3 <= 112)
     {
-        if (pLocal1->bNotIntro)
+        if (pLocal1->bInThisGame)
         {
             unsigned char nLocal4 = 0;
             if (pLocal1->fState == 1 || pLocal1->fState == 2)

@@ -759,7 +759,7 @@ int sub_0000000140F0FA20(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, 4);
     if (!pLocal1)
         return 0;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return 0;
     Object_140F0FA20* pLocal2 = (Object_140F0FA20*)(&pLocal1->tState);
     if (pLocal2->n9E && !pLocal2->n9A)
@@ -1063,7 +1063,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
         SUNIT_AttachSound((UNIT*)pArg1->p10, 20, (UNIT*)pArg1->p10);
         return 0;
     }
-    if (!pLocal3->bNotIntro || pLocal3->fState >= 6)
+    if (!pLocal3->bInThisGame || pLocal3->fState >= 6)
     {
         return 0;
     }
@@ -1083,7 +1083,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
     }
     if (pLocal3->fState != 5)
     {
-        if (!pLocal3->fState && pLocal3->bNotIntro == 1)
+        if (!pLocal3->fState && pLocal3->bInThisGame == 1)
         {
             ACT1Q4_DebugStartedQuest(pLocal3);
             QUESTS_StateDebug(pLocal3, 1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x632);
@@ -1176,7 +1176,7 @@ int sub_0000000140F11570(Object_140F11570* pObjectParam)
     if (UnitGetMode((UNIT const*)pObjectParam->hObject))
         return 0;
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pObjectParam->p00, 4);
-    if (!pLocal1->bNotIntro || pLocal1->fState >= 6)
+    if (!pLocal1->bInThisGame || pLocal1->fState >= 6)
         return 0;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pObjectParam->p00, pObjectParam->p10);
     if (sub_00000001409A5180(pLocal2, 4, 0) || sub_00000001409A5180(pLocal2, 4, 1))
@@ -1218,7 +1218,7 @@ int ACT1Q4_OperateCainGibbet(D2QuestObjectArgStrc* pObjectParam)
         return 0;
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 4);
     D2Act1Quest4StateStrc* pState = (D2Act1Quest4StateStrc*)&pQuest->tState;
-    if (!pQuest->bNotIntro || pState->bCainFreed || pQuest->fState >= 6)
+    if (!pQuest->bInThisGame || pState->bCainFreed || pQuest->fState >= 6)
         return 0;
     void* hQuestRecord = sub_0000000140BC9360((D2GameStrc*)(pObjectParam->ptGame), pObjectParam->hPlayer);
     if (sub_00000001409A5180(hQuestRecord, 4, 1) || sub_00000001409A5180(hQuestRecord, 4, 0))
@@ -1276,7 +1276,7 @@ void sub_0000000140F11F10(Object_140F11F10* pArg1)
     {
         int nLocal2 = UnitGetClassEx(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x5CF);
         Object_140F11F10_1* pLocal3 = (Object_140F11F10_1*)(&pLocal1->tState);
-        if (!pLocal1->bNotIntro || pLocal1->bNotIntro && pLocal3->n4C)
+        if (!pLocal1->bInThisGame || pLocal1->bInThisGame && pLocal3->n4C)
         {
             pLocal3->n4C = 0;
             if (!pLocal3->n45 && nLocal2 == 17)
@@ -1330,7 +1330,7 @@ int sub_0000000140F136F0(D2QuestDataStrc* pArg1)
 // 0x0000000140F13720
 bool sub_0000000140F13720(D2QuestDataStrc* pArg1)
 {
-    if (pArg1->bNotIntro != 0 && pArg1->fState >= 4)
+    if (pArg1->bInThisGame != 0 && pArg1->fState >= 4)
         return true;
     return false;
 }
@@ -1390,7 +1390,7 @@ void sub_0000000140F13800(void* pArg1, void* pArg2)
 // 0x0000000140F13950
 int sub_0000000140F13950(D2QuestDataStrc* pArg1)
 {
-    if (pArg1->bNotIntro)
+    if (pArg1->bInThisGame)
     {
         Object_140F13950_1* pLocal1 = (Object_140F13950_1*)(&pArg1->tState);
         return pLocal1->n194;
@@ -1409,7 +1409,7 @@ void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet)
     if (pQuest)
     {
         pState = (D2Act1Quest4StateStrc*)&pQuest->tState;
-        if (!pQuest->bNotIntro || pState->bCainFreed == 1)
+        if (!pQuest->bInThisGame || pState->bCainFreed == 1)
             return;
     }
     else
@@ -1959,7 +1959,7 @@ static void ACT1Q4_ResetInifussTree(D2QuestDataStrc* pQuestData)
 static void ACT1Q4_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pArg1, Object_140F19E80_1* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     if (pLocal1->fState == 6)
         return;
@@ -2248,13 +2248,13 @@ void ACT1Q4_UnitIterate_SetEnterAreaFlag(D2GameStrc* pArg1, UNIT* pArg2, void* p
 // 0x0000000140F1AD40
 unsigned char sub_0000000140F1AD40(D2QuestDataStrc* pArg1)
 {
-    if (!pArg1->fState && pArg1->bNotIntro == 1)
+    if (!pArg1->fState && pArg1->bInThisGame == 1)
     {
         ACT1Q4_DebugStartedQuest(pArg1);
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pArg1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp", 0x6BC);
         return 1;
     }
-    if (pArg1->fState == 6 || !pArg1->bNotIntro)
+    if (pArg1->fState == 6 || !pArg1->bInThisGame)
     {
         D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->pGame, pArg1->n18);
         if (pLocal1)

@@ -459,7 +459,7 @@ struct Object_140D79BA0
     void* p00;                          // 0x00
     int nCurrent;                            // 0x08
     char _unk0x0C[0x4];
-    Object_140D79BA0_4* p10;            // 0x10
+    Object_140D79BA0_4* ptPool;            // 0x10
 };
 struct Object_140D79BA0_3
 {
@@ -1798,11 +1798,11 @@ static void sub_0000000140D79BA0(void* pArg1, Object_140D79BA0* ptSet, int nArg3
             void* pLocal5 = sub_0000000141A00380();
             sub_0000000140D7C2D0(pLocal5, pLocal2);
             --ptSet->nCurrent;
-            if (ptSet->p10)
+            if (ptSet->ptPool)
             {
-                --ptSet->p10->current;
+                --ptSet->ptPool->current;
 #line 612 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
-                BC_ASSERT_TEXT(ptSet->p10->current >= 0, "ptSet->ptPool->current >= 0");
+                BC_ASSERT(ptSet->ptPool->current >= 0);
             }
 #line 616 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp"
             BC_ASSERT(ptSet->nCurrent >= 0, "Too many pets removed from list!");

@@ -34,7 +34,7 @@ void sub_0000000140F1E820(Object_140D9F560* pArg1, Object_140F1E820_1* pArg2)
     if (nLocal2 == 266)
     {
         D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(((D2GameStrc *)pLocal1->p08), 1);
-        if (sub_0000000140D9DFB0((D2GameStrc*)(pArg2->p00), 1, 13) || !pLocal3->bNotIntro)
+        if (sub_0000000140D9DFB0((D2GameStrc*)(pArg2->p00), 1, 13) || !pLocal3->bInThisGame)
         {
             int nLocal4 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2->p18)), 3) + 2;
             void* pLocal5 = pArg2->p28;

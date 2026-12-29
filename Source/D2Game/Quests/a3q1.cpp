@@ -220,7 +220,7 @@ int sub_0000000140F30AE0(Object_140F30AE0* pObjectParam)
     if (UnitGetMode((UNIT const*)pObjectParam->hObject))
         return 0;
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pObjectParam->p00, 15);
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return 0;
     Object_140F30AE0_1 tLocal2;
     Object_140F30AE0_2 tLocal3;
@@ -345,7 +345,7 @@ void ACT3Q1_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     D2QuestDataStrc* pLocal1 = pArg1;
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
-    if (nLocal3 == 79 && pLocal1->bNotIntro && pLocal1->fState < 1)
+    if (nLocal3 == 79 && pLocal1->bInThisGame && pLocal1->fState < 1)
         pLocal1->fState = 1;
     if (nLocal2 == 75)
     {
@@ -433,7 +433,7 @@ static void ACT3Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F3
             pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal1, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q1_UnitIterate_StatusCyclerEx, false);
             ((void(*)(void*, int))QUESTS_AddPlayerGUID)(&pLocal1->tPlayerGUIDs, ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 404));
-            if (sub_00000001409A5180(pLocal5, 17, 13) && pLocal1->bNotIntro)
+            if (sub_00000001409A5180(pLocal5, 17, 13) && pLocal1->bInThisGame)
             {
                 sub_0000000140DA0740(pArg2->p00, 17, 13);
                 if (pLocal1->fState != 5)
@@ -451,7 +451,7 @@ void ACT3Q1_Callback04_ItemPickedUp(D2QuestDataStrc* pArg1, Object_140F356C0_1* 
 {
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140F356C0* pLocal2 = (Object_140F356C0*)(&pLocal1->tState);
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     QUESTS_DebugOutput((*(void**)&pLocal1->pGame), (void*)"tome acquired", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 560);
     pLocal1->nStatusFlags = 0;
@@ -466,7 +466,7 @@ void ACT3Q1_Callback05_ItemDropped(D2QuestDataStrc* pArg1, Object_140F357A0_1* p
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140F357A0* pLocal2 = (Object_140F357A0*)(&pLocal1->tState);
     QUESTS_FastRemovePlayerGUID((Object_140DA07C0*)(&pLocal2->n1C), ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 584));
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q1.cpp", 590);
     pLocal1->nStatusFlags = 0;
@@ -479,7 +479,7 @@ void ACT3Q1_Callback09_PlayerDroppedWithQuestItem(D2QuestDataStrc* pArg1, void* 
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140F35850* pLocal2 = (Object_140F35850*)(&pLocal1->tState);
     --pLocal2->n08;
-    if (pLocal2->n08 == 0 && pLocal1->bNotIntro && pLocal2->n02 && pLocal1->fState <= 3)
+    if (pLocal2->n08 == 0 && pLocal1->bInThisGame && pLocal2->n02 && pLocal1->fState <= 3)
     {
         pLocal2->n05 = 1;
         pLocal1->nStatusFlags = 0;
@@ -509,7 +509,7 @@ void ACT3Q1_Callback14_PlayerJoinedGame(D2QuestDataStrc* pArg1, Object_140F35900
     if (pLocal10)
     {
         ++pLocal9->n08;
-        if (pLocal9->n08 == 1 && pLocal8->bNotIntro && pLocal9->n05)
+        if (pLocal9->n08 == 1 && pLocal8->bInThisGame && pLocal9->n05)
         {
             pLocal9->n05 = 0;
             pLocal8->nStatusFlags = 0;

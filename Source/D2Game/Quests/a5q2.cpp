@@ -332,7 +332,7 @@ void sub_0000000140E09E80(Object_140E11040_1* pArg1)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(((Object_140E11040_1_in09E80*)pArg1)->p00, 32);
     Object_140E09E80* pLocal2 = (Object_140E09E80*)(&pLocal1->tState);
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         if (pLocal1->fState < 2)
             ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 772);
@@ -792,7 +792,7 @@ void ACT5Q2_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140E107C0_1*
 {
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140E107C0* pLocal2 = (Object_140E107C0*)(&pLocal1->tState);
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         if (UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 467) == 434)
         {
@@ -961,7 +961,7 @@ void ACT5Q2_Callback13_PlayerStartedGame(Object_140E10F10* pArg1, Object_140E10F
 int ACT5Q2_SpawnCagedWussies(D2QuestDataStrc* pArg1, Object_140E11040_1* pArg2, int nArg3)
 {
     int nLocal1 = 0;
-    if (pArg1 && pArg1->bNotIntro)
+    if (pArg1 && pArg1->bInThisGame)
     {
         for (int nLocal2 = 0; nLocal2 < 25; ++nLocal2)
         {

@@ -472,7 +472,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     }
     if (!((bool(*)(void*))sub_00000001406C59D0)(pArg1))
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal3->n02, &pLocal3->n32, &pLocal3->nD4, 0);
+        sLogSoundFailure(pArg1->p6A, &pLocal3->n02, &pLocal3->szFilename, &pLocal3->nD4, 0);
         void* pLocal8 = nullptr;
         ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
         return pLocal8;
@@ -498,7 +498,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     Object_1406C4840* pLocal17 = (Object_1406C4840*)sSoundChannelFindFree(pArg1, nLocal16);
     if (!pLocal17)
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->n32, &pLocal9->nD4, 2);
+        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->szFilename, &pLocal9->nD4, 2);
         void* pLocal18 = nullptr;
         ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
         return pLocal18;
@@ -514,7 +514,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     unsigned char nLocal24 = pLocal9->nA2;
     if (!D2SoundSampleInit(&pLocal17->n00, &tLocal19, nLocal16 & 2 ? true : false, bLocal20, nLocal21, nLocal24))
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->n32, &pLocal9->nD4, 4);
+        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->szFilename, &pLocal9->nD4, 4);
         void* pLocal26 = nullptr;
         ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
         return pLocal26;
@@ -541,7 +541,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     ((void(*)(Object_1406C4840*, unsigned char))SoundChannelSetLocation)(pLocal17, 1);
     if (!D2SoundSampleStart(&pLocal17->n00))
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->n32, &pLocal9->nD4, 6);
+        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->szFilename, &pLocal9->nD4, 6);
         sub_00000001415663A0(&pLocal17->n00);
         (*(Object_140604A30 **)&pLocal17->p14) = nullptr;
         void* pLocal29 = nullptr;
@@ -569,7 +569,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     pLocal35->f14 = sub_00000001406C8040(&tLocal36, (unsigned char)pLocal17->n2C);
     pLocal35->n00 = nLocal2 ? 1 : 0;
     sub_000000014060AA00((Registry_1409A3300*)(&pLocal35->n18), &pLocal9->n02);
-    sub_00000001406C7030((Registry_1409A3300*)(&pLocal35->n38), &pLocal9->n32);
+    sub_00000001406C7030((Registry_1409A3300*)(&pLocal35->n38), &pLocal9->szFilename);
     sub_000000014060AA00((Registry_1409A3300*)(&pLocal35->n68), &pLocal9->nD4);
     Object_1406C4840* pLocal37 = pLocal17;
     ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);

@@ -354,7 +354,7 @@ int ACT2Q6_OperateOrifice(D2QuestObjectArgStrc* pObjectParam)
     if (sub_00000001409A5180(sub_0000000140BC9360((D2GameStrc*)(pObjectParam->ptGame), pObjectParam->hPlayer), 10, 0))
         return 0;
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 13);
-    if (!pQuest->bNotIntro)
+    if (!pQuest->bInThisGame)
         return 0;
     UNIT* hStaff = sub_0000000140C08760((D2GameStrc*)(pObjectParam->ptGame), pObjectParam->hPlayer, ' tsh');
 #line 1446 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp"
@@ -395,7 +395,7 @@ void sub_0000000140EA1770(Object_140EA1770* pArg1)
         Object_140EA1770_1* pLocal2 = (Object_140EA1770_1*)(&pLocal1->tState);
         pLocal2->n05 = 1;
         pLocal2->n2C = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 0x53C);
-        if (!pLocal1->bNotIntro)
+        if (!pLocal1->bInThisGame)
         {
             ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, 2);
             return;
@@ -413,7 +413,7 @@ void sub_0000000140EA1820(Object_140EA1820* pArg1)
         Object_140EA1820_1* pLocal2 = (Object_140EA1820_1*)(&pLocal1->tState);
         pLocal2->n06 = 1;
         pLocal2->n28 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 0x516);
-        if (!pLocal1->bNotIntro)
+        if (!pLocal1->bInThisGame)
         {
             ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, 2);
             return;
@@ -731,7 +731,7 @@ void ACT2Q6_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EABFB0* p
     Object_140EABFB0_1* pLocal5 = (Object_140EABFB0_1*)(&pLocal1->tState);
     if (nLocal3 == 251)
     {
-        if (pLocal1->bNotIntro && nLocal4 == 302 && !pLocal5->n0F)
+        if (pLocal1->bInThisGame && nLocal4 == 302 && !pLocal5->n0F)
         {
             pLocal5->n3C = 1;
             int nLocal6 = UnitGetGameY(pArg2->p18);
@@ -878,7 +878,7 @@ void ACT2Q6_Callback08_MonsterKilled(void* pArg1, D2QuestArgStrc* pArg2)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
     QUESTS_DebugOutput(pLocal1->pGame, (void*)"killed duriel for quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 687);
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         QUESTS_StateDebug(pLocal1, 3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 690);
         QUESTS_CreateTimer((Quest*)pLocal1, (void*)ACT2Q6_Timer_StatusCycler, 8);
@@ -937,7 +937,7 @@ void ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
         return;
     if (nLocal2 == 40)
         ((int(*)(void*, void*))QUESTS_QuickRemovePlayerGUID)(pLocal1, pArg2);
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     Object_140EACE00_1* pLocal4 = (Object_140EACE00_1*)(&pLocal1->tState);
     if (!pLocal4->n01)
@@ -1045,7 +1045,7 @@ bool ACT2Q6_ActiveFilterCallback(Object_140EAD110* pArg1, short nArg2, void* pAr
 // 0x0000000140EAD370
 bool ACT2Q6_SeqCallback(D2QuestDataStrc* pArg1)
 {
-    if (!pArg1->fState && pArg1->bNotIntro == 1)
+    if (!pArg1->fState && pArg1->bInThisGame == 1)
     {
         QUESTS_StateDebug(pArg1, 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 934);
     }

@@ -232,7 +232,7 @@ static int ACT5Q4_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pAr
 // 0x0000000140E140E0
 static bool sub_0000000140E140E0(D2QuestDataStrc* pArg1)
 {
-    if (pArg1->fState >= 4 || !pArg1->bNotIntro)
+    if (pArg1->fState >= 4 || !pArg1->bInThisGame)
     {
         D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)(*(void**)&pArg1->pGame), pArg1->n18);
         if (pLocal1)
@@ -262,7 +262,7 @@ void ACT5Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E14180_1*
     {
         if (nLocal4 == 0x4EA9)
         {
-            if (pLocal1->bNotIntro)
+            if (pLocal1->bInThisGame)
             {
                 ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q4.cpp", 265);
                 pLocal2->n86 = 1;
@@ -277,7 +277,7 @@ void ACT5Q4_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E14180_1*
             pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal1, pLocal1->fLastState, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q4_UnitIterate_StatusCyclerEx, true);
             sub_00000001409A5220(((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->pGame, pArg2->p18), 38, 4);
-            if (sub_00000001409A5180(((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->pGame, pArg2->p18), 38, 13) || !pLocal1->bNotIntro && sub_00000001409A5180(((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->pGame, pArg2->p18), 38, 1))
+            if (sub_00000001409A5180(((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->pGame, pArg2->p18), 38, 13) || !pLocal1->bInThisGame && sub_00000001409A5180(((void*(*)(void*, void*))sub_0000000140BC9360)(pLocal1->pGame, pArg2->p18), 38, 1))
             {
                 ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q4.cpp", 282);
                 ((void(*)(void*))sub_0000000140E140E0)(pLocal1);
@@ -447,7 +447,7 @@ static bool ACT5Q4_Timer_StatusCycler(void* pArg1, D2QuestDataStrc* pArg2)
 void ACT5Q4_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140E14BC0* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     ROOM* pLocal2 = UnitGetRoom(pArg2->p10);
     if (pLocal2)
@@ -493,7 +493,7 @@ void sub_0000000140E14E30(D2QuestDataStrc* pArg1, Object_140E14E30_1* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140E14E30* pLocal2 = (Object_140E14E30*)(&pLocal1->tState);
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
     {
         pLocal1->fState = 5;
         if (!pLocal2->n88)

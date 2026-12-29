@@ -136,7 +136,7 @@ struct Object_140711B50_5
     int n17708;                         // 0x17708
     void* p1770C;                       // 0x1770C
     char _unk0x17714[0x4];
-    void* p17718;                       // 0x17718
+    void* pSquares;                       // 0x17718
     unsigned int n17720;                // 0x17720
     unsigned int n17724;                // 0x17724
     int n17728;                         // 0x17728
@@ -257,7 +257,7 @@ struct Object_1407124D0_2_in133B0
     char _unk0x17714[0x4];
     Object_140712930_1* p17718;             // 0x17718
     char _unk0x17720[0x4];
-    int n17724;                             // 0x17724
+    int dwSquareSide;                             // 0x17724
 };
 struct Object_1407124D0_5
 {
@@ -508,14 +508,14 @@ void sub_0000000140711B50(Object_14048DE90* pArg1, int nArg2)
     pLocal1->n17708 = 0;
     pLocal1->n00 = 0;
 #line 753 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-    BC_ASSERT_TEXT(pLocal1->p17718, "pWall->pSquares != nullptr");
-    memset(pLocal1->p17718, 0, (unsigned long long)pLocal1->n17720 * 56);
+    BC_ASSERT_TEXT(pLocal1->pSquares, "pWall->pSquares != nullptr");
+    memset(pLocal1->pSquares, 0, (unsigned long long)pLocal1->n17720 * 56);
     Object_140711B50_6 tLocal6;
     sub_00000001409D16A0(pArg1->n24, pArg1->n28, (int*)(&tLocal6), &tLocal6.n04);
     tLocal6.n00 -= 3;
     tLocal6.n04 -= pLocal1->n17728;
     pLocal1->p1770C = (void*)(*(long long*)((char*)&tLocal6 + 0));
-    tLocal6.p10 = (Object_140711B50_7*)pLocal1->p17718;
+    tLocal6.p10 = (Object_140711B50_7*)pLocal1->pSquares;
     unsigned int nLocal7 = 0;
     for (; nLocal7 < pLocal1->n17724; ++nLocal7)
     {
@@ -1001,7 +1001,7 @@ static int sub_00000001407133B0(void* pArg1, Object_1407133B0_1* pArg2)
             continue;
         nLocal7 -= pLocal2->n1770C;
         nLocal8 -= pLocal2->n17710;
-        tLocal1.p10 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(nLocal8 * pLocal2->n17724)])[nLocal7];
+        tLocal1.p10 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(nLocal8 * pLocal2->dwSquareSide)])[nLocal7];
         tLocal1.p10->n00 = 0;
         if (!(pLocal6->n18 & 0x1C000))
             sub_0000000140712EA0((Object_140712EA0*)pLocal2, (Object_140712EA0_5*)(tLocal1.p10), (Object_140413BF0*)pLocal6, pArg1);
@@ -1037,7 +1037,7 @@ static int sub_00000001407133B0(void* pArg1, Object_1407133B0_1* pArg2)
             continue;
         nLocal10 -= pLocal2->n1770C;
         nLocal11 -= pLocal2->n17710;
-        Object_140712930_1* pLocal12 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(nLocal11 * pLocal2->n17724)])[nLocal10];
+        Object_140712930_1* pLocal12 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(nLocal11 * pLocal2->dwSquareSide)])[nLocal10];
         sub_0000000140712EA0((Object_140712EA0*)pLocal2, (Object_140712EA0_5*)pLocal12, (Object_140413BF0*)pLocal9, pArg1);
     }
     if (tLocal1.p28->n20 == 0)
@@ -1053,10 +1053,10 @@ static int sub_00000001407133B0(void* pArg1, Object_1407133B0_1* pArg2)
                 lTileX -= pLocal2->n1770C;
                 lTileY -= pLocal2->n17710;
 #line 688 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-                BC_ASSERT_TEXT(lTileX >= 0 && lTileX < pLocal2->n17724, "lTileX >= 0 && lTileX < int32(pWall->dwSquareSide)");
+                BC_ASSERT_TEXT(lTileX >= 0 && lTileX < pLocal2->dwSquareSide, "lTileX >= 0 && lTileX < int32(pWall->dwSquareSide)");
 #line 689 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Wall2.cpp"
-                BC_ASSERT_TEXT(lTileY >= 0 && lTileY < pLocal2->n17724, "lTileY >= 0 && lTileY < int32(pWall->dwSquareSide)");
-                tLocal1.p18 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(lTileY * pLocal2->n17724)])[lTileX];
+                BC_ASSERT_TEXT(lTileY >= 0 && lTileY < pLocal2->dwSquareSide, "lTileY >= 0 && lTileY < int32(pWall->dwSquareSide)");
+                tLocal1.p18 = &(&pLocal2->p17718[(unsigned long long)(unsigned int)(lTileY * pLocal2->dwSquareSide)])[lTileX];
                 if (CUNIT_IsUnitDead(pLocal13))
                     sub_0000000140713090((Object_140713090*)pLocal2, (Object_140712930_1*)(tLocal1.p18), pLocal13);
                 else if (sub_00000001409F4520(pLocal13))

@@ -622,7 +622,7 @@ int SKILLS_SrvDo012_Strafe(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4
         unsigned int nLocal12 = 0;
         Object_140B52FB0* pLocal13 = (*(Object_140B52FB0**)&pArg2->pUpdateUnit);
         nLocal12 = 0;
-        for (; nLocal12 < (*(unsigned int*)&pLocal13->n08); ++nLocal12)
+        for (; nLocal12 < (*(unsigned int*)&pLocal13->dwFrames); ++nLocal12)
         {
             if (pLocal13->a10[(unsigned long long)nLocal12])
                 break;

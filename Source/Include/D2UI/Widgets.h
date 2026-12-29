@@ -989,7 +989,7 @@ struct ScrollingSpeechWidget : ScrollViewWidget
 
 struct ChatPanel : Panel
 {
-    int n168;                                       // 0x168
+    int m_currentStoredMessageIndex;                // 0x168
     char _unk0x16C[0x4];
     void* m_inputTextbox;                           // 0x170
     void* p178;                                     // 0x178
@@ -1927,7 +1927,7 @@ struct ChronicleItemListItem : ListItemWidget
 {
     unsigned char n830;                             // 0x830
     char _unk0x831[0x7];
-    void* p838;                                     // 0x838
+    void* m_activeItemBgImage;                      // 0x838
     void* p840;                                     // 0x840
     void* p848;                                     // 0x848
     void* p850;                                     // 0x850
@@ -1938,7 +1938,7 @@ struct ChronicleItemListItem : ListItemWidget
     void* p878;                                     // 0x878
     void* p880;                                     // 0x880
     void* p888;                                     // 0x888
-    void* p890;                                     // 0x890
+    void* m_expandItemToggle;                       // 0x890
     IntRectMargin m_childFocusIndicatorPadding;     // 0x898
     IntRectMargin m_standaloneFocusIndicatorPadding;// 0x8A8
     int n8B8;                                       // 0x8B8
@@ -2072,8 +2072,8 @@ struct LootFilterProfilePanel : Panel
     char _unk0x169[0xF];
     void* p178;                                     // 0x178
     void* p180;                                     // 0x180
-    void* p188;                                     // 0x188
-    void* p190;                                     // 0x190
+    void* m_noRulesTextWidget;                      // 0x188
+    void* m_rulesList;                              // 0x190
     void* p198;                                     // 0x198
     void* p1A0;                                     // 0x1A0
     void* p1A8;                                     // 0x1A8

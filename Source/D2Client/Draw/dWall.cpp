@@ -495,8 +495,8 @@ static void sub_00000001407175D0(Object_1407175D0* pArg1, Object_14048DE90* pArg
             sub_000000014142B870(pArg1->p10->pDrlgAct, pArg1->n04, pArg1->n08, 4, nArg3);
         else
         {
-            int nLocal2 = pArg1->p10->dwUnitType - pArg2->n24 + pArg2->n04;
-            int nLocal3 = pArg1->p10->dwClassId - pArg2->n28 + pArg2->n08;
+            int nLocal2 = pArg1->p10->eType - pArg2->n24 + pArg2->n04;
+            int nLocal3 = pArg1->p10->nClass - pArg2->n28 + pArg2->n08;
             sub_000000014142B870(pArg1->p10->pDrlgAct, nLocal2, nLocal3, 4, nArg3);
         }
         return;

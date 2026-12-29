@@ -1748,7 +1748,7 @@ void* sub_0000000140405A10(void* pArg1, UNIT* pArg2)
     void* pLocal11 = sub_0000000140410590(&tLocal10);
     void* pLocal12 = sub_000000014040D3E0(&tLocal10);
     sub_000000014040CFB0(pLocal12, pLocal11, (void*)"items");
-    void* pLocal13 = sub_000000014102D440(pLocal8, pArg2->dwClassId);
+    void* pLocal13 = sub_000000014102D440(pLocal8, pArg2->nClass);
     void* pLocal14 = sub_0000000140410590(&tLocal10);
     void* pLocal15 = sub_000000014040D3E0(&tLocal10);
     sub_000000014040CFB0(pLocal15, pLocal14, pLocal13);
@@ -1757,7 +1757,7 @@ void* sub_0000000140405A10(void* pArg1, UNIT* pArg2)
     if (bLocal16)
         pLocal17 = pLocal9;
     else
-        pLocal17 = sub_000000014102D180(pLocal8, pArg2->dwUnitType, (unsigned int)(pArg2->dwClassId));
+        pLocal17 = sub_000000014102D180(pLocal8, pArg2->eType, (unsigned int)(pArg2->nClass));
     void* pLocal18 = sub_0000000140410590(&tLocal10);
     void* pLocal19 = sub_000000014040D3E0(&tLocal10);
     sub_000000014040CFB0(pLocal19, pLocal18, pLocal17);

@@ -463,12 +463,12 @@ void UnitSendRemoveToClient(void* pArg1, void* pArg2)
     UNIT* ptUnit = (UNIT*)pArg1;
 #line 725 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp"
     BC_ASSERT(ptUnit);
-    if ((*(unsigned int*)&ptUnit->dwUnitType) == 3)
+    if ((*(unsigned int*)&ptUnit->eType) == 3)
     {
         ClientSend_SCMD_REMOVEMISSILE(pArg2, ptUnit);
         return;
     }
-    ClientSend_SCMD_REMOVEUNIT(pArg2, 10, *(unsigned char*)((char*)ptUnit + 0), ptUnit->dwUnitId);
+    ClientSend_SCMD_REMOVEUNIT(pArg2, 10, *(unsigned char*)((char*)ptUnit + 0), ptUnit->dwId);
 }
 
 // 0x0000000140DEDC30
@@ -544,8 +544,8 @@ void SUNITMSG_SendHoverText(UNIT* pArg1, D2ClientStrc* pArg2)
         tLocal4.n02 = (unsigned char)sub_0000000140B194B0((Object_140B194B0*)pLocal1);
         tLocal4.n09 = 0;
         tLocal4.n08 = 0;
-        memset(&tLocal4.a47, 0, 256);
-        sub_0000000140B19410((Object_140B19410*)pLocal1, &tLocal4.a47);
+        memset(&tLocal4.bCustomText, 0, 256);
+        sub_0000000140B19410((Object_140B19410*)pLocal1, &tLocal4.bCustomText);
         sub_0000000140C78580(pArg2, (Object_140BAA550*)(&tLocal4));
         return;
     }

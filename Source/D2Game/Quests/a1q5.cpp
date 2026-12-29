@@ -270,7 +270,7 @@ int ACT1Q5_ObjectOperate_Moldy(D2QuestObjectArgStrc* pObjectParam)
     if (UnitGetMode(pObjectParam->hObject) > 2)
         return 0;
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 5);
-    if (!pQuest || !pQuest->bNotIntro)
+    if (!pQuest || !pQuest->bInThisGame)
         return 0;
     if (UnitGetMode(pObjectParam->hObject) == 0)
     {
@@ -320,7 +320,7 @@ void sub_0000000140F11CF0(Object_140F11CF0* pArg1)
 void sub_0000000140F13E70(void* pArg1, void* pArg2, int nArg3)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pArg1, 5);
-    if (!pLocal1 || !pLocal1->bNotIntro || pLocal1->fState >= 4)
+    if (!pLocal1 || !pLocal1->bInThisGame || pLocal1->fState >= 4)
     {
         return;
     }
@@ -461,7 +461,7 @@ void ACT1Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140F1B940* p
     short nLocal2 = pArg2->n28;
     unsigned short nLocal3 = pArg2->n30;
     Object_140F1B570_ACT1Q5_Callback03_ChangedLevel* pLocal4 = (Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*)(&pLocal1->tState);
-    if (nLocal3 == 127 && pLocal1->bNotIntro)
+    if (nLocal3 == 127 && pLocal1->bInThisGame)
     {
         unsigned char nLocal5 = 0;
         if (pLocal4->n11B == 1)
@@ -622,7 +622,7 @@ void ACT1Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F1C200* pA
     D2QuestDataStrc* pLocal1 = pArg1;
     int nLocal2 = pArg2->n28;
     int nLocal3 = pArg2->n30;
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         if (nLocal3 == 20)
         {
@@ -643,7 +643,7 @@ void ACT1Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F1C200* pA
         }
         if (nLocal3 == 25)
         {
-            if (pLocal1->bNotIntro && pLocal1->fState < 4 && pLocal1->fLastState != 2)
+            if (pLocal1->bInThisGame && pLocal1->fState < 4 && pLocal1->fLastState != 2)
             {
                 if (pLocal1->fState != 3)
                     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 553);
@@ -664,7 +664,7 @@ void ACT1Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F1C200* pA
             ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 572);
             return;
         }
-        if (pLocal1->fState == 5 && pLocal1->bNotIntro)
+        if (pLocal1->fState == 5 && pLocal1->bInThisGame)
         {
             Object_140F1B570_ACT1Q5_Callback03_ChangedLevel* pLocal5 = (Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*)(&pLocal1->tState);
             if (((int(*)(Object_140F1B570_ACT1Q5_Callback03_ChangedLevel*, int, int))ACT1Q5_UpdateUnitGUIDLists)(pLocal5, ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 577), 0) && !pLocal5->n30 && !pLocal5->n64)
@@ -831,7 +831,7 @@ void ACT1Q5_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F1CBD0_1*
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140F1CBD0* pLocal2 = (Object_140F1CBD0*)(&pLocal1->tState);
     ((void(*)(UNIT*, Object_1409F7650_1*))UNITS_GetCoords)(pArg2->p10, (Object_1409F7650_1*)(&pLocal2->n110));
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         QUESTS_DebugOutput((*(Game**)&pLocal1->pGame), (void*)"Finished quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 848);
         ((void**)&pLocal1->apfnCallbacks)[2] = nullptr;

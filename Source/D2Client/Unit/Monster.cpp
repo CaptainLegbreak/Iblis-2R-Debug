@@ -539,7 +539,7 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
         DLIGHTMAP_ReleaseLight(pLocal6);
     sub_00000001406142F0(pArg1);
     sub_00000001409F5B10(pArg1, 0);
-    pLocal1->dwClassId = (short)nArg2;
+    pLocal1->nClass = (short)nArg2;
     D2DynamicPathStrc* pLocal7 = UnitGetPath(pLocal1);
     if (!pLocal7)
         return;
@@ -967,7 +967,7 @@ void sub_0000000140611610(UNIT* pArg1)
         {
             MONSTER_HandleAttackEvent((UNIT*)pLocal1);
         }
-        if (!pArg1->dwAnimMode && pArg1->dwClassId == 528 && sub_00000001409F4680(pLocal1))
+        if (!pArg1->dwAnimMode && pArg1->nClass == 528 && sub_00000001409F4680(pLocal1))
         {
             sub_00000001409F46B0(pLocal1, 0);
             tLocal7.n10 = UnitGetGameY((UNIT*)pLocal1);
@@ -1813,7 +1813,7 @@ static void sub_00000001406143C0(UNIT* pArg1)
 {
     if (!pArg1)
         return;
-    if (pArg1->dwUnitType != 1)
+    if (pArg1->eType != 1)
         return;
     if ((*(unsigned int*)&pArg1->dwAnimMode) >= 16)
         return;
@@ -2067,21 +2067,21 @@ static void* MONSTER_GetAnimRecord(UNIT* pArg1)
 {
     if (!pArg1)
         return nullptr;
-    if (pArg1->dwUnitType != 1)
+    if (pArg1->eType != 1)
         return nullptr;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     unsigned int nLocal2 = (*(unsigned int*)&pArg1->dwAnimMode);
     if ((int)nLocal2 >= 16)
         return nullptr;
-    if (pArg1->dwClassId == 243 && nLocal2 == 11)
+    if (pArg1->nClass == 243 && nLocal2 == 11)
         return &g_0000000149970040[6];
-    if (pArg1->dwClassId == 333 && nLocal2 == 11)
+    if (pArg1->nClass == 333 && nLocal2 == 11)
         return &g_0000000149970040[6];
-    if (pArg1->dwClassId == 543 && nLocal2 == 10)
+    if (pArg1->nClass == 543 && nLocal2 == 10)
         return &g_0000000149970040[7];
-    if (pArg1->dwClassId == 544 && nLocal2 == 10)
+    if (pArg1->nClass == 544 && nLocal2 == 10)
         return &g_0000000149970040[7];
-    if (pArg1->dwClassId == 570 && nLocal2 == 10)
+    if (pArg1->nClass == 570 && nLocal2 == 10)
         return &g_0000000149970040[7];
     D2MonStatsExTxt* pLocal3 = (D2MonStatsExTxt*)sub_00000001403A83B0(nLocal1, UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Monster.cpp", 1010));
     if (!pLocal3)

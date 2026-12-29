@@ -1761,7 +1761,7 @@ void SUNITDMG_FreeAttackerCombatList(void* pArg1, UNIT* pArg2)
     while (pLocal1)
     {
         Object_140C22720* pLocal3 = pLocal1->p198;
-        if (pLocal1->n08 == ptSrcUnit->dwUnitType && pLocal1->n0C == ptSrcUnit->dwUnitId)
+        if (pLocal1->n08 == ptSrcUnit->eType && pLocal1->n0C == ptSrcUnit->dwId)
         {
             if (!pLocal2)
                 (*(Object_140C22720**)&ptSrcUnit->p108) = pLocal1->p198;
@@ -1790,7 +1790,7 @@ void SUNITDMG_FreeAttackerDefenderCombatList(D2GameStrc* pArg1, UNIT* pArg2, UNI
     while (pLocal3)
     {
         Object_140C22720* pLocal5 = pLocal3->p198;
-        if (pLocal3->n08 == pLocal1->dwUnitType && pLocal3->n0C == pLocal1->dwUnitId && pLocal3->n10 == pLocal2->dwUnitType && pLocal3->n14 == pLocal2->dwUnitId)
+        if (pLocal3->n08 == pLocal1->eType && pLocal3->n0C == pLocal1->dwId && pLocal3->n10 == pLocal2->eType && pLocal3->n14 == pLocal2->dwId)
         {
             if (!pLocal4)
                 (*(Object_140C22720**)&pLocal1->p108) = pLocal3->p198;
@@ -3078,16 +3078,16 @@ static void SUNITDMG_AddCombatRecord(void* pArg1, UNIT* pArg2, UNIT* pArg3, D2Da
     UNIT* ptDestUnit = pArg3;
 #line 2285 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"
     BC_ASSERT(ptDestUnit);
-    if (UnitGetType(pArg3) == 2 && (ptDestUnit->dwClassId == 7 || ptDestUnit->dwClassId == 11))
+    if (UnitGetType(pArg3) == 2 && (ptDestUnit->nClass == 7 || ptDestUnit->nClass == 11))
         return;
-    if (ptDestUnit->dwUnitType != 1 && ptDestUnit->dwUnitType != 0)
+    if (ptDestUnit->eType != 1 && ptDestUnit->eType != 0)
         return;
     Object_140C22720* pLocal1 = (Object_140C22720*)sub_0000000140C2D2A0(sub_0000000141A00380());
     pLocal1->p00 = pArg1;
-    pLocal1->n08 = ptSrcUnit->dwUnitType;
-    pLocal1->n0C = ptSrcUnit->dwUnitId;
-    pLocal1->n10 = ptDestUnit->dwUnitType;
-    pLocal1->n14 = ptDestUnit->dwUnitId;
+    pLocal1->n08 = ptSrcUnit->eType;
+    pLocal1->n0C = ptSrcUnit->dwId;
+    pLocal1->n10 = ptDestUnit->eType;
+    pLocal1->n14 = ptDestUnit->dwId;
     (*(D2DamageStrc*)&pLocal1->tDamage) = D2DamageStrc(*(D2DamageStrc const*)pArg4);
     pLocal1->p198 = (*(Object_140C22720**)&ptSrcUnit->p108);
     (*(Object_140C22720**)&ptSrcUnit->p108) = pLocal1;

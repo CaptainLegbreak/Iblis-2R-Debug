@@ -394,3 +394,14 @@
 - A shared record's member has one type, so some uses need a cast now. 916 casts of a variable to its own type went; in all 25,069 casts to record types, 25,517 before.
 - Asserts print Blizzard's member names, and for four known records ours differ: `UNIT::eType` (ours dwUnitType), `D2EventTimerStrc::hUnit` (pUnit), `D2QuestDataStrc::Id` (nQuestId), `D2ClientStrc::bAct` (n2B8). Six asserts give the text by hand for that.
 - 16 globals and callbacks carry `iblis: differs`: their single source has its own placeholder of the merged record.
+
+**2026-12-29: core records carry the names the asserts prove** (owner's yes in chat, 08:12 Pacific)
+
+- Every assert that names a member of a record is compared with what our record calls that member, inside call arguments too. Where they disagreed ours is Blizzard's now: 45 members, 823 uses. In the shared records:
+  `UNIT` eType (dwUnitType), nClass (dwClassId), dwId (dwUnitId), ptChangedNext (pChangeNextUnit), tCachedSizeInfo.nSizeX/nSizeY; `D2ClientStrc` bAct, wPlayerFlags; `D2EventTimerStrc` wFlags, hUnit;
+  `D2QuestDataStrc` Id (nQuestId), bInThisGame (bNotIntro); `D2StatListExStrc` dwFlags; `D2PointFStrc` x, y; `D2GameStrc` savedActiveItemAuras, heraldTier.
+- `UNIT`+0x0C has two names: `playerMode` is what the asserts call it where the unit is a player; `dwAnimMode` stays for every other unit, since no text names it there. `uTypeData` has the asserts' `hMissileData` too.
+- Ours, not proven: the first two members of `tCachedSizeInfo` (the unit's type and class, written with the sizes). `heraldTier` is inside a record `desecratedZonesData` in Blizzard's source; where that begins isn't known, so it is a plain member here.
+- 26 more asserts read word for word as Blizzard's and are plain `BC_ASSERT(...)`. The rest that name these members use constants, types or variable names our file doesn't have.
+- Left alone: `D2SkillDescTxt` descmissile (the column's name), `D2SkillStrc`+0xAF0 `pdwStateFlags`, which an assert calls `ptStats->pdwState`: that function's record is a stat list, not a skill, so the type there is wrong rather than the name.
+- The proven names of shared records are in `build/member_names.csv`. The asserts also name two of these types: `SCLIENT` (our D2ClientStrc) and `TStats` (our D2StatListExStrc).

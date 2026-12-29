@@ -191,7 +191,7 @@ void sub_00000001404AD780(UNIT* pArg1)
         sub_00000001404AE700((UNIT*)pLocal1);
         return;
     }
-    int nLocal5 = pArg1->dwClassId;
+    int nLocal5 = pArg1->nClass;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pArg1);
     if (MonsterClassTestFlag(nLocal6, nLocal5, 22))
     {

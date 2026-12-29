@@ -576,7 +576,7 @@ int sub_0000000140A651C0(UNIT* pArg1, float fArg2, unsigned char nArg3)
         return 0;
     }
     int nLocal2 = sub_0000000140A686D0(pArg1, pLocal1);
-    bool nLocal3 = g_0000000149947545 && pArg1->dwUnitType == 1 && pLocal1->n48 & 16 && pLocal1->nB8 >= 0;
+    bool nLocal3 = g_0000000149947545 && pArg1->eType == 1 && pLocal1->n48 & 16 && pLocal1->nB8 >= 0;
     if (!(pLocal1->n48 & 0x40000) && !nLocal3 && !sub_0000000140A684E0((Object_140A684E0*)pLocal1, nLocal2))
     {
         goto L_A6544D;
@@ -602,7 +602,7 @@ int sub_0000000140A651C0(UNIT* pArg1, float fArg2, unsigned char nArg3)
     {
         sub_0000000140A65CD0((Object_140B08A30*)pLocal1, nArg3, nArg3);
     }
-    if (!(pLocal1->n48 & 16) && pArg1->dwUnitType == 1)
+    if (!(pLocal1->n48 & 16) && pArg1->eType == 1)
     {
         int nLocal7 = (int)floorf((float)(pLocal1->n30 - 8) / 15.0f);
         int nLocal8 = -1;
@@ -1162,7 +1162,7 @@ static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Ob
             {
                 pArg1->tPosition = *pArg2;
                 unsigned char nLocal6 = 0;
-                bool nLocal7 = g_0000000149947545 && pLocal1->dwUnitType == 1 && pArg1->nB8 >= 0 && pArg1->n380 > 0;
+                bool nLocal7 = g_0000000149947545 && pLocal1->eType == 1 && pArg1->nB8 >= 0 && pArg1->n380 > 0;
                 if (nLocal7)
                 {
                     D2Coord tSuggested = pArg1->a2B8[pArg1->n380 - 1];
@@ -1196,11 +1196,11 @@ static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Ob
                     D2Vector tStepVector = ((D2Vector(*)(D2Coord))sub_0000000140B085C0)(tStep);
                     if (!nType)
                     {
-                                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 663, "Repathing %s player %lu from coordinate (%d, %d) to target coordinate (%lu, %lu)", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwUnitId, sub_00000001409E8C20(pArg1), sub_00000001409E8C70(pArg1), tLast.wX, tLast.wY);
+                                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 663, "Repathing %s player %lu from coordinate (%d, %d) to target coordinate (%lu, %lu)", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId, sub_00000001409E8C20(pArg1), sub_00000001409E8C70(pArg1), tLast.wX, tLast.wY);
                         int nLocal11 = 4;
                         if (!pArg1->p70 || PATH_ComputeSquaredDistance(tLast.wX, tLast.wY, UnitGetGameX((UNIT*)pArg1->p70), (unsigned int)UnitGetGameY((UNIT*)pArg1->p70) <= 4))
                         {
-                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 676, "Using existing path as suggestion when repathing %s player %lu", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwUnitId);
+                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 676, "Using existing path as suggestion when repathing %s player %lu", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId);
                             D2Coord nLocal12 = ((D2Coord(*)(void*))sub_00000001409E8CC0)(pArg1);
                             pArg1->n2B4 = nLocal12;
                             int newPathLength = pArg1->n34 - pArg1->n30;
@@ -1221,7 +1221,7 @@ static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Ob
                         D2Vector tNewWay = ((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tNewVector, tCurrentVector);
                         if (-1.1920929e-07f > ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tNewWay, tOldWay))
                         {
-                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 708, "Invalidating new repath results for %s player %lu, because they move the player backward", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwUnitId);
+                            LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 708, "Invalidating new repath results for %s player %lu, because they move the player backward", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId);
                             bValid = 0;
                         }
                         else
@@ -1231,7 +1231,7 @@ static int sub_0000000140A66E60(Object_140A66E60* pArg1, D2FixedCoord* pArg2, Ob
                             float fLocal18 = 2.0f;
                             if (fDeviation > 2.0f)
                             {
-                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 727, "Invalidating new repath results for %s player %lu, because the immediate path deviates too much", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwUnitId);
+                                LogWrite("Path", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 727, "Invalidating new repath results for %s player %lu, because the immediate path deviates too much", pArg1->n48 & 16 ? (void*)"client" : (void*)"server", pLocal1->dwId);
                                 bValid = 0;
                             }
                         }
@@ -1295,7 +1295,7 @@ static void sub_0000000140A67B00(D2DynamicPathStrc* pArg1)
 {
     int nLocal1;
     unsigned char nLocal2;
-    bool bLocal3 = ((D2DynamicPathStrc_in67B00*)pArg1)->p70 && ((D2DynamicPathStrc_in67B00*)pArg1)->p70->dwUnitType == 1 && !sub_00000001409F4750(((D2DynamicPathStrc_in67B00*)pArg1)->p70) && (nLocal1 = UnitGetClassEx(((D2DynamicPathStrc_in67B00*)pArg1)->p70, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 833), (nLocal2 = UnitGetGameVersion((UNIT const*)((D2DynamicPathStrc_in67B00*)pArg1)->p70), MonsterClassTestFlag(nLocal2, nLocal1, 9)));
+    bool bLocal3 = ((D2DynamicPathStrc_in67B00*)pArg1)->p70 && ((D2DynamicPathStrc_in67B00*)pArg1)->p70->eType == 1 && !sub_00000001409F4750(((D2DynamicPathStrc_in67B00*)pArg1)->p70) && (nLocal1 = UnitGetClassEx(((D2DynamicPathStrc_in67B00*)pArg1)->p70, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 833), (nLocal2 = UnitGetGameVersion((UNIT const*)((D2DynamicPathStrc_in67B00*)pArg1)->p70), MonsterClassTestFlag(nLocal2, nLocal1, 9)));
     if (((D2DynamicPathStrc_in67B00*)pArg1)->n50 != 17 && (*((D2DynamicPathStrc_in67B00*)pArg1)->hUnit != 0 || !bLocal3))
         sub_0000000140A658C0((D2DynamicPathStrc*)((D2DynamicPathStrc_in67B00*)pArg1));
     ((D2DynamicPathStrc_in67B00*)pArg1)->n48 &= -33;

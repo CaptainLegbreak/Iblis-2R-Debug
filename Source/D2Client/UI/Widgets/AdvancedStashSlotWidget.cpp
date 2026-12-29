@@ -312,7 +312,7 @@ void sub_00000001408CA670(AdvancedStashSlotWidget* pThis)
     sub_0000000140A3EF00((UNIT*)(UNIT*)pThis->p600);
     Object_1408CA670_2 tLocal2;
     tLocal2.n00 = sub_00000001408CB310((D2AdvancedStashSlotWidgetStrc*)pThis);
-    ((UNIT*)pThis->p600)->dwClassId = tLocal2.n00;
+    ((UNIT*)pThis->p600)->nClass = tLocal2.n00;
     (*(Object_1408CA670_4**)&((UNIT*)pThis->p600)->uTypeData)->nA4 = 0;
     sub_0000000140910DA0((UNIT*)pThis->p600, 0, 0, 0);
     ItemSetFlags((UNIT*)pThis->p600, (int)0x80000000, 1);

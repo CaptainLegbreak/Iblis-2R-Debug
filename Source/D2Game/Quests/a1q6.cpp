@@ -353,7 +353,7 @@ void ACT1Q6_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     D2QuestDataStrc* pLocal1 = pArg1;
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
-    if (nLocal3 >= 34 && nLocal3 <= 37 && pLocal1->bNotIntro)
+    if (nLocal3 >= 34 && nLocal3 <= 37 && pLocal1->bInThisGame)
     {
         unsigned char nLocal4 = 0;
         if (pLocal1->fState < 3)

@@ -226,7 +226,7 @@ void sub_000000014049B0E0(UNIT* hUnit, unsigned int nArg2, unsigned int nArg3, i
 // 0x000000014049B330
 bool sub_000000014049B330(UNIT* pArg1)
 {
-    switch (pArg1->dwUnitType)
+    switch (pArg1->eType)
     {
     case 0:
         return sub_00000001404A13E0(pArg1);
@@ -258,7 +258,7 @@ void sub_000000014049B390(void* pArg1)
         }
         if (sub_00000001409F4340(pLocal1))
         {
-            sub_000000014039AB00(pLocal1->dwUnitId, pLocal1->dwUnitType);
+            sub_000000014039AB00(pLocal1->dwId, pLocal1->eType);
         }
         return;
     }
@@ -268,7 +268,7 @@ void sub_000000014049B390(void* pArg1)
     int nLocal6 = UnitGetType((UNIT*)pArg1);
     int nLocal7 = sub_00000001409F4340(pArg1);
     sub_000000014053C400((UNIT*)pArg1, sub_0000000140369130());
-    switch (pLocal1->dwUnitType)
+    switch (pLocal1->eType)
     {
     case 0:
         UnitProcessPlayerModeSimulation(pLocal1);
@@ -307,7 +307,7 @@ void sub_000000014049B5D0(UNIT* pArg1)
 #line 531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
     BC_ASSERT_TEXT(pArg1->bInitialized, "hUnit->tSimulationStateCopy.bInitialized");
     sub_00000001405F1D90(pArg1, sub_0000000140369130());
-    switch (pArg1->dwUnitType)
+    switch (pArg1->eType)
     {
     case 0:
         sub_00000001404A1940(pArg1);
@@ -611,7 +611,7 @@ int sub_000000014049C1C0(int nArg1, UNIT* hUnit, Object_14049C1C0* pArg3, int nA
     UNIT* pLocal1 = hUnit;
     int nLocal2;
     int nLocal3;
-    switch (pLocal1->dwUnitType)
+    switch (pLocal1->eType)
     {
     case 0:
         return sub_00000001404A1AD0(nArg1, hUnit, (Object_1404A3D30*)pArg3, nArg4);

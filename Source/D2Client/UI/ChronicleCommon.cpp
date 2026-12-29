@@ -291,7 +291,7 @@ void* sub_00000001407338C0(Object_140732E40* pArg1, int nArg2, int nArg3, int nA
     sub_0000000140A3EF00(pLocal2);
     sub_00000001409FF310(pLocal2);
     sub_0000000140910DA0(pLocal2, 0, nullptr, nullptr);
-    pLocal2->dwClassId = nArg3;
+    pLocal2->nClass = nArg3;
     (*(Object_1407338C0_3**)&pLocal2->uTypeData)->n04 = nArg2;
     short nLocal6 = sub_0000000140733EB0();
     (*(Object_1407338C0_3**)&pLocal2->uTypeData)->n48 = nLocal6;

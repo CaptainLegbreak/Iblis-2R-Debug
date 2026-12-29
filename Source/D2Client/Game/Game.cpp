@@ -3291,8 +3291,8 @@ bool sub_0000000140369A60()
 void* sub_0000000140369B00()
 {
     D2PointFStrc tLocal1;
-    tLocal1.fX = 0.0f;
-    tLocal1.fY = 0.0f;
+    tLocal1.x = 0.0f;
+    tLocal1.y = 0.0f;
     if (!sub_000000014036F070() || gfGameRunning == 0 || g_0000000149D2C1B4 != 0 || !sub_00000001405130C0((char*)sub_0000000140512880()) || sub_0000000140404390() || sub_0000000141979E60())
         return (void*)*(long long*)&tLocal1;
     g_0000000149D2C1B4 = 0;
@@ -6454,7 +6454,7 @@ unsigned char sub_0000000140373290(int nArg1)
                     float fLocal12 = sub_0000000140396180((Object_140396180*)(&pLocal11));
                     if (fLocal7 > fLocal12)
                     {
-                        nLocal5 = pLocal9->dwUnitId;
+                        nLocal5 = pLocal9->dwId;
                         fLocal7 = fLocal12;
                         nLocal6 = 1;
                     }
@@ -8379,8 +8379,8 @@ void* sub_000000014038C1A0(void* pArg1, Object_14038C1A0* pArg2)
 void* sub_000000014038C210(D2PointFStrc* pArg1, Object_14038C210_1* pArg2)
 {
     double fLocal1;
-    *(float*)((char*)&fLocal1 + 0) = pArg1->fX + pArg2->f00;
-    *(float*)((char*)&fLocal1 + 4) = pArg1->fY + pArg2->f04;
+    *(float*)((char*)&fLocal1 + 0) = pArg1->x + pArg2->f00;
+    *(float*)((char*)&fLocal1 + 4) = pArg1->y + pArg2->f04;
     *(long long*)((char*)pArg1 + 0) = (long long)(*(void**)&fLocal1);
     return pArg1;
 }

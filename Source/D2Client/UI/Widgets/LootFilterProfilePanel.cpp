@@ -489,7 +489,7 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
     {
         if (pLocal1->n10 > -1)
         {
-            void* pLocal2 = pThis->p190;
+            void* pLocal2 = pThis->m_rulesList;
             ((void*(*)(void*, int, unsigned char, int))sub_00000001416872D0)(pLocal2, pLocal1->n10, 0, 2);
         }
         else if (sub_000000014038FF10(pThis))
@@ -502,10 +502,10 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
 void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
 {
 #line 214 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
-    if (BC_VERIFY_TEXT(pArg1->p190 && pArg1->p188, "m_rulesList && m_noRulesTextWidget"))
+    if (BC_VERIFY_TEXT(pArg1->m_rulesList && pArg1->m_noRulesTextWidget, "m_rulesList && m_noRulesTextWidget"))
     {
-        int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->p190);
-        ((Interface_143F16120*)pArg1->p190)->vf23();
+        int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->m_rulesList);
+        ((Interface_143F16120*)pArg1->m_rulesList)->vf23();
         int nLocal2 = sub_0000000143FAB1A0((Object_143FAB1A0*)(&pArg1->n168));
         if (pArg1->p1B8)
         {
@@ -524,11 +524,11 @@ void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
             int nLocal3 = 0;
             for (; nLocal3 < nLocal2; ++nLocal3)
             {
-                ((Interface_143F16120*)pArg1->p190)->vf20(nLocal3);
+                ((Interface_143F16120*)pArg1->m_rulesList)->vf20(nLocal3);
             }
-            void* pLocal4 = pArg1->p190;
+            void* pLocal4 = pArg1->m_rulesList;
             sub_00000001416872D0((RecyclingListWidget*)pLocal4, nLocal1, 0, 2);
-            sub_0000000141687270((Widget*)pArg1->p190);
+            sub_0000000141687270((Widget*)pArg1->m_rulesList);
             return;
         }
         unsigned char nLocal5 = sub_0000000143F1D4A0(&pArg1->n168) ? true : false;
@@ -536,7 +536,7 @@ void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
         unsigned char nLocal7;
         D2StringStrc tLocal6;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(blz::string_view("ProfileNoRules")) : StrGetStringByKey(blz::string_view("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
-        void* pLocal8 = pArg1->p188;
+        void* pLocal8 = pArg1->m_noRulesTextWidget;
         Object_143F16120_2 tLocal9;
         ((sub_00000001403C03E0_Pair*)(&tLocal6))->Make(&tLocal9);
         sub_00000001415D8460((TextBoxWidget*)pLocal8, &tLocal9);
@@ -873,8 +873,8 @@ void* sub_0000000143F1BBC0(LootFilterProfilePanel* pThis, void* pArg2, void* pAr
     sub_0000000143F1BD10(&pThis->n168);
     pThis->p178 = nullptr;
     pThis->p180 = nullptr;
-    pThis->p188 = nullptr;
-    pThis->p190 = nullptr;
+    pThis->m_noRulesTextWidget = nullptr;
+    pThis->m_rulesList = nullptr;
     pThis->p198 = nullptr;
     pThis->p1A0 = nullptr;
     pThis->p1A8 = nullptr;

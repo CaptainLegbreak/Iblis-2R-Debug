@@ -568,7 +568,7 @@ void ACT3Q3_Callback03_ChangedLevel(void* pArg1, D2QuestArgStrc* pArg2)
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
-    if (nLocal3 == 78 && pLocal1->bNotIntro && !pLocal1->fState)
+    if (nLocal3 == 78 && pLocal1->bInThisGame && !pLocal1->fState)
     {
         pLocal1->fState = 1;
     }
@@ -733,7 +733,7 @@ void* ACT3Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pArg1, Object_140F38DF0* p
     int nLocal2 = UnitGetClassEx(pArg2->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp", 648);
     unsigned char nLocal3 = pLocal1->pGame->gameVersion;
     D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal3, nLocal2);
-    if (pLocal1->bNotIntro && pLocal4->code == 0x20333367 && pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame && pLocal4->code == 0x20333367 && pLocal1->bInThisGame)
     {
         pLocal1->nStatusFlags = 0;
         QUESTS_UnitIterate(pLocal1, 4, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q3_UnitIterate_StatusCyclerEx, true);

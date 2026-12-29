@@ -10,14 +10,19 @@ struct D2StatListExStrc;
 
 struct UNIT
 {
-    int dwUnitType;                         // 0x00  UNIT_PLAYER 0, UNIT_MONSTER 1, UNIT_OBJECT 2, UNIT_MISSILE 3, UNIT_ITEM 4, UNIT_TILE 5
-    int dwClassId;                          // 0x04
-    int dwUnitId;                           // 0x08
-    int dwAnimMode;                         // 0x0C
+    int eType;                              // 0x00  UNIT_PLAYER 0, UNIT_MONSTER 1, UNIT_OBJECT 2, UNIT_MISSILE 3, UNIT_ITEM 4, UNIT_TILE 5
+    int nClass;                             // 0x04
+    int dwId;                           // 0x08
+    union
+    {
+        int dwAnimMode;                     // 0x0C
+        int playerMode;                     // 0x0C  the asserts' name where the unit is a player
+    };
     union
     {
         D2MonsterInfoStrc* ptMonsterInfo;   // 0x10
         D2PlrInfoStrc* ptPlrInfo;           // 0x10
+        void* hMissileData;                 // 0x10
     } uTypeData;
     unsigned char nAct;                     // 0x18
     void* pDrlgAct;                         // 0x20
@@ -71,15 +76,18 @@ struct UNIT
     unsigned long long nTimestamp;          // 0x138
     char _unk0x140[0x8];
     void* pEventList;                       // 0x148
-    UNIT* pChangeNextUnit;                  // 0x150
+    UNIT* ptChangedNext;                    // 0x150
     UNIT* pListNext;                        // 0x158
     UNIT* ptRoomNext;                       // 0x160
     void* p168;                             // 0x168
     void* p170;                             // 0x170
-    int cachedType;                         // 0x178
-    int cachedKind;                         // 0x17C
-    int cachedSizeX;                        // 0x180
-    int cachedSizeY;                        // 0x184
+    struct
+    {
+        int eType;                          // 0x178  the unit's when the sizes were worked out
+        int nClass;                         // 0x17C
+        int nSizeX;                         // 0x180
+        int nSizeY;                         // 0x184
+    } tCachedSizeInfo;
     int n188;                               // 0x188
     unsigned char bInitialized;                     // 0x18C
     int n190;                               // 0x190

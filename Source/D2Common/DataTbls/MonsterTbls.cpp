@@ -750,7 +750,7 @@ struct Object_140A98180
     char _unk0x00[0x18];
     unsigned char n18;                  // 0x18
     char _unk0x19[0x507];
-    unsigned char n520;                 // 0x520
+    unsigned char hirelingStats;                 // 0x520
     char _unk0x521[0x17];
     Object_140A98180_2 a538[3];
     char _unk0x1138[0x90];
@@ -3698,7 +3698,7 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     Object_140AAB540 tLocal2;
-    sub_0000000140ABBBF0(&pLocal1->n520, sub_0000000140AAB4D0(&tLocal2, nArg1, (void*)"hireling", aLocal3));
+    sub_0000000140ABBBF0(&pLocal1->hirelingStats, sub_0000000140AAB4D0(&tLocal2, nArg1, (void*)"hireling", aLocal3));
     sub_0000000140947CD0(&tLocal2);
     int nLocal4 = 0;
     for (; nLocal4 < 256; ++nLocal4)
@@ -3709,22 +3709,22 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
     unsigned long long nLocal5 = 0;
     for (; (void*)nLocal5 < ((void*)((D2DataTablesStrc*)pLocal1)->tbl0520.size()); ++nLocal5)
     {
-        ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->wNameFirst = ((unsigned short(*)(Object_140384160_in98180))sub_0000000140F449C0)(Object_140384160_in98180(&((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nEC));
-        ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->wNameLast = ((unsigned short(*)(Object_140384160_in98180))sub_0000000140F449C0)(Object_140384160_in98180(&((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n11C));
+        ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->wNameFirst = ((unsigned short(*)(Object_140384160_in98180))sub_0000000140F449C0)(Object_140384160_in98180(&((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->nEC));
+        ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->wNameLast = ((unsigned short(*)(Object_140384160_in98180))sub_0000000140F449C0)(Object_140384160_in98180(&((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->n11C));
 #line 1952 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->wNameFirst > 0, "dataTable->hirelingStats[ii].wNameFirst > 0");
+        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->wNameFirst > 0, "dataTable->hirelingStats[ii].wNameFirst > 0");
 #line 1953 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->wNameLast > ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->wNameFirst, "dataTable->hirelingStats[ii].wNameLast > dataTable->hirelingStats[ii].wNameFirst");
+        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->wNameLast > ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->wNameFirst, "dataTable->hirelingStats[ii].wNameLast > dataTable->hirelingStats[ii].wNameFirst");
 #line 1954 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
-        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nId < 256, "dataTable->hirelingStats[ii].nId < MAX_HIRELING_ID");
-        if (((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nId >= 256)
+        BC_ASSERT_TEXT(((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->nId < 256, "dataTable->hirelingStats[ii].nId < MAX_HIRELING_ID");
+        if (((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->nId >= 256)
         {
-            ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nId = -1;
+            ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->nId = -1;
         }
-        if (((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nId < 256)
+        if (((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->nId < 256)
         {
-            int nLocal6 = ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->n00 >= 100;
-            int nLocal7 = ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->n520))->operator[](nLocal5))->nId;
+            int nLocal6 = ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->n00 >= 100;
+            int nLocal7 = ((Object_140A98180_3*)&((Vector_140ABC4C0*)(&pLocal1->hirelingStats))->operator[](nLocal5))->nId;
             if (((int*)(&pLocal1->a538[nLocal6]))[nLocal7] < 0)
             {
                 ((int*)(&pLocal1->a538[nLocal6]))[nLocal7] = sub_0000000140382210((unsigned long long)((void*)nLocal5));

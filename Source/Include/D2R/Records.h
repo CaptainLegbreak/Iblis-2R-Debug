@@ -244,9 +244,9 @@ struct D2ItemDropStrc
 struct D2EventTimerStrc
 {
     unsigned char n00;                      // 0x00
-    unsigned short nFlags;                  // 0x02
+    unsigned short wFlags;                  // 0x02
     int nUnitType;                          // 0x04
-    UNIT* pUnit;                            // 0x08
+    UNIT* hUnit;                            // 0x08
     int n10;                                // 0x10
     int nExpireFrame;                       // 0x14
     int an18[1];                            // 0x18

@@ -1578,7 +1578,7 @@ void sub_0000000140602CD0(void* pArg1, void* pArg2)
 void sub_0000000140602DC0(int nArg1, void* pArg2)
 {
     Object_140421580* pLocal1 = (Object_140421580*)sub_0000000140421DC0(nArg1, nullptr, 0);
-    sub_0000000140602CD0(&pLocal1->n32, pArg2);
+    sub_0000000140602CD0(&pLocal1->szFilename, pArg2);
 }
 
 // 0x0000000140602E10
@@ -1777,7 +1777,7 @@ float sub_0000000140603BC0(int nArg1)
     Object_140421580* pLocal2 = (Object_140421580*)sub_0000000140421DC0(nArg1, 0, 0);
     Object_140603BC0 tLocal3;
     sub_000000014052EE80(&tLocal3);
-    sub_0000000140602CD0(&pLocal2->n32, &tLocal3);
+    sub_0000000140602CD0(&pLocal2->szFilename, &tLocal3);
     Object_140602E10_7 tLocal5;
     void* pLocal4 = sub_000000014060E890(g_0000000149E87480, &tLocal5, &tLocal3);
     Object_140602E10_8 tLocal7;

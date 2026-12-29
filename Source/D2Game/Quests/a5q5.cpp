@@ -550,13 +550,13 @@ int sub_0000000140E0BE20(Object_140E0BE20* pArg1)
         return 0;
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->p00, 35);
     Object_140E0BE20_1* pLocal2 = (Object_140E0BE20_1*)(&pLocal1->tState);
-    if (!pLocal1->bNotIntro || pLocal1->fState < 4)
+    if (!pLocal1->bInThisGame || pLocal1->fState < 4)
     {
         if (pLocal2->n0C != 0)
             ACT5Q5_ClosePortals(pArg1->p00);
         QUESTS_SendScrollMessage(pArg1->p00, pArg1->p10, pArg1->hObject, 0x4E22);
     }
-    if (pLocal1->bNotIntro && pLocal1->fState < 4)
+    if (pLocal1->bInThisGame && pLocal1->fState < 4)
     {
         if (pLocal1->fState < 2)
             ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 0x4DB);
@@ -581,7 +581,7 @@ int OBJECTS_OperateFrozenAnya(D2QuestObjectArgStrc* pObjectParam)
     if (!sub_00000001409A5180(hQuestRecord, pQuest->nQuestFlag, 0) && !sub_00000001409A5180(hQuestRecord, pQuest->nQuestFlag, 1))
         return 0;
     D2Act5Quest5StateStrc* pState = (D2Act5Quest5StateStrc*)&pQuest->tState;
-    if (pQuest->bNotIntro && !pState->b00)
+    if (pQuest->bInThisGame && !pState->b00)
         return 0;
     if (pState->b48 && !pState->b00)
         return 0;
@@ -846,7 +846,7 @@ void ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E158A0* p
     unsigned short nLocal4 = pArg2->n30;
     if (nLocal4 == 0x4EB9 && nLocal3 == 515)
     {
-        if (pLocal1->bNotIntro && pLocal1->fState == 1)
+        if (pLocal1->bInThisGame && pLocal1->fState == 1)
         {
             ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 370);
             if (pLocal1->fLastState != 1)
@@ -861,7 +861,7 @@ void ACT5Q5_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140E158A0* p
     }
     if (nLocal4 == 0x4E22)
     {
-        if (pLocal1->bNotIntro && pLocal1->fState < 4 && pLocal1->fLastState != 3)
+        if (pLocal1->bInThisGame && pLocal1->fState < 4 && pLocal1->fLastState != 3)
         {
             pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal1, 3, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140E15290, true);
@@ -1201,7 +1201,7 @@ void ACT5Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     if (nLocal3 == 109)
     {
         ((int(*)(void*, void*))QUESTS_QuickRemovePlayerGUID)(pLocal1, pArg2);
-        if (!pLocal1->bNotIntro)
+        if (!pLocal1->bInThisGame)
             return;
         if (pLocal1->fState == 2)
         {

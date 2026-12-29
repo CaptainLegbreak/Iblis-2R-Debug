@@ -118,7 +118,7 @@ void ACT2Q7_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140EADDB0_1* 
             else
             {
                 D2QuestDataStrc* pLocal7 = QUESTS_GetQuestData(((D2GameStrc *)pLocal1->p08), 8);
-                if (pLocal7 && !pLocal7->bNotIntro)
+                if (pLocal7 && !pLocal7->bInThisGame)
                 {
                     int nLocal8 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2->p18)), 3) + 2;
                     void* pLocal9 = pArg2->p28;

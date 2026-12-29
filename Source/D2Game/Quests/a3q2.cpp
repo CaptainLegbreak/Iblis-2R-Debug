@@ -120,7 +120,7 @@ void sub_0000000140F323B0(Object_140F323B0* pArg1)
         Object_140F323B0_1* pLocal2 = (Object_140F323B0_1*)(&pLocal1->tState);
         pLocal2->n00 = 1;
         pLocal2->n04 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp", 998);
-        if (!pLocal1->bNotIntro)
+        if (!pLocal1->bInThisGame)
         {
             ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, 2);
             return;
@@ -261,7 +261,7 @@ void ACT3Q2_Callback03_ChangedLevel(void* pArg1, Object_140F36700* pArg2)
 {
     D2QuestDataStrc* pLocal1 = (D2QuestDataStrc*)pArg1;
     int nLocal2 = pArg2->n30;
-    if (nLocal2 == 77 && pLocal1->bNotIntro && pLocal1->fState < 3)
+    if (nLocal2 == 77 && pLocal1->bInThisGame && pLocal1->fState < 3)
     {
         QUESTS_StateDebug(pLocal1, 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q2.cpp", 298);
     }

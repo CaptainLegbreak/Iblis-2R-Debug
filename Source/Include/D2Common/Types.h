@@ -1022,7 +1022,7 @@ struct Object_140940760
 struct Object_140B52FB0
 {
     char _unk0x00[0x8];
-    int n08;                                // 0x08
+    int dwFrames;                                // 0x08
     int n0C;                                // 0x0C
     unsigned char a10[1];                   // 0x10
     char _unk0x11[0x8F];

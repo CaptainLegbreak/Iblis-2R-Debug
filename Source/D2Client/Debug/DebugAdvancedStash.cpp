@@ -64,17 +64,17 @@ void sub_0000000143EC65B0(Object_143EC65B0* pArg1)
         {
             for (UNIT* pLocal6 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal5); pLocal6; pLocal6 = (UNIT*)ItemGetNextItem(pLocal6))
             {
-                bool bLocal7 = (*(unsigned int*)&pLocal6->dwUnitId) == pArg1->n10 ? true : false;
+                bool bLocal7 = (*(unsigned int*)&pLocal6->dwId) == pArg1->n10 ? true : false;
                 void* pLocal8 = CUNIT_GetUnitName(pLocal6);
                 if (bcIsStrNullOrEmpty((char*)pLocal8))
                     continue;
                 if (!sub_0000000140C6BFE0(pLocal6))
                     continue;
-                sub_0000000142997560((*(unsigned int*)&pLocal6->dwUnitId));
+                sub_0000000142997560((*(unsigned int*)&pLocal6->dwId));
                 void* pLocal9;
                 if (sub_0000000142959ED0((char const*)pLocal8, bLocal7, 0, *(ImVec2 const*)sub_00000001403D4670((Object_1403D4670*)(&pLocal9), 0.0f, 0.0f)))
                 {
-                    pArg1->n10 = (*(unsigned int*)&pLocal6->dwUnitId);
+                    pArg1->n10 = (*(unsigned int*)&pLocal6->dwId);
                     pArg1->p18 = pLocal8;
                 }
                 sub_00000001429975D0();

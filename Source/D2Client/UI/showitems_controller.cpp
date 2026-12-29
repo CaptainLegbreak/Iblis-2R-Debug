@@ -347,8 +347,8 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
             unsigned char nLocal43 = 1;
             int nLocal44 = UnitGetIdEx((UNIT*)pLocal36, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_controller.cpp", 307);
             D2PointFStrc tLocal45;
-            tLocal45.fX = 0.0f;
-            tLocal45.fY = 0.0f;
+            tLocal45.x = 0.0f;
+            tLocal45.y = 0.0f;
             sub_000000014113BD50(pLocal8, pLocal36, &tLocal45, 0);
             void* pLocal46 = &pArg1->n2918;
             void* pLocal47;

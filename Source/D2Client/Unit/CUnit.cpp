@@ -719,15 +719,15 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
     }
     int nLocal8 = pArg1->n10;
     int nLocal9 = pArg1->n18;
-    pLocal6->dwUnitType = 1;
-    pLocal6->dwClassId = pArg1->n08;
-    pLocal6->dwUnitId = pArg1->n00;
+    pLocal6->eType = 1;
+    pLocal6->nClass = pArg1->n08;
+    pLocal6->dwId = pArg1->n00;
     (*(void**)&pLocal6->nTimestamp) = 0;
     pLocal6->n188 = 0;
-    pLocal6->cachedType = pLocal6->dwUnitType;
-    pLocal6->cachedKind = pLocal6->dwClassId;
-    pLocal6->cachedSizeX = UnitCalculateSizeX(pLocal6);
-    pLocal6->cachedSizeY = UnitCalculateSizeY(pLocal6);
+    pLocal6->tCachedSizeInfo.eType = pLocal6->eType;
+    pLocal6->tCachedSizeInfo.nClass = pLocal6->nClass;
+    pLocal6->tCachedSizeInfo.nSizeX = UnitCalculateSizeX(pLocal6);
+    pLocal6->tCachedSizeInfo.nSizeY = UnitCalculateSizeY(pLocal6);
     void* pLocal10 = sub_000000014039A910(nLocal8, nLocal9);
     sub_0000000140A3EBC0((D2SeedStrc*)((Object_140A3EBC0*)UNITS_GetSeed(pLocal6)));
     if (pLocal10)
@@ -816,9 +816,9 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
     sub_000000014039D250(pLocal7, nLocal19);
     sub_000000014039D300(pLocal7, nLocal19);
     pLocal6 = (UNIT*)CUNIT_InsertUnit(pLocal6);
-    if (ROSTER_GetPetType(pLocal6->dwUnitId) == 7)
+    if (ROSTER_GetPetType(pLocal6->dwId) == 7)
     {
-        Object_14039AD60_10* pLocal22 = (Object_14039AD60_10*)sub_0000000140510ED0_GetPetEntry(pLocal6->dwUnitId);
+        Object_14039AD60_10* pLocal22 = (Object_14039AD60_10*)sub_0000000140510ED0_GetPetEntry(pLocal6->dwId);
         if (pLocal22)
         {
             Object_14060FBD0 tLocal23;
@@ -1101,7 +1101,7 @@ void sub_000000014039C260()
         while (pLocal4)
         {
             UNIT* pLocal5 = pLocal4->pListNext;
-            (void)(pLocal4->dwUnitType == 2 || (_wassert((wchar_t const*)L"ptUnit->eType == UNIT_OBJECT", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xB57), 0));
+            (void)(pLocal4->eType == 2 || (_wassert((wchar_t const*)L"ptUnit->eType == UNIT_OBJECT", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xB57), 0));
             sub_00000001406575D0(pLocal4, 0);
             pLocal4 = pLocal5;
         }
@@ -1114,7 +1114,7 @@ void sub_000000014039C260()
         while (pLocal6)
         {
             UNIT* pLocal7 = pLocal6->pListNext;
-            (void)(pLocal6->dwUnitType == 2 || (_wassert((wchar_t const*)L"ptUnit->eType == UNIT_OBJECT", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xB63), 0));
+            (void)(pLocal6->eType == 2 || (_wassert((wchar_t const*)L"ptUnit->eType == UNIT_OBJECT", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xB63), 0));
             sub_00000001406575D0(pLocal6, 0);
             pLocal6 = pLocal7;
         }
@@ -1485,7 +1485,7 @@ int CUNIT_IsSelectedUnit(UNIT* pArg1)
     D2ObjectsTxt* pLocal3;
     int nLocal4;
     unsigned char nLocal5;
-    if (pLocal2 && pLocal2->dwUnitType == 2 && (pLocal3 = (D2ObjectsTxt*)(nLocal4 = pLocal2->dwClassId, (nLocal5 = UnitGetGameVersion((UNIT const*)pArg1), sub_0000000140A82780(nLocal5, (unsigned int)nLocal4))))->SubClass & 0x80)
+    if (pLocal2 && pLocal2->eType == 2 && (pLocal3 = (D2ObjectsTxt*)(nLocal4 = pLocal2->nClass, (nLocal5 = UnitGetGameVersion((UNIT const*)pArg1), sub_0000000140A82780(nLocal5, (unsigned int)nLocal4))))->SubClass & 0x80)
         return 0;
     return pLocal2 == pArg1 ? 1 : 0;
 }
@@ -1687,7 +1687,7 @@ int CUNIT_IsUnitSelectable(void* pArg1, int nArg2, int nArg3, int nArg4, int nAr
 int sub_000000014039DD20(UNIT* pArg1, int nArg2, int nArg3)
 {
     UNIT* pLocal1 = pArg1;
-    (void)(pLocal1->dwUnitType == 5 || (_wassert((wchar_t const*)L"ptUnit->eType == UNIT_ROOMTILE", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x78C), 0));
+    (void)(pLocal1->eType == 5 || (_wassert((wchar_t const*)L"ptUnit->eType == UNIT_ROOMTILE", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x78C), 0));
     ROOM* pLocal2 = UnitGetRoom(pLocal1);
     Object_14039DD20* pLocal3 = (Object_14039DD20*)sub_000000014090B2D0(pLocal2, pLocal1);
     if (!pLocal3)
@@ -1990,14 +1990,14 @@ void sub_000000014039EC20(UNIT* pArg1)
     UNIT* pLocal1 = pArg1;
     pLocal1->dwFlags &= -65537;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    if (pLocal1->dwUnitType == 1)
+    if (pLocal1->eType == 1)
     {
         if (sub_00000001403A8D60(nLocal2, UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"), 0xB8A), 9))
             UNITS_SetUnitFlag04(pArg1, 1);
     }
     else
         UNITS_SetUnitFlag04(pArg1, 1);
-    if (pLocal1->dwUnitType == 0 && sub_0000000140336790() && !sub_00000001404032B0(12))
+    if (pLocal1->eType == 0 && sub_0000000140336790() && !sub_00000001404032B0(12))
         sub_00000001404035B0(12, 0);
 }
 
@@ -2091,7 +2091,7 @@ void* CUNIT_GetUnitName(UNIT* pArg1)
     void* pLocal4;
     int nLocal5;
     unsigned char nLocal6;
-    switch (pLocal1->dwUnitType)
+    switch (pLocal1->eType)
     {
     case 2:
         if ((*(*(Object_14039EFD0***)&pLocal1->uTypeData))->n163 && pLocal1->dwAnimMode == 2)
@@ -2141,7 +2141,7 @@ void* CUNIT_GetUnitName(UNIT* pArg1)
         pLocal4 = sub_00000001403A9060(pArg1);
         if (!strlen((const char*)pLocal4))
         {
-            D2MonStatsTxt* pLocal17 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (*(short*)&pLocal1->dwClassId));
+            D2MonStatsTxt* pLocal17 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal2, (*(short*)&pLocal1->nClass));
             return StrGetStringById((*(short*)&pLocal17->NameStr));
         }
         else
@@ -2557,7 +2557,7 @@ static void CUNIT_FreeUnit(UNIT* pArg1)
         DLIGHTMAP_ReleaseLight(pLocal4);
     sub_00000001405F0F70((D2UnitStrc*)pArg1);
     sub_00000001404AFF40(pArg1, 0);
-    switch (pArg1->dwUnitType)
+    switch (pArg1->eType)
     {
     case 0:
         if (pArg1->pHoverText)
@@ -2917,32 +2917,32 @@ static int sub_00000001403A1500(UNIT* pArg1)
 {
     if (sub_00000001409F4340(pArg1) == 1)
     {
-        if (g_0000000149947540 != 0 && sub_000000014039C7B0((*(unsigned int*)&pArg1->dwUnitId), pArg1->dwUnitType))
+        if (g_0000000149947540 != 0 && sub_000000014039C7B0((*(unsigned int*)&pArg1->dwId), pArg1->eType))
             return 0;
-        (void)(!sub_000000014039C7B0((*(unsigned int*)&pArg1->dwUnitId), pArg1->dwUnitType) || (_wassert((wchar_t const*)L"!UnitGetFromClientId(ptUnit->dwId, ptUnit->eType)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 233), 0));
+        (void)(!sub_000000014039C7B0((*(unsigned int*)&pArg1->dwId), pArg1->eType) || (_wassert((wchar_t const*)L"!UnitGetFromClientId(ptUnit->dwId, ptUnit->eType)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 233), 0));
     }
     else
     {
-        if (g_0000000149947540 != 0 && UnitGetFromId((*(unsigned int*)&pArg1->dwUnitId), pArg1->dwUnitType))
+        if (g_0000000149947540 != 0 && UnitGetFromId((*(unsigned int*)&pArg1->dwId), pArg1->eType))
             return 0;
-        (void)(!UnitGetFromId((*(unsigned int*)&pArg1->dwUnitId), pArg1->dwUnitType) || (_wassert((wchar_t const*)L"!UnitGetFromId(ptUnit->dwId, ptUnit->eType)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 243), 0));
+        (void)(!UnitGetFromId((*(unsigned int*)&pArg1->dwId), pArg1->eType) || (_wassert((wchar_t const*)L"!UnitGetFromId(ptUnit->dwId, ptUnit->eType)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 243), 0));
     }
-    ++g_0000000149D2C6E8[pArg1->dwUnitType];
+    ++g_0000000149D2C6E8[pArg1->eType];
     UNIT** pLocal1;
     int nLocal2;
     if (sub_00000001409F4340(pArg1) == 1)
     {
-        nLocal2 = (*(unsigned int*)&pArg1->dwUnitId) & 0x7F;
-        pLocal1 = (UNIT**)sub_00000001403A1400(pArg1->dwUnitType);
+        nLocal2 = (*(unsigned int*)&pArg1->dwId) & 0x7F;
+        pLocal1 = (UNIT**)sub_00000001403A1400(pArg1->eType);
     }
     else
     {
-        nLocal2 = (*(unsigned int*)&pArg1->dwUnitId) & 0x7F;
-        pLocal1 = (UNIT**)sub_00000001403A13D0(pArg1->dwUnitType);
+        nLocal2 = (*(unsigned int*)&pArg1->dwId) & 0x7F;
+        pLocal1 = (UNIT**)sub_00000001403A13D0(pArg1->eType);
     }
     UNIT* pLocal3 = pLocal1[nLocal2];
     UNIT* pLocal4 = nullptr;
-    while (pLocal3 && (*(unsigned int*)&pLocal3->dwUnitId) > (*(unsigned int*)&pArg1->dwUnitId))
+    while (pLocal3 && (*(unsigned int*)&pLocal3->dwId) > (*(unsigned int*)&pArg1->dwId))
     {
         pLocal4 = pLocal3;
         pLocal3 = pLocal3->pListNext;
@@ -2962,7 +2962,7 @@ static void CUNIT_RemoveUnitFromTable(UNIT** pArg1, int nArg2, int nArg3, int nA
     UNIT* pLocal2 = nullptr;
     while (pLocal1)
     {
-        if (pLocal1->dwUnitId == nArg3 && pLocal1->dwUnitType == nArg4)
+        if (pLocal1->dwId == nArg3 && pLocal1->eType == nArg4)
             break;
         pLocal2 = pLocal1;
         pLocal1 = pLocal1->pListNext;
@@ -3010,7 +3010,7 @@ static void* CUNIT_InsertUnit(UNIT* pArg1)
 {
     if (!sub_00000001403A1500(pArg1))
     {
-        UNIT* pLocal1 = (UNIT*)UnitGetFromId(pArg1->dwUnitId, pArg1->dwUnitType);
+        UNIT* pLocal1 = (UNIT*)UnitGetFromId(pArg1->dwId, pArg1->eType);
         (void)(pLocal1 != pArg1 || (_wassert((wchar_t const*)L"hToRemove != ptUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 520), 0));
         if (pLocal1)
         {
@@ -3048,17 +3048,17 @@ static void* CUNIT_InitUnit(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nA
     unsigned char nLocal1 = GameGetVersion();
     UnitSetGameVersion((Object_1409F3890*)pArg1, nLocal1);
     pArg1->pGame = sub_00000001403A6350(g_0000000149D2C6E0, 5);
-    pArg1->dwUnitType = nArg6;
-    pArg1->dwClassId = nArg3;
-    pArg1->dwUnitId = nArg2;
+    pArg1->eType = nArg6;
+    pArg1->nClass = nArg3;
+    pArg1->dwId = nArg2;
     (*(void**)&pArg1->nTimestamp) = 0;
     pArg1->n188 = 0;
     if (nArg6 != 2)
     {
-        pArg1->cachedType = pArg1->dwUnitType;
-        pArg1->cachedKind = pArg1->dwClassId;
-        pArg1->cachedSizeX = UnitCalculateSizeX(pArg1);
-        pArg1->cachedSizeY = UnitCalculateSizeY(pArg1);
+        pArg1->tCachedSizeInfo.eType = pArg1->eType;
+        pArg1->tCachedSizeInfo.nClass = pArg1->nClass;
+        pArg1->tCachedSizeInfo.nSizeX = UnitCalculateSizeX(pArg1);
+        pArg1->tCachedSizeInfo.nSizeY = UnitCalculateSizeY(pArg1);
     }
     void* pLocal2;
     if (nArg4 || nArg5)
@@ -3261,9 +3261,9 @@ static void sub_00000001403A2490(UNIT** pArg1)
             pLocal2 = (UNIT*)sub_000000014039C7B0(nLocal4, nLocal5);
             if (pLocal2)
             {
-                if (pLocal2->dwUnitType == 1)
+                if (pLocal2->eType == 1)
                     sub_00000001404AD780(pLocal2);
-                else if (pLocal2->dwUnitType == 2)
+                else if (pLocal2->eType == 2)
                     ((bool(*)(void*))sub_00000001406577F0)(pLocal2);
             }
             pLocal2 = pLocal3;

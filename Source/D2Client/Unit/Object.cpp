@@ -394,10 +394,10 @@ void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5
     D2ObjectsTxt* pLocal3 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal1, (unsigned int)nArg5);
     sub_00000001409F4720(pArg1, pLocal3->Selectable[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
     (*(Object_140656E70**)&pArg1->uTypeData)->p00 = pLocal3;
-    pArg1->cachedType = pArg1->dwUnitType;
-    pArg1->cachedKind = pArg1->dwClassId;
-    pArg1->cachedSizeX = UnitCalculateSizeX(pArg1);
-    pArg1->cachedSizeY = UnitCalculateSizeY(pArg1);
+    pArg1->tCachedSizeInfo.eType = pArg1->eType;
+    pArg1->tCachedSizeInfo.nClass = pArg1->nClass;
+    pArg1->tCachedSizeInfo.nSizeX = UnitCalculateSizeX(pArg1);
+    pArg1->tCachedSizeInfo.nSizeY = UnitCalculateSizeY(pArg1);
     sub_00000001409F84E0((UNIT*)((Object_1409F84E0*)pArg1), pArg2, nArg3, nArg4);
     if (pLocal3->HasCollision[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
         UNITS_BlockCollisionPath(pArg1, pArg2, nArg3, nArg4);
@@ -412,7 +412,7 @@ void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5
     int nLocal5;
     int nLocal6;
     bool bLocal7;
-    switch (pArg1->dwClassId)
+    switch (pArg1->nClass)
     {
     case 59:
         nLocal4 = RoomGetLevelID(pArg2);
@@ -440,7 +440,7 @@ void OBJECT_UpdateObjectOverlay(UNIT* pArg1)
 {
     if ((*(Object_140657260_1**)&pArg1->uTypeData)->p00->n160)
     {
-        switch ((unsigned int)pArg1->dwClassId)
+        switch ((unsigned int)pArg1->nClass)
         {
         case 354:
         case 355:
@@ -571,7 +571,7 @@ int sub_00000001406575D0(UNIT* pArg1, int nArg2)
 unsigned char sub_00000001406577F0(UNIT* pArg1)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal1, (unsigned int)(pArg1->dwClassId));
+    D2ObjectsTxt* pLocal2 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal1, (unsigned int)(pArg1->nClass));
     if ((unsigned long long)(unsigned int)pLocal2->ClientFn >= 19)
     {
         (void)((unsigned long long)(unsigned int)pLocal2->ClientFn < 19 || (_wassert((wchar_t const*)L"ptTypeData->bClientProcessFunction < sizeof(sgpfnProcessFunctions) / sizeof(ptClientObjectProcess)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x57A), 0));
@@ -612,9 +612,9 @@ static void OBJECT_UpdateObjectLight(UNIT* pArg1, unsigned short nArg2, unsigned
     {
         if (pLocal1)
         {
-            if (pArg1->dwClassId == 37)
+            if (pArg1->nClass == 37)
                 DebugTrace((char const*)"removed light source for tiki torch\n");
-            else if (pArg1->dwClassId == 29)
+            else if (pArg1->nClass == 29)
                 DebugTrace((char const*)"removed light source for brazier\n");
             sub_000000014039F370(pArg1);
         }
@@ -734,7 +734,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
         }
         else if (pArg1->nSeqCurrentFramePrecise >= nLocal2 - 256)
         {
-            if (pArg1->dwClassId == 189 && ((*(unsigned int*)&pArg1->dwAnimMode) == 2 || (*(unsigned int*)&pArg1->dwAnimMode) == 3))
+            if (pArg1->nClass == 189 && ((*(unsigned int*)&pArg1->dwAnimMode) == 2 || (*(unsigned int*)&pArg1->dwAnimMode) == 3))
             {
                 ++(*(unsigned int*)&pArg1->dwAnimMode);
                 pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
@@ -757,7 +757,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
                 pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[2] << 8;
                 sub_000000014053CA60(pArg1, 0);
                 sub_00000001403A02E0(pArg1);
-                if (pLocal1->n160 && (pArg1->dwClassId == 354 || pArg1->dwClassId == 355 || pArg1->dwClassId == 397 || pArg1->dwClassId == 405 || pArg1->dwClassId == 407 || pArg1->dwClassId == 406 || pArg1->dwClassId == 356))
+                if (pLocal1->n160 && (pArg1->nClass == 354 || pArg1->nClass == 355 || pArg1->nClass == 397 || pArg1->nClass == 405 || pArg1->nClass == 407 || pArg1->nClass == 406 || pArg1->nClass == 356))
                     AUTOMAP_RemoveUnitOverlay(pArg1, 0, 71);
                 sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
                 OBJECT_UpdateObjectLight(pArg1, (unsigned short)pLocal1->aD0[2], pLocal1->n124, pLocal1->n125, pLocal1->n126);
@@ -767,14 +767,14 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
             return;
         }
     }
-    if (pArg1->dwClassId == 12)
+    if (pArg1->nClass == 12)
     {
         pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
         if (pArg1->nSeqCurrentFramePrecise < 0)
             pArg1->nSeqCurrentFramePrecise += nLocal2;
         return;
     }
-    if (pArg1->dwClassId == 189 && (*(unsigned int*)&pArg1->dwAnimMode) == 3)
+    if (pArg1->nClass == 189 && (*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
         pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
         if (pArg1->nSeqCurrentFramePrecise < 0)
@@ -916,7 +916,7 @@ static void OBJECT_SetObjectMode(UNIT* pArg1, Object_1406588C0_1* pArg2)
     {
         sub_00000001403A0330(pArg1, ((int(*)(void*))sub_00000001403D26B0)((void*)pArg2->n08));
         sub_000000014053CA60(pArg1, 0);
-        if (pLocal1->n160 && (pArg1->dwClassId == 354 || pArg1->dwClassId == 355 || pArg1->dwClassId == 397 || pArg1->dwClassId == 405 || pArg1->dwClassId == 407 || pArg1->dwClassId == 406 || pArg1->dwClassId == 356) && !UnitGetMode((UNIT const*)pArg1))
+        if (pLocal1->n160 && (pArg1->nClass == 354 || pArg1->nClass == 355 || pArg1->nClass == 397 || pArg1->nClass == 405 || pArg1->nClass == 407 || pArg1->nClass == 406 || pArg1->nClass == 356) && !UnitGetMode((UNIT const*)pArg1))
             sub_000000014053BCA0(pArg1, 71, 3, 0, 0, 0, 0);
         sub_00000001409F4720(pArg1, pLocal1->a85[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)]);
         if (!pLocal1->aE0[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)])
@@ -1308,7 +1308,7 @@ bool OBJECT_RemoveWhenFar(UNIT* pArg1)
     {
         if (sub_00000001409A26A0(pArg1, UnitGetControl(UnitGetControlIndex())) > 25)
         {
-            sub_000000014039AB00(pArg1->dwUnitId, 2);
+            sub_000000014039AB00(pArg1->dwId, 2);
             return false;
         }
         else
@@ -1337,7 +1337,7 @@ bool OBJECT_AutoOperateQuestObject(UNIT* pArg1)
         {
             if (UnitGetPath(pLocal1))
                 PATH_ClearPathingFlagAndPoints((D2DynamicPathStrc*)UnitGetPath(pLocal1));
-            int nLocal2 = pArg1->dwUnitId;
+            int nLocal2 = pArg1->dwId;
             int nLocal3 = 65;
             int nLocal4;
             int nLocal5 = sub_0000000140381860((int*)sub_00000001403837F0(&nLocal4, &nLocal3));

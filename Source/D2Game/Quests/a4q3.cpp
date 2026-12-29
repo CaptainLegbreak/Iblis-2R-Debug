@@ -296,7 +296,7 @@ int ACT4Q3_OperateHellforge(D2QuestObjectArgStrc* pObjectParam)
     if (sub_00000001409A5180(hQuestRecord, 27, 0) || sub_00000001409A5180(hQuestRecord, 27, 1))
         return 0;
     D2QuestDataStrc* pQuest = QUESTS_GetQuestData(pObjectParam->ptGame, 24);
-    if (!pQuest->bNotIntro)
+    if (!pQuest->bInThisGame)
         return 0;
     D2Act4Quest3StateStrc* pState = (D2Act4Quest3StateStrc*)&pQuest->tState;
 #line 178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
@@ -355,7 +355,7 @@ void ACT4Q3_Callback04_ItemPickedUp(D2QuestDataStrc* pArg1, Object_140F2B690* pA
 {
     D2QuestDataStrc* pLocal1 = pArg1;
     void* pLocal2 = ((void*(*)(void*, void*))sub_0000000140BC9360)((*(void**)&pLocal1->pGame), pArg2->p18);
-    if (!sub_00000001409A5180(pLocal2, 27, 0) && !sub_00000001409A5180(pLocal2, 27, 13) && !sub_00000001409A5180(pLocal2, 27, 1) && pLocal1->bNotIntro && pLocal1->fLastState != 13 && !pLocal1->fState)
+    if (!sub_00000001409A5180(pLocal2, 27, 0) && !sub_00000001409A5180(pLocal2, 27, 13) && !sub_00000001409A5180(pLocal2, 27, 1) && pLocal1->bInThisGame && pLocal1->fLastState != 13 && !pLocal1->fState)
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp", 104);
 }
 
@@ -415,12 +415,12 @@ bool ACT4Q3_ActiveFilterCallback(Object_140F2B990* pArg1, short nArg2, void* pAr
 // 0x0000000140F2BA20
 bool sub_0000000140F2BA20(D2QuestDataStrc* pArg1)
 {
-    if (!pArg1->fState && pArg1->bNotIntro == 1)
+    if (!pArg1->fState && pArg1->bInThisGame == 1)
     {
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pArg1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp", 275);
         return true;
     }
-    if (pArg1->fState == 5 || !pArg1->bNotIntro)
+    if (pArg1->fState == 5 || !pArg1->bInThisGame)
     {
         D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->pGame, pArg1->n18);
         if (pLocal1)

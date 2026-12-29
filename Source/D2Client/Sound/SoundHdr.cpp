@@ -743,8 +743,8 @@ void sub_0000000140421F20(int nArg1, void* pArg2, long long bufferSize)
     else
         bcStrCat(pArg2, (void*)bufferSize, (void*)"/SFX/");
 #line 923 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHdr.cpp"
-    BC_ASSERT_TEXT(strlen((const char*)pArg2) + strlen((const char*)(&pLocal1->n32)) < bufferSize, "bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize");
-    bcStrCat(pArg2, (void*)bufferSize, &pLocal1->n32);
+    BC_ASSERT_TEXT(strlen((const char*)pArg2) + strlen((const char*)(&pLocal1->szFilename)) < bufferSize, "bcStrLen(szFilename) + bcStrLen(ptHeader->szFilename) < bufferSize");
+    bcStrCat(pArg2, (void*)bufferSize, &pLocal1->szFilename);
     ((void(*)(void*, void*, void*))bcNormalizePath)(pArg2, (void*)bufferSize, pArg2);
 }
 

@@ -212,7 +212,7 @@ struct Object_140E99490
     char _unk0x9E[0x4];
     short anA2[1];                          // 0xA2
     char _unk0xA4[0x120];
-    short an1C4[1];                         // 0x1C4
+    short nSkills[1];                         // 0x1C4
     char _unk0x1C6[0xE];
     char ac1D4[1];                          // 0x1D4
 };
@@ -255,7 +255,7 @@ struct Object_140E99B50
     char _unk0xA4[0x4];
     short anA8[1];                          // 0xA8
     char _unk0xAA[0x11A];
-    short an1C4[1];                         // 0x1C4
+    short nSkills[1];                         // 0x1C4
     char _unk0x1C6[0xE];
     unsigned char an1D4[1];                 // 0x1D4
 };
@@ -916,11 +916,11 @@ void sub_0000000140E99490(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99490_1* pA
     int nLocal7 = sub_00000001409A26A0(pArg2, pLocal3);
     do
     {
-        if (pLocal1->an1C4[0] <= 0)
+        if (pLocal1->nSkills[0] <= 0)
             break;
 #line 1269 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
-        if (!AiHasSkill(pArg2, pLocal1->an1C4[0]))
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->nSkills[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        if (!AiHasSkill(pArg2, pLocal1->nSkills[0]))
             break;
         if (nLocal7 >= pLocal1->an90[2])
             break;
@@ -936,7 +936,7 @@ void sub_0000000140E99490(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99490_1* pA
         nLocal11 = nLocal11 * pLocal1->anA2[2] / nLocal13;
         D2MonsterModeEvent tLocal14;
         MONSTERMODE_GetModeChangeInfo(pArg2, pLocal1->ac1D4[0], (D2ModeChangeStrc*)(&tLocal14));
-        UNITS_SetUsedSkill(pArg2, (D2SkillStrc*)(SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, pLocal1->an1C4[0], 0)), GameGetNextCastId(pArg1));
+        UNITS_SetUsedSkill(pArg2, (D2SkillStrc*)(SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, pLocal1->nSkills[0], 0)), GameGetNextCastId(pArg1));
         PATH_SetStepNum(UnitGetPath(pArg2), (unsigned char)true);
         tLocal14.nX = nLocal8 + nLocal10;
         tLocal14.nY = nLocal9 + nLocal11;
@@ -1002,23 +1002,23 @@ void sub_0000000140E99B50(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99B50_1* pA
         return;
     }
     int nLocal6 = UNITS_IsInMeleeRange(pArg2, pLocal5, 0, nullptr);
-    if (pLocal1->an1C4[0] > 0 && nLocal6 != 0 && sub_0000000140491090(pLocal2, 100) < pLocal1->an96[2])
+    if (pLocal1->nSkills[0] > 0 && nLocal6 != 0 && sub_0000000140491090(pLocal2, 100) < pLocal1->an96[2])
     {
 #line 1421 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
-        if (AiHasSkill(pArg2, pLocal1->an1C4[0]))
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->nSkills[0]), "AiHasSkill(hUnit, ptStats->nSkills[0])");
+        if (AiHasSkill(pArg2, pLocal1->nSkills[0]))
         {
-            sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[0], pLocal1->an1C4[0], pLocal5, 0, 0, 0);
+            sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[0], pLocal1->nSkills[0], pLocal5, 0, 0, 0);
             return;
         }
     }
-    if (pLocal1->an1C4[1] > 0 && nLocal6 != 0 && sub_0000000140491090(pLocal2, 100) < pLocal1->an9C[2] && pArg3->p00->n44 < pLocal1->anA2[2])
+    if (pLocal1->nSkills[1] > 0 && nLocal6 != 0 && sub_0000000140491090(pLocal2, 100) < pLocal1->an9C[2] && pArg3->p00->n44 < pLocal1->anA2[2])
     {
 #line 1436 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp"
-        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->an1C4[1]), "AiHasSkill(hUnit, ptStats->nSkills[1])");
-        if (AiHasSkill(pArg2, pLocal1->an1C4[1]))
+        BC_ASSERT_TEXT(AiHasSkill(pArg2, pLocal1->nSkills[1]), "AiHasSkill(hUnit, ptStats->nSkills[1])");
+        if (AiHasSkill(pArg2, pLocal1->nSkills[1]))
         {
-            sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[1], pLocal1->an1C4[1], pLocal5, 0, 0, 0);
+            sub_0000000140CC7D20(pArg1, pArg2, pLocal1->an1D4[1], pLocal1->nSkills[1], pLocal5, 0, 0, 0);
             ++pArg3->p00->n44;
             return;
         }
@@ -1235,11 +1235,11 @@ unsigned char sub_0000000140E9C6B0(D2GameStrc* pArg1, UNIT* pArg2)
         pArg1->n1A6E0 = 0;
         return 1;
     }
-    if ((*(short*)&pArg2->dwClassId) == 745 && pArg1->n1A6D4 != 1)
+    if ((*(short*)&pArg2->nClass) == 745 && pArg1->n1A6D4 != 1)
         return 0;
-    if ((*(short*)&pArg2->dwClassId) == 747 && pArg1->n1A6DC != 1)
+    if ((*(short*)&pArg2->nClass) == 747 && pArg1->n1A6DC != 1)
         return 0;
-    if ((*(short*)&pArg2->dwClassId) == 746 && pArg1->n1A6D8 != 1)
+    if ((*(short*)&pArg2->nClass) == 746 && pArg1->n1A6D8 != 1)
         return 0;
     return 1;
 }
@@ -1534,7 +1534,7 @@ int sub_0000000140E9D630(D2GameStrc* pArg1, UNIT* pArg2, D2MonStatsTxt* pArg3, u
 // 0x0000000140E9D8C0
 void* sub_0000000140E9D8C0(Object_140385240* pArg1, void* pArg2, UNIT* pArg3)
 {
-    short nLocal1 = (*(short*)&pArg3->dwClassId);
+    short nLocal1 = (*(short*)&pArg3->nClass);
     int nLocal2 = nLocal1 - 745;
     if (nLocal2 >= 0 && nLocal2 <= 3)
     {
@@ -1594,7 +1594,7 @@ void* GAME_ProcessColossalAI(void* pArg1, Object_140E9DA30_2* pArg2, void* pArg3
 // 0x0000000140E9DC40
 int sub_0000000140E9DC40(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    short nLocal1 = (*(short*)&pArg2->dwClassId);
+    short nLocal1 = (*(short*)&pArg2->nClass);
     void* pLocal2 = &pArg1->n1A688;
     Object_140E9DC40_2 tLocal3;
     sub_0000000140E9CBE0((Object_140E9C8A0*)pLocal2, &tLocal3, &nLocal1);
@@ -1613,7 +1613,7 @@ void sub_0000000140E9DD50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     if (nArg3 <= 0)
         return;
-    short nLocal1 = (*(short*)&pArg2->dwClassId);
+    short nLocal1 = (*(short*)&pArg2->nClass);
     void* pLocal2 = &pArg1->n1A688;
     int* pLocal3 = (int*)sub_0000000140E9BFB0(pLocal2, &nLocal1);
     *pLocal3 += nArg3;

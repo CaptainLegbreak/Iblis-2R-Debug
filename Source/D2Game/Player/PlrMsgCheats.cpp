@@ -886,7 +886,7 @@ struct Object_140BB9D20
 struct Object_140BB9E20_1
 {
     int n00;                                // 0x00
-    int n04;                                // 0x04
+    int dwCode;                                // 0x04
 };
 struct Object_140BB9F90
 {
@@ -1407,9 +1407,9 @@ void sub_0000000140BAA550(void* pArg1, void* pArg2, void* pArg3, ...)
     char* pLocal1;
     va_start(pLocal1, pArg3);
     Object_140BAA550 tLocal2;
-    bcVSNPrintf(tLocal2.a47, (void*)256, pArg3, pLocal1);
+    bcVSNPrintf(tLocal2.bCustomText, (void*)256, pArg3, pLocal1);
     pLocal1 = 0;
-    tLocal2.a47[255] = 0;
+    tLocal2.bCustomText[255] = 0;
     tLocal2.n00 = 38;
     tLocal2.n04 = 0;
     tLocal2.n03 = 2;
@@ -5138,7 +5138,7 @@ static void sub_0000000140BB82C0(void* pArg1, void* pArg2)
     tLocal1.n02 = 0;
     tLocal1.a0A[0] = 73;
     tLocal1.a0A[1] = 0;
-    bcStrNCopy(&tLocal1.a47, 256, pArg2, (void*)256);
+    bcStrNCopy(&tLocal1.bCustomText, 256, pArg2, (void*)256);
     sub_0000000140C78580((D2ClientStrc*)(UnitGetClient((UNIT*)pArg1)), (D2TextMessageStrc*)((Object_140BAA550*)(&tLocal1)));
 }
 
@@ -5708,7 +5708,7 @@ static int sub_0000000140BB9E20(unsigned char nArg1, Object_140BB9E20* pArg2)
                 {
                     int nLocal3;
 #line 1474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp"
-                    BC_ASSERT_TEXT(DataTablesGetItemStatsByCode(nArg1, (unsigned int)(g_00000001499C2720[nLocal1].n04), &nLocal3), "DataTablesGetItemStatsByCode(ver, tDebugItemSearchTbl[i].dwCode, &nIndex)");
+                    BC_ASSERT_TEXT(DataTablesGetItemStatsByCode(nArg1, (unsigned int)(g_00000001499C2720[nLocal1].dwCode), &nLocal3), "DataTablesGetItemStatsByCode(ver, tDebugItemSearchTbl[i].dwCode, &nIndex)");
                     return nLocal3;
                 }
             }

@@ -3905,7 +3905,7 @@ static void sub_0000000140EE0CE0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140EE0D50
 static void sub_0000000140EE0D50(void* pArg1, void* pArg2, UNIT* pArg3, void* pArg4)
 {
-    if (pArg3->dwUnitType == 1 && sub_00000001409F4750(pArg3))
+    if (pArg3->eType == 1 && sub_00000001409F4750(pArg3))
     {
         sub_0000000140EE0CE0(pArg1, pArg3, pArg4);
     }

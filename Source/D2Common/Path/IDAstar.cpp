@@ -197,8 +197,8 @@ struct Object_140B7CAA0_1
     char _unk0x02[0x2];
     unsigned short n04;                 // 0x04
     char _unk0x06[0x2];
-    unsigned int n08;                   // 0x08
-    unsigned int n0C;                   // 0x0C
+    unsigned int nSizeGameX;                   // 0x08
+    unsigned int nSizeGameY;                   // 0x0C
 };
 struct Object_140B7CAA0_2
 {
@@ -496,8 +496,8 @@ static int PATH_IdaStar_ComputePathWithRooms(Object_140B7CAA0_1* pArg1, Object_1
     Object_140B7CAA0 tLocal3;
     Object_140B7CAA0_2* pLocal2 = (Object_140B7CAA0_2*)(&tLocal3);
 #line 373 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\IDAstar.cpp"
-    BC_ASSERT_TEXT((int)(pArg1->n08 * pArg1->n0C) <= 0xC350, "ptRoomCoords->nSizeGameX * ptRoomCoords->nSizeGameY <= MAXPROOM");
-    memset(&pLocal2->nA8E4, 0, ((long long)(int)(pArg1->n08 + 6) << 2) * (long long)(int)(pArg1->n0C + 6));
+    BC_ASSERT_TEXT((int)(pArg1->nSizeGameX * pArg1->nSizeGameY) <= 0xC350, "ptRoomCoords->nSizeGameX * ptRoomCoords->nSizeGameY <= MAXPROOM");
+    memset(&pLocal2->nA8E4, 0, ((long long)(int)(pArg1->nSizeGameX + 6) << 2) * (long long)(int)(pArg1->nSizeGameY + 6));
     pLocal2->nA8CC = pArg1->n00;
     pLocal2->nA8CE = pArg1->n04;
     pLocal2->nA8D4 = *(unsigned short*)((char*)pArg1 + 8);

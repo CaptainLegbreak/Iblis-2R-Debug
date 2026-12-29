@@ -2111,7 +2111,7 @@ static void sub_0000000140D949A0(UNIT* pArg1)
     {
         nLocal4 = nLocal5;
     }
-    pArg1->dwClassId = nLocal4;
+    pArg1->nClass = nLocal4;
 }
 
 // 0x0000000140D94A60

@@ -432,7 +432,7 @@ void ACT5Q6_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, D2QuestArgStrc* pAr
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140E18190* pLocal2 = (Object_140E18190*)(&pLocal1->tState);
     QUESTS_TriggerFX((D2GameStrc*)(pLocal1->pGame), 19);
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         unsigned char nLocal3 = 0;
         bool bLocal4 = false;
@@ -442,7 +442,7 @@ void ACT5Q6_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, D2QuestArgStrc* pAr
         QUESTS_UnitIterate(pLocal1, 4, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q6_UnitIterate_StatusCyclerEx, true);
         if ((*(void**)&pArg2->hPlayer))
         {
-            if (pLocal1->bNotIntro && !sub_00000001409A5180(sub_0000000140BC9360((D2GameStrc*)(pArg2->ptGame), (*(void**)&pArg2->hPlayer)), 40, 0))
+            if (pLocal1->bInThisGame && !sub_00000001409A5180(sub_0000000140BC9360((D2GameStrc*)(pArg2->ptGame), (*(void**)&pArg2->hPlayer)), 40, 0))
             {
                 nLocal3 = 1;
                 bLocal4 = sub_0000000140C8FFD0(pArg2->ptGame);
@@ -537,7 +537,7 @@ void ACT5Q6_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     }
     if (nLocal3 >= 131)
     {
-        if (pLocal1->bNotIntro && pLocal1->fLastState < 2)
+        if (pLocal1->bInThisGame && pLocal1->fLastState < 2)
         {
             pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal1, 2, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q6_UnitIterate_StatusCyclerEx, true);

@@ -2445,8 +2445,8 @@ void sub_000000014051F820(Object_14051F820* pArg1, void* pArg2, D2CoordFStrc* pA
     if (pLocal5->f04 != 0.0f && pLocal5->f08 != 0.0f)
     {
         sub_0000000140522B00(pArg1, pArg2, &pLocal5->n0C, (Object_140522B00_1*)(&nLocal1), (Object_140522B00_2*)(&nLocal2));
-        pArg4->fX = (float)nLocal1 - pArg3->fX;
-        pArg4->fY = (float)nLocal2 - pArg3->fY;
+        pArg4->x = (float)nLocal1 - pArg3->fX;
+        pArg4->y = (float)nLocal2 - pArg3->fY;
         void* pLocal6 = sub_0000000140534B10((Object_140534B10*)pArg4);
         *(long long*)((char*)pArg4 + 0) = (long long)pLocal6;
         return;
@@ -5656,8 +5656,8 @@ void* sub_0000000140534BF0(Object_140534BF0_2* pArg1, void* pArg2, float fArg3)
 void* sub_0000000140534D20(void* pArg1, D2PointFStrc* pArg2)
 {
     Frame_140534D20_1 tFrame1;
-    tFrame1.tLocal2.f00 = pArg2->fX;
-    tFrame1.tLocal2.f04 = pArg2->fY;
+    tFrame1.tLocal2.f00 = pArg2->x;
+    tFrame1.tLocal2.f04 = pArg2->y;
     tFrame1.tLocal2.f08 = 0.0f;
     *(Object_1405347B0*)(&tFrame1.tLocal2.f10) = *(Object_1405347B0*)sub_0000000140534DF0((Object_1405347B0*)(&tFrame1.tLocal3), (Object_140534DF0*)pArg1, (Object_1405347B0*)(&tFrame1.tLocal2));
     *(float*)((char*)&tFrame1.fLocal1 + 0) = tFrame1.tLocal2.f10;

@@ -126,7 +126,7 @@ void ACT2Q1_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
 void sub_0000000140EA1C60(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, 8);
-    if (pLocal1 && pLocal1->bNotIntro == 1)
+    if (pLocal1 && pLocal1->bInThisGame == 1)
     {
         if (pLocal1->fState >= 3 && pLocal1->fLastState >= 2)
             return;
@@ -227,7 +227,7 @@ void ACT2Q1_Callback11_ScrollMessage(D2QuestDataStrc* pArg1, Object_140EA4970* p
                     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q1.cpp", 235);
                     (*(Fn_140EA4970*)&pLocal1->pfnStatus)(pLocal1);
                 }
-                if (!pLocal1->bNotIntro)
+                if (!pLocal1->bInThisGame)
                     sub_0000000140DA0740(pLocal1->pGame, 9, 13);
             }
             else if (pLocal5->n18)
@@ -386,7 +386,7 @@ static int ACT2Q1_UnitIterate_DetermineSkillBookDropCount(D2GameStrc* pArg1, UNI
 void ACT2Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140EA5340* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         QUESTS_DebugOutput((*(void**)&pLocal1->pGame), (void*)"killed radament for quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q1.cpp", 460);
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q1.cpp", 461);

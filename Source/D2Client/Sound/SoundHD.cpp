@@ -1934,7 +1934,7 @@ static void* sub_00000001406CB070(Object_1406CA680* pArg1, void* pArg2, void* pA
     tLocal1.p08->f14 = sub_00000001406E6EE0(&tLocal14, *(unsigned char*)((char*)&nLocal13 + 0));
     tLocal1.p08->n00 = 1;
     sub_000000014060AA00((Registry_1409A3300*)(&tLocal1.p08->n18), &pLocal3->n02);
-    sub_00000001406C7030((Registry_1409A3300*)(&tLocal1.p08->n38), &pLocal3->n32);
+    sub_00000001406C7030((Registry_1409A3300*)(&tLocal1.p08->n38), &pLocal3->szFilename);
     sub_000000014060AA00((Registry_1409A3300*)(&tLocal1.p08->n68), &pLocal3->nD4);
     sub_00000001406E4370(&tLocal1.n50);
     sub_00000001406C7BE0(&tLocal1.n50, &tLocal10);

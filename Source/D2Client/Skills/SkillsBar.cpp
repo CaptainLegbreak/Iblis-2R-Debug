@@ -886,7 +886,7 @@ void sub_0000000140730C20(void* pArg1, void* hSkill)
     float fLocal17 = 800.0f;
     float fLocal18 = 10000.0f;
     float fLocal19 = 2.0f * fLocal16 / (fLocal13 * fLocal13 * 0.25f);
-    fLocal19 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal17, &fLocal18))->fX;
+    fLocal19 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal17, &fLocal18))->x;
     int nLocal20 = (int)fLocal19;
     int nLocal21 = 0;
     int nLocal22 = 0;

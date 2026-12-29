@@ -181,7 +181,7 @@ ObjectData,0x2C,DestPortalX,community,
 ObjectData,0x30,DestPortalY,community,
 ObjectData,0x34,szOwner,community,
 UNIT,0x0,eType,blizzard,assert text
-UNIT,0x4,nClass,community,accessor
+UNIT,0x4,nClass,blizzard,assert text
 UNIT,0x8,dwId,blizzard,assert text
 UNIT,0xC,dwMode,community,accessor
 UNIT,0x10,uTypeData,blizzard,assert text
@@ -229,3 +229,13 @@ D2PresetFileStrc,0x14,nSizeX,blizzard,assert text
 D2PresetFileStrc,0x18,nSizeY,blizzard,assert text
 D2StatListExStrc,0xA0,hUnit,blizzard,assert text
 D2StatListExStrc,0xA8,tAccrued,blizzard,assert text
+D2ClientStrc,0xE,wPlayerFlags,blizzard,assert text
+D2ClientStrc,0x2B8,bAct,blizzard,assert text
+D2EventTimerStrc,0x2,wFlags,blizzard,assert text
+D2EventTimerStrc,0x8,hUnit,blizzard,assert text
+D2QuestDataStrc,0x0,Id,blizzard,assert text
+D2QuestDataStrc,0x11,bInThisGame,blizzard,assert text
+D2StatListExStrc,0x1C,dwFlags,blizzard,assert text
+D2PointFStrc,0x0,x,blizzard,assert text
+D2PointFStrc,0x4,y,blizzard,assert text
+D2GameStrc,0x1A5D4,heraldTier,blizzard,assert text

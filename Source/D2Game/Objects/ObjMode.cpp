@@ -303,7 +303,7 @@ struct Object_140E86B40_2
 };
 struct Object_140E870F0
 {
-    D2GameStrc* p00;                    // 0x00
+    D2GameStrc* ptGame;                    // 0x00
     void* p08;                          // 0x08
     void* hPlayer;                          // 0x10
 };
@@ -2215,13 +2215,13 @@ int sub_0000000140E870F0(Object_140E870F0* pArg1)
 #line 3058 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT_TEXT(!UnitGetType((UNIT*)pArg1->hPlayer), "UnitGetType(pObjectParam->hPlayer) == UNIT_PLAYER");
 #line 3060 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
-    BC_ASSERT_TEXT(DrlgGetActNum(pArg1->p00->gameVersion, 73) < (int)(long long)DataTablesGetNumActs(pArg1->p00->gameVersion), "DrlgGetActNum(pObjectParam->ptGame->gameVersion, LEVEL_ID_ACT2_DURIELS_LAIR) < DataTablesGetNumActs(pObjectParam->ptGame->gameVersion)");
+    BC_ASSERT_TEXT(DrlgGetActNum(pArg1->ptGame->gameVersion, 73) < (int)(long long)DataTablesGetNumActs(pArg1->ptGame->gameVersion), "DrlgGetActNum(pObjectParam->ptGame->gameVersion, LEVEL_ID_ACT2_DURIELS_LAIR) < DataTablesGetNumActs(pObjectParam->ptGame->gameVersion)");
     D2CoordStrc tLocal7 = {};
     int nLocal1 = GetCachedSizeX((UNIT*)pArg1->hPlayer);
-    void* pLocal2 = &pArg1->p00->tActs;
-    void* pLocal3 = (void*)(unsigned long long)(unsigned int)DrlgGetActNum(pArg1->p00->gameVersion, 73);
+    void* pLocal2 = &pArg1->ptGame->tActs;
+    void* pLocal3 = (void*)(unsigned long long)(unsigned int)DrlgGetActNum(pArg1->ptGame->gameVersion, 73);
     void* pLocal4 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[](pLocal3))->tSeed);
-    unsigned char nLocal5 = pArg1->p00->gameVersion;
+    unsigned char nLocal5 = pArg1->ptGame->gameVersion;
     void* targetRoom = sub_000000014090BF60(nLocal5, pLocal4, 73, 0, (D2CoordStrc*)(&tLocal7), (Object_14090BF60_2*)(&tLocal7.nY), nLocal1);
 #line 3066 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"
     BC_ASSERT(targetRoom);
@@ -2233,7 +2233,7 @@ int sub_0000000140E870F0(Object_140E870F0* pArg1)
     unsigned char nLocal8 = (unsigned char)(ObjectGetFlag((UNIT*)pArg1->p08) | 1 | 4);
     void* pLocal9 = pArg1->p08;
     ObjectSetFlag((UNIT*)pLocal9, nLocal8);
-    int warped = PlayerTrackMovement_ValidateMove(pArg1->p00, pArg1->hPlayer, targetRoom, tLocal7.nX, tLocal7.nY, 0, 0);
+    int warped = PlayerTrackMovement_ValidateMove(pArg1->ptGame, pArg1->hPlayer, targetRoom, tLocal7.nX, tLocal7.nY, 0, 0);
     if (false)
     {
         sub_0000000140DFE360(&warped);

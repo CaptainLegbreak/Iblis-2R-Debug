@@ -924,7 +924,7 @@ void sub_0000000140D9B880(D2GameStrc* pArg1, void* pArg2)
         {
             return;
         }
-        if (pLocal4 && pLocal4->bNotIntro == 1 && UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x9EF) != 407 && !(pLocal7->pdwFlags[1] & ((int*)gdwBitMasks)[6]))
+        if (pLocal4 && pLocal4->bInThisGame == 1 && UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp", 0x9EF) != 407 && !(pLocal7->pdwFlags[1] & ((int*)gdwBitMasks)[6]))
         {
             nLocal3 = sub_0000000140F33A30(pLocal4, (UNIT*)pArg2);
         }
@@ -1380,7 +1380,7 @@ void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, Object_140D9CD70_2* game, vo
     for (D2QuestDataStrc* pQuest = game->hsQuestList->p00; pQuest; pQuest = pQuest->pNext)
     {
 #line 1147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
-        BC_ASSERT_TEXT(pQuest->nQuestId < (41) && pQuest->nQuestId >= 0, "pQuest->Id < (41) && pQuest->Id >= 0");
+        BC_ASSERT(pQuest->Id < (41) && pQuest->Id >= 0);
         if (!pQuest->fLastState)
             continue;
         else if (!((Fn_140D9CD70)pQuest->p2F8))
@@ -1414,7 +1414,7 @@ void sub_0000000140D9CF70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4
         if (sub_00000001409A5180(pLocal1, 6, 13) && sub_00000001409A5180(pLocal1, 6, 0))
         {
             D2QuestDataStrc* pLocal3 = QUESTS_GetQuestData(pArg1, 6);
-            if (pLocal3 && pLocal3->bNotIntro)
+            if (pLocal3 && pLocal3->bInThisGame)
             {
                 Object_140D9CF70 tLocal4;
                 tLocal4.p00 = pArg1;
@@ -1858,7 +1858,7 @@ void QUESTS_PlayerJoinedGame(D2GameStrc* ptGame, UNIT* hPlayer, int bNoPick)
         D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(ptGame, ((D2QuestInitStrc*)sgQuestInit)[Index].nQuest);
         if (pQuestInfo)
         {
-            tIntro.abNotIntro[Index] = pQuestInfo->bNotIntro;
+            tIntro.abNotIntro[Index] = pQuestInfo->bInThisGame;
         }
         else
         {
@@ -1911,7 +1911,7 @@ void QUESTS_DebugCommand(D2GameStrc* ptGame, UNIT* hPlayer, const char* szComman
             D2QuestDataStrc* pQuest = QUESTS_GetQuestData(ptGame, ((D2QuestInitStrc*)sgQuestInit)[i].nQuest);
             if (pQuest->nAct == nNumber)
             {
-                sub_0000000140547870(szMessage, "%s %s, %d:active\n", g_0000000145D586C0[i], pQuest->bNotIntro ? "in game" : "not in game", pQuest->bActive);
+                sub_0000000140547870(szMessage, "%s %s, %d:active\n", g_0000000145D586C0[i], pQuest->bInThisGame ? "in game" : "not in game", pQuest->bActive);
 #line 1975 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
                 QUESTS_DebugOutput(ptGame, szMessage, __FILE__, __LINE__);
             }
@@ -2147,7 +2147,7 @@ D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* ptGame, int nId)
     D2QuestDataStrc* ptQuest = ptInfo->pFirst;
     while (ptQuest)
     {
-        if (ptQuest->nQuestId == nId)
+        if (ptQuest->Id == nId)
             return ptQuest;
         ptQuest = ptQuest->pNext;
     }
@@ -2988,7 +2988,7 @@ static void sub_0000000140DA20F0(D2GameStrc* pArg1, int nArg2)
     D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(pArg1, nArg2);
     if (pQuestInfo)
     {
-        pQuestInfo->bNotIntro = 0;
+        pQuestInfo->bInThisGame = 0;
         pQuestInfo->bActive = 0;
         pQuestInfo->fLastState = 0;
         return;
@@ -3003,7 +3003,7 @@ static void sub_0000000140DA2170(D2GameStrc* pArg1, int nArg2)
     D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(pArg1, nArg2);
     if (pQuestInfo)
     {
-        pQuestInfo->bNotIntro = 1;
+        pQuestInfo->bInThisGame = 1;
         pQuestInfo->bActive = 1;
         return;
     }

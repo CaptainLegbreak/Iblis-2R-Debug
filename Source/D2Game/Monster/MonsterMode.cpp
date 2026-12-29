@@ -1351,7 +1351,7 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
     else if (MonsterUniqueTestFlag(hUnit, 0x200))
     {
         int nMost = sub_0000000140A0D700(ptGame->gameVersion, ptGame->bDifficultyLevel);
-        ptGame->n1A5D4 = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptGame->n1A5D4 + 1, 1, ((const int&(*)(const int&, const int&))bcMax)(nMost, 1));
+        ptGame->heraldTier = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptGame->heraldTier + 1, 1, ((const int&(*)(const int&, const int&))bcMax)(nMost, 1));
     }
     return 1;
 }

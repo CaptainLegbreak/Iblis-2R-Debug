@@ -304,18 +304,18 @@ static void sub_0000000140E54C80(D2ChargeClosureStrc* ptThis);
 
 extern "C" float __cdecl ceilf(float);
 int sub_0000000140399200(D2GameStrc*,UNIT*);
-inline unsigned ClassId(UNIT*u){if(!u)return (unsigned)-1;return u->dwClassId;}
+inline unsigned ClassId(UNIT*u){if(!u)return (unsigned)-1;return u->nClass;}
 inline UNIT* SUNIT_GetOwner(D2GameStrc*g,UNIT*u){if(!u)return nullptr;if(!((*(unsigned int*)&u->dwFlagEx)&0x400))return nullptr;return SUNIT_GetServerUnit(g,u->nE8,u->nEC);}
-inline int MISSILE_GetSkill(UNIT*u){if(u&&u->dwUnitType==3){auto data=(*(MissileData**)&u->uTypeData);if(!data)return 0;return data->skill;}return 0;}
-inline int MISSILE_GetLevel(UNIT*u){if(u&&u->dwUnitType==3){auto data=(*(MissileData**)&u->uTypeData);if(!data)return 0;return data->level;}return 0;}
-inline int Remaining(UNIT*u){auto data=(u&&u->dwUnitType==3)?(*(MissileData**)&u->uTypeData):nullptr;if(!data)return 0;return data->totalFrames-(int)ceilf(data->currentFrame/40.0f);}
-inline int* TargetField(UNIT*u,unsigned offset){if(!u||u->dwUnitType!=3)return nullptr;auto data=(*(MissileData**)&u->uTypeData);if(!data)return nullptr;return reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(data)+offset);}
+inline int MISSILE_GetSkill(UNIT*u){if(u&&u->eType==3){auto data=(*(MissileData**)&u->uTypeData);if(!data)return 0;return data->skill;}return 0;}
+inline int MISSILE_GetLevel(UNIT*u){if(u&&u->eType==3){auto data=(*(MissileData**)&u->uTypeData);if(!data)return 0;return data->level;}return 0;}
+inline int Remaining(UNIT*u){auto data=(u&&u->eType==3)?(*(MissileData**)&u->uTypeData):nullptr;if(!data)return 0;return data->totalFrames-(int)ceilf(data->currentFrame/40.0f);}
+inline int* TargetField(UNIT*u,unsigned offset){if(!u||u->eType!=3)return nullptr;auto data=(*(MissileData**)&u->uTypeData);if(!data)return nullptr;return reinterpret_cast<int*>(reinterpret_cast<unsigned long long>(data)+offset);}
 inline int TargetX(UNIT*u){auto p=TargetField(u,0x30);if(!p)return 0;return *p;}
 inline int TargetY(UNIT*u){auto p=TargetField(u,0x34);if(!p)return 0;return *p;}
 inline void SetTargetX(UNIT*u,int x){auto p=TargetField(u,0x30);if(p)*p=x;}
 inline void SetTargetY(UNIT*u,int y){auto p=TargetField(u,0x34);if(p)*p=y;}
-inline int GetX(UNIT*u){switch(u->dwUnitType){case 2:case 4:case 5:return (*(StaticPath**)&u->pPath)->x;default:if((*(DynamicPath**)&u->pPath))return (*(DynamicPath**)&u->pPath)->x;return 0;}}
-inline int GetY(UNIT*u){switch(u->dwUnitType){case 2:case 4:case 5:return (*(StaticPath**)&u->pPath)->y;default:if((*(DynamicPath**)&u->pPath))return (*(DynamicPath**)&u->pPath)->y;return 0;}}
+inline int GetX(UNIT*u){switch(u->eType){case 2:case 4:case 5:return (*(StaticPath**)&u->pPath)->x;default:if((*(DynamicPath**)&u->pPath))return (*(DynamicPath**)&u->pPath)->x;return 0;}}
+inline int GetY(UNIT*u){switch(u->eType){case 2:case 4:case 5:return (*(StaticPath**)&u->pPath)->y;default:if((*(DynamicPath**)&u->pPath))return (*(DynamicPath**)&u->pPath)->y;return 0;}}
 static_assert(sizeof(MissileParams)==0x98,"actualparameterextent");
 inline unsigned Context(UNIT*u){if(!u)return (unsigned)-1;return (*(unsigned int*)&u->n12C);}
 extern D2DataTablesSlotStrc_100 g_aDataTables[4];

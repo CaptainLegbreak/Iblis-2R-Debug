@@ -792,7 +792,7 @@ inline int UnitGetGameX(UNIT* hUnit)
 #line 1706 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(hUnit);
     UNIT* ptUnit = hUnit;
-    switch (ptUnit->dwUnitType)
+    switch (ptUnit->eType)
     {
     case 2:
     case 4:
@@ -815,7 +815,7 @@ inline int UnitGetGameY(UNIT* hUnit)
 #line 1738 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(hUnit);
     UNIT* ptUnit = hUnit;
-    switch (ptUnit->dwUnitType)
+    switch (ptUnit->eType)
     {
     case 2:
     case 4:
@@ -838,7 +838,7 @@ inline void sub_0000000140391BE0(UNIT* hUnit, D2ScreenPosStrc* pPos)
 #line 1767 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(hUnit);
     UNIT* ptUnit = hUnit;
-    switch (ptUnit->dwUnitType)
+    switch (ptUnit->eType)
     {
     case 2:
     case 4:

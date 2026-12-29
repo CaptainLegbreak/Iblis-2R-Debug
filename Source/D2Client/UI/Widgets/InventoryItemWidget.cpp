@@ -599,7 +599,7 @@ void sub_000000014088DB70(InventoryItemWidget* pArg1, UNIT* pArg2)
     if (pArg2)
     {
         pArg1->n5C4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemWidget.cpp", 362);
-        pArg1->n5C8 = pArg2->dwUnitType;
+        pArg1->n5C8 = pArg2->eType;
         return;
     }
     pArg1->n5C4 = -1;

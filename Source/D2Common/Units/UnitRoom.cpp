@@ -165,7 +165,7 @@ void sub_0000000140A81A40(UNIT* hUnit)
     if (!pLocal2)
     {
 #line 324 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
-        BC_ASSERT_TEXT(!ptUnit->pChangeNextUnit, "!ptUnit->ptChangedNext");
+        BC_ASSERT(!ptUnit->ptChangedNext);
         return;
     }
     UNIT** pLocal3 = (UNIT**)sub_000000014090E5C0(pLocal2, 0);
@@ -174,15 +174,15 @@ void sub_0000000140A81A40(UNIT* hUnit)
     while (pLocal4 && pLocal4 != ptUnit)
     {
         pLocal5 = pLocal4;
-        pLocal4 = pLocal4->pChangeNextUnit;
+        pLocal4 = pLocal4->ptChangedNext;
     }
     if (pLocal4)
     {
         if (!pLocal5)
-            *pLocal3 = pLocal4->pChangeNextUnit;
+            *pLocal3 = pLocal4->ptChangedNext;
         else
-            pLocal5->pChangeNextUnit = pLocal4->pChangeNextUnit;
-        pLocal4->pChangeNextUnit = nullptr;
+            pLocal5->ptChangedNext = pLocal4->ptChangedNext;
+        pLocal4->ptChangedNext = nullptr;
     }
 }
 
@@ -216,7 +216,7 @@ void sub_0000000140A81CA0(UNIT* pArg1)
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     BC_ASSERT(ptUnit);
     void** pLocal1;
-    switch (ptUnit->dwUnitType)
+    switch (ptUnit->eType)
     {
     case 2:
     case 4:
@@ -262,7 +262,7 @@ void sub_0000000140A81DE0(UNIT* hUnit)
     UNIT** pptUnitFirst = (UNIT**)sub_000000014090E5C0(pLocal1, 1);
 #line 144 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\UnitRoom.cpp"
     BC_ASSERT(pptUnitFirst);
-    pLocal2->pChangeNextUnit = *pptUnitFirst;
+    pLocal2->ptChangedNext = *pptUnitFirst;
     *pptUnitFirst = pLocal2;
 }
 

@@ -259,8 +259,8 @@ void sub_00000001408958B0(EmoteWheelPanel* pThis)
             double fLocal13;
             *(void**)&fLocal13 = sub_0000000140534B10((Object_140534B10*)(&pLocal6));
             D2PointFStrc tLocal14;
-            tLocal14.fX = 0.0f;
-            tLocal14.fY = 1.0f;
+            tLocal14.x = 0.0f;
+            tLocal14.y = 1.0f;
             float fLocal15 = sub_0000000140896700(acosf(sub_0000000140508DE0((Object_140508DE0*)(&fLocal13), (Object_140508DE0_1*)(&tLocal14))));
             if (*(float*)((char*)&fLocal13 + 0) > 0.0f)
             {

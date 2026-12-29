@@ -867,8 +867,8 @@ struct Object_1404EACA0_4
 
 struct D2PointFStrc
 {
-    float fX;                               // 0x00
-    float fY;                               // 0x04
+    float x;                               // 0x00
+    float y;                               // 0x04
 };
 
 struct Object_14089FBD0
@@ -6646,7 +6646,7 @@ struct Object_140421580
     char _unk0x00[0x2];
     unsigned char n02;                      // 0x02
     char _unk0x03[0x2F];
-    unsigned char n32;                      // 0x32
+    unsigned char szFilename;                      // 0x32
     char _unk0x33[0x63];
     unsigned char n96;                      // 0x96
     unsigned char n97;                      // 0x97

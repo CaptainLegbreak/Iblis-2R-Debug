@@ -963,7 +963,7 @@ void sub_00000001405E6D20(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3)
             int nLocal8 = UnitGetIdEx(pArg3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"), 769);
             Object_1405EE2F0* pLocal9 = (Object_1405EE2F0*)(&pArg1->nCB0);
             *(int*)pLocal9->operator[]((void*)(long long)nLocal2) = nLocal8;
-            int nLocal10 = pArg3->dwUnitType;
+            int nLocal10 = pArg3->eType;
             Object_1405EE2F0* pLocal11 = (Object_1405EE2F0*)(&pArg1->nCB0);
             ((Object_1405E6D20_1*)pLocal11->operator[]((void*)(long long)nLocal2))->n04 = nLocal10;
             Object_1405EE2F0* pLocal12 = (Object_1405EE2F0*)(&pArg1->nCB0);
@@ -997,7 +997,7 @@ bool sub_00000001405E6F40(TargetingController* pController, UNIT* pPlayer, UNIT*
         {
 #line 801 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
             (*(TargetingBestArray*)&pController->nC20)[nType].nUnitId = UnitGetIdEx(pTarget, __FILE__, __LINE__);
-            (*(TargetingBestArray*)&pController->nC20)[nType].nUnitType = pTarget->dwUnitType;
+            (*(TargetingBestArray*)&pController->nC20)[nType].nUnitType = pTarget->eType;
             (*(TargetingBestArray*)&pController->nC20)[nType].fScore = fScore;
         }
     }
@@ -1231,8 +1231,8 @@ void sub_00000001405E7BC0(Object_1405E7BC0_2* pArg1, int nArg2, void* pArg3)
             {
                 float fLocal14 = acosf(sub_0000000140508DE0((Object_140508DE0*)(&tLocal11), (Object_140508DE0_1*)(&pLocal7)));
                 D2PointFStrc tLocal15;
-                tLocal15.fX = -*(float*)&*(int*)((char*)&tLocal11 + 4);
-                tLocal15.fY = *(float*)&*(int*)((char*)&tLocal11 + 0);
+                tLocal15.x = -*(float*)&*(int*)((char*)&tLocal11 + 4);
+                tLocal15.y = *(float*)&*(int*)((char*)&tLocal11 + 0);
                 if (0.0f > sub_0000000140508DE0((Object_140508DE0*)(&tLocal15), (Object_140508DE0_1*)(&pLocal7)))
                 {
                     fLocal14 *= -1.0f;
@@ -1255,10 +1255,10 @@ void sub_00000001405E7BC0(Object_1405E7BC0_2* pArg1, int nArg2, void* pArg3)
     fLocal20 = fLocal24 - fLocal23;
     float fLocal25 = (float)g_00000001499557E0;
     float fLocal26 = 0.0f;
-    fLocal19 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal26, &fLocal25))->fX;
+    fLocal19 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal26, &fLocal25))->x;
     float fLocal27 = (float)g_00000001499557E4;
     float fLocal28 = 0.0f;
-    fLocal20 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal20, &fLocal28, &fLocal27))->fX;
+    fLocal20 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal20, &fLocal28, &fLocal27))->x;
     float fLocal29 = (float)sub_00000001403F3050();
     float fLocal30 = fLocal19;
     fLocal19 = fLocal30 + fLocal29;
@@ -1818,11 +1818,11 @@ float sub_00000001405E9990(Object_14040F760* pArg1, void* pArg2, void* pArg3, in
         float fLocal17 = 1.0f;
         float fLocal18 = 0.0f;
         float fLocal19 = (1.0f - fLocal16) * 2.0f;
-        float fLocal20 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal18, &fLocal17))->fX * fLocal14;
+        float fLocal20 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal19, &fLocal18, &fLocal17))->x * fLocal14;
         float fLocal21 = 1.0f;
         float fLocal22 = 0.0f;
         float fLocal23 = fLocal16 * 2.0f;
-        float fLocal24 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal23, &fLocal22, &fLocal21))->fX * fLocal10;
+        float fLocal24 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal23, &fLocal22, &fLocal21))->x * fLocal10;
         fLocal15 = ((Object_14057C860*)sub_0000000140547790(&fLocal24, &fLocal20))->f00;
     }
     }
@@ -1834,7 +1834,7 @@ int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
 {
     Object_140349500 tLocal1;
     ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C3F9D0, 1);
-    if (((UNIT*)pArg3)->dwUnitType == 1)
+    if (((UNIT*)pArg3)->eType == 1)
     {
         if (CUNIT_IsUnitDead((UNIT*)pArg3))
         {
@@ -1849,10 +1849,10 @@ int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
             return nLocal3;
         }
     }
-    if (((UNIT*)pArg3)->dwUnitType == 0 || ((UNIT*)pArg3)->dwUnitType == 1)
+    if (((UNIT*)pArg3)->eType == 0 || ((UNIT*)pArg3)->eType == 1)
     {
         int nLocal4 = UnitGetIdEx((UNIT*)pArg3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"), 0x484);
-        if (((UNIT*)pArg3)->dwUnitType == 1)
+        if (((UNIT*)pArg3)->eType == 1)
             nLocal4 = ROSTERPETS_FindRosterIndex(nLocal4);
         else if (CUNIT_IsUnitDead((UNIT*)pArg3))
         {
@@ -1896,7 +1896,7 @@ int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
     int nLocal12;
     int nLocal13;
     int nLocal14;
-    switch (((UNIT*)pArg3)->dwUnitType)
+    switch (((UNIT*)pArg3)->eType)
     {
     case 0:
         nLocal14 = 0;
@@ -1932,8 +1932,8 @@ int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
 void* sub_00000001405EA160(void* pArg1, Object_1405EA160_2* pArg2, int nArg3, void* pArg4, double fArg5, Object_1405EA160_1* pArg6)
 {
     D2PointFStrc tLocal1;
-    tLocal1.fX = *(float*)&*(int*)&pArg4 - *(float*)&*(int*)&fArg5;
-    tLocal1.fY = *(float*)((char*)&pArg4 + 4) - *(float*)((char*)&fArg5 + 4);
+    tLocal1.x = *(float*)&*(int*)&pArg4 - *(float*)&*(int*)&fArg5;
+    tLocal1.y = *(float*)((char*)&pArg4 + 4) - *(float*)((char*)&fArg5 + 4);
     float fLocal2 = sub_0000000140508E30((Object_140508E30*)(&tLocal1));
     double fLocal3;
     *(void**)&fLocal3 = pArg4;

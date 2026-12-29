@@ -544,7 +544,7 @@ void sub_00000001407DC360(void* pArg1)
 #line 415 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     BC_ASSERT(item);
 #line 416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    BC_ASSERT_TEXT(item->dwClassId == sub_000000014059D690(0x20637374), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('tsc '))");
+    BC_ASSERT_TEXT(item->nClass == sub_000000014059D690(0x20637374), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('tsc '))");
     g_0000000149E8DFE0 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 417);
 }
 
@@ -787,7 +787,7 @@ void sub_00000001407DE950(void* pArg1)
 #line 178 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     BC_ASSERT(item);
 #line 179 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    BC_ASSERT_TEXT(item->dwClassId == sub_000000014059D690(0x20737076), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('vps '))");
+    BC_ASSERT_TEXT(item->nClass == sub_000000014059D690(0x20737076), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('vps '))");
     g_0000000149E8DFE0 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 180);
 }
 
@@ -803,13 +803,13 @@ void sub_00000001407DEBC0(void* pArg1)
 #line 358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     BC_ASSERT(item);
 #line 359 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    BC_ASSERT_TEXT(item->dwClassId == sub_000000014059D690(0x20637369), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('isc '))");
+    BC_ASSERT_TEXT(item->nClass == sub_000000014059D690(0x20637369), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('isc '))");
     g_0000000149E8DFE0 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 360);
     magicItem = (UNIT*)sub_0000000140A6C250(g_0000000149E8DFE8, 9, 0, &nLocal2, &nLocal2, nLocal1, 0);
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     BC_ASSERT(magicItem);
 #line 363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    BC_ASSERT_TEXT(magicItem->dwClassId == sub_000000014059D690(0x20706163), "magicItem->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('cap '))");
+    BC_ASSERT_TEXT(magicItem->nClass == sub_000000014059D690(0x20706163), "magicItem->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('cap '))");
 }
 
 // 0x00000001407DEEE0
@@ -824,7 +824,7 @@ void sub_00000001407DEEE0(void* pArg1)
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     BC_ASSERT(item);
 #line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    BC_ASSERT_TEXT(item->dwClassId == sub_000000014059D690(0x2031706D), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('mp1 '))");
+    BC_ASSERT_TEXT(item->nClass == sub_000000014059D690(0x2031706D), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('mp1 '))");
     g_0000000149E8DFE0 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 136);
 }
 
@@ -908,7 +908,7 @@ void sub_00000001407DFB00(void* pArg1)
 #line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
     BC_ASSERT(item);
 #line 90 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp"
-    BC_ASSERT_TEXT(item->dwClassId == sub_000000014059D690(0x20317068), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('hp1 '))");
+    BC_ASSERT_TEXT(item->nClass == sub_000000014059D690(0x20317068), "item->nClass == ProcessBVTCore::GetItemClassFromCode(MAKECODE('hp1 '))");
     g_0000000149E8DFE0 = UnitGetIdEx(item, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessAbilitiesBVT.cpp", 91);
 }
 

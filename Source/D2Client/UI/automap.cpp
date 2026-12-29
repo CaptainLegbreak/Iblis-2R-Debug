@@ -1932,7 +1932,7 @@ static void sub_00000001404139F0()
         else
         {
 #line 614 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-            BC_ASSERT_NAMED(bcAbs((*(D2PointFStrc*)g_0000000149D3D4C0).fX - scale.fX) < 0.00001f && bcAbs((*(D2PointFStrc*)g_0000000149D3D4C0).fY - scale.fY) < 0.00001f, "bcAbs(s_tilesetsScale.x - scale.x) < 0.00001f && bcAbs(s_tilesetsScale.y - scale.y) < 0.00001f", "\"Automap tilesets must all have the same scale\"\0s_tilesetsScale\0scale\0", "Automap tilesets must all have the same scale", (bcVec2 const&)(*(D2PointFStrc*)g_0000000149D3D4C0), (bcVec2 const&)scale);
+            BC_ASSERT_NAMED(bcAbs((*(D2PointFStrc*)g_0000000149D3D4C0).x - scale.x) < 0.00001f && bcAbs((*(D2PointFStrc*)g_0000000149D3D4C0).y - scale.y) < 0.00001f, "bcAbs(s_tilesetsScale.x - scale.x) < 0.00001f && bcAbs(s_tilesetsScale.y - scale.y) < 0.00001f", "\"Automap tilesets must all have the same scale\"\0s_tilesetsScale\0scale\0", "Automap tilesets must all have the same scale", (bcVec2 const&)(*(D2PointFStrc*)g_0000000149D3D4C0), (bcVec2 const&)scale);
         }
     }
     (*(Sprite_149D3B328*)g_0000000149D3B328).sub_00000001415B6E90("AUTOMAP/Units", 0);

@@ -195,7 +195,7 @@ void sub_00000001408F26B0(ChatPanel* pThis, Object_14069B370* pArg2)
 void sub_00000001408F29B0(ChatPanel* pThis)
 {
     void* pLocal1 = sub_00000001408F4AB0((Object_1408F4AB0*)sub_00000001415BA5F0());
-    pThis->n168 = (int)((char*)sub_00000001408F4C60(pLocal1) - 1);
+    pThis->m_currentStoredMessageIndex = (int)((char*)sub_00000001408F4C60(pLocal1) - 1);
     if (UISystem::GetRenderingToHD())
     {
         Object_14040DB70 tLocal2;
@@ -398,14 +398,14 @@ void sub_00000001408F30D0(ChatPanel* pArg1, Object_14069B370* pArg2)
             if (sub_00000001408F4C60(pLocal5) > (void*)0)
             {
 #line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
-                sub_00000001408F3A80(pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                BC_ASSERT_TEXT(pArg1->m_currentStoredMessageIndex >= 0 && (void*)(long long)pArg1->m_currentStoredMessageIndex < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80(pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->m_currentStoredMessageIndex));
                 sub_00000001408F4B10((Object_141603B20*)pArg1->m_inputTextbox);
                 sub_0000000141603B20((Object_141603B20*)pArg1->m_inputTextbox);
-                --pArg1->n168;
-                if (pArg1->n168 < 0)
+                --pArg1->m_currentStoredMessageIndex;
+                if (pArg1->m_currentStoredMessageIndex < 0)
                 {
-                    pArg1->n168 = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
+                    pArg1->m_currentStoredMessageIndex = (int)(long long)((char*)sub_00000001408F4C60(pLocal5) - 1);
                 }
             }
             nLocal1 = 1;
@@ -415,14 +415,14 @@ void sub_00000001408F30D0(ChatPanel* pArg1, Object_14069B370* pArg2)
         {
             if (sub_00000001408F4C60(pLocal5) > (void*)0)
             {
-                ++pArg1->n168;
-                if ((void*)(long long)pArg1->n168 >= sub_00000001408F4C60(pLocal5))
+                ++pArg1->m_currentStoredMessageIndex;
+                if ((void*)(long long)pArg1->m_currentStoredMessageIndex >= sub_00000001408F4C60(pLocal5))
                 {
-                    pArg1->n168 = 0;
+                    pArg1->m_currentStoredMessageIndex = 0;
                 }
 #line 258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChatPanel.cpp"
-                BC_ASSERT_TEXT(pArg1->n168 >= 0 && (void*)(long long)pArg1->n168 < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
-                sub_00000001408F3A80(pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->n168));
+                BC_ASSERT_TEXT(pArg1->m_currentStoredMessageIndex >= 0 && (void*)(long long)pArg1->m_currentStoredMessageIndex < sub_00000001408F4C60(pLocal5), "m_currentStoredMessageIndex >= 0 && m_currentStoredMessageIndex < recentlySentMessages.size()", "Recently sent message index out of range");
+                sub_00000001408F3A80(pArg1, ((Object_1408F46A0*)pLocal5)->sub_00000001408F46A0((long long)pArg1->m_currentStoredMessageIndex));
                 sub_00000001408F4B10((Object_141603B20*)pArg1->m_inputTextbox);
                 sub_0000000141603B20((Object_141603B20*)pArg1->m_inputTextbox);
             }
@@ -579,7 +579,7 @@ void* sub_00000001408F4480(ChatPanel* pThis, void* pArg2, void* pArg3)
 {
     sub_00000001415B5BF0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_0000000145CB6860;
-    pThis->n168 = 0;
+    pThis->m_currentStoredMessageIndex = 0;
     pThis->m_inputTextbox = nullptr;
     pThis->p178 = nullptr;
     pThis->n180 = 0;

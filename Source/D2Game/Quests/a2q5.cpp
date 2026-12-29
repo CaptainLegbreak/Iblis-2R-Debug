@@ -90,7 +90,7 @@ void* ACT2Q5_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140EAAFE0_1
 void sub_0000000140EA1AC0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, 12);
-    if (pLocal1 && pLocal1->bNotIntro == 1)
+    if (pLocal1 && pLocal1->bInThisGame == 1)
     {
         Object_140EA1AC0* pLocal2 = (Object_140EA1AC0*)(&pLocal1->tState);
         if (!pLocal2->n01)
@@ -321,7 +321,7 @@ static int ACT2Q5_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* 
 void* ACT2Q5_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140EAAFE0_1* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         QUESTS_DebugOutput((*(void**)&pLocal1->pGame), (void*)"killed summoner for quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 402);
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q5.cpp", 403);

@@ -336,7 +336,7 @@ void sub_0000000140F31B10(Object_140F31B10* pArg1)
 void sub_0000000140F33F70(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, 19);
-    if (!pLocal1 || !pLocal1->bNotIntro)
+    if (!pLocal1 || !pLocal1->bInThisGame)
         return;
     Object_140F33F70* pLocal2 = (Object_140F33F70*)(&pLocal1->tState);
     pLocal2->n05 = 1;
@@ -426,7 +426,7 @@ void ACT3Q5_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     D2QuestDataStrc* pLocal1 = pArg1;
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
-    if (nLocal3 == 82 && pLocal1->bNotIntro && !pLocal1->fState)
+    if (nLocal3 == 82 && pLocal1->bInThisGame && !pLocal1->fState)
     {
         pLocal1->fState = 1;
         ((void**)&pLocal1->apfnCallbacks)[2] = (void*)ACT3Q5_Callback02_NpcDeactivate;
@@ -750,7 +750,7 @@ void ACT3Q5_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F3CF10_1*
             ((void*(*)(void*, void*, int, void*, void*, int, int))D2GAME_DropItemAtUnit)(pLocal1->pGame, pArg2->p10, 2, &nLocal6, nullptr, -1, 0);
         }
     }
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     if (pLocal2->n34 > 0)
     {

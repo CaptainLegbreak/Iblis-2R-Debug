@@ -379,7 +379,7 @@ void ACT4Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F28F80_1*
     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q1.cpp", 470);
     ((void**)&pLocal1->apfnCallbacks)[8] = nullptr;
     pLocal2->p18 = pArg2->p10;
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         if (pArg2->p18)
         {

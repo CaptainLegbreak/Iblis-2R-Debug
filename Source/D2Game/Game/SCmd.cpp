@@ -2739,9 +2739,9 @@ void sub_0000000140C784B0(void* pArg1, unsigned char nArg2, void* pArg3)
 void sub_0000000140C78580(void* pArg1, Object_140BAA550* pArg2)
 {
 #line 1587 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\SCmd.cpp"
-    BC_ASSERT_TEXT(strlen((const char*)pArg2->a47) < 256, "strlen((char*)pChatData->bCustomText) < CHAT_MAX_CHAR_LENGTH");
-    if (pArg2->a47[255])
-        pArg2->a47[255] = 0;
+    BC_ASSERT_TEXT(strlen((const char*)pArg2->bCustomText) < 256, "strlen((char*)pChatData->bCustomText) < CHAT_MAX_CHAR_LENGTH");
+    if (pArg2->bCustomText[255])
+        pArg2->bCustomText[255] = 0;
     Object_140C78580_1 tLocal1;
     Object_140C78580_1* pLocal2 = &tLocal1;
     pLocal2->n00 = pArg2->n00;
@@ -2753,7 +2753,7 @@ void sub_0000000140C78580(void* pArg1, Object_140BAA550* pArg2)
     pLocal2->n09 = pArg2->n09;
     Object_140C78580_2* pLocal3 = (Object_140C78580_2*)(&pLocal2->n0A);
     pLocal3 = (Object_140C78580_2*)(&pLocal3->an01[(long long)SStrCopySafe(pLocal3, &pArg2->a0A, (void*)61)]);
-    pLocal3 = (Object_140C78580_2*)(&pLocal3->an01[(long long)SStrCopySafe(pLocal3, pArg2->a47, (void*)256)]);
+    pLocal3 = (Object_140C78580_2*)(&pLocal3->an01[(long long)SStrCopySafe(pLocal3, pArg2->bCustomText, (void*)256)]);
     long long nLocal4 = (long long)pLocal3 - (long long)pLocal2;
     ((void(*)(void*, void*, void*))D2GAME_PACKETS_SendPacket)(pArg1, pLocal2, (void*)nLocal4);
 }

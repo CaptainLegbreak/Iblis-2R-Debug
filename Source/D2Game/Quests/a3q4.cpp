@@ -225,7 +225,7 @@ static void ACT3Q4_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F3
 int sub_0000000140F33A30(D2QuestDataStrc* pArg1, UNIT* pArg2)
 {
     Object_140F33A30* pLocal1 = (Object_140F33A30*)(&pArg1->tState);
-    if (pArg1->bNotIntro && pLocal1->n0C && pLocal1->n01 == 1 && !sub_0000000140F34360(pArg1->pGame))
+    if (pArg1->bInThisGame && pLocal1->n0C && pLocal1->n01 == 1 && !sub_0000000140F34360(pArg1->pGame))
     {
         ((int(*)(void*, void*, int))QUESTS_CreateChainRecord)(pArg1->pGame, pArg2, 18);
         ((void**)&pArg1->apfnCallbacks)[8] = (void*)((void(*)(void*, void*))ACT3Q4_Callback08_MonsterKilled);
@@ -481,7 +481,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
             {
                 ((void(*)(void*, void*, int, D2ItemMatchStrc))QUESTS_DeleteItem)(pArgs->ptGame, pArgs->hPlayer, ' 43g', g_0000000145D80283);
                 --pState->nItems;
-                if (pQuest->bNotIntro)
+                if (pQuest->bInThisGame)
                 {
                     if (pQuest->fState != 4)
                     {
@@ -509,7 +509,7 @@ void ACT3Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 sub_00000001409A5220(hQuestRecord, 20, 13);
                 sub_00000001409A5340(hQuestRecord, pQuest->nQuestFlag);
                 sub_00000001409A5220(hQuestRecord, 20, 5);
-                if (pQuest->bNotIntro)
+                if (pQuest->bInThisGame)
                 {
 #line 509 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp"
                     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pQuest, 5, __FILE__, __LINE__);
@@ -667,7 +667,7 @@ void sub_0000000140F3B200(D2QuestDataStrc* pArg1, void* pArg2)
     D2QuestDataStrc* pLocal1 = pArg1;
     Object_140F3B200* pLocal2 = (Object_140F3B200*)(&pLocal1->tState);
     --pLocal2->n10;
-    if (pLocal2->n10 == 0 && pLocal1->bNotIntro && pLocal2->n14 && pLocal1->fState < 4)
+    if (pLocal2->n10 == 0 && pLocal1->bInThisGame && pLocal2->n14 && pLocal1->fState < 4)
     {
         pLocal2->n15 = 1;
         pLocal1->nStatusFlags = 0;
@@ -702,7 +702,7 @@ void ACT3Q4_Callback13_PlayerStartedGame(D2QuestDataStrc* pQuestData, D2QuestArg
         bBird = true;
         ++pState->nItems;
     }
-    if (pState->nItems == 1 && pQuest->bNotIntro && pState->b15)
+    if (pState->nItems == 1 && pQuest->bInThisGame && pState->b15)
     {
         pState->b15 = 0;
         pQuest->nStatusFlags = 0;
@@ -719,7 +719,7 @@ static void ACT3Q4_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F3
     D2QuestDataStrc* pLocal1 = pArg1;
     QUESTS_DebugOutput((*(void**)&pLocal1->pGame), (void*)"killed boss for quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q4.cpp", 814);
     Object_140F3B5C0* pLocal2 = (Object_140F3B5C0*)(&pLocal1->tState);
-    if (!pLocal1->bNotIntro || !pLocal2->n02)
+    if (!pLocal1->bInThisGame || !pLocal2->n02)
         return;
     if (pLocal2->n0C)
     {

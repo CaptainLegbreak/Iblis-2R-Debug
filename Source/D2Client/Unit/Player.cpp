@@ -839,7 +839,7 @@ bool sub_00000001404A07E0(UNIT* hUnit, int nArg2)
 #line 3662 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(hUnit);
 #line 3663 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    BC_ASSERT_TEXT((*(Object_1404A07E0_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
+    BC_ASSERT(hUnit->uTypeData.ptPlrInfo);
     Object_1404A07E0_2* snapshotCollection = (Object_1404A07E0_2*)(*(Object_1404A07E0_1**)&hUnit->uTypeData)->p218;
 #line 3666 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(snapshotCollection);
@@ -866,7 +866,7 @@ void sub_00000001404A0980(UNIT* hUnit, unsigned int nArg2)
 #line 3691 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(hUnit);
 #line 3692 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    BC_ASSERT_TEXT((*(Object_1404A0980_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
+    BC_ASSERT(hUnit->uTypeData.ptPlrInfo);
     Object_1404A0980_2* snapshotCollection = (Object_1404A0980_2*)(*(Object_1404A0980_1**)&hUnit->uTypeData)->p218;
 #line 3695 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(snapshotCollection);
@@ -898,7 +898,7 @@ void sub_00000001404A0B50(UNIT* hUnit, unsigned int nArg2)
 #line 3732 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(hUnit);
 #line 3733 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    BC_ASSERT_TEXT((*(Object_1404A0B50_1**)&hUnit->uTypeData), "hUnit->uTypeData.ptPlrInfo");
+    BC_ASSERT(hUnit->uTypeData.ptPlrInfo);
     Object_1404A0B50_2* snapshotCollection = (Object_1404A0B50_2*)(*(Object_1404A0B50_1**)&hUnit->uTypeData)->p218;
 #line 3736 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT(snapshotCollection);
@@ -1043,7 +1043,7 @@ void sub_00000001404A1230(UNIT* playerUnit)
 #line 580 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
     BC_ASSERT_TEXT((void*)playerUnit == UnitGetControl(UnitGetControlIndex()), "playerUnit == UnitGetControl()");
 #line 581 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
-    BC_ASSERT_TEXT(playerUnit->dwAnimMode != 2 && playerUnit->dwAnimMode != 3 && playerUnit->dwAnimMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
+    BC_ASSERT_TEXT(playerUnit->playerMode != 2 && playerUnit->playerMode != 3 && playerUnit->playerMode != 6, "playerUnit->playerMode != PMODE_WALK && playerUnit->playerMode != PMODE_RUN && playerUnit->playerMode != PMODE_TOWNWALK");
     void* pLocal1 = sub_000000014051D4C0();
     int nLocal2 = UnitGetControlIndex();
     sub_0000000140520240((Object_1403A8960*)pLocal1, nLocal2);

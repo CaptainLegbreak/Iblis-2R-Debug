@@ -722,7 +722,7 @@ void sub_0000000140E0A330(Object_140E0A330* pArg1)
 void sub_0000000140E0A500(Object_140E0A500* pArg1)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->p00, 33);
-    if (pLocal1 && pLocal1->bNotIntro)
+    if (pLocal1 && pLocal1->bInThisGame)
     {
         Object_140E0A500_1* pLocal2 = (Object_140E0A500_1*)(&pLocal1->tState);
         pLocal2->nF8 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 0x5C4);
@@ -833,7 +833,7 @@ void sub_0000000140E0C670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 void sub_0000000140E0E0E0(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1, 33);
-    if (pLocal1 && pLocal1->bNotIntro)
+    if (pLocal1 && pLocal1->bInThisGame)
     {
         Object_140E0E0E0* pLocal2 = (Object_140E0E0E0*)(&pLocal1->tState);
         if (!pLocal2->nA4)
@@ -869,7 +869,7 @@ void ACT5Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140E11410* p
             QUESTS_UnitIterate(pLocal1, 1, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q3_UnitIterate_StatusCyclerEx, true);
             pLocal3->nAC = 0;
         }
-        if (pLocal1->bNotIntro && pLocal3->n101 && pLocal1->fLastState < 4)
+        if (pLocal1->bInThisGame && pLocal3->n101 && pLocal1->fLastState < 4)
         {
             pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal1, 4, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q3_UnitIterate_StatusCyclerEx, true);
@@ -928,7 +928,7 @@ static int ACT5Q3_RemoveDrehyaIced(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 // 0x0000000140E11700
 static unsigned char ACT5Q3_SeqCallback(D2QuestDataStrc* pArg1)
 {
-    if (pArg1->fState >= 5 || !pArg1->bNotIntro)
+    if (pArg1->fState >= 5 || !pArg1->bInThisGame)
     {
         D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->pGame, pArg1->n18);
         if (pLocal1)
@@ -1100,7 +1100,7 @@ void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                     sub_00000001409A52B0(hQuestRecord, 37, 1);
                     sub_00000001409A5220(hQuestRecord, 37, 0);
                 }
-                else if (pQuest->bNotIntro && pQuest->fLastState < 6)
+                else if (pQuest->bInThisGame && pQuest->fLastState < 6)
                 {
                     pQuest->nStatusFlags = 0;
                     QUESTS_UnitIterate(pQuest, 6, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q3_UnitIterate_StatusCyclerEx, true);
@@ -1160,7 +1160,7 @@ void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
 #line 785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp"
     (*(D2EventQueueStrc*)&pArgs->ptGame->tEvents).Post(g_0000000145BDCC78, EVENTS_MakeTime(nTime), EVENTS_MakeCall(D2QuestRewardStrc{ UnitGetIdEx(pArgs->hPlayer, __FILE__, __LINE__), pArgs->ptGame, nItemId }));
     }
-    if (nMessage == 0x4EA3 && pQuest->bNotIntro)
+    if (nMessage == 0x4EA3 && pQuest->bInThisGame)
     {
         if (pQuest->fState <= 3)
         {
@@ -1277,13 +1277,13 @@ void ACT5Q3_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     int nLocal3 = pArg2->nNewLevelId;
     if (nLocal3 == 112)
     {
-        if (pLocal1->bNotIntro && !pLocal1->fState)
+        if (pLocal1->bInThisGame && !pLocal1->fState)
         {
             pLocal1->fState = 1;
             ((void(*)(void*))ACT5Q3_RemoveTownNpcs)(pLocal1);
         }
     }
-    else if ((nLocal3 == 113 || nLocal3 == 114) && pLocal1->bNotIntro)
+    else if ((nLocal3 == 113 || nLocal3 == 114) && pLocal1->bInThisGame)
     {
         unsigned char nLocal4 = 0;
         if (pLocal1->fState <= 2)
@@ -1318,7 +1318,7 @@ void ACT5Q3_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
             ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pLocal1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q3_UnitIterate_UpdateQuestStateFlags);
         }
     }
-    if (nLocal3 >= 121 && nLocal3 <= 124 && pLocal1->bNotIntro && pLocal1->fState < 5)
+    if (nLocal3 >= 121 && nLocal3 <= 124 && pLocal1->bInThisGame && pLocal1->fState < 5)
     {
         ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg2->ptGame, 0, (*(void**)&pArg2->hTarget), (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q3_UnitIterate_SetCompletionFlag);
         pLocal1->fState = 6;
@@ -1430,7 +1430,7 @@ void ACT5Q3_Callback14_PlayerJoinedGame(void* pArg1, Object_140E13410_1* pArg2)
     if (!pLocal16->n11 || pLocal16->n14 >= 5)
     {
         D2QuestDataStrc* pLocal17 = (D2QuestDataStrc*)QUESTS_GetQuestData((D2GameStrc*)pLocal16->p08, 34);
-        if (pLocal17 && pLocal17->bNotIntro)
+        if (pLocal17 && pLocal17->bInThisGame)
         {
             void* pLocal18 = sub_0000000140BC9360((D2GameStrc*)pArg2->p00, pArg2->p18);
             if (!((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal18, 37, 1) && !((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal18, 37, 6) && !((int(*)(void**, int, int))sub_00000001409A5180)((void**)pLocal18, 37, 0))

@@ -1989,7 +1989,7 @@ void SrvSendActInit(Object_140B99150_1* pArg1, D2ClientStrc* pArg2)
 {
     D2ClientStrc* pLocal1 = pArg2;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptClient", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 534), 0));
-    sub_0000000140C8F7D0((D2GameStrc*)pArg1, pLocal1->n2B8);
+    sub_0000000140C8F7D0((D2GameStrc*)pArg1, pLocal1->bAct);
     sub_0000000140C910D0((D2GameStrc*)pArg1, pArg2);
     ClientSetState(pArg2, 2);
     SrvPrint(6, (void*)"[SERVER]  SrvSendActInit:        Sent act init to client %u '%s' for game %d '%s'", pLocal1->nId, (unsigned char*)&pLocal1->szName, pArg1->n08, &pArg1->n0A);
@@ -3031,7 +3031,7 @@ static void SrvJoinAct(D2GameStrc* ptGame)
                     sub_0000000140D76CE0(ptGame, hPlayer, hHireling);
                 UNIT* hJoined = ClientGetControlUnit(ptClient, 0);
                 if (hJoined)
-                    (*(D2GameServicePtr*)&ptGame->eventTable)->OnClientJoined((*(unsigned short*)&ptGame->wGameID), ptCurrent->nSession, ((char*)&ptCurrent->szName), ptCurrent->nClass, STATLIST_GetUnitBaseStat(hJoined, 12, 0), ptCurrent->nCharFlags, ptCurrent->nAccountId, ptCurrent->n28, ptCurrent->n20, ptCurrent->nAccountId == ptGame->nHostAccountId ? true : false);
+                    (*(D2GameServicePtr*)&ptGame->eventTable)->OnClientJoined((*(unsigned short*)&ptGame->wGameID), ptCurrent->nSession, ((char*)&ptCurrent->szName), ptCurrent->nClass, STATLIST_GetUnitBaseStat(hJoined, 12, 0), ptCurrent->wPlayerFlags, ptCurrent->nAccountId, ptCurrent->n28, ptCurrent->n20, ptCurrent->nAccountId == ptGame->nHostAccountId ? true : false);
                 D2GSPacketSrv5A msg = {};
                 msg.nHeader = 0x5A;
                 msg.nEvent = 2;
@@ -3090,7 +3090,7 @@ void GAME_UpdateEnvironment(D2GameStrc* pArg1)
                 if (pLocal10)
                 {
                     D2GAME_UpdatePlayerItems(pArg1, pLocal10, 1);
-                    if (pLocal9->eState == 4 && pLocal9->n2B8 == nLocal1)
+                    if (pLocal9->eState == 4 && pLocal9->bAct == nLocal1)
                     {
                         D2GAME_SendPacket0x53(pLocal9, &tLocal8);
                     }
@@ -3846,7 +3846,7 @@ static void sub_0000000140BA4880(void* pArg1, void* pArg2, UNIT* pArg3, void* pA
     pLocal8->n00 = StatsGetCurrentStat(pArg3, 12, 0);
     pLocal8->n01 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0xCF9);
     pLocal8->p08 = (*(void**)&pLocal6->nSession);
-    pLocal8->n04 = pLocal6->nCharFlags;
+    pLocal8->n04 = pLocal6->wPlayerFlags;
     pLocal8->p10 = (*(void**)&pLocal6->nAccountId);
     pLocal8->n18 = pLocal6->n28;
     pLocal8->p20 = (*(void**)&pLocal6->n20);

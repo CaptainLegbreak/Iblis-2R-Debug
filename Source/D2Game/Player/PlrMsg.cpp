@@ -2686,7 +2686,7 @@ struct Command_140CED540
     unsigned char n00;
     unsigned char n01;
     int n02;
-    unsigned char n06;
+    unsigned char count;
     Item_140CED540 a07[256];
 };
 #pragma pack(pop)
@@ -29988,7 +29988,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
     Command_140CED540 command[1];
     memcpy(command, pArg3, (long long)nArg4);
 #line 7752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
-    BC_ASSERT_TEXT(((unsigned long long)(unsigned int)command->n06 + 1) * 5 + 7 == (long long)nArg4, "(size_t(command->count) + 1) * sizeof(decltype(blz::decay_t<decltype(command[0])>::items[0])) + __builtin_offsetof(blz::decay_t<decltype(command[0])>,items) == len");
+    BC_ASSERT_TEXT(((unsigned long long)(unsigned int)command->count + 1) * 5 + 7 == (long long)nArg4, "(size_t(command->count) + 1) * sizeof(decltype(blz::decay_t<decltype(command[0])>::items[0])) + __builtin_offsetof(blz::decay_t<decltype(command[0])>,items) == len");
     if (INVENTORYGetHandItem((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A)) && UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1E4A) == command->n02)
     {
         Object_140CED540_1 tLocal3;
@@ -30003,7 +30003,7 @@ int Handle_CCMD_REARRANGE_INVENTORY(D2GameStrc* pArg1, void* pArg2, void* pArg3,
     VectorConstructorIterator((long long)(tLocal5), 16, 256, (void(*)(void*))sub_0000000140A6A010);
     Spot_140CED540 tLocal6[256];
     VectorConstructorIterator((long long)(tLocal6), 16, 256, (void(*)(void*))sub_0000000140A6A010);
-    unsigned long long nLocal7 = (unsigned long long)(unsigned int)command->n06 + 1;
+    unsigned long long nLocal7 = (unsigned long long)(unsigned int)command->count + 1;
     char tLocal35[256] = {};
     unsigned short tLocal8[16][16];
     memset(tLocal8, 255, 512);

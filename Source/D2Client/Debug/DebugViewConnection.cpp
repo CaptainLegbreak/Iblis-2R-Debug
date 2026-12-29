@@ -167,7 +167,7 @@ struct Object_140341B30
 {
     unsigned short m_type;                 // 0x00
     char _unk0x02[0x6];
-    unsigned int n08;                   // 0x08
+    unsigned int dwLargeDataCount;                   // 0x08
     char _unk0x0C[0x4];
     Object_140341B30_1 a10[47];
     char _unk0x300[0x8];
@@ -560,9 +560,9 @@ void sub_0000000140341B30(Object_140341B30* pArg1, void* pArg2, int nArg3)
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
     BC_ASSERT_TEXT(pArg1->m_type >= 20, "m_type >= XDM_LARGE_MESSAGE_START");
 #line 334 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
-    BC_ASSERT_TEXT(pArg1->n08 + 1 <= 47, "m_largeDataInfo.dwLargeDataCount + 1 <= MAX_LARGE_DATA");
-    void* pLocal1 = &pArg1->a10[pArg1->n08];
-    ++pArg1->n08;
+    BC_ASSERT_TEXT(pArg1->dwLargeDataCount + 1 <= 47, "m_largeDataInfo.dwLargeDataCount + 1 <= MAX_LARGE_DATA");
+    void* pLocal1 = &pArg1->a10[pArg1->dwLargeDataCount];
+    ++pArg1->dwLargeDataCount;
     Object_140341B30_2* pLocal2 = (Object_140341B30_2*)pLocal1;
     pLocal2->n08 = nArg3;
     pLocal2->p00 = pArg2;

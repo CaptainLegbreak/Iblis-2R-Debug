@@ -378,7 +378,7 @@ void ACT3Q6_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
             ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pLocal1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT3Q6_UnitIterate_UpdateQuestStateFlags);
         }
     }
-    if (nLocal3 >= 98 && pLocal1->bNotIntro && !pLocal1->fState)
+    if (nLocal3 >= 98 && pLocal1->bInThisGame && !pLocal1->fState)
     {
         pLocal1->fState = 1;
         ((void**)&pLocal1->apfnCallbacks)[2] = (void*)ACT3Q6_Callback02_NpcDeactivate;

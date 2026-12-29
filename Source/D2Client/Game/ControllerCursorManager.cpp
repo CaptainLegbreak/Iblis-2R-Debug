@@ -680,7 +680,7 @@ void sub_0000000140737910(Object_140736C30* pArg1, void* pArg2)
             float fLocal28 = sub_0000000140508E30((Object_140508E30*)(&pArg1->p28));
             float fLocal29 = 0.0f;
             float fLocal30 = fLocal28 + fLocal26 * fLocal25;
-            float fLocal31 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal30, &fLocal29, &fLocal27))->fX;
+            float fLocal31 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal30, &fLocal29, &fLocal27))->x;
             void* pLocal32 = sub_0000000140534B10((Object_140534B10*)(&tLocal2));
             void* pLocal33 = sub_0000000140388AC0(fLocal31, (Object_140388AC0_1*)(&pLocal32));
             pArg1->p28 = pLocal33;
@@ -923,36 +923,36 @@ D2PointFStrc sub_000000014073C0F0(const D2PointFStrc&, const D2PointFStrc&, cons
 // 0x0000000140738940
 D2PointFStrc sub_0000000140738940(D2PointFStrc pArg1, D2PointFStrc pArg2, void* pArg3)
 {
-    if (pArg2.fX != 0.0f && pArg2.fY != 0.0f)
+    if (pArg2.x != 0.0f && pArg2.y != 0.0f)
     {
         float fLocal5 = -3.402823466e+38f;
         float fLocal6 = 3.402823466e+38f;
         float fLocal7 = -3.402823466e+38f;
         float fLocal8 = 3.402823466e+38f;
-        if (pArg2.fX > 0.0f)
+        if (pArg2.x > 0.0f)
         {
-            fLocal5 = (sub_000000014073B810(pArg3) - pArg1.fX) / pArg2.fX;
-            fLocal6 = (sub_000000014073B9A0((Object_14073B3B0*)pArg3) - pArg1.fX) / pArg2.fX;
+            fLocal5 = (sub_000000014073B810(pArg3) - pArg1.x) / pArg2.x;
+            fLocal6 = (sub_000000014073B9A0((Object_14073B3B0*)pArg3) - pArg1.x) / pArg2.x;
         }
         else
         {
-            if (0.0f > pArg2.fX)
+            if (0.0f > pArg2.x)
             {
-                fLocal5 = (sub_000000014073B9A0((Object_14073B3B0*)pArg3) - pArg1.fX) / pArg2.fX;
-                fLocal6 = (sub_000000014073B810(pArg3) - pArg1.fX) / pArg2.fX;
+                fLocal5 = (sub_000000014073B9A0((Object_14073B3B0*)pArg3) - pArg1.x) / pArg2.x;
+                fLocal6 = (sub_000000014073B810(pArg3) - pArg1.x) / pArg2.x;
             }
         }
-        if (pArg2.fY > 0.0f)
+        if (pArg2.y > 0.0f)
         {
-            fLocal7 = (sub_000000014073BB70((Object_14073B3B0*)pArg3) - pArg1.fY) / pArg2.fY;
-            fLocal8 = (sub_000000014073B580((Object_14073B3B0*)pArg3) - pArg1.fY) / pArg2.fY;
+            fLocal7 = (sub_000000014073BB70((Object_14073B3B0*)pArg3) - pArg1.y) / pArg2.y;
+            fLocal8 = (sub_000000014073B580((Object_14073B3B0*)pArg3) - pArg1.y) / pArg2.y;
         }
         else
         {
-            if (0.0f > pArg2.fY)
+            if (0.0f > pArg2.y)
             {
-                fLocal7 = (sub_000000014073B580((Object_14073B3B0*)pArg3) - pArg1.fY) / pArg2.fY;
-                fLocal8 = (sub_000000014073BB70((Object_14073B3B0*)pArg3) - pArg1.fY) / pArg2.fY;
+                fLocal7 = (sub_000000014073B580((Object_14073B3B0*)pArg3) - pArg1.y) / pArg2.y;
+                fLocal8 = (sub_000000014073BB70((Object_14073B3B0*)pArg3) - pArg1.y) / pArg2.y;
             }
         }
         float fLocal9 = ((Object_14057C860*)sub_0000000140547790(&fLocal5, &fLocal7))->f00;
@@ -961,7 +961,7 @@ D2PointFStrc sub_0000000140738940(D2PointFStrc pArg1, D2PointFStrc pArg2, void* 
         {
             D2PointFStrc tLocal2 = {};
             D2PointFStrc tLocal1 = {};
-            if (sub_000000014073A940(&pArg2.fX) != sub_000000014073A940(&pArg2.fY))
+            if (sub_000000014073A940(&pArg2.x) != sub_000000014073A940(&pArg2.y))
             {
                 tLocal2 = ((Rect_140738940*)pArg3)->sub_000000014073BB90();
                 tLocal1 = ((Rect_140738940*)pArg3)->sub_000000014073B5F0();
@@ -1214,8 +1214,8 @@ void* sub_000000014073BC30(void* pArg1, void* pArg2, void* pArg3)
 void* sub_000000014073C0F0(D2PointFStrc* pArg1, Object_14073C0F0_2* pArg2, Object_14073C0F0_3* pArg3)
 {
     double fLocal1;
-    *(float*)((char*)&fLocal1 + 0) = ((Object_14073C0F0*)sub_00000001404ED230((float*)(&pArg1->fX), (float*)(&pArg2->n00), (float*)(&pArg3->n00)))->f00;
-    *(float*)((char*)&fLocal1 + 4) = ((Object_14073C0F0*)sub_00000001404ED230((float*)(&pArg1->fY), (float*)(&pArg2->n04), (float*)(&pArg3->n04)))->f00;
+    *(float*)((char*)&fLocal1 + 0) = ((Object_14073C0F0*)sub_00000001404ED230((float*)(&pArg1->x), (float*)(&pArg2->n00), (float*)(&pArg3->n00)))->f00;
+    *(float*)((char*)&fLocal1 + 4) = ((Object_14073C0F0*)sub_00000001404ED230((float*)(&pArg1->y), (float*)(&pArg2->n04), (float*)(&pArg3->n04)))->f00;
     return *(void**)&fLocal1;
 }
 

@@ -407,7 +407,7 @@ int AIUTIL_TeleportToUnit(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hMinion)
 // 0x0000000140E8F190
 void sub_0000000140E8F190(UNIT* pArg1, int* pArg2, int* pArg3)
 {
-    int type = pArg1->dwUnitType;
+    int type = pArg1->eType;
 #line 1861 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
     BC_ASSERT(type == UNIT_PLAYER || type == UNIT_MONSTER);
     if (type != 0 && type != 1)

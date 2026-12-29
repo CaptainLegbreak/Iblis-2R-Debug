@@ -212,7 +212,7 @@ int sub_0000000140EA0810(D2ObjectParamStrc* pArg1)
     {
         sub_0000000140E82250(pArg1->ptGame, pArg1->hObject, 0x20646C67, 2);
     }
-    if (!pLocal2->bNotIntro)
+    if (!pLocal2->bInThisGame)
         return 1;
     pLocal3->p10 = UnitGetRoom(pArg1->hObject);
     pLocal3->n9C = RoomGetLevelID(pLocal3->p10);
@@ -244,7 +244,7 @@ void sub_0000000140EA3920(D2QuestDataStrc* pArg1, Object_140D9DF40* pArg2)
     Object_140EA3920* pLocal1 = (Object_140EA3920*)(&pArg1->tState);
     pLocal1->n05 = 1;
     pLocal1->n0C = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 592);
-    if (pArg1->bNotIntro == 1)
+    if (pArg1->bInThisGame == 1)
     {
         if (pArg1->fState <= 1)
         {
@@ -344,7 +344,7 @@ void sub_0000000140EA7930(D2QuestDataStrc* pArg1, Object_140EA7930* pArg2)
     default:
         return;
     }
-    if (nLocal4 && pLocal1->bNotIntro)
+    if (nLocal4 && pLocal1->bInThisGame)
     {
         if (pArg2->n28 == 177)
         {
@@ -364,7 +364,7 @@ void sub_0000000140EA7930(D2QuestDataStrc* pArg1, Object_140EA7930* pArg2)
     if (nLocal3)
     {
         void* pLocal5 = ((void*(*)(void*, void*))sub_0000000140BC9360)(pArg2->p00, pArg2->p18);
-        if (pLocal1->fState != 5 && pLocal1->bNotIntro == 1 && sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 13))
+        if (pLocal1->fState != 5 && pLocal1->bInThisGame == 1 && sub_00000001409A5180(pLocal5, pLocal1->nQuestFlag, 13))
         {
             pLocal1->nStatusFlags = 0;
             QUESTS_UnitIterate(pLocal1, 13, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_StatusCyclerEx, false);
@@ -377,7 +377,7 @@ void sub_0000000140EA7930(D2QuestDataStrc* pArg1, Object_140EA7930* pArg2)
             sub_00000001409A5220(pLocal5, 11, 0);
             sub_00000001409A52B0(pLocal5, 11, 1);
             ((void(*)(void*, int))QUESTS_AddPlayerGUID)(&pLocal1->tPlayerGUIDs, ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg2->p18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 215));
-            if (!pLocal1->bNotIntro)
+            if (!pLocal1->bInThisGame)
                 sub_0000000140DA0740(pLocal1->pGame, 11, 13);
         }
     }
@@ -556,7 +556,7 @@ void sub_0000000140EA8420(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
     Object_140EA8420_1* pLocal4 = (Object_140EA8420_1*)(&pLocal1->tState);
-    if ((nLocal3 == 44 || nLocal3 == 45) && !pLocal1->fState && pLocal1->bNotIntro == 1)
+    if ((nLocal3 == 44 || nLocal3 == 45) && !pLocal1->fState && pLocal1->bInThisGame == 1)
         ((void(*)(void*))sub_0000000140EA81F0)(pLocal1);
     if (nLocal3 == 40 && pLocal4->n03 == 1 && ACT2Q3_ApplyDarkness(pLocal1))
     {

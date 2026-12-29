@@ -217,7 +217,7 @@ struct Object_140B75A80
     char _unk0x00[0x4];
     unsigned char n04;                  // 0x04
     char _unk0x05[0x153];
-    Object_140B75A80_1* p158;           // 0x158
+    Object_140B75A80_1* ptFile;           // 0x158
     Object_140B75A80_5 a160[4];
     Object_140B75A80_3 a200[4];
     unsigned char n2A0;                 // 0x2A0
@@ -569,33 +569,33 @@ int sub_0000000140B75910(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg3, int n
 // 0x0000000140B75A80
 void sub_0000000140B75A80(unsigned char nArg1, Object_140B75A80* pArg2)
 {
-    if (!pArg2->p158)
+    if (!pArg2->ptFile)
     {
-        sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&pArg2->p158), &pArg2->n04);
-        int nLocal1 = pArg2->p158->n14 + 1;
-        int nLocal2 = pArg2->p158->n18 + 1;
+        sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)(&pArg2->ptFile), &pArg2->n04);
+        int nLocal1 = pArg2->ptFile->n14 + 1;
+        int nLocal2 = pArg2->ptFile->n18 + 1;
         int aLocal4[] = { 0, 0, nLocal1, nLocal2 };
         int nLocal3 = 0;
 #line 834 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\TileSub.cpp"
-        BC_VERIFY_TEXT(pArg2->p158->nClusters, "ptTileSub->ptFile->nClusters", "Substitution File was not saved with substitution groups");
+        BC_VERIFY_TEXT(pArg2->ptFile->nClusters, "ptTileSub->ptFile->nClusters", "Substitution File was not saved with substitution groups");
         nLocal3 = 0;
-        for (; nLocal3 < pArg2->p158->n1C; ++nLocal3)
+        for (; nLocal3 < pArg2->ptFile->n1C; ++nLocal3)
         {
-            sub_0000000140B82D20((Object_1409C3C30*)(&((Object_1409C3C30*)(&pArg2->a200[nLocal3]))->n00), (void*)pArg2->p158->a48[nLocal3], (Object_140B82D20*)aLocal4, nLocal1);
-            sub_0000000140B82D20((Object_1409C3C30*)(&((Object_140B75A80_4*)(&pArg2->a160[nLocal3]))->n00), (void*)pArg2->p158->a28[nLocal3], (Object_140B82D20*)aLocal4, nLocal1);
+            sub_0000000140B82D20((Object_1409C3C30*)(&((Object_1409C3C30*)(&pArg2->a200[nLocal3]))->n00), (void*)pArg2->ptFile->a48[nLocal3], (Object_140B82D20*)aLocal4, nLocal1);
+            sub_0000000140B82D20((Object_1409C3C30*)(&((Object_140B75A80_4*)(&pArg2->a160[nLocal3]))->n00), (void*)pArg2->ptFile->a28[nLocal3], (Object_140B82D20*)aLocal4, nLocal1);
         }
         nLocal3 = 1;
-        for (; nLocal3 < pArg2->p158->n1C; ++nLocal3)
+        for (; nLocal3 < pArg2->ptFile->n1C; ++nLocal3)
         {
             sub_0000000140B81D10((Object_140B81D10*)(&pArg2->a200[nLocal3]), (void*)(long long)(nLocal3 << 18), 0);
         }
-        if (pArg2->p158->n20)
+        if (pArg2->ptFile->n20)
         {
-            sub_0000000140B82D20((Object_1409C3C30*)(&pArg2->n2A0), (void*)pArg2->p158->a68[0], (Object_140B82D20*)aLocal4, nLocal1);
+            sub_0000000140B82D20((Object_1409C3C30*)(&pArg2->n2A0), (void*)pArg2->ptFile->a68[0], (Object_140B82D20*)aLocal4, nLocal1);
         }
-        if (pArg2->p158->p78)
+        if (pArg2->ptFile->p78)
         {
-            sub_0000000140B82D20((Object_1409C3C30*)(&pArg2->n2C8), pArg2->p158->p78, (Object_140B82D20*)aLocal4, nLocal1);
+            sub_0000000140B82D20((Object_1409C3C30*)(&pArg2->n2C8), pArg2->ptFile->p78, (Object_140B82D20*)aLocal4, nLocal1);
         }
     }
 }

@@ -24,7 +24,7 @@ void sub_000000014065B130(UNIT* pArg1)
 {
     pArg1->pRoomTileData = sub_0000000140539F90(pArg1);
     (void)(pArg1->pRoomTileData || (_wassert((wchar_t const*)L"ptUnit->uGfx.hGFX", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 33), 0));
-    switch (pArg1->dwUnitType)
+    switch (pArg1->eType)
     {
     case 0:
     case 2:

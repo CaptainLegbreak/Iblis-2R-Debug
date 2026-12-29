@@ -407,7 +407,7 @@ void sub_0000000140F26F30(Object_140F26F30* pArg1)
 // 0x0000000140F296F0
 bool ACT4Q2_SeqCallback(D2QuestDataStrc* pQuestData)
 {
-    if (!pQuestData->fState && pQuestData->bNotIntro == 1)
+    if (!pQuestData->fState && pQuestData->bInThisGame == 1)
     {
         QUESTS_StateDebug(pQuestData, 1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp", 116);
     }
@@ -791,7 +791,7 @@ void ACT4Q2_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, Object_140F2A8D0* pA
         }
         ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pLocal1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT4Q2_UnitIterate_UpdateQuestStateFlags);
     }
-    if (nLocal3 == 108 && pLocal1->bNotIntro)
+    if (nLocal3 == 108 && pLocal1->bInThisGame)
     {
         if (pLocal1->fState < 3)
             ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q2.cpp", 643);
@@ -1016,7 +1016,7 @@ void sub_0000000140F2F8A0(D2GameStrc** pArg1, unsigned char nArg2)
 {
     D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(*pArg1, 24);
 #line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
-    BC_ASSERT_TEXT(pQuestInfo && pQuestInfo->bNotIntro, "pQuestInfo && pQuestInfo->bInThisGame");
+    BC_ASSERT(pQuestInfo && pQuestInfo->bInThisGame);
     Object_140F2F8A0* pLocal2 = (Object_140F2F8A0*)(&pQuestInfo->tState);
     pLocal2->n04 = 1;
     pLocal2->n03 = 1;

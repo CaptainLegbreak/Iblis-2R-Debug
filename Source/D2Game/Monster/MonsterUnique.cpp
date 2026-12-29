@@ -1440,16 +1440,16 @@ bool sub_0000000140CAAA80(D2GameStrc* pArg1, int nArg2, int nArg3, short nArg4, 
     {
         return false;
     }
-    if (pArg1->n1A5D4 > nLocal4)
+    if (pArg1->heraldTier > nLocal4)
     {
         int nLocal5 = 1;
-        pArg1->n1A5D4 = ((Object_140A651C0_2*)bcMax((int*)(&nLocal4), (int*)(&nLocal5)))->n00;
+        pArg1->heraldTier = ((Object_140A651C0_2*)bcMax((int*)(&nLocal4), (int*)(&nLocal5)))->n00;
     }
 #line 4924 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     BC_ASSERT_TEXT(sub_0000000140CBFC40(&difficulty->heraldTiers) > (void*)0 && sub_0000000140CBFC40(&difficulty->heraldTiers) <= (void*)(long long)nLocal4, "difficulty.heraldTiers.size() > 0 && difficulty.heraldTiers.size() <= maxTiers");
 #line 4925 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    BC_ASSERT_TEXT(pArg1->n1A5D4 >= 1, "game->desecratedZonesData.heraldTier >= 1");
-    int nLocal6 = pArg1->n1A5D4;
+    BC_ASSERT_TEXT(pArg1->heraldTier >= 1, "game->desecratedZonesData.heraldTier >= 1");
+    int nLocal6 = pArg1->heraldTier;
     unsigned long long nLocal7 = (unsigned long long)((char*)sub_0000000140CBFC40(&difficulty->heraldTiers) - 1);
     unsigned long long nLocal8 = (long long)nLocal6 - 1;
     void* pLocal9 = ((Object_140CCB9F0*)sub_0000000140352640(&nLocal8, &nLocal7))->p00;
@@ -2849,7 +2849,7 @@ static void MONSTERUNIQUE_CurseCallback_ApplyAmplifyDamage(D2GameStrc* ptGame, U
     if (!ptSkill)
         return;
 #line 2114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    BC_ASSERT_TEXT(((short*)&ptSkill->wAuraStat)[0] >= -1 && ((short*)&ptSkill->wAuraStat)[0] < DataTablesGetNumStats(ptGame->gameVersion), "ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion)");
+    BC_ASSERT(ptSkill->wAuraStat[0] >= -1 && ptSkill->wAuraStat[0] < DataTablesGetNumStats(ptGame->gameVersion));
     if (((short*)&ptSkill->wAuraStat)[0] < -1 || ((short*)&ptSkill->wAuraStat)[0] >= DataTablesGetNumStats(ptGame->gameVersion))
         return;
 #line 2119 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"

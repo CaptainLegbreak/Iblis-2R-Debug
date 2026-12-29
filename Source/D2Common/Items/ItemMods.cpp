@@ -333,7 +333,7 @@ struct Object_140B24210_1
 struct Object_140B24210_2
 {
     char _unk0x00[0x4];
-    int n04;                            // 0x04
+    int chance;                            // 0x04
 };
 struct Object_140B26C80_4
 {
@@ -2829,7 +2829,7 @@ int sub_0000000140B24210(Object_140B1BDE0* pArg1, void* pArg2)
         }
     }
 #line 3761 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemMods.cpp"
-    BC_ASSERT_TEXT(totalChance == ((Object_140B24210_2*)sub_0000000140B2A2B0(pArg2))->n04, "totalChance == candidateList.back().chance");
+    BC_ASSERT_TEXT(totalChance == ((Object_140B24210_2*)sub_0000000140B2A2B0(pArg2))->chance, "totalChance == candidateList.back().chance");
     return totalChance;
 }
 

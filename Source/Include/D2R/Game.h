@@ -87,7 +87,7 @@ struct D2GameStrc
     unsigned char n7738;                    // 0x7738
     char _unk0x7739[0x12E97];
     unsigned int n1A5D0;                    // 0x1A5D0
-    int n1A5D4;                             // 0x1A5D4
+    int heraldTier;                         // 0x1A5D4  desecratedZonesData.heraldTier: where that record begins isn't known
     void* p1A5D8;                           // 0x1A5D8
     int nCrashTest;                         // 0x1A5E0
     int dcloneSpawnState;                   // 0x1A5E4
@@ -124,7 +124,7 @@ struct D2GameStrc
     int bProcessingClientMessage;           // 0x1A6E8
     unsigned char platformSessions;         // 0x1A6EC
     char _unk0x1A6ED[0x213];
-    unsigned char tItemAuras;               // 0x1A900
+    unsigned char savedActiveItemAuras;     // 0x1A900
     char _unk0x1A901[0x157];
     unsigned char pfnCallback;              // 0x1AA58
     char _unk0x1AA59[0x1F];
@@ -141,7 +141,7 @@ struct D2ClientStrc
     int eState;                             // 0x04
     char _unk0x08[0x4];
     unsigned char nClass;                   // 0x0C
-    unsigned short nCharFlags;              // 0x0E
+    unsigned short wPlayerFlags;              // 0x0E
     unsigned long long nSession;            // 0x10
     unsigned long long nAccountId;          // 0x18
     unsigned long long n20;                 // 0x20
@@ -170,7 +170,7 @@ struct D2ClientStrc
     int n2A4;                               // 0x2A4
     char _unk0x2A8[0x8];
     D2GameStrc* ptGame;                     // 0x2B0
-    unsigned char n2B8;                     // 0x2B8
+    unsigned char bAct;                     // 0x2B8
     int n2BC;                               // 0x2BC
     ROOM* hRoom;                            // 0x2C0
     void* p2C8;                             // 0x2C8

@@ -326,7 +326,7 @@ static int ACT1Q2_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, voi
 void ACT1Q2_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F16860_1* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (pLocal1->bNotIntro)
+    if (pLocal1->bInThisGame)
     {
         QUESTS_DebugOutput((*(void**)&pLocal1->pGame), (void*)"killed boss for quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp", 403);
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp", 404);
@@ -352,7 +352,7 @@ void ACT1Q2_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     D2QuestDataStrc* pLocal1 = pArg1;
     int nLocal2 = pArg2->nOldLevelId;
     int nLocal3 = pArg2->nNewLevelId;
-    if (nLocal3 == 17 && pLocal1->bNotIntro == 1)
+    if (nLocal3 == 17 && pLocal1->bInThisGame == 1)
     {
         unsigned char nLocal4 = 0;
         if (pLocal1->fState < 3)
@@ -403,12 +403,12 @@ bool ACT1Q2_ActiveFilterCallback(Object_140F16BC0* pArg1, short nArg2, void* pAr
 // 0x0000000140F16C70
 bool sub_0000000140F16C70(D2QuestDataStrc* pArg1)
 {
-    if (!pArg1->fState && pArg1->bNotIntro == 1)
+    if (!pArg1->fState && pArg1->bInThisGame == 1)
     {
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pArg1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q2.cpp", 506);
         return true;
     }
-    if (pArg1->fState == 5 || !pArg1->bNotIntro)
+    if (pArg1->fState == 5 || !pArg1->bInThisGame)
     {
         D2QuestDataStrc* pLocal1 = QUESTS_GetQuestData(pArg1->pGame, pArg1->n18);
         if (pLocal1)

@@ -311,7 +311,7 @@ struct Object_140BAA550
     unsigned char n08;                      // 0x08
     unsigned char n09;                      // 0x09
     unsigned char a0A[61];                  // 0x0A
-    unsigned char a47[1];                   // 0x47
+    unsigned char bCustomText[1];                   // 0x47
     char _unk0x48[0x108];
 };
 

@@ -1026,7 +1026,7 @@ int MissileGetClassIdFromUnit(UNIT* hMissile)
     if (!hMissile || UnitGetType(hMissile) != 3)
         return 0;
     UNIT* pLocal1 = hMissile;
-    return pLocal1->dwClassId;
+    return pLocal1->nClass;
 }
 
 // 0x0000000140AF0BC0
@@ -2095,7 +2095,7 @@ int sub_0000000140AF4AB0(UNIT* pArg1, void* pArg2)
 // 0x0000000140AF4BF0
 bool sub_0000000140AF4BF0(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, Object_140AF4BF0_2* pArg5, Object_140AF4BF0_2* pArg6)
 {
-    if (pArg1 && pArg2 && !pArg1->dwUnitType)
+    if (pArg1 && pArg2 && !pArg1->eType)
     {
         Object_140AF4BF0_1 tLocal1;
         sub_0000000140391BE0((UNIT*)pArg2, (D2ScreenPosStrc*)((Object_140391BE0*)(&tLocal1.f20)));
@@ -2155,7 +2155,7 @@ bool sub_0000000140AF4F00(UNIT* pArg1, int nArg2)
 // 0x0000000140AF4F60
 bool sub_0000000140AF4F60(Object_140AF4F60* pArg1, int nArg2)
 {
-    return sub_0000000140AFA370(pArg1->n3C, pArg1->p08->dwUnitType, pArg1->p08->dwUnitId, nArg2);
+    return sub_0000000140AFA370(pArg1->n3C, pArg1->p08->eType, pArg1->p08->dwId, nArg2);
 }
 
 // 0x0000000140AF4FB0

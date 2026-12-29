@@ -28,10 +28,10 @@ typedef void (*D2QuestCallback)(D2QuestDataStrc* pQuest, D2QuestArgStrc* pArgs);
 typedef void (*D2QuestStatusFunction)(D2QuestDataStrc* pQuest);
 struct D2QuestDataStrc
 {
-    int nQuestId;                           // 0x00
+    int Id;                                 // 0x00
     D2GameStrc* pGame;                      // 0x08
     unsigned char nAct;                     // 0x10
-    unsigned char bNotIntro;                // 0x11
+    unsigned char bInThisGame;              // 0x11
     unsigned char bActive;                  // 0x12
     unsigned char fLastState;               // 0x13
     unsigned char fState;                   // 0x14

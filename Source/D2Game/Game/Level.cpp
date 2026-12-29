@@ -85,7 +85,7 @@ struct Group_140C8EFB0_12
 struct Object_140C8F6E0
 {
     char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
+    unsigned char gameVersion;                 // 0x106
     char _unk0x107[0x89];
     unsigned char n190;                 // 0x190
 };
@@ -265,7 +265,7 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     BC_ASSERT(ptClient);
     unsigned char bNewAct = DrlgGetActNum((unsigned char)(*(E8*)&pArg1->gameVersion), nArg3);
 #line 429 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    BC_ASSERT_TEXT(bNewAct != ptClient->n2B8, "bNewAct != ptClient->bAct");
+    BC_ASSERT(bNewAct != ptClient->bAct);
     void* pLocal3 = &pArg1->tActs;
     if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(unsigned long long)(unsigned int)bNewAct))->tSeed))
     {
@@ -369,7 +369,7 @@ int sub_0000000140C8F6E0(Object_140C8F6E0* ptGame, unsigned char bAct)
 #line 606 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT(ptGame);
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
-    BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(ptGame->n106), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
+    BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
     void* pLocal2 = &ptGame->n190;
     void* pLocal3 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)bAct))->tSeed));
     int nLocal1 = 0;

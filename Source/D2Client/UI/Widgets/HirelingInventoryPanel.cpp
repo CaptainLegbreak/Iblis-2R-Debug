@@ -585,7 +585,7 @@ void sub_0000000143F841D0(HirelingInventoryPanel* pThis)
             }
         }
         sub_0000000143F84930(pThis, pLocal1);
-        D2ClientEntryStrc* pLocal5 = sub_0000000140510ED0(pLocal1->dwUnitId);
+        D2ClientEntryStrc* pLocal5 = sub_0000000140510ED0(pLocal1->dwId);
         if (pLocal5)
         {
             unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)pLocal1);

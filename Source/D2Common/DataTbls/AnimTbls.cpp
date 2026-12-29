@@ -143,10 +143,10 @@ int sub_0000000140B53100(unsigned char nArg1, void* pArg2, unsigned int* pArg3, 
     Object_140B52FB0* pLocal1 = (Object_140B52FB0*)DATATBLS_GetAnimDataRecordFromPath(nArg1, pArg2);
     if (pLocal1)
     {
-        *pArg3 = (*(unsigned int*)&pLocal1->n08);
+        *pArg3 = (*(unsigned int*)&pLocal1->dwFrames);
         *pArg4 = pLocal1->n0C;
         unsigned int nLocal2 = 0;
-        for (; nLocal2 < (*(unsigned int*)&pLocal1->n08) && nLocal2 < 144; ++nLocal2)
+        for (; nLocal2 < (*(unsigned int*)&pLocal1->dwFrames) && nLocal2 < 144; ++nLocal2)
         {
             if (pLocal1->a10[(unsigned long long)nLocal2])
                 break;

@@ -308,18 +308,18 @@ void sub_0000000143EF4AE0(ChronicleItemListItem* pArg1, Object_143EF4AE0_1* pArg
     unsigned char allIdentified = 1;
     if (!pArg2->n1DC)
     {
-        pArg1->p838 = pArg1->p888;
-        void* pLocal2 = pArg1->p838;
+        pArg1->m_activeItemBgImage = pArg1->p888;
+        void* pLocal2 = pArg1->m_activeItemBgImage;
         pArg1->p850 = sub_000000014069D660(pLocal2, (void*)"ItemSlotText");
 #line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-        BC_ASSERT_TEXT(pArg1->p890, "m_expandItemToggle");
-        if (pArg1->p890)
+        BC_ASSERT_TEXT(pArg1->m_expandItemToggle, "m_expandItemToggle");
+        if (pArg1->m_expandItemToggle)
         {
-            ((Interface_143EF4AE0*)pArg1->p890)->vf9(1);
-            ((Interface_143EF4AE0*)pArg1->p890)->vf10(1);
-            void* pLocal3 = pArg1->p890;
+            ((Interface_143EF4AE0*)pArg1->m_expandItemToggle)->vf9(1);
+            ((Interface_143EF4AE0*)pArg1->m_expandItemToggle)->vf10(1);
+            void* pLocal3 = pArg1->m_expandItemToggle;
             sub_00000001415FBDC0((Object_1415FD020*)pLocal3, pArg2->n1E1);
-            void* pLocal4 = pArg1->p890;
+            void* pLocal4 = pArg1->m_expandItemToggle;
             D2WidgetMessageStrc tLocal6;
             void* pLocal5 = sub_0000000143EF6AA0(&tLocal6, By_F4AE0::sub_000000014035B680_Arg((void*)"ChronicleListPanelMessage", (void*)25), By_F4AE0::sub_000000014035B680_Arg((void*)"ExpandItemList", (void*)14), &pArg2->n34);
             sub_00000001406A3DF0((ButtonWidget*)pLocal4, pLocal5);
@@ -330,27 +330,27 @@ void sub_0000000143EF4AE0(ChronicleItemListItem* pArg1, Object_143EF4AE0_1* pArg
     {
         if (pArg2->n1DC == 1)
         {
-            pArg1->p838 = pArg2->n1E0 ? pArg1->p870 : pArg1->p868;
-            allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->p838, pArg2->n1E0);
+            pArg1->m_activeItemBgImage = pArg2->n1E0 ? pArg1->p870 : pArg1->p868;
+            allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->m_activeItemBgImage, pArg2->n1E0);
         }
         else
         {
             if (pArg2->n1DC == 2)
             {
-                pArg1->p838 = pArg2->n1E0 ? pArg1->p880 : pArg1->p878;
-                allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->p838, pArg2->n1E0);
+                pArg1->m_activeItemBgImage = pArg2->n1E0 ? pArg1->p880 : pArg1->p878;
+                allIdentified = (unsigned char)sub_0000000143EF6010((D2ChronicleItemListItemStrc*)pArg1, pArg1->m_activeItemBgImage, pArg2->n1E0);
             }
         }
     }
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleItemListItem.cpp"
-    BC_ASSERT_TEXT(pArg1->p838 && allIdentified, "m_activeItemBgImage && allIdentified");
-    if (!pArg1->p838 || !allIdentified)
+    BC_ASSERT_TEXT(pArg1->m_activeItemBgImage && allIdentified, "m_activeItemBgImage && allIdentified");
+    if (!pArg1->m_activeItemBgImage || !allIdentified)
     {
         return;
     }
     pArg1->n8B8 = pArg2->n1DC;
-    ((Interface_143EF4AE0_1*)pArg1->p838)->vf10(1);
-    ((Interface_143EF4AE0_1*)pArg1->p838)->vf9(1);
+    ((Interface_143EF4AE0_1*)pArg1->m_activeItemBgImage)->vf10(1);
+    ((Interface_143EF4AE0_1*)pArg1->m_activeItemBgImage)->vf9(1);
     ((Interface_143EF4AE0_2*)pArg1->p850)->vf10(1);
     ((Interface_143EF4AE0_2*)pArg1->p850)->vf9(1);
     if (!pArg2->n1E0 && (*(E8*)&pArg2->n00) == (E8)2)
@@ -385,11 +385,11 @@ void* sub_0000000143EF5140()
 // 0x0000000143EF5390
 void sub_0000000143EF5390(ChronicleItemListItem* pArg1)
 {
-    if ((*(sub_00000001415FBD30_Object **)&pArg1->p890))
+    if ((*(sub_00000001415FBD30_Object **)&pArg1->m_expandItemToggle))
     {
-        (*(sub_00000001415FBD30_Object **)&pArg1->p890)->Slot9(0);
-        (*(sub_00000001415FBD30_Object **)&pArg1->p890)->Slot10(0);
-        sub_00000001415FBD30_Object* pLocal1 = (*(sub_00000001415FBD30_Object **)&pArg1->p890);
+        (*(sub_00000001415FBD30_Object **)&pArg1->m_expandItemToggle)->Slot9(0);
+        (*(sub_00000001415FBD30_Object **)&pArg1->m_expandItemToggle)->Slot10(0);
+        sub_00000001415FBD30_Object* pLocal1 = (*(sub_00000001415FBD30_Object **)&pArg1->m_expandItemToggle);
         sub_00000001415FBDC0((Object_1415FD020*)pLocal1, 0);
     }
     if ((*(Object_143EF5390_1 **)&pArg1->p888))
@@ -417,7 +417,7 @@ void sub_0000000143EF5390(ChronicleItemListItem* pArg1)
         (*(Object_143EF5390_5 **)&pArg1->p878)->Slot9(0);
         (*(Object_143EF5390_5 **)&pArg1->p878)->Slot10(0);
     }
-    pArg1->p838 = nullptr;
+    pArg1->m_activeItemBgImage = nullptr;
     pArg1->p840 = nullptr;
     pArg1->p848 = nullptr;
     pArg1->p850 = nullptr;
@@ -656,7 +656,7 @@ void* sub_0000000143EF6E00(ChronicleItemListItem* pArg1, void* pArg2, void* pArg
     sub_00000001416144C0(pArg1, pArg2, pArg3);
     (*(void **)&pArg1->pVTable) = g_00000001489B7A48;
     pArg1->n830 = 0;
-    pArg1->p838 = nullptr;
+    pArg1->m_activeItemBgImage = nullptr;
     pArg1->p840 = nullptr;
     pArg1->p848 = nullptr;
     pArg1->p850 = nullptr;
@@ -667,7 +667,7 @@ void* sub_0000000143EF6E00(ChronicleItemListItem* pArg1, void* pArg2, void* pArg
     pArg1->p878 = nullptr;
     pArg1->p880 = nullptr;
     pArg1->p888 = nullptr;
-    pArg1->p890 = nullptr;
+    pArg1->m_expandItemToggle = nullptr;
     __stosb((unsigned char*)(&pArg1->m_childFocusIndicatorPadding.left), 0, 16);
     sub_000000014040D6D0((D2RectStrc*)(&pArg1->m_childFocusIndicatorPadding.left));
     __stosb((unsigned char*)(&pArg1->m_standaloneFocusIndicatorPadding.left), 0, 16);

@@ -201,7 +201,7 @@ struct D2StatListExStrc
     int n10;                                // 0x10
     int n14;                                // 0x14
     int n18;                                // 0x18
-    int n1C;                                // 0x1C
+    int dwFlags;                                // 0x1C
     int n20;                                // 0x20
     char _unk0x24[0xC];
     unsigned char n30;                      // 0x30
@@ -716,7 +716,7 @@ void sub_0000000140911060(UNIT* hUnit)
     if (!pLocal1)
         return;
 #line 1345 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
     sub_0000000140919850(UnitGetGameVersion((UNIT const*)hUnit), pLocal1);
     sub_00000001409F4E90(hUnit, nullptr);
 }
@@ -729,7 +729,7 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
     D2StatListExStrc* pLocal1 = UNITS_GetStatListEx(hUnit);
     if (!pLocal1)
         return;
-    if (!(pLocal1->n1C & 0x80000000))
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     D2StatListExStrc* pLocal2 = hStats;
     sub_00000001409116E0(UnitGetGameVersion((UNIT const*)hUnit), pLocal2);
@@ -740,9 +740,9 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
             return;
         pLocal3 = pLocal3->p78;
     }
-    if (pLocal2->n1C & 4)
-        pLocal1->n1C |= 2;
-    if (pLocal2->n1C & 0x2000)
+    if (pLocal2->dwFlags & 4)
+        pLocal1->dwFlags |= 2;
+    if (pLocal2->dwFlags & 0x2000)
     {
         pLocal2->p68 = pLocal1->p98;
         if (pLocal1->p98)
@@ -760,10 +760,10 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
     pLocal1->p90 = pLocal2;
     pLocal2->hCloth = hUnit;
     UNIT* pLocal4 = nullptr;
-    if (pLocal2->n1C & 0x80000000)
+    if (pLocal2->dwFlags & 0x80000000)
         pLocal4 = pLocal2->hUnit;
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)hUnit);
-    if (pLocal2->n1C & 0x80000000 && pLocal2->n1C & 0x20000000)
+    if (pLocal2->dwFlags & 0x80000000 && pLocal2->dwFlags & 0x20000000)
     {
         void* pLocal6 = sub_00000001409176B0(pLocal2);
         int nLocal7 = 0;
@@ -790,7 +790,7 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
     void* pLocal16 = sub_00000001409176B0(pLocal2);
     if (nArg3 != 0)
     {
-        pLocal2->n1C &= 0xBFFFFFFF;
+        pLocal2->dwFlags &= 0xBFFFFFFF;
         void* pLocal17 = pLocal16;
         Object_140911120* pLocal18 = (Object_140911120*)sub_00000001409226C0(pLocal17);
         for (Object_140911120* pLocal19 = (Object_140911120*)sub_0000000140922970(pLocal17); pLocal18 != pLocal19; ++pLocal18)
@@ -800,7 +800,7 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
         }
         return;
     }
-    pLocal2->n1C |= 0x40000000;
+    pLocal2->dwFlags |= 0x40000000;
     void* pLocal21 = pLocal16;
     Object_140911120* pLocal22 = (Object_140911120*)sub_00000001409226C0(pLocal21);
     for (Object_140911120* pLocal23 = (Object_140911120*)sub_0000000140922970(pLocal21); pLocal22 != pLocal23; ++pLocal22)
@@ -821,7 +821,7 @@ void sub_00000001409116E0(unsigned char nArg1, D2StatListExStrc* pArg2)
     D2StatListExStrc* pLocal2 = pLocal1->p78;
     if (pLocal2)
     {
-        if (pLocal2->n1C & 0x80000000)
+        if (pLocal2->dwFlags & 0x80000000)
         {
             if (pLocal2->p90 == pLocal1)
                 pLocal2->p90 = pLocal1->p68;
@@ -838,12 +838,12 @@ void sub_00000001409116E0(unsigned char nArg1, D2StatListExStrc* pArg2)
     pLocal1->p70 = nullptr;
     void* pLocal3 = (*(void**)&pLocal1->hCloth);
     (*(void**)&pLocal1->hCloth) = nullptr;
-    if (pLocal1->n1C & 0x2000)
+    if (pLocal1->dwFlags & 0x2000)
         return;
     void* pLocal4 = nullptr;
-    if (pLocal1->n1C & 0x80000000)
+    if (pLocal1->dwFlags & 0x80000000)
         pLocal4 = (*(void**)&pLocal1->hUnit);
-    if (pLocal1->n1C & 0x80000000 && pLocal1->n1C & 0x20000000)
+    if (pLocal1->dwFlags & 0x80000000 && pLocal1->dwFlags & 0x20000000)
     {
         void* pLocal5 = sub_00000001409176B0(pLocal1);
         int nLocal6 = 0;
@@ -869,7 +869,7 @@ void sub_00000001409116E0(unsigned char nArg1, D2StatListExStrc* pArg2)
     }
     if (pLocal2)
     {
-        int nLocal15 = pLocal1->n1C & 0x40000000;
+        int nLocal15 = pLocal1->dwFlags & 0x40000000;
         void* pLocal16 = sub_00000001409176B0(pLocal1);
         if (nLocal15 != 0)
         {
@@ -907,8 +907,8 @@ D2StatListStrc* STATLIST_GetStatListFromUnitAndState(D2UnitStrc* hUnit, int nArg
     if (!pLocal1)
         return nullptr;
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return nullptr;
     return (D2StatListStrc*)sub_0000000140919B40(pLocal1, nArg2);
 }
@@ -922,8 +922,8 @@ void* sub_0000000140911CF0(UNIT* unit, int nArg2, int nArg3, int nArg4, int nArg
     if (!pLocal1)
         return nullptr;
 #line 2428 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return nullptr;
     for (D2StatListExStrc* pLocal2 = pLocal1->p90; pLocal2; pLocal2 = pLocal2->p68)
     {
@@ -948,8 +948,8 @@ void* sub_0000000140911E50(void* pArg1, UNIT* unit, int nArg3)
         return pArg1;
     }
 #line 2465 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal2->n1C & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal2->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal2->dwFlags & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal2->dwFlags & 0x80000000))
     {
         sub_000000014091E0D0(pArg1, &tLocal1);
         sub_000000014091E4D0(&tLocal1);
@@ -974,8 +974,8 @@ int sub_0000000140911FB0(UNIT* unit, int nArg2)
     if (!pLocal1)
         return -1;
 #line 2494 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return -1;
     D2StatListExStrc* pLocal2 = pLocal1->p90;
     int nLocal3 = 0;
@@ -996,8 +996,8 @@ void sub_00000001409120C0(UNIT* unit, int nArg2, void* pArg3)
     if (!pLocal1)
         return;
 #line 2526 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptUnitStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     int nLocal2 = nArg2 << 16;
     for (D2StatListExStrc* pLocal3 = pLocal1->p90; pLocal3; pLocal3 = pLocal3->p68)
@@ -1026,7 +1026,7 @@ void sub_0000000140912270(UNIT* hUnit)
     D2StatListExStrc* pLocal1 = UNITS_GetStatListEx(hUnit);
     if (!pLocal1)
         return;
-    if (!(pLocal1->n1C & 2))
+    if (!(pLocal1->dwFlags & 2))
         return;
     Object_140912270* pLocal2 = (*(Object_140912270**)&pLocal1->p90);
     while (pLocal2)
@@ -1041,7 +1041,7 @@ void sub_0000000140912270(UNIT* hUnit)
         }
         pLocal2 = pLocal3;
     }
-    pLocal1->n1C &= -3;
+    pLocal1->dwFlags &= -3;
 }
 
 // 0x0000000140912380
@@ -1223,8 +1223,8 @@ int StatsGetListWithStateOrFlag(UNIT* hUnit, int nArg2, int nArg3)
     if (!pLocal1)
         return 0;
 #line 2643 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return 0;
     if (nArg2 != 0)
         return ((int(*)(void*, int))sub_0000000140919B40)(pLocal1, nArg2);
@@ -1241,8 +1241,8 @@ void* sub_0000000140912DF0(UNIT* hUnit, int nArg2, int nArg3)
     if (!pLocal1)
         return nullptr;
 #line 2672 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return nullptr;
     D2StatListExStrc* pLocal2 = pLocal1->p90;
     if (nArg3 & 0x2000)
@@ -1252,7 +1252,7 @@ void* sub_0000000140912DF0(UNIT* hUnit, int nArg2, int nArg3)
     }
     while (pLocal2)
     {
-        if (pLocal2->n20 == nArg2 && (nArg3 == 0 || pLocal2->n1C & nArg3))
+        if (pLocal2->n20 == nArg2 && (nArg3 == 0 || pLocal2->dwFlags & nArg3))
             return pLocal2;
         pLocal2 = pLocal2->p68;
     }
@@ -1292,14 +1292,14 @@ void sub_0000000140912FC0(UNIT* hCloth, UNIT* hDye, int nArg3)
     {
         if (nArg3 != 0)
         {
-            if (!(pLocal1->n1C & 0x40000000))
+            if (!(pLocal1->dwFlags & 0x40000000))
                 return;
             sub_00000001409168D0(hCloth, hDye);
             return;
         }
         else
         {
-            if (pLocal1->n1C & 0x40000000)
+            if (pLocal1->dwFlags & 0x40000000)
                 return;
             sub_0000000140916BD0(hCloth, hDye);
             return;
@@ -1333,7 +1333,7 @@ void* sub_0000000140913120(UNIT* hUnit, int* pArg2)
             *pArg2 = 0;
         return nullptr;
     }
-    if (!(pLocal1->p78->n1C & 0x80000000))
+    if (!(pLocal1->p78->dwFlags & 0x80000000))
     {
         if (pArg2)
             *pArg2 = 0;
@@ -1341,7 +1341,7 @@ void* sub_0000000140913120(UNIT* hUnit, int* pArg2)
     }
     D2StatListExStrc* pLocal2 = pLocal1->p78;
     if (pArg2)
-        *pArg2 = !(pLocal1->n1C & 0x40000000) ? 1 : 0;
+        *pArg2 = !(pLocal1->dwFlags & 0x40000000) ? 1 : 0;
     return (*(void**)&pLocal2->hUnit);
 }
 
@@ -1356,8 +1356,8 @@ void sub_0000000140913260(UNIT* hUnit, void* pArg2, int nArg3, Fn_140913260 pArg
     if (!pLocal1)
         return;
 #line 2824 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     int nLocal2 = nArg3 << 16;
     D2StatStrc* pLocal3;
@@ -1384,8 +1384,8 @@ void sub_00000001409133C0(UNIT* hUnit, void* hClientUnit, Fn_1409133C0 pfnChange
     if (!pLocal1)
         return;
 #line 2862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     short nLocal2 = 0;
     Object_1403977E0* pLocal3 = (Object_1403977E0*)(&pLocal1->nC0);
@@ -1412,8 +1412,8 @@ void sub_00000001409135D0(UNIT* hUnit)
     if (!pLocal1)
         return;
 #line 2898 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     sub_000000014059C2D0(&pLocal1->nC0);
 }
@@ -1451,7 +1451,7 @@ void sub_0000000140913780(UNIT* hUnit)
     D2StatListExStrc* pLocal1 = UNITS_GetStatListEx(hUnit);
     if (!pLocal1)
         return;
-    pLocal1->n1C |= 256;
+    pLocal1->dwFlags |= 256;
 }
 
 // 0x0000000140913800
@@ -1464,7 +1464,7 @@ int sub_0000000140913800(UNIT* hUnit)
     D2StatListExStrc* pLocal1 = UNITS_GetStatListEx(hUnit);
     if (!pLocal1)
         return 0;
-    if (pLocal1->n1C & 0x100)
+    if (pLocal1->dwFlags & 0x100)
         return 1;
     return 0;
 }
@@ -1479,7 +1479,7 @@ void sub_0000000140913890(UNIT* hUnit)
     D2StatListExStrc* pLocal1 = UNITS_GetStatListEx(hUnit);
     if (!pLocal1)
         return;
-    pLocal1->n1C &= -257;
+    pLocal1->dwFlags &= -257;
     D2StatListStrc* pLocal2 = (D2StatListStrc*)sub_0000000140912C50(hUnit, 128);
     if (!pLocal2)
         return;
@@ -1503,8 +1503,8 @@ void sub_0000000140913940(void* hUnit, int nState, int nArg3)
 #line 3031 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     BC_ASSERT_TEXT(nState, "nState != 0");
 #line 3032 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
     {
         return;
     }
@@ -1579,8 +1579,8 @@ void* sub_0000000140913DE0(UNIT* hUnit)
     if (!pLocal1)
         return nullptr;
 #line 3126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return nullptr;
     return (unsigned char*)&pLocal1->aAF0;
 }
@@ -1596,8 +1596,8 @@ void* sub_0000000140913EA0(UNIT* hUnit)
     if (!pLocal1)
         return nullptr;
 #line 3149 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return nullptr;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
     return &pLocal1->aAF0[(DataTablesGetNumStates(nLocal2) + 31) / 32];
@@ -1614,8 +1614,8 @@ void sub_0000000140913F90(UNIT* hUnit, int nArg2, float fArg3)
     if (!pLocal1)
         return;
 #line 3175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
     Object_140913F90* pLocal3 = (*(Object_140913F90**)&pLocal1->p90);
@@ -1673,8 +1673,8 @@ void sub_00000001409142A0(UNIT* hUnit)
     if (!pLocal1)
         return;
 #line 3374 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)hUnit);
     Object_1409142A0* pLocal3 = (*(Object_1409142A0**)&pLocal1->p90);
@@ -2011,7 +2011,7 @@ int sub_0000000140915010(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3
     else
         pLocal3->nValue = nArg4;
     sub_0000000140919340(nArg1, pLocal1, nLocal2, nLocal4, (UNIT*)pArg6);
-    if (pArg2->n1C & 0x80000000 && pLocal1->n08 == 0)
+    if (pArg2->dwFlags & 0x80000000 && pLocal1->n08 == 0)
         sub_0000000140917400(nArg1, pLocal1, nLocal2);
     return 1;
 }
@@ -2109,8 +2109,8 @@ int sub_00000001409154F0(void* hUnit, D2StatEntryStrc* pArg2, int nArg3)
         return 0;
     }
 #line 3258 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(ptStats->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(ptStats->n1C & 0x80000000))
+    BC_ASSERT(((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG))));
+    if (!(ptStats->dwFlags & 0x80000000))
     {
         return 0;
     }
@@ -2226,8 +2226,8 @@ void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2)
     if (!pLocal1)
         return;
 #line 3498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     void* pLocal3 = &pLocal1->tAccrued;
@@ -2286,7 +2286,7 @@ int sub_0000000140915D60(sub_0000000140915D60_Owner* pOwner, int nStatId)
 void sub_0000000140915DB0(UNIT* pArg1, D2StatListExStrc* pArg2)
 {
     D2StatListExStrc* pLocal1 = pArg2;
-    D2StatListExStrc* pLocal2 = pLocal1->n1C & 0x80000000 ? pLocal1 : pLocal1->p78;
+    D2StatListExStrc* pLocal2 = pLocal1->dwFlags & 0x80000000 ? pLocal1 : pLocal1->p78;
     void* pLocal3 = sub_00000001409176B0(pLocal1);
     int nLocal4 = 0;
     unsigned char nLocal5 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -2523,8 +2523,8 @@ int sub_0000000140916770(UNIT* pArg1, int nArg2, void* pArg3, int nArg4)
     if (!pLocal1)
         return 0;
 #line 3806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return 0;
     return sub_0000000140919D10(pLocal1, nArg2, (Object_140919D10_1*)pArg3, nArg4);
 }
@@ -2536,8 +2536,8 @@ int sub_0000000140916820(UNIT* pArg1, int nArg2)
     if (!pLocal1)
         return 0;
 #line 3825 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pLocal1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pLocal1->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pLocal1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pLocal1->dwFlags & 0x80000000))
         return 0;
     int nLocal2 = nArg2 << 16;
     int nLocal3 = sub_0000000140917ED0(pLocal1, nLocal2);
@@ -2569,12 +2569,12 @@ int sub_00000001409168D0(UNIT* hCloth, UNIT* hDye)
     if (!ptParent)
         return 0;
 #line 3866 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(ptParent->n1C & 0x80000000, "((((TStats*)ptParent)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(ptParent->n1C & 0x80000000))
+    BC_ASSERT(((((TStats*)ptParent)->dwFlags & (1 << STATS_UNITSTATS_FLAG))));
+    if (!(ptParent->dwFlags & 0x80000000))
         return 0;
-    if (!(ptDye->n1C & 0x40000000))
+    if (!(ptDye->dwFlags & 0x40000000))
         return 0;
-    ptDye->n1C &= 0xBFFFFFFF;
+    ptDye->dwFlags &= 0xBFFFFFFF;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hCloth);
     void* pLocal2 = sub_00000001409176B0(ptDye);
     void* pLocal3 = pLocal2;
@@ -2614,12 +2614,12 @@ int sub_0000000140916BD0(UNIT* hCloth, UNIT* hDye)
     if (!ptParent)
         return 0;
 #line 3922 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(ptParent->n1C & 0x80000000, "((((TStats*)ptParent)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(ptParent->n1C & 0x80000000))
+    BC_ASSERT(((((TStats*)ptParent)->dwFlags & (1 << STATS_UNITSTATS_FLAG))));
+    if (!(ptParent->dwFlags & 0x80000000))
         return 0;
-    if (ptDye->n1C & 0x40000000)
+    if (ptDye->dwFlags & 0x40000000)
         return 0;
-    ptDye->n1C |= 0x40000000;
+    ptDye->dwFlags |= 0x40000000;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hCloth);
     void* pLocal2 = sub_00000001409176B0(ptDye);
     void* pLocal3 = pLocal2;
@@ -2752,8 +2752,8 @@ static int sub_0000000140917360(Object_1403977E0* pArg1, int nArg2)
 static void sub_0000000140917400(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg3)
 {
 #line 227 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pArg2->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pArg2->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pArg2->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pArg2->dwFlags & 0x80000000))
     {
         return;
     }
@@ -2813,7 +2813,7 @@ static int sub_0000000140917650(Object_140914E60* pArg1, int nArg2, void* pArg3)
 // 0x00000001409176B0
 static void* sub_00000001409176B0(D2StatListExStrc* pArg1)
 {
-    if ((pArg1->n1C & 0x80000000) != 0)
+    if ((pArg1->dwFlags & 0x80000000) != 0)
         return &pArg1->tAccrued;
     else
         return &pArg1->n30;
@@ -2836,12 +2836,12 @@ static int sub_0000000140917750(D2StatListExStrc* pArg1, int nArg2, D2ItemStatCo
 {
     int nLocal1 = sub_0000000140917650((Object_140914E60*)pArg1, nArg2, nullptr);
     int nLocal2 = pArg3->flags[0] & gdwBitMasks[2];
-    if (pArg1->n1C & 0x80000000)
+    if (pArg1->dwFlags & 0x80000000)
     {
         pArg1 = pArg1->p90;
         while (pArg1)
         {
-            if (nLocal2 == 0 || !(pArg1->n1C & 0x40000000))
+            if (nLocal2 == 0 || !(pArg1->dwFlags & 0x40000000))
                 nLocal1 += sub_00000001409176F0(pArg1, nArg2, nullptr);
             pArg1 = pArg1->p68;
         }
@@ -2861,7 +2861,7 @@ static int sub_0000000140917820(D2StatListExStrc* pArg1, int nArg2, int nArg3, D
     int nLocal4 = pLocal1->nValue += nArg3;
     if (nLocal4 > 0 && pArg4->n4F)
     {
-        pArg1->n1C |= 0x20000000;
+        pArg1->dwFlags |= 0x20000000;
     }
     if (!pLocal1->nValue && !pArg4->keepzero)
     {
@@ -2891,7 +2891,7 @@ static void sub_00000001409179A0(D2StatListExStrc* pArg1, int nArg2, int nArg3, 
     {
         pLocal1->nValue = nArg3;
         if (pArg4->n4F)
-            pArg1->n1C |= 0x20000000;
+            pArg1->dwFlags |= 0x20000000;
     }
     if (nLocal2 != nArg3 && pArg1->pB70 && pArg4->flags[1] & gdwBitMasks[2])
         pArg1->pB70(pArg1->pB78, (*(void**)&pArg1->hUnit), pArg5, nArg2, nLocal2, nArg3);
@@ -2968,7 +2968,7 @@ bool sub_0000000140917E30(int nArg1, int nArg2)
 int sub_0000000140917ED0(D2StatListExStrc* pArg1, int nArg2)
 {
 #line 551 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pArg1->n1C & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    BC_ASSERT_TEXT(pArg1->dwFlags & 0x80000000, "((((TStats*)ptStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
 #line 553 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
     BC_ASSERT_TEXT((*(void**)&pArg1->hUnit), "ptStats->hUnit");
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)(*(void**)&pArg1->hUnit));
@@ -3452,14 +3452,14 @@ void sub_0000000140919340(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg
     BC_ASSERT(ptData);
     if (!ptData)
         return;
-    if (pArg2->n1C & 0x2000)
+    if (pArg2->dwFlags & 0x2000)
         return;
     int nLocal1 = ptData->flags[0] & gdwBitMasks[2];
-    D2StatListExStrc* pLocal2 = pArg2->n1C & 0x80000000 ? pArg2 : pArg2->p78;
+    D2StatListExStrc* pLocal2 = pArg2->dwFlags & 0x80000000 ? pArg2 : pArg2->p78;
     while (pLocal2)
     {
 #line 1059 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-        BC_ASSERT_TEXT(pLocal2->n1C & 0x80000000, "((((TStats*)ptParent)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+        BC_ASSERT_TEXT(pLocal2->dwFlags & 0x80000000, "((((TStats*)ptParent)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
         int nLocal3 = nArg3 >> 16 & 0xFFFF;
         if (pArg2->n08 == 0 && (nLocal3 == 57 || nLocal3 == 58 || nLocal3 == 59 || nLocal3 == 326))
             sub_0000000140917CF0(pLocal2, nArg3, nArg4, pArg5);
@@ -3470,9 +3470,9 @@ void sub_0000000140919340(unsigned char nArg1, D2StatListExStrc* pArg2, int nArg
             nLocal4 = sub_0000000140917820(pLocal2, nArg3, nArg4, ptData, pArg5);
         pArg2 = pLocal2;
         pLocal2 = pLocal2->p78;
-        if (pArg2->n1C & 0x2000)
+        if (pArg2->dwFlags & 0x2000)
             break;
-        if (nLocal1 != 0 && pArg2->n1C & 0x40000000)
+        if (nLocal1 != 0 && pArg2->dwFlags & 0x40000000)
             break;
     }
 }
@@ -3482,7 +3482,7 @@ static void sub_00000001409195B0(unsigned char nArg1, D2StatListExStrc* pArg2)
 {
     sub_00000001409116E0(nArg1, pArg2);
     sub_0000000140922720(&pArg2->n30);
-    if (pArg2->n1C & 0x80000000)
+    if (pArg2->dwFlags & 0x80000000)
     {
         D2StatListExStrc* pLocal1 = pArg2;
         Object_1409195B0_2* pLocal2 = (Object_1409195B0_2*)(*(void**)&pLocal1->p90);
@@ -3547,8 +3547,8 @@ static void sub_0000000140919850(unsigned char nArg1, D2StatListExStrc* pArg2)
         return;
     }
 #line 1325 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Stats\\Stats.cpp"
-    BC_ASSERT_TEXT(pArg2->n1C & 0x80000000, "((((TStats*)hStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
-    if (!(pArg2->n1C & 0x80000000))
+    BC_ASSERT_TEXT(pArg2->dwFlags & 0x80000000, "((((TStats*)hStats)->dwFlags & (1 << STATS_UNITSTATS_FLAG)))");
+    if (!(pArg2->dwFlags & 0x80000000))
     {
         return;
     }
@@ -3602,7 +3602,7 @@ void* sub_0000000140919B40(D2StatListExStrc* pArg1, int dwState)
     BC_ASSERT(dwState);
     if (dwState == 0)
         return nullptr;
-    if (pArg1->n1C & 0x80000000)
+    if (pArg1->dwFlags & 0x80000000)
     {
         D2StatListExStrc* pLocal1 = pArg1;
         pLocal1 = pLocal1->p90;
@@ -3613,7 +3613,7 @@ void* sub_0000000140919B40(D2StatListExStrc* pArg1, int dwState)
             pLocal1 = pLocal1->p68;
         }
     }
-    if (!(pArg1->n1C & 0x80000000))
+    if (!(pArg1->dwFlags & 0x80000000))
         return nullptr;
     D2StatListExStrc* pLocal2 = pArg1->p98;
     while (pLocal2)
@@ -3631,7 +3631,7 @@ void* sub_0000000140919C60(D2StatListExStrc* pArg1, int nArg2)
     if (!pArg1)
         return nullptr;
     D2StatListExStrc* pLocal1 = pArg1;
-    if (pLocal1->n1C & 0x80000000)
+    if (pLocal1->dwFlags & 0x80000000)
     {
         if (nArg2 & 0x2000)
             pLocal1 = pLocal1->p98;
@@ -3641,7 +3641,7 @@ void* sub_0000000140919C60(D2StatListExStrc* pArg1, int nArg2)
     nArg2 &= -8193;
     while (pLocal1)
     {
-        if (pLocal1->n1C & nArg2)
+        if (pLocal1->dwFlags & nArg2)
             return pLocal1;
         pLocal1 = pLocal1->p68;
     }

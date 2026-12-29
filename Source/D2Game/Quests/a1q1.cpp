@@ -332,7 +332,7 @@ static bool ACT1Q1_Timer_StatusCycler(void* pArg1, D2QuestDataStrc* pArg2)
 void ACT1Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F15410_1* pArg2)
 {
     D2QuestDataStrc* pLocal1 = pArg1;
-    if (!pLocal1->bNotIntro)
+    if (!pLocal1->bInThisGame)
         return;
     Object_140F15410* pLocal2 = (Object_140F15410*)(&pLocal1->tState);
     int nLocal3 = 8;
@@ -398,7 +398,7 @@ void ACT1Q1_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     int nLocal4 = pArg2->nNewLevelId;
     if (nLocal4 == 8)
     {
-        if (!pLocal1->bNotIntro)
+        if (!pLocal1->bInThisGame)
             return;
         unsigned char nLocal5 = 0;
         if (pLocal1->fState == 1 || pLocal1->fState == 2)

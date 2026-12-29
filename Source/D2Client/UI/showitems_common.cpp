@@ -186,15 +186,15 @@ bool sub_00000001406BD0A0(void* pArg1, Object_1406BD0A0_1* pArg2, D2RectStrc* pA
     D2PointFStrc tLocal18;
     if (UISystem::GetRenderingToHD())
     {
-        tLocal18.fX = 0.0f;
-        tLocal18.fY = 0.0f;
+        tLocal18.x = 0.0f;
+        tLocal18.y = 0.0f;
         unitTransLayer = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
 #line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\showitems_common.cpp"
         if (BC_VERIFY(unitTransLayer, "No unit translation layer found for unit."))
         {
             if (sub_000000014113BD50(unitTransLayer, pArg1, &tLocal18, nArg6))
             {
-                sub_00000001406BDE90((D2RectStrc*)pArg3, (int)tLocal18.fX, (int)tLocal18.fY - nLocal5);
+                sub_00000001406BDE90((D2RectStrc*)pArg3, (int)tLocal18.x, (int)tLocal18.y - nLocal5);
             }
             else
             {

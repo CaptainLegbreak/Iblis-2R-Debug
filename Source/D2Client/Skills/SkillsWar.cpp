@@ -610,14 +610,14 @@ void sub_00000001408A2240_Start(UNIT* pArg1, int nArg2, int nArg3)
         sub_00000001409FC080(*(unsigned char*)((char*)&nLocal10 + 0), (Object_1409FC080_1*)(&tLocal15));
         sub_000000014060CC40((Object_14060CC40*)(&tLocal15), (float)nLocal13);
         Point tFrom;
-        tFrom.nX = (unsigned int)(long long)((float)tLocal5.n00 + tLocal15.fX);
-        tFrom.nY = (unsigned int)(long long)((float)(*(unsigned int*)&tLocal5.n04) + tLocal15.fY);
+        tFrom.nX = (unsigned int)(long long)((float)tLocal5.n00 + tLocal15.x);
+        tFrom.nY = (unsigned int)(long long)((float)(*(unsigned int*)&tLocal5.n04) + tLocal15.y);
         D2PointFStrc tLocal16 = {};
         sub_00000001409FC080(*(unsigned char*)((char*)&nLocal11 + 0), (Object_1409FC080_1*)(&tLocal16));
         sub_000000014060CC40((Object_14060CC40*)(&tLocal16), (float)nLocal13);
         Point tTo;
-        tTo.nX = (unsigned int)(long long)((float)tLocal5.n00 + tLocal16.fX);
-        tTo.nY = (unsigned int)(long long)((float)(*(unsigned int*)&tLocal5.n04) + tLocal16.fY);
+        tTo.nX = (unsigned int)(long long)((float)tLocal5.n00 + tLocal16.x);
+        tTo.nY = (unsigned int)(long long)((float)(*(unsigned int*)&tLocal5.n04) + tLocal16.y);
         Object_1408A2240_7 tLocal17 = {};
         Float2 tPlane1;
         tPlane1.x = (float)tLocal5.n00;

@@ -1132,7 +1132,7 @@ int SKILLS_SrvSt41_LeapAttack(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     {
         ptSkill->n2C = 6;
     }
-    if (hUnit->dwUnitType == 1)
+    if (hUnit->eType == 1)
     {
         SKILLS_SetFlags(hSkill, 0x1080);
         PATH_SetTargetPos(UnitGetPath(hUnit), nX, nY);

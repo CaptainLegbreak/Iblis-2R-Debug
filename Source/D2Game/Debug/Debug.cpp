@@ -1128,7 +1128,7 @@ void* sub_0000000140BC7290(D2GameStrc* pArg1, sub_0000000140914D20_Object* pArg2
     {
         ((void*(*)(void*, void*, void*))bcStrCopy)(pArg3, (void*)128, (void*)"item");
         UNIT* pLocal5 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, nLocal4);
-        D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->gameVersion, pLocal5->dwClassId);
+        D2ItemsTxt* pLocal6 = DataTables_GetItemsTxt(pArg1->gameVersion, pLocal5->nClass);
         return ((void*(*)(void*, void*, void*))bcStrCopy)(pArg4, (void*)128, StrGetStringById((*(short*)&pLocal6->namestr)));
     }
 }

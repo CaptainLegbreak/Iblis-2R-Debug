@@ -1216,20 +1216,20 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
             nAuraState = ptSkillsTxt->wAuraState;
         if (nNewValue)
         {
-            D2ItemAuraStrc* ptAura = (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).End();
+            D2ItemAuraStrc* ptAura = (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).End();
             if (UnitTestFlagEx(hUnit, (unsigned int)0x80000000))
             {
                 D2SameAuraStrc tKey(nItemGUID, nAuraState, nAuraSkill);
-                ptAura = ((D2ItemAuraStrc*(*)(D2ItemAuraStrc*, D2ItemAuraStrc*, D2SameAuraStrc))sub_0000000140C72700)((*(D2ItemAuraListStrc*)&ptGame->tItemAuras).First(), (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).End(), tKey);
+                ptAura = ((D2ItemAuraStrc*(*)(D2ItemAuraStrc*, D2ItemAuraStrc*, D2SameAuraStrc))sub_0000000140C72700)((*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).First(), (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).End(), tKey);
             }
-            if (ptAura != (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).End())
+            if (ptAura != (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).End())
             {
                 int nCastId = ptAura->nCastId;
                 SKILLITEM_ActivateAura(ptGame, hUnit, nItemGUID, nAuraSkill, nAuraLevel, nCastId);
                 EVENT_DeleteEvent(ptGame, hUnit, 9, nItemGUID);
                 int nTimer = ptAura->nTimer;
                 EVENT_SetEvent(ptGame, hUnit, 9, nTimer, nItemGUID, nAuraSkill, nCastId);
-                (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).Remove(ptAura);
+                (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).Remove(ptAura);
             }
             else
             {
@@ -1252,7 +1252,7 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
                 tAura.nCastId = GameGetNextCastId(ptGame);
             }
             tAura.nSkill = nAuraSkill;
-            (*(D2ItemAuraListStrc*)&ptGame->tItemAuras).Add(tAura);
+            (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).Add(tAura);
         }
         else
         {
@@ -1369,7 +1369,7 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pArg1, UNIT* hItem, UN
         return;
     }
     Object_140C62BB0 tLocal1;
-    tLocal1.n00 = hItem->dwUnitId;
+    tLocal1.n00 = hItem->dwId;
     if (UnitTestFlagEx(hUnit, 0x80000000))
     {
         tLocal1.n20 = EVENT_GetEventFrame(pArg1, hUnit, 9, tLocal1.n00);
@@ -4066,14 +4066,14 @@ void sub_0000000140C6DAC0(void* pArg1, void* pArg2)
 // 0x0000000140C6DC50
 static void sub_0000000140C6DC50(D2GameStrc* pArg1, void* pArg2)
 {
-    void* pLocal1 = &pArg1->tItemAuras;
+    void* pLocal1 = &pArg1->savedActiveItemAuras;
     D2ItemAuraStrc* pLocal2 = (D2ItemAuraStrc*)First(pLocal1);
     for (D2ItemAuraStrc* pLocal3 = (D2ItemAuraStrc*)End(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
         D2ItemAuraStrc* pLocal4 = pLocal2;
         SKILLITEM_DeactivateAura(pArg1, (UNIT*)pArg2, pLocal4->nItemGUID, pLocal4->nSkill);
     }
-    sub_0000000140C74C30(&pArg1->tItemAuras);
+    sub_0000000140C74C30(&pArg1->savedActiveItemAuras);
 }
 
 // 0x0000000140C6DD00
@@ -4085,7 +4085,7 @@ void GAME_ProcessItemMode(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
     ITEMMODE_SaveEquipmentRefreshState(pArg2, &tLocal1);
     UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140A6CA10*))INVENTORY_GetLeftHandWeapon)((Object_140A6CA10*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
 #line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    BC_ASSERT_TEXT(sub_0000000140C74CA0(&ptGame->tItemAuras), "ptGame->savedActiveItemAuras.empty()");
+    BC_ASSERT_TEXT(sub_0000000140C74CA0(&ptGame->savedActiveItemAuras), "ptGame->savedActiveItemAuras.empty()");
     D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x682);
     if (!pLocal3)
         return;

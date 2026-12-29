@@ -855,7 +855,7 @@ static int sub_000000014057DA10(unsigned char nArg1, Object_14057DC90* pArg2, Ob
     float fLocal3 = 1.0f;
     float fLocal4 = 0.0f;
     float fLocal5 = (*(unsigned char*)&g_0000000149DCCFE8 ? g_0000000149DCCFEC : 140.0f - g_0000000149DCCFEC) / 140.0f;
-    float fLocal6 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal5, &fLocal4, &fLocal3))->fX;
+    float fLocal6 = ((D2PointFStrc*)sub_00000001404ED230(&fLocal5, &fLocal4, &fLocal3))->x;
     unsigned char nLocal7 = pArg2->n00;
     unsigned char nLocal8 = pArg3->n00;
     unsigned char nLocal9 = pArg4->n00;
