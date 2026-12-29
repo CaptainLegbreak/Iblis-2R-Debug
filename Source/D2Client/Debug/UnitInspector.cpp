@@ -154,7 +154,7 @@ struct Object_142994F80;
 struct Object_142994F80_1;
 struct Object_142995050;
 struct Object_1439BA750;
-struct UNIT_in6BC50;
+struct UNIT;
 struct sub_00000001403FBAB0_Arg;
 struct sub_0000000140571610_Arg;
 struct sub_0000000140577C30_Object;
@@ -940,14 +940,6 @@ struct Object_140577480_1
 struct Object_1405776C0
 {
     char _unk0x00[0x8];
-};
-struct UNIT_in6BC50
-{
-    char _unk0x00[0xB9];
-    unsigned char nB9;                      // 0xB9
-    char _unk0xBA[0x1A];
-    unsigned short nD4;                     // 0xD4
-    unsigned short nD6;                     // 0xD6
 };
 struct sub_00000001403FBAB0_Arg
 {
@@ -2130,17 +2122,17 @@ void sub_000000014056BC50(void* pArg1, UNIT* pArg2, void* pArg3)
 {
     Object_14056BC50 tLocal1;
     sub_0000000140571ED0((Object_14056BC50*)(&tLocal1));
-    if (((UNIT_in6BC50*)pArg2))
+    if (((UNIT*)pArg2))
     {
         tLocal1.n00 = 1;
-        tLocal1.n04 = UnitGetGameX((UNIT*)((UNIT_in6BC50*)pArg2));
-        tLocal1.n08 = UnitGetGameY((UNIT*)((UNIT_in6BC50*)pArg2));
-        (*(unsigned int*)&tLocal1.n1C) = UnitGetMode((const UNIT*)((UNIT_in6BC50 const*)((UNIT_in6BC50*)pArg2)));
+        tLocal1.n04 = UnitGetGameX((UNIT*)((UNIT*)pArg2));
+        tLocal1.n08 = UnitGetGameY((UNIT*)((UNIT*)pArg2));
+        (*(unsigned int*)&tLocal1.n1C) = UnitGetMode((const UNIT*)((UNIT const*)((UNIT*)pArg2)));
         tLocal1.n0C = 1;
-        tLocal1.n10 = ((UNIT_in6BC50*)pArg2)->nD4;
-        tLocal1.n14 = ((UNIT_in6BC50*)pArg2)->nD6;
-        tLocal1.n18 = Byte(((UNIT_in6BC50*)pArg2)->nB9) != Byte(0) ? true : false;
-        ROOM* pLocal2 = UnitGetRoom((UNIT*)((UNIT_in6BC50*)pArg2));
+        tLocal1.n10 = ((UNIT*)pArg2)->uMisc.tClient.wDestX;
+        tLocal1.n14 = ((UNIT*)pArg2)->uMisc.tClient.wDestY;
+        tLocal1.n18 = Byte(((UNIT*)pArg2)->uMisc.tClient.bHasDest) != Byte(0) ? true : false;
+        ROOM* pLocal2 = UnitGetRoom((UNIT*)((UNIT*)pArg2));
         if (pLocal2)
         {
             tLocal1.n20 = RoomGetLevelID(pLocal2);
@@ -2159,7 +2151,7 @@ void sub_000000014056BC50(void* pArg1, UNIT* pArg2, void* pArg3)
         tLocal3.p28 = sub_0000000140B15F70(pArg3, (void*)"Transform#DrlgID", -1);
     }
     Object_14056BC50_3 tLocal4;
-    sub_00000001405711F0(&tLocal4, pArg1, &((UNIT_in6BC50*)pArg2));
+    sub_00000001405711F0(&tLocal4, pArg1, &((UNIT*)pArg2));
     bool bLocal5 = tLocal1.n00 && tLocal3.n00 && sub_0000000140572880(&tLocal1, &tLocal3);
     sub_0000000140572F30((Object_140572F30_2**)(&tLocal4), (void*)"Client", (Object_14056BC50*)(&tLocal1), bLocal5);
     sub_000000014294DFB0();

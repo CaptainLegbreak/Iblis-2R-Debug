@@ -285,7 +285,7 @@ void MONSTER_SetMonsterLight(UNIT* pArg1)
         if (UNITS_GetLight((UNIT const*)pArg1))
             sub_000000014039F370(pArg1);
         UnitSetSfxData(pArg1, pLocal6);
-        CUNIT_SetStartLight((Object_14039F580*)pArg1, nLocal4);
+        CUNIT_SetStartLight((UNIT*)pArg1, nLocal4);
     }
 }
 
@@ -458,7 +458,7 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
         return;
     sub_000000014053A070((UNIT*)pArg1);
     sub_000000014039F5E0(pArg1, 0);
-    void* pLocal5 = &pArg1->n90;
+    void* pLocal5 = &pArg1->tInventory;
     sub_00000001404AD310(pLocal5, nullptr);
     sub_000000014039F370(pArg1);
     Object_140468C10* pLocal6 = (Object_140468C10*)SKILLS_SwapSkillListLight(pArg1, nullptr);
@@ -488,9 +488,9 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
     STATLIST_SetUnitStat(pArg1, 7, 0x8000, 0);
     STATLIST_SetUnitStat(pArg1, 6, 0x8000, 0);
     sub_00000001403A0330(pArg1, 1);
-    int nLocal9 = pLocal1->dwFrameCountPrecise;
+    int nLocal9 = pLocal1->nAnimLength;
     D2SeedStrc* pLocal10 = UNITS_GetSeed(pArg1);
-    pLocal1->nSeqCurrentFramePrecise = sub_0000000140491100(pLocal10, nLocal9);
+    pLocal1->nAnimFrame = sub_0000000140491100(pLocal10, nLocal9);
     int nLocal11 = pLocal4->flags4[0] & gdwBitMasks[3];
     sub_00000001409F4720(pArg1, nLocal11);
     sub_00000001409F4060(pArg1, 0);
@@ -513,7 +513,7 @@ void sub_0000000140610320(UNIT* pArg1, unsigned short nArg2)
         unsigned char nLocal14 = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pLocal1)), 64);
         PATH_SetDirection((D2DynamicPathStrc*)((D2DynamicPathStrc*)pLocal7), nLocal14);
     }
-    sub_000000014065B130((UNIT*)((Object_14039A590*)pLocal1));
+    sub_000000014065B130((UNIT*)((UNIT*)pLocal1));
     int nLocal15 = 2;
     if (pLocal3->TransLvl < 8)
         nLocal15 += pLocal3->TransLvl;
@@ -660,9 +660,9 @@ void sub_0000000140610C50(UNIT* pArg1, void* pArg2, int nArg3, int nArg4, unsign
     }
     if (nArg6 == 1 || nArg6 == 2 || nArg6 == 15)
     {
-        int nLocal8 = pArg1->dwFrameCountPrecise;
+        int nLocal8 = pArg1->nAnimLength;
         D2SeedStrc* pLocal9 = UNITS_GetSeed(pLocal1);
-        pArg1->nSeqCurrentFramePrecise = sub_0000000140491100(pLocal9, nLocal8);
+        pArg1->nAnimFrame = sub_0000000140491100(pLocal9, nLocal8);
     }
     int nLocal10 = pLocal4->flags4[0] & gdwBitMasks[3];
     sub_00000001409F4720(pLocal1, nLocal10);
@@ -730,7 +730,7 @@ void sub_0000000140611490(UNIT* pArg1)
         return;
     sub_000000014053A070(pLocal1);
     sub_000000014039F5E0((UNIT*)pLocal1, 1);
-    void* pLocal2 = &pLocal1->n90;
+    void* pLocal2 = &pLocal1->tInventory;
     sub_00000001404AD310(pLocal2, nullptr);
     if (gpGlobal_007A0634)
     {
@@ -2264,7 +2264,7 @@ int sub_0000000140615980(UNIT* pArg1, Object_140611590* pArg2)
     case 2:
         if (sub_00000001409FB4E0(pArg1))
         {
-            pLocal1->nSeqCurrentFramePrecise = pLocal1->dwFrameCountPrecise - 256;
+            pLocal1->nAnimFrame = pLocal1->nAnimLength - 256;
             pLocal1->wAnimSpeed = 0;
             if (pLocal1->dwAnimMode == 0)
                 sub_00000001409F4840(pArg1, 1);
@@ -2273,7 +2273,7 @@ int sub_0000000140615980(UNIT* pArg1, Object_140611590* pArg2)
             UNITS_StopSequence(pArg1, sub_0000000140369130());
         break;
     case 3:
-        pLocal1->nSeqCurrentFramePrecise = 256;
+        pLocal1->nAnimFrame = 256;
         pLocal1->wAnimSpeed = 0;
     }
     return nLocal5;
@@ -2296,7 +2296,7 @@ void sub_0000000140615BD0(UNIT* ptUnit, Object_140611590* ptModeTbl)
     case 2:
         if (sub_00000001409FB4E0(ptUnit))
         {
-            ptUnit->nSeqCurrentFramePrecise = ptUnit->dwFrameCountPrecise - 256;
+            ptUnit->nAnimFrame = ptUnit->nAnimLength - 256;
             if (ptUnit->dwAnimMode == 0)
                 sub_00000001409F4840(ptUnit, 1);
         }
@@ -2304,7 +2304,7 @@ void sub_0000000140615BD0(UNIT* ptUnit, Object_140611590* ptModeTbl)
             sub_00000001409F9590(ptUnit, sub_0000000140369130());
         break;
     case 3:
-        ptUnit->nSeqCurrentFramePrecise = 256;
+        ptUnit->nAnimFrame = 256;
     }
 }
 

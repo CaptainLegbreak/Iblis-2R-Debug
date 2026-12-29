@@ -22,8 +22,8 @@ static int sub_000000014065C060(UNIT* pArg1);
 // 0x000000014065B130
 void sub_000000014065B130(UNIT* pArg1)
 {
-    pArg1->pRoomTileData = sub_0000000140539F90(pArg1);
-    (void)(pArg1->pRoomTileData || (_wassert((wchar_t const*)L"ptUnit->uGfx.hGFX", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 33), 0));
+    pArg1->uGfx.hGFX = sub_0000000140539F90(pArg1);
+    (void)(pArg1->uGfx.hGFX || (_wassert((wchar_t const*)L"ptUnit->uGfx.hGFX", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 33), 0));
     switch (pArg1->eType)
     {
     case 0:
@@ -69,7 +69,7 @@ int sub_000000014065B2B0(void* pArg1)
     UNIT* pLocal2 = (UNIT*)sub_000000014039A770((UNIT*)pArg1);
     if (pLocal2 && UnitGetMode((UNIT const*)pLocal2) == 4)
     {
-        int nLocal3 = pLocal2->nSeqCurrentFramePrecise >> 8;
+        int nLocal3 = pLocal2->nAnimFrame >> 8;
         int nLocal4 = 0;
         for (; nLocal4 <= nLocal3; ++nLocal4)
         {
@@ -257,8 +257,8 @@ void sub_000000014065B480(UNIT* pArg1, int nArg2, int nArg3)
             }
             else
             {
-                nLocal35 = pArg1->nD4;
-                nLocal36 = pArg1->nD6;
+                nLocal35 = pArg1->uMisc.tClient.wDestX;
+                nLocal36 = pArg1->uMisc.tClient.wDestY;
                 sub_00000001409D1500(&nLocal35, &nLocal36);
             }
             sub_000000014053B0F0(pArg1, nArg2, nLocal35, nLocal36, 1, 0);
@@ -271,8 +271,8 @@ void sub_000000014065BD90(UNIT* pArg1)
 {
     UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitGfx.cpp", 64), 0));
-    int nLocal2 = pLocal1->nD4;
-    int nLocal3 = pLocal1->nD6;
+    int nLocal2 = pLocal1->uMisc.tClient.wDestX;
+    int nLocal3 = pLocal1->uMisc.tClient.wDestY;
     sub_00000001409D1500(&nLocal2, &nLocal3);
     int nLocal4 = nLocal3 - sub_00000001403F3070() + 8;
     int nLocal5 = nLocal2 - sub_00000001403F3050() + 16;

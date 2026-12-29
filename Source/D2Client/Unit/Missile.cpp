@@ -205,19 +205,19 @@ struct Object_14062B340
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
-    void* p10;                              // 0x10
+    void* ptStats;                          // 0x10
 };
 struct Object_14062B3E0
 {
     UNIT* p00;                              // 0x00
     void* p08;                              // 0x08
-    Object_14062B220* p10;                  // 0x10
+    Object_14062B220* ptStats;              // 0x10
 };
 struct Object_14062B4A0
 {
     UNIT* p00;                              // 0x00
     void* p08;                              // 0x08
-    Object_14062B220* p10;                  // 0x10
+    Object_14062B220* ptStats;              // 0x10
 };
 struct Object_14062C290
 {
@@ -900,13 +900,13 @@ void* sub_000000014061AB90(D2MissileParamStrc* pArg1, unsigned int nArg2)
     }
     else
     {
-        pArg1->p10 || (_wassert(L"ptCreate->hSpawnLocation", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x219F), 0);
-        if (!pArg1->p10)
+        pArg1->hSpawnLocation || (_wassert(L"ptCreate->hSpawnLocation", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x219F), 0);
+        if (!pArg1->hSpawnLocation)
         {
             return 0;
         }
-        nLocal3 = UnitGetGameX((UNIT*)pArg1->p10);
-        nLocal4 = UnitGetGameY((UNIT*)pArg1->p10);
+        nLocal3 = UnitGetGameX((UNIT*)pArg1->hSpawnLocation);
+        nLocal4 = UnitGetGameY((UNIT*)pArg1->hSpawnLocation);
     }
     if (pArg1->p08)
     {
@@ -1777,7 +1777,7 @@ void MISSILE_SpawnFollowUp(void* pArg1, int nArg2, int nArg3, int nArg4)
             tLocal1.n00 |= 8;
         }
         tLocal1.p08 = sub_000000014039A770((UNIT*)pArg1);
-        tLocal1.p10 = pArg1;
+        tLocal1.hSpawnLocation = pArg1;
         tLocal1.n20 = nArg2;
         tLocal1.n24 = UnitGetGameX((UNIT*)pArg1);
         tLocal1.n28 = UnitGetGameY((UNIT*)pArg1);
@@ -3047,7 +3047,7 @@ static void* sub_0000000140622080(void* pArg1, void* pArg2, int nArg3, int nArg4
     tLocal2.n00 = 2;
     tLocal2.n20 = nArg3;
     tLocal2.p08 = pArg1;
-    tLocal2.p10 = pArg2;
+    tLocal2.hSpawnLocation = pArg2;
     tLocal2.n3C = MISSILE_GetSkill((UNIT*)pArg2);
     tLocal2.n40 = MISSILE_GetLevel((UNIT*)pArg2);
     tLocal2.n68 = GetUnitCastId((UNIT*)pArg2);
@@ -3105,7 +3105,7 @@ void MISSILE_CltDoSubMissileTimers(void* pArg1, float fArg2)
             tLocal7.n00 = 258;
             tLocal7.n20 = (short)((unsigned short*)pLocal2->CltSubMissile)[1];
             tLocal7.p08 = pLocal3;
-            tLocal7.p10 = pArg1;
+            tLocal7.hSpawnLocation = pArg1;
             tLocal7.n3C = MISSILE_GetSkill((UNIT*)pArg1);
             tLocal7.n40 = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 5) + 1;
             tLocal7.n68 = GetUnitCastId((UNIT*)pArg1);
@@ -3901,7 +3901,7 @@ void MISSILE_CltDoTimedBurst(void* pArg1, float fArg2)
             tLocal10.n00 = 0x2000;
             tLocal10.n20 = (short)((unsigned short*)pLocal2->CltSubMissile)[1];
             tLocal10.p08 = pLocal9;
-            tLocal10.p10 = pArg1;
+            tLocal10.hSpawnLocation = pArg1;
             tLocal10.n3C = MISSILE_GetSkill((UNIT*)pArg1);
             tLocal10.n40 = MISSILE_GetLevel((UNIT*)pArg1);
             tLocal10.n68 = GetUnitCastId((UNIT*)pArg1);
@@ -5021,7 +5021,7 @@ int MISSILE_CltHitScatter(void* pArg1, void* pArg2)
     tLocal4.n00 = 258;
     tLocal4.n20 = (short)((unsigned short*)pLocal2->CltHitSubMissile)[0];
     tLocal4.p08 = pLocal3;
-    tLocal4.p10 = pArg1;
+    tLocal4.hSpawnLocation = pArg1;
     tLocal4.n3C = MISSILE_GetSkill((UNIT*)pArg1);
     tLocal4.n68 = GetUnitCastId((UNIT*)pArg1);
     int nLocal5 = pLocal2->cHitPar[0] < 3 ? 3 : pLocal2->cHitPar[0];
@@ -5493,10 +5493,10 @@ static int sub_000000014062B220(UNIT* pArg1, void* pArg2, UNIT* pArg3, Object_14
 int sub_000000014062B340(unsigned char nArg1, UNIT* pArg2, Object_14062B340* pArg3)
 {
     Object_14062B340* pLocal1 = pArg3;
-    (void)(pLocal1 && pLocal1->p10 || (_wassert((const wchar_t*)L"ptData && ptData->ptStats", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1423), 0));
+    (void)(pLocal1 && pLocal1->ptStats || (_wassert((const wchar_t*)L"ptData && ptData->ptStats", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1423), 0));
     if (UnitGetType(pArg2) != 1)
         return 0;
-    if (!sub_000000014062B220((UNIT*)(pLocal1->p00), pLocal1->p08, pArg2, (Object_14062B220*)(pLocal1->p10)))
+    if (!sub_000000014062B220((UNIT*)(pLocal1->p00), pLocal1->p08, pArg2, (Object_14062B220*)(pLocal1->ptStats)))
         return 0;
     return 1;
 }
@@ -5505,13 +5505,13 @@ int sub_000000014062B340(unsigned char nArg1, UNIT* pArg2, Object_14062B340* pAr
 int sub_000000014062B3E0(unsigned char nArg1, UNIT* pArg2, Object_14062B3E0* pArg3)
 {
     Object_14062B3E0* pLocal1 = pArg3;
-    (void)(pLocal1 && pLocal1->p10 || (_wassert((wchar_t const*)L"ptData && ptData->ptStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1436), 0));
+    (void)(pLocal1 && pLocal1->ptStats || (_wassert((wchar_t const*)L"ptData && ptData->ptStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x1436), 0));
     int nLocal2 = UnitGetType(pArg2);
     if (nLocal2 == 1 && StatsGetAlignment(pArg2) == 2)
         return 1;
     if (nLocal2 != 0)
         return 0;
-    if (!sub_000000014062B220(pLocal1->p00, pLocal1->p08, pArg2, pLocal1->p10))
+    if (!sub_000000014062B220(pLocal1->p00, pLocal1->p08, pArg2, pLocal1->ptStats))
         return 0;
     return 1;
 }
@@ -5520,14 +5520,14 @@ int sub_000000014062B3E0(unsigned char nArg1, UNIT* pArg2, Object_14062B3E0* pAr
 int sub_000000014062B4A0(unsigned char nArg1, UNIT* pArg2, Object_14062B4A0* pArg3)
 {
     Object_14062B4A0* pLocal1 = pArg3;
-    (void)(pLocal1 && pLocal1->p10 || (_wassert((wchar_t const*)L"ptData && ptData->ptStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x144E), 0));
+    (void)(pLocal1 && pLocal1->ptStats || (_wassert((wchar_t const*)L"ptData && ptData->ptStats", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Missile.cpp", 0x144E), 0));
     switch (UnitGetType(pArg2))
     {
     default:
         return 0;
     case 0:
     case 1:
-        if (!sub_000000014062B220(pLocal1->p00, pLocal1->p08, pArg2, pLocal1->p10))
+        if (!sub_000000014062B220(pLocal1->p00, pLocal1->p08, pArg2, pLocal1->ptStats))
             return 0;
         return 1;
     }
@@ -5925,7 +5925,7 @@ void MISSILE_CltDoFallingSpawn(void* pArg1, float fArg2)
             memset(&tLocal10, 0, 152);
             tLocal10.n00 = 32;
             tLocal10.p08 = pLocal4;
-            tLocal10.p10 = pArg1;
+            tLocal10.hSpawnLocation = pArg1;
             tLocal10.nDX = nLocal11;
             tLocal10.nDY = nLocal12;
             tLocal10.n3C = MISSILE_GetSkill((UNIT*)pArg1);
@@ -6675,7 +6675,7 @@ void MISSILE_CltDoBaalStormMissile(void* pArg1, float fArg2)
         memset(&tLocal7, 0, 152);
         tLocal7.n00 = 2;
         tLocal7.p08 = pLocal1;
-        tLocal7.p10 = pArg1;
+        tLocal7.hSpawnLocation = pArg1;
         tLocal7.nDX = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 40) - 20;
         tLocal7.nDY = sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 40) - 20;
         tLocal7.n20 = nLocal6;
@@ -7076,7 +7076,7 @@ int sub_0000000140630AA0(void* pArg1, void* pArg2)
     memset(&tLocal10, 0, 152);
     tLocal10.n00 = 32;
     tLocal10.p08 = pLocal3;
-    tLocal10.p10 = pArg1;
+    tLocal10.hSpawnLocation = pArg1;
     tLocal10.n3C = 284;
     tLocal10.n40 = MISSILE_GetLevel((UNIT*)pArg1);
     tLocal10.n68 = GetUnitCastId((UNIT*)pArg1);

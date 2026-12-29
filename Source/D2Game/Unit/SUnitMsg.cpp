@@ -455,14 +455,14 @@ void UnitSendRemoveToClient(void* pArg1, void* pArg2)
 void sub_0000000140DEDC30(UNIT* pArg1, SCLIENT* pArg2)
 {
     UNIT* pLocal1 = pArg1;
-    UNIT* pLocal2 = pLocal1->pB8;
+    UNIT* pLocal2 = pLocal1->uMisc.tServer.pB8;
     if (pLocal2 && ClientGetControlUnit(pArg2, 0) != pLocal2)
         return;
     Object_140DEDC30 tLocal3;
     tLocal3.n00 = 44;
     tLocal3.n02 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitMsg.cpp", 797);
     tLocal3.n01 = UnitGetType(pArg1);
-    tLocal3.n06 = (*(short*)&pLocal1->nUpdateType);
+    tLocal3.n06 = (*(short*)&pLocal1->uMisc.tServer.nUpdateType);
     sub_0000000140C79AC0(pArg2, &tLocal3);
 }
 

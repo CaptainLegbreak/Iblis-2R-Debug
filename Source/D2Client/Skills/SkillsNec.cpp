@@ -231,7 +231,7 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
     memset(&tLocal5, 0, 152);
     tLocal5.n00 = 0x2021;
     tLocal5.p08 = pArg1;
-    tLocal5.p10 = pArg1;
+    tLocal5.hSpawnLocation = pArg1;
     tLocal5.nDX = nArg4 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3)) - 1;
     tLocal5.nDY = nArg5 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pArg1), 3)) - 1;
     tLocal5.n24 = nArg4;

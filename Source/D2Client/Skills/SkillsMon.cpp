@@ -266,7 +266,7 @@ int sub_000000014071B7F0(UNIT* pArg1, int nArg2, int nArg3)
     nLocal4 += nLocal8;
     nLocal5 += nLocal7;
     int nLocal9 = pArg1->n60 >> 8;
-    int nLocal10 = pArg1->nSeqCurrentFramePrecise >> 8;
+    int nLocal10 = pArg1->nAnimFrame >> 8;
     for (int nLocal11 = nLocal9 + 1; nLocal11 <= nLocal10; ++nLocal11)
     {
         int nLocal12 = nLocal11 - 4;

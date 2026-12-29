@@ -2911,21 +2911,21 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
             ++nLocal16;
         }
     }
-    pLocal1->n11E8 = 0;
+    pLocal1->nMaxSkillsForAnyClass = 0;
     void* pLocal25 = &pLocal1->numSkillsByClass;
     Object_140928A60_12* pLocal26 = (Object_140928A60_12*)sub_00000001403963A0(pLocal25);
     void* pLocal27 = sub_00000001403977E0((Object_1403977E0*)pLocal25);
     for (; pLocal26 != pLocal27; pLocal26 = (Object_140928A60_12*)(&pLocal26->n04))
     {
         int nLocal28 = pLocal26->n00;
-        if (nLocal28 > pLocal1->n11E8)
+        if (nLocal28 > pLocal1->nMaxSkillsForAnyClass)
         {
-            pLocal1->n11E8 = nLocal28;
+            pLocal1->nMaxSkillsForAnyClass = nLocal28;
         }
     }
-    pLocal1->n11E8 < 255 || (_wassert(L"dataTable->nMaxSkillsForAnyClass < 0xff", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4F9), 0);
+    pLocal1->nMaxSkillsForAnyClass < 255 || (_wassert(L"dataTable->nMaxSkillsForAnyClass < 0xff", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4F9), 0);
     void* pLocal29 = &pLocal1->tbl11F0;
-    sub_000000014095B9F0((Object_14093B600*)pLocal29, (long long)(nLocal17 * pLocal1->n11E8));
+    sub_000000014095B9F0((Object_14093B600*)pLocal29, (long long)(nLocal17 * pLocal1->nMaxSkillsForAnyClass));
     void* pLocal30 = ((void*)(pLocal1)->numSkillsByClass.size());
     void* pLocal31 = ((void*)(pLocal1)->numSkillsByClass.begin());
     sub_000000014046CB00(pLocal31, (unsigned long long)pLocal30);
@@ -2940,7 +2940,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
         {
             void* pLocal36 = &pLocal1->tbl11F0;
             void* pLocal37 = &pLocal1->numSkillsByClass;
-            ((Object_140B23BA0_5*)((Object_140949BF0*)pLocal36)->sub_0000000140949BF0((long long)(pLocal35->n2C * pLocal1->n11E8 + ((Object_140A8D6D0_3*)((Class_140597370*)pLocal37)->operator[]((void*)(long long)pLocal35->n2C))->n00)))->n00 = *(unsigned short*)((char*)&nLocal33 + 0);
+            ((Object_140B23BA0_5*)((Object_140949BF0*)pLocal36)->sub_0000000140949BF0((long long)(pLocal35->n2C * pLocal1->nMaxSkillsForAnyClass + ((Object_140A8D6D0_3*)((Class_140597370*)pLocal37)->operator[]((void*)(long long)pLocal35->n2C))->n00)))->n00 = *(unsigned short*)((char*)&nLocal33 + 0);
             void* pLocal38 = &pLocal1->numSkillsByClass;
             Object_140A8D6D0_3* pLocal39 = (Object_140A8D6D0_3*)((Class_140597370*)pLocal38)->operator[]((void*)(long long)pLocal35->n2C);
             ++pLocal39->n00;
@@ -2982,7 +2982,7 @@ static void sub_000000014092FA60(unsigned char nArg1)
     sub_000000014095CCF0((unsigned char*)&pLocal1->numSkillsByClass);
     sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->tbl11F0));
     sub_000000014095CBB0((unsigned char*)&pLocal1->tbl11F0);
-    pLocal1->n11E8 = 0;
+    pLocal1->nMaxSkillsForAnyClass = 0;
     sub_0000000140956B70((Object_140956B70*)((unsigned char*)&pLocal1->passiveSkills));
     sub_000000014095CBB0((unsigned char*)&pLocal1->passiveSkills);
     sub_00000001404863D0((unsigned char*)&pLocal1->tbl0138);

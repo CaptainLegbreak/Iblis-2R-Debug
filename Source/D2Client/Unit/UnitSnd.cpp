@@ -34,9 +34,7 @@ struct Object_1404B15D0;
 struct Object_1404B17B0_1;
 struct Object_1404B17B0_2;
 struct Object_1404B2860;
-struct Object_1404B36B0;
 struct Object_1404B3700;
-struct Object_1404B3760;
 struct Object_1404B37B0;
 struct Object_1404B3810;
 struct Object_1404B3860;
@@ -176,20 +174,10 @@ struct Object_1404B2860
     char _unk0x00[0x14];
     int n14;                                // 0x14
 };
-struct Object_1404B36B0
-{
-    char _unk0x00[0xB8];
-    unsigned char nB8;                  // 0xB8
-};
 struct Object_1404B3700
 {
     char _unk0x00[0xB8];
     unsigned char nB8;                  // 0xB8
-};
-struct Object_1404B3760
-{
-    char _unk0x00[0xBC];
-    int nBC;                                // 0xBC
 };
 struct Object_1404B37B0
 {
@@ -359,16 +347,16 @@ static int UNITSND_GetUnitSndType(UNIT* pArg1);
 static int UNITSND_GetUnitSndMode(UNIT* pArg1);
 static void* sub_00000001404B3010(unsigned int nArg1);
 static void* UNITSND_GetMonSoundsRecord(void* pArg1);
-static SCLIENT* UNITSND_GetUnitHintList(Object_14039A590* pArg1);
+static SCLIENT* UNITSND_GetUnitHintList(UNIT* pArg1);
 static int sub_00000001404B36B0(void* pArg1);
 static void sub_00000001404B3700(void* pArg1, int nArg2);
-static int sub_00000001404B3760(Object_1404B3760* pArg1);
+static int sub_00000001404B3760(UNIT* pArg1);
 static void sub_00000001404B37B0(void* pArg1, int nArg2);
 static int sub_00000001404B3810(void* pArg1);
 static void sub_00000001404B3860(void* pArg1, int nArg2);
-static int UNITSND_ReadAsyncSoundTick(Object_14039A590* pArg1);
+static int UNITSND_ReadAsyncSoundTick(UNIT* pArg1);
 static void UNITSND_WriteAsyncSoundTick(void* pArg1, int nArg2);
-static int sub_00000001404B3970(Object_14039A590* pArg1);
+static int sub_00000001404B3970(UNIT* pArg1);
 static void sub_00000001404B39C0(void* pArg1, int nArg2);
 static void* UNITSND_FindFloorTileAt(void* pArg1, int nArg2, int nArg3);
 static int UNITSND_GetTileMaterial(void* pArg1, Object_140413BF0* pArg2);
@@ -390,7 +378,7 @@ static unsigned char sub_00000001404B5DA0(int* pArg1, int* pArg2, void* pArg3);
 // 0x00000001404AFDE0
 void sub_00000001404AFDE0(UNIT* pPlayer, void* pArg)
 {
-    D2SOUNDUTIL_ListAddHead(UNITSND_GetUnitHintList((Object_14039A590*)pPlayer), pArg);
+    D2SOUNDUTIL_ListAddHead(UNITSND_GetUnitHintList((UNIT*)pPlayer), pArg);
 }
 
 // 0x00000001404AFE40
@@ -399,7 +387,7 @@ Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
     if (!sub_00000001406C3410())
         return nullptr;
     int nLocal1 = sub_0000000140421580(nArg2);
-    SCLIENT* pLocal2 = UNITSND_GetUnitHintList((Object_14039A590*)(pArg1));
+    SCLIENT* pLocal2 = UNITSND_GetUnitHintList((UNIT*)(pArg1));
     for (Object_1404AFE40* pLocal3 = (*(Object_1404AFE40**)&pLocal2->nId); pLocal3; pLocal3 = pLocal3->p08)
     {
         void* pLocal4 = pLocal3->p00;
@@ -412,7 +400,7 @@ Item_14011C0A0* sub_00000001404AFE40(UNIT* pArg1, int nArg2)
 // 0x00000001404AFEE0
 void* sub_00000001404AFEE0(UNIT* pArg1)
 {
-    SCLIENT* pLocal1 = UNITSND_GetUnitHintList((Object_14039A590*)pArg1);
+    SCLIENT* pLocal1 = UNITSND_GetUnitHintList((UNIT*)pArg1);
     void** pLocal2 = (*(void***)&pLocal1->nId);
     return pLocal2 ? *pLocal2 : nullptr;
 }
@@ -421,7 +409,7 @@ void* sub_00000001404AFEE0(UNIT* pArg1)
 void sub_00000001404AFF40(void* pArg1, int nArg2)
 {
     void* pLocal1 = 0;
-    Object_1404AFF40_1* pLocal2 = (Object_1404AFF40_1*)((Object_1404AFF40*)UNITSND_GetUnitHintList((Object_14039A590*)((UNIT*)pArg1)))->p00;
+    Object_1404AFF40_1* pLocal2 = (Object_1404AFF40_1*)((Object_1404AFF40*)UNITSND_GetUnitHintList((UNIT*)((UNIT*)pArg1)))->p00;
     for (; pLocal2; pLocal2 = (Object_1404AFF40_1*)pLocal1)
     {
         pLocal1 = pLocal2->p08;
@@ -434,7 +422,7 @@ void sub_00000001404AFF40(void* pArg1, int nArg2)
 void sub_00000001404AFFC0(UNIT* pArg1)
 {
     Object_1404AFFC0* pLocal1 = nullptr;
-    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
+    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((UNIT*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
     {
         pLocal1 = pLocal2->p08;
         void* pLocal3 = pLocal2->p00;
@@ -453,7 +441,7 @@ void sub_00000001404B0050(UNIT* pArg1)
         if (!pLocal1)
             return;
         Object_1404AFFC0* pLocal2 = nullptr;
-        for (Object_1404AFFC0* pLocal3 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
+        for (Object_1404AFFC0* pLocal3 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((UNIT*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
         {
             pLocal2 = pLocal3->p08;
             void* pLocal4 = pLocal3->p00;
@@ -692,12 +680,12 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
     int nLocal1 = UNITSND_GetUnitSndMode(pArg1);
     if (UNITSND_GetUnitSndType(pArg1) == 2)
     {
-        if (UNITSND_GetUnitSndClassId(pArg1) == 26 && nLocal1 == 0 && !UNITSND_ReadAsyncSoundTick((Object_14039A590*)pArg1) && sub_00000001409A26A0(pArg1, UnitGetControl(UnitGetControlIndex())) < 20)
+        if (UNITSND_GetUnitSndClassId(pArg1) == 26 && nLocal1 == 0 && !UNITSND_ReadAsyncSoundTick((UNIT*)pArg1) && sub_00000001409A26A0(pArg1, UnitGetControl(UnitGetControlIndex())) < 20)
         {
             SOUNDINST_PlaySound(0xE57, pArg1, 0, 0, 0);
             UNITSND_WriteAsyncSoundTick(pArg1, GameGetFrameCount());
         }
-        int nLocal2 = sub_00000001404B3760((Object_1404B3760*)pArg1);
+        int nLocal2 = sub_00000001404B3760((UNIT*)pArg1);
         if (sub_00000001404B36B0(pArg1) && nLocal1 == nLocal2)
             return;
         if (sub_00000001409F8BB0(pArg1) && nLocal1 == 2 && nLocal2 == 5)
@@ -715,7 +703,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
             nLocal4 = 1;
         if (sub_00000001404B36B0(pArg1) || nLocal4 != 0)
         {
-            nLocal3 = UNITSND_GetObjectStopSound(pArg1, nLocal1, sub_00000001404B3760((Object_1404B3760*)pArg1));
+            nLocal3 = UNITSND_GetObjectStopSound(pArg1, nLocal1, sub_00000001404B3760((UNIT*)pArg1));
             if (nLocal3 != 0)
                 SOUNDINST_PlaySound(nLocal3, pArg1, 0, 0, 0);
         }
@@ -751,7 +739,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
             return;
         if (nLocal11 - sub_00000001404B3810(pArg1) < nLocal12)
             return;
-        if (nLocal11 - UNITSND_ReadAsyncSoundTick((Object_14039A590*)pArg1) < nLocal12)
+        if (nLocal11 - UNITSND_ReadAsyncSoundTick((UNIT*)pArg1) < nLocal12)
             return;
         ROOM* pLocal13 = UnitGetRoom(pArg1);
         if (pLocal13 && DungeonTestRoomTown((Room*)pLocal13))
@@ -771,7 +759,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
 // 0x00000001404B0E40
 void sub_00000001404B0E40(void* pArg1)
 {
-    Object_14039A590* pLocal1 = (Object_14039A590*)pArg1;
+    UNIT* pLocal1 = (UNIT*)pArg1;
     int nLocal2 = UNITSND_GetUnitSndType((UNIT*)pArg1);
     int nLocal3 = UNITSND_GetUnitSndMode((UNIT*)pArg1);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
@@ -796,8 +784,8 @@ void sub_00000001404B0E40(void* pArg1)
             return;
         }
     }
-    int nLocal7 = pLocal1->n5C;
-    unsigned int nLocal8 = pLocal1->n64;
+    int nLocal7 = pLocal1->nAnimFrame;
+    unsigned int nLocal8 = (*(unsigned int*)&pLocal1->nAnimLength);
     int nLocal9 = UnitGetAnimSpeed((UNIT*)pArg1);
     if (!nLocal9)
     {
@@ -828,7 +816,7 @@ void sub_00000001404B0E40(void* pArg1)
     }
     int nLocal15 = GameGetFrameCount();
     int nLocal17 = nLocal8 / (unsigned int)(nLocal9 * nLocal10);
-    unsigned int nLocal18 = nLocal15 - sub_00000001404B3970((Object_14039A590*)pArg1);
+    unsigned int nLocal18 = nLocal15 - sub_00000001404B3970((UNIT*)pArg1);
     if (nLocal10 > 1 && nLocal18 < (unsigned int)(nLocal17 << 1) / 3)
     {
         return;
@@ -1461,7 +1449,7 @@ void UNITSND_PlayInitSound(UNIT* pArg1)
     if (!pLocal2)
         return;
     int nLocal3 = pLocal2->n70;
-    if (nLocal3 != 0 && !UnitIsDead(pArg1) && !UNITSND_ReadAsyncSoundTick((Object_14039A590*)pArg1))
+    if (nLocal3 != 0 && !UnitIsDead(pArg1) && !UNITSND_ReadAsyncSoundTick((UNIT*)pArg1))
     {
         SOUNDINST_PlaySound(nLocal3, pArg1, 0, 0, 0);
         g_0000000149D5E220 = nLocal1;
@@ -1769,19 +1757,19 @@ int UNITSND_GetModeSound(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B3660
-static SCLIENT* UNITSND_GetUnitHintList(Object_14039A590* pArg1)
+static SCLIENT* UNITSND_GetUnitHintList(UNIT* pArg1)
 {
-    Object_14039A590* pLocal1 = pArg1;
+    UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptUnit", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xD2C), 0));
-    return (SCLIENT*)(&pLocal1->nC0);
+    return (SCLIENT*)(&pLocal1->uMisc.tClient.tHintList);
 }
 
 // 0x00000001404B36B0
 static int sub_00000001404B36B0(void* pArg1)
 {
-    Object_1404B36B0* pLocal1 = (Object_1404B36B0*)pArg1;
+    UNIT* pLocal1 = (UNIT*)pArg1;
     pLocal1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xD87), 0);
-    return pLocal1->nB8;
+    return pLocal1->uMisc.tClient.nB8;
 }
 
 // 0x00000001404B3700
@@ -1793,11 +1781,11 @@ static void sub_00000001404B3700(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B3760
-static int sub_00000001404B3760(Object_1404B3760* pArg1)
+static int sub_00000001404B3760(UNIT* pArg1)
 {
-    Object_1404B3760* pLocal1 = pArg1;
+    UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xD9D), 0));
-    return pLocal1->nBC;
+    return pLocal1->uMisc.tClient.nBC;
 }
 
 // 0x00000001404B37B0
@@ -1825,11 +1813,11 @@ static void sub_00000001404B3860(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B38C0
-static int UNITSND_ReadAsyncSoundTick(Object_14039A590* pArg1)
+static int UNITSND_ReadAsyncSoundTick(UNIT* pArg1)
 {
-    Object_14039A590* pLocal1 = pArg1;
+    UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xDC9), 0));
-    return pLocal1->nCC;
+    return pLocal1->uMisc.tClient.nCC;
 }
 
 // 0x00000001404B3910
@@ -1841,11 +1829,11 @@ static void UNITSND_WriteAsyncSoundTick(void* pArg1, int nArg2)
 }
 
 // 0x00000001404B3970
-static int sub_00000001404B3970(Object_14039A590* pArg1)
+static int sub_00000001404B3970(UNIT* pArg1)
 {
-    Object_14039A590* pLocal1 = pArg1;
+    UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitSnd.cpp", 0xDDF), 0));
-    return pLocal1->nD0;
+    return pLocal1->uMisc.tClient.nD0;
 }
 
 // 0x00000001404B39C0
@@ -1921,7 +1909,7 @@ static int UNITSND_GetTauntSound(void* pArg1)
 static void UNITSND_ReleaseNeutralSfx(UNIT* pArg1, int nArg2)
 {
     Object_1404AFFC0* pLocal1 = nullptr;
-    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
+    for (Object_1404AFFC0* pLocal2 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((UNIT*)pArg1)->nId); pLocal2; pLocal2 = pLocal1)
     {
         pLocal1 = pLocal2->p08;
         void* pLocal3 = pLocal2->p00;
@@ -1944,7 +1932,7 @@ static void UNITSND_ReleaseMonsterSfx(UNIT* pArg1)
     if (!pLocal1)
         return;
     Object_1404AFFC0* pLocal2 = nullptr;
-    for (Object_1404AFFC0* pLocal3 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((Object_14039A590*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
+    for (Object_1404AFFC0* pLocal3 = (*(Object_1404AFFC0**)&UNITSND_GetUnitHintList((UNIT*)pArg1)->nId); pLocal3; pLocal3 = pLocal2)
     {
         pLocal2 = pLocal3->p08;
         void* pLocal4 = pLocal3->p00;

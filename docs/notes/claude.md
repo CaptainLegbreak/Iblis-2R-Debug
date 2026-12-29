@@ -429,3 +429,16 @@
 - `D2StaticPathStrc` (CmnAccess.h), the path of what never walks, took in seven views; its names are ours.
 - `D2UnitStrc` and 34 more views of a unit are `UNIT`. Left: nine views that read 0xB9, 0xD0, 0x34 or 0x80 in a way `UNIT` has no member for, `DynamicPath` in two skill files, and Object_140A3EBC0.
 - 541 casts of a variable to its own type went. `UNITS_SetDynamicPath` and `UNITS_GetInventory` carry `iblis: differs`: their single sources have their own placeholder of a unit.
+
+**2026-12-29: the whole unit, and the names of the wide-character asserts** (owner's yes in chat, 12:23 Pacific)
+
+- `UNIT` is 0x1C0 bytes. sub_0000000140A05530 copies one member by member, so nothing is missing from the record and its size is known. CreateUnit makes one with `*unit = UNIT{}`, from the record itself; the four hand-made pieces that stood there are gone.
+- 0xA8 to 0xE0 is a union, `uMisc`, with one half for the client and one for the server: an assert reads `unit->uMisc.tClient.uniqueId`. That is why views of a unit disagreed about 0xB8 and 0xD8. `tServer` is named after the monster's
+  `tUser.tServer`. The client's half: sounds, lights, the place it walks to (wDestX, wDestY, bHasDest). The server's: pQuestEventList, pTimerArg, pGame, nUpdateType. Those names are ours or older ones.
+- Blizzard's too: `nAnimFrame` (0x5C, was nSeqCurrentFramePrecise), `nAnimLength` (0x64, was dwFrameCountPrecise), `uGfx.hGFX` (0x78, was pRoomTileData), `tSimulationStateCopy.bInitialized` (0x18C): the client puts ten members aside
+  there and brings them back.
+- The leftover views of a unit joined `UNIT`; two of a path joined `D2DynamicPathStrc`. `Object_140C72F50` was never a unit (it is over 0x4888 bytes). pPath is copied as a union, so Blizzard's has a name for each kind of path; ours stays one pointer.
+- tools of mine had passed over `_wassert(L"...")` in most of its forms. Read now, they name 37 members more: `ROOM::hClients` and `nPlayerUnits`, `D2DataTablesStrc::nMaxSkillsForAnyClass`, `hSpawnLocation`, the light's `fStaticValid` and `pnStaticMap`,
+  the cel context's `dwUnitToken`, `dwComponentToken`, `dwItemToken`, `dwWClassToken`, `pszFileName`, and so on. In a cel context those five are inside a record `tUnitInfo`; where it begins isn't known.
+- `ROOM` keeps `n44` and `n68` as second names of nPlayerUnits and hClients: five sources in queue/ read them through D2R/Drlg.h.
+- Left as they are: `ClientFn` and `Code` in Objects.txt's and Shrines.txt's rows are the columns' names (the asserts: bClientProcessFunction, bCode).

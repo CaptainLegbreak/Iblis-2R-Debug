@@ -487,7 +487,7 @@ struct D2DataTablesStrc
     blz::vector<D2SkillsTxtRow> skillDataTbl;       // 0x11B0
     void* pSkillLink;                               // 0x11C8
     blz::vector<D2Table1030Row> numSkillsByClass;            // 0x11D0
-    int n11E8;                                      // 0x11E8
+    int nMaxSkillsForAnyClass;              // 0x11E8
     blz::vector<D2Table11F0Row> tbl11F0;            // 0x11F0
     blz::vector<D2Table11F0Row> passiveSkills;      // 0x1208
     void* p1220;                                    // 0x1220

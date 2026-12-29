@@ -470,7 +470,7 @@ struct Object_140604BC0
 struct Object_140604D60
 {
     char _unk0x00[0x34];
-    void* p34;                              // 0x34
+    void* hChannel;                         // 0x34
 };
 #pragma pack(pop)
 #pragma pack(push, 1)
@@ -757,7 +757,7 @@ struct Object_140606310_SoundInstHandling
     int n24;                                // 0x24
     float f28;                              // 0x28
     Object_140603D90_4* p2C;                // 0x2C
-    Object_1406C4930_1* p34;                // 0x34
+    Object_1406C4930_1* hChannel;           // 0x34
     int n3C;                                // 0x3C
     unsigned int n40;                       // 0x40
     char _unk0x44[0x6];
@@ -959,7 +959,7 @@ struct Object_1406C4930_1
     unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
     int n10;                                // 0x10
-    void* p14;                              // 0x14
+    void* ptInst;                           // 0x14
     Object_140604E10_7 t1C;                 // 0x1C
     int n28;                                // 0x28
     int n2C;                                // 0x2C
@@ -1860,7 +1860,7 @@ void SoundInstHandling(unsigned int nArg1)
             nLocal19 = 0;
         if (pLocal17->n3C == 2)
         {
-            (void)(!pLocal17->p34 || (_wassert((wchar_t const*)L"!ptInst->hChannel", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp", 0x4FD), 0));
+            (void)(!pLocal17->hChannel || (_wassert((wchar_t const*)L"!ptInst->hChannel", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp", 0x4FD), 0));
             if (!(pLocal18->aAF[1] & gdwBitMasks[4]) || pLocal18->n9A || pLocal17->n4A != 0)
                 sub_000000014060EBC0(&tLocal2, &pLocal17);
             else
@@ -1946,14 +1946,14 @@ void SoundInstHandling(unsigned int nArg1)
                     continue;
                 pLocal18 = (Object_140421580*)sub_0000000140421DC0(pLocal17->n04, nullptr, 0);
             }
-            if (!pLocal17->p34 && !(pLocal18->aAF[1] & gdwBitMasks[4]))
+            if (!pLocal17->hChannel && !(pLocal18->aAF[1] & gdwBitMasks[4]))
                 sub_000000014060EBC0(&tLocal2, &pLocal17);
             else if (pLocal17->n56 == 0 && pLocal17->n24 == 0 && !(*(unsigned char*)&g_0000000149E87506))
                 sub_000000014060EBC0(&tLocal2, &pLocal17);
         }
         if (pLocal17->n3C == 1)
         {
-            (void)(pLocal17->p34 || (_wassert((wchar_t const*)L"ptInst->hChannel", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp", 0x572), 0));
+            (void)(pLocal17->hChannel || (_wassert((wchar_t const*)L"ptInst->hChannel", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp", 0x572), 0));
             if (pLocal18->n9A && nArg1 - pLocal17->n40 > pLocal18->n9A)
             {
                 sub_00000001406059E0((Object_1406059E0*)pLocal17);
@@ -1964,7 +1964,7 @@ void SoundInstHandling(unsigned int nArg1)
                 sub_00000001406059E0((Object_1406059E0*)pLocal17);
                 continue;
             }
-            SoundChannelSetLocation(pLocal17->p34, 0);
+            SoundChannelSetLocation(pLocal17->hChannel, 0);
         }
     }
     Object_14060F540* pLocal40 = &tLocal2;
@@ -2060,8 +2060,8 @@ int sub_0000000140604D60(void* pArg1)
     Object_140604D60* pLocal1 = (Object_140604D60*)sub_0000000140605860(pArg1);
     if (!pLocal1)
         return 0;
-    (void)(pLocal1->p34 || (_wassert((const wchar_t*)L"ptInst->hChannel", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp", 0x5D4), 0));
-    return sub_00000001406C4D90((Object_1406C4D90*)(pLocal1->p34));
+    (void)(pLocal1->hChannel || (_wassert((const wchar_t*)L"ptInst->hChannel", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp", 0x5D4), 0));
+    return sub_00000001406C4D90((Object_1406C4D90*)(pLocal1->hChannel));
 }
 
 // 0x0000000140604DD0
@@ -2155,7 +2155,7 @@ void sub_0000000140604E10()
         if (!D2SoundSampleStart(&pLocal6->n00))
         {
             sub_00000001415663A0(&pLocal6->n00);
-            pLocal6->p14 = nullptr;
+            pLocal6->ptInst = nullptr;
             continue;
         }
     }

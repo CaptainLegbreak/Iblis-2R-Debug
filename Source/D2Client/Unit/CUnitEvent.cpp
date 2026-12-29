@@ -165,28 +165,28 @@ void sub_000000014063C0B0(UNIT* hUnit)
 }
 
 // 0x000000014063C170
-void* sub_000000014063C170(Object_14039A590* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8)
+void* sub_000000014063C170(UNIT* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8)
 {
 #line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnitEvent.cpp"
     BC_ASSERT(hUnit);
     if (!hUnit)
         return nullptr;
-    Object_14039A590* pLocal1 = hUnit;
+    UNIT* pLocal1 = hUnit;
     Object_14063C170_1* pLocal2 = (Object_14063C170_1*)sub_000000014063CDB0(sub_0000000141A00380());
     pLocal2->n00 = nArg2;
     pLocal2->n0C = nArg3;
     pLocal2->n10 = nArg4;
     pLocal2->n14 = nArg5;
     pLocal2->p18 = pArg6;
-    pLocal2->p28 = pLocal1->pE0;
+    pLocal2->p28 = ((Object_14063C170_1 *)pLocal1->pE0);
     pLocal2->n04 = nArg7;
     pLocal2->n08 = nArg8;
-    if (pLocal1->pE0)
+    if (((Object_14063C170_1 *)pLocal1->pE0))
     {
-        Object_14063C170_1* pLocal3 = pLocal1->pE0;
+        Object_14063C170_1* pLocal3 = ((Object_14063C170_1 *)pLocal1->pE0);
         pLocal3->p20 = pLocal2;
     }
-    pLocal1->pE0 = pLocal2;
+    (*(Object_14063C170_1 **)&pLocal1->pE0) = pLocal2;
     return pLocal2;
 }
 

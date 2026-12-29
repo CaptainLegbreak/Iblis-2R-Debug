@@ -821,7 +821,7 @@ void sub_00000001405CF0B0()
             }
             else
             {
-                int nLocal6 = pLocal1->dwFrameCountPrecise;
+                int nLocal6 = pLocal1->nAnimLength;
                 int nLocal7 = sub_00000001409FDB20(pLocal1) << 8;
                 int nLocal8 = pLocal1->wAnimSpeed;
                 if (nLocal8 > 0)
@@ -860,7 +860,7 @@ void sub_00000001405CF0B0()
                 if (!nLocal14)
                 {
                     g_0000000149E808F8 = nLocal13;
-                    int nLocal15 = pLocal12->hAnimSequence ? pLocal12->dwSeqMode : pLocal12->dwFrameCountPrecise;
+                    int nLocal15 = pLocal12->hAnimSequence ? pLocal12->dwSeqMode : pLocal12->nAnimLength;
                     int nLocal16 = sub_00000001409FDB20(pLocal12) << 8;
                     int nLocal17 = pLocal12->hAnimSequence ? pLocal12->dwSeqSpeed : pLocal12->wAnimSpeed;
                     if (nLocal17 > 0)
@@ -1525,7 +1525,7 @@ static void sub_00000001405D18D0(unsigned char nArg1)
         UNIT* pLocal17 = (UNIT*)pLocal16;
         if (pLocal17)
         {
-            Object_1405D18D0_4* pLocal18 = (Object_1405D18D0_4*)pLocal17->pGame;
+            Object_1405D18D0_4* pLocal18 = (Object_1405D18D0_4*)pLocal17->uMisc.tClient.uniqueId;
             if (StatsGetState(pLocal17, 121))
             {
                 void* pLocal19 = STATLIST_GetStatListFromUnitAndState((UNIT*)((UNIT*)pLocal17), 121);
@@ -1686,7 +1686,7 @@ static void sub_00000001405D1FA0()
     UNIT* pLocal23 = (UNIT*)pLocal22;
     if (pLocal23)
     {
-        Object_1405D18D0_4* pLocal24 = (Object_1405D18D0_4*)pLocal23->pGame;
+        Object_1405D18D0_4* pLocal24 = (Object_1405D18D0_4*)pLocal23->uMisc.tClient.uniqueId;
         void* pLocal25 = &pLocal24->n1AA90;
         void* pLocal26 = pLocal25;
         Object_1405D1FA0* pLocal27 = (Object_1405D1FA0*)sub_00000001405DDAA0(pLocal26);

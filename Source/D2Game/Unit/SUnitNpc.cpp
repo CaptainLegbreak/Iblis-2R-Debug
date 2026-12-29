@@ -1779,9 +1779,9 @@ void sub_0000000140DF8F60(UNIT* unit, Object_140DF9660* proxy)
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)unit);
 #line 52 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     BC_ASSERT_TEXT(MonsterClassTestFlag(nLocal2, nLocal1, 9), "MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Unit\\\\SUnitNpc.cpp\", 52u), MONFLAG_INTERACT)");
-    void* pLocal3 = sub_0000000140A04A10(&unit->n90);
+    void* pLocal3 = sub_0000000140A04A10(&unit->tInventory);
     sub_00000001404AD310(pLocal3, 0);
-    sub_0000000140DFE250(sub_0000000140A04A20(&unit->n90), &((Object_140DF8F60_1*)(&proxy->n08))->n00);
+    sub_0000000140DFE250(sub_0000000140A04A20(&unit->tInventory), &((Object_140DF8F60_1*)(&proxy->n08))->n00);
 }
 
 // 0x0000000140DF90D0

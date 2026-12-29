@@ -234,7 +234,7 @@ struct Object_140658F20
 };
 struct Object_140659120
 {
-    unsigned char n00;                  // 0x00
+    unsigned char bCode;                    // 0x00
 };
 struct Object_140659120_1
 {
@@ -317,15 +317,15 @@ void sub_0000000140656C40(Object_1404F9060* pArg1)
     if (!pLocal1)
         return;
     (void)(UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x592) == 59 || UnitGetClassEx(pLocal1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x592) == 60 || (_wassert((wchar_t const*)L"UnitGetClass(hSrcPortal) == OBJECTCLASS_TOWNPORTAL || UnitGetClass(hSrcPortal) == OBJECTCLASS_PORTALPERMANENT", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x592), 0));
-    (void)(pArg1->n02 <= 255 || (_wassert((wchar_t const*)L"ptCmd->bLevelId <= 255", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x594), 0));
-    sub_00000001409F4F80(pLocal1, pArg1->n02);
+    (void)(pArg1->bLevelId <= 255 || (_wassert((wchar_t const*)L"ptCmd->bLevelId <= 255", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 0x594), 0));
+    sub_00000001409F4F80(pLocal1, pArg1->bLevelId);
     unsigned char nLocal2 = ((bool(*)(void*))sub_00000001409FC980)(pLocal1);
     if (pArg1->n01 & 2)
         nLocal2 |= 2;
     if (pArg1->n01 & 1)
         nLocal2 |= 1;
     sub_00000001409FCA10(pLocal1, nLocal2);
-    if (pArg1->n02 != 255)
+    if (pArg1->bLevelId != 255)
     {
         (*(short*)&pLocal1->n1B6) = pArg1->n07;
         (*(short*)&pLocal1->n1B8) = pArg1->n09;
@@ -343,15 +343,15 @@ void* sub_0000000140656E00(Object_140656E00* pArg1)
 // 0x0000000140656E30
 void* sub_0000000140656E30(void* pArg1, void* pArg2)
 {
-    Object_140656E30* pLocal1 = (Object_140656E30*)pArg1;
-    return sub_000000014037ECD0(&pLocal1->p10->n34, pArg2);
+    UNIT* pLocal1 = (UNIT*)pArg1;
+    return sub_000000014037ECD0(&(*(Object_140656E30_1 **)&pLocal1->uTypeData)->n34, pArg2);
 }
 
 // 0x0000000140656E70
 void OBJECT_InitObject(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4, int nArg5, unsigned char nArg6)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
-    pArg1->pUnitSfxData = nullptr;
+    pArg1->uMisc.tClient.pUnitSfxData = nullptr;
     (*(unsigned int*)&pArg1->dwAnimMode) = nArg6;
     IAllocator_415AEB00* pLocal2 = ((IAllocator_415AEB00*)FOG_GetAllocator());
     (*(Object_140656E70**)&pArg1->uTypeData) = (Object_140656E70*)(*(Object_140656E70_1**)&pLocal2->pVtbl)->p08(pLocal2, 120, 16);
@@ -602,7 +602,7 @@ static void OBJECT_FinishDoorMode(UNIT* pArg1)
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
         (*(unsigned int*)&pArg1->dwAnimMode) = 0;
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
         sub_000000014053CA60(pArg1, 0);
         sub_00000001403A02E0(pArg1);
     }
@@ -610,7 +610,7 @@ static void OBJECT_FinishDoorMode(UNIT* pArg1)
     {
         UNITS_FreeCollisionPath(pArg1);
         (*(unsigned int*)&pArg1->dwAnimMode) = 2;
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
         sub_000000014053CA60(pArg1, 0);
         sub_00000001403A02E0(pArg1);
     }
@@ -629,25 +629,25 @@ static void OBJECT_StepDoorFrame(UNIT* pArg1, float fArg2)
     int nLocal1 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 1)
     {
-        if (pArg1->nSeqCurrentFramePrecise == nLocal1 - 256)
+        if (pArg1->nAnimFrame == nLocal1 - 256)
             OBJECT_FinishDoorMode(pArg1);
         else
         {
-            pArg1->nSeqCurrentFramePrecise = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nSeqCurrentFramePrecise;
-            if (pArg1->nSeqCurrentFramePrecise > nLocal1 - 256)
-                pArg1->nSeqCurrentFramePrecise = nLocal1 - 256;
+            pArg1->nAnimFrame = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nAnimFrame;
+            if (pArg1->nAnimFrame > nLocal1 - 256)
+                pArg1->nAnimFrame = nLocal1 - 256;
         }
         return;
     }
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
-        if (pArg1->nSeqCurrentFramePrecise <= 0)
+        if (pArg1->nAnimFrame <= 0)
             OBJECT_FinishDoorMode(pArg1);
         else
         {
-            pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
-            if (pArg1->nSeqCurrentFramePrecise < 0)
-                pArg1->nSeqCurrentFramePrecise = 0;
+            pArg1->nAnimFrame -= (int)((float)pArg1->wAnimSpeed * fArg2);
+            if (pArg1->nAnimFrame < 0)
+                pArg1->nAnimFrame = 0;
         }
         return;
     }
@@ -661,21 +661,21 @@ static void sub_0000000140657D50(UNIT* pArg1, float fArg2)
     int nLocal1 = (*(*(Object_140657D50_1 ***)&pArg1->uTypeData))->an98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)];
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 1)
     {
-        if (pArg1->nSeqCurrentFramePrecise < nLocal1 - 256)
+        if (pArg1->nAnimFrame < nLocal1 - 256)
         {
-            pArg1->nSeqCurrentFramePrecise = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nSeqCurrentFramePrecise;
-            if (pArg1->nSeqCurrentFramePrecise > nLocal1 - 256)
-                pArg1->nSeqCurrentFramePrecise = nLocal1 - 256;
+            pArg1->nAnimFrame = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nAnimFrame;
+            if (pArg1->nAnimFrame > nLocal1 - 256)
+                pArg1->nAnimFrame = nLocal1 - 256;
         }
         return;
     }
     if ((*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
-        if (pArg1->nSeqCurrentFramePrecise > 0)
+        if (pArg1->nAnimFrame > 0)
         {
-            pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
-            if (pArg1->nSeqCurrentFramePrecise < 0)
-                pArg1->nSeqCurrentFramePrecise = 0;
+            pArg1->nAnimFrame -= (int)((float)pArg1->wAnimSpeed * fArg2);
+            if (pArg1->nAnimFrame < 0)
+                pArg1->nAnimFrame = 0;
         }
         return;
     }
@@ -699,12 +699,12 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
             OBJECT_StepDoorFrame(pArg1, fArg2);
             return;
         }
-        else if (pArg1->nSeqCurrentFramePrecise >= nLocal2 - 256)
+        else if (pArg1->nAnimFrame >= nLocal2 - 256)
         {
             if (pArg1->nClass == 189 && ((*(unsigned int*)&pArg1->dwAnimMode) == 2 || (*(unsigned int*)&pArg1->dwAnimMode) == 3))
             {
                 ++(*(unsigned int*)&pArg1->dwAnimMode);
-                pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
+                pArg1->nAnimFrame = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
                 sub_000000014053CA60(pArg1, 0);
                 sub_00000001403A02E0(pArg1);
                 return;
@@ -721,7 +721,7 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
                     else
                         sub_00000001404ADD50(pArg1, 151, 4);
                 }
-                pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[2] << 8;
+                pArg1->nAnimFrame = pLocal1->aE9[2] << 8;
                 sub_000000014053CA60(pArg1, 0);
                 sub_00000001403A02E0(pArg1);
                 if (pLocal1->n160 && (pArg1->nClass == 354 || pArg1->nClass == 355 || pArg1->nClass == 397 || pArg1->nClass == 405 || pArg1->nClass == 407 || pArg1->nClass == 406 || pArg1->nClass == 356))
@@ -736,32 +736,32 @@ static void OBJECT_UpdateObjectFrame(UNIT* pArg1, float fArg2)
     }
     if (pArg1->nClass == 12)
     {
-        pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
-        if (pArg1->nSeqCurrentFramePrecise < 0)
-            pArg1->nSeqCurrentFramePrecise += nLocal2;
+        pArg1->nAnimFrame -= (int)((float)pArg1->wAnimSpeed * fArg2);
+        if (pArg1->nAnimFrame < 0)
+            pArg1->nAnimFrame += nLocal2;
         return;
     }
     if (pArg1->nClass == 189 && (*(unsigned int*)&pArg1->dwAnimMode) == 3)
     {
-        pArg1->nSeqCurrentFramePrecise -= (int)((float)pArg1->wAnimSpeed * fArg2);
-        if (pArg1->nSeqCurrentFramePrecise < 0)
+        pArg1->nAnimFrame -= (int)((float)pArg1->wAnimSpeed * fArg2);
+        if (pArg1->nAnimFrame < 0)
         {
             (*(unsigned int*)&pArg1->dwAnimMode) = 4;
-            pArg1->nSeqCurrentFramePrecise = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
+            pArg1->nAnimFrame = pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8;
             sub_000000014053CA60(pArg1, 0);
             sub_00000001403A02E0(pArg1);
         }
         return;
     }
-    pArg1->nSeqCurrentFramePrecise = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nSeqCurrentFramePrecise;
-    if (pArg1->nSeqCurrentFramePrecise >= nLocal2)
+    pArg1->nAnimFrame = (int)((float)pArg1->wAnimSpeed * fArg2) + pArg1->nAnimFrame;
+    if (pArg1->nAnimFrame >= nLocal2)
     {
         if (nLocal3 == 0)
         {
-            pArg1->nSeqCurrentFramePrecise = nLocal2 - 256;
+            pArg1->nAnimFrame = nLocal2 - 256;
             return;
         }
-        pArg1->nSeqCurrentFramePrecise = pArg1->nSeqCurrentFramePrecise % nLocal2 + (pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8);
+        pArg1->nAnimFrame = pArg1->nAnimFrame % nLocal2 + (pLocal1->aE9[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] << 8);
     }
 }
 
@@ -782,35 +782,35 @@ static void sub_0000000140658360(UNIT* ptUnit, float fArg2)
             sub_0000000140657D50((UNIT*)((UNIT*)ptUnit), fArg2);
             return;
         }
-        else if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise >= nLocal2 - 256)
+        else if (((UNIT*)ptUnit)->nAnimFrame >= nLocal2 - 256)
         {
-            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = nLocal2 - 256;
+            ((UNIT*)ptUnit)->nAnimFrame = nLocal2 - 256;
             return;
         }
     }
     if (((UNIT*)ptUnit)->nClass == 12)
     {
-        ((UNIT*)ptUnit)->nSeqCurrentFramePrecise -= (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2);
-        if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise < 0)
-            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise += nLocal2;
+        ((UNIT*)ptUnit)->nAnimFrame -= (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2);
+        if (((UNIT*)ptUnit)->nAnimFrame < 0)
+            ((UNIT*)ptUnit)->nAnimFrame += nLocal2;
         return;
     }
     if (((UNIT*)ptUnit)->nClass == 189 && (*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode) == 3)
     {
-        ((UNIT*)ptUnit)->nSeqCurrentFramePrecise -= (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2);
-        if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise < 0)
-            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = 0;
+        ((UNIT*)ptUnit)->nAnimFrame -= (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2);
+        if (((UNIT*)ptUnit)->nAnimFrame < 0)
+            ((UNIT*)ptUnit)->nAnimFrame = 0;
         return;
     }
-    ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2) + ((UNIT*)ptUnit)->nSeqCurrentFramePrecise;
-    if (((UNIT*)ptUnit)->nSeqCurrentFramePrecise >= nLocal2)
+    ((UNIT*)ptUnit)->nAnimFrame = (int)((float)((UNIT*)ptUnit)->wAnimSpeed * fArg2) + ((UNIT*)ptUnit)->nAnimFrame;
+    if (((UNIT*)ptUnit)->nAnimFrame >= nLocal2)
     {
         if (nLocal3 == 0)
         {
-            ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = nLocal2 - 256;
+            ((UNIT*)ptUnit)->nAnimFrame = nLocal2 - 256;
             return;
         }
-        ((UNIT*)ptUnit)->nSeqCurrentFramePrecise = ((UNIT*)ptUnit)->nSeqCurrentFramePrecise % nLocal2 + (pLocal1->anE9[(unsigned long long)(*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode)] << 8);
+        ((UNIT*)ptUnit)->nAnimFrame = ((UNIT*)ptUnit)->nAnimFrame % nLocal2 + (pLocal1->anE9[(unsigned long long)(*(unsigned int*)&((UNIT*)ptUnit)->dwAnimMode)] << 8);
     }
 }
 
@@ -828,7 +828,7 @@ static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3)
     int nLocal4 = (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[1];
     if (nArg3 == 0 && (*(unsigned int*)&pArg1->dwAnimMode) == 2 && nLocal3 != 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
         sub_00000001403A0330(pLocal1, 3);
         sub_000000014053CA60(pLocal1, 0);
         sub_00000001409F4720(pLocal1, 0);
@@ -842,7 +842,7 @@ static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3)
         sub_00000001403A0330(pLocal1, 1);
         sub_000000014053CA60(pLocal1, 0);
         sub_00000001409F4720(pLocal1, 0);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
     }
     else
     {
@@ -864,7 +864,7 @@ static void OBJECT_SetDoorMode(UNIT* pArg1, int nArg2, int nArg3)
             sub_00000001403A0330(pLocal1, nArg3);
             sub_000000014053CA60(pLocal1, 0);
         }
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[nArg3];
     }
     sub_00000001409F4840(pArg1, !pLocal2->aD8[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] ? 1 : 0);
 }
@@ -1040,8 +1040,8 @@ void OBJECT_SpawnPoisonPotions(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140659120
 void OBJECT_InitShrineOverlays(void* pArg1, Object_140659120* pArg2)
 {
-    pArg2->n00 < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 894), 0);
-    Object_140657920_2* pLocal1 = (Object_140657920_2*)(((Object_140659120_1*)g_0000000145C63ED0) + (pArg2->n00));
+    pArg2->bCode < g_0000000149971900 || (_wassert(L"ptShrineData->bCode < sgnShrineChartSize", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Object.cpp", 894), 0);
+    Object_140657920_2* pLocal1 = (Object_140657920_2*)(((Object_140659120_1*)g_0000000145C63ED0) + (pArg2->bCode));
     if (pLocal1->n10 != -1)
     {
         AUTOMAP_RemoveUnitOverlay((UNIT*)pArg1, 0, pLocal1->n10);
@@ -1160,13 +1160,13 @@ bool OBJECT_TimedSpecial(UNIT* pArg1)
     if ((long long)pArg1->nTimestamp < (long long)nLocal1)
     {
         pArg1->nTimestamp = nLocal1 + (long long)sub_000000014065B080(UNITS_GetSeed(pArg1), 0x1B58, 0x2EE0);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
         sub_00000001403A0330(pArg1, 3);
         sub_000000014053CA60(pArg1, 0);
     }
-    if ((*(unsigned int*)&pArg1->dwAnimMode) == 3 && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
+    if ((*(unsigned int*)&pArg1->dwAnimMode) == 3 && pArg1->nAnimFrame >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
         sub_00000001403A0330(pArg1, 0);
         sub_000000014053CA60(pArg1, 0);
     }
@@ -1181,16 +1181,16 @@ bool OBJECT_TimedSpecialRandom(UNIT* pArg1)
     if ((long long)pArg1->nTimestamp < (long long)nLocal1)
     {
         pArg1->nTimestamp = nLocal1 + (long long)sub_000000014065B080(UNITS_GetSeed(pArg1), 0x59D8, 0x80E8);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
         if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg1)), 2))
             sub_00000001403A0330(pArg1, 3);
         else
             sub_00000001403A0330(pArg1, 4);
         sub_000000014053CA60(pArg1, 0);
     }
-    if (((*(unsigned int*)&pArg1->dwAnimMode) == 3 || (*(unsigned int*)&pArg1->dwAnimMode) == 4) && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
+    if (((*(unsigned int*)&pArg1->dwAnimMode) == 3 || (*(unsigned int*)&pArg1->dwAnimMode) == 4) && pArg1->nAnimFrame >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
         sub_00000001403A0330(pArg1, 0);
         sub_000000014053CA60(pArg1, 0);
     }
@@ -1205,13 +1205,13 @@ bool OBJECT_TimedSpecialExact(UNIT* pArg1)
     if ((long long)pArg1->nTimestamp < (long long)nLocal1)
     {
         pArg1->nTimestamp = nLocal1 + (long long)sub_000000014065B080(UNITS_GetSeed(pArg1), 0x4E20, 0x7530);
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[5];
         sub_00000001403A0330(pArg1, 3);
         sub_000000014053CA60(pArg1, 0);
     }
-    if ((*(unsigned int*)&pArg1->dwAnimMode) >= 3 && pArg1->nSeqCurrentFramePrecise >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
+    if ((*(unsigned int*)&pArg1->dwAnimMode) >= 3 && pArg1->nAnimFrame >= (*(*(Object_1406575D0***)&pArg1->uTypeData))->a98[(unsigned long long)(*(unsigned int*)&pArg1->dwAnimMode)] - 256)
     {
-        pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
+        pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[0];
         sub_00000001403A0330(pArg1, 0);
         sub_000000014053CA60(pArg1, 0);
     }
@@ -1228,7 +1228,7 @@ bool OBJECT_TimedOperate(UNIT* pArg1)
         if ((long long)pArg1->nTimestamp < (long long)nLocal1)
         {
             pArg1->nTimestamp = nLocal1 + 0x2710;
-            pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1];
+            pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1];
             sub_00000001403A0330(pArg1, 1);
             sub_000000014053CA60(pArg1, 0);
         }
@@ -1251,7 +1251,7 @@ bool OBJECT_TimedOperateShort(UNIT* pArg1)
         if ((long long)pArg1->nTimestamp < (long long)nLocal1)
         {
             pArg1->nTimestamp = nLocal1 + 0xBB8;
-            pArg1->nSeqCurrentFramePrecise = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1];
+            pArg1->nAnimFrame = (*(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1];
             sub_00000001403A0330(pArg1, 1);
             sub_000000014053CA60(pArg1, 0);
         }
@@ -1358,10 +1358,10 @@ bool OBJECT_RandomSound(UNIT* pArg1)
 unsigned char OBJECT_FinishOperate(UNIT* pArg1)
 {
     Object_14065A090 tLocal1;
-    if (pArg1->dwAnimMode == 1 && pArg1->nSeqCurrentFramePrecise == (tLocal1.p00 = *(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1] << 8)
+    if (pArg1->dwAnimMode == 1 && pArg1->nAnimFrame == (tLocal1.p00 = *(*(Object_1406575D0***)&pArg1->uTypeData))->aE9[1] << 8)
     {
         pArg1->dwAnimMode = 2;
-        pArg1->nSeqCurrentFramePrecise = 0;
+        pArg1->nAnimFrame = 0;
         sub_000000014053CA60(pArg1, 0);
         sub_00000001403A02E0(pArg1);
     }

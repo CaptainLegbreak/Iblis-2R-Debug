@@ -108,7 +108,7 @@ struct Object_140397840_1;
 struct Object_140398240;
 struct Object_140398920;
 struct Object_140399F60;
-struct Object_14039A590;
+struct UNIT;
 struct Object_14039AD60;
 struct Object_14039B4A0;
 struct Object_14039DD20;
@@ -515,7 +515,6 @@ struct Object_140641D70;
 struct Object_14064AAF0;
 struct Object_14064AC50;
 struct Object_14064FF50_2;
-struct Object_140656E30;
 struct Object_140656E30_1;
 struct Object_140659F60;
 struct D2QuestLogStrc;
@@ -815,30 +814,8 @@ struct Object_143FD0550;
 struct Object_143FD3BB0;
 struct Object_143FD3BB0_1;
 struct Object_1442AEA00;
-struct UNIT;
 struct sub_00000001406DDC50_Exception;
 
-struct Object_14039A590
-{
-    int n00;                                // 0x00
-    char _unk0x04[0xC];
-    void* p10;                              // 0x10
-    char _unk0x18[0x44];
-    int n5C;                                // 0x5C
-    int n60;                                // 0x60
-    unsigned int n64;                       // 0x64
-    char _unk0x68[0x18];
-    int n80;                                // 0x80
-    char _unk0x84[0x3C];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0xB];
-    int nCC;                                // 0xCC
-    int nD0;                                // 0xD0
-    char _unk0xD4[0xC];
-    Object_14063C170_1* pE0;                // 0xE0
-    int nE8;                                // 0xE8
-    int nEC;                                // 0xEC
-};
 
 struct Object_1437A95D0
 {
@@ -884,7 +861,7 @@ struct D2MissileParamStrc
 {
     int n00;                                // 0x00
     void* p08;                              // 0x08
-    void* p10;                              // 0x10
+    void* hSpawnLocation;                   // 0x10
     void* p18;                              // 0x18
     int n20;                                // 0x20
     int n24;                                // 0x24
@@ -2294,7 +2271,7 @@ struct Object_1404F9060
 {
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
+    unsigned char bLevelId;                 // 0x02
     int n03;                                // 0x03
     short n07;                              // 0x07
     short n09;                              // 0x09
@@ -2526,7 +2503,7 @@ struct Object_140349E90
     char _unk0x96[0x3C];
     unsigned char nD2;                      // 0xD2
     char _unk0xD3[0x17];
-    int nEA;                                // 0xEA
+    int nAct;                               // 0xEA
     unsigned char nEE;                      // 0xEE
     char _unk0xEF[0x1];
     unsigned char nF0;                      // 0xF0
@@ -2675,7 +2652,7 @@ struct Object_14064AAF0
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
     unsigned char n02;                      // 0x02
-    int n04;                                // 0x04
+    int dwId;                               // 0x04
     unsigned char n08;                      // 0x08
     char _unk0x09[0xF3];
 };
@@ -3883,12 +3860,12 @@ struct Object_140494310
     int n10;                                // 0x10
     int n14;                                // 0x14
     int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    unsigned int n24;                       // 0x24
+    int dwUnitToken;                        // 0x1C
+    int dwComponentToken;                   // 0x20
+    unsigned int dwItemToken;               // 0x24
     int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    char* p30;                              // 0x30
+    int dwWClassToken;                      // 0x2C
+    char* pszFileName;                      // 0x30
     int n38;                                // 0x38
     void* p40;                              // 0x40
     void* _unk0x48;
@@ -4099,16 +4076,6 @@ struct Object_140419F90
     void* p10;                              // 0x10
 };
 
-struct Object_140656E30
-{
-    char _unk0x00[0x10];
-    Object_140656E30_1* p10;                // 0x10
-    char _unk0x18[0x19E];
-    short n1B6;                             // 0x1B6
-    short n1B8;                             // 0x1B8
-    unsigned char n1BA;                     // 0x1BA
-    unsigned char n1BB;                     // 0x1BB
-};
 
 struct Object_1404F9280
 {
@@ -5216,7 +5183,7 @@ struct Object_140541C30
 
 struct Object_1405F3C90
 {
-    unsigned char n00;                      // 0x00
+    unsigned char bComponent;               // 0x00
     unsigned char n01;                      // 0x01
     unsigned char n02;                      // 0x02
     unsigned char n03;                      // 0x03

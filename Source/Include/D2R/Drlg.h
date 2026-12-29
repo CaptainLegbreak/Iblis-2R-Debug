@@ -142,12 +142,20 @@ struct ROOM
     char _unk0x30[0x8];
     void* p38;                              // 0x38
     int n40;                            // 0x40
-    int n44;                            // 0x44
+    union
+    {
+        int nPlayerUnits;                   // 0x44
+        int n44;                            // 0x44  its name in five sources in queue/, as n68 is
+    };
     void* p48;                          // 0x48
     char _unk0x50[0x4];
     int n54;                            // 0x54
     int an58[4];                        // 0x58
-    unsigned char n68;                  // 0x68
+    union
+    {
+        unsigned char hClients;             // 0x68
+        unsigned char n68;                  // 0x68
+    };
     char _unk0x69[0x17];
     RoomCoords tCoords;                 // 0x80
     D2SeedStrc tSeed;                   // 0xA0  ours

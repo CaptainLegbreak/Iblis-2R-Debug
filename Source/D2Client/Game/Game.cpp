@@ -2920,10 +2920,10 @@ int sub_00000001403688D0(Object_140349E90* pArg1)
     {
         sub_00000001404CE3F0();
     }
-    if (pArg1->nEA)
+    if (pArg1->nAct)
     {
-        pArg1->nEA > 0 || (_wassert(L"params.nAct > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x1040), 0);
-        sub_0000000140B990B0(pArg1->nEA - 1);
+        pArg1->nAct > 0 || (_wassert(L"params.nAct > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x1040), 0);
+        sub_0000000140B990B0(pArg1->nAct - 1);
     }
     if (pArg1->nEE)
     {

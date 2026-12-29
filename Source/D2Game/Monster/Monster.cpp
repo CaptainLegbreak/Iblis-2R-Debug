@@ -373,7 +373,7 @@ void sub_0000000140E03880(D2GameStrc* pArg1, UNIT* pArg2)
     if (!MonsterClassTestFlag(nLocal2, nLocal1, 9))
     {
         sub_0000000140C9CED0(pArg1, pArg2);
-        void* pLocal3 = &pArg2->n90;
+        void* pLocal3 = &pArg2->tInventory;
         sub_00000001404AD310(pLocal3, nullptr);
     }
     D2HoverTextStrc* pLocal4 = UNITS_GetHoverText(pArg2);

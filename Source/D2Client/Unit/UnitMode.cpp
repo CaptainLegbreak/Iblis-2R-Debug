@@ -18,7 +18,7 @@ struct Object_14049B0E0;
 struct Object_14049B7B0;
 struct Object_14049C2F0_1;
 struct Object_14049CDE0;
-struct Object_14049CF60;
+struct UNIT;
 struct Object_14049D850;
 struct Object_14049D850_1;
 struct Object_14090BC00;
@@ -26,7 +26,6 @@ struct Object_1409D5AE0;
 struct Object_140A6CA10;
 struct Object_140A70680;
 struct Object_140A74310;
-struct UNIT_UNITMODE_UpdateUnitPath;
 struct sub_0000000140388900_UniquePtr;
 
 
@@ -60,14 +59,6 @@ struct Object_14049CDE0
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
-struct Object_14049CF60
-{
-    char _unk0x00[0xB9];
-    unsigned char nB9;                  // 0xB9
-    char _unk0xBA[0x1A];
-    unsigned short nD4;                 // 0xD4
-    unsigned short nD6;                 // 0xD6
-};
 struct Object_14049D850
 {
     unsigned short n00;                 // 0x00
@@ -76,11 +67,6 @@ struct Object_14049D850
 struct Object_14049D850_1
 {
     void* _unk0x00[2];
-};
-struct UNIT_UNITMODE_UpdateUnitPath
-{
-    char _unk0x00[0xB9];
-    unsigned char nB9;                      // 0xB9
 };
 struct sub_0000000140388900_UniquePtr
 {
@@ -302,7 +288,7 @@ void sub_000000014049B5D0(UNIT* pArg1)
 #line 530 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
     BC_ASSERT_TEXT(1.0f > ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale, "sgpGame->rTimeScale < 1.0f");
 #line 531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(pArg1->bInitialized, "hUnit->tSimulationStateCopy.bInitialized");
+    BC_ASSERT_TEXT(pArg1->tSimulationStateCopy.bInitialized, "hUnit->tSimulationStateCopy.bInitialized");
     sub_00000001405F1D90(pArg1, sub_0000000140369130());
     switch (pArg1->eType)
     {
@@ -326,13 +312,13 @@ void sub_000000014049B5D0(UNIT* pArg1)
 // 0x000000014049B6E0
 int UNITMODE_UpdateUnitPath(UNIT* pArg1, unsigned char nArg2)
 {
-    sub_000000014049AD40((UNIT*)((UNIT_UNITMODE_UpdateUnitPath*)pArg1));
-    ((UNIT_UNITMODE_UpdateUnitPath*)pArg1)->nB9 = 0;
-    if (StatsGetState((UNIT*)((UNIT_UNITMODE_UpdateUnitPath*)pArg1), 13))
-        sub_0000000140717C90(((UNIT_UNITMODE_UpdateUnitPath*)pArg1));
-    if (StatsGetState((UNIT*)((UNIT_UNITMODE_UpdateUnitPath*)pArg1), 22))
-        sub_000000014071AEA0(((UNIT_UNITMODE_UpdateUnitPath*)pArg1));
-    if (!sub_0000000140A651C0((UNIT*)((UNIT_UNITMODE_UpdateUnitPath*)pArg1), sub_0000000140369130(), nArg2))
+    sub_000000014049AD40((UNIT*)((UNIT*)pArg1));
+    ((UNIT*)pArg1)->uMisc.tClient.bHasDest = 0;
+    if (StatsGetState((UNIT*)((UNIT*)pArg1), 13))
+        sub_0000000140717C90(((UNIT*)pArg1));
+    if (StatsGetState((UNIT*)((UNIT*)pArg1), 22))
+        sub_000000014071AEA0(((UNIT*)pArg1));
+    if (!sub_0000000140A651C0((UNIT*)((UNIT*)pArg1), sub_0000000140369130(), nArg2))
         return 1;
     return 0;
 }
@@ -923,10 +909,10 @@ void sub_000000014049CF60(void* pArg1, unsigned short nArg2, unsigned short nArg
     {
         return;
     }
-    Object_14049CF60* pLocal2 = (Object_14049CF60*)pArg1;
-    pLocal2->nD4 = nArg2;
-    pLocal2->nD6 = nArg3;
-    pLocal2->nB9 = 1;
+    UNIT* pLocal2 = (UNIT*)pArg1;
+    pLocal2->uMisc.tClient.wDestX = nArg2;
+    pLocal2->uMisc.tClient.wDestY = nArg3;
+    pLocal2->uMisc.tClient.bHasDest = 1;
     if (pArg1 == UnitGetControl(UnitGetControlIndex()))
     {
         return;

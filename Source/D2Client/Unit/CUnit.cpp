@@ -42,12 +42,10 @@ struct Object_14039EBC0;
 struct Object_14039EFD0;
 struct Object_14039F4E0;
 struct Object_14039F530;
-struct Object_14039F580;
 struct Object_1403A06D0_3;
 struct Object_1403A06D0_4;
 struct Object_1403A06D0_5;
 struct Object_1403A06D0_6;
-struct Object_1403A1430;
 struct Object_1403A22B0;
 struct Object_1403A2370;
 struct Object_1403A2400;
@@ -79,7 +77,6 @@ struct Object_143EACD00;
 struct Room;
 struct TargetingController;
 struct Temp;
-struct UNIT_inA1070;
 struct Unit;
 
 typedef char* va_list_140084AD0;
@@ -246,11 +243,6 @@ struct Object_14039F530
     char _unk0x00[0xB0];
     int nB0;                                // 0xB0
 };
-struct Object_14039F580
-{
-    char _unk0x00[0xB0];
-    int nB0;                                // 0xB0
-};
 struct Object_1403A06D0_3
 {
     long long _unk0x00[1];
@@ -266,14 +258,6 @@ struct Object_1403A06D0_5
 struct Object_1403A06D0_6
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_1403A1430
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    int n08;                                // 0x08
-    char _unk0x0C[0x14C];
-    Object_1403A1430* p158;                 // 0x158
 };
 struct Object_1403A22B0
 {
@@ -308,7 +292,7 @@ struct Object_1403A2920
     unsigned short _unk0x12;
     int _unk0x14;
     void* _unk0x18[6];
-    unsigned int n48;                   // 0x48
+    unsigned int dwCelsPerDirection;        // 0x48
     int _unk0x4C;
     void* _unk0x50[2];
     void* p60;                          // 0x60
@@ -375,14 +359,6 @@ struct TargetingController
     bool SkillCanTarget(int);   // 0x00000001405E5950
 };
 struct Temp { void* p; };   // eight bytes passed as an object
-struct UNIT_inA1070
-{
-    char _unk0x00[0xB9];
-    unsigned char nB9;                      // 0xB9
-    char _unk0xBA[0x1A];
-    short nD4;                              // 0xD4
-    short nD6;                              // 0xD6
-};
 
 extern char g_0000000145BCFE07[];   // 0x0000000145BCFE07
 extern char g_0000000145BCFE2E[];   // 0x0000000145BCFE2E
@@ -429,10 +405,10 @@ extern char g_0000000149949C90[];   // 0x0000000149949C90
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 
 
-static void* sub_000000014039A590(Object_14039A590* pArg1);
+static void* sub_000000014039A590(UNIT* pArg1);
 static void CUNIT_FreeUnit(UNIT* pArg1);
 static void* sub_00000001403A13D0(int nArg1);
-static void* CUNIT_FindUnitInTable(Object_1403A1430** pArg1, int nArg2, int nArg3, int nArg4);
+static void* CUNIT_FindUnitInTable(UNIT** pArg1, int nArg2, int nArg3, int nArg4);
 static int sub_00000001403A1500(UNIT* pArg1);
 static void CUNIT_RemoveUnitFromTable(UNIT** pArg1, int nArg2, int nArg3, int nArg4);
 static void sub_00000001403A17E0(UNIT* pArg1);
@@ -469,9 +445,9 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void __cdecl __va_start(va_list_140084AD0*, ...);
 
 // 0x000000014039A590
-static void* sub_000000014039A590(Object_14039A590* pArg1)
+static void* sub_000000014039A590(UNIT* pArg1)
 {
-    Object_14039A590_2* pLocal1 = (Object_14039A590_2*)(&((Object_14039A590_1 *)pArg1->p10)->n30);
+    Object_14039A590_2* pLocal1 = (Object_14039A590_2*)(&((Object_14039A590_1 *)(*(void **)&pArg1->uTypeData))->n30);
     void* pLocal2 = sub_00000001403A8A50(pLocal1->n02, g_0000000145BCFE07);
     void* pLocal3 = sub_00000001403A8A50(pLocal1->n04, g_0000000145BCFE2E);
     void* pLocal4 = sub_00000001403A8A50(pLocal1->n06, g_0000000145BCFE2F);
@@ -495,7 +471,7 @@ static void* sub_000000014039A590(Object_14039A590* pArg1)
 // 0x000000014039A770
 void* sub_000000014039A770(UNIT* pArg1)
 {
-    Object_14039A590* pLocal1 = (Object_14039A590*)pArg1;
+    UNIT* pLocal1 = (UNIT*)pArg1;
     pLocal1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 191), 0);
     if (UnitTestFlagEx(pArg1, 0x400))
     {
@@ -655,7 +631,7 @@ void* sub_000000014039AD60(Object_14039AD60* pArg1, void* pArg2, unsigned long l
         return 0;
     }
     UNIT* pLocal6 = (UNIT*)CreateUnit(nLocal1, 1);
-    pLocal6->pGame = sub_00000001403A6350(g_0000000149D2C6E0, 5);
+    pLocal6->uMisc.tClient.uniqueId = sub_00000001403A6350(g_0000000149D2C6E0, 5);
     void* pLocal7 = pLocal6;
     if (nArg6)
     {
@@ -1142,7 +1118,7 @@ void* UnitGetFromId(int nArg1, int nArg2)
 {
     int nLocal1 = nArg1 & 0x7F;
     void* pLocal2 = sub_00000001403A13D0(nArg2);
-    void* pLocal3 = CUNIT_FindUnitInTable((Object_1403A1430**)pLocal2, nLocal1, nArg1, nArg2);
+    void* pLocal3 = CUNIT_FindUnitInTable((UNIT**)pLocal2, nLocal1, nArg1, nArg2);
     return pLocal3;
 }
 
@@ -2109,10 +2085,10 @@ void sub_000000014039F370(UNIT* pArg1)
 {
     UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xC20), 0));
-    if (pLocal1->pUnitSfxData)
+    if (pLocal1->uMisc.tClient.pUnitSfxData)
     {
-        DLIGHTMAP_ReleaseLight(pLocal1->pUnitSfxData);
-        pLocal1->pUnitSfxData = nullptr;
+        DLIGHTMAP_ReleaseLight(pLocal1->uMisc.tClient.pUnitSfxData);
+        pLocal1->uMisc.tClient.pUnitSfxData = nullptr;
     }
 }
 
@@ -2128,7 +2104,7 @@ void sub_000000014039F3F0()
 // 0x000000014039F450
 int CUNIT_TickDrawDelay(void* pArg1)
 {
-    Object_14039A590* pLocal1 = (Object_14039A590*)pArg1;
+    UNIT* pLocal1 = (UNIT*)pArg1;
     pLocal1 || (_wassert(L"ptUnit", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xCF4), 0);
     if (!pLocal1->n80)
     {
@@ -2159,11 +2135,11 @@ int sub_000000014039F530(Object_14039F530* pArg1)
 }
 
 // 0x000000014039F580
-void CUNIT_SetStartLight(Object_14039F580* pArg1, int nArg2)
+void CUNIT_SetStartLight(UNIT* pArg1, int nArg2)
 {
-    Object_14039F580* pLocal1 = pArg1;
+    UNIT* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptUnit", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0xD24), 0));
-    pLocal1->nB0 = nArg2;
+    pLocal1->uMisc.tClient.nStartLight = nArg2;
 }
 
 // 0x000000014039F5E0
@@ -2760,23 +2736,23 @@ void sub_00000001403A1020(void* pArg1)
 // 0x00000001403A1070
 float sub_00000001403A1070(UNIT* pArg1)
 {
-    if (((UNIT_inA1070*)pArg1)->nB9)
-        return ((float(*)(void*, unsigned short, unsigned short, int, int, int))sub_000000014049CF60)(((UNIT_inA1070*)pArg1), ((UNIT_inA1070*)pArg1)->nD4, ((UNIT_inA1070*)pArg1)->nD6, 2, 0, 0);
+    if (((UNIT*)pArg1)->uMisc.tClient.bHasDest)
+        return ((float(*)(void*, unsigned short, unsigned short, int, int, int))sub_000000014049CF60)(((UNIT*)pArg1), (*(short*)&((UNIT*)pArg1)->uMisc.tClient.wDestX), (*(short*)&((UNIT*)pArg1)->uMisc.tClient.wDestY), 2, 0, 0);
 }
 
 // 0x00000001403A10D0
 void sub_00000001403A10D0(UNIT* pArg1)
 {
-    pArg1->bInitialized = 1;
-    pArg1->n190 = pArg1->nSeqCurrentFrame;
-    pArg1->n194 = pArg1->n50;
-    pArg1->n198 = pArg1->n58;
-    pArg1->n19C = pArg1->nSeqCurrentFramePrecise;
-    pArg1->n1A0 = pArg1->n60;
-    pArg1->n1A4 = pArg1->dwFrameCountPrecise;
-    pArg1->n1A8 = pArg1->nActionFrame;
-    pArg1->n1AC = pArg1->dwFlags;
-    pArg1->n1B0 = pArg1->dwFlagEx;
+    pArg1->tSimulationStateCopy.bInitialized = true;
+    pArg1->tSimulationStateCopy.nSeqCurrentFrame = pArg1->nSeqCurrentFrame;
+    pArg1->tSimulationStateCopy.n50 = pArg1->n50;
+    pArg1->tSimulationStateCopy.n58 = pArg1->n58;
+    pArg1->tSimulationStateCopy.nAnimFrame = pArg1->nAnimFrame;
+    pArg1->tSimulationStateCopy.n60 = pArg1->n60;
+    pArg1->tSimulationStateCopy.nAnimLength = pArg1->nAnimLength;
+    pArg1->tSimulationStateCopy.nActionFrame = pArg1->nActionFrame;
+    pArg1->tSimulationStateCopy.dwFlags = pArg1->dwFlags;
+    pArg1->tSimulationStateCopy.dwFlagEx = pArg1->dwFlagEx;
     sub_00000001409ED760(pArg1);
     sub_00000001405F24A0(pArg1);
 }
@@ -2784,19 +2760,19 @@ void sub_00000001403A10D0(UNIT* pArg1)
 // 0x00000001403A11C0
 void sub_00000001403A11C0(UNIT* pArg1)
 {
-    if (!pArg1->bInitialized)
+    if (!pArg1->tSimulationStateCopy.bInitialized)
         return;
-    pArg1->nSeqCurrentFrame = pArg1->n190;
-    pArg1->n50 = pArg1->n194;
-    pArg1->n58 = pArg1->n198;
-    pArg1->nSeqCurrentFramePrecise = pArg1->n19C;
-    pArg1->n60 = pArg1->n1A0;
-    pArg1->dwFrameCountPrecise = pArg1->n1A4;
-    pArg1->nActionFrame = pArg1->n1A8;
+    pArg1->nSeqCurrentFrame = pArg1->tSimulationStateCopy.nSeqCurrentFrame;
+    pArg1->n50 = pArg1->tSimulationStateCopy.n50;
+    pArg1->n58 = pArg1->tSimulationStateCopy.n58;
+    pArg1->nAnimFrame = pArg1->tSimulationStateCopy.nAnimFrame;
+    pArg1->n60 = pArg1->tSimulationStateCopy.n60;
+    pArg1->nAnimLength = pArg1->tSimulationStateCopy.nAnimLength;
+    pArg1->nActionFrame = pArg1->tSimulationStateCopy.nActionFrame;
     int nLocal1 = 0x4020;
     int nLocal2 = 0x8040000;
-    pArg1->dwFlags = pArg1->dwFlags & 0xFFFFBFDF | pArg1->n1AC & 0x4020;
-    pArg1->dwFlagEx = pArg1->dwFlagEx & 0xF7FBFFFF | pArg1->n1B0 & 0x8040000;
+    pArg1->dwFlags = pArg1->dwFlags & 0xFFFFBFDF | pArg1->tSimulationStateCopy.dwFlags & 0x4020;
+    pArg1->dwFlagEx = pArg1->dwFlagEx & 0xF7FBFFFF | pArg1->tSimulationStateCopy.dwFlagEx & 0x8040000;
     sub_00000001409ED8B0(pArg1);
     sub_00000001405F2560(pArg1);
 }
@@ -2804,7 +2780,7 @@ void sub_00000001403A11C0(UNIT* pArg1)
 // 0x00000001403A12F0
 void sub_00000001403A12F0(UNIT* pArg1)
 {
-    if (pArg1->bInitialized == 0)
+    if (pArg1->tSimulationStateCopy.bInitialized == false)
         return;
     sub_00000001409EDA10(pArg1);
 }
@@ -2836,23 +2812,23 @@ static void* sub_00000001403A13D0(int nArg1)
 }
 
 // 0x00000001403A1430
-static void* CUNIT_FindUnitInTable(Object_1403A1430** pArg1, int nArg2, int nArg3, int nArg4)
+static void* CUNIT_FindUnitInTable(UNIT** pArg1, int nArg2, int nArg3, int nArg4)
 {
-    Object_1403A1430* pLocal1 = pArg1[nArg2];
+    UNIT* pLocal1 = pArg1[nArg2];
     while (pLocal1)
     {
-        if (pLocal1->n08 == nArg3)
+        if (pLocal1->dwId == nArg3)
         {
-            if (pLocal1->n00 != nArg4)
+            if (pLocal1->eType != nArg4)
             {
-                DebugTrace((char const*)"current unit is %d, table is supposed to be %d\n", pLocal1->n00, nArg4);
-                (void)(pLocal1->n00 == nArg4 || (_wassert((wchar_t const*)L"ptUnit->eType == eTOU", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 143), 0));
-                pLocal1 = pLocal1->p158;
+                DebugTrace((char const*)"current unit is %d, table is supposed to be %d\n", pLocal1->eType, nArg4);
+                (void)(pLocal1->eType == nArg4 || (_wassert((wchar_t const*)L"ptUnit->eType == eTOU", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 143), 0));
+                pLocal1 = pLocal1->pListNext;
                 continue;
             }
             return pLocal1;
         }
-        pLocal1 = pLocal1->p158;
+        pLocal1 = pLocal1->pListNext;
     }
     return nullptr;
 }
@@ -2992,7 +2968,7 @@ static void* CUNIT_InitUnit(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nA
 {
     unsigned char nLocal1 = GameGetVersion();
     UnitSetGameVersion((UNIT*)pArg1, nLocal1);
-    pArg1->pGame = sub_00000001403A6350(g_0000000149D2C6E0, 5);
+    pArg1->uMisc.tClient.uniqueId = sub_00000001403A6350(g_0000000149D2C6E0, 5);
     pArg1->eType = nArg6;
     pArg1->nClass = nArg3;
     pArg1->dwId = nArg2;
@@ -3294,7 +3270,7 @@ static int CUNIT_GetUnitSelectRect(void* pArg1, int nArg2, unsigned char nArg3, 
     void* pLocal3 = tLocal1.p60;
     if (pLocal3)
     {
-        nArg4 <= tLocal1.n48 || (_wassert(L"(UINT)nAnimFrame <= tCelContext.dwCelsPerDirection", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x7DC), 0);
+        nArg4 <= tLocal1.dwCelsPerDirection || (_wassert(L"(UINT)nAnimFrame <= tCelContext.dwCelsPerDirection", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x7DC), 0);
         int nLocal4 = sub_0000000143EACE90((Object_143EACDD0*)pLocal3);
         pArg5->n00 = nLocal4 + (int)(long long)((void*(*)(const UNIT*))UNITS_GetClientCoordX)((UNIT const*)pArg1) - 12;
         pArg5->n08 = pArg5->n00 + (int)(long long)((void*(*)(Object_143EACDD0*))sub_0000000143EACDD0)((Object_143EACDD0*)pLocal3) + 24;
@@ -3638,8 +3614,8 @@ void* sub_00000001403A9060(void* hUnit)
     {
         return 0;
     }
-    Object_14039A590* pLocal1 = (Object_14039A590*)hUnit;
-    Object_1403A9060_1* monsterInfo = (Object_1403A9060_1*)pLocal1->p10;
+    UNIT* pLocal1 = (UNIT*)hUnit;
+    Object_1403A9060_1* monsterInfo = (Object_1403A9060_1*)(*(void **)&pLocal1->uTypeData);
 #line 500 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(monsterInfo);
     if (!monsterInfo)
@@ -3649,7 +3625,7 @@ void* sub_00000001403A9060(void* hUnit)
     Object_1403A9060_2* pLocal3 = (Object_1403A9060_2*)(&monsterInfo->n30);
     if (pLocal3->n04 != 0xFFFF)
     {
-        return sub_000000014039A590((Object_14039A590*)hUnit);
+        return sub_000000014039A590((UNIT*)hUnit);
     }
     else
     {

@@ -151,7 +151,7 @@ struct Object_1406C4930_1
     unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
     int n10;                                // 0x10
-    Object_1406C4930_2* p14;                // 0x14
+    Object_1406C4930_2* ptInst;             // 0x14
     Object_1406C4930_4 t1C;                 // 0x1C
     int n28;                                // 0x28
     int n2C;                                // 0x2C
@@ -611,8 +611,8 @@ void SoundChannelSetLocation(Object_1406C4930_1* pArg1, unsigned char nArg2)
     Object_140370600 tLocal1;
     ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75E48, 1);
     Object_1406C4930_1* pLocal2 = pArg1;
-    (void)(pLocal2->p14 || (_wassert((wchar_t const*)L"ptChannel->ptInst", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp", 653), 0));
-    Object_1406C4930_2* pLocal3 = pLocal2->p14;
+    (void)(pLocal2->ptInst || (_wassert((wchar_t const*)L"ptChannel->ptInst", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp", 653), 0));
+    Object_1406C4930_2* pLocal3 = pLocal2->ptInst;
     Object_140421580* pLocal4 = (Object_140421580*)sub_0000000140421DC0(pLocal3->n04, nullptr, 0);
     Object_1406C4930_4* pLocal5 = (Object_1406C4930_4*)(&pLocal3->t14);
     int nLocal6 = pLocal3->n24;

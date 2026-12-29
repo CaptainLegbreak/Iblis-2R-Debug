@@ -61,7 +61,6 @@ struct Object_140C9CFB0_1;
 struct Object_140C9D150;
 struct Object_140C9D150_1;
 struct Object_140C9D150_2;
-struct Object_140C9D1B0;
 struct Object_140C9D1B0_1;
 struct Object_140C9D250;
 struct Object_140BC19B0;
@@ -252,13 +251,6 @@ struct Object_140C9D150_1
 struct Object_140C9D150_2
 {
     int n00;                            // 0x00
-};
-struct Object_140C9D1B0
-{
-    char _unk0x00[0xA8];
-    int nA8;                            // 0xA8
-    int nAC;                            // 0xAC
-    unsigned char nB0;                  // 0xB0
 };
 struct Object_140C9D1B0_1
 {
@@ -517,10 +509,10 @@ void GameFreeUnit(D2GameStrc* ptGame, UNIT* pArg2)
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptUnit->eType < NUM_UNITTYPE);
     sub_0000000140C99A80((UNIT*)(pArg2), ptGame, 0);
-    if (ptUnit->pQuestEventList)
+    if (ptUnit->uMisc.tServer.pQuestEventList)
     {
-        sub_0000000140D9DCD0(ptGame, ptUnit->pQuestEventList);
-        ptUnit->pQuestEventList = nullptr;
+        sub_0000000140D9DCD0(ptGame, ptUnit->uMisc.tServer.pQuestEventList);
+        ptUnit->uMisc.tServer.pQuestEventList = nullptr;
     }
     void* pLocal1;
     void* pLocal2;
@@ -628,7 +620,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     ++g_0000000149EAA2C8[nLocal1];
     pLocal12->eType = nLocal1;
     (*(unsigned int*)&pLocal12->nClass) = nClass;
-    (*(D2GameStrc**)&pLocal12->pGame) = pArg1;
+    (*(D2GameStrc**)&pLocal12->uMisc.tServer.pGame) = pArg1;
     UnitSetGameVersion(pLocal12, pArg1->gameVersion);
     UNITS_SetFlag(pLocal12, 0x4000000, 1);
     int nLocal14 = RoomGetLevelID(pLocal5);
@@ -636,7 +628,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     bool bLocal16 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal15, nLocal14);
     void* pLocal17 = &pArg1->tActs;
     UNITS_SetDrlgAct(pLocal12, bLocal16, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal17, (void*)(unsigned long long)bLocal16));
-    pLocal12->pQuestEventList = nullptr;
+    pLocal12->uMisc.tServer.pQuestEventList = nullptr;
     if (nLocal1 != 0)
     {
         SUNIT_InitSeed(pLocal12, (D2SeedStrc*)sub_0000000140BA5230(pArg1));
@@ -958,8 +950,8 @@ void SUNIT_AttachSound(UNIT* ptUnit, unsigned short nSoundId, UNIT* pTarget)
 #line 1257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT_TEXT(pUnit, "ptUnit");
 
-    pUnit->nUpdateType = nSoundId;
-    pUnit->pB8 = pTarget;
+    pUnit->uMisc.tServer.nUpdateType = nSoundId;
+    pUnit->uMisc.tServer.pB8 = pTarget;
     sub_00000001409F4640(ptUnit, 1);
 }
 
@@ -1046,7 +1038,7 @@ void SUNIT_InitializeAnimation(UNIT* pArg1)
         return;
     }
     ptUnit->hAnimSequence = nullptr;
-    ptUnit->nSeqCurrentFramePrecise = 0;
+    ptUnit->nAnimFrame = 0;
     ptUnit->n60 = 0;
     if (UnitGetPath(pArg1))
         UnitUpdateAnimRateAndVel(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp", 0x50E);
@@ -1058,7 +1050,7 @@ void SUNIT_InitializeAnimation(UNIT* pArg1)
         UNITS_SetAnimData(pArg1, nLocal4, nLocal3, nLocal2);
     }
     UNIT* pLocal5 = (UNIT*)UnitGetUpdateUnit(pArg1);
-    ptUnit->dwFrameCountPrecise = pLocal5->dwId << 8;
+    ptUnit->nAnimLength = pLocal5->dwId << 8;
 }
 
 // 0x0000000140C9AB00
@@ -1483,7 +1475,7 @@ void SUNIT_ScheduleAnimationEvents(Game* pArg1, UNIT* pArg2)
     else
     {
         nAnimRate = pLocal2->wAnimSpeed;
-        nLocal4 = pLocal2->dwFrameCountPrecise;
+        nLocal4 = pLocal2->nAnimLength;
     }
 #line 1988 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(nAnimRate);
@@ -1565,7 +1557,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
     else
     {
         nAnimRate = pLocal2->wAnimSpeed;
-        nLocal5 = pLocal2->dwFrameCountPrecise;
+        nLocal5 = pLocal2->nAnimLength;
     }
 #line 2103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(nAnimRate);
@@ -1640,7 +1632,7 @@ void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback
     else
     {
         nAnimRate = pLocal2->wAnimSpeed;
-        nLocal5 = pLocal2->dwFrameCountPrecise;
+        nLocal5 = pLocal2->nAnimLength;
     }
 #line 2211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(nAnimRate);
@@ -1709,7 +1701,7 @@ void D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     else
     {
         nAnimRate = pLocal2->wAnimSpeed;
-        nLocal4 = pLocal2->dwFrameCountPrecise;
+        nLocal4 = pLocal2->nAnimLength;
     }
 #line 2308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(nAnimRate);
@@ -1777,7 +1769,7 @@ void sub_0000000140C9C9D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     else
     {
         animRate = pLocal2->wAnimSpeed;
-        nLocal4 = pLocal2->dwFrameCountPrecise;
+        nLocal4 = pLocal2->nAnimLength;
     }
 #line 2403 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(animRate);
@@ -1876,7 +1868,7 @@ D2GameStrc* SUNIT_GetGameFromUnit(UNIT* hUnit)
 #line 2520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(hUnit);
     UNIT* pUnit = hUnit;
-    return (*(D2GameStrc**)&pUnit->pGame);
+    return (*(D2GameStrc**)&pUnit->uMisc.tServer.pGame);
 }
 
 // 0x0000000140C9CFB0
@@ -1903,7 +1895,7 @@ void D2GAME_SetSparkChest(void* hUnit, unsigned char nArg2)
 #line 2549 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(hUnit);
     UNIT* pLocal1 = (UNIT*)hUnit;
-    pLocal1->nC8 = nArg2;
+    pLocal1->uMisc.tServer.nC8 = nArg2;
 }
 
 // 0x0000000140C9D0F0
@@ -1912,7 +1904,7 @@ bool D2GAME_CheckIfSparklyChest(UNIT* hUnit)
 #line 2558 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(hUnit);
     UNIT* pLocal1 = hUnit;
-    return (*(bool*)&pLocal1->nC8);
+    return (*(bool*)&pLocal1->uMisc.tServer.nC8);
 }
 
 // 0x0000000140C9D150
@@ -1927,8 +1919,8 @@ int SUNIT_GetInteractInfo(void* pArg1, Object_140C9D150_2* pArg2, Object_140C9D1
 // 0x0000000140C9D1B0
 void sub_0000000140C9D1B0(void* pArg1, int nArg2, int nArg3)
 {
-    Object_140C9D1B0* pLocal1 = (Object_140C9D1B0*)pArg1;
-    if (pLocal1->nB0)
+    UNIT* pLocal1 = (UNIT*)pArg1;
+    if (pLocal1->uMisc.tServer.nB0)
     {
         if (!UnitGetType((UNIT*)pArg1))
         {
@@ -1940,9 +1932,9 @@ void sub_0000000140C9D1B0(void* pArg1, int nArg2, int nArg3)
         }
         return;
     }
-    pLocal1->nA8 = nArg3;
-    pLocal1->nAC = nArg2;
-    pLocal1->nB0 = 1;
+    pLocal1->uMisc.tServer.nA8 = nArg3;
+    pLocal1->uMisc.tServer.nAC = nArg2;
+    pLocal1->uMisc.tServer.nB0 = 1;
 }
 
 // 0x0000000140C9D250

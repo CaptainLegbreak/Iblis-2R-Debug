@@ -900,8 +900,8 @@ void sub_00000001405F9360(Object_1404F7B60* pArg1)
     unsigned char nLocal2 = 61;
     Object_1405F9360_1 tLocal3;
     __stosb((unsigned char*)(&tLocal3.n28), 0, 61);
-    Object_14039A590* pLocal4 = (Object_14039A590*)pLocal1;
-    if ((pLocal1 && !pLocal4->n00) || (char)pArg1->a0A[0])
+    UNIT* pLocal4 = (UNIT*)pLocal1;
+    if ((pLocal1 && !pLocal4->eType) || (char)pArg1->a0A[0])
     {
         if (pLocal1)
         {

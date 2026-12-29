@@ -521,7 +521,7 @@ void SUNITINACTIVE_RestoreInactiveUnits(D2GameStrc* pArg1, void* pArg2)
                 break;
             }
             UnitSetObjectInteractType((UNIT*)hUnit, ptInactiveUnitPrev->n28);
-            pLocal8->nC8 = *(unsigned char*)((char*)ptInactiveUnitPrev + 36);
+            pLocal8->uMisc.tServer.nC8 = *(unsigned char*)((char*)ptInactiveUnitPrev + 36);
             if (ptInactiveUnitPrev->n2C)
             {
                 UnitSetTickCount((UNIT*)hUnit, ptInactiveUnitPrev->n2C);
@@ -1270,7 +1270,7 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
         else if (pArg2->nClass == 59 || pArg2->nClass == 60 || pArg2->nClass == 100)
             pLocal12->n20 = pArg2->dwId;
         else
-            pLocal12->n24 = pArg2->nC8;
+            pLocal12->n24 = pArg2->uMisc.tServer.nC8;
         pLocal12->n2C = UnitGetTickCount(pLocal1);
         pLocal12->n28 = sub_00000001409F4EF0((UNIT*)((Unit*)pLocal1));
         break;

@@ -40,13 +40,11 @@ struct Object_1409E8CC0;
 struct Object_1409E8D90;
 struct Object_1409E8FF0;
 struct Object_1409E9160;
-struct Object_1409E91D0;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
 struct Object_1409E9420;
 struct Object_1409E9710;
 struct Object_1409E9810;
-struct Object_1409E9840;
 struct Object_1409E9A50;
 struct Object_1409E9B00_1;
 struct Object_1409E9B70;
@@ -375,13 +373,6 @@ struct Object_1409E9160
     int n78;                            // 0x78
     int n7C;                            // 0x7C
 };
-struct Object_1409E91D0
-{
-    char _unk0x00[0x70];
-    void* p70;                          // 0x70
-    int n78;                            // 0x78
-    int n7C;                            // 0x7C
-};
 struct Object_1409E91D0_1
 {
     int n00;                            // 0x00
@@ -400,13 +391,6 @@ struct Object_1409E9710
     char _unk0x00[0xBC];
     unsigned char nBC;                  // 0xBC
     unsigned char nBD;                  // 0xBD
-};
-struct Object_1409E9840
-{
-    char _unk0x00[0x50];
-    int n50;                            // 0x50
-    char _unk0x54[0x6A];
-    unsigned char nBE;                  // 0xBE
 };
 struct Object_1409E9A50
 {
@@ -1368,7 +1352,7 @@ int PATH_GetNumberOfPathPoints(D2DynamicPathStrc* pArg1)
 void sub_00000001409E88D0(UNIT* pArg1, int nArg2)
 {
     UNIT* pLocal1 = pArg1;
-    pLocal1->dwSfxLightIndex = nArg2;
+    pLocal1->uMisc.tClient.dwSfxLightIndex = nArg2;
 }
 
 // 0x00000001409E8900
@@ -1647,10 +1631,10 @@ void PATH_SetPathTarget(void* pArg1, void* pArg2)
 // 0x00000001409E91D0
 void PATH_GetTargetTypeAndGUID(void* pArg1, Object_1409E91D0_1* pArg2, Object_1409E91D0_2* pArg3)
 {
-    Object_1409E91D0* pLocal1 = (Object_1409E91D0*)pArg1;
-    pLocal1->p70 || (_wassert(L"ptPath->hTarget", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xA57), 0);
-    pArg2->n00 = pLocal1->n78;
-    pArg3->n00 = pLocal1->n7C;
+    D2DynamicPathStrc* pLocal1 = (D2DynamicPathStrc*)pArg1;
+    ((void *)pLocal1->hTarget) || (_wassert(L"ptPath->hTarget", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xA57), 0);
+    pArg2->n00 = pLocal1->eTargetTOU;
+    pArg3->n00 = pLocal1->dwTargetId;
 }
 
 // 0x00000001409E9240
@@ -1804,9 +1788,9 @@ bool sub_00000001409E9810(Object_1409E9810* pArg1)
 // 0x00000001409E9840
 void sub_00000001409E9840(void* pArg1, unsigned char nArg2)
 {
-    Object_1409E9840* pLocal1 = (Object_1409E9840*)pArg1;
-    !pLocal1->n50 || (_wassert(L"ptPath->eType == PATH_TYPE_IDASTAR", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xB74), 0);
-    pLocal1->nBE = nArg2;
+    D2DynamicPathStrc* pLocal1 = (D2DynamicPathStrc*)pArg1;
+    !pLocal1->eType || (_wassert(L"ptPath->eType == PATH_TYPE_IDASTAR", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xB74), 0);
+    pLocal1->bIDAStarInitError = nArg2;
 }
 
 // 0x00000001409E98A0

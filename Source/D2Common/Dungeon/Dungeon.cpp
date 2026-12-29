@@ -195,10 +195,10 @@ struct Object_14090B530_1
 };
 struct Object_14090B530_2
 {
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
+    int left;                               // 0x00
+    int top;                                // 0x04
+    int right;                              // 0x08
+    int bottom;                             // 0x0C
 };
 struct Object_14090B6B0
 {
@@ -214,10 +214,10 @@ struct Object_14090B6B0_1
 };
 struct Object_14090B6B0_2
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
+    int left;                               // 0x00
+    int top;                                // 0x04
+    int right;                              // 0x08
+    int bottom;                             // 0x0C
 };
 struct Object_14090B7B0
 {
@@ -492,7 +492,7 @@ struct Object_14090DA00_1
 struct Object_14090DB40
 {
     char _unk0x00[0x44];
-    int n44;                            // 0x44
+    int nPlayerUnits;                       // 0x44
 };
 struct Object_14090DBE0
 {
@@ -728,12 +728,12 @@ int sub_000000014090B530(void* pArg1, Object_14090B530_2* pArg2)
     pLocal1 || (_wassert(L"pRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 479), 0);
     Object_14090B530_1* pLocal2 = (Object_14090B530_1*)(&pLocal1->tCoords);
     int nLocal3;
-    sub_00000001409D1750(pLocal2->n10, pLocal2->n14, &nLocal3, &pArg2->n04);
-    sub_00000001409D1750(pLocal2->n10, pLocal2->n14 + pLocal2->n1C, &pArg2->n00, &nLocal3);
-    sub_00000001409D1750(pLocal2->n10 + pLocal2->n18, pLocal2->n14, &pArg2->n08, &nLocal3);
-    sub_00000001409D1750(pLocal2->n10 + pLocal2->n18, pLocal2->n14 + pLocal2->n1C, &nLocal3, &pArg2->n0C);
-    pArg2->n04 <= pArg2->n0C || (_wassert(L"prc->top <= prc->bottom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 489), 0);
-    if (pArg2->n00 > pArg2->n08)
+    sub_00000001409D1750(pLocal2->n10, pLocal2->n14, &nLocal3, &pArg2->top);
+    sub_00000001409D1750(pLocal2->n10, pLocal2->n14 + pLocal2->n1C, &pArg2->left, &nLocal3);
+    sub_00000001409D1750(pLocal2->n10 + pLocal2->n18, pLocal2->n14, &pArg2->right, &nLocal3);
+    sub_00000001409D1750(pLocal2->n10 + pLocal2->n18, pLocal2->n14 + pLocal2->n1C, &nLocal3, &pArg2->bottom);
+    pArg2->top <= pArg2->bottom || (_wassert(L"prc->top <= prc->bottom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 489), 0);
+    if (pArg2->left > pArg2->right)
     {
         _wassert(L"prc->left <= prc->right", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 490);
         return 0;
@@ -746,12 +746,12 @@ int sub_000000014090B6B0(Object_14090B6B0* pArg1, Object_14090B6B0_2* pArg2)
     Object_14090B6B0* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((wchar_t const*)L"pRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 498), 0));
     Object_14090B6B0_1* pLocal2 = (Object_14090B6B0_1*)(&pLocal1->n80);
-    pArg2->n04 = pLocal2->n04;
-    pArg2->n0C = pLocal2->n04 + pLocal2->n0C;
-    pArg2->n00 = pLocal2->n00;
-    pArg2->n08 = pLocal2->n00 + pLocal2->n08;
-    (void)(pArg2->n04 <= pArg2->n0C || (_wassert((wchar_t const*)L"prc->top <= prc->bottom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 506), 0));
-    if (pArg2->n00 > pArg2->n08)
+    pArg2->top = pLocal2->n04;
+    pArg2->bottom = pLocal2->n04 + pLocal2->n0C;
+    pArg2->left = pLocal2->n00;
+    pArg2->right = pLocal2->n00 + pLocal2->n08;
+    (void)(pArg2->top <= pArg2->bottom || (_wassert((wchar_t const*)L"prc->top <= prc->bottom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 506), 0));
+    if (pArg2->left > pArg2->right)
     {
         _wassert((wchar_t const*)L"prc->left <= prc->right", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 507);
         return 0;
@@ -1272,10 +1272,10 @@ void* sub_000000014090CEC0(ROOM* pArg1, void* pArg2)
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x49D), 0));
     (void)(pArg2 || (_wassert((wchar_t const*)L"hClient", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x49E), 0));
     (void)(sValidateClients(pLocal1) || (_wassert((wchar_t const*)L"sValidateClients(ptRoom)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x49F), 0));
-    void* pLocal2 = sub_0000000140910670(&pLocal1->n68);
-    void* pLocal3 = sub_0000000140910580(&pLocal1->n68);
+    void* pLocal2 = sub_0000000140910670(&pLocal1->hClients);
+    void* pLocal3 = sub_0000000140910580(&pLocal1->hClients);
     void* pLocal4 = sub_000000014090FD30(pLocal3, pLocal2, &pArg2);
-    void* pLocal5 = &pLocal1->n68;
+    void* pLocal5 = &pLocal1->hClients;
     return sub_0000000140910760((void***)pLocal5, (void**)pLocal4, (void**)(&pArg2));
 }
 
@@ -1286,11 +1286,11 @@ void* sub_000000014090CFC0(ROOM* pArg1, void* pArg2)
     (void)(pLocal1 || (_wassert((wchar_t const*)L"ptRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4AA), 0));
     (void)(pArg2 || (_wassert((wchar_t const*)L"hClient", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4AB), 0));
     (void)(sValidateClients(pLocal1) || (_wassert((wchar_t const*)L"sValidateClients(ptRoom)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4AC), 0));
-    void* pLocal2 = sub_0000000140910670(&pLocal1->n68);
-    void* pLocal3 = sub_0000000140910580(&pLocal1->n68);
+    void* pLocal2 = sub_0000000140910670(&pLocal1->hClients);
+    void* pLocal3 = sub_0000000140910580(&pLocal1->hClients);
     void* pLocal4 = sub_000000014090FCD0(pLocal3, pLocal2, &pArg2);
-    (void)(pLocal4 != sub_0000000140910670(&pLocal1->n68) || (_wassert((wchar_t const*)L"i != ptRoom->hClients.end()", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4AF), 0));
-    void* pLocal5 = &pLocal1->n68;
+    (void)(pLocal4 != sub_0000000140910670(&pLocal1->hClients) || (_wassert((wchar_t const*)L"i != ptRoom->hClients.end()", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4AF), 0));
+    void* pLocal5 = &pLocal1->hClients;
     return sub_00000001409106A0(pLocal5, pLocal4);
 }
 
@@ -1317,7 +1317,7 @@ int sub_000000014090D1D0(ROOM* pArg1)
 {
     ROOM* pLocal1 = pArg1;
     (void)(pLocal1 || (_wassert((const wchar_t*)L"ptRoom", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4C7), 0));
-    if (sub_0000000140910630(&pLocal1->n68))
+    if (sub_0000000140910630(&pLocal1->hClients))
         ++pLocal1->n10;
     else
         pLocal1->n10 = 0;
@@ -1549,7 +1549,7 @@ void sub_000000014090DB00(ROOM* pArg1)
     ROOM* pLocal1 = pArg1;
     if (!pArg1)
         return;
-    ++pLocal1->n44;
+    ++pLocal1->nPlayerUnits;
 }
 
 // 0x000000014090DB40
@@ -1560,8 +1560,8 @@ void sub_000000014090DB40(void* pArg1)
     {
         return;
     }
-    pLocal1->n44 > 0 || (_wassert(L"ptRoom->nPlayerUnits > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 652), 0);
-    --pLocal1->n44;
+    pLocal1->nPlayerUnits > 0 || (_wassert(L"ptRoom->nPlayerUnits > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 652), 0);
+    --pLocal1->nPlayerUnits;
 }
 
 // 0x000000014090DBA0
@@ -1602,8 +1602,8 @@ void sub_000000014090DCB0(ROOM* pArg1, void** pArg2, void** pArg3)
     (void)(pArg1 || (_wassert((wchar_t const*)L"hRoom", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4B8), 0));
     ROOM* pLocal1 = pArg1;
     (void)(sValidateClients(pLocal1) || (_wassert((wchar_t const*)L"sValidateClients(ptRoom)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x4BA), 0));
-    *pArg2 = sub_00000001409105A0(&pLocal1->n68);
-    *pArg3 = sub_0000000140910C70(&pLocal1->n68);
+    *pArg2 = sub_00000001409105A0(&pLocal1->hClients);
+    *pArg3 = sub_0000000140910C70(&pLocal1->hClients);
 }
 
 // 0x000000014090DD60
@@ -1816,7 +1816,7 @@ void* sub_000000014090E5C0(void* pArg1, int nArg2)
 // 0x000000014090E630
 static int sValidateClients(ROOM* pArg1)
 {
-    void* pLocal1 = &pArg1->n68;
+    void* pLocal1 = &pArg1->hClients;
     void** pLocal2 = (void**)sub_0000000140910580(pLocal1);
     for (void** pLocal3 = (void**)sub_0000000140910670(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {

@@ -271,9 +271,9 @@ void sub_0000000140827520(void* pArg1)
                 g_0000000149E8E830 = 1;
                 ++animationCount;
             }
-            else if (pLocal1->dwFrameCountPrecise > g_000000014998661C)
+            else if (pLocal1->nAnimLength > g_000000014998661C)
                 ++animationCount;
-            g_000000014998661C = pLocal1->dwFrameCountPrecise;
+            g_000000014998661C = pLocal1->nAnimLength;
         }
         else
         {
@@ -282,9 +282,9 @@ void sub_0000000140827520(void* pArg1)
                 ++animationCount;
                 g_0000000149E8E830 = 0;
             }
-            else if (pLocal1->nSeqCurrentFramePrecise < g_000000014998661C)
+            else if (pLocal1->nAnimFrame < g_000000014998661C)
                 ++animationCount;
-            g_000000014998661C = pLocal1->nSeqCurrentFramePrecise;
+            g_000000014998661C = pLocal1->nAnimFrame;
         }
         STATLIST_SetUnitStat(pLocal1, 8, sub_0000000140916110(pLocal1), 0);
     }

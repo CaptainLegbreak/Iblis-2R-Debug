@@ -70,8 +70,8 @@ struct Object_140468750
     unsigned char n26;                      // 0x26
     unsigned char n27;                      // 0x27
     void* p28;                              // 0x28
-    int n30;                                // 0x30
-    void* p38;                              // 0x38
+    int fStaticValid;                       // 0x30
+    void* pnStaticMap;                      // 0x38
 };
 struct Object_14046A3A0
 {
@@ -354,9 +354,9 @@ void sub_0000000140468750()
     while (pLocal1)
     {
         void* pLocal2 = pLocal1->p28;
-        if (pLocal1->p38)
+        if (pLocal1->pnStaticMap)
         {
-            sub_000000014046D120(g_0000000149D46FE0, pLocal1->p38);
+            sub_000000014046D120(g_0000000149D46FE0, pLocal1->pnStaticMap);
         }
         sub_000000014046D0C0((Object_14046D000*)g_0000000149D46F40, pLocal1);
         pLocal1 = (Object_140468750*)pLocal2;
@@ -423,11 +423,11 @@ void* DLIGHTMAP_MakeLightEntry(UNIT* pArg1, int nArg2, int nArg3, unsigned char 
         pLocal1->n26 = nArg6;
         pLocal1->n27 = nArg7;
         (*(Object_140468750 **)&pLocal1->p28) = (*(Object_140468750**)&g_0000000149D4B880);
-        pLocal1->n30 = 0;
+        pLocal1->fStaticValid = 0;
         if (nArg2 == 2)
-            pLocal1->p38 = sub_000000014046D060(g_0000000149D46FE0);
+            pLocal1->pnStaticMap = sub_000000014046D060(g_0000000149D46FE0);
         else
-            pLocal1->p38 = nullptr;
+            pLocal1->pnStaticMap = nullptr;
         (*(Object_140468750**)&g_0000000149D4B880) = pLocal1;
         return pLocal1;
     }
@@ -562,13 +562,13 @@ void sub_00000001404690B0(ROOM* pArg1)
                 int nLocal5 = UnitGetGameY(pLocal2);
                 int nLocal6 = pLocal1->n18 >> 3;
                 if (COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal4 + nLocal6, nLocal5) == pArg1)
-                    pLocal1->n30 = 0;
+                    pLocal1->fStaticValid = 0;
                 else if (COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal4 - nLocal6, nLocal5) == pArg1)
-                    pLocal1->n30 = 0;
+                    pLocal1->fStaticValid = 0;
                 else if (COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal4, nLocal5 + nLocal6) == pArg1)
-                    pLocal1->n30 = 0;
+                    pLocal1->fStaticValid = 0;
                 else if (COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal4, nLocal5 - nLocal6) == pArg1)
-                    pLocal1->n30 = 0;
+                    pLocal1->fStaticValid = 0;
             }
         }
         pLocal1 = ((Object_140468750 *)pLocal1->p28);
@@ -1208,10 +1208,10 @@ static void DLIGHTMAP_BuildLightMask(Object_14046A290* pArg1)
             DLIGHTMAP_BlendLightCell(nLocal20, nLocal32);
         }
     }
-    (void)(((Object_140468750*)pArg1)->n30 == 0 || (_wassert((wchar_t const*)L"!ptLight->fStaticValid", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4A2), 0));
-    (void)(((int *)((Object_140468750*)pArg1)->p38) || (_wassert((wchar_t const*)L"ptLight->pnStaticMap", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4A3), 0));
+    (void)(((Object_140468750*)pArg1)->fStaticValid == 0 || (_wassert((wchar_t const*)L"!ptLight->fStaticValid", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4A2), 0));
+    (void)(((int *)((Object_140468750*)pArg1)->pnStaticMap) || (_wassert((wchar_t const*)L"ptLight->pnStaticMap", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4A3), 0));
     int nLocal33 = 32 - (((Object_140468750*)pArg1)->n18 >> 3);
-    int* pLocal34 = ((int *)((Object_140468750*)pArg1)->p38);
+    int* pLocal34 = ((int *)((Object_140468750*)pArg1)->pnStaticMap);
     for (int nLocal35 = 0; nLocal35 <= nLocal1; ++nLocal35)
     {
         int nLocal36 = nLocal33 + nLocal35;
@@ -1221,7 +1221,7 @@ static void DLIGHTMAP_BuildLightMask(Object_14046A290* pArg1)
             ++pLocal34;
         }
     }
-    ((Object_140468750*)pArg1)->n30 = 1;
+    ((Object_140468750*)pArg1)->fStaticValid = 1;
 }
 
 // 0x000000014046B4E0
@@ -1246,10 +1246,10 @@ static void DLIGHTMAP_AddMaskedAreaLight(Object_140468750* pArg1)
     nLocal4 = nLocal4 + nLocal3 + 1;
     if (nLocal4 < g_0000000149D4B88C)
         return;
-    (void)(((int *)pArg1->p38) || (_wassert((wchar_t const*)L"ptLight->pnStaticMap", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4D3), 0));
-    (void)(pArg1->n30 != 0 || (_wassert((wchar_t const*)L"ptLight->fStaticValid", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4D4), 0));
+    (void)(((int *)pArg1->pnStaticMap) || (_wassert((wchar_t const*)L"ptLight->pnStaticMap", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4D3), 0));
+    (void)(pArg1->fStaticValid != 0 || (_wassert((wchar_t const*)L"ptLight->fStaticValid", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp", 0x4D4), 0));
     int nLocal5 = pArg1->n24 * 0x10000 / pArg1->n18;
-    int* pLocal6 = ((int *)pArg1->p38);
+    int* pLocal6 = ((int *)pArg1->pnStaticMap);
     for (int nLocal7 = 0; nLocal7 <= nLocal3; ++nLocal7)
     {
         int nLocal8 = nLocal2 + nLocal7 * 8;
@@ -1291,10 +1291,10 @@ static bool DLIGHTMAP_UpdateLight(Object_140468C10* pArg1, int nArg2)
     {
         if (((Object_140468750*)pArg1)->n0C == 2)
         {
-            ((Object_140468750*)pArg1)->n30 = 0;
-            if (((Object_140468750*)pArg1)->p38)
-                sub_000000014046D120(g_0000000149D46FE0, ((Object_140468750*)pArg1)->p38);
-            ((Object_140468750*)pArg1)->p38 = nullptr;
+            ((Object_140468750*)pArg1)->fStaticValid = 0;
+            if (((Object_140468750*)pArg1)->pnStaticMap)
+                sub_000000014046D120(g_0000000149D46FE0, ((Object_140468750*)pArg1)->pnStaticMap);
+            ((Object_140468750*)pArg1)->pnStaticMap = nullptr;
         }
         if (((Object_140468750*)pArg1)->n1C > ((Object_140468750*)pArg1)->n18)
             ((Object_140468750*)pArg1)->n18 += 8;
@@ -1321,11 +1321,11 @@ static void sub_000000014046B990(Object_140468750* pArg1, int nArg2)
     }
     if (pArg1->n0C == 2)
     {
-        if (!pArg1->n30)
+        if (!pArg1->fStaticValid)
         {
-            if (!pArg1->p38)
+            if (!pArg1->pnStaticMap)
             {
-                pArg1->p38 = sub_000000014046D060(g_0000000149D46FE0);
+                pArg1->pnStaticMap = sub_000000014046D060(g_0000000149D46FE0);
             }
             DLIGHTMAP_BuildLightMask((Object_14046A290*)pArg1);
         }

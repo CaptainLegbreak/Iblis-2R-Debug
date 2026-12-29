@@ -469,7 +469,7 @@ int SKILLS_SrvDo088_AndrialSpray(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int 
     nLocal5 += nLocal9;
     nLocal6 += nLocal8;
     int nLocal10 = pArg2->n60 >> 8;
-    int nLocal11 = pArg2->nSeqCurrentFramePrecise >> 8;
+    int nLocal11 = pArg2->nAnimFrame >> 8;
     for (int nLocal12 = nLocal10 + 1; nLocal12 <= nLocal11; ++nLocal12)
     {
         int nLocal13 = nLocal12 - 4;
@@ -1960,8 +1960,8 @@ int sub_0000000140E63800(UNIT* pArg1)
     }
     else
     {
-        unsigned int nLocal6 = pLocal1->dwFrameCountPrecise >> 8;
-        int nLocal7 = pLocal1->nSeqCurrentFramePrecise >> 8;
+        unsigned int nLocal6 = pLocal1->nAnimLength >> 8;
+        int nLocal7 = pLocal1->nAnimFrame >> 8;
         Object_140E63800* pctAnimInfo = (Object_140E63800*)sub_00000001409F6000(pArg1);
 #line 2330 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillMonst.cpp"
         BC_ASSERT_TEXT(nLocal6 <= pctAnimInfo->dwFrames, "(DWORD)nLength <= pctAnimInfo->dwFrames");

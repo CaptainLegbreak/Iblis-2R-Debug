@@ -1062,7 +1062,7 @@ int sub_0000000140DE0780(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     sub_0000000140CC53A0(pLocal2);
     MONSTERREGION_RecordMonsterKill(&((void**)&pArg1->aptMonsterRegions)[0], pLocal2);
     sub_0000000140D9BD00(pArg1, pLocal2, pArg2);
-    sub_0000000140D9DCD0(pArg1, pLocal2->pQuestEventList);
+    sub_0000000140D9DCD0(pArg1, pLocal2->uMisc.tServer.pQuestEventList);
     UnitSetQuestEventList(pLocal2, nullptr);
     SKILLS_ClearMonsterMinionOwnership(pLocal2);
     unsigned char nLocal3 = 1;

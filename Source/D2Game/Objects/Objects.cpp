@@ -35,7 +35,6 @@ struct Group_140D92010_1;
 struct Group_140D94A60_8;
 struct Object_14090B9F0;
 struct UNIT;
-struct Object_1409FF260;
 struct Object_140D95230;
 struct Object_140D8EE70_4;
 struct D2GameStrc;
@@ -794,7 +793,7 @@ void OBJECTS_InitHandler(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4,
             UNITS_ChangeAnimMode((UNIT*)pArg2, nMode);
         }
     }
-    UNITS_SetTimerArg((Object_1409FF260*)pArg2, sub_0000000140D93A20(pArg1));
+    UNITS_SetTimerArg((UNIT*)pArg2, sub_0000000140D93A20(pArg1));
 }
 
 // 0x0000000140D8F920

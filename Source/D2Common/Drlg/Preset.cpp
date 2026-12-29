@@ -377,7 +377,7 @@ struct Object_140B432A0
     char _unk0x70[0xC];
     int n7C;                                // 0x7C
     char _unk0x80[0x10];
-    Object_140B432A0_1* p90;                // 0x90
+    Object_140B432A0_1* ptDrlgTiles;        // 0x90
 };
 struct Object_140B40F20_5
 {
@@ -3251,13 +3251,13 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
 // 0x0000000140B432A0
 static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B432A0_3* pArg3, long long nArg4, int nArg5)
 {
-    (void)(pArg1->p90 || (_wassert((wchar_t const*)L"ptRoom->ptDrlgTiles", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp", 0x99E), 0));
+    (void)(pArg1->ptDrlgTiles || (_wassert((wchar_t const*)L"ptRoom->ptDrlgTiles", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp", 0x99E), 0));
     DrlgCoords tLocal1 = {};
     tLocal1.nBackCornerTileX = pArg3->n00 - 1;
     tLocal1.nBackCornerTileY = pArg3->n04 - 1;
     tLocal1.nSizeTileX = pArg3->n08 + 2;
     tLocal1.nSizeTileY = pArg3->n0C + 2;
-    void* pLocal2 = &pArg1->p90->n20;
+    void* pLocal2 = &pArg1->ptDrlgTiles->n20;
     Object_140B4F200* pLocal3 = (Object_140B4F200*)sub_0000000140B4C780(pLocal2);
     for (Object_140B4F200* pLocal4 = (Object_140B4F200*)sub_0000000140B4C9B0(pLocal2); pLocal3 != pLocal4; ++pLocal3)
     {

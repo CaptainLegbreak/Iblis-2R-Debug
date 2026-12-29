@@ -1462,7 +1462,7 @@ void ACT1Q4_OnCainGibbet(D2GameStrc* ptGame, UNIT* hGibbet)
     ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(ptGame, 0, hGibbet, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q4_UnitIterate_SetCompletionFlag);
     pQuest->nStatusFlags = 0;
     QUESTS_UnitIterate(pQuest, 6, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT1Q4_UnitIterate_StatusCyclerEx, true);
-    int nFrames = ((hGibbet)->dwFrameCountPrecise << 8) / UnitGetAnimSpeed(hGibbet) >> 8;
+    int nFrames = ((hGibbet)->nAnimLength << 8) / UnitGetAnimSpeed(hGibbet) >> 8;
     EVENT_SetEvent(pQuest->pGame, hGibbet, 7, pQuest->pGame->nFrame + (nFrames - 17 > 1 ? nFrames - 17 : 1), 0, 0, 0);
     pState->bGibbetOpened = 1;
     SUNIT_AttachSound(hGibbet, 15, nullptr);

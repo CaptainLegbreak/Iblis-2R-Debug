@@ -184,7 +184,7 @@ struct Object_14053A170_1
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-    void* p08;                              // 0x08
+    void* ptCofData;                        // 0x08
 };
 struct Object_14053F390
 {
@@ -306,7 +306,7 @@ struct Object_14053C910_1
 };
 struct Object_14053C9A0_1
 {
-    int n00;                                // 0x00
+    int eType;                              // 0x00
     int n04;                                // 0x04
     int n08;                                // 0x08
     char _unk0x0C[0xA4];
@@ -326,7 +326,7 @@ struct Object_14053CB60
     unsigned short _unk0x22;
     int _unk0x24;
     void* _unk0x28[9];
-    void* p70;                          // 0x70
+    void* hCel;                             // 0x70
     void* _unk0x78[1];
 };
 struct Object_14053CB60_1
@@ -353,7 +353,7 @@ struct Object_14053D6B0_1
 struct Object_14053D8E0_2
 {
     char _unk0x00[0x18];
-    void* p18;                              // 0x18
+    void* lpbData;                          // 0x18
 };
 struct Object_14053D9E0_1
 {
@@ -483,7 +483,7 @@ struct Object_14053EBF0_7
 struct Object_14053EBF0_8
 {
     char _unk0x00[0x2];
-    unsigned char n02;                  // 0x02
+    unsigned char bNumDirections;           // 0x02
 };
 struct Object_14053EBF0_9
 {
@@ -1847,7 +1847,7 @@ void sub_000000014053C9A0(void* pArg1, int nArg2, int nArg3)
     {
         if (pLocal2->n04 == nArg2)
         {
-            (void)(pLocal2->n00 == 1 || (_wassert((wchar_t const*)L"ptOverlayCurr->eType == OVERLAY_TIMED", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 818), 0));
+            (void)(pLocal2->eType == 1 || (_wassert((wchar_t const*)L"ptOverlayCurr->eType == OVERLAY_TIMED", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 818), 0));
             pLocal2->n08 = nArg3;
         }
         pLocal2 = pLocal2->pB0;
@@ -1914,9 +1914,9 @@ void GFX_GetUnitCelOffsets(void* pArg1, unsigned char nArg2, Object_14053CB60_1*
     {
         return;
     }
-    tLocal1.p70 || (_wassert(L"tCelContext.hCel", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xE7E), 0);
-    pArg3->n00 = sub_0000000143EACE90((Object_143EACDD0*)tLocal1.p70);
-    pArg4->n00 = sub_0000000143EACEF0(tLocal1.p70);
+    tLocal1.hCel || (_wassert(L"tCelContext.hCel", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xE7E), 0);
+    pArg3->n00 = sub_0000000143EACE90((Object_143EACDD0*)tLocal1.hCel);
+    pArg4->n00 = sub_0000000143EACEF0(tLocal1.hCel);
 }
 
 // 0x000000014053CE30
@@ -2140,8 +2140,8 @@ void* sub_000000014053D8E0(void* pArg1, int nArg2)
     Object_14053A170_1* pLocal5 = (Object_14053A170_1*)sub_0000000140547B70(pLocal4, pLocal3, &nArg2);
     if ((void*)pLocal5 != (void*)sub_000000014054BCA0(pLocal2) && pLocal5->n00 == nArg2)
     {
-        (void)(((Object_14053D8E0_2 *)pLocal5->p08)->p18 || (_wassert((wchar_t const*)L"iter->ptCofData->lpbData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x4DE), 0));
-        return ((Object_14053D8E0_2 *)pLocal5->p08)->p18;
+        (void)(((Object_14053D8E0_2 *)pLocal5->ptCofData)->lpbData || (_wassert((wchar_t const*)L"iter->ptCofData->lpbData", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x4DE), 0));
+        return ((Object_14053D8E0_2 *)pLocal5->ptCofData)->lpbData;
     }
     return nullptr;
 }
@@ -2552,7 +2552,7 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
         {
             sub_0000000140547050(&pLocal16);
         }
-        pLocal16->n02 <= 64 || (_wassert(L"swapCofHeader->bNumDirections <= 64", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 540), 0);
+        pLocal16->bNumDirections <= 64 || (_wassert(L"swapCofHeader->bNumDirections <= 64", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 540), 0);
         unsigned int nLocal17 = 24;
         pLocal11 = (Object_14053EBF0_12*)(&((char*)pLocal11)[nLocal17]);
         nLocal12 -= nLocal17;
@@ -2837,7 +2837,7 @@ static int sub_000000014053FCB0(void* pArg1, void* pArg2)
     void* pLocal2 = &pLocal1->n28;
     for (Object_14053A170_1* pLocal3 = (Object_14053A170_1*)sub_000000014054BB40(pLocal2); (void*)pLocal3 != (void*)sub_000000014054BCA0(pLocal2); ++pLocal3)
     {
-        if (pLocal3->p08 == pArg2)
+        if (pLocal3->ptCofData == pArg2)
         {
             sub_000000014054BCC0((Object_14054BCC0_2*)pLocal2, (Object_14054BCC0*)pLocal3);
             return 1;
@@ -2867,7 +2867,7 @@ static int sub_000000014053FD70(void* pArg1, int nArg2, Object_14053A170_1** pAr
         else
         {
             *pArg3 = nullptr;
-            (void)(sub_000000014053FCB0(pArg1, pLocal5->p08) || 0 || (_wassert((wchar_t const*)"0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x539), 0));
+            (void)(sub_000000014053FCB0(pArg1, pLocal5->ptCofData) || 0 || (_wassert((wchar_t const*)"0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0x539), 0));
             return 1;
         }
     }

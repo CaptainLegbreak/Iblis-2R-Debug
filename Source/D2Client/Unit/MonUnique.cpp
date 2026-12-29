@@ -571,7 +571,7 @@ void MONUNIQUE_InitUModLight(UNIT* pArg1, int nArg2, int nArg3)
         pLocal2 = DLIGHTMAP_MakeLightEntry(pArg1, 0, 7, 255, pLocal7->lightR, pLocal7->lightG, pLocal7->lightB);
     }
     UnitSetSfxData(pArg1, pLocal2);
-    CUNIT_SetStartLight((Object_14039F580*)pArg1, DLIGHTMAP_GetLightSize(pLocal2));
+    CUNIT_SetStartLight((UNIT*)pArg1, DLIGHTMAP_GetLightSize(pLocal2));
 }
 
 // 0x0000000140693180

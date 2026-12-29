@@ -839,7 +839,7 @@ void sub_000000014070F310(UNIT* hUnit, int nArg2)
 #line 862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp"
             BC_ASSERT(UnitGetMode(hUnit) == PMODE_CAST);
         }
-        int nLocal3 = hUnit->dwFrameCountPrecise - hUnit->nSeqCurrentFramePrecise;
+        int nLocal3 = hUnit->nAnimLength - hUnit->nAnimFrame;
         int nLocal4 = hUnit->wAnimSpeed;
         if (nLocal4 > 0)
             nLocal1 = (nLocal3 - 1) / nLocal4;
@@ -858,9 +858,9 @@ void sub_000000014070F310(UNIT* hUnit, int nArg2)
         BC_ASSERT(!hUnit->hAnimSequence);
         int nLocal6 = hUnit->wAnimSpeed;
         int nLocal7 = nLocal1 * nLocal6;
-        if (nLocal7 < hUnit->dwFrameCountPrecise)
-            hUnit->nSeqCurrentFramePrecise = hUnit->dwFrameCountPrecise - nLocal7 - 1;
-        if (pLocal2 && sub_00000001409DCB60((Object_14039A590*)hUnit, 0) <= hUnit->nSeqCurrentFramePrecise >> 8)
+        if (nLocal7 < hUnit->nAnimLength)
+            hUnit->nAnimFrame = hUnit->nAnimLength - nLocal7 - 1;
+        if (pLocal2 && sub_00000001409DCB60((UNIT*)hUnit, 0) <= hUnit->nAnimFrame >> 8)
         {
             int nLocal8 = SkillsGetLevel(hUnit, (Object_1409D5AE0*)pLocal2, 1, 0);
             int nLocal9 = sub_00000001409D54B0(pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp", 909);

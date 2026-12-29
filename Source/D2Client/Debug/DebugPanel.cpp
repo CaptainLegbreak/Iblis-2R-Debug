@@ -4535,7 +4535,7 @@ static void sub_0000000140663C00()
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
     Object_140663C00 tLocal3;
-    sub_000000014113DD30(pLocal2, &tLocal3, (Object_14039A590*)pLocal1, 1, 0);
+    sub_000000014113DD30(pLocal2, &tLocal3, (UNIT*)pLocal1, 1, 0);
     if (sub_000000014067AF70(&tLocal3))
     {
         int nLocal4 = sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(&tLocal3));
@@ -4551,7 +4551,7 @@ static void sub_0000000140663C00()
             return;
         }
         Object_140663C00 tLocal10;
-        sub_000000014113DD30(pLocal2, &tLocal10, (Object_14039A590*)pLocal9, 1, 0);
+        sub_000000014113DD30(pLocal2, &tLocal10, (UNIT*)pLocal9, 1, 0);
         if (pLocal6)
         {
             unsigned char nLocal11 = 0;

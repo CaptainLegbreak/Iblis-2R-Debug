@@ -34,7 +34,6 @@ struct Item_14011C0A0;
 struct Object_140356B90;
 struct Object_14038C1A0;
 struct Object_14039F530;
-struct Object_14039F580;
 struct Object_1403A64E0;
 struct Object_1403A64E0_1;
 struct Object_1403A95A0;
@@ -181,7 +180,7 @@ void sub_000000014039F3F0();   // 0x000000014039F3F0
 int CUNIT_TickDrawDelay(void* pArg1);   // 0x000000014039F450
 void sub_000000014039F4E0(void* pArg1);   // 0x000000014039F4E0
 int sub_000000014039F530(Object_14039F530* pArg1);   // 0x000000014039F530
-void CUNIT_SetStartLight(Object_14039F580* pArg1, int nArg2);   // 0x000000014039F580
+void CUNIT_SetStartLight(UNIT* pArg1, int nArg2);   // 0x000000014039F580
 void sub_000000014039F5E0(UNIT* pArg1, int nArg2);   // 0x000000014039F5E0
 void CUNIT_SetOverlayWithSound(void* pArg1, int nArg2, int nArg3);   // 0x000000014039F770
 int CUNIT_IsHostileTo(UNIT* pArg1, UNIT* pArg2, int nArg3);   // 0x000000014039F820
@@ -220,7 +219,7 @@ void sub_00000001403A95E0(Object_1403A95E0* pArg1);   // 0x00000001403A95E0
 
 // CUnitEvent.cpp
 void sub_000000014063C0B0(UNIT* hUnit);   // 0x000000014063C0B0
-void* sub_000000014063C170(Object_14039A590* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8);   // 0x000000014063C170
+void* sub_000000014063C170(UNIT* hUnit, int nArg2, int nArg3, int nArg4, int nArg5, void* pArg6, int nArg7, int nArg8);   // 0x000000014063C170
 void sub_000000014063C2A0(UNIT* hUnit, int nArg2, int nArg3);   // 0x000000014063C2A0
 int sub_000000014063C3E0(int nArg1, UNIT* pArg2, void* pArg3, void* pArg4);   // 0x000000014063C3E0
 void sub_000000014063C4D0(int nArg1, void* pArg2);   // 0x000000014063C4D0
@@ -1286,7 +1285,7 @@ int sub_00000001409D7CF0(void*);   // 0x00000001409D7CF0
 int sub_00000001409D7D60(void*, unsigned char);   // 0x00000001409D7D60
 int sub_00000001409D8060(void*, void*, void*, int, void*);   // 0x00000001409D8060
 void sub_00000001409D8A20(void*, int, int);   // 0x00000001409D8A20
-int sub_00000001409DCB60(Object_14039A590*, int);   // 0x00000001409DCB60
+int sub_00000001409DCB60(UNIT*, int);   // 0x00000001409DCB60
 void PATH_AllocDynamicPath(void*, int, int, void*, int);   // 0x00000001409E7210
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_00000001409E82A0(void*);   // 0x00000001409E82A0

@@ -3035,7 +3035,7 @@ int SKILLS_GetClassSkillId(unsigned char ver, int nClass, int nIdx)
     void* pLocal3;
     if (nIdx < 0 || nIdx >= *(int*)(pLocal3 = (unsigned char*)&pLocal1->numSkillsByClass, sub_0000000140597370(pLocal3, (void*)(long long)nClass)))
         return -1;
-    return *(short*)((void*)&pLocal1->tbl11F0[(long long)(nClass * pLocal1->n11E8 + nIdx)]);
+    return *(short*)((void*)&pLocal1->tbl11F0[(long long)(nClass * pLocal1->nMaxSkillsForAnyClass + nIdx)]);
 }
 
 // 0x00000001409DA550

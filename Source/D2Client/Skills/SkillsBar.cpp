@@ -19,7 +19,7 @@ struct Object_140730010_2;
 struct Object_140730C20_1;
 struct Object_1407317A0;
 struct Room;
-struct UNIT_in2F360;
+struct UNIT;
 
 
 struct Group_14072F360_7
@@ -59,14 +59,6 @@ struct Object_1407317A0
 {
     char _unk0x00[0x30];
     int n30;                                // 0x30
-};
-struct UNIT_in2F360
-{
-    char _unk0x00[0xB9];
-    unsigned char nB9;                  // 0xB9
-    char _unk0xBA[0x1A];
-    unsigned short nD4;                 // 0xD4
-    unsigned short nD6;                 // 0xD6
 };
 
 
@@ -355,12 +347,12 @@ int sub_000000014072F020(void* pArg1, int nArg2, int nArg3)
 // 0x000000014072F360
 int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
 {
-    void* pLocal1 = UNITS_GetUsedSkill((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
+    void* pLocal1 = UNITS_GetUsedSkill((UNIT*)((UNIT*)((UNIT*)pArg1)));
     if (!pLocal1)
     {
         return 0;
     }
-    if ((void*)((UNIT_in2F360*)pArg1) == ((UNIT_in2F360*)UnitGetControl(UnitGetControlIndex())) && sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 469) == nArg2)
+    if ((void*)((UNIT*)pArg1) == ((UNIT*)UnitGetControl(UnitGetControlIndex())) && sub_00000001409D54B0(pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 469) == nArg2)
     {
         int nLocal2 = SKILLS_GetFlags((D2SkillStrc*)pLocal1);
         if (nLocal2 & 1)
@@ -368,34 +360,34 @@ int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
             return 0;
         }
     }
-    int nLocal3 = UnitGetType((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1))) == 1;
+    int nLocal3 = UnitGetType((UNIT*)((UNIT*)((UNIT*)pArg1))) == 1;
     Object_14072F360* pLocal4 = (Object_14072F360*)pLocal1;
     pLocal4->n34 = 0;
     int nLocal6;
     int nLocal5;
     if (nLocal3)
     {
-        if (((UNIT_in2F360*)pArg1)->nB9)
+        if (((UNIT*)pArg1)->uMisc.tClient.bHasDest)
         {
-            pLocal4->n18 = ((UNIT_in2F360*)pArg1)->nD4;
-            pLocal4->n1C = ((UNIT_in2F360*)pArg1)->nD6;
+            pLocal4->n18 = ((UNIT*)pArg1)->uMisc.tClient.wDestX;
+            pLocal4->n1C = ((UNIT*)pArg1)->uMisc.tClient.wDestY;
         }
         else
         {
-            pLocal4->n18 = UnitGetGameX((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
-            pLocal4->n1C = UnitGetGameY((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
+            pLocal4->n18 = UnitGetGameX((UNIT*)((UNIT*)((UNIT*)pArg1)));
+            pLocal4->n1C = UnitGetGameY((UNIT*)((UNIT*)((UNIT*)pArg1)));
         }
 #line 498 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp"
-        BC_ASSERT_TEXT(!((UNIT_in2F360*)UnitGetEnemy((UNIT*)((UNIT_in2F360*)pArg1))), "UnitGetEnemy(hUnit) == nullptr");
-        if (!sub_0000000140704960((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)), &nLocal5, &nLocal6))
+        BC_ASSERT_TEXT(!((UNIT*)UnitGetEnemy((UNIT*)((UNIT*)pArg1))), "UnitGetEnemy(hUnit) == nullptr");
+        if (!sub_0000000140704960((UNIT*)((UNIT*)((UNIT*)pArg1)), &nLocal5, &nLocal6))
         {
             return 0;
         }
         Group_14072F360_7 tGroup7;
         tGroup7.nLocal7 = nLocal5;
         tGroup7.nLocal8 = nLocal6;
-        int nLocal9 = GetCachedSizeX((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
-        void* pLocal10 = UnitGetRoom((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
+        int nLocal9 = GetCachedSizeX((UNIT*)((UNIT*)((UNIT*)pArg1)));
+        void* pLocal10 = UnitGetRoom((UNIT*)((UNIT*)((UNIT*)pArg1)));
         void* pLocal11 = COLLISION_FindFreeSpotWithStep((ROOM*)pLocal10, (D2CoordStrc*)(&tGroup7.nLocal7), nLocal9, 0x3C01, 0);
         if (!pLocal11)
         {
@@ -406,24 +398,24 @@ int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
     }
     else
     {
-        if (!sub_0000000140704960((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)), &nLocal5, &nLocal6))
+        if (!sub_0000000140704960((UNIT*)((UNIT*)((UNIT*)pArg1)), &nLocal5, &nLocal6))
         {
             return 0;
         }
-        if (!SKILLSBAR_CanTargetRoom((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)), nArg2, nLocal5, nLocal6))
+        if (!SKILLSBAR_CanTargetRoom((UNIT*)((UNIT*)((UNIT*)pArg1)), nArg2, nLocal5, nLocal6))
         {
             return 0;
         }
-        if (!SKILLS_AdjustTargetPosition(((UNIT_in2F360*)pArg1), nArg2, nArg3, (Object_140704840*)(&nLocal5), (Object_140704840*)(&nLocal6)))
+        if (!SKILLS_AdjustTargetPosition(((UNIT*)pArg1), nArg2, nArg3, (Object_140704840*)(&nLocal5), (Object_140704840*)(&nLocal6)))
         {
             return 0;
         }
     }
     int nLocal12 = nLocal6;
     int nLocal13 = nLocal5;
-    void* pLocal14 = UnitGetRoom((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
+    void* pLocal14 = UnitGetRoom((UNIT*)((UNIT*)((UNIT*)pArg1)));
     void* pLocal15 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal14, nLocal13, nLocal12);
-    int nLocal16 = PATH_GetUnitCollisionPattern((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
+    int nLocal16 = PATH_GetUnitCollisionPattern((UNIT*)((UNIT*)((UNIT*)pArg1)));
     int nLocal17 = nLocal6;
     int nLocal18 = nLocal5;
     sub_0000000140A364D0(pLocal15, nLocal18, nLocal17, nLocal16, 128);
@@ -431,15 +423,15 @@ int sub_000000014072F360(UNIT* pArg1, int nArg2, int nArg3)
     pLocal4->n28 = nLocal6;
     if (nLocal3)
     {
-        void* pLocal19 = ((UNIT_in2F360*)UnitGetEnemy((UNIT*)((UNIT_in2F360*)pArg1)));
+        void* pLocal19 = ((UNIT*)UnitGetEnemy((UNIT*)((UNIT*)pArg1)));
         if (pLocal19)
         {
-            pLocal4->n2C = UnitGetType((UNIT*)((UNIT_in2F360*)pLocal19));
-            pLocal4->n30 = UnitGetIdEx((UNIT*)((UNIT_in2F360*)pLocal19), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 544);
+            pLocal4->n2C = UnitGetType((UNIT*)((UNIT*)pLocal19));
+            pLocal4->n30 = UnitGetIdEx((UNIT*)((UNIT*)pLocal19), "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Skills\\SkillsBar.cpp", 544);
         }
     }
     SKILLS_SetFlags((D2SkillStrc*)pLocal1, 0x1080);
-    sub_0000000140707A60((UNIT*)((UNIT_in2F360*)((UNIT_in2F360*)pArg1)));
+    sub_0000000140707A60((UNIT*)((UNIT*)((UNIT*)pArg1)));
     return 1;
 }
 

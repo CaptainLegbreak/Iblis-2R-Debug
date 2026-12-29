@@ -194,17 +194,17 @@ UNIT,0x40,hAnimSequence,blizzard,assert text
 UNIT,0x48,dwSeqMode,community,
 UNIT,0x4C,nSeqCurrentFramePrecise,community,accessor
 UNIT,0x54,dwSeqSpeed,community,
-UNIT,0x5C,dwSeqFrame,community,accessor
+UNIT,0x5C,nAnimFrame,blizzard,assert text
 UNIT,0x60,dwFrameCountPrecise,community,
-UNIT,0x64,dwSeqFrameCount,community,accessor
+UNIT,0x64,nAnimLength,blizzard,assert text
 UNIT,0x68,wAnimSpeed,community,accessor
 UNIT,0x6A,nActionFrame,community,accessor
 UNIT,0x70,pUpdateUnit,community,accessor
-UNIT,0x78,pRoomTileData,community,accessor
+UNIT,0x78,uGfx,blizzard,assert text
 UNIT,0x88,pStatListEx,community,
 UNIT,0x90,pInventory,community,
 UNIT,0x98,lock_critsec,community,accessor
-UNIT,0xA8,pUnitSfxData,community,accessor
+UNIT,0xA8,uMisc,blizzard,assert text
 UNIT,0xB4,dwSfxLightIndex,community,accessor
 UNIT,0xC0,pQuestEventList,community,accessor
 UNIT,0xD8,pGame,community,
@@ -244,3 +244,8 @@ SCLIENT,0x2B8,bAct,blizzard,assert text
 TStats,0x0,hCloth,blizzard,assert text
 TStats,0x1C,dwFlags,blizzard,assert text
 TStats,0x30,tBase,blizzard,assert text
+UNIT,0x18C,tSimulationStateCopy,blizzard,assert text
+ROOM,0x44,nPlayerUnits,blizzard,assert text
+ROOM,0x68,hClients,blizzard,assert text
+D2DataTablesStrc,0x11E8,nMaxSkillsForAnyClass,blizzard,assert text
+Object_1406C4930_1,0x14,ptInst,blizzard,assert text

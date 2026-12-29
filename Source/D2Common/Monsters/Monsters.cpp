@@ -144,7 +144,7 @@ int sub_0000000140ADB7C0(UNIT* hUnit, int nArg2)
         if (nLocal1 == 14)
             nLocal2 = hUnit->nSeqCurrentFrame >> 8;
         else
-            nLocal2 = hUnit->nSeqCurrentFramePrecise >> 8;
+            nLocal2 = hUnit->nAnimFrame >> 8;
         Object_140ADB7C0* monsterInfo = (Object_140ADB7C0*)UnitGetMonsterData(hUnit);
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Monsters\\Monsters.cpp"
         BC_ASSERT(monsterInfo != nullptr);

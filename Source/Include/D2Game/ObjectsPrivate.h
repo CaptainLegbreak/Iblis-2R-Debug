@@ -35,7 +35,6 @@ struct D2CoordStrc;
 struct Object_14090BF60_2;
 struct Object_140914E60;
 struct TStats;
-struct Object_1409FF260;
 struct Object_140A3EBC0;
 struct Object_140A74310;
 struct Object_140ADBD30;
@@ -209,7 +208,7 @@ int UNITS_GetAttackRate(void*);   // 0x00000001409FCE30
 bool sub_00000001409FD3D0(void*);   // 0x00000001409FD3D0
 void* Weapon(UNIT*);   // 0x00000001409FD420
 int UNITS_TestCollisionBetweenInteractingUnits(UNIT*, UNIT*, int);   // 0x00000001409FE3D0
-void UNITS_SetTimerArg(Object_1409FF260*, void*);   // 0x00000001409FF260
+void UNITS_SetTimerArg(UNIT*, void*);   // 0x00000001409FF260
 Object_140D93A90* sub_00000001409FF2C0(UNIT*);   // 0x00000001409FF2C0
 D2ObjectsTxt* UNITS_GetObjectTxtRecordFromObject(UNIT*);   // 0x00000001409FF8A0
 int sub_0000000140A0A6C0(void*, int*);   // 0x0000000140A0A6C0

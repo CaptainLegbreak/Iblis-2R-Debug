@@ -74,7 +74,7 @@ void sub_0000000140705780(void* hUnit, void* pArg2, int nArg3, int nArg4, int nA
 void sub_0000000140705C70(void* hUnit, void* pArg2, int nArg3, int nArg4, int nArg5, unsigned int nArg6, int nArg7);   // 0x0000000140705C70
 int sub_0000000140706510(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140706510
 void* SKILLS_ScanFindUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int* pArg7);   // 0x00000001407065A0
-void* sub_00000001407066A0(Object_14039A590* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, void* pArg9);   // 0x00000001407066A0
+void* sub_00000001407066A0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, void* pArg9);   // 0x00000001407066A0
 void sub_00000001407067B0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, short* pArg8, short* pArg9, int nArg10);   // 0x00000001407067B0
 void sub_0000000140706900(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, void* pArg8, int nArg9);   // 0x0000000140706900
 void* sub_0000000140706980(void* pArg1, int nArg2, int nArg3, Object_1404F9280* pArg4, int nArg5);   // 0x0000000140706980
@@ -390,7 +390,7 @@ void sub_000000014061A920(UNIT*, int, int, int, int);   // 0x000000014061A920
 void* sub_000000014061AB90(void*, unsigned int);   // 0x000000014061AB90
 void* MISSILE_SubmitMissileRequest(void*, int, int, int, int, int, int, int, int);   // 0x000000014061BCA0
 void* MISSILE_SubmitOwnerRequest(UNIT*, int, int, int, int, int, int, int, int);   // 0x000000014061BDA0
-void* sub_000000014063C170(Object_14039A590*, int, int, int, int, void*, int, int);   // 0x000000014063C170
+void* sub_000000014063C170(UNIT*, int, int, int, int, void*, int, int);   // 0x000000014063C170
 void sub_000000014063C2A0(void*, int, int);   // 0x000000014063C2A0
 int sub_0000000140702F50(int);   // 0x0000000140702F50
 void sub_000000014070A1A0(unsigned char, void*, int, void*);   // 0x000000014070A1A0

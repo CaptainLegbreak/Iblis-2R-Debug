@@ -1188,7 +1188,7 @@ void* SKILLS_ScanFindUnit(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
 }
 
 // 0x00000001407066A0
-void* sub_00000001407066A0(Object_14039A590* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, void* pArg9)
+void* sub_00000001407066A0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8, void* pArg9)
 {
     if (nArg6 < 0 || nArg6 >= 2)
         return nullptr;
@@ -1212,7 +1212,7 @@ void sub_00000001407067B0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg
         {
             if (pArg8[nLocal1] < 0 || pArg9[nLocal1] <= 0)
                 break;
-            sub_00000001407066A0((Object_14039A590*)pArg1, pArg8[nLocal1], nArg2, nArg3, nArg4, pArg9[nLocal1], nArg5, nArg6, pArg7);
+            sub_00000001407066A0((UNIT*)pArg1, pArg8[nLocal1], nArg2, nArg3, nArg4, pArg9[nLocal1], nArg5, nArg6, pArg7);
         }
     }
 }

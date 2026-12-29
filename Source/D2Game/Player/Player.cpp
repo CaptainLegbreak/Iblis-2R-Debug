@@ -178,7 +178,7 @@ void PLAYER_Destroy(void* pArg1, UNIT* pArg2)
     sub_0000000140BE3330((D2GameStrc*)pArg1, pArg2);
     sub_0000000140BE3420((D2GameStrc*)pArg1, pArg2);
     sub_0000000140C9CED0((D2GameStrc*)pArg1, pArg2);
-    void* pLocal1 = &pArg2->n90;
+    void* pLocal1 = &pArg2->tInventory;
     sub_00000001404AD310(pLocal1, nullptr);
     sub_0000000140DD97C0(pArg1, sub_0000000140A09B20(&UnitGetPlayerInfo(pArg2)->n108));
     sub_0000000140BE32A0(pArg1, pArg2);

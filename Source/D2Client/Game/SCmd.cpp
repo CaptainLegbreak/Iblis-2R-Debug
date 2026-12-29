@@ -221,7 +221,7 @@ struct Object_1404FCBC0_1;
 struct Object_1404FCBC0_2;
 struct Object_1404FCBC0_3;
 struct Object_1404FCF70;
-struct Object_1404FCF70_1;
+struct UNIT;
 struct Object_1404FD420;
 struct Object_140500E80;
 struct Object_1405012D0;
@@ -340,7 +340,7 @@ struct Object_1404F65B0
 struct Object_1404FD420
 {
     void* p00;                              // 0x00
-    int n08;                                // 0x08
+    int nCmdSize;                           // 0x08
     void* p10;                              // 0x10
 };
 struct Object_1404F92F0
@@ -1019,7 +1019,7 @@ struct Object_1404F5340_2
 struct Object_1404F5440
 {
     char _unk0x00[0x3];
-    unsigned char n03;                      // 0x03
+    unsigned char bNumUpdates;              // 0x03
     unsigned char n04;                      // 0x04
 };
 #pragma pack(push, 1)
@@ -1929,11 +1929,6 @@ struct Object_1404FCF70
     short n11;                              // 0x11
 };
 #pragma pack(pop)
-struct Object_1404FCF70_1
-{
-    char _unk0x00[0x1BC];
-    unsigned char n1BC;                     // 0x1BC
-};
    // eight bytes passed as an object
 struct Object_1405012D0
 {
@@ -2601,8 +2596,8 @@ void sub_00000001404F1730(void* pArg1)
             goto L_4F1B39;
         }
         Object_1404FD420* pLocal8 = (Object_1404FD420*)((Object_1404FD420*)g_00000001499627F0 + ((unsigned int)nLocal6));
-        pLocal8->n08 == -1 || nLocal7 == pLocal8->n08 || (_wassert(L"(ptMsgStruct->nCmdSize == -1) || (packetSize == (ptMsgStruct->nCmdSize))", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1636), 0);
-        if (pLocal8->n08 != -1 && nLocal7 != pLocal8->n08)
+        pLocal8->nCmdSize == -1 || nLocal7 == pLocal8->nCmdSize || (_wassert(L"(ptMsgStruct->nCmdSize == -1) || (packetSize == (ptMsgStruct->nCmdSize))", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1636), 0);
+        if (pLocal8->nCmdSize != -1 && nLocal7 != pLocal8->nCmdSize)
         {
             goto L_4F1B39;
         }
@@ -3703,9 +3698,9 @@ void sub_00000001404F5340(UNIT* pArg1, Object_1404F5340* pArg2)
 void Handle_SCMD_UPDATE(Object_1404F5440* pArg1)
 {
     Object_1404F5440* pLocal1 = pArg1;
-    (void)(pLocal1->n03 || (_wassert((wchar_t const*)L"ptCmd->bNumUpdates != 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x870), 0));
+    (void)(pLocal1->bNumUpdates || (_wassert((wchar_t const*)L"ptCmd->bNumUpdates != 0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x870), 0));
     Object_1404F5440_1* pLocal2 = (Object_1404F5440_1*)(&pLocal1->n04);
-    for (int nLocal3 = 0; nLocal3 < pLocal1->n03; ++nLocal3)
+    for (int nLocal3 = 0; nLocal3 < pLocal1->bNumUpdates; ++nLocal3)
     {
         int nLocal4 = pLocal2->n01;
         short nLocal5 = pLocal2->n05;
@@ -5267,19 +5262,19 @@ void Handle_SCMD_LINKTOWNPORTAL(Object_1404FA7F0* pArg1)
     int nLocal2 = pLocal1->n01;
     int nLocal3 = pLocal1->n42;
     int nLocal4 = pLocal1->n46;
-    Object_140656E30* pLocal5 = (Object_140656E30*)UnitGetFromId(nLocal3, 2);
+    UNIT* pLocal5 = (UNIT*)UnitGetFromId(nLocal3, 2);
     if (pLocal5)
     {
         sub_0000000140656E30(pLocal5, &pLocal1->n05);
-        pLocal5->n1B6 = pLocal1->n4B;
-        pLocal5->n1B8 = pLocal1->n4D;
-        pLocal5->n1BA = pLocal1->n4A;
+        (*(short*)&pLocal5->n1B6) = pLocal1->n4B;
+        (*(short*)&pLocal5->n1B8) = pLocal1->n4D;
+        pLocal5->portalDestLevelId = pLocal1->n4A;
         pLocal5->n1BB = pLocal1->n4F;
     }
-    Object_140656E30* pLocal6 = nullptr;
+    UNIT* pLocal6 = nullptr;
     if (nLocal4 != -1)
     {
-        pLocal6 = (Object_140656E30*)UnitGetFromId(nLocal4, 2);
+        pLocal6 = (UNIT*)UnitGetFromId(nLocal4, 2);
         if (pLocal6)
         {
             sub_0000000140656E30(pLocal6, &pLocal1->n05);
@@ -5989,7 +5984,7 @@ void Handle_SCMD_CHRONICLE_UPDATE(Object_1404FCF70* pArg1)
         bool bLocal6 = sub_00000001409FD8C0(pLocal3, nLocal4, pLocal1->n0A, pLocal1->n11, pLocal1->n0D);
         if (bLocal6)
         {
-            Object_1404FCF70_1* pLocal7 = (Object_1404FCF70_1*)UnitGetFromId(pLocal1->n06, 4);
+            UNIT* pLocal7 = (UNIT*)UnitGetFromId(pLocal1->n06, 4);
             if (pLocal7)
                 pLocal7->n1BC = 1;
             sub_0000000140732E40(nLocal4, pLocal1->n0A);
@@ -6045,9 +6040,9 @@ static void* SCMD_GrowPacketBuffer(void* pArg1)
         int nLocal2 = 0;
         for (; nLocal2 < 175; ++nLocal2)
         {
-            if (((Object_1404FD420*)g_00000001499627F0)[nLocal2].p10 && ((Object_1404FD420*)g_00000001499627F0)[nLocal2].n08 > g_0000000149D711C8)
+            if (((Object_1404FD420*)g_00000001499627F0)[nLocal2].p10 && ((Object_1404FD420*)g_00000001499627F0)[nLocal2].nCmdSize > g_0000000149D711C8)
             {
-                g_0000000149D711C8 = ((Object_1404FD420*)g_00000001499627F0)[nLocal2].n08;
+                g_0000000149D711C8 = ((Object_1404FD420*)g_00000001499627F0)[nLocal2].nCmdSize;
             }
         }
         g_0000000149D711C8 += 5;

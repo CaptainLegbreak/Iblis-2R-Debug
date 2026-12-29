@@ -54,7 +54,6 @@ struct Object_1409FC100;
 struct Object_1409FD770;
 struct Object_1409FD770_2;
 struct Object_1409FD840;
-struct Object_1409FF260;
 struct Object_1409FFDA0;
 struct Object_1409FFE50;
 struct Object_1409FFF20;
@@ -71,8 +70,6 @@ struct Object_140A05080;
 struct Object_140A05100;
 struct Object_140A05400;
 struct Object_140A05400_1;
-struct Object_140A05530;
-struct Object_140A05530_1;
 struct Object_140AE6180;
 struct Object_140AE6460;
 struct Object_140AF46C0;
@@ -504,7 +501,7 @@ void sub_00000001409FF050(UNIT* pArg1, int nArg2, int nArg3);   // 0x00000001409
 int sub_00000001409FF0E0(void* pArg1);   // 0x00000001409FF0E0
 int sub_00000001409FF100(void* pArg1);   // 0x00000001409FF100
 bool sub_00000001409FF140(UNIT* player);   // 0x00000001409FF140
-void UNITS_SetTimerArg(Object_1409FF260* hUnit, void* pArg2);   // 0x00000001409FF260
+void UNITS_SetTimerArg(UNIT* hUnit, void* pArg2);   // 0x00000001409FF260
 Object_140D93A90* sub_00000001409FF2C0(UNIT* hUnit);   // 0x00000001409FF2C0
 void sub_00000001409FF310(UNIT* pArg1);   // 0x00000001409FF310
 void UnitFreeStaticPath(void* pArg1);   // 0x00000001409FF360
@@ -551,7 +548,7 @@ void* sub_0000000140A05100(Object_140A05100* pArg1);   // 0x0000000140A05100
 void sub_0000000140A05330(Object_1402B3DB0* pObject);   // 0x0000000140A05330
 void sub_0000000140A05380(void* pArg1);   // 0x0000000140A05380
 void* sub_0000000140A05400(Object_140A05400* pArg1, Object_140A05400_1* pArg2);   // 0x0000000140A05400
-void* sub_0000000140A05530(Object_140A05530* pArg1, Object_140A05530_1* pArg2);   // 0x0000000140A05530
+void* sub_0000000140A05530(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140A05530
 void* sub_0000000140A09570(void* pObject, unsigned int nFlags);   // 0x0000000140A09570
 
 // outside the folder

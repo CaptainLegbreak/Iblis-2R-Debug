@@ -146,7 +146,7 @@ struct Object_1407170F0_2
     int n18;                            // 0x18
     char _unk0x1C[0x4];
     void* p20;                          // 0x20
-    int n28;                            // 0x28
+    int eTileType;                          // 0x28
     char _unk0x2C[0xC];
     int n38;                            // 0x38
     unsigned char n3C;                  // 0x3C
@@ -393,7 +393,7 @@ static void sub_00000001407170F0(Object_1407170F0* pArg1, int nArg2, Object_1404
     for (; pLocal5; pLocal5 = (Object_1407170F0_1*)pLocal5->p18)
     {
         Object_1407170F0_2* pLocal6 = (Object_1407170F0_2*)pLocal5->p10;
-        pLocal6->n28 != 15 || (_wassert(L"ptTile->eTileType != BASE_ROOF", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp", 233), 0);
+        pLocal6->eTileType != 15 || (_wassert(L"ptTile->eTileType != BASE_ROOF", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp", 233), 0);
         if (pLocal6->n38 & 2)
         {
             if ((long long)pLocal4 >= pLocal6->n40)

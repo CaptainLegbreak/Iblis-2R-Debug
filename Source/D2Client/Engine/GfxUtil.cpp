@@ -447,7 +447,7 @@ int GFXUTIL_GetCofLayerOverrideTransLvl(Object_1405F3C90* pArg1, unsigned char n
     int nLocal3 = 0;
     for (; nLocal3 < pLocal2->n00; ++nLocal3)
     {
-        if (pArg1->n00 == nArg2)
+        if (pArg1->bComponent == nArg2)
         {
             nLocal1 = pArg1->n03;
             break;
@@ -476,7 +476,7 @@ int sub_00000001405F3D90(Object_1405F3C90* pArg1, unsigned char nArg2)
     int nLocal3 = 0;
     for (; nLocal3 < pLocal2->n00; ++nLocal3)
     {
-        if (pArg1->n00 == nArg2)
+        if (pArg1->bComponent == nArg2)
         {
             nLocal1 = pArg1->n01;
             break;
@@ -505,7 +505,7 @@ int GFXUTIL_GetCofLayerValue(Object_1405F3C90* pArg1, unsigned char nArg2)
     int nLocal3 = 0;
     for (; nLocal3 < pLocal2->n00; ++nLocal3)
     {
-        if (pArg1->n00 == nArg2)
+        if (pArg1->bComponent == nArg2)
         {
             nLocal1 = pArg1->n02;
             break;
@@ -554,7 +554,7 @@ int GFXUTIL_GetCofLayerNewTransLvl(Object_1405F3C90* pArg1, unsigned char nArg2)
     int nLocal2 = 0;
     for (; nLocal2 < pLocal1->n00; ++nLocal2)
     {
-        if (pArg1->n00 == nArg2)
+        if (pArg1->bComponent == nArg2)
         {
             return pArg1->n04;
         }
@@ -909,7 +909,7 @@ static void sub_00000001405F4FF0(UNIT* pArg1, Object_140494310* pArg2)
     D2MissilesTxt* pLocal3 = ((D2MissilesTxt*)DataTables_GetMissileTxt(nLocal2, nLocal1));
     if (!pLocal3)
         return;
-    (*(void **)&pArg2->p30) = &pLocal3->CelFile;
+    (*(void **)&pArg2->pszFileName) = &pLocal3->CelFile;
 }
 
 // 0x00000001405F50C0
@@ -1003,13 +1003,13 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
             if (pLocal5 && pLocal5->invfile[0])
             {
                 pArg2->n08 |= 16;
-                pArg2->p30 = pLocal5->invfile;
+                pArg2->pszFileName = pLocal5->invfile;
                 nLocal4 = 1;
             }
             if (nLocal4 == 0 && pLocal2->setinvfile[0])
             {
                 pArg2->n08 |= 16;
-                pArg2->p30 = pLocal2->setinvfile;
+                pArg2->pszFileName = pLocal2->setinvfile;
                 nLocal4 = 1;
             }
         }
@@ -1022,28 +1022,28 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
                 if (pLocal7 && pLocal7->invfile[0])
                 {
                     pArg2->n08 |= 1;
-                    pArg2->p30 = pLocal7->invfile;
+                    pArg2->pszFileName = pLocal7->invfile;
                     nLocal4 = 1;
                 }
             }
             if (nLocal4 == 0 && pLocal2->uniqueinvfile[0])
             {
                 pArg2->n08 |= 1;
-                pArg2->p30 = pLocal2->uniqueinvfile;
+                pArg2->pszFileName = pLocal2->uniqueinvfile;
                 nLocal4 = 1;
             }
         }
         if (nLocal4 == 0 && ITEMS_GetVarInvGfxCount(pArg1))
         {
-            pArg2->p30 = (char*)sub_0000000140A46450(pArg1, nLocal3);
+            pArg2->pszFileName = (char*)sub_0000000140A46450(pArg1, nLocal3);
             nLocal4 = 1;
         }
         if (nLocal4 == 0)
-            pArg2->p30 = (char*)((unsigned char*)&pLocal2->invfile);
+            pArg2->pszFileName = (char*)((unsigned char*)&pLocal2->invfile);
     }
     else if (pArg2->n14 == 3)
     {
-        pArg2->p30 = (char*)((unsigned char*)&pLocal2->flippyfile);
+        pArg2->pszFileName = (char*)((unsigned char*)&pLocal2->flippyfile);
         if (ItemGetQuality(pArg1) == 7)
         {
             int nLocal8;
@@ -1051,20 +1051,20 @@ static void sub_00000001405F5360(UNIT* pArg1, Object_140494310* pArg2)
             {
                 D2UniqueItemsTxt* pLocal9 = (D2UniqueItemsTxt*)((void*)sub_000000014040F100(nLocal1, ItemGetFileIndex(pArg1)));
                 if (pLocal9 && pLocal9->flippyfile[0])
-                    pArg2->p30 = pLocal9->flippyfile;
+                    pArg2->pszFileName = pLocal9->flippyfile;
             }
         }
         else if (ItemGetQuality(pArg1) == 5)
         {
             D2SetItemsTxt* pLocal10 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, ItemGetFileIndex(pArg1)));
             if (pLocal10 && pLocal10->flippyfile[0])
-                pArg2->p30 = pLocal10->flippyfile;
+                pArg2->pszFileName = pLocal10->flippyfile;
         }
     }
     else
         (void)(0 || (_wassert((wchar_t const*)"0", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 459), 0));
-    (void)(pArg2->p30 || (_wassert((wchar_t const*)L"ptCelContext->tUnitInfo.pszFileName", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 461), 0));
-    (void)(pArg2->p30[0] || (_wassert((wchar_t const*)L"ptCelContext->tUnitInfo.pszFileName[0]", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 462), 0));
+    (void)(pArg2->pszFileName || (_wassert((wchar_t const*)L"ptCelContext->tUnitInfo.pszFileName", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 461), 0));
+    (void)(pArg2->pszFileName[0] || (_wassert((wchar_t const*)L"ptCelContext->tUnitInfo.pszFileName[0]", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 462), 0));
 }
 
 // 0x00000001405F57C0
@@ -1075,7 +1075,7 @@ static void sub_00000001405F57C0(unsigned char nArg1, Object_140494310* pArg2)
     {
         return;
     }
-    (*(void **)&pArg2->p30) = &pLocal1->Filename;
+    (*(void **)&pArg2->pszFileName) = &pLocal1->Filename;
 }
 
 // 0x00000001405F5810
@@ -1186,13 +1186,13 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
     }
     int nLocal5 = 0;
     void* pLocal6 = sub_000000014054A2F0((UNIT*)pArg1, &nLocal5);
-    pArg2->n20 = ((int*)g_0000000149E81230)[(unsigned int)pArg2->n09];
+    pArg2->dwComponentToken = ((int*)g_0000000149E81230)[(unsigned int)pArg2->n09];
     Object_1405F5A40_2 tLocal7;
-    pArg2->n2C = COMPOSIT_GetWeaponClassId((UNIT*)pArg1, pLocal6, &tLocal7, pArg2->n14, 0);
-    void* pLocal8 = sub_000000014053E1F0(pArg1, pArg2->n2C, pArg2->n14);
+    pArg2->dwWClassToken = COMPOSIT_GetWeaponClassId((UNIT*)pArg1, pLocal6, &tLocal7, pArg2->n14, 0);
+    void* pLocal8 = sub_000000014053E1F0(pArg1, pArg2->dwWClassToken, pArg2->n14);
     if (!pLocal8)
     {
-        pLocal8 = GFX_GetConvertedUnitMode((UNIT*)pArg1, pArg2->n2C, pArg2->n14);
+        pLocal8 = GFX_GetConvertedUnitMode((UNIT*)pArg1, pArg2->dwWClassToken, pArg2->n14);
         pLocal8 || (_wassert(L"ptUnitCofNode", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 848), 0);
         if (!pLocal8)
         {
@@ -1211,8 +1211,8 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
     {
         return 0;
     }
-    pArg2->n24 = 0x2074696C;
-    pArg2->n1C = sub_00000001405F50C0((UNIT*)pArg1, pArg2->n0C, pArg2->n10);
+    pArg2->dwItemToken = 0x2074696C;
+    pArg2->dwUnitToken = sub_00000001405F50C0((UNIT*)pArg1, pArg2->n0C, pArg2->n10);
     tLocal7.p08 = (Object_140540800*)sub_00000001405F3C50(pLocal9);
     Object_1405F5A40_3* pLocal11 = (Object_1405F5A40_3*)pLocal9;
     pLocal11 = (Object_1405F5A40_3*)(&pLocal11->n1C);
@@ -1221,12 +1221,12 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
     int nLocal14 = 0;
     for (; nLocal14 < tLocal7.p08->n00; ++nLocal14)
     {
-        pLocal13->n00 < 16 || (_wassert(L"ptCofActionData->bComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 881), 0);
-        if (pLocal13->n00 >= 16)
+        pLocal13->bComponent < 16 || (_wassert(L"ptCofActionData->bComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 881), 0);
+        if (pLocal13->bComponent >= 16)
         {
             return 0;
         }
-        if (pLocal13->n00 == pArg2->n09)
+        if (pLocal13->bComponent == pArg2->n09)
         {
             nLocal12 = 1;
             break;
@@ -1242,19 +1242,19 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
     case 1:
     {
         pArg2->n28 = ((int*)g_0000000149E812C0)[pArg2->n14];
-        unsigned char nLocal15 = sub_00000001405F7F20((UNIT*)pArg1, pLocal13->n00);
+        unsigned char nLocal15 = sub_00000001405F7F20((UNIT*)pArg1, pLocal13->bComponent);
         if (!pArg2->n14 || pArg2->n14 == 12)
         {
             int nLocal16 = pArg2->n10;
             unsigned char nLocal17 = UnitGetGameVersion((UNIT const*)pArg1);
             if (sub_00000001403A8D60(nLocal17, nLocal16, 16))
             {
-                pArg2->n24 = sub_0000000140B19760((UNIT*)pArg1, pLocal13->n00, nLocal15);
+                pArg2->dwItemToken = sub_0000000140B19760((UNIT*)pArg1, pLocal13->bComponent, nLocal15);
             }
         }
         else
         {
-            pArg2->n24 = sub_0000000140B19760((UNIT*)pArg1, pLocal13->n00, nLocal15);
+            pArg2->dwItemToken = sub_0000000140B19760((UNIT*)pArg1, pLocal13->bComponent, nLocal15);
         }
         break;
     }
@@ -1266,7 +1266,7 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
         }
         if (!pLocal6)
         {
-            pArg2->n24 = 0x2074696C;
+            pArg2->dwItemToken = 0x2074696C;
             return 0;
         }
         pArg2->n28 = ((int*)g_0000000149E81270)[pArg2->n14];
@@ -1277,30 +1277,30 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
         {
             if (pArg2->n14 == 17 || !pArg2->n14)
             {
-                pArg2->n24 = 0x2074696C;
+                pArg2->dwItemToken = 0x2074696C;
             }
             else
             {
-                pArg2->n24 = ((int*)g_0000000149E81320)[sub_0000000140AEF0E0(pArg2->n09, (Object_140AEF0E0*)(&pLocal18))];
+                pArg2->dwItemToken = ((int*)g_0000000149E81320)[sub_0000000140AEF0E0(pArg2->n09, (Object_140AEF0E0*)(&pLocal18))];
             }
         }
         else
         {
-            pArg2->n24 = GFXUTIL_GetWeaponClassToken((UNIT*)pArg1, pArg2->n09);
-            if (pLocal19 && !pArg2->n24 && ITEMS_CanBeEquipped(pLocal19))
+            pArg2->dwItemToken = GFXUTIL_GetWeaponClassToken((UNIT*)pArg1, pArg2->n09);
+            if (pLocal19 && !pArg2->dwItemToken && ITEMS_CanBeEquipped(pLocal19))
             {
-                pArg2->n24 = ITEMS_GetAltGfx((UNIT*)pLocal19);
+                pArg2->dwItemToken = ITEMS_GetAltGfx((UNIT*)pLocal19);
             }
             else
             {
-                if (!pArg2->n24)
+                if (!pArg2->dwItemToken)
                 {
-                    pArg2->n24 = 0x2074696C;
+                    pArg2->dwItemToken = 0x2074696C;
                 }
             }
         }
-        pArg2->n24 || (_wassert(L"ptCelContext->tUnitInfo.dwItemToken != 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 960), 0);
-        if (!pArg2->n24)
+        pArg2->dwItemToken || (_wassert(L"ptCelContext->tUnitInfo.dwItemToken != 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 960), 0);
+        if (!pArg2->dwItemToken)
         {
             return 0;
         }
@@ -1311,11 +1311,11 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
     }
     int nLocal20 = 0;
     GFXUTIL_CopyCompCode(&pLocal13->n05, &nLocal20);
-    pArg2->n2C = nLocal20;
-    pArg2->n20 || (_wassert(L"ptCelContext->tUnitInfo.dwComponentToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 976), 0);
-    pArg2->n1C || (_wassert(L"ptCelContext->tUnitInfo.dwUnitToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 977), 0);
-    pArg2->n2C || (_wassert(L"ptCelContext->tUnitInfo.dwWClassToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 978), 0);
-    if (!pArg2->n20 || !pArg2->n1C || !pArg2->n2C)
+    pArg2->dwWClassToken = nLocal20;
+    pArg2->dwComponentToken || (_wassert(L"ptCelContext->tUnitInfo.dwComponentToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 976), 0);
+    pArg2->dwUnitToken || (_wassert(L"ptCelContext->tUnitInfo.dwUnitToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 977), 0);
+    pArg2->dwWClassToken || (_wassert(L"ptCelContext->tUnitInfo.dwWClassToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 978), 0);
+    if (!pArg2->dwComponentToken || !pArg2->dwUnitToken || !pArg2->dwWClassToken)
     {
         return 0;
     }
@@ -1323,13 +1323,13 @@ static int GFXUTIL_ResolveUnitCelContext(void* pArg1, Object_140494310* pArg2, O
     {
         pArg2->n28 = 0x20787878;
     }
-    if (!pArg2->n24)
+    if (!pArg2->dwItemToken)
     {
-        pArg2->n24 = 0x2074696C;
+        pArg2->dwItemToken = 0x2074696C;
     }
     if (pArg3)
     {
-        unsigned int nLocal21 = pArg2->n24;
+        unsigned int nLocal21 = pArg2->dwItemToken;
         unsigned char nLocal22 = UnitGetGameVersion((UNIT const*)pArg1);
         int nLocal23;
         if (DataTablesGetItemStatsByCode(nLocal22, nLocal21, (Object_14095E090_1*)(&nLocal23)))
@@ -1348,10 +1348,10 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_140494310* 
     pArg2->n10 = pArg6->n00;
     pArg2->n14 = nArg3;
     pArg2->n0C = 1;
-    pArg2->n20 = ((int*)g_0000000149E81230)[(unsigned int)pArg2->n09];
-    pArg2->n2C = nArg4;
-    (*(int*)&pArg2->n24) = 0x2074696C;
-    pArg2->n1C = pArg7->n44;
+    pArg2->dwComponentToken = ((int*)g_0000000149E81230)[(unsigned int)pArg2->n09];
+    pArg2->dwWClassToken = nArg4;
+    (*(int*)&pArg2->dwItemToken) = 0x2074696C;
+    pArg2->dwUnitToken = pArg7->n44;
     void* pLocal1 = pArg5->p18;
     pLocal1 || (_wassert(L"lpbCofData", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x41D), 0);
     Object_1405F5A40_3* pLocal2 = (Object_1405F5A40_3*)pLocal1;
@@ -1363,8 +1363,8 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_140494310* 
     for (; nLocal5 < (unsigned int)pLocal3->n00; ++nLocal5)
     {
         Object_1405F3C90* pLocal6 = (Object_1405F3C90*)pLocal2;
-        pLocal6->n00 < 16 || (_wassert(L"ptCofActionData->bComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x428), 0);
-        if (pLocal6->n00 == pArg2->n09)
+        pLocal6->bComponent < 16 || (_wassert(L"ptCofActionData->bComponent < NUM_COMPONENTS", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x428), 0);
+        if (pLocal6->bComponent == pArg2->n09)
         {
             pArg2->n28 = ((int*)g_0000000149E812C0)[pArg2->n14];
             int nLocal7 = pArg2->n10;
@@ -1376,15 +1376,15 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_140494310* 
             case 12:
                 if (sub_00000001403A8D60(nArg1, nLocal7, 16))
                 {
-                    (*(int*)&pArg2->n24) = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
+                    (*(int*)&pArg2->dwItemToken) = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
                 }
                 break;
             default:
-                (*(int*)&pArg2->n24) = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
+                (*(int*)&pArg2->dwItemToken) = sub_0000000140B19960(nArg1, nLocal7, nLocal8, nLocal9);
             }
             int nLocal10 = 0;
             GFXUTIL_CopyCompCode(&pLocal6->n05, &nLocal10);
-            pArg2->n2C = nLocal10;
+            pArg2->dwWClassToken = nLocal10;
             nLocal4 = 1;
             break;
         }
@@ -1394,12 +1394,12 @@ static int GFXUTIL_FillMonsterCelContext(unsigned char nArg1, Object_140494310* 
     {
         return 0;
     }
-    pArg2->n20 || (_wassert(L"ptCelContext->tUnitInfo.dwComponentToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x452), 0);
-    pArg2->n1C || (_wassert(L"ptCelContext->tUnitInfo.dwUnitToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x453), 0);
-    pArg2->n2C || (_wassert(L"ptCelContext->tUnitInfo.dwWClassToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x454), 0);
-    if (!(*(int*)&pArg2->n24))
+    pArg2->dwComponentToken || (_wassert(L"ptCelContext->tUnitInfo.dwComponentToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x452), 0);
+    pArg2->dwUnitToken || (_wassert(L"ptCelContext->tUnitInfo.dwUnitToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x453), 0);
+    pArg2->dwWClassToken || (_wassert(L"ptCelContext->tUnitInfo.dwWClassToken", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\GfxUtil.cpp", 0x454), 0);
+    if (!(*(int*)&pArg2->dwItemToken))
     {
-        (*(int*)&pArg2->n24) = 0x20787878;
+        (*(int*)&pArg2->dwItemToken) = 0x20787878;
     }
     if (!pArg2->n28)
     {

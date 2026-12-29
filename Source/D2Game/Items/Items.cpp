@@ -1431,7 +1431,7 @@ void sub_0000000140C08570(void* pArg1, UNIT* pArg2)
     if (ITEMS_CheckIfSocketable(pArg2))
     {
         sub_0000000140C9CED0(pArg1, pArg2);
-        void* pLocal1 = &pArg2->n90;
+        void* pLocal1 = &pArg2->tInventory;
         sub_00000001404AD310(pLocal1, 0);
     }
     sub_0000000140C94DF0(pArg1, pArg2);

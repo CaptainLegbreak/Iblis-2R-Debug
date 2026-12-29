@@ -595,11 +595,11 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 // 0x0000000140A6A5A0
 void* sub_0000000140A6A5A0(UNIT* pArg1)
 {
-    sub_0000000140A803A0(sub_0000000140A04A20(&pArg1->n90));
-    void* pLocal1 = sub_0000000140A04A10(&pArg1->n90);
+    sub_0000000140A803A0(sub_0000000140A04A20(&pArg1->tInventory));
+    void* pLocal1 = sub_0000000140A04A10(&pArg1->tInventory);
     void* pLocal2 = sub_0000000140A6A660();
     sub_00000001404AD310(pLocal1, pLocal2);
-    Object_140A6A5A0* pLocal3 = (Object_140A6A5A0*)sub_0000000140A09B20(sub_0000000140A04A10(&pArg1->n90));
+    Object_140A6A5A0* pLocal3 = (Object_140A6A5A0*)sub_0000000140A09B20(sub_0000000140A04A10(&pArg1->tInventory));
     pLocal3->hUnit = pArg1;
     pLocal3->n48 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Inventory\\Inventory.cpp", 542);
     return pLocal3;
