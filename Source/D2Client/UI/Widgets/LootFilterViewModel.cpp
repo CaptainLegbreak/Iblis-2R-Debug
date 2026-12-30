@@ -241,6 +241,26 @@ static bool sub_0000000143FACAC0(Object_143FACAC0_1* pArg1, Object_143FACAC0* pA
 void* sub_0000000143FACB50(void* pArg1, void* pArg2);
 
 
+struct Object_143FAB360;
+struct Object_143FAB360_1;
+struct Object_143FAB360_2;
+struct Object_143FAB360_2
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x7];
+};
+struct Object_143FAB360_1
+{
+    void* _unk0x00[3];
+};
+struct Object_143FAB360
+{
+    void sub_0000000143FAB360(Object_1403363A0* pArg2, unsigned char* pArg3);
+    void* m_lootFilterConfig;               // 0x00
+    void* p08;                              // 0x08
+};
+
 // 0x0000000143FAB100
 void sub_0000000143FAB100(Object_143FAB100* pArg1)
 {
@@ -292,6 +312,35 @@ void* sub_0000000143FAB260(void* pArg1, void* pArg2, void* pArg3)
 bool sub_0000000143FAB320(void** pArg1)
 {
     return *pArg1 ? sub_0000000140646360(*pArg1) : true;
+}
+
+// 0x0000000143FAB360
+void Object_143FAB360::sub_0000000143FAB360(Object_1403363A0* pArg2, unsigned char* pArg3)
+{
+#line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
+    if (BC_VERIFY(m_lootFilterConfig))
+    {
+        sub_00000001403C2B10(pArg2);
+        {
+            Text_140335510 tProfile((const char*)StrGetStringByKey(blz::string_view("SelectAProfile")));
+            sub_00000001403363A0(pArg2, &tProfile);
+        }
+        void* pLocal3 = sub_0000000140680690(this->m_lootFilterConfig);
+        Object_143FAB360_1 tLocal4;
+        sub_0000000143FACB50(&tLocal4, sub_00000001406806B0(this->m_lootFilterConfig));
+        Object_143FAB360_1* pLocal5 = &tLocal4;
+        Object_143FAB360_2* pLocal6 = (Object_143FAB360_2*)sub_0000000143FB23A0(pLocal5);
+        for (Object_143FAB360_2* pLocal7 = (Object_143FAB360_2*)sub_0000000143FB26C0(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+        {
+            Object_143FAB360_2* pLocal8 = pLocal6;
+            sub_00000001403C38B0((Object_1403363A0*)pArg2, sub_0000000140479AF0((D2Record1403C3FE0Strc*)sub_0000000143FB29F0(&pLocal8->n08)));
+            if (sub_000000014034CF20(sub_0000000140479AF0((D2Record1403C3FE0Strc*)sub_0000000143FB29F0(&pLocal8->n08)), pLocal3))
+                *pArg3 = (unsigned char)((char*)sub_00000001403B8000(pArg2) - 1);
+        }
+        sub_0000000143FB0590(&tLocal4);
+        void* pLocal9 = this->m_lootFilterConfig;
+        this->p08 = sub_0000000140641C90(pLocal9, pLocal3);
+    }
 }
 
 // 0x0000000143FAB5A0
@@ -1027,5 +1076,3 @@ void* sub_0000000143FB0300(Object_140471D70* pArg1, void* pArg2)
     String_000000014005D040(&pArg1->tName, sub_00000001403352C0(pArg2));
     return pArg1;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FAB360

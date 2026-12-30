@@ -41,6 +41,42 @@ struct Object_14073CCA0_1
 };
 
 
+struct Object_14073C9C0_in3C9C0;
+struct sub_000000014035B680_Arg;
+struct sub_000000014035B680_Arg
+{
+    sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
+    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
+    char _unk0x00[0x88];
+};
+struct Object_14073C9C0_in3C9C0
+{
+    void sub_000000014073C9C0();
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x41];
+    unsigned char m_controllerActionActive; // 0x4A
+};
+struct Object_140356B90
+{
+    char _unk0x00[0x120];
+};
+
+// 0x000000014073C9C0
+void Object_14073C9C0_in3C9C0::sub_000000014073C9C0()
+{
+#line 64 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerInputBindings.cpp"
+    if (BC_VERIFY(m_controllerActionActive, "A controller action is ending without first beginning."))
+    {
+        Object_140356B90 tLocal1;
+        void* pLocal2 = ((void*(*)(void*, sub_000000014035B680_Arg, sub_000000014035B680_Arg))sub_0000000140355A80)(&tLocal1, sub_000000014035B680_Arg((void*)"InputMessage", (void*)12), sub_000000014035B680_Arg((void*)"ControllerActionEnd", (void*)19));
+        UISystem::Broadcast(sub_00000001405B5AC0((D2WidgetMessageStrc*)pLocal2, &this->n08));
+        sub_0000000140356B90(&tLocal1);
+        this->m_controllerActionActive = 0;
+        sub_00000001404D62B0(&this->n08, 0);
+    }
+}
+
 // 0x000000014073CB90
 void sub_000000014073CB90(Object_14073C870* pArg1, void* pArg2)
 {
@@ -116,5 +152,3 @@ void sub_000000014073CDF0(Object_14073C870* pArg1)
     sub_000000014073C870((Object_14073C870*)pArg1);
     ((Object_14073C9C0*)pArg1)->sub_000000014073C9C0();
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014073C9C0

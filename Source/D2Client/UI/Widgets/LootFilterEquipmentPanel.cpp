@@ -11,7 +11,6 @@
 
 struct Element_143F28BA0;
 struct Element_143F28C00;
-struct Object_1415B01F0;
 struct Object_143F27850;
 struct Object_143F27850_3;
 struct Object_143F27850_5;
@@ -37,11 +36,6 @@ struct Element_143F28C00
     Element_143F28C00(int&&, void*&&);   // 0x0000000143F28C00
     void* _unk0x00;
     char _unk0x08[8];
-};
-struct Object_1415B01F0
-{
-    void sub_0000000143F26560();   // 0x0000000143F26560
-    void* _unk0x00[1];
 };
 struct Object_143F27850
 {
@@ -102,7 +96,7 @@ void sub_0000000143F2BB20(void*, std::initializer_list<Element_143F28C00>);   //
 // 0x0000000143F274A0
 void sub_0000000143F274A0(LootFilterEquipmentPanel* pThis)
 {
-    ((Object_1415B01F0*)pThis)->sub_0000000143F26560();
+    ((LootFilterItemPanel*)pThis)->sub_0000000143F26560();
     void* pLocal1 = &pThis->n188;
     sub_0000000143F2BAC0(pLocal1, std::initializer_list<Element_143F28BA0>{ Element_143F28BA0{ 2, sub_000000014074ADB0(pThis, (void*)"NormalRarityChbx") }, Element_143F28BA0{ 1, sub_000000014074ADB0(pThis, (void*)"InferiorRarityChbx") }, Element_143F28BA0{ 3, sub_000000014074ADB0(pThis, (void*)"SuperiorRarityChbx") }, Element_143F28BA0{ 4, sub_000000014074ADB0(pThis, (void*)"MagicRarityChbx") }, Element_143F28BA0{ 6, sub_000000014074ADB0(pThis, (void*)"RareRarityChbx") }, Element_143F28BA0{ 7, sub_000000014074ADB0(pThis, (void*)"UniqueRarityChbx") }, Element_143F28BA0{ 5, sub_000000014074ADB0(pThis, (void*)"SetRarityChbx") } });
     pThis->m_ethSocketedChbx = sub_000000014074ADB0(pThis, (void*)"EthSockRarityChbx");
@@ -142,9 +136,9 @@ struct List_143F2B6E0
 void sub_0000000143F27850(LootFilterEquipmentPanel* pThis)
 {
     sub_0000000143F26680(pThis);
-    if (!(*(void**)&pThis->p170))
+    if (!(*(void**)&pThis->m_viewModel))
         return;
-    Object_140471D70* pLocal1 = (Object_140471D70*)sub_0000000143F252F0((*(void**)&pThis->p170));
+    Object_140471D70* pLocal1 = (Object_140471D70*)sub_0000000143F252F0((*(void**)&pThis->m_viewModel));
     if (pLocal1)
     {
         void* pLocal2 = sub_00000001406FA4E0(pLocal1);
@@ -254,9 +248,9 @@ void sub_0000000143F27F20(LootFilterEquipmentPanel* pThis, int nArg2)
     if (sub_0000000143F29620(&pLocal2, sub_0000000143F2B840(pLocal5, &tLocal6)))
         return;
     ToggleButtonWidget* pLocal7 = ((Object_143F27F20_2*)sub_0000000143F29760(&pLocal2))->p08;
-    if (pThis->p170 && pLocal7)
+    if (pThis->m_viewModel && pLocal7)
     {
-        void* pLocal8 = pThis->p170;
+        void* pLocal8 = pThis->m_viewModel;
         bool bLocal9 = sub_000000014074C0B0(pLocal7);
         int nLocal10 = nArg2;
         sub_0000000143FB4AD0((Object_143FB35E0*)pLocal8, nLocal10, bLocal9, 0);
@@ -266,9 +260,9 @@ void sub_0000000143F27F20(LootFilterEquipmentPanel* pThis, int nArg2)
 // 0x0000000143F28070
 void sub_0000000143F28070(LootFilterEquipmentPanel* pThis)
 {
-    if (pThis->p170 && pThis->m_ethSocketedChbx)
+    if (pThis->m_viewModel && pThis->m_ethSocketedChbx)
     {
-        void* pLocal1 = pThis->p170;
+        void* pLocal1 = pThis->m_viewModel;
         bool bLocal2 = sub_000000014074C0B0((ToggleButtonWidget*)(pThis->m_ethSocketedChbx));
         sub_0000000143FB4C10((Object_143FB35E0*)pLocal1, bLocal2, 0);
     }
@@ -289,9 +283,9 @@ void sub_0000000143F280E0(LootFilterEquipmentPanel* pThis, int nArg2)
     if (sub_0000000143F29670(&pLocal2, sub_0000000143F2B880(pLocal5, &tLocal6)))
         return;
     ToggleButtonWidget* pLocal7 = ((Object_143F280E0_2*)sub_0000000143F29790(&pLocal2))->p08;
-    if (pThis->p170 && pLocal7)
+    if (pThis->m_viewModel && pLocal7)
     {
-        void* pLocal8 = pThis->p170;
+        void* pLocal8 = pThis->m_viewModel;
         bool bLocal9 = sub_000000014074C0B0(pLocal7);
         int nLocal10 = nArg2;
         sub_0000000143FB4D00((Object_143FB35E0*)pLocal8, nLocal10, bLocal9, 0);
@@ -301,7 +295,7 @@ void sub_0000000143F280E0(LootFilterEquipmentPanel* pThis, int nArg2)
 // 0x0000000143F28230
 void sub_0000000143F28230(LootFilterEquipmentPanel* pThis, int nArg2)
 {
-    sub_00000001406FA4C0_Object* pLocal1 = (sub_00000001406FA4C0_Object*)sub_0000000143F252F0(pThis->p170);
+    sub_00000001406FA4C0_Object* pLocal1 = (sub_00000001406FA4C0_Object*)sub_0000000143F252F0(pThis->m_viewModel);
     if (pLocal1)
     {
         void* pLocal2 = &pThis->n1B8;
@@ -328,7 +322,7 @@ void sub_0000000143F28230(LootFilterEquipmentPanel* pThis, int nArg2)
 // 0x0000000143F28360
 void sub_0000000143F28360(LootFilterEquipmentPanel* pThis, int nArg2)
 {
-    void* pLocal1 = sub_0000000143F252F0(pThis->p170);
+    void* pLocal1 = sub_0000000143F252F0(pThis->m_viewModel);
     if (pLocal1)
     {
         void* pLocal2 = &pThis->n188;
@@ -355,7 +349,7 @@ void sub_0000000143F28360(LootFilterEquipmentPanel* pThis, int nArg2)
 // 0x0000000143F28490
 void sub_0000000143F28490(LootFilterEquipmentPanel* pThis)
 {
-    void* pLocal1 = sub_0000000143F252F0(pThis->p170);
+    void* pLocal1 = sub_0000000143F252F0(pThis->m_viewModel);
     if (pLocal1 && pThis->m_ethSocketedChbx)
     {
         void* pLocal2 = pThis->m_ethSocketedChbx;

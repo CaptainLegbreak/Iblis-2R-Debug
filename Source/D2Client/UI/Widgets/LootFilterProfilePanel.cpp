@@ -34,7 +34,6 @@ struct Object_143F15E50;
 struct Object_143F16120_2;
 struct Object_143F16810_2;
 struct Object_143F16810_9;
-struct Object_143F16B60;
 struct Object_143F16D50;
 struct Object_143F16FB0;
 struct Object_143F16FB0_1;
@@ -236,11 +235,6 @@ struct Object_143F16810_9
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_143F16B60
-{
-    void sub_0000000143F16B60(unsigned char, unsigned char);   // 0x0000000143F16B60
-    void* _unk0x00[1];
-};
 struct Object_143F16D50
 {
     char _unk0x00[0x168];
@@ -440,6 +434,63 @@ void sub_0000000143F1C540(Object_143F1C540_1* pArg1, void* pArg2);
 void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3);
 
 
+struct Object_143F15EF0_1;
+struct Object_143F15EF0_1
+{
+    char _unk0x00[0x18];
+};
+
+struct Object_143F16B60_1;
+struct Object_143F16B60_2;
+struct Object_143F16B60_3;
+struct Object_143F16B60_3
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10(bool);
+};
+struct Object_143F16B60_2
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9(bool);
+    virtual void Slot10(bool);
+};
+struct Object_143F16B60_1
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9(bool);
+    virtual void Slot10(bool);
+};
+
+struct Buffer
+{
+    char _unk0x00[0x28];
+};
+
 // 0x0000000143F15C80
 void sub_0000000143F15C80(LootFilterProfilePanel* pThis, Object_143F15C80_2* pArg2)
 {
@@ -498,6 +549,43 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2)
     sub_0000000140366F00(pArg2);
 }
 
+// 0x0000000143F15EF0
+void LootFilterProfilePanel::sub_0000000143F15EF0()
+{
+#line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    if (BC_VERIFY(m_profileDropdownWidget))
+    {
+        Object_143F15EF0_1 tLocal1;
+        Array_14107D940(&tLocal1);
+        unsigned char nLocal2 = 0;
+        void* pLocal3 = &n168;
+        sub_0000000143FAB360(pLocal3, &tLocal1, &nLocal2);
+#line 189 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+        BC_ASSERT_TEXT(!sub_00000001403C2DA0(&tLocal1) && nLocal2 >= 0 && (unsigned long long)(unsigned int)nLocal2 < (unsigned long long)sub_00000001403B8000(&tLocal1), "!profiles.empty() && selectedIndex >= 0 && selectedIndex < profiles.size()");
+        Object_1416B4AB0* pLocal4 = (Object_1416B4AB0*)m_profileDropdownWidget;
+        sub_00000001416B4AB0((DropdownListWidget*)pLocal4, &tLocal1);
+        Object_1416B4AB0* pLocal5 = (Object_1416B4AB0*)m_profileDropdownWidget;
+        sub_00000001416B4890(pLocal5, nLocal2);
+        Object_140356B90 tLocal6;
+        sub_0000000143F16E80(sub_0000000140385CB0(&tLocal6));
+        ((void(*)(Object_140356B90*))sub_0000000140356B90)(&tLocal6);
+        if (m_importProfileButton && m_newProfileButton)
+        {
+            if (sub_0000000143FAB320((void**)(&n168)))
+            {
+                sub_00000001415DAAE0((Widget*)m_importProfileButton);
+                sub_00000001415DAAE0((Widget*)m_newProfileButton);
+            }
+            else
+            {
+                sub_00000001415DAB10((D2ButtonWidgetStrc*)m_importProfileButton);
+                sub_00000001415DAB10((D2ButtonWidgetStrc*)m_newProfileButton);
+            }
+        }
+        sub_0000000140335530(&tLocal1);
+    }
+}
+
 // 0x0000000143F16120
 void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
 {
@@ -507,20 +595,20 @@ void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
         int nLocal1 = sub_0000000141614900((Object_141614900*)pArg1->m_rulesList);
         ((Interface_143F16120*)pArg1->m_rulesList)->vf23();
         int nLocal2 = sub_0000000143FAB1A0((Object_143FAB1A0*)(&pArg1->n168));
-        if (pArg1->p1B8)
+        if (pArg1->m_newRuleButton)
         {
             if ((unsigned long long)(long long)nLocal2 >= 32)
             {
-                sub_00000001415DAAE0((Widget*)pArg1->p1B8);
+                sub_00000001415DAAE0((Widget*)pArg1->m_newRuleButton);
             }
             else
             {
-                sub_00000001415DAB10((D2ButtonWidgetStrc*)pArg1->p1B8);
+                sub_00000001415DAB10((D2ButtonWidgetStrc*)pArg1->m_newRuleButton);
             }
         }
         if (nLocal2 > 0)
         {
-            ((Object_143F16B60*)pArg1)->sub_0000000143F16B60(1, 1);
+            ((LootFilterProfilePanel*)pArg1)->sub_0000000143F16B60(1, 1);
             int nLocal3 = 0;
             for (; nLocal3 < nLocal2; ++nLocal3)
             {
@@ -532,7 +620,7 @@ void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
             return;
         }
         unsigned char nLocal5 = sub_0000000143F1D4A0(&pArg1->n168) ? true : false;
-        ((Object_143F16B60*)pArg1)->sub_0000000143F16B60(nLocal5, 0);
+        ((LootFilterProfilePanel*)pArg1)->sub_0000000143F16B60(nLocal5, 0);
         unsigned char nLocal7;
         D2StringStrc tLocal6;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal6, nLocal5 ? StrGetStringByKey(blz::string_view("ProfileNoRules")) : StrGetStringByKey(blz::string_view("NoProfileSelected")), (unsigned long long)sub_0000000140335370(&nLocal7));
@@ -542,6 +630,38 @@ void sub_0000000143F16120(LootFilterProfilePanel* pArg1)
         sub_00000001415D8460((TextBoxWidget*)pLocal8, &tLocal9);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
     }
+}
+
+// 0x0000000143F16520
+void LootFilterProfilePanel::sub_0000000143F16520()
+{
+    m_profileDropdownWidget = sub_000000014169D6C0(this, (void*)"ProfileDropdown");
+    m_profileOptionsButton = sub_00000001406A2C30(this, (void*)"ProfileOptions");
+    m_rulesList = sub_0000000141635520(this, (void*)"RuleSummaryList");
+    m_noRulesTextWidget = sub_000000014069D660(this, (void*)"NoRulesText");
+    m_ruleButtonContainer = sub_000000014074ADF0(this, (void*)"RuleButtonContainer");
+    m_ruleListContainer = sub_000000014074ADF0(this, (void*)"RuleListContainer");
+    m_newProfileButton = sub_00000001406A2C30(this, (void*)"AddProfile");
+    m_importProfileButton = sub_00000001406A2C30(this, (void*)"ImportProfile");
+    m_newRuleButton = sub_00000001406A2C30(this, (void*)"NewRule");
+#line 127 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_profileDropdownWidget);
+#line 128 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_profileOptionsButton);
+#line 129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_rulesList);
+#line 130 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_noRulesTextWidget);
+#line 131 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_ruleButtonContainer);
+#line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_ruleListContainer);
+#line 133 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_newProfileButton);
+#line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_importProfileButton);
+#line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    BC_ASSERT(m_newRuleButton);
 }
 
 // 0x0000000143F16810
@@ -592,6 +712,20 @@ void sub_0000000143F16810(Object_1415B61E0* pArg1)
     }
 }
 
+// 0x0000000143F16B60
+void LootFilterProfilePanel::sub_0000000143F16B60(unsigned char nArg2, unsigned char nArg3)
+{
+#line 256 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    if (BC_VERIFY(m_ruleButtonContainer && m_ruleListContainer && m_noRulesTextWidget))
+    {
+        ((Object_143F16B60_1*)m_ruleButtonContainer)->Slot9(*(bool*)&nArg2);
+        ((Object_143F16B60_1*)m_ruleButtonContainer)->Slot10(*(bool*)&nArg2);
+        ((Object_143F16B60_2*)m_ruleListContainer)->Slot9(*(bool*)&nArg3);
+        ((Object_143F16B60_2*)m_ruleListContainer)->Slot10(*(bool*)&nArg3);
+        ((Object_143F16B60_3*)m_noRulesTextWidget)->Slot10(!nArg3 ? true : false);
+    }
+}
+
 // 0x0000000143F16D50
 int sub_0000000143F16D50(Object_143F16D50* pArg1, int nArg2)
 {
@@ -606,6 +740,30 @@ int sub_0000000143F16D50(Object_143F16D50* pArg1, int nArg2)
         {
             Object_141614900* pLocal4 = pArg1->p190;
             return sub_00000001416872D0(pLocal4, nLocal2, 0, 2);
+        }
+    }
+}
+
+// 0x0000000143F16E80
+void LootFilterProfilePanel::sub_0000000143F16E80(void* pArg2)
+{
+#line 289 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterProfilePanel.cpp"
+    if (BC_VERIFY(m_profileDropdownWidget))
+    {
+        void* pLocal1 = &n168;
+        Object_14169F850* pLocal2 = (Object_14169F850*)m_profileDropdownWidget;
+        Buffer tLocal3;
+        sub_0000000143FAB5A0((Object_143FAB1A0*)pLocal1, sub_000000014169F850((Widget*)pLocal2, &tLocal3));
+        ((void(*)(Buffer*))FreeBuffer)(&tLocal3);
+        sub_0000000143F16120(this);
+        if (m_profileOptionsButton)
+        {
+            if (sub_0000000143F1D4A0(&n168))
+            {
+                sub_00000001415DAB10((D2ButtonWidgetStrc*)m_profileOptionsButton);
+                return;
+            }
+            sub_00000001415DAAE0((Widget*)m_profileOptionsButton);
         }
     }
 }
@@ -871,15 +1029,15 @@ void* sub_0000000143F1BBC0(LootFilterProfilePanel* pThis, void* pArg2, void* pAr
     sub_00000001415B5BF0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489BE7B8;
     sub_0000000143F1BD10(&pThis->n168);
-    pThis->p178 = nullptr;
-    pThis->p180 = nullptr;
+    pThis->m_profileDropdownWidget = nullptr;
+    pThis->m_profileOptionsButton = nullptr;
     pThis->m_noRulesTextWidget = nullptr;
     pThis->m_rulesList = nullptr;
-    pThis->p198 = nullptr;
-    pThis->p1A0 = nullptr;
-    pThis->p1A8 = nullptr;
-    pThis->p1B0 = nullptr;
-    pThis->p1B8 = nullptr;
+    pThis->m_ruleButtonContainer = nullptr;
+    pThis->m_ruleListContainer = nullptr;
+    pThis->m_newProfileButton = nullptr;
+    pThis->m_importProfileButton = nullptr;
+    pThis->m_newRuleButton = nullptr;
     sub_0000000143F1BB70(&pThis->n1C0);
     pThis->n8C = 1;
     return pThis;
@@ -898,7 +1056,7 @@ void sub_0000000143F1C540(Object_143F1C540_1* pArg1, void* pArg2)
     void* pLocal1 = sub_0000000143F1A1A0(pArg2);
     if (pLocal1)
     {
-        sub_0000000143F14460(pLocal1, pArg1->p00->n00);
+        ((LootFilterRuleSummaryListItem*)pLocal1)->sub_0000000143F14460(pArg1->p00->n00);
     }
 }
 
@@ -913,5 +1071,3 @@ void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3)
             sub_0000000143F14270((LootFilterRuleSummaryListItem*)pLocal2, sub_0000000140477A50(pLocal1, (void*)(long long)nArg3));
     }
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F15EF0, 0x0000000143F16520, 0x0000000143F16B60, 0x0000000143F16E80

@@ -252,6 +252,151 @@ struct sub_00000001408AEF20
 extern char g_0000000145CA6960[];   // 0x0000000145CA6960
 
 
+struct Object_1408ACA70;
+struct Unk_14010F420_UI;
+struct Object_1408ACA70
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9(int);
+    virtual void Slot10(int);
+};
+
+struct Object_1408AD810;
+struct Object_1408AD810_1;
+struct Object_1408AD810_10;
+struct Object_1408AD810_11;
+struct Object_1408AD810_2;
+struct Object_1408AD810_3;
+struct Object_1408AD810_4;
+struct Object_1408AD810_5;
+struct Object_1408AD810_6;
+struct Object_1408AD810_7;
+struct Object_1408AD810_8;
+struct Object_1408AD810_9;
+struct Object_1416D5F80_4;
+struct Object_1408AD810_11
+{
+    void* _unk0x00[2];
+};
+struct Object_1408AD810_9
+{
+    char _unk0x00[0x10];
+};
+struct Object_1408AD810_10
+{
+    char _unk0x00[0x8];
+    Object_1408AD810_9 t08;                 // 0x08
+};
+struct Object_1408AD810_8
+{
+    void* _unk0x00[1];
+};
+struct Object_1408AD810_7
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_1408AD810_6
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_1408AD810_5
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_1408AD810_4
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+};
+struct Object_1408AD810_3
+{
+    void* _unk0x00[2];
+};
+struct Object_1408AD810_2
+{
+    int n00;                                // 0x00
+    char _unk0x04[0xC];
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    char _unk0x20[0x8];
+    int n28;                                // 0x28
+    char _unk0x2C[0x4];
+    unsigned char n30;                      // 0x30
+    char _unk0x31[0x5F];
+};
+struct Object_1408AD810_1
+{
+    char _unk0x00[0x48];
+    long long n48;                          // 0x48
+    char _unk0x50[0x118];
+    unsigned char n168;                     // 0x168
+    char _unk0x169[0x3];
+    int n16C;                               // 0x16C
+    char _unk0x170[0xB0];
+    int n220;                               // 0x220
+    int n224;                               // 0x224
+    char _unk0x228[0x10];
+    unsigned char n238;                     // 0x238
+    char _unk0x239[0x7];
+    void* p240;                             // 0x240
+    void* m_listBox;                        // 0x248
+};
+struct Object_1408AD810
+{
+    float f00;                              // 0x00
+    float f04;                              // 0x04
+};
+struct Object_14041E630_1
+{
+    void* _unk0x00[1];
+    int n08;                                // 0x08
+    int n0C;                                // 0x0C
+};
+struct Object_14041E630
+{
+    void* _unk0x00[1];
+};
+struct Object_1416D5F80_4
+{
+    void* _unk0x00[2];
+};
+struct Object_14069E520
+{
+    virtual void Slot0();
+    virtual void Slot1();
+};
+
+// 0x00000001408ACA70
+void NpcDialogPanel::sub_00000001408ACA70()
+{
+    sub_0000000140513110((Object_140513110*)sub_0000000140512880());
+    m_templates = (Object_1408ACA70*)sub_00000001415B16D0(this, (void*)"Templates");
+#line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\NpcDialogPanel.cpp"
+    BC_ASSERT(m_templates);
+    ((Object_1408ACA70*)m_templates)->Slot9(0);
+    ((Object_1408ACA70*)m_templates)->Slot10(0);
+    sub_00000001408ADE60(this, 0);
+    Unk_14010F420_UI* pLocal1 = (Unk_14010F420_UI*)UISystem::GetPropertyStore();
+    sub_00000001408AD040_Property* pLocal2 = sub_00000001408AEA30((PropertyStore*)pLocal1, (void*)-9054039927353462482LL);
+    if (pLocal2)
+        sub_00000001408AD0A0(this, (Object_1408AD0A0*)pLocal2);
+    sub_00000001415B5F80((D2UIWidgetStrc*)this);
+    OnOpened((Widget*)this);
+}
+
 // 0x00000001408ACBB0
 void sub_00000001408ACBB0(NpcDialogPanel* pThis)
 {
@@ -291,13 +436,13 @@ bool sub_00000001408AD040()
 // 0x00000001408AD0A0
 void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
 {
-    pThis->p248 = nullptr;
+    pThis->m_listBox = nullptr;
     sub_00000001415B1930(pThis, (void*)"ActiveElements");
     Object_1415B00B0* pLocal1 = (Object_1415B00B0*)((void*(*)(unsigned long long))sub_0000000140367000)(136);
     void* pLocal2 = pLocal1 ? Base_14064A530((Widget*)pLocal1, (void*)"ActiveElements", pThis) : nullptr;
     sub_00000001415B1300(pThis, pLocal2);
     pThis->n239 = 1;
-    sub_00000001408AD810(pThis, pArg2);
+    pThis->sub_00000001408AD810((Object_1408AD810_2*)pArg2);
     sub_00000001408ADE60(pThis, 1);
     void* pLocal3 = sub_00000001415B16D0(pThis, (void*)"ClickCatcher");
     void* pLocal4;
@@ -310,9 +455,9 @@ void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
         pThis->p250 = pLocal6;
     if (pThis->n239)
     {
-        if ((Object_1408AF210*)pThis->p248 && sub_00000001408AF210((Widget*)pThis->p248) > 0)
+        if ((Object_1408AF210*)pThis->m_listBox && sub_00000001408AF210((Widget*)pThis->m_listBox) > 0)
         {
-            ListWidget* pLocal7 = (ListWidget*)pThis->p248;
+            ListWidget* pLocal7 = (ListWidget*)pThis->m_listBox;
             sub_00000001415E7330(sub_00000001407BC9C0(pLocal7, 0));
         }
     }
@@ -324,9 +469,9 @@ void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2)
     }
     D2UIManagerStrc* pLocal9 = sub_000000014158F8B0();
     sub_00000001415CD220(pLocal9, 1);
-    if ((Object_1408AF210*)pThis->p248)
+    if ((Object_1408AF210*)pThis->m_listBox)
     {
-        ListWidget* pLocal10 = (ListWidget*)pThis->p248;
+        ListWidget* pLocal10 = (ListWidget*)pThis->m_listBox;
         sub_0000000141600C40(pLocal10, 0);
     }
     Object_14038FF10* pLocal11 = (Object_14038FF10*)UISystem::GetPanel("ControllerReconnectPanel");
@@ -397,6 +542,93 @@ void sub_00000001408AD6C0(NpcDialogPanel* pThis, Object_1408AD6C0_4* pArg2, Obje
             pArg3->n00 = *(int*)((char*)&tLocal3 + 4) + pThis->m_listEntryPadding.y;
         }
     }
+}
+
+// 0x00000001408AD810
+void NpcDialogPanel::sub_00000001408AD810(Object_1408AD810_2* pArg2)
+{
+    Object_1408AD810 tLocal1;
+    tLocal1.f00 = 0.0f;
+    tLocal1.f04 = 0.0f;
+    ((Object_1408AD810_1*)this)->n48 = *(long long*)&tLocal1;
+    n238 = pArg2->n00 != 0 ? true : false;
+    int nLocal2 = 0;
+    int nLocal3 = 0;
+    n220 = pArg2->n10;
+    n224 = pArg2->n14;
+    sub_00000001408AD6C0(this, (Object_1408AD6C0_4*)&nLocal2, (Object_1408AD6C0_5*)&nLocal3, (Object_1408AD6C0*)pArg2);
+    Object_14041E630_1 tLocal4;
+    GetRect(this, &tLocal4);
+    tLocal4.n08 = nLocal2;
+    tLocal4.n0C = nLocal3 * pArg2->n1C;
+    Object_1408AD810_3 tLocal5;
+    tLocal4 = *(Object_14041E630_1*)sub_000000014041E320(&tLocal5, &tLocal4, &m_padding);
+    sub_00000001415B0A30(this, &tLocal4);
+    void* pLocal6 = sub_00000001415B16D0(this, (void*)"DialogBorder");
+    if (pLocal6)
+    {
+        Object_14041E630 tLocal7;
+        sub_00000001415B0B50(pLocal6, sub_000000014041E630(&tLocal4, &tLocal7));
+    }
+    void* pLocal8 = m_templates;
+    Object_1408AF2F0* pLocal9 = (Object_1408AF2F0*)sub_00000001408AEB40(pLocal8, (void*)"ListTemplate");
+    Object_1408AD810_4 tLocal10;
+    tLocal10.n00 = tLocal4.n08;
+    tLocal10.n04 = nLocal3 * pArg2->n18;
+    sub_00000001415B0B50(pLocal9, &tLocal10);
+    Object_1408AD810_5 tLocal11;
+    tLocal11.n00 = tLocal4.n08;
+    tLocal11.n04 = nLocal3;
+    sub_00000001408AF2F0(pLocal9, &tLocal11);
+    void* pLocal12 = m_templates;
+    void* pLocal13 = sub_00000001406994F0(pLocal12, (void*)"TextTemplate");
+    Object_1408AD810_6 tLocal14;
+    tLocal14.n00 = tLocal4.n08;
+    tLocal14.n04 = nLocal3;
+    sub_00000001415B0B50(pLocal13, &tLocal14);
+    void* pLocal15 = sub_00000001415B16D0(this, (void*)"ActiveElements");
+    for (int nLocal16 = 0; nLocal16 < pArg2->n1C; ++nLocal16)
+    {
+        int nLocal17 = nLocal16 - (pArg2->n1C - pArg2->n18);
+        Object_1408AD810_7 tLocal18;
+        tLocal18.n00 = 0;
+        tLocal18.n04 = nLocal3 * nLocal16 + ((Object_1408AD810_1*)this)->n16C;
+        Object_14069E520* pLocal19 = nullptr;
+        if (nLocal17 >= 0)
+        {
+#line 435 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\NpcDialogPanel.cpp"
+            BC_ASSERT_TEXT((&pArg2[nLocal16] + 1)->n28 != 0, "dialogData->Line[i].bSelectable", "Encountered a non-selectable dialog line after a selectable one.");
+            if (nLocal17 == 0)
+            {
+#line 439 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\NpcDialogPanel.cpp"
+                BC_ASSERT(m_listBox == nullptr);
+                m_listBox = sub_00000001408AE970(pLocal15, pLocal9, (void*)"List");
+                void* pLocal20 = m_listBox;
+                sub_00000001415B0AE0(pLocal20, &tLocal18);
+            }
+            void* pLocal21 = sub_00000001408AE9B0(sub_0000000141600200(m_listBox));
+            if (pLocal21)
+            {
+                pLocal19 = (Object_14069E520*)sub_00000001408AF260(pLocal21);
+                Object_1408AD810_8 tLocal22;
+                sub_00000001415B0B50(pLocal19, sub_000000014069E4D0(pLocal21, &tLocal22));
+            }
+        }
+        else
+        {
+            pLocal19 = (Object_14069E520*)sub_0000000140727640(pLocal15, pLocal13, (void*)"DialogText");
+            Object_1408AD810_9 tLocal23;
+            Object_1416D5F80_4 tLocal24;
+            tLocal23 = *(Object_1408AD810_9*)((void*(*)(Object_1416D5F80_4*, int, int))sub_00000001416D5F80)(&tLocal24, (&pArg2[nLocal16] + 1)->n1C, 5);
+            ((Object_1408AD810_10*)sub_000000014069E520((TextBoxWidget*)pLocal19))->t08 = tLocal23;
+            sub_00000001415B0AE0(pLocal19, &tLocal18);
+        }
+        Object_1408AD810_11 tLocal25;
+        sub_0000000140384160((Object_140384160*)&tLocal25, &pArg2[nLocal16].n30);
+        sub_00000001415D8460(pLocal19, &tLocal25);
+        pLocal19->Slot1();
+    }
+    sub_00000001408AD570(this);
 }
 
 // 0x00000001408ADD70
@@ -499,10 +731,10 @@ void* sub_00000001408AEDC0(NpcDialogPanel* pThis, void* pArg2, void* pArg3)
     pThis->n234 = 0;
     pThis->n238 = 0;
     pThis->n239 = 0;
-    pThis->p240 = nullptr;
-    pThis->p248 = nullptr;
+    pThis->m_templates = nullptr;
+    pThis->m_listBox = nullptr;
     pThis->p250 = nullptr;
     return pThis;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408ACA70, 0x00000001408AD810, 0x00000001408AF0B0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001408AF0B0

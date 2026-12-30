@@ -71,6 +71,25 @@ static void sub_00000001404E9690(void* pArg1, void* pArg2);
 extern "C" unsigned long long strlen(const char*);
 extern "C" int strcmp(const char*, const char*);
 
+enum
+{
+    PRESET_FILES_PER_DEF = 6,
+};
+struct Object_1404E9560;
+struct Object_1404E9560_1;
+struct Object_1404E9560_1
+{
+    unsigned char an00[1];                  // 0x00
+    char _unk0x01[0x5];
+};
+struct Object_1404E9560
+{
+    void sub_00000001404E9560(int ePreset, int nFile);
+    unsigned char m_Ver;                    // 0x00
+    char _unk0x01[0x7];
+    Object_1404E9560_1 at08[1];             // 0x08
+};
+
 // 0x00000001404E9020
 void sub_00000001404E9020(Object_1404E9020* pArg1)
 {
@@ -175,6 +194,17 @@ void sub_00000001404E94A0(unsigned char* pArg1, void* pArg2)
     }
 }
 
+// 0x00000001404E9560
+void Object_1404E9560::sub_00000001404E9560(int ePreset, int nFile)
+{
+#line 140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\PresetRecord.cpp"
+    BC_ASSERT(ePreset < DataTablesGetDrlgPresets(m_Ver));
+#line 141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\PresetRecord.cpp"
+    BC_ASSERT(nFile < PRESET_FILES_PER_DEF);
+    if (ePreset != 0)
+        (&this->at08[ePreset])->an00[nFile] = 1;
+}
+
 // 0x00000001404E9610
 void sub_00000001404E9610(unsigned char nArg1)
 {
@@ -195,5 +225,3 @@ static void sub_00000001404E9690(void* pArg1, void* pArg2)
     int nLocal4;
     int nLocal3 = bcWriteFile((void**)pArg1, pLocal2, nLocal1, &nLocal4);
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001404E9560

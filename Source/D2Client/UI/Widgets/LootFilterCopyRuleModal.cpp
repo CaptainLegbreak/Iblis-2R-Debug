@@ -17,7 +17,6 @@ struct Object_14169F850;
 struct Object_143F38800;
 struct Object_143F3DEC0_3;
 struct Object_143F3E630_1;
-struct Object_143F3E630_in3DEC0;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -40,11 +39,6 @@ struct Object_143F3E630_1
     Object_14046E160* p00;                  // 0x00
     Object_143F3E630_1* p08;                // 0x08
 };
-struct Object_143F3E630_in3DEC0
-{
-    void sub_0000000143F3E4B0();   // 0x0000000143F3E4B0
-    void* _unk0x00[1];
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -52,6 +46,18 @@ struct sub_00000001403C03E0_Pair
     void* _unk0x00[1];
 };
 
+
+struct DynArray;
+struct Object_1403363A0_in3E4B0;
+struct Object_143FAB360;
+struct Object_1403363A0_in3E4B0
+{
+    void* _unk0x00[3];
+};
+struct Object_143FAB360
+{
+    void sub_0000000143FAB360(Object_1403363A0_in3E4B0*, unsigned char*);   // 0x0000000143FAB360
+};
 
 // 0x0000000143F3DEC0
 void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
@@ -78,7 +84,7 @@ void sub_0000000143F3DEC0(LootFilterCopyRuleModal* pThis)
         sub_00000001415D8460((TextBoxWidget*)pLocal7, &tLocal8);
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
     }
-    ((Object_143F3E630_in3DEC0*)pThis)->sub_0000000143F3E4B0();
+    pThis->sub_0000000143F3E4B0();
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));
 }
 
@@ -146,6 +152,32 @@ void sub_0000000143F3E2A0(LootFilterCopyRuleModal* pThis)
     sub_00000001404774B0((Object_140471D70*)(&tLocal8));
 }
 
+// 0x0000000143F3E4B0
+void LootFilterCopyRuleModal::sub_0000000143F3E4B0()
+{
+#line 104 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
+    if (BC_VERIFY(m_profileDropdownWidget))
+    {
+#line 104 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
+        if (BC_VERIFY(m_viewModel))
+        {
+            Object_1403363A0_in3E4B0 tLocal1;
+            Array_14107D940(&tLocal1);
+            unsigned char nLocal2 = 0;
+            Object_143FAB360* pLocal3 = (Object_143FAB360*)m_viewModel;
+            pLocal3->sub_0000000143FAB360(&tLocal1, &nLocal2);
+#line 109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterCopyRuleModal.cpp"
+            BC_ASSERT_TEXT(!sub_00000001403C2DA0(&tLocal1) && nLocal2 >= 0 && (unsigned long long)(unsigned int)nLocal2 < (unsigned long long)sub_00000001403B8000(&tLocal1), "!profiles.empty() && selectedIndex >= 0 && selectedIndex < profiles.size()");
+            Object_1416B4AB0* pLocal4 = (Object_1416B4AB0*)m_profileDropdownWidget;
+            sub_00000001416B4AB0((DropdownListWidget*)pLocal4, &tLocal1);
+            Object_1416B4AB0* pLocal5 = (Object_1416B4AB0*)m_profileDropdownWidget;
+            sub_00000001416B4890(pLocal5, nLocal2);
+            sub_0000000143F3E630(this);
+            sub_0000000140335530((DynArray*)(&tLocal1));
+        }
+    }
+}
+
 // 0x0000000143F3E630
 void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis)
 {
@@ -171,5 +203,3 @@ void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis)
         }
     }
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3E4B0

@@ -26,7 +26,6 @@ struct Object_140384160_in3A3E0
 };
 struct Object_143F15EF0
 {
-    void sub_0000000143F15EF0();   // 0x0000000143F15EF0
 };
 struct Object_143F3A3E0_3
 {
@@ -112,7 +111,7 @@ void sub_0000000143F3A7B0(LootFilterRenameProfileModal* pThis)
 #line 79 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRenameProfileModal.cpp"
         BC_VERIFY_TEXT((Object_143F15EF0*)pThis->m_parent, "m_parent"))
     {
-        ((Object_143F15EF0*)pThis->m_parent)->sub_0000000143F15EF0();
+        ((LootFilterProfilePanel*)pThis->m_parent)->sub_0000000143F15EF0();
         sub_0000000143F38C30(pThis);
     }
 }

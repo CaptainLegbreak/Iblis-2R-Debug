@@ -45,7 +45,6 @@ struct Object_143F1F3A0_2;
 struct Object_143F1F3A0_3;
 struct Object_143F1F7C0_2;
 struct Object_143F1FC50;
-struct Object_143F1FC50_in1F7C0;
 struct Object_143F1FD10;
 struct StringView_1406013D0;
 struct sub_0000000140384160_Arg;
@@ -144,11 +143,6 @@ struct Object_143F1FC50
     void* p830;                             // 0x830
     void* p838;                             // 0x838
     void* p840;                             // 0x840
-};
-struct Object_143F1FC50_in1F7C0
-{
-    void sub_0000000143F1FD80(unsigned char);   // 0x0000000143F1FD80
-    void* _unk0x00[1];
 };
 struct Object_143F1FD10
 {
@@ -283,7 +277,7 @@ void sub_0000000143F1F7C0(D2LootFilterRuleDetailsListItemStrc* pArg1, void* entr
     {
         return;
     }
-    ((Object_143F1FC50_in1F7C0*)pArg1)->sub_0000000143F1FD80((unsigned char)sub_0000000143F20AA0(entryData));
+    ((LootFilterRuleDetailsListItem*)pArg1)->sub_0000000143F1FD80((unsigned char)sub_0000000143F20AA0(entryData));
 #line 114 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
     BC_ASSERT_TEXT(pArg1->m_checkbox, "m_checkbox");
 #line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
@@ -356,6 +350,35 @@ void sub_0000000143F1FD10(void* pArg1, Object_143F1FD10* pArg2, unsigned char nA
     }
 }
 
+// 0x0000000143F1FD80
+void LootFilterRuleDetailsListItem::sub_0000000143F1FD80(unsigned char nArg2)
+{
+    Widget* pLocal1 = (Widget*)sub_0000000143F1FC50((Object_143F1FC50*)this, nArg2);
+    if ((Widget*)m_activeContainer == pLocal1)
+    {
+        unsigned char nLocal2 = Byte(nArg2) != Byte(3) ? true : false;
+        sub_0000000143F1FD10(this, (Object_143F1FD10*)m_activeContainer, nLocal2);
+        return;
+    }
+    sub_0000000143F1FD10(this, (Object_143F1FD10*)m_activeContainer, 0);
+    m_activeContainer = pLocal1;
+#line 191 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListItem.cpp"
+    BC_ASSERT(m_activeContainer);
+    if (m_activeContainer)
+    {
+        Widget* pLocal3 = (Widget*)m_activeContainer;
+        p850 = sub_0000000143F20490(pLocal3, (void*)"FilterItemToggle");
+        Widget* pLocal4 = (Widget*)m_activeContainer;
+        p858 = sub_000000014069D660(pLocal4, (void*)"Name");
+        Widget* pLocal5 = (Widget*)m_activeContainer;
+        p860 = sub_000000014074ADB0(pLocal5, (void*)"CategoryExpandButton");
+        Widget* pLocal6 = (Widget*)m_activeContainer;
+        p868 = FindTile_140496060(pLocal6, (char const*)"Image");
+        unsigned char nLocal7 = Byte(nArg2) != Byte(3) ? true : false;
+        sub_0000000143F1FD10(this, (Object_143F1FD10*)m_activeContainer, nLocal7);
+    }
+}
+
 // 0x0000000143F1FF60
 void sub_0000000143F1FF60(LootFilterRuleDetailsListItem* pThis)
 {
@@ -386,12 +409,10 @@ void* sub_0000000143F204D0(LootFilterRuleDetailsListItem* pThis, void* pArg2, vo
     pThis->m_parentCatContainer = nullptr;
     pThis->m_subCatContainer = nullptr;
     pThis->m_itemContainer = nullptr;
-    pThis->p848 = nullptr;
+    pThis->m_activeContainer = nullptr;
     pThis->p850 = nullptr;
     pThis->p858 = nullptr;
     pThis->p860 = nullptr;
     pThis->p868 = nullptr;
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F1FD80

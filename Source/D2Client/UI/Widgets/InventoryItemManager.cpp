@@ -1002,6 +1002,13 @@ void sub_000000014054C890(void* pArg1, void* pArg2, float fArg3, void* pArg4)
     sub_000000014040E2B0(pArg4);
 }
 
+// 0x000000014054CA80
+void* GetItemInCursor()
+{
+    void* pLocal1 = UnitGetControl(UnitGetControlIndex());
+    return pLocal1 ? INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 186)) : 0;
+}
+
 // 0x000000014054CAE0
 void* sub_000000014054CAE0()
 {
@@ -4183,4 +4190,4 @@ void sub_00000001405626A0(Object_1405626A0* pArg1, Object_1405626A0* pArg2)
     }
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x000000014054CA80, 0x000000014055DCB0, 0x000000014055DD10
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x000000014055DCB0, 0x000000014055DD10

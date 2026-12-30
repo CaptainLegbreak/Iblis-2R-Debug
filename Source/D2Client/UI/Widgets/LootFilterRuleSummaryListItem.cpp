@@ -393,6 +393,17 @@ void sub_0000000143F14270(LootFilterRuleSummaryListItem* pArg1, void* pArg2)
     }
 }
 
+// 0x0000000143F14460
+void LootFilterRuleSummaryListItem::sub_0000000143F14460(unsigned char nArg2)
+{
+#line 175 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleSummaryListItem.cpp"
+    if (BC_VERIFY(m_enabledToggle))
+    {
+        Object_1415FD020* pLocal1 = (Object_1415FD020*)m_enabledToggle;
+        sub_00000001415FBDC0(pLocal1, nArg2);
+    }
+}
+
 // 0x0000000143F14C00
 void* sub_0000000143F14C00(LootFilterRuleSummaryListItem* pArg1, void* pArg2, void* pArg3)
 {
@@ -434,4 +445,4 @@ bool sub_0000000143F15020(void* pArg1, int nArg2)
     return sub_00000001405197A0(pArg1, nArg2, sub_0000000140519780(&((Object_140512E70*)sub_0000000140518BE0(pLocal1, (void*)(unsigned long long)(unsigned int)nArg2))->n38));
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F14460, 0x0000000143F14EF0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F14EF0

@@ -182,6 +182,49 @@ void sub_0000000143F5C0F0(Object_143F5C0F0** pArg1, ...);
 Object_143F5C360* sub_0000000143F5C360(void* pOwner, void* pFirst, void* pSecond);
 
 
+struct Object_1415B6E90;
+struct Object_143F58E60;
+struct Object_143F58E60
+{
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9(int);
+    virtual void Slot10(int);
+};
+
+// 0x0000000143F58E60
+void LevelUpButtonWidget::sub_0000000143F58E60()
+{
+#line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LevelUpButtonWidget.cpp"
+    BC_ASSERT(m_typeCount > 0, "LevelUpButtonWidget must have a type set");
+    if (!sub_00000001403975D0(&m_socketFilename))
+    {
+        Object_1415B6E90* pLocal1 = (Object_1415B6E90*)(&nD40);
+        sub_00000001415B6E90((Object_1415B69A0*)pLocal1, (char*)c_str(&m_socketFilename), 0);
+    }
+    pD50 = sub_00000001406994F0(this, (void*)"Label");
+    if (sub_0000000140336790())
+    {
+        sub_0000000140892770((Widget*)this, 0);
+        sub_00000001415DAAE0((Widget*)this);
+    }
+    Object_143F58E60* pLocal2 = (Object_143F58E60*)sub_0000000140752B00((Widget*)this, (void*)"Pulse");
+    if (pLocal2)
+    {
+        pD60 = pLocal2;
+        ((Object_143F58E60*)pD60)->Slot9(0);
+        ((Object_143F58E60*)pD60)->Slot10(0);
+    }
+    sub_00000001415D9E10((ButtonWidget*)this);
+}
+
 // 0x0000000143F58FE0
 void sub_0000000143F58FE0(LevelUpButtonWidget* pThis)
 {
@@ -388,7 +431,7 @@ void sub_0000000143F59980(LevelUpButtonWidget* pThis)
 // 0x0000000143F59BC0
 void sub_0000000143F59BC0(LevelUpButtonWidget* pThis)
 {
-    for (int nLocal1 = 0; nLocal1 < (int)pThis->m_typeCount; ++nLocal1)
+    for (int nLocal1 = 0; nLocal1 < pThis->m_typeCount; ++nLocal1)
     {
         int nLocal2 = ((int(&)[1])pThis->m_type)[nLocal1];
         int nLocal3 = 1 << nLocal1;
@@ -519,7 +562,7 @@ int sub_0000000143F5A630(LevelUpButtonWidget* pThis)
     if (pThis->m_isFloating && (sub_00000001403F2ED0() == 3 || sub_00000001404032B0(9) || sub_00000001404032B0(27)))
         return 0;
     int nLocal1 = 0;
-    for (int nLocal2 = 0; nLocal2 < (int)pThis->m_typeCount; ++nLocal2)
+    for (int nLocal2 = 0; nLocal2 < pThis->m_typeCount; ++nLocal2)
     {
         int nLocal3 = ((int(&)[1])pThis->m_type)[nLocal2];
         int nLocal4 = 1 << nLocal2;
@@ -567,7 +610,7 @@ void* sub_0000000143F5BC70(LevelUpButtonWidget* pArg1, void* pArg2, void* pArg3)
     sub_00000001415D9970(pArg1, pArg2, pArg3);
     (*(void **)&pArg1->pVTable) = g_00000001489C95B8;
     __stosb((unsigned char*)(&pArg1->m_type), 0, 12);
-    (*(int*)&pArg1->m_typeCount) = 0;
+    pArg1->m_typeCount = 0;
     (*(unsigned char*)&pArg1->m_isFloating) = 0;
     pArg1->m_leftPanelOffset.x = 0;
     pArg1->m_leftPanelOffset.y = 0;
@@ -623,4 +666,4 @@ void sub_0000000143F5C3D0(Widget* pArg1, unsigned char nArg2)
     ((LevelUpButtonWidget_View*)pArg1)->n144 = nArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F58E60, 0x0000000143F5C280
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F5C280

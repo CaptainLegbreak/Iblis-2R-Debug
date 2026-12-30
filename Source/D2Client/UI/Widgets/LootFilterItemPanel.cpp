@@ -116,18 +116,36 @@ struct Object_143F26C20_2
 extern char g_00000001489C04F0[];   // 0x00000001489C04F0
 
 
+// 0x0000000143F26560
+void LootFilterItemPanel::sub_0000000143F26560()
+{
+    sub_00000001415B01F0((Widget*)this);
+    m_parent = sub_0000000143F27080((void*)"LootFilterRuleDetailsPanel");
+#line 15 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterItemPanel.cpp"
+    BC_ASSERT(m_parent);
+    m_viewModel = sub_0000000143F27420(m_parent);
+    m_itemsList = sub_0000000143F27010(this, (void*)"ItemList");
+#line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterItemPanel.cpp"
+    if (BC_VERIFY(m_itemsList))
+    {
+        void* pLocal1 = m_itemsList;
+        void* pLocal2 = sub_0000000143F27420(m_parent);
+        sub_0000000143F27450(pLocal1, pLocal2);
+    }
+}
+
 // 0x0000000143F26680
 void sub_0000000143F26680(LootFilterItemPanel* pThis)
 {
     OnOpened(pThis);
-    if ((Object_143FB35E0*)pThis->p170 && (Object_143F26680*)pThis->p178)
+    if ((Object_143FB35E0*)pThis->m_viewModel && (Object_143F26680*)pThis->m_itemsList)
     {
-        Object_143FB35E0* pLocal1 = (Object_143FB35E0*)pThis->p170;
-        int nLocal2 = sub_0000000143F27400((Object_143F26680*)pThis->p178);
+        Object_143FB35E0* pLocal1 = (Object_143FB35E0*)pThis->m_viewModel;
+        int nLocal2 = sub_0000000143F27400((Object_143F26680*)pThis->m_itemsList);
         sub_0000000143FB35E0(pLocal1, nLocal2);
         if (pThis->n180)
         {
-            ((Object_143F26680*)pThis->p178)->Slot24();
+            ((Object_143F26680*)pThis->m_itemsList)->Slot24();
             pThis->n180 = 0;
         }
     }
@@ -137,10 +155,10 @@ void sub_0000000143F26680(LootFilterItemPanel* pThis)
 void sub_0000000143F26740(LootFilterItemPanel* pThis)
 {
     OnClosed(pThis);
-    if (pThis->p170)
-        sub_0000000143FB4820((Object_143FB35E0*)(pThis->p170));
-    if ((Object_143F26740_1*)pThis->p178)
-        ((Object_143F26740_1*)pThis->p178)->Slot23();
+    if (pThis->m_viewModel)
+        sub_0000000143FB4820((Object_143FB35E0*)(pThis->m_viewModel));
+    if ((Object_143F26740_1*)pThis->m_itemsList)
+        ((Object_143F26740_1*)pThis->m_itemsList)->Slot23();
 }
 
 // 0x0000000143F267B0
@@ -166,18 +184,18 @@ void sub_0000000143F267B0(LootFilterItemPanel* pThis, void* pArg2)
 void sub_0000000143F269B0(LootFilterItemPanel* pThis)
 {
     sub_00000001415B5F80(reinterpret_cast<D2UIWidgetStrc*>(pThis));   // the widget base
-    if (pThis->p178)
+    if (pThis->m_itemsList)
     {
-        sub_0000000143F22330(pThis->p178);
+        sub_0000000143F22330(pThis->m_itemsList);
     }
 }
 
 // 0x0000000143F269F0
 bool sub_0000000143F269F0(LootFilterItemPanel* pThis, unsigned short nArg2)
 {
-    if (pThis->p170)
+    if (pThis->m_viewModel)
     {
-        void* pLocal1 = pThis->p170;
+        void* pLocal1 = pThis->m_viewModel;
         return sub_0000000143FB4320((Object_143FB35E0*)pLocal1, nArg2);
     }
 }
@@ -185,9 +203,9 @@ bool sub_0000000143F269F0(LootFilterItemPanel* pThis, unsigned short nArg2)
 // 0x0000000143F26A40
 void sub_0000000143F26A40(LootFilterItemPanel* pThis, unsigned short nArg2, unsigned char nArg3)
 {
-    if (pThis->p170)
+    if (pThis->m_viewModel)
     {
-        void* pLocal1 = pThis->p170;
+        void* pLocal1 = pThis->m_viewModel;
         sub_0000000143FB4580((Object_143FB35E0*)pLocal1, nArg2, nArg3);
     }
 }
@@ -195,9 +213,9 @@ void sub_0000000143F26A40(LootFilterItemPanel* pThis, unsigned short nArg2, unsi
 // 0x0000000143F26AA0
 void sub_0000000143F26AA0(LootFilterItemPanel* pThis)
 {
-    if (pThis->p178)
+    if (pThis->m_itemsList)
     {
-        ((Interface_143F26AA0*)pThis->p178)->vf24();
+        ((Interface_143F26AA0*)pThis->m_itemsList)->vf24();
     }
 }
 
@@ -221,9 +239,9 @@ bool sub_0000000143F26AF0(LootFilterItemPanel* pThis, Object_14069B370* pArg2)
         break;
     case 223904635160278315:
     {
-        if (pThis->p178)
+        if (pThis->m_itemsList)
         {
-            void* pLocal3 = pThis->p178;
+            void* pLocal3 = pThis->m_itemsList;
             int nLocal4 = ((Object_143F26AF0_1*)sub_0000000143EEB580(pArg2))->n00;
             sub_00000001416872D0(pLocal3, nLocal4, 0, 2);
         }
@@ -244,9 +262,9 @@ bool sub_0000000143F26C20(LootFilterItemPanel* pThis, Object_14069B370* pArg2)
     void* pLocal2 = &pArg2->n88;
     Object_140365B90 tLocal3;
     Object_143F26C20_2* pLocal4;
-    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21)) && sub_00000001415B5DE0(pThis) && (pLocal4 = (Object_143F26C20_2*)sub_0000000140699530(pArg2))->n10 == 22 && pThis->p178)
+    if (sub_00000001403670A0(pLocal2, sub_000000014035B680_Arg(&tLocal3, (void*)"ControllerActionBegin", (void*)21)) && sub_00000001415B5DE0(pThis) && (pLocal4 = (Object_143F26C20_2*)sub_0000000140699530(pArg2))->n10 == 22 && pThis->m_itemsList)
     {
-        void* pLocal5 = pThis->p178;
+        void* pLocal5 = pThis->m_itemsList;
         sub_00000001416872D0(pLocal5, 1, 0, 2);
         sub_000000014158F900();
         bLocal1 = true;
@@ -259,12 +277,10 @@ void* sub_0000000143F270B0(LootFilterItemPanel* pThis, void* pArg2, void* pArg3)
 {
     sub_00000001415B5BF0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C04F0;
-    pThis->p168 = nullptr;
-    pThis->p170 = nullptr;
-    pThis->p178 = nullptr;
+    pThis->m_parent = nullptr;
+    pThis->m_viewModel = nullptr;
+    pThis->m_itemsList = nullptr;
     pThis->n180 = 1;
     pThis->n8D = 1;
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F26560

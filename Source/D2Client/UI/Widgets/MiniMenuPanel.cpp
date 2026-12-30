@@ -71,6 +71,71 @@ static void sub_0000000143F571A0(Object_143F571A0_1* pArg1, Object_143F571A0_2* 
 Object_143F57CF0* sub_0000000143F57CF0(void* pOwner, void* pFirst, void* pSecond);
 
 
+struct Object_1415B0AE0;
+struct Object_1415B16D0;
+struct Object_1415B6E90;
+struct Object_1415B8980;
+struct Object_143F56B80;
+struct sub_0000000140385240_Arg;
+struct sub_0000000140385240_Arg
+{
+    sub_0000000140385240_Arg(unsigned char);   // 0x0000000140385240
+    sub_0000000140385240_Arg(const sub_0000000140385240_Arg&);
+    char _unk0x00[0x8];
+};
+struct Object_143F56B80
+{
+    int n00;                                // 0x00
+    int _unk0x04;
+};
+struct Object_1415B0AE0
+{
+    void sub_00000001415B0AE0(void**);   // 0x00000001415B0AE0
+};
+extern unsigned char g_00000001489C887F;   // 0x00000001489C887F
+
+// 0x0000000143F56B80
+void MiniMenuPanel::sub_0000000143F56B80()
+{
+    Object_1415B6E90* pLocal1 = (Object_1415B6E90*)(&n1F0);
+    sub_00000001415B6E90((Object_1415B69A0*)pLocal1, (char*)c_str(&m_buttonsFilename), 0);
+    m_backgroundWidget = (Object_1415B8980*)sub_0000000140366710(this, (void*)"MiniBackground");
+    void* buttonTemplate = sub_0000000143F578B0(this, (void*)"MiniButtonTemplate");
+#line 23 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\MiniMenuPanel.cpp"
+    if (BC_VERIFY(m_backgroundWidget && buttonTemplate, "SDMiniMenuPanel must have a MiniBackground and MiniButtonTemplate child"))
+    {
+        bool bLocal2 = sub_0000000140369570() != 0;
+        Object_1415B8980* pLocal3 = (Object_1415B8980*)m_backgroundWidget;
+        void* pLocal4 = bLocal2 ? &m_multiplayerBackgroundFilename : &m_singleplayerBackgroundFilename;
+        sub_00000001415B8980(pLocal3, pLocal4);
+        Object_1415B8980* pLocal5 = (Object_1415B8980*)m_backgroundWidget;
+        void* pLocal6 = sub_00000001415B16D0((Object_1415B16D0*)pLocal5, (void*)"MiniClickCatcher");
+        if (pLocal6)
+        {
+            Object_1415B8980* pLocal7 = (Object_1415B8980*)m_backgroundWidget;
+            void* pLocal8;
+            sub_00000001415B0B50(pLocal6, sub_000000014069E4D0(pLocal7, &pLocal8));
+        }
+        Object_143F56B80 tLocal9;
+        sub_0000000140728570(buttonTemplate, &tLocal9);
+        for (int nLocal10 = 0; nLocal10 < 8; ++nLocal10)
+        {
+            int nLocal11 = nLocal10;
+            if (!bLocal2 && nLocal11 == 3)
+                continue;
+            Object_1415B8980* pLocal12 = (Object_1415B8980*)m_backgroundWidget;
+            D2UIWidgetStrc* pLocal13 = (D2UIWidgetStrc*)sub_0000000143F577F0(pLocal12, buttonTemplate, (void*)"MiniButton");
+            sub_00000001415DAE80(pLocal13, &n1F0);
+            ((void(*)(D2UIWidgetStrc*, int, int, sub_0000000140385240_Arg, sub_0000000140385240_Arg))sub_00000001415DAFF0)(pLocal13, nLocal10 << 1, nLocal10 * 2 + 1, sub_0000000140385240_Arg(g_00000001489C887F), sub_0000000140385240_Arg(g_00000001489C887F));
+            sub_0000000143F541F0((Object_14072C2D0*)pLocal13, nLocal11);
+            ((Object_1415B0AE0*)pLocal13)->sub_00000001415B0AE0((void**)(&tLocal9));
+            tLocal9.n00 += sub_0000000140847840(pLocal13) + m_spacing;
+        }
+        sub_00000001415B1930(this, (void*)"MiniButtonTemplate");
+    }
+    sub_00000001415B01F0((Widget*)this);
+}
+
 // 0x0000000143F56EE0
 void sub_0000000143F56EE0(MiniMenuPanel* pThis)
 {
@@ -79,13 +144,13 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
     sub_0000000143F571A0((Object_143F571A0_1*)(&nLocal1), (Object_143F571A0_2*)(&nLocal2));
     if (nLocal1 && nLocal2)
     {
-        ((Interface_143F56EE0*)pThis->p1E8)->vf10(0);
-        ((Interface_143F56EE0*)pThis->p1E8)->vf9(0);
+        ((Interface_143F56EE0*)pThis->m_backgroundWidget)->vf10(0);
+        ((Interface_143F56EE0*)pThis->m_backgroundWidget)->vf9(0);
     }
     else
     {
-        ((Interface_143F56EE0*)pThis->p1E8)->vf10(1);
-        ((Interface_143F56EE0*)pThis->p1E8)->vf9(1);
+        ((Interface_143F56EE0*)pThis->m_backgroundWidget)->vf10(1);
+        ((Interface_143F56EE0*)pThis->m_backgroundWidget)->vf9(1);
         int nLocal3 = 0;
         if (nLocal1)
         {
@@ -98,8 +163,8 @@ void sub_0000000143F56EE0(MiniMenuPanel* pThis)
                 nLocal3 = -pThis->m_sidewaysOffset;
             }
         }
-        void* pLocal4 = pThis->p1E8;
-        int nLocal5 = nLocal3 - sub_0000000140847840(pThis->p1E8) / 2;
+        void* pLocal4 = pThis->m_backgroundWidget;
+        int nLocal5 = nLocal3 - sub_0000000140847840(pThis->m_backgroundWidget) / 2;
         sub_00000001415B0BC0((Widget*)pLocal4, nLocal5);
     }
     Update_1415B02A0(pThis);
@@ -155,7 +220,7 @@ void* sub_0000000143F57970(MiniMenuPanel* pArg1, void* pArg2, void* pArg3)
     sub_0000000140339830(&pArg1->m_multiplayerBackgroundFilename.pData);
     pArg1->m_sidewaysOffset = 130;
     pArg1->m_spacing = 1;
-    pArg1->p1E8 = nullptr;
+    pArg1->m_backgroundWidget = nullptr;
     sub_000000014041C410(&pArg1->n1F0);
     return pArg1;
 }
@@ -176,4 +241,4 @@ Object_143F57CF0* sub_0000000143F57CF0(void* pOwner, void* pFirst, void* pSecond
     return new Object_143F57CF0(pFirst, pSecond);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F56B80, 0x0000000143F57C30
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F57C30

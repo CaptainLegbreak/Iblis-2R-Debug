@@ -203,6 +203,67 @@ static void* sub_0000000143F4F690(void* pArg1, D2RectStrc* pArg2, int nArg3, int
 Object_143F50B60* sub_0000000143F50B60(void* pOwner, void* pFirst, void* pSecond);
 
 
+struct Object_1415B6880_1;
+struct Object_1415B6880_3;
+struct Object_1415B6E90;
+struct Object_143F4DC30;
+struct Object_143F4DC30
+{
+    char _unk0x00[0x4];
+    int n04;                                // 0x04
+};
+struct Buffer
+{
+    char _unk0x00[0x28];
+};
+
+// 0x0000000143F4DC30
+void AttributeBallWidget::sub_0000000143F4DC30()
+{
+    sub_00000001415B01F0((Widget*)this);
+    if (!sub_00000001403975D0(&m_filename))
+    {
+        Object_1415B6E90* pLocal1 = (Object_1415B6E90*)(&n5C0);
+        sub_00000001415B6E90((Object_1415B69A0*)pLocal1, (char*)c_str(&m_filename), 0);
+        Object_1415B6880_1* pLocal2 = (Object_1415B6880_1*)(&n5C0);
+        void* pLocal3;
+        sub_00000001415B0B50(this, sub_00000001415B6880(pLocal2, (Object_1415B6880_3*)(&pLocal3), 0));
+    }
+    void* pLocal4 = sub_0000000143F50C60(m_jumpSmoothingSeconds);
+    void* pLocal5 = sub_0000000143F50C60(m_maxSmoothingSeconds);
+    Object_143FBDB10* pLocal6 = (Object_143FBDB10*)(&n5D0);
+    unsigned char nLocal7 = m_smoothDecrease;
+    void* pLocal8 = pLocal4;
+    void* pLocal9 = pLocal8;
+    void* pLocal10 = pLocal9;
+    void* pLocal11 = pLocal5;
+    void* pLocal12 = pLocal11;
+    void* pLocal13 = pLocal12;
+    int nLocal14 = ((Object_143F4DC30*)sub_0000000143F50BD0(this))->n04;
+    int nLocal15 = *(int*)sub_0000000143F50BD0(this);
+    sub_0000000143FBDB10(pLocal6, nLocal15, nLocal14, pLocal13, pLocal10, nLocal7);
+    if (!sub_00000001403975D0(&m_textDisplayName))
+    {
+        Buffer tLocal16;
+        D2Value1414FAA90Strc(&tLocal16, &m_textDisplayName);
+        m_textDisplayWidget = sub_000000014069D660(this, c_str(&tLocal16));
+        if (!m_textDisplayWidget)
+        {
+            void* pLocal17 = sub_00000001415B12B0((Widget*)this);
+            void* pLocal18 = c_str(&tLocal16);
+            m_textDisplayWidget = sub_000000014069D660(pLocal17, pLocal18);
+        }
+#line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AttributeBallWidget.cpp"
+        if (!BC_VERIFY(m_textDisplayWidget, "The AttributeBall must have a descendant or sibling that matches the textDisplayName value (default is 'ValueDisplay')."))
+            sub_00000001403965F0(&m_textDisplayName);
+        ((void(*)(Buffer*))FreeBuffer)(&tLocal16);
+    }
+    p630 = sub_0000000143EF26E0((Widget*)this, (void*)"BallImage");
+    p638 = FindTile_140496060((Widget*)this, (char const*)"EdgeImage");
+    if (p638)
+        n640 = sub_000000014069E540((Widget*)p638);
+}
+
 // 0x0000000143F4DFB0
 void sub_0000000143F4DFB0(AttributeBallWidget* pThis)
 {
@@ -235,7 +296,7 @@ void sub_0000000143F4DFB0(AttributeBallWidget* pThis)
         }
     }
     sub_0000000143FBDBC0((Object_143FBDB10*)(&pThis->n5D0));
-    if (pThis->p618)
+    if (pThis->m_textDisplayWidget)
     {
         if (!sub_00000001404032B0(27) && ((!pThis->m_attribute && sub_0000000142A47E70((Object_14044F180*)&((Setting_1404526C0&(*)())sub_00000001404526C0)())) || (pThis->m_attribute == 1 && sub_0000000142A47E70((Object_14044F180*)sub_00000001404527B0())) || sub_00000001415E72B0(pThis)))
         {
@@ -251,15 +312,15 @@ void sub_0000000143F4DFB0(AttributeBallWidget* pThis)
                 int nLocal18 = 1;
                 nLocal13 = ((Object_1403B8CA0_7*)sub_00000001403BE2E0(&nLocal18, &nLocal13))->n00;
             }
-            void* pLocal19 = sub_00000001407447A0((TextBoxWidget*)pThis->p618);
+            void* pLocal19 = sub_00000001407447A0((TextBoxWidget*)pThis->m_textDisplayWidget);
             int nLocal20 = nLocal13;
             void* pLocal21 = StrGetStringById(((Object_143F4DFB0*)sub_0000000143F50BD0(pThis))->n1C);
             sub_00000001404109E0(pLocal19, pLocal21, nLocal20, nLocal16);
-            ((Interface_143F4DFB0*)pThis->p618)->vf10(1);
+            ((Interface_143F4DFB0*)pThis->m_textDisplayWidget)->vf10(1);
         }
         else
         {
-            ((Interface_143F4DFB0*)pThis->p618)->vf10(0);
+            ((Interface_143F4DFB0*)pThis->m_textDisplayWidget)->vf10(0);
         }
     }
     Update_1415B02A0(pThis);
@@ -500,7 +561,7 @@ void* sub_0000000143F50570(AttributeBallWidget* pArg1, void* pArg2, void* pArg3)
     sub_0000000140339830(&pArg1->m_filename.pData);
     sub_000000014041C410(&pArg1->n5C0);
     sub_0000000143F50750(&pArg1->n5D0);
-    pArg1->p618 = nullptr;
+    pArg1->m_textDisplayWidget = nullptr;
     __stosb((unsigned char*)(&pArg1->m_poisonHsvTransform.x), 0, 16);
     pArg1->p630 = nullptr;
     pArg1->p638 = nullptr;
@@ -532,4 +593,4 @@ void* sub_0000000143F50BD0(AttributeBallWidget* pThis)
     return &g_00000001489C7120[pThis->m_attribute];
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F4DC30, 0x0000000143F50AA0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F50AA0

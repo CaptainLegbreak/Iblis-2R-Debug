@@ -568,4 +568,14 @@
 - `tools/consistency.py` takes the function names in `refs/profiler/zones.csv` as the program's own: a caller may declare a function by that name although its old single source had another.
 - Tried on purpose: a wrong name for a twin, `unsigned int` for `unsigned long`, another value for the enum. All three fail.
 - `tools/history_test.py` fails because it looks for four functions nobody has solved, and there are none left. So it says nothing about the tool it tests.
-- Open: the last lines of the real files name 518 more functions of their object that have only a single source; some 210 are templates or operators, 195 have an assert or a zone, so those are written in the file itself.
+- Open: the last lines of the real files name 518 more functions of their object that have only a single source; some 210 are templates or operators, 195 have an assert or a zone, so those are written in the file itself. (Wrong: see the next entry.)
+
+**2026-12-30: 55 functions that belong to their real files** (owner's "continue", 05:13 Pacific)
+
+- **The "195" above was wrong.** An assert in a function says which file wrote the line, and for some 145 of them that file is a header of the library (`operator[]` of a vector): templates that the compiler puts into every object that uses them. By the path in their own asserts, or by their place among them, 55 are the file's own. All are in; the real files hold 17,450 functions.
+- 30 of the 55 are members of a widget's class in `D2UI/Widgets.h` now, with their prototype there, and their callers call them as members. The rest keep the stand-in class of their single source, because nothing in the program names the class.
+- 27 members of the widgets have the name an assert gives them, in place of one made from the offset (`m_profileDropdownWidget`, `m_goldSlider`, `m_numericInputBox`), in every function of the widget. `LevelUpButtonWidget::m_typeCount` is an `int`: the assert compares it with a sign.
+- `void* m_x` stays where only the class of the thing it points at is missing; the functions cast it.
+- A stand-in type `X_in<address>` is one whose size or members differ from the type of that name in the file or its headers.
+- Checked: all 17,450; the headers, 167 of 167. Tried on purpose: a wrong letter in a widget's name, `>=` for `>` in an assert, another stat number. All three fail.
+- Open: 463 functions still have only a single source next to their file: 71 templates, 118 operators, 66 constructors and destructors, 85 deleting destructors that the compiler makes, and the rest members and helpers of headers. They come with the library's own templates (vector, optional, pair, string), not one by one.

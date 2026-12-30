@@ -73,11 +73,26 @@ void sub_0000000143F3F1E0(LootFilterDeleteRuleModal* pThis, Object_143F3B270* pA
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterModalMessage", (void*)22)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"DeleteRule", (void*)10))))
     {
-        sub_0000000143F3F3C0(pThis);
+        pThis->sub_0000000143F3F3C0();
         sub_0000000143F38C30(pThis);
         return;
     }
     sub_0000000143F38800(pThis, (Object_143F38800*)pArg2);
+}
+
+// 0x0000000143F3F3C0
+void LootFilterDeleteRuleModal::sub_0000000143F3F3C0()
+{
+    bool bLocal1 = false;
+    void* pLocal2 = sub_0000000143F1D4A0(m_viewModel);
+    if (pLocal2)
+        bLocal1 = ((bool(*)(void*, void*))sub_0000000140641860)(pLocal2, p2B8);
+    if (bLocal1)
+    {
+#line 65 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteRuleModal.cpp"
+        if (BC_VERIFY(m_parent))
+            sub_0000000143F16120((LootFilterProfilePanel*)m_parent);
+    }
 }
 
 // 0x0000000143F3F5A0
@@ -90,4 +105,4 @@ void* Object_143F3F8D0(LootFilterDeleteRuleModal* pThis, void* pArg2, void* pArg
     return pThis;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3F3C0, 0x0000000143F3F810
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3F810

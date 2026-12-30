@@ -31,6 +31,15 @@ struct sub_00000001403C03E0_Pair
 extern char g_00000001489C36A8[];   // 0x00000001489C36A8
 
 
+// 0x0000000143F3C720
+void LootFilterExportProfileModal::sub_0000000143F3C720()
+{
+    sub_0000000143F385F0((LootFilterBaseModal*)this);
+    m_profileCodeTextBox = sub_000000014069D660(this, (void*)"ProfileCodeTextBox");
+#line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterExportProfileModal.cpp"
+    BC_ASSERT(m_profileCodeTextBox);
+}
+
 // 0x0000000143F3C7A0
 void sub_0000000143F3C7A0(LootFilterExportProfileModal* pThis)
 {
@@ -52,7 +61,7 @@ void sub_0000000143F3C7A0(LootFilterExportProfileModal* pThis)
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
         sub_000000014033D8E0(&tLocal2, (void*)"\n. . . ");
     }
-    void* pLocal9 = pThis->p2D8;
+    void* pLocal9 = pThis->m_profileCodeTextBox;
     Object_143F3C7A0_5 tLocal10;
     ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal10);
     sub_00000001415D8460((TextBoxWidget*)pLocal9, &tLocal10);
@@ -87,8 +96,6 @@ void* sub_0000000143F3CC50(LootFilterExportProfileModal* pThis, void* pArg2, voi
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C36A8;
     sub_0000000140339830(&pThis->n2B0);
-    pThis->p2D8 = 0;
+    pThis->m_profileCodeTextBox = 0;
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3C720

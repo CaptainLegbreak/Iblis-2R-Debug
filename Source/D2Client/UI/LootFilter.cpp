@@ -335,6 +335,69 @@ void* sub_0000000140644EE0(char* pArg1, char* pArg2, bool* pArg3, Fn_140644EE0 p
 // iblis: differs the caller's types
 
 
+struct D2ItemsTxt_in405F0;
+struct Object_1406405F0;
+struct Object_1406405F0_1;
+struct Object_1406405F0_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                      // 0x08
+    char _unk0x09[0x1];
+    unsigned char n0A;                      // 0x0A
+};
+struct Object_1406405F0
+{
+    void* sub_00000001406405F0(UNIT* pArg2);
+    UNIT* hItem;                            // 0x00
+    D2ItemsTxt_in405F0* itemStats;                  // 0x08
+    ItemData* p10;                          // 0x10
+    Object_1406405F0_1* p18;                // 0x18
+    int n20;                                // 0x20
+    bool b24;                               // 0x24
+};
+struct D2ItemsTxt_in405F0
+{
+    char _unk0x00[0x13A];
+    unsigned char n13A;                     // 0x13A
+};
+
+// 0x00000001406405F0
+void* Object_1406405F0::sub_00000001406405F0(UNIT* pArg2)
+{
+    this->hItem = nullptr;
+    this->itemStats = nullptr;
+    this->p10 = nullptr;
+    this->p18 = nullptr;
+    this->n20 = 0;
+    this->b24 = false;
+    this->hItem = pArg2;
+#line 17 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
+    BC_ASSERT(hItem);
+#line 18 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
+    BC_ASSERT(UnitGetType(hItem) == UNIT_ITEM);
+    unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)this->hItem);
+    this->itemStats = (D2ItemsTxt_in405F0*)DataTables_GetItemsTxt(nLocal1, UnitGetClassEx(this->hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp", 21));
+#line 22 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilter.cpp"
+    BC_ASSERT(itemStats);
+    if (this->itemStats->n13A)
+    {
+    }
+    else
+    {
+        this->p18 = (Object_1406405F0_1*)((unsigned long long(*)(unsigned char, void*))sub_0000000140A42560)(nLocal1, this->itemStats);
+        if (this->p18)
+        {
+            Object_1406405F0_1* pLocal2 = this->p18;
+            this->b24 = sub_0000000140A3EEB0(pLocal2, nLocal1);
+            if (this->p18->n0A)
+                this->n20 = sub_0000000140A41AB0(this->itemStats);
+            if (this->p18->n08)
+                this->p10 = ItemGetData(this->hItem);
+        }
+    }
+    return this;
+}
+
 // 0x0000000140640800
 bool sub_0000000140640800(Object_140471D70* pArg1, void* pArg2)
 {
@@ -1289,4 +1352,4 @@ void sub_0000000140649A00(Object_14046E160* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406405F0, 0x0000000140644E60
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140644E60

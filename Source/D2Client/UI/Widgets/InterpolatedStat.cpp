@@ -25,6 +25,22 @@ struct Object_143FBDDA0_1
 };
 
 
+struct Object_143FBDE80;
+struct Object_143FBDE80
+{
+    int sub_0000000143FBDE80();
+    char _unk0x00[0x4];
+    int m_maxValueStat;                     // 0x04
+};
+
+struct Object_143FBDF10;
+struct Object_143FBDF10
+{
+    int sub_0000000143FBDF10();
+    char _unk0x00[0x4];
+    int m_maxValueStat;                     // 0x04
+};
+
 // 0x0000000143FBDB10
 void sub_0000000143FBDB10(Object_143FBDB10* pArg1, int valueStat, int maxValueStat, void* pArg4, void* pArg5, unsigned char nArg6)
 {
@@ -113,6 +129,35 @@ int sub_0000000143FBDDF0(Object_143FBDB10* pArg1)
     }
 }
 
+// 0x0000000143FBDE80
+int Object_143FBDE80::sub_0000000143FBDE80()
+{
+#line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
+    BC_ASSERT(m_maxValueStat != STATS_NONE, "Must call Initialize() before using");
+    if (UnitGetControl(UnitGetControlIndex()))
+    {
+        int nLocal1 = this->m_maxValueStat;
+        UNIT* pLocal2 = UnitGetControl(UnitGetControlIndex());
+        return StatsGetCurrentStat((UNIT*)pLocal2, nLocal1, 0);
+    }
+    else
+        return 0;
+}
+
+// 0x0000000143FBDF10
+int Object_143FBDF10::sub_0000000143FBDF10()
+{
+#line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InterpolatedStat.cpp"
+    BC_ASSERT(m_maxValueStat != STATS_NONE, "Must call Initialize() before using");
+    if (UnitGetControl(UnitGetControlIndex()))
+    {
+        void* pLocal1 = (void*)TIME_GetNanoseconds();
+        return sub_0000000143FBDF90((Object_143FBDB10*)this, pLocal1);
+    }
+    else
+        return 0;
+}
+
 // 0x0000000143FBDF90
 int sub_0000000143FBDF90(Object_143FBDB10* pArg1, void* pArg2)
 {
@@ -127,5 +172,3 @@ int sub_0000000143FBDF90(Object_143FBDB10* pArg1, void* pArg2)
     int nLocal9 = 0;
     return *(int*)sub_0000000140352A80(&nLocal7, &nLocal9, &nLocal8);
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FBDE80, 0x0000000143FBDF10

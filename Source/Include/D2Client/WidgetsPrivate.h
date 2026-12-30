@@ -195,7 +195,6 @@ struct Object_1410249B0;
 struct Object_1415A2DF0;
 struct Object_1415A2DF0_1;
 struct Object_1415B00B0;
-struct Object_1415B01F0;
 struct Object_1415B5BF0;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
@@ -1407,14 +1406,12 @@ void sub_0000000143F3E630(LootFilterCopyRuleModal* pThis);   // 0x0000000143F3E6
 // LootFilterDeleteProfileModal.cpp
 void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis);   // 0x0000000143F3B100
 void sub_0000000143F3B270(LootFilterDeleteProfileModal* pThis, Object_143F3B270* pArg2);   // 0x0000000143F3B270
-void sub_0000000143F3B450(LootFilterDeleteProfileModal* pThis);   // 0x0000000143F3B450
 void* sub_0000000143F3B600(LootFilterDeleteProfileModal* pThis, void* pArg2, void* pArg3);   // 0x0000000143F3B600
 float sub_0000000143F3B6E0(LootFilterDeleteProfileModal* pThis);   // 0x0000000143F3B6E0
 
 // LootFilterDeleteRuleModal.cpp
 void sub_0000000143F3EFF0(LootFilterDeleteRuleModal* pThis);   // 0x0000000143F3EFF0
 void sub_0000000143F3F1E0(LootFilterDeleteRuleModal* pThis, Object_143F3B270* pArg2);   // 0x0000000143F3F1E0
-void sub_0000000143F3F3C0(LootFilterDeleteRuleModal* pThis);   // 0x0000000143F3F3C0
 void* Object_143F3F8D0(LootFilterDeleteRuleModal* pThis, void* pArg2, void* pArg3);   // 0x0000000143F3F5A0
 
 // LootFilterEquipmentPanel.cpp
@@ -1441,13 +1438,11 @@ void* sub_0000000143F3CC50(LootFilterExportProfileModal* pThis, void* pArg2, voi
 // LootFilterImportProfileModal.cpp
 void sub_0000000143F3BA50(LootFilterImportProfileModal* pThis);   // 0x0000000143F3BA50
 void sub_0000000143F3BAD0(LootFilterImportProfileModal* pThis, Object_143F3B270* pArg2);   // 0x0000000143F3BAD0
-void sub_0000000143F3BCB0(LootFilterImportProfileModal* pThis);   // 0x0000000143F3BCB0
 void sub_0000000143F3BDD0(LootFilterImportProfileModal* pThis);   // 0x0000000143F3BDD0
 void sub_0000000143F3BF50(LootFilterImportProfileModal* pThis);   // 0x0000000143F3BF50
 void* sub_0000000143F3C390(LootFilterImportProfileModal* pThis, void* pArg2, void* pArg3);   // 0x0000000143F3C390
 
 // LootFilterItemPanel.cpp
-void sub_0000000143F26560(void*);   // 0x0000000143F26560
 void sub_0000000143F26680(LootFilterItemPanel* pThis);   // 0x0000000143F26680
 void sub_0000000143F26740(LootFilterItemPanel* pThis);   // 0x0000000143F26740
 void sub_0000000143F267B0(LootFilterItemPanel* pThis, void* pArg2);   // 0x0000000143F267B0
@@ -1463,8 +1458,6 @@ void* sub_0000000143F270B0(LootFilterItemPanel* pThis, void* pArg2, void* pArg3)
 void sub_0000000143F2BDB0(LootFilterMiscItemPanel* pThis);   // 0x0000000143F2BDB0
 void sub_0000000143F2BEB0(LootFilterMiscItemPanel* pThis, Object_143F2BEB0* pArg2);   // 0x0000000143F2BEB0
 void sub_0000000143F2C1F0(LootFilterMiscItemPanel* pThis, unsigned char nArg2);   // 0x0000000143F2C1F0
-void sub_0000000143F2C360(LootFilterMiscItemPanel* pThis);   // 0x0000000143F2C360
-void sub_0000000143F2C460(LootFilterMiscItemPanel* pThis);   // 0x0000000143F2C460
 void sub_0000000143F2C530(LootFilterMiscItemPanel* pThis);   // 0x0000000143F2C530
 void sub_0000000143F2C610(LootFilterMiscItemPanel* pThis);   // 0x0000000143F2C610
 void sub_0000000143F2C650(LootFilterMiscItemPanel* pThis);   // 0x0000000143F2C650
@@ -1475,7 +1468,6 @@ void sub_0000000143F39400(LootFilterNewProfileModal* pThis);   // 0x0000000143F3
 void sub_0000000143F394A0(LootFilterNewProfileModal* pThis, Object_143F38800* pArg2);   // 0x0000000143F394A0
 void sub_0000000143F39680(LootFilterNewProfileModal* pThis);   // 0x0000000143F39680
 void sub_0000000143F39890(LootFilterNewProfileModal* pThis);   // 0x0000000143F39890
-void sub_0000000143F39A30(LootFilterNewProfileModal* pThis);   // 0x0000000143F39A30
 void* sub_0000000143F39DD0(LootFilterNewProfileModal* pThis, void* pArg2, void* pArg3);   // 0x0000000143F39DD0
 
 // LootFilterOptionsPanel.cpp
@@ -1494,7 +1486,6 @@ void sub_0000000143F15E50(LootFilterProfilePanel* pThis, void* pArg2);   // 0x00
 void sub_0000000143F16120(LootFilterProfilePanel* pArg1);   // 0x0000000143F16120
 void sub_0000000143F16810(Object_1415B61E0* pArg1);   // 0x0000000143F16810
 int sub_0000000143F16D50(Object_143F16D50* pArg1, int nArg2);   // 0x0000000143F16D50
-void sub_0000000143F16E80(void*, void*);   // 0x0000000143F16E80
 void sub_0000000143F16FB0(Object_143F16FB0* pArg1, void* pArg2);   // 0x0000000143F16FB0
 void sub_0000000143F174C0(void* pArg1, void* pArg2);   // 0x0000000143F174C0
 void sub_0000000143F17A60(Object_143F17A60* pArg1, void* pArg2);   // 0x0000000143F17A60
@@ -1652,7 +1643,6 @@ void sub_0000000143F13980(LootFilterRuleSummaryListItem* pThis, Object_14069B370
 void sub_0000000143F13EB0(LootFilterRuleSummaryListItem* pThis);   // 0x0000000143F13EB0
 void sub_0000000143F141E0(LootFilterRuleSummaryListItem* pThis);   // 0x0000000143F141E0
 void sub_0000000143F14270(LootFilterRuleSummaryListItem* pArg1, void* pArg2);   // 0x0000000143F14270
-void sub_0000000143F14460(void*, unsigned char);   // 0x0000000143F14460
 void* sub_0000000143F14C00(LootFilterRuleSummaryListItem* pArg1, void* pArg2, void* pArg3);   // 0x0000000143F14C00
 float sub_0000000143F14D60(LootFilterRuleSummaryListItem* pThis);   // 0x0000000143F14D60
 bool sub_0000000143F15020(void* pArg1, int nArg2);   // 0x0000000143F15020
@@ -1795,7 +1785,6 @@ bool sub_00000001408AD040();   // 0x00000001408AD040
 void sub_00000001408AD0A0(NpcDialogPanel* pThis, Object_1408AD0A0* pArg2);   // 0x00000001408AD0A0
 void sub_00000001408AD570(NpcDialogPanel* pThis);   // 0x00000001408AD570
 void sub_00000001408AD6C0(NpcDialogPanel* pThis, Object_1408AD6C0_4* pArg2, Object_1408AD6C0_5* pArg3, Object_1408AD6C0* pArg4);   // 0x00000001408AD6C0
-void sub_00000001408AD810(NpcDialogPanel* pThis, void*);   // 0x00000001408AD810
 void sub_00000001408ADD70(NpcDialogPanel* pThis);   // 0x00000001408ADD70
 void sub_00000001408ADE60(NpcDialogPanel* pThis, unsigned char nArg2);   // 0x00000001408ADE60
 void sub_00000001408ADF80(NpcDialogPanel* pThis);   // 0x00000001408ADF80

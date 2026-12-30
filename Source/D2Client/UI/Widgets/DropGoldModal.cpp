@@ -121,12 +121,21 @@ void sub_0000000143F8AE50(Object_143F8AE50* pArg1, ...);
 Object_143F8B1B0* sub_0000000143F8B1B0(void* pOwner, void* pFirst, void* pSecond);
 
 
+// 0x0000000143F88900
+void DropGoldModal::sub_0000000143F88900()
+{
+    sub_00000001415B01F0((Widget*)this);
+    m_numericInputBox = sub_0000000143F8A6C0(this, (void*)"InputTextBox");
+#line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
+    BC_ASSERT(m_numericInputBox, "missing input box for drop gold modal");
+}
+
 // 0x0000000143F88980
 void sub_0000000143F88980(DropGoldModal* pThis)
 {
-    if (sub_0000000140336790() && pThis->p510)
+    if (sub_0000000140336790() && pThis->m_numericInputBox)
     {
-        void* pLocal1 = pThis->p510;
+        void* pLocal1 = pThis->m_numericInputBox;
         sub_0000000141603AD0((InputTextBoxWidget*)pLocal1, 1);
     }
     sub_00000001404D6190(0, 1);
@@ -205,17 +214,17 @@ void sub_0000000143F88980(DropGoldModal* pThis)
             sub_00000001415D8460((TextBoxWidget*)pLocal17, &tLocal18);
         }
     }
-    void* pLocal19 = pThis->p510;
+    void* pLocal19 = pThis->m_numericInputBox;
     sub_0000000140FC35D0((Object_140FC35D0*)pLocal19, 0, pThis->m_maxGold);
     void* pLocal20 = UISystem::GetPropertyStore();
     int nLocal21 = sub_00000001404C59E0(pLocal20, (void*)0xE05A46C897A3ADA6ULL);
     if (nLocal21)
     {
-        void* pLocal22 = pThis->p510;
+        void* pLocal22 = pThis->m_numericInputBox;
         sub_000000014161E570((NumericInputTextBoxWidget*)pLocal22, nLocal21);
     }
     sub_00000001415F20C0(pThis);
-    sub_00000001415E7330((Object_1415E7330**)pThis->p510);
+    sub_00000001415E7330((Object_1415E7330**)pThis->m_numericInputBox);
 }
 
 // 0x0000000143F88FD0
@@ -244,7 +253,7 @@ void sub_0000000143F89020(DropGoldModal* pThis, Object_143F89020* pArg2)
         void* pLocal8;
         if (sub_00000001403670A0(pLocal5, sub_000000014035B680_Arg(&tLocal7, (void*)"SystemMessage", (void*)13)) && (pLocal8 = &pArg2->n88, sub_00000001403670A0(pLocal8, sub_000000014035B680_Arg(&tLocal6, (void*)"RenderingToHDChanged", (void*)20))))
         {
-            void* pLocal9 = sub_0000000140FC3390((Widget*)pThis->p510);
+            void* pLocal9 = sub_0000000140FC3390((Widget*)pThis->m_numericInputBox);
             if (sub_0000000140561820(pLocal9))
             {
                 PropertyStore* pLocal10 = UISystem::GetPropertyStore();
@@ -259,7 +268,7 @@ void sub_0000000143F89020(DropGoldModal* pThis, Object_143F89020* pArg2)
 // 0x0000000143F892D0
 void sub_0000000143F892D0(DropGoldModal* pThis)
 {
-    void* pLocal1 = sub_0000000140FC3390((Widget*)pThis->p510);
+    void* pLocal1 = sub_0000000140FC3390((Widget*)pThis->m_numericInputBox);
     int nLocal2 = 0;
     int dropGoldAmount = sub_0000000140FAF850(pLocal1, &nLocal2);
 #line 145 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\DropGoldModal.cpp"
@@ -479,7 +488,7 @@ void* sub_0000000143F8AC20(DropGoldModal* pArg1, void* pArg2, void* pArg3)
     (*(void **)&pArg1->pVTable) = g_00000001489D25A8;
     pArg1->n508 = 0;
     pArg1->m_maxGold = 0;
-    pArg1->p510 = nullptr;
+    pArg1->m_numericInputBox = nullptr;
     return pArg1;
 }
 
@@ -495,4 +504,4 @@ Object_143F8B1B0* sub_0000000143F8B1B0(void* pOwner, void* pFirst, void* pSecond
     return new Object_143F8B1B0(pFirst, pSecond);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F88900, 0x0000000143F8B0D0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F8B0D0

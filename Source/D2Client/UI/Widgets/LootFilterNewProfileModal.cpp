@@ -25,7 +25,6 @@ struct Buffer
 };
 struct Object_143F15EF0
 {
-    void sub_0000000143F15EF0();   // 0x0000000143F15EF0
 };
 struct Object_143F38800
 {
@@ -38,6 +37,33 @@ struct Object_143F39890_1
 };
 extern char g_00000001489C24D8[];   // 0x00000001489C24D8
 
+
+struct DynArray;
+struct Object_1403363A0_in39A30;
+struct Object_143FAB360;
+struct Object_1403363A0_in39A30
+{
+    void* _unk0x00[3];
+};
+struct Object_143FAB360
+{
+    void sub_0000000143FAB360(Object_1403363A0_in39A30*, unsigned char*);   // 0x0000000143FAB360
+};
+
+// 0x0000000143F392E0
+void LootFilterNewProfileModal::sub_0000000143F392E0()
+{
+    sub_0000000143F385F0((LootFilterBaseModal*)this);
+    m_profileDropdownWidget = sub_000000014169D6C0(this, (void*)"ProfileDropdown");
+    m_profileNameTextBox = sub_000000014082CE60(this, (void*)"ProfileNameInput");
+    m_confirmButton = sub_00000001406A2C30(this, (void*)"Confirm");
+#line 24 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
+    BC_ASSERT(m_profileDropdownWidget);
+#line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
+    BC_ASSERT(m_profileNameTextBox);
+#line 26 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
+    BC_ASSERT(m_confirmButton);
+}
 
 // 0x0000000143F39400
 void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
@@ -52,7 +78,7 @@ void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
         DestroyHeld(&tLocal2);
     }
     sub_0000000143F39890(pThis);
-    sub_0000000143F39A30(pThis);
+    pThis->sub_0000000143F39A30();
 }
 
 // 0x0000000143F394A0
@@ -105,7 +131,7 @@ void sub_0000000143F39680(LootFilterNewProfileModal* pThis)
 #line 80 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
         BC_VERIFY_TEXT((Object_143F15EF0*)pThis->m_parent, "m_parent"))
     {
-        ((Object_143F15EF0*)pThis->m_parent)->sub_0000000143F15EF0();
+        ((LootFilterProfilePanel*)pThis->m_parent)->sub_0000000143F15EF0();
         sub_0000000143F38C30(pThis);
     }
 }
@@ -128,15 +154,40 @@ void sub_0000000143F39890(LootFilterNewProfileModal* pThis)
         ((void(*)(Buffer&))FreeBuffer)(tLocal4);
     }
     if (!sub_00000001406B9A50(&tLocal2))
-        sub_00000001415DAB10((D2ButtonWidgetStrc*)pThis->p2C0);
+        sub_00000001415DAB10((D2ButtonWidgetStrc*)pThis->m_confirmButton);
     else
     {
-        sub_00000001415DAAE0((Widget*)(D2ButtonWidgetStrc*)pThis->p2C0);
-        D2ButtonWidgetStrc* pLocal9 = (D2ButtonWidgetStrc*)pThis->p2C0;
+        sub_00000001415DAAE0((Widget*)(D2ButtonWidgetStrc*)pThis->m_confirmButton);
+        D2ButtonWidgetStrc* pLocal9 = (D2ButtonWidgetStrc*)pThis->m_confirmButton;
         void* pLocal10 = sub_00000001406BAC60(&tLocal2);
         sub_000000014072C2D0((Widget*)pLocal9, pLocal10);
     }
     sub_00000001403A6F00(&tLocal2);
+}
+
+// 0x0000000143F39A30
+void LootFilterNewProfileModal::sub_0000000143F39A30()
+{
+#line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
+    if (BC_VERIFY(m_profileDropdownWidget))
+    {
+#line 115 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
+        if (BC_VERIFY(m_viewModel))
+        {
+            Object_1403363A0_in39A30 tLocal1;
+            Array_14107D940(&tLocal1);
+            unsigned char nLocal2 = 0;
+            Object_143FAB360* pLocal3 = (Object_143FAB360*)m_viewModel;
+            pLocal3->sub_0000000143FAB360(&tLocal1, &nLocal2);
+#line 120 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterNewProfileModal.cpp"
+            BC_ASSERT_TEXT(!sub_00000001403C2DA0(&tLocal1) && nLocal2 >= 0 && (unsigned long long)(unsigned int)nLocal2 < (unsigned long long)sub_00000001403B8000(&tLocal1), "!profiles.empty() && selectedIndex >= 0 && selectedIndex < profiles.size()");
+            Object_1416B4AB0* pLocal4 = (Object_1416B4AB0*)m_profileDropdownWidget;
+            sub_00000001416B4AB0((DropdownListWidget*)pLocal4, &tLocal1);
+            Object_1416B4AB0* pLocal5 = (Object_1416B4AB0*)m_profileDropdownWidget;
+            sub_00000001416B4890(pLocal5, 0);
+            sub_0000000140335530((DynArray*)(&tLocal1));
+        }
+    }
 }
 
 // 0x0000000143F39DD0
@@ -146,8 +197,6 @@ void* sub_0000000143F39DD0(LootFilterNewProfileModal* pThis, void* pArg2, void* 
     (void*&)pThis->pVTable = g_00000001489C24D8;
     pThis->m_profileDropdownWidget = nullptr;
     pThis->m_profileNameTextBox = nullptr;
-    pThis->p2C0 = nullptr;
+    pThis->m_confirmButton = nullptr;
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F392E0, 0x0000000143F39A30

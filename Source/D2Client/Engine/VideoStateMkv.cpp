@@ -231,6 +231,24 @@ extern char g_00000001489B0DB8[];   // 0x00000001489B0DB8
 extern char g_00000001489B0E08[];   // 0x00000001489B0E08
 
 
+struct Object_143EC8750_inC8750;
+struct Object_143EC8750_inC8750
+{
+    void sub_0000000143EC8750();
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0xF];
+    unsigned char m_initialized;            // 0x10
+};
+
+struct Object_143EC88B0;
+struct Object_143EC88B0
+{
+    void sub_0000000143EC88B0();
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0xF];
+    unsigned char m_initialized;            // 0x10
+};
+
 // 0x0000000143EC8070
 void* sub_0000000143EC8070(Object_143EC8070* pArg1)
 {
@@ -348,10 +366,34 @@ void sub_0000000143EC86E0(Object_143EC85C0* pArg1)
     }
 }
 
+// 0x0000000143EC8750
+void Object_143EC8750_inC8750::sub_0000000143EC8750()
+{
+#line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
+    BC_ASSERT(m_initialized);
+#line 200 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
+    BC_ASSERT_TEXT(sub_00000001406D0AB0(&this->n00, nullptr), "m_soundSample != nullptr");
+    bool success = D2SoundSampleStart(&this->n00);
+#line 204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
+    BC_ASSERT(success, "Could not start playing audio for video player");
+    if (!success)
+        sub_0000000143EC86E0((Object_143EC85C0*)this);
+}
+
 // 0x0000000143EC8830
 bool sub_0000000143EC8830(Object_143EC85C0* pArg1)
 {
     return sub_0000000143EC85C0((Object_143EC85C0*)pArg1) && sub_0000000141566E10(&pArg1->n00);
+}
+
+// 0x0000000143EC88B0
+void Object_143EC88B0::sub_0000000143EC88B0()
+{
+#line 222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
+    BC_ASSERT(m_initialized);
+#line 223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoStateMkv.cpp"
+    BC_ASSERT_TEXT(sub_00000001406D0AB0(&this->n00, nullptr), "m_soundSample != nullptr");
+    ((void(*)(void*))sub_0000000141567FD0)(&this->n00);
 }
 
 // 0x0000000143EC8940
@@ -721,4 +763,4 @@ void sub_0000000143ECB6B0(Object_143EC8070* pArg1, unsigned char nArg2)
     pArg1->nE9 = nArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143EC8750, 0x0000000143EC88B0, 0x0000000143ECB890, 0x0000000143ECBC00, 0x0000000143ECA410, 0x0000000143ECA010
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143ECB890, 0x0000000143ECBC00, 0x0000000143ECA410, 0x0000000143ECA010

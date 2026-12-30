@@ -64,12 +64,29 @@ extern char g_00000001489C2F73[];   // 0x00000001489C2F73
 extern char g_00000001489C3198[];   // 0x00000001489C3198
 
 
+struct Object_143F15EF0;
+struct Object_143F15EF0
+{
+};
+
+// 0x0000000143F3B980
+void LootFilterImportProfileModal::sub_0000000143F3B980()
+{
+    sub_0000000143F385F0((LootFilterBaseModal*)this);
+    m_profileCodeTextBox = sub_000000014069D660(this, (void*)"ProfileCodeTextBox");
+    m_confirmButton = sub_00000001406A2C30(this, (void*)"Confirm");
+#line 24 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterImportProfileModal.cpp"
+    BC_ASSERT(m_profileCodeTextBox);
+#line 25 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterImportProfileModal.cpp"
+    BC_ASSERT(m_confirmButton);
+}
+
 // 0x0000000143F3BA50
 void sub_0000000143F3BA50(LootFilterImportProfileModal* pThis)
 {
     sub_00000001415F20C0(pThis);
     sub_00000001403965F0(&pThis->n2B0);
-    void* pLocal1 = pThis->p2D8;
+    void* pLocal1 = pThis->m_profileCodeTextBox;
     void* pLocal2 = &pThis->n2B0;
     Object_143F3BA50_1 tLocal3;
     ((sub_00000001403C03E0_Pair*)pLocal2)->Make(&tLocal3);
@@ -87,7 +104,7 @@ void sub_0000000143F3BAD0(LootFilterImportProfileModal* pThis, Object_143F3B270*
         switch ((unsigned long long)sub_0000000140699710(&pArg2->n88))
         {
         case 163338120958851425:
-            sub_0000000143F3BCB0(pThis);
+            pThis->sub_0000000143F3BCB0();
             break;
         case -6720687153583564586:
             sub_0000000143F3BDD0(pThis);
@@ -95,6 +112,30 @@ void sub_0000000143F3BAD0(LootFilterImportProfileModal* pThis, Object_143F3B270*
         return;
     }
     sub_0000000143F38800(pThis, (Object_143F38800*)pArg2);
+}
+
+// 0x0000000143F3BCB0
+void LootFilterImportProfileModal::sub_0000000143F3BCB0()
+{
+    Object_140476C20 tLocal1;
+    sub_0000000140476C20(&tLocal1);
+    unsigned char nLocal2 = 0;
+    if (sub_00000001406F3B50(&n2B0, &tLocal1))
+    {
+        void* pLocal3 = m_viewModel;
+        nLocal2 = sub_0000000143FAB880((void**)pLocal3, (D2Record1403C3FE0Strc*)(&tLocal1));
+    }
+    if (nLocal2)
+    {
+#line 67 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterImportProfileModal.cpp"
+        if (BC_VERIFY(m_parent))
+        {
+            ((LootFilterProfilePanel*)m_parent)->sub_0000000143F15EF0();
+            sub_0000000143F38C30((LootFilterBaseModal*)this);
+        }
+    }
+    sub_00000001403965F0(&n2B0);
+    sub_0000000140477470(&tLocal1);
 }
 
 // 0x0000000143F3BDD0
@@ -118,7 +159,7 @@ void sub_0000000143F3BDD0(LootFilterImportProfileModal* pThis)
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
             sub_000000014033D8E0(&tLocal2, (void*)"\n. . . ");
         }
-        void* pLocal9 = pThis->p2D8;
+        void* pLocal9 = pThis->m_profileCodeTextBox;
         Object_143F3BDD0_4 tLocal10;
         ((sub_00000001403C03E0_Pair*)(&tLocal2))->Make(&tLocal10);
         sub_00000001415D8460((TextBoxWidget*)pLocal9, &tLocal10);
@@ -132,8 +173,8 @@ void sub_0000000143F3BF50(LootFilterImportProfileModal* pThis)
 {
     if (sub_00000001403975D0(&pThis->n2B0))
     {
-        sub_00000001415DAAE0((Widget*)pThis->p2E0);
-        Object_1415DAAE0* pLocal1 = (Object_1415DAAE0*)pThis->p2E0;
+        sub_00000001415DAAE0((Widget*)pThis->m_confirmButton);
+        Object_1415DAAE0* pLocal1 = (Object_1415DAAE0*)pThis->m_confirmButton;
         Buffer tLocal2;
         unsigned char nLocal3;
         ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)g_00000001489C2F73, (unsigned long long)sub_0000000140335370(&nLocal3));
@@ -159,12 +200,12 @@ void sub_0000000143F3BF50(LootFilterImportProfileModal* pThis)
         }
     }
     if (bLocal6)
-        sub_00000001415DAB10((D2ButtonWidgetStrc*)(Widget*)pThis->p2E0);
+        sub_00000001415DAB10((D2ButtonWidgetStrc*)(Widget*)pThis->m_confirmButton);
     else
     {
-        Object_1415DAAE0* pLocal9 = (Object_1415DAAE0*)pThis->p2E0;
+        Object_1415DAAE0* pLocal9 = (Object_1415DAAE0*)pThis->m_confirmButton;
         sub_000000014072C2D0((Widget*)pLocal9, &tLocal5);
-        sub_00000001415DAAE0((Widget*)pThis->p2E0);
+        sub_00000001415DAAE0((Widget*)pThis->m_confirmButton);
     }
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     sub_0000000140477470(&tLocal4);
@@ -176,9 +217,7 @@ void* sub_0000000143F3C390(LootFilterImportProfileModal* pThis, void* pArg2, voi
     sub_0000000143F38FE0(pThis, pArg2, pArg3);
     (void*&)pThis->pVTable = g_00000001489C3198;
     sub_0000000140339830(&pThis->n2B0);
-    pThis->p2D8 = nullptr;
-    pThis->p2E0 = nullptr;
+    pThis->m_profileCodeTextBox = nullptr;
+    pThis->m_confirmButton = nullptr;
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3B980, 0x0000000143F3BCB0

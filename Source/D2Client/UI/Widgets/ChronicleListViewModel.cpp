@@ -606,6 +606,50 @@ static bool sub_0000000143FA5500(Object_143FA5500* pArg1, unsigned short nArg2);
 bool sub_0000000143FA5AE0(Object_143FA5AE0* pArg1, void* pArg2, void* pArg3);
 
 
+struct Object_143F9B770;
+struct Object_143F9B770
+{
+    void sub_0000000143F9B770();
+    char _unk0x00[0x8A];
+    unsigned char n8A;                      // 0x8A
+    char _unk0x8B[0x5];
+    void* m_chronData;                      // 0x90
+};
+
+struct Object_143F9DD40_in9DD40;
+struct Object_143F9DD40_1;
+struct Object_143F9DD40_2_in9DD40;
+struct Object_143F9DD40_3;
+struct Object_143F9DD40_3
+{
+    char _unk0x00[0x4];
+};
+struct Object_143F9DD40_2_in9DD40
+{
+    char _unk0x00[0x2];
+    unsigned short n02;                     // 0x02
+    char _unk0x04[0x2E];
+    short n32;                              // 0x32
+    char _unk0x34[0x44];
+    Object_143F9DD40_3 t78;                 // 0x78
+    char _unk0x7C[0x164];
+    unsigned char n1E0;                     // 0x1E0
+};
+struct Object_143F9DD40_1
+{
+    char _unk0x00[0x6];
+    short n06;                              // 0x06
+    Object_143F9DD40_3 t08;                 // 0x08
+};
+struct Object_143F9DD40_in9DD40
+{
+    void sub_0000000143F9DD40(Object_143F9DD40_2_in9DD40* pArg2);
+    char _unk0x00[0x8A];
+    unsigned char n8A;                      // 0x8A
+    char _unk0x8B[0x5];
+    void* m_chronData;                      // 0x90
+};
+
 // 0x0000000143F9B3C0
 void sub_0000000143F9B3C0(Object_143EECFC0* pArg1, unsigned char nArg2)
 {
@@ -694,6 +738,26 @@ void sub_0000000143F9B700(Object_143EECFC0* pArg1, unsigned short nArg2)
     else
         sub_0000000143C89C20(&pArg1->n80);
     sub_0000000143F9B820((Object_143EECFC0*)pArg1);
+}
+
+// 0x0000000143F9B770
+void Object_143F9B770::sub_0000000143F9B770()
+{
+#line 133 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleListViewModel.cpp"
+    BC_ASSERT(m_chronData);
+    if (!this->m_chronData)
+        return;
+    switch (Byte(this->n8A))
+    {
+    case Byte(1):
+        sub_0000000143F9BBF0((Object_143F9DD40*)this);
+        break;
+    case Byte(0):
+        sub_0000000143F9C3F0((Object_143F9DD40*)this);
+        break;
+    case Byte(2):
+        sub_0000000143F9BFC0((Object_143EECFC0*)this);
+    }
 }
 
 // 0x0000000143F9B820
@@ -1327,6 +1391,23 @@ float sub_0000000143F9DAC0(Object_143EECFC0* pArg1)
         sub_0000000143EED340(&tLocal7.n10);
     }
     return sub_0000000143EED340(&tLocal3.n28);
+}
+
+// 0x0000000143F9DD40
+void Object_143F9DD40_in9DD40::sub_0000000143F9DD40(Object_143F9DD40_2_in9DD40* pArg2)
+{
+#line 117 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleListViewModel.cpp"
+    BC_ASSERT(m_chronData);
+    if (!this->m_chronData)
+        return;
+    void* pLocal1 = this->m_chronData;
+    Object_143F9DD40_1* pLocal2 = (Object_143F9DD40_1*)sub_0000000140B2F010(pLocal1, this->n8A, pArg2->n02);
+    if (pLocal2)
+    {
+        pArg2->n1E0 = 1;
+        pArg2->t78 = pLocal2->t08;
+        pArg2->n32 = pLocal2->n06;
+    }
 }
 
 // 0x0000000143F9E950
@@ -2073,4 +2154,4 @@ void sub_0000000143FAADC0(Object_143FA0210* pArg1)
     pArg1->n1E8 = 0;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F9B770, 0x0000000143F9DD40, 0x0000000143FA0BC0, 0x0000000143FA25E0, 0x0000000143FA2EF0, 0x0000000143FA4D10, 0x0000000143FA9690
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FA0BC0, 0x0000000143FA25E0, 0x0000000143FA2EF0, 0x0000000143FA4D10, 0x0000000143FA9690

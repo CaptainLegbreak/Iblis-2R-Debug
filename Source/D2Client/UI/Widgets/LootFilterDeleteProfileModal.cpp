@@ -34,6 +34,20 @@ struct sub_00000001403C03E0_Pair
 extern char g_00000001489C2D18[];   // 0x00000001489C2D18
 
 
+struct Object_143F15EF0;
+struct Object_143F15EF0
+{
+};
+
+// 0x0000000143F3B080
+void LootFilterDeleteProfileModal::sub_0000000143F3B080()
+{
+    sub_0000000143F385F0((LootFilterBaseModal*)this);
+    m_labelTextBox = sub_000000014069D660(this, (void*)"DeleteProfileLabel");
+#line 21 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteProfileModal.cpp"
+    BC_ASSERT(m_labelTextBox);
+}
+
 // 0x0000000143F3B100
 void sub_0000000143F3B100(LootFilterDeleteProfileModal* pThis)
 {
@@ -66,11 +80,24 @@ void sub_0000000143F3B270(LootFilterDeleteProfileModal* pThis, Object_143F3B270*
     void* pLocal4;
     if (sub_00000001403670A0(pLocal1, sub_000000014035B680_Arg(&tLocal3, (void*)"LootFilterModalMessage", (void*)22)) && (pLocal4 = &pArg2->n88, sub_00000001403670A0(pLocal4, sub_000000014035B680_Arg(&tLocal2, (void*)"DeleteProfile", (void*)13))))
     {
-        sub_0000000143F3B450(pThis);
+        pThis->sub_0000000143F3B450();
         sub_0000000143F38C30(pThis);
         return;
     }
     sub_0000000143F38800(pThis, (Object_143F38800*)pArg2);
+}
+
+// 0x0000000143F3B450
+void LootFilterDeleteProfileModal::sub_0000000143F3B450()
+{
+    void* pLocal1 = m_viewModel;
+    unsigned char nLocal2 = sub_0000000143FABB80((void**)pLocal1, &n2B8);
+    if (nLocal2)
+    {
+#line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterDeleteProfileModal.cpp"
+        if (BC_VERIFY(m_parent))
+            ((LootFilterProfilePanel*)m_parent)->sub_0000000143F15EF0();
+    }
 }
 
 // 0x0000000143F3B600
@@ -89,5 +116,3 @@ float sub_0000000143F3B6E0(LootFilterDeleteProfileModal* pThis)
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->n2B8));
     return sub_0000000143F390C0(pThis);
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F3B080, 0x0000000143F3B450

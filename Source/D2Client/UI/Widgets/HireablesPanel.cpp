@@ -489,6 +489,58 @@ struct Group_14069A5F0_5
     Object_14069A5F0_3 tLocal6;
 };
 
+struct Vec2i_140699C00
+{
+    int x;                              // 0x00
+    int y;                              // 0x04
+    Vec2i_140699C00& operator+=(const Vec2i_140699C00&);   // 0x000000014069E0A0
+};
+struct SpriteFrame_14041C410
+{
+    SpriteFrame_14041C410();            // 0x000000014041C410
+    SpriteFrame_14041C410(const char*);   // 0x00000001415B66B0
+    ~SpriteFrame_14041C410();
+    long long a00[2];                   // 0x00
+};
+struct TextBoxWidget_in99C00;
+struct Widget_in99C00
+{
+    virtual void v00();
+    virtual void v08();
+    TextBoxWidget_in99C00* FindTextBox(const char*);   // 0x000000014069D660
+    HealthBarWidget* FindHealthBar(const char*);   // 0x000000014069D620
+    TextBoxWidget_in99C00* FindDescendant(const char*);   // 0x00000001415B17F0
+    void sub_00000001415B7810(const SpriteFrame_14041C410&);   // 0x00000001415B7810
+    void sub_00000001415B0AE0(const Vec2i_140699C00&);   // 0x00000001415B0AE0
+};
+struct TextBoxWidget_in99C00 : Widget_in99C00
+{
+    int sub_000000014069E540() const;   // 0x000000014069E540
+    void sub_00000001415B0C20(int);     // 0x00000001415B0C20
+};
+struct HireablesPanel_in99C00
+{
+    Widget_in99C00* FindChild(const char*);     // 0x000000014069D5E0
+    unsigned long long GetNumChildren() const;   // 0x000000014069E350
+    Widget_in99C00* sub_000000014069D4A0(Widget_in99C00*, const char*);   // 0x000000014069D4A0
+    bool sub_00000001415B1930(const char*);   // 0x00000001415B1930
+    char _unk0x000[0x168];
+    int n168;                           // 0x168
+    int n16C;                           // 0x16C
+    Vec2i_140699C00 t170;               // 0x170
+    Vec2i_140699C00 t178;               // 0x178
+    bool b180;                          // 0x180
+    char _unk0x181[3];
+    Vec2i_140699C00 t184;               // 0x184
+    int n18C;                           // 0x18C
+    int n190;                           // 0x190
+    char _unk0x194[0x44];
+    SpriteFrame_14041C410* p1D8;        // 0x1D8
+    SpriteFrame_14041C410* p1E0;        // 0x1E0
+};
+void* operator new[](unsigned long long);   // 0x00000001437D56A0
+// iblis: differs its one parameter is a size
+
 // 0x0000000140699B60
 float sub_0000000140699B60(HireablesPanel* pThis)
 {
@@ -506,6 +558,48 @@ float sub_0000000140699B60(HireablesPanel* pThis)
     else
         pLocal4 = nullptr;
     return sub_00000001415B5CC0(pThis);
+}
+
+// 0x0000000140699C00
+void HireablesPanel::sub_0000000140699C00()
+{
+    unsigned char nGameVersion = UnitGetControl(UnitGetControlIndex()) ? UnitGetGameVersion(UnitGetControl(UnitGetControlIndex())) : GetGlobalInitParams().gameVersion;
+    const char* aIcons[8] = { "amazonicon", "sorceressicon", "necromancericon", "paladinicon", "barbarianicon", "DruidIcon", "AssassinIcon", "WarlockIcon" };
+    p1D8 = new SpriteFrame_14041C410[8];
+    for (int nClass = 0; nClass < 8; ++nClass)
+    {
+        char szPath[0x104];
+        ((int(*)(char (&szTo)[0x104], const char*, ...))sub_0000000140488590)(szPath, (const char*)g_0000000149973EA0, aIcons[nClass]);
+        new (&((SpriteFrame_14041C410*)p1D8)[nClass]) SpriteFrame_14041C410(szPath);
+    }
+    int nPetIcons = DataTablesGetNumPetTypes(nGameVersion) * 5;
+    p1E0 = new SpriteFrame_14041C410[nPetIcons];
+    Widget_in99C00* templateWidget = ((HireablesPanel_in99C00*)this)->FindChild("Template");
+#line 210 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp"
+    BC_ASSERT_TEXT(templateWidget && ((HireablesPanel_in99C00*)this)->GetNumChildren() == 1, "templateWidget && GetNumChildren() == 1", "HireablesPanel is expected to have a Template child in layout file.");
+    BC_ASSERT_TEXT(templateWidget->FindTextBox("Counter"), "templateWidget->FindDescendant<TextBoxWidget>(\"Counter\")", "Layout for Template doesn't have TextBoxWidget Counter.");
+    BC_ASSERT_TEXT(templateWidget->FindTextBox("Name"), "templateWidget->FindDescendant<TextBoxWidget>(\"Name\")", "Layout for Template doesn't have TextBoxWidget Name.");
+    BC_ASSERT_TEXT(templateWidget->FindHealthBar("Health"), "templateWidget->FindDescendant<HealthBarWidget>(\"Health\")", "Layout for Template doesn't have Widget Health.");
+    Vec2i_140699C00 tPosition = { 0, 0 };
+    int nNameOffset = 0;
+    for (int nIcon = 0; nIcon < n16C; ++nIcon)
+    {
+        if (m_summonsUseSecondSet && nIcon == n168)
+        {
+            tPosition = *(Vec2i_140699C00*)&m_secondSetPosition;
+        }
+        Widget_in99C00* pIcon = ((HireablesPanel_in99C00*)this)->sub_000000014069D4A0(templateWidget, "Icon");
+        pIcon->sub_00000001415B7810(((SpriteFrame_14041C410*)p1D8)[0]);
+        pIcon->sub_00000001415B0AE0(tPosition);
+        pIcon->v08();
+        TextBoxWidget_in99C00* pName = pIcon->FindDescendant("Name");
+        pName->sub_00000001415B0C20(pName->sub_000000014069E540() + nNameOffset);
+        HealthBarWidget* pHealth = pIcon->FindHealthBar("Health");
+        ((Widget_in99C00*)pHealth)->v08();
+        tPosition += m_summonsUseSecondSet && nIcon >= n168 ? *(Vec2i_140699C00*)&m_nextIconOffsetSecondSet : *(Vec2i_140699C00*)&m_nextIconOffset;
+        nNameOffset = nNameOffset != 0 ? 0 : (m_summonsUseSecondSet && nIcon >= n168 ? m_nameAlternationSecondSetY : m_nameAlternationY);
+    }
+    ((HireablesPanel_in99C00*)this)->sub_00000001415B1930("Template");
 }
 
 // 0x000000014069A200
@@ -1282,4 +1376,4 @@ void sub_000000014069E8A0(Object_14069E8A0* pArg1)
     pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140699C00, 0x000000014069E1C0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014069E1C0

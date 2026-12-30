@@ -23,7 +23,6 @@ struct Object_141687830_1;
 struct Object_143F217B0_1;
 struct Object_143F217B0_2;
 struct Object_143F217B0_5;
-struct Object_143F21B00;
 struct Object_143F21C10;
 struct Object_143F22030;
 struct Object_143F22330;
@@ -174,11 +173,6 @@ struct Object_143F217B0_5
 {
     void* p00;                          // 0x00
 };
-struct Object_143F21B00
-{
-    void* sub_0000000143F21B00(void*, unsigned int);   // 0x0000000143F21B00
-    void* _unk0x00[1];
-};
 struct Object_143F21C10
 {
     char _unk0x00[8];
@@ -255,12 +249,81 @@ void* sub_0000000143F24C60(Object_143F24C60* pArg1, void* pArg2, unsigned int nA
 Object_143F250C0* sub_0000000143F250C0(void* pOwner, void* pFirst, void* pSecond);
 
 
+struct Object_1415A32A0;
+struct Object_143F21090;
+struct Object_143F21090_1;
+struct Object_143F21090_2;
+struct Object_143F21090_3;
+struct Widget_in21090;
+struct Object_143F21090_3
+{
+    char _unk0x00[0x10];
+};
+struct Object_143F21090_2
+{
+    void* _unk0x00[2];
+};
+struct Object_143F21090_1
+{
+    void* _unk0x00[6];
+};
+struct Object_143F21090
+{
+    void* _unk0x00[5];
+};
+struct Object_1415A32A0
+{
+    char _unk0x00[0xD8];
+    void* pD8;                              // 0xD8
+    char _unk0xE0[0x1EC];
+    int n2CC;                               // 0x2CC
+    unsigned char n2D0;                     // 0x2D0
+    char _unk0x2D1[0x17];
+    unsigned char n2E8;                     // 0x2E8
+    char _unk0x2E9[0x37];
+    Widget_in21090* m_topScrollViewItems;           // 0x320
+    Object_143F21090_3 t328;                // 0x328
+};
+struct Widget_in21090
+{
+    void* GetBoundingRectOfChildren(void*);   // 0x00000001415B0740
+};
+
+// 0x0000000143F21090
+void LootFilterRuleDetailsRecyclingList::sub_0000000143F21090()
+{
+    sub_0000000141685210((RecyclingListWidget*)this);
+    void* pLocal1;
+    sub_0000000143F24240(&pLocal1, this);
+    Object_143F21090 tLocal2;
+    Object_143F21090* pLocal3 = &tLocal2;
+    sub_00000001415A32F0(this, sub_0000000143F235A0(pLocal3, pLocal1));
+    void* pLocal4;
+    sub_0000000143F242A0(&pLocal4, this);
+    Object_143F21090_1 tLocal5;
+    Object_143F21090_1* pLocal6 = &tLocal5;
+    sub_00000001415A32A0((Widget*)this, sub_0000000143F236B0(pLocal6, pLocal4));
+    m_topScrollViewItems = (Widget_in21090*)sub_0000000143F23D20(this, (void*)"TopScrollViewItems");
+#line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
+    BC_ASSERT(m_topScrollViewItems);
+    sub_00000001415B1520(this, (Widget_in21090*)m_topScrollViewItems, pD8);
+    void* pLocal7 = &((Object_1415A32A0*)this)->n2D0;
+    Widget_in21090* pLocal8 = (Widget_in21090*)m_topScrollViewItems;
+    sub_0000000143F25AE0(pLocal7, sub_000000014168C120(&((Object_1415A32A0*)this)->n2D0), &pLocal8);
+    Widget_in21090* pLocal9 = (Widget_in21090*)m_topScrollViewItems;
+    Object_143F21090_2 tLocal10;
+    ((Object_1415A32A0*)this)->t328 = *(Object_143F21090_3*)pLocal9->GetBoundingRectOfChildren(&tLocal10);
+    void* pLocal11 = &n2E8;
+    sub_00000001415F6180(pLocal11, &n328);
+    n2CC = 1;
+}
+
 // 0x0000000143F21290
 int sub_0000000143F21290(LootFilterRuleDetailsRecyclingList* pThis)
 {
-    if (pThis->p300)
+    if (pThis->m_viewModel)
     {
-        void* pLocal1 = pThis->p300;
+        void* pLocal1 = pThis->m_viewModel;
         return sub_0000000140382210((unsigned long long)(sub_0000000143FB4990((Object_143FB35E0*)pLocal1, pThis->m_listType)));
     }
     return 0;
@@ -305,9 +368,9 @@ void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_140
 #line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
     BC_ASSERT_TEXT(GetGeneratedItemCount(pThis) > 0 && index > 0 && index < GetGeneratedItemCount(pThis), "GetGeneratedItemCount() > 0 && index > 0 && index < GetGeneratedItemCount()", "Index out of bounds");
     void* pLocal2;
-    if (pThis->p300)
+    if (pThis->m_viewModel)
     {
-        void* pLocal1 = pThis->p300;
+        void* pLocal1 = pThis->m_viewModel;
         pLocal2 = sub_0000000143FB47B0(pLocal1, *(unsigned short*)&index);
     }
     else
@@ -347,6 +410,43 @@ void* sub_0000000143F217B0(LootFilterRuleDetailsRecyclingList* pThis, Object_140
     return pArg2;
 }
 
+// 0x0000000143F21A50
+void LootFilterRuleDetailsRecyclingList::sub_0000000143F21A50(void* pArg2, unsigned int nArg3)
+{
+    void* rdListItem = sub_0000000143F238A0(pArg2);
+#line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
+    if (!BC_VERIFY(rdListItem && m_viewModel))
+        return;
+    void* pLocal1 = m_viewModel;
+    void* pLocal2 = sub_0000000143FB47B0(pLocal1, (unsigned short)nArg3);
+    if (pLocal2)
+        sub_0000000143F1F7C0((D2LootFilterRuleDetailsListItemStrc*)rdListItem, pLocal2);
+}
+
+// 0x0000000143F21B00
+void* LootFilterRuleDetailsRecyclingList::sub_0000000143F21B00(void* pArg2, unsigned int nArg3)
+{
+    void* pLocal1 = sub_00000001416A3630(this);
+    Object_143F1FC50* ruleDetailsWidget = (Object_143F1FC50*)sub_0000000143F238A0(pLocal1);
+#line 129 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
+    if (!BC_VERIFY(m_viewModel && ruleDetailsWidget))
+    {
+        __stosb((unsigned char*)pArg2, 0, 16);
+        sub_000000014041BE00(pArg2);
+        return pArg2;
+    }
+    void* pLocal2 = m_viewModel;
+    void* pLocal3 = sub_0000000143FB47B0(pLocal2, (unsigned short)nArg3);
+    if (pLocal3)
+    {
+        sub_0000000143F1F700(ruleDetailsWidget, pArg2, sub_0000000143F20AA0(pLocal3));
+        return pArg2;
+    }
+    __stosb((unsigned char*)pArg2, 0, 16);
+    sub_000000014041BE00(pArg2);
+    return pArg2;
+}
+
 // 0x0000000143F21C10
 void sub_0000000143F21C10(LootFilterRuleDetailsRecyclingList* pThis)
 {
@@ -356,12 +456,12 @@ void sub_0000000143F21C10(LootFilterRuleDetailsRecyclingList* pThis)
     int nLocal3 = sub_000000014069E540(pThis->pD8);
     int nLocal4 = sub_00000001416891F0(pThis);
     ((Interface_143F21C10*)pThis)->vf23();
-    if (pThis->p320)
+    if (pThis->m_topScrollViewItems)
     {
-        void* pLocal5 = pThis->p320;
+        void* pLocal5 = pThis->m_topScrollViewItems;
         sub_00000001415B0A30((Widget*)pLocal5, &pThis->n328);
-        ((Interface_143F21C10_1*)pThis->p320)->vf9(1);
-        ((Interface_143F21C10_1*)pThis->p320)->vf10(1);
+        ((Interface_143F21C10_1*)pThis->m_topScrollViewItems)->vf9(1);
+        ((Interface_143F21C10_1*)pThis->m_topScrollViewItems)->vf10(1);
         void* pLocal6 = &pThis->n2E8;
         sub_00000001415F6180(pLocal6, &pThis->n328);
         pThis->n2CC = 1;
@@ -402,10 +502,10 @@ void sub_0000000143F21F90(LootFilterRuleDetailsRecyclingList* pThis, int nArg2)
     if (sub_0000000140336790())
     {
         int nLocal1 = 1;
-        if (sub_0000000143F23820(&pThis->n118, &nLocal1) && !nArg2 && pThis->p320)
+        if (sub_0000000143F23820(&pThis->n118, &nLocal1) && !nArg2 && pThis->m_topScrollViewItems)
         {
             sub_00000001416872D0(pThis, 0, 0, 2);
-            sub_0000000143F20D00((RuleDetailsListItemContainer*)pThis->p320);
+            sub_0000000143F20D00((RuleDetailsListItemContainer*)pThis->m_topScrollViewItems);
             return;
         }
     }
@@ -416,12 +516,12 @@ void sub_0000000143F21F90(LootFilterRuleDetailsRecyclingList* pThis, int nArg2)
 void sub_0000000143F22030(LootFilterRuleDetailsRecyclingList* pThis, Object_141687830_1* pArg2)
 {
     int nLocal1 = sub_0000000141614900((Object_141614900*)pThis);
-    if (!pThis->p300 || nLocal1 < 0)
+    if (!pThis->m_viewModel || nLocal1 < 0)
     {
         sub_0000000141687830(pThis, pArg2);
         return;
     }
-    void* pLocal2 = pThis->p300;
+    void* pLocal2 = pThis->m_viewModel;
     Object_143F25310* pLocal3 = (Object_143F25310*)sub_0000000143FB47B0(pLocal2, (unsigned short)nLocal1);
     if (!pLocal3)
     {
@@ -443,7 +543,7 @@ void sub_0000000143F22030(LootFilterRuleDetailsRecyclingList* pThis, Object_1416
         return;
     }
     unsigned char nLocal4 = 0;
-    void* pLocal5 = pThis->p300;
+    void* pLocal5 = pThis->m_viewModel;
     Object_143F25310* pLocal6 = (Object_143F25310*)sub_0000000143FB47B0(pLocal5, (unsigned short)(nLocal1 - 1));
     if (pLocal6 && pArg2->n10 == 15 && (sub_0000000143F25310(pLocal6) || Byte(sub_0000000143F20AA0(pLocal6)) == Byte(3)))
     {
@@ -454,12 +554,12 @@ void sub_0000000143F22030(LootFilterRuleDetailsRecyclingList* pThis, Object_1416
         int nLocal8 = (int)((unsigned long long)(long long)pLocal7->Slot8() % (long long)numItemCol);
         if (nLocal8 == 0)
             nLocal8 = numItemCol;
-        void* pLocal9 = pThis->p300;
+        void* pLocal9 = pThis->m_viewModel;
         pLocal6 = (Object_143F25310*)sub_0000000143FB47B0(pLocal9, (unsigned short)(nLocal1 - nLocal8));
         while (pLocal6 && Byte(sub_0000000143F20AA0(pLocal6)) == Byte(3))
         {
             nLocal8 += numItemCol;
-            void* pLocal10 = pThis->p300;
+            void* pLocal10 = pThis->m_viewModel;
             pLocal6 = (Object_143F25310*)sub_0000000143FB47B0(pLocal10, (unsigned short)(nLocal1 - nLocal8));
         }
         nLocal4 = 1;
@@ -502,7 +602,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
 {
 #line 320 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
     BC_ASSERT_TEXT((pArg2->n00 == 16 || pArg2->n00 == 15), "direction == ControllerAction::NavigateDown || direction == ControllerAction::NavigateUp");
-    if (!pThis->p300)
+    if (!pThis->m_viewModel)
     {
         return;
     }
@@ -511,7 +611,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
     int nLocal3 = sub_0000000143F21700(pThis, pArg3);
     int nLocal4 = nLocal2 ? nLocal1 + nLocal3 : nLocal1 - nLocal3;
     unsigned char nLocal5 = 0;
-    void* pLocal6 = pThis->p300;
+    void* pLocal6 = pThis->m_viewModel;
     void* pLocal7 = sub_0000000143FB47B0(pLocal6, *(unsigned short*)((char*)&nLocal4 + 0));
     if (pLocal7)
     {
@@ -540,7 +640,7 @@ void sub_0000000143F22420(LootFilterRuleDetailsRecyclingList* pThis, Object_143F
         int nLocal10 = nLocal2 ? nLocal1 + 1 : nLocal1 - 1;
         for (int nLocal11 = nLocal10; nLocal2 ? nLocal11 <= nLocal4 : nLocal11 >= nLocal4; nLocal2 ? ++nLocal11 : --nLocal11)
         {
-            void* pLocal13 = pThis->p300;
+            void* pLocal13 = pThis->m_viewModel;
             void* pLocal14 = sub_0000000143FB47B0(pLocal13, *(unsigned short*)((char*)&nLocal11 + 0));
             if (!pLocal14)
             {
@@ -564,7 +664,7 @@ void sub_0000000143F227E0(LootFilterRuleDetailsRecyclingList* pThis, int* pArg2)
     bool bLocal1 = *pArg2 == 18;
     int nLocal2 = bLocal1 ? sub_0000000141614900((Object_141614900*)pThis) + 1 : sub_0000000141614900((Object_141614900*)pThis) - 1;
     void* pLocal3 = sub_000000014168BDA0(pThis);
-    void* pLocal4 = pThis->p300;
+    void* pLocal4 = pThis->m_viewModel;
     void* pLocal5 = sub_0000000143FB47B0(pLocal4, (unsigned short)nLocal2);
     if (pLocal5 && pLocal3 && Byte(sub_0000000143F20AA0(pLocal5)) != Byte(3))
     {
@@ -584,14 +684,14 @@ void* sub_0000000143F24630(LootFilterRuleDetailsRecyclingList* pArg1, void* pArg
 {
     sub_00000001415A0060(pArg1, pArg2, pArg3);
     (*(void **)&pArg1->pVTable) = g_00000001489BFF20;
-    pArg1->p300 = nullptr;
+    pArg1->m_viewModel = nullptr;
     (*(int*)&pArg1->m_listType) = 0;
     pArg1->m_horizontalItemPadding = 15;
     pArg1->m_numItemColumns = 3;
     pArg1->m_parentCategoryOffset = 0;
     pArg1->m_subCategoryOffset = 94;
     pArg1->m_itemOffset = 190;
-    pArg1->p320 = nullptr;
+    pArg1->m_topScrollViewItems = nullptr;
     sub_000000014041BE00(&pArg1->n328);
     return pArg1;
 }
@@ -600,7 +700,7 @@ void* sub_0000000143F24630(LootFilterRuleDetailsRecyclingList* pArg1, void* pArg
 void* sub_0000000143F24C60(Object_143F24C60* pArg1, void* pArg2, unsigned int nArg3)
 {
     void* pLocal1 = pArg1->p00;
-    ((Object_143F21B00*)pLocal1)->sub_0000000143F21B00(pArg2, nArg3);
+    ((LootFilterRuleDetailsRecyclingList*)pLocal1)->sub_0000000143F21B00(pArg2, nArg3);
     return pArg2;
 }
 
@@ -628,7 +728,7 @@ int sub_0000000143F25190(Object_143F25190* pArg1)
 // 0x0000000143F25290
 void* sub_0000000143F25290(LootFilterRuleDetailsRecyclingList* pThis)
 {
-    return pThis->p300 ? sub_0000000143F252F0(pThis->p300) : 0;
+    return pThis->m_viewModel ? sub_0000000143F252F0(pThis->m_viewModel) : 0;
 }
 
 // 0x0000000143F25310
@@ -643,4 +743,4 @@ bool sub_0000000143F25430(void* pArg1)
     return (sub_0000000143F20A60(pArg1) ? ((Object_143F25430*)sub_0000000143F20A60(pArg1))->n0A : 0) != 0 ? true : false;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F21090, 0x0000000143F21A50, 0x0000000143F21B00, 0x0000000143F24E50
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F24E50

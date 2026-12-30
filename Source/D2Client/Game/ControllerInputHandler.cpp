@@ -476,6 +476,86 @@ struct List_14051AAF0
     Object_140512D20* end();   // 0x000000014051B390
 };
 
+struct Object_140512900;
+struct Object_140512900
+{
+    char _unk0x00[0x1C8];
+};
+struct Object_14051B390
+{
+    void sub_0000000140512900();
+    char _unk0x00[0xE44];
+    unsigned char m_initialized;            // 0xE44
+};
+
+struct Object_1405129D0;
+struct Object_14051B390_in129D0;
+struct Object_1405129D0
+{
+    char _unk0x00[0x38];
+    unsigned char n38;                      // 0x38
+    char _unk0x39[0x37];
+    unsigned char n70;                      // 0x70
+    char _unk0x71[0x2F];
+    unsigned char nA0;                      // 0xA0
+    char _unk0xA1[0x2F];
+    unsigned char nD0;                      // 0xD0
+    char _unk0xD1[0xF7];
+};
+struct Object_14051B390_in129D0
+{
+    void* sub_00000001405129D0();
+    char _unk0x00[0xE44];
+    unsigned char m_initialized;            // 0xE44
+};
+
+struct Object_140513140;
+struct Object_140513140
+{
+    void sub_0000000140513140();
+    char _unk0x00[0xE40];
+    int m_playerControlLock;                // 0xE40
+};
+
+// 0x0000000140512900
+void Object_14051B390::sub_0000000140512900()
+{
+#line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerInputHandler.cpp"
+    BC_ASSERT(!m_initialized, "Controller input handler initialized more than once.");
+    void* pLocal1;
+    sub_0000000140339D20(&pLocal1, g_0000000149D80A48);
+    Object_14051B390* pLocal2 = this;
+    Object_140512900* pLocal3 = (Object_140512900*)sub_000000014051AAF0(pLocal2);
+    for (Object_140512900* pLocal4 = (Object_140512900*)sub_000000014051B390(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    {
+        Object_140512900* pLocal5 = pLocal3;
+        sub_00000001405143B0((Object_140512D20*)pLocal5);
+    }
+    this->m_initialized = 1;
+    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
+}
+
+// 0x00000001405129D0
+void* Object_14051B390_in129D0::sub_00000001405129D0()
+{
+#line 77 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerInputHandler.cpp"
+    BC_ASSERT(m_initialized, "Controller input handler shutdown more than once.");
+    void* pLocal1;
+    sub_0000000140339D20(&pLocal1, g_0000000149D80A48);
+    Object_14051B390_in129D0* pLocal2 = this;
+    Object_1405129D0* pLocal3 = (Object_1405129D0*)sub_000000014051AAF0(pLocal2);
+    for (Object_1405129D0* pLocal4 = (Object_1405129D0*)sub_000000014051B390((Object_14051B390*)pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    {
+        Object_1405129D0* pLocal5 = pLocal3;
+        sub_0000000140519720(&pLocal5->n38);
+        sub_0000000140519750(&pLocal5->n70);
+        sub_0000000140519750(&pLocal5->nA0);
+        sub_0000000140519750(&pLocal5->nD0);
+    }
+    this->m_initialized = 0;
+    return ((void*(*)(sub_000000014033A950_Object*))sub_000000014033A950)((sub_000000014033A950_Object*)(&pLocal1));
+}
+
 // 0x0000000140512AE0
 void ControllerInputHandler::Update()
 {
@@ -608,6 +688,14 @@ bool sub_00000001405130C0(char* pThis)
 void sub_0000000140513110(Object_140513110* pArg1)
 {
     ++pArg1->nE40;
+}
+
+// 0x0000000140513140
+void Object_140513140::sub_0000000140513140()
+{
+#line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerInputHandler.cpp"
+    BC_ASSERT(m_playerControlLock > 0, "Releasing the player control lock without first acquiring it.");
+    --this->m_playerControlLock;
 }
 
 // 0x00000001405131B0
@@ -1392,4 +1480,4 @@ void sub_0000000140518960(Object_140518960* pArg1)
     sub_0000000140518580((Object_140518580*)(&pArg1->n00));
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140512900, 0x00000001405129D0, 0x0000000140513140, 0x0000000140518B70
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140518B70

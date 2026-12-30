@@ -5,6 +5,8 @@
 // refs/widgets has the registrations and the values of the enums.
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
+struct Object_1408AD810_2;
+struct Object_140487600_1;
 
 enum AttributeBallType : int;
 enum CONTROLLERKEY : int;
@@ -467,6 +469,8 @@ struct ProgressionVideoHelperWidget : Widget
 {
     int n88;                                        // 0x88
     int n8C;                                        // 0x8C
+
+    void OnMessage(void*);   // 0x0000000140487600
 };
 
 struct ImbueItemsPanel : Panel
@@ -498,6 +502,7 @@ struct HireablesPanel : Panel
     void* p1E0;                                     // 0x1E0
 
     void Draw() const;   // 0x000000014069A5F0
+    void sub_0000000140699C00();   // 0x0000000140699C00
 };
 
 struct WaypointsPanel : Panel
@@ -900,9 +905,12 @@ struct NpcDialogPanel : Panel
     unsigned char n238;                             // 0x238
     unsigned char n239;                             // 0x239
     char _unk0x23A[0x6];
-    void* p240;                                     // 0x240
-    void* p248;                                     // 0x248
+    void* m_templates;                              // 0x240
+    void* m_listBox;                                // 0x248
     void* p250;                                     // 0x250
+
+    void sub_00000001408ACA70();   // 0x00000001408ACA70
+    void sub_00000001408AD810(Object_1408AD810_2*);   // 0x00000001408AD810
 };
 
 struct InventoryGridWidget : InventoryItemWidget
@@ -2077,23 +2085,30 @@ struct LootFilterRuleSummaryListItem : ListItemWidget
     void* m_ruleOptionsButton;                      // 0x858
     unsigned char n860;                             // 0x860
     char _unk0x861[0x17];
+
+    void sub_0000000143F14460(unsigned char);   // 0x0000000143F14460
 };
 
 struct LootFilterProfilePanel : Panel
 {
     unsigned char n168;                             // 0x168
     char _unk0x169[0xF];
-    void* p178;                                     // 0x178
-    void* p180;                                     // 0x180
+    void* m_profileDropdownWidget;                  // 0x178
+    void* m_profileOptionsButton;                   // 0x180
     void* m_noRulesTextWidget;                      // 0x188
     void* m_rulesList;                              // 0x190
-    void* p198;                                     // 0x198
-    void* p1A0;                                     // 0x1A0
-    void* p1A8;                                     // 0x1A8
-    void* p1B0;                                     // 0x1B0
-    void* p1B8;                                     // 0x1B8
+    void* m_ruleButtonContainer;                    // 0x198
+    void* m_ruleListContainer;                      // 0x1A0
+    void* m_newProfileButton;                       // 0x1A8
+    void* m_importProfileButton;                    // 0x1B0
+    void* m_newRuleButton;                          // 0x1B8
     unsigned char n1C0;                             // 0x1C0
     char _unk0x1C1[0x1F];
+
+    void sub_0000000143F15EF0();   // 0x0000000143F15EF0
+    void sub_0000000143F16520();   // 0x0000000143F16520
+    void sub_0000000143F16B60(unsigned char, unsigned char);   // 0x0000000143F16B60
+    void sub_0000000143F16E80(void*);   // 0x0000000143F16E80
 };
 
 struct LootFilterTriStateCheckbox : ThreeStateButtonWidget
@@ -2107,13 +2122,15 @@ struct LootFilterRuleDetailsListItem : ListItemWidget
     void* m_parentCatContainer;                     // 0x830
     void* m_subCatContainer;                        // 0x838
     void* m_itemContainer;                          // 0x840
-    void* p848;                                     // 0x848
+    void* m_activeContainer;                        // 0x848
     void* p850;                                     // 0x850
     void* p858;                                     // 0x858
     void* p860;                                     // 0x860
     void* p868;                                     // 0x868
     float m_checkedTransparency;                    // 0x870
     float m_uncheckedTransparency;                  // 0x874
+
+    void sub_0000000143F1FD80(unsigned char);   // 0x0000000143F1FD80
 };
 
 struct RuleDetailsListItemContainer : ListItemWidget
@@ -2126,25 +2143,31 @@ struct RuleDetailsListItemContainer : ListItemWidget
 
 struct LootFilterRuleDetailsRecyclingList : RecyclingListWidget
 {
-    void* p300;                                     // 0x300
+    void* m_viewModel;                              // 0x300
     RuleDetailListType m_listType;                  // 0x308
     int m_horizontalItemPadding;                    // 0x30C
     int m_numItemColumns;                           // 0x310
     int m_parentCategoryOffset;                     // 0x314
     int m_subCategoryOffset;                        // 0x318
     int m_itemOffset;                               // 0x31C
-    void* p320;                                     // 0x320
+    void* m_topScrollViewItems;                     // 0x320
     unsigned char n328;                             // 0x328
     char _unk0x329[0xF];
+
+    void sub_0000000143F21090();   // 0x0000000143F21090
+    void sub_0000000143F21A50(void*, unsigned int);   // 0x0000000143F21A50
+    void* sub_0000000143F21B00(void*, unsigned int);   // 0x0000000143F21B00
 };
 
 struct LootFilterItemPanel : Panel
 {
-    void* p168;                                     // 0x168
-    void* p170;                                     // 0x170
-    void* p178;                                     // 0x178
+    void* m_parent;                                 // 0x168
+    void* m_viewModel;                              // 0x170
+    void* m_itemsList;                              // 0x178
     unsigned char n180;                             // 0x180
     char _unk0x181[0x7];
+
+    void sub_0000000143F26560();   // 0x0000000143F26560
 };
 
 struct LootFilterEquipmentPanel : LootFilterItemPanel
@@ -2158,13 +2181,17 @@ struct LootFilterEquipmentPanel : LootFilterItemPanel
 
 struct LootFilterMiscItemPanel : LootFilterItemPanel
 {
-    void* p188;                                     // 0x188
-    void* p190;                                     // 0x190
-    void* p198;                                     // 0x198
-    void* p1A0;                                     // 0x1A0
-    void* p1A8;                                     // 0x1A8
+    void* m_goldToggle;                             // 0x188
+    void* m_goldSlider;                             // 0x190
+    void* m_sliderText;                             // 0x198
+    void* m_goldDescriptionTxt;                     // 0x1A0
+    void* m_goldSliderWrapper;                      // 0x1A8
     int n1B0;                                       // 0x1B0
     char _unk0x1B4[0x4];
+
+    void sub_0000000143F2BB80();   // 0x0000000143F2BB80
+    void sub_0000000143F2C360();   // 0x0000000143F2C360
+    void sub_0000000143F2C460();   // 0x0000000143F2C460
 };
 
 struct LootFilterRuleDetailsPanel : Panel
@@ -2201,7 +2228,10 @@ struct LootFilterNewProfileModal : LootFilterBaseModal
 {
     void* m_profileDropdownWidget;                                     // 0x2B0
     void* m_profileNameTextBox;                                     // 0x2B8
-    void* p2C0;                                     // 0x2C0
+    void* m_confirmButton;                          // 0x2C0
+
+    void sub_0000000143F392E0();   // 0x0000000143F392E0
+    void sub_0000000143F39A30();   // 0x0000000143F39A30
 };
 
 struct LootFilterRenameProfileModal : LootFilterBaseModal
@@ -2218,21 +2248,29 @@ struct LootFilterDeleteProfileModal : LootFilterBaseModal
     void* m_labelTextBox;                                     // 0x2B0
     unsigned char n2B8;                             // 0x2B8
     char _unk0x2B9[0x27];
+
+    void sub_0000000143F3B080();   // 0x0000000143F3B080
+    void sub_0000000143F3B450();   // 0x0000000143F3B450
 };
 
 struct LootFilterImportProfileModal : LootFilterBaseModal
 {
     unsigned char n2B0;                             // 0x2B0
     char _unk0x2B1[0x27];
-    void* p2D8;                                     // 0x2D8
-    void* p2E0;                                     // 0x2E0
+    void* m_profileCodeTextBox;                     // 0x2D8
+    void* m_confirmButton;                          // 0x2E0
+
+    void sub_0000000143F3B980();   // 0x0000000143F3B980
+    void sub_0000000143F3BCB0();   // 0x0000000143F3BCB0
 };
 
 struct LootFilterExportProfileModal : LootFilterBaseModal
 {
     unsigned char n2B0;                             // 0x2B0
     char _unk0x2B1[0x27];
-    void* p2D8;                                     // 0x2D8
+    void* m_profileCodeTextBox;                     // 0x2D8
+
+    void sub_0000000143F3C720();   // 0x0000000143F3C720
 };
 
 struct LootFilterRenameRuleModal : LootFilterBaseModal
@@ -2249,12 +2287,16 @@ struct LootFilterCopyRuleModal : LootFilterBaseModal
     void* m_profileDropdownWidget;                                     // 0x2B8
     void* p2C0;                                     // 0x2C0
     void* p2C8;                                     // 0x2C8
+
+    void sub_0000000143F3E4B0();   // 0x0000000143F3E4B0
 };
 
 struct LootFilterDeleteRuleModal : LootFilterBaseModal
 {
     void* m_labelTextBox;                                     // 0x2B0
     void* p2B8;                                     // 0x2B8
+
+    void sub_0000000143F3F3C0();   // 0x0000000143F3F3C0
 };
 
 struct CalibrationPanel : OptionsPanel
@@ -2381,12 +2423,14 @@ struct AttributeBallWidget : FocusableWidget
     char _unk0x5C1[0xF];
     unsigned char n5D0;                             // 0x5D0
     char _unk0x5D1[0x47];
-    void* p618;                                     // 0x618
+    void* m_textDisplayWidget;                      // 0x618
     bcVec4 m_poisonHsvTransform;                    // 0x620
     void* p630;                                     // 0x630
     void* p638;                                     // 0x638
     int n640;                                       // 0x640
     int n644;                                       // 0x644
+
+    void sub_0000000143F4DC30();   // 0x0000000143F4DC30
 };
 
 struct StaminaBarWidget : ProgressBarWidget
@@ -2448,9 +2492,11 @@ struct MiniMenuPanel : Panel
     WidgetString m_multiplayerBackgroundFilename;   // 0x1B8
     int m_sidewaysOffset;                           // 0x1E0
     int m_spacing;                                  // 0x1E4
-    void* p1E8;                                     // 0x1E8
+    void* m_backgroundWidget;                       // 0x1E8
     unsigned char n1F0;                             // 0x1F0
     char _unk0x1F1[0xF];
+
+    void sub_0000000143F56B80();   // 0x0000000143F56B80
 };
 
 struct MiniMenuToggleWidget : ButtonWidget
@@ -2472,7 +2518,7 @@ struct RunButtonWidget : ButtonWidget
 struct LevelUpButtonWidget : ButtonWidget
 {
     LevelUpType m_type[3];                          // 0xB88
-    unsigned int m_typeCount;                       // 0xB94
+    int m_typeCount;                                // 0xB94
     bool m_isFloating;                              // 0xB98
     char _unk0xB99[0x3];
     IntPoint m_leftPanelOffset;                     // 0xB9C
@@ -2495,6 +2541,8 @@ struct LevelUpButtonWidget : ButtonWidget
     unsigned int m_activeTypesBitfield;                              // 0xD5C
     void* pD60;                                     // 0xD60
     void* pD68;                                     // 0xD68
+
+    void sub_0000000143F58E60();   // 0x0000000143F58E60
 };
 
 struct KeyBindingPanel : Panel
@@ -2778,7 +2826,9 @@ struct DropGoldModal : ConfirmationModal
 {
     int n508;                                       // 0x508
     int m_maxGold;                                  // 0x50C
-    void* p510;                                     // 0x510
+    void* m_numericInputBox;                        // 0x510
+
+    void sub_0000000143F88900();   // 0x0000000143F88900
 };
 
 struct ScrollSpeechPanel : Panel

@@ -519,6 +519,42 @@ extern "C" void abort();
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" long _InterlockedExchangeAdd(long volatile* Addend, long Value);
 
+enum
+{
+    MAX_MESSAGE_SIZE = 768,
+};
+struct Object_140341C20;
+struct Object_140341C20
+{
+    void sub_0000000140341C20(void* pArg2, int dwLen);
+    char _unk0x00[0x8];
+    unsigned char an08[1];                  // 0x08
+    char _unk0x09[0x2FF];
+    unsigned int m_dwDataSize;              // 0x308
+};
+
+enum
+{
+    XDM_LARGE_MESSAGE_START = 20,
+};
+struct Object_140342460_in42460;
+struct Object_140342460_in42460
+{
+    int sub_0000000140342460();
+    unsigned short m_type;                  // 0x00
+    char _unk0x02[0x6];
+    int n08;                                // 0x08
+};
+
+struct Object_140342510_in42510;
+struct Object_140342510_in42510
+{
+    void* sub_0000000140342510();
+    unsigned short m_type;                  // 0x00
+    char _unk0x02[0x6];
+    unsigned char n08;                      // 0x08
+};
+
 // 0x00000001403419D0
 void* sub_00000001403419D0(Object_1403419D0* pArg1, Object_1403419D0_1* pData, int nArg3)
 {
@@ -567,6 +603,15 @@ void sub_0000000140341B30(Object_140341B30* pArg1, void* pArg2, int nArg3)
     pLocal2->n08 = nArg3;
     pLocal2->p00 = pArg2;
     pArg1->n308 += nArg3;
+}
+
+// 0x0000000140341C20
+void Object_140341C20::sub_0000000140341C20(void* pArg2, int dwLen)
+{
+#line 346 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
+    BC_ASSERT(m_dwDataSize + dwLen <= MAX_MESSAGE_SIZE);
+    memcpy(&this->an08[(unsigned long long)this->m_dwDataSize], pArg2, (unsigned long long)(unsigned int)dwLen);
+    this->m_dwDataSize += dwLen;
 }
 
 // 0x0000000140341CC0
@@ -697,12 +742,28 @@ int sub_0000000140342400(Object_140342400* pArg1)
     return (unsigned long long)pArg1->n308 - (pArg1->n310 - (long long)(&pArg1->n08));
 }
 
+// 0x0000000140342460
+int Object_140342460_in42460::sub_0000000140342460()
+{
+#line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
+    BC_ASSERT(m_type >= XDM_LARGE_MESSAGE_START);
+    return this->n08;
+}
+
 // 0x00000001403424B0
 void* sub_00000001403424B0(Object_1403424B0* pArg1, unsigned int nArg2)
 {
 #line 626 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
     BC_ASSERT_TEXT(pArg1->m_type >= 20, "m_type >= XDM_LARGE_MESSAGE_START");
     return &pArg1->a10[nArg2];
+}
+
+// 0x0000000140342510
+void* Object_140342510_in42510::sub_0000000140342510()
+{
+#line 604 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugViewConnection.cpp"
+    BC_ASSERT(m_type < XDM_LARGE_MESSAGE_START);
+    return &this->n08;
 }
 
 // 0x0000000140342570
@@ -1410,4 +1471,4 @@ void sub_0000000140347550(Object_140347550* pArg1)
     sub_00000001403474F0(pArg1);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140341C20, 0x0000000140342460, 0x0000000140342510, 0x0000000140344A10, 0x0000000140344DB0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140344A10, 0x0000000140344DB0
