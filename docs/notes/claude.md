@@ -619,3 +619,18 @@
 - `DebugMacroCommand`, `DebugMacroCallback` and `DebugMacroTime` only declare their functions: they stand for a longer `blz::string`, `blz::function` and a time point until those are templates.
 - Checked: all 16,958 in 439 files; the headers, 167 of 167. Tried on purpose: 15 commands for 16, 8 stats for 16, 428 controller skills for 429, one parameter more for `next`. All four fail.
 - Open: the controller's list per player (0x1950, eight of 0xB8 bytes) is a `blz::array` and still by address, some 47 places. `SkillsTreePanel.cpp` and some 95 smaller files still call the vector by address. The macros' reading from JSON goes through `transform` and an inserter by address.
+
+**2026-12-30: five more files on the templates, and `blz::array`** (owner's "continue", 14:38 Pacific)
+
+- Converted: `SoundChan.cpp`, `SUnitNpc.cpp` with `SUnitProxy.cpp`, `EventSystem.cpp`, `DebugConsole.cpp`, `SkillsTreePanel.cpp`, and the players' list in `ControllerManager.cpp`.
+- **The real files hold 16,901 functions, 57 fewer**: copies of template code, constructors and assignments by hand that the compiler makes now. They are compared where they are used.
+- New headers: `blz/array.h` (`operator[]` line 155, `operator[] const` line 162), `D2Client/ControllerUser.h`, `D2Client/SoundChannel.h`, `D2Client/DebugConsole.h`, `D2R/NpcItems.h`. The names in them are ours unless an assert has them (`ptInst`, `controllerActiveSkillButton`, `handlers`, `handlersStack`, `idleOpIdMask`).
+- One `ControllerUser` replaces the 20 stand-ins for a player's record; its first values come from the functions that reset it (`m_users[n] = ControllerUser{}`).
+- What a townsman sells is `D2NpcItemStrc`: the same type in the data tables (0x1998) and in his record in the game. The records are a `blz::embedded_vector<D2NpcRecordStrc, 64>`.
+- The event manager is a class now, and its accessor 0x1403E8980 stands in `EventSystem.cpp` with the static object in it. 128 handlers have room without a heap; the stack of handler lists is a plain vector.
+- The console's seven commands are one table, `{ "clear", "Clear the console", ... }`. `blz::string` from a `const char*` is not `explicit`: the console pushes one straight into a list.
+- `blz/vector.h` got the constructor from two iterators.
+- `D2GambleIndicesStrc` (`SUnitNpc.cpp`) stays a stand-in: it is a vector with another allocator.
+- A list whose loop looks like a linked list (`begin` hands an object back, `++` steps down by 8) is a vector read through `rbegin` and `rend`.
+- Checked: all 16,901 in 439 files; the headers, 167 of 167. Tried on purpose: 127 handlers for 128, 7,488 debug entries for 7,489, 0 for -1 in a player's record, one letter more in a command's help, a wider magic level. All five fail.
+- Open: some 90 smaller files still call the vector by address. In the converted files `transform`, `find_if`, the maps and `blz::function` are still by address, and `SkillsTreePanel.cpp` has one function whose locals are still one struct.

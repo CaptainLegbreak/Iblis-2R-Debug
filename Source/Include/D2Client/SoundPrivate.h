@@ -74,14 +74,6 @@ struct Object_1406C4DD0;
 struct Object_1406C6B80;
 struct Object_1406C6C80;
 struct Object_1406C6E40_1;
-struct Object_1406C7060;
-struct Object_1406C7190;
-struct Object_1406C7890;
-struct Object_1406C78E0_1;
-struct Object_1406C7CD0;
-struct Object_1406C7CD0_1;
-struct Object_1406C8830;
-struct Object_1406C9190_1;
 struct Object_1406D5E20;
 struct Object_1406D5F90;
 struct Object_1406D78E0_2;
@@ -146,7 +138,7 @@ struct Text_140335510;
 
 // SoundChan.cpp
 TSOUNDCHANNEL* SoundChannelPlay(TSOUNDINST* pArg1);   // 0x00000001406C3ED0
-void sub_00000001406C4840(Object_1406C4840* pArg1);   // 0x00000001406C4840
+void sub_00000001406C4840(TSOUNDCHANNEL* pArg1);   // 0x00000001406C4840
 void sub_00000001406C48C0();   // 0x00000001406C48C0
 void SoundChannelSetLocation(TSOUNDCHANNEL* pArg1, bool nArg2);   // 0x00000001406C4930
 int sub_00000001406C4D90(Object_1406C4D90* pArg1);   // 0x00000001406C4D90
@@ -156,7 +148,7 @@ TSOUNDCHANNEL* SoundChannelFind(ESOUND nArg1);   // 0x00000001406C4F50
 void sub_00000001406C5080();   // 0x00000001406C5080
 void sub_00000001406C5220(int nValue);   // 0x00000001406C5220
 void sub_00000001406C5270(int nArg1, unsigned char nArg2);   // 0x00000001406C5270
-void sub_00000001406C5EA0(Object_1406C4840* pArg1);   // 0x00000001406C5EA0
+void sub_00000001406C5EA0(TSOUNDCHANNEL* pArg1);   // 0x00000001406C5EA0
 void sub_00000001406C5EF0();   // 0x00000001406C5EF0
 void* sub_00000001406C6B80(Object_1406C6B80* pArg1, void* pArg2, void* pArg3);   // 0x00000001406C6B80
 void sub_00000001406C6C10(void* pArg1, void* pArg2, unsigned char nArg3);   // 0x00000001406C6C10
@@ -168,23 +160,12 @@ void* sub_00000001406C6F10(long long* pArg1, long long* pArg2);   // 0x000000014
 void* sub_00000001406C6F70(unsigned short* pArg1, unsigned short* pArg2);   // 0x00000001406C6F70
 void* sub_00000001406C6FD0(long long* pArg1, long long* pArg2);   // 0x00000001406C6FD0
 void sub_00000001406C7030(Registry_1409A3300* pArg1, void* pArg2);   // 0x00000001406C7030
-void* sub_00000001406C7060(Object_1406C7060* pArg1);   // 0x00000001406C7060
-void* sub_00000001406C7190(Object_1406C7190* pArg1, long long nArg2, void* pArg3);   // 0x00000001406C7190
 bool sub_00000001406C7220(float fArg1);   // 0x00000001406C7220
 bool sub_00000001406C7270(float fArg1);   // 0x00000001406C7270
 void* sub_00000001406C7330(void* pResult);   // 0x00000001406C7330
-void* sub_00000001406C7890(Object_1406C7890* pArg1);   // 0x00000001406C7890
-void* sub_00000001406C78E0(Object_1406C78E0* pArg1, Object_1406C78E0_1* pArg2);   // 0x00000001406C78E0
-void* sub_00000001406C7CD0(Object_1406C7CD0* pArg1, Object_1406C7CD0_1* pArg2);   // 0x00000001406C7CD0
-void* sub_00000001406C8480(void* pObject, unsigned int nFlags);   // 0x00000001406C8480
-void sub_00000001406C8590(Object_1406C8590* pArg1);   // 0x00000001406C8590
-void sub_00000001406C8830(Object_1406C8830* pArg1);   // 0x00000001406C8830
-void sub_00000001406C8AC0(Object_1406C8590* pArray, void* pTo);   // 0x00000001406C8AC0
-void sub_00000001406C8B60(void* pArg1, void* pArg2);   // 0x00000001406C8B60
 unsigned char sub_00000001406C8C90(void* pArg1, void* pArg2);   // 0x00000001406C8C90
 void* sub_00000001406C8D70(void* pArg1, void* pArg2);   // 0x00000001406C8D70
 void sub_00000001406C9040(void*);   // 0x00000001406C9040
-void* sub_00000001406C9190(Object_1406C9190_1* pArg1);   // 0x00000001406C9190
 
 // SoundHD.cpp
 void sub_00000001406C9CB0();   // 0x00000001406C9CB0

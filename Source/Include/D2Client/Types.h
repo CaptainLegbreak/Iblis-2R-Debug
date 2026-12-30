@@ -1,5 +1,6 @@
 #pragma once
 #include "blz/vector.h"
+#include "D2Client/ControllerUser.h"
 #include "D2Client/DebugMacro.h"
 #include "D2Client/ControllerSkillData.h"
 #include "D2R/Path.h"
@@ -126,7 +127,6 @@ struct Object_1403B8CA0_7;
 struct Object_1403B9B00_1;
 struct Object_1403B9B00_3;
 struct Object_1403BB3B0_1;
-struct Object_1403BDB90;
 struct Object_1403BE120;
 struct Object_1403BE1B0;
 struct Object_1403BE220_1;
@@ -137,7 +137,6 @@ struct Object_1403BFAF0;
 struct Object_1403C0170;
 struct Object_1403C0D90;
 struct Object_1403C12D0;
-struct Object_1403C16F0;
 struct Object_1403C17A0;
 struct Object_1403C1FD0;
 struct Object_1403C2A60;
@@ -572,12 +571,9 @@ struct Object_1406B40B0_1;
 struct Object_1406B5FD0;
 struct Object_1406BAD40;
 struct Object_1406BD0A0_3;
-struct Object_1406C4840;
 struct Object_1406C5270;
 struct Object_1406C6D40;
 struct Object_1406C78E0;
-struct Object_1406C8590;
-struct Object_1406C8590_1;
 struct Object_1406C9CB0;
 struct Object_1406CA680;
 struct Object_1406CACA0_2;
@@ -1007,11 +1003,6 @@ struct Object_1403C31D0
     void* _unk0x10[34];
 };
 
-struct Object_1403BDB90
-{
-    void* _unk0x00[20];
-};
-
 struct Object_1405D72E0
 {
     Object_1405D1570* p00;                  // 0x00
@@ -1208,12 +1199,6 @@ struct Object_1403D3B60
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     char _unk0x10[0x28];
-};
-
-struct Object_1403C16F0
-{
-    void* p00;                              // 0x00
-    unsigned long long n08;                 // 0x08
 };
 
 struct Object_140672B40
@@ -2117,8 +2102,8 @@ struct Object_1403A8960
     char _unk0x00[0x1918];
     unsigned char n1918;                    // 0x1918
     char _unk0x1919[0x37];
-    unsigned char n1950;                    // 0x1950
-    char _unk0x1951[0x643];
+    ControllerUserList m_users;             // 0x1950
+    char _unk0x1F10[0x84];
     float f1F94;                            // 0x1F94
     char _unk0x1F98[0x750];
     ControllerSkillDataList m_customSkillData;   // 0x26E8
@@ -2462,8 +2447,8 @@ struct Object_140530480_1
 struct Object_14051F160
 {
     char _unk0x00[0x1950];
-    unsigned char n1950;                    // 0x1950
-    char _unk0x1951[0x653];
+    ControllerUserList m_users;             // 0x1950
+    char _unk0x1F10[0x94];
     unsigned char n1FA4;                    // 0x1FA4
     char _unk0x1FA5[0x3];
     unsigned char n1FA8;                    // 0x1FA8
@@ -2838,7 +2823,7 @@ struct Object_1405E48C0
     char _unk0x1911[0x7];
     unsigned char n1918;                    // 0x1918
     char _unk0x1919[0x37];
-    unsigned char n1950;                    // 0x1950
+    ControllerUserList m_users;             // 0x1950
 };
 
 struct Object_14038F670
@@ -3223,8 +3208,8 @@ struct Object_14034BFD0
 struct Object_14051F820
 {
     char _unk0x00[0x1950];
-    unsigned char n1950;                    // 0x1950
-    char _unk0x1951[0x62B];
+    ControllerUserList m_users;             // 0x1950
+    char _unk0x1F10[0x6C];
     float f1F7C;                            // 0x1F7C
     float f1F80;                            // 0x1F80
     float f1F84;                            // 0x1F84
@@ -3316,16 +3301,32 @@ struct Object_1404D28A0
 };
 
 
-struct D2EventManagerStrc
+// Which function gets an event of this kind.
+struct D2EventHandlerStrc
 {
+    D2EventHandlerStrc();                   // 0x00000001403EC460
+
+    int nEvent;                             // 0x00
+    void* handler;                          // 0x08
+};
+typedef blz::embedded_vector<D2EventHandlerStrc, 128> D2EventHandlerList;   // in the order of nEvent
+// The operations that wait for the program to be idle, by their number; a map of the library.
+struct D2IdleOperationMap
+{
+    D2IdleOperationMap();                   // 0x00000001403EC370
+    ~D2IdleOperationMap();                  // 0x00000001403EC630
+
     long long tMap;                         // 0x00
     void** p08;                             // 0x08
     long long n10;                          // 0x10
     float f18;                              // 0x18
-    void* idleOpIdMask;                              // 0x20
-    unsigned char handlers;                      // 0x28
-    char _unk0x29[0x817];
-    unsigned char handlersStack;                     // 0x840
+};
+struct D2EventManagerStrc
+{
+    D2IdleOperationMap tOperations;         // 0x00
+    void* idleOpIdMask = (void*)0xFFFFFFFFFFFFFFFFULL;   // 0x20  a bit for each number that is free
+    D2EventHandlerList handlers;            // 0x28
+    blz::vector<D2EventHandlerList> handlersStack;   // 0x840
 };
 
 struct Object_1404D2BA0
@@ -3412,8 +3413,8 @@ struct Object_14040F760
     char _unk0x1945[0x3];
     unsigned char m_initialized;                    // 0x1948
     char _unk0x1949[0x7];
-    unsigned char n1950;                    // 0x1950
-    char _unk0x1951[0x5C3];
+    ControllerUserList m_users;             // 0x1950
+    char _unk0x1F10[0x4];
     unsigned char n1F14;                    // 0x1F14
     char _unk0x1F15[0x4B];
     bool b1F60;                             // 0x1F60
@@ -6416,12 +6417,6 @@ struct Object_1406D4620
     void* p08;                              // 0x08
 };
 
-struct Object_1406C8590
-{
-    Object_1406C8590_1* pData;              // 0x00
-    unsigned long long nSize;               // 0x08
-};
-
 struct Object_1406EA510
 {
     char _unk0x00[0x8];
@@ -7151,19 +7146,6 @@ struct Object_1406412E0_1
     void* _unk0x00[3];
 };
 
-#pragma pack(push, 1)
-struct Object_1406C4840
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0xF];
-    int n10;                                // 0x10
-    void* p14;                              // 0x14
-    unsigned char a1C[12];                  // 0x1C
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    float f30;                              // 0x30
-};
-#pragma pack(pop)
 
 struct Object_140594230_4
 {

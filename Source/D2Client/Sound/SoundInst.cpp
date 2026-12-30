@@ -2297,7 +2297,7 @@ static int sub_00000001406059E0(Object_1406059E0* pArg1)
 {
     if (pArg1->n3C == 1)
     {
-        sub_00000001406C4840((Object_1406C4840*)pArg1->p34);
+        sub_00000001406C4840((TSOUNDCHANNEL*)pArg1->p34);
     }
     if (pArg1->p34)
     {

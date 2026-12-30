@@ -18,6 +18,13 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct HashMap_140474F70
+{
+    long long tMap;                         // 0x00
+    void** p08;                             // 0x08
+    long long n10;                          // 0x10
+    float f18;                              // 0x18
+};
 struct ACT;
 struct Array_14041FD60;
 struct Array_14047B460;
@@ -506,7 +513,7 @@ void sub_0000000140473F20(void* pArg1, void* pArg2);   // 0x0000000140473F20
 void* sub_0000000140474540(Object_140474650* pArg1, Object_140349160* pArg2);   // 0x0000000140474540
 void* sub_0000000140474650(Object_140474650* pArg1, Object_140474650* pArg2);   // 0x0000000140474650
 void* sub_0000000140474690(Object_140474690* pArg1, Object_14035CA20* pArg2);   // 0x0000000140474690
-void* sub_0000000140474F70(D2EventManagerStrc* pArg1, Object_140474F70* pArg2, void* pArg3);   // 0x0000000140474F70
+void* sub_0000000140474F70(HashMap_140474F70* pArg1, Object_140474F70* pArg2, void* pArg3);   // 0x0000000140474F70
 void* sub_0000000140475F00(Object_140475F00* pArg1, Object_140475F00_1* pArg2);   // 0x0000000140475F00
 void* sub_0000000140475FA0(Object_14046E6A0* pArg1, void* pArg2);   // 0x0000000140475FA0
 void* sub_0000000140476010(Object_14046E6A0* pArg1, unsigned char nArg2);   // 0x0000000140476010

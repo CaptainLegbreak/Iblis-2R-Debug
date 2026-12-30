@@ -5,6 +5,7 @@
 // Offsets are Debug's.
 
 #include "blz/vector.h"
+#include "D2R/NpcItems.h"
 
 #define D2R_TABLE_ROWS
 
@@ -2968,15 +2969,10 @@ struct D2Table1908                   // no column list found
     char _unk0x00[0x100];
 };
 
-struct D2Table1998Entry
-{
-    char _unk0x00[0xC];
-};
-
 struct D2Table1998                   // no column list found; it holds two lists
 {
-    blz::vector<D2Table1998Entry> list00;   // 0x00
-    blz::vector<unsigned int> list18;       // 0x18
+    blz::vector<D2NpcItemStrc> list00;      // 0x00
+    blz::vector<unsigned int> list18;       // 0x18  codes of the items he always has
 };
 
 struct D2Table1A40                   // no column list found

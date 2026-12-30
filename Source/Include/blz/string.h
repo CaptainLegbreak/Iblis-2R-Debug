@@ -9,7 +9,7 @@ class string
 {
 public:
     string();                               // 0x0000000140339830
-    explicit string(const char* s, const allocator<char>& alloc = allocator<char>());   // 0x00000001403353E0
+    string(const char* s, const allocator<char>& alloc = allocator<char>());   // 0x00000001403353E0
     string(const string& s);                // 0x0000000140339790
     string(string&& s);                     // 0x0000000140335390
     ~string();                              // 0x0000000140335510

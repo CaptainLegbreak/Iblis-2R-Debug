@@ -69,12 +69,8 @@ struct Object_143F45D90_12;
 struct Object_143F45D90_13;
 struct Object_143F45D90_14;
 struct Object_143F45D90_15;
-struct Object_143F45D90_16;
-struct Object_143F45D90_18;
-struct Object_143F45D90_19;
 struct Object_143F45D90_1;
 struct Object_143F45D90_23;
-struct Object_143F45D90_24;
 struct Object_143F45D90_26;
 struct Object_143F45D90_3;
 struct Object_143F473C0_10;
@@ -331,18 +327,6 @@ struct Object_1415FD020
     virtual void Slot0();
     virtual void Slot1();
 };
-struct Object_143F45D90_19
-{
-    char _unk0x00[0x18];
-};
-struct Object_143F45D90_18
-{
-    void* _unk0x00[3];
-};
-struct Object_143F45D90_16
-{
-    char _unk0x00[0x18];
-};
 struct Object_143F44670_2
 {
     int n00;                                // 0x00
@@ -389,16 +373,15 @@ struct Object_143F45D90_14
 struct Object_143F45D90_23
 {
 };
-struct Object_143F45D90_24
-{
-    void* p00;                          // 0x00
-};
 struct Object_143F45D90_26
 {
 };
 struct alignas(8) Object_143F45D90_3
 {
-    void* _unk0x00[1];
+    unsigned char n00;                  // 0x00
+    unsigned char _unk0x01;
+    unsigned short _unk0x02;
+    int _unk0x04;
     unsigned char n08;                  // 0x08
     unsigned char _unk0x09;
     unsigned short _unk0x0A;
@@ -407,61 +390,57 @@ struct alignas(8) Object_143F45D90_3
     unsigned char _unk0x11;
     unsigned short _unk0x12;
     int _unk0x14;
-    unsigned char n18;                  // 0x18
-    unsigned char _unk0x19;
-    unsigned short _unk0x1A;
-    int _unk0x1C;
-    void* _unk0x20[1];
-    unsigned char n28;                  // 0x28
-    unsigned char _unk0x29;
-    unsigned short _unk0x2A;
-    int _unk0x2C;
-    void* _unk0x30[1];
-    unsigned char n38;                  // 0x38
-    unsigned char _unk0x39;
-    unsigned short _unk0x3A;
-    int _unk0x3C;
-    void* _unk0x40[1];
-    unsigned char n48;                  // 0x48
-    unsigned char _unk0x49;
-    unsigned short _unk0x4A;
-    int _unk0x4C;
-    void* _unk0x50[1];
-    unsigned char n58;                  // 0x58
-    unsigned char _unk0x59;
-    unsigned short _unk0x5A;
-    int _unk0x5C;
-    void* _unk0x60[16];
-    unsigned char nE0;                  // 0xE0
-    unsigned char _unk0xE1;
-    unsigned short _unk0xE2;
-    int _unk0xE4;
-    void* _unk0xE8[16];
-    unsigned char n168;                 // 0x168
-    unsigned char _unk0x169;
-    unsigned short _unk0x16A;
-    int _unk0x16C;
-    void* _unk0x170[17];
-    unsigned char n1F8;                 // 0x1F8
-    unsigned char _unk0x1F9;
-    unsigned short _unk0x1FA;
-    int _unk0x1FC;
-    void* _unk0x200[17];
-    unsigned char n288;                 // 0x288
-    unsigned char _unk0x289;
-    unsigned short _unk0x28A;
-    int _unk0x28C;
-    void* _unk0x290[4];
-    unsigned char n2B0;                 // 0x2B0
-    unsigned char _unk0x2B1;
-    unsigned short _unk0x2B2;
-    int _unk0x2B4;
-    void* _unk0x2B8[4];
-    unsigned char n2D8;                 // 0x2D8
-    unsigned char _unk0x2D9;
-    unsigned short _unk0x2DA;
-    int _unk0x2DC;
-    void* _unk0x2E0[5];
+    void* _unk0x18[1];
+    unsigned char n20;                  // 0x20
+    unsigned char _unk0x21;
+    unsigned short _unk0x22;
+    int _unk0x24;
+    void* _unk0x28[1];
+    unsigned char n30;                  // 0x30
+    unsigned char _unk0x31;
+    unsigned short _unk0x32;
+    int _unk0x34;
+    void* _unk0x38[1];
+    unsigned char n40;                  // 0x40
+    unsigned char _unk0x41;
+    unsigned short _unk0x42;
+    int _unk0x44;
+    void* _unk0x48[1];
+    unsigned char n50;                  // 0x50
+    unsigned char _unk0x51;
+    unsigned short _unk0x52;
+    int _unk0x54;
+    void* _unk0x58[16];
+    unsigned char nD8;                  // 0xD8
+    unsigned char _unk0xD9;
+    unsigned short _unk0xDA;
+    int _unk0xDC;
+    void* _unk0xE0[16];
+    unsigned char n160;                 // 0x160
+    unsigned char _unk0x161;
+    unsigned short _unk0x162;
+    int _unk0x164;
+    void* _unk0x168[17];
+    unsigned char n1F0;                 // 0x1F0
+    unsigned char _unk0x1F1;
+    unsigned short _unk0x1F2;
+    int _unk0x1F4;
+    void* _unk0x1F8[17];
+    unsigned char n280;                 // 0x280
+    unsigned char _unk0x281;
+    unsigned short _unk0x282;
+    int _unk0x284;
+    void* _unk0x288[4];
+    unsigned char n2A8;                 // 0x2A8
+    unsigned char _unk0x2A9;
+    unsigned short _unk0x2AA;
+    int _unk0x2AC;
+    void* _unk0x2B0[4];
+    unsigned char n2D0;                 // 0x2D0
+    unsigned char _unk0x2D1;
+    unsigned short _unk0x2D2;
+    int _unk0x2D4;
+    void* _unk0x2D8[5];
 };
 struct Object_143F473C0_10
 {
@@ -833,8 +812,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     if (pLocal6)
     {
         void* pLocal7 = &((D2StringStrc(&)[8])pThis->m_textTab0)[nLocal2];
-        ((sub_00000001403C03E0_Pair*)pLocal7)->Make(&tLocal8.n18);
-        sub_00000001415D8460((TextBoxWidget*)pLocal6, &tLocal8.n18);
+        ((sub_00000001403C03E0_Pair*)pLocal7)->Make(&tLocal8.n10);
+        sub_00000001415D8460((TextBoxWidget*)pLocal6, &tLocal8.n10);
         if (sub_00000001415EF2B0((Widget*)pLocal6))
         {
             void* pLocal9 = sub_0000000143F45C90(pThis, 0);
@@ -845,8 +824,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     if (pLocal10)
     {
         void* pLocal11 = &((D2StringStrc(&)[8])pThis->m_textTab1)[nLocal2];
-        ((sub_00000001403C03E0_Pair*)pLocal11)->Make(&tLocal8.n28);
-        sub_00000001415D8460((TextBoxWidget*)pLocal10, &tLocal8.n28);
+        ((sub_00000001403C03E0_Pair*)pLocal11)->Make(&tLocal8.n20);
+        sub_00000001415D8460((TextBoxWidget*)pLocal10, &tLocal8.n20);
         if (sub_00000001415EF2B0((Widget*)pLocal10))
         {
             void* pLocal12 = sub_0000000143F45C90(pThis, 1);
@@ -857,8 +836,8 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
     if (pLocal13)
     {
         void* pLocal14 = &((D2StringStrc(&)[8])pThis->m_textTab2)[nLocal2];
-        ((sub_00000001403C03E0_Pair*)pLocal14)->Make(&tLocal8.n38);
-        sub_00000001415D8460((TextBoxWidget*)pLocal13, &tLocal8.n38);
+        ((sub_00000001403C03E0_Pair*)pLocal14)->Make(&tLocal8.n30);
+        sub_00000001415D8460((TextBoxWidget*)pLocal13, &tLocal8.n30);
         if (sub_00000001415EF2B0((Widget*)pLocal13))
         {
             void* pLocal15 = sub_0000000143F45C90(pThis, 2);
@@ -870,7 +849,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         sub_00000001415B6180(pThis);
     }
     unsigned char nLocal16;
-    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2D8, sub_00000001406A3D90(pThis) ? (void*)sub_0000000140699950(sub_00000001406A3D90(pThis)) : (void*)g_00000001489C5AD9, (unsigned long long)sub_0000000140335370(&nLocal16));
+    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2D0, sub_00000001406A3D90(pThis) ? (void*)sub_0000000140699950(sub_00000001406A3D90(pThis)) : (void*)g_00000001489C5AD9, (unsigned long long)sub_0000000140335370(&nLocal16));
     int nLocal17 = 0;
     for (; nLocal17 < 3; ++nLocal17)
     {
@@ -898,13 +877,13 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                 {
                     int nLocal27 = ((pLocal25->skillcolumn > 1 ? pLocal25->skillcolumn : 1) < 3 ? (pLocal25->skillcolumn > 1 ? pLocal25->skillcolumn : 1) : 3) - 1;
                     int nLocal28 = ((pLocal25->skillrow > 1 ? pLocal25->skillrow : 1) < 6 ? (pLocal25->skillrow > 1 ? pLocal25->skillrow : 1) : 6) - 1;
-                    sub_0000000140339830(&tLocal8.n288);
-                    sub_00000001404109E0(&tLocal8.n288, (void*)"SkillButton%d %d,%d", nLocal26, nLocal27, nLocal28);
+                    sub_0000000140339830(&tLocal8.n280);
+                    sub_00000001404109E0(&tLocal8.n280, (void*)"SkillButton%d %d,%d", nLocal26, nLocal27, nLocal28);
                     void* pLocal29 = ((void*(*)(void*))sub_0000000140367000)((void*)2952);
                     void* pLocal31;
                     if (pLocal29)
                     {
-                        void* pLocal30 = c_str(&tLocal8.n288);
+                        void* pLocal30 = c_str(&tLocal8.n280);
                         pLocal31 = sub_00000001415D9970((ButtonWidget*)pLocal29, pLocal30, pLocal20);
                     }
                     else
@@ -917,16 +896,16 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     void* pLocal33 = &pLocal34;
                     void* pLocal35 = sub_0000000140385240((Object_140385240*)pLocal33, g_00000001489C5ADE);
                     ((void(*)(D2UIWidgetStrc*, int, int, Object_140385240, void*))sub_00000001415DAFF0)((D2UIWidgetStrc*)pLocal32, pLocal25->iconcel, pLocal25->iconcel + 1, Object_140385240(g_00000001489C5ADE), pLocal35);
-                    *(D2RectStrc*)(&tLocal8.n48) = *(D2RectStrc*)(&pThis->m_disabledButtonTint.r);
-                    sub_00000001408F6D80((Widget*)pLocal32, (D2RectStrc*)(&tLocal8.n48));
+                    *(D2RectStrc*)(&tLocal8.n40) = *(D2RectStrc*)(&pThis->m_disabledButtonTint.r);
+                    sub_00000001408F6D80((Widget*)pLocal32, (D2RectStrc*)(&tLocal8.n40));
                     Object_143F45D90_10 tLocal36;
-                    *(Object_143ECE520*)(&tLocal8.n58) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal36, (void*)"UseSkillPoint", (void*)13);
+                    *(Object_143ECE520*)(&tLocal8.n50) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal36, (void*)"UseSkillPoint", (void*)13);
                     Object_143F45D90_11 tLocal37;
-                    *(Object_143ECE520*)(&tLocal8.nE0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal37, (void*)"SkillsTreePanelMessage", (void*)22);
-                    *(Object_143ECE520*)(&tLocal8.n168) = *(Object_143ECE520*)(&tLocal8.n58);
-                    *(Object_143ECE520*)(&tLocal8.n1F8) = *(Object_143ECE520*)(&tLocal8.nE0);
+                    *(Object_143ECE520*)(&tLocal8.nD8) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal37, (void*)"SkillsTreePanelMessage", (void*)22);
+                    *(Object_143ECE520*)(&tLocal8.n160) = *(Object_143ECE520*)(&tLocal8.n50);
+                    *(Object_143ECE520*)(&tLocal8.n1F0) = *(Object_143ECE520*)(&tLocal8.nD8);
                     Object_143F45D90_12 tLocal38;
-                    ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal38), (Object_143ECE520*)(&tLocal8.n1F8), (Object_143ECE520*)(&tLocal8.n168));
+                    ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal38), (Object_143ECE520*)(&tLocal8.n1F0), (Object_143ECE520*)(&tLocal8.n160));
                     sub_000000014040CB30((D2WidgetMessageStrc*)(&tLocal38), &nLocal24);
                     sub_00000001406A3DF0((ButtonWidget*)pLocal32, sub_00000001406A3090(&tLocal38));
                     Object_143F45D90_13 tLocal39;
@@ -934,9 +913,9 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     tLocal39.n04 = pThis->m_skillRow[nLocal28];
                     ((Object_1415B0AE0*)pLocal32)->sub_00000001415B0AE0((void**)(&tLocal39));
                     unsigned char nLocal40;
-                    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2B0, (void const*)"drop", (unsigned long long)sub_0000000140335370(&nLocal40));
-                    sub_00000001415FD020((Object_1415FD020*)pLocal32, &tLocal8.n2B0);
-                    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n2B0));
+                    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal8.n2A8, (void const*)"drop", (unsigned long long)sub_0000000140335370(&nLocal40));
+                    sub_00000001415FD020((Object_1415FD020*)pLocal32, &tLocal8.n2A8);
+                    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n2A8));
                     sub_00000001415E7760((FocusableWidget*)pLocal32, &pThis->m_focusIndicatorFilename.pData);
                     sub_0000000140FC3610((Widget*)pLocal32, (D2PointStrc*)(&pThis->m_focusIndicatorOffset.x));
                     sub_0000000143F4BA20((FocusableWidget*)pLocal32, (D2RectStrc*)(&pThis->m_focusIndicatorPadding.left));
@@ -955,7 +934,7 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     sub_00000001415B1300((Widget*)pLocal20, pLocal32);
                     ((long long*)(&tLocal22.a00[nLocal27]))[nLocal28] = (long long)pLocal32;
                     sub_0000000140356B90((Object_140356B90*)(&tLocal38));
-                    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n288));
+                    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n280));
                 }
             }
         }
@@ -987,53 +966,34 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         int nLocal47 = UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp", 435);
         void* pLocal48 = UISystem::GetPropertyStore();
         int nLocal49 = sub_0000000140743640(pLocal48, (void*)0x7D8F57E3857C067DULL);
-        static Elem_14B844D60 s_t14B844D60[7];
-        for (Object_143F45D90_16& tLocal53 : *(Object_143F45D90_16 (*)[7])(s_t14B844D60))
+        static blz::vector<D2SkillStrc*> s_t14B844D60[7];   // the skills, by the tab they are on
+        for (blz::vector<D2SkillStrc*>& tLocal53 : s_t14B844D60)
         {
-            sub_0000000143F4BE10(&tLocal53);
+            tLocal53.clear();
         }
-        void* pLocal54 = UNITS_GetStartSkill((UNIT*)pLocal1);
-        for (; pLocal54; pLocal54 = SKILLS_GetNextSkill((D2SkillStrc*)pLocal54))
+        D2SkillStrc* pLocal54 = (D2SkillStrc*)UNITS_GetStartSkill((UNIT*)pLocal1);
+        for (; pLocal54; pLocal54 = (D2SkillStrc*)SKILLS_GetNextSkill(pLocal54))
         {
             int nLocal55 = sub_0000000143F482A0((D2SkillStrc*)pLocal54, nLocal49 == 1 ? true : false, nLocal47);
             if (nLocal55 > 0 && nLocal55 < 7 && sub_0000000140741610(sub_00000001409D54B0(pLocal54, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp", 451)))
             {
-                void* pLocal56 = (Object_143F45D90_18*)(s_t14B844D60) + nLocal55;
-                sub_0000000143F4BF40(pLocal56, &pLocal54);
+                s_t14B844D60[nLocal55].push_back(pLocal54);
             }
         }
-        static Elem_14B844E30 s_t14B844E30[7];
-        for (Object_143F45D90_19& tLocal60 : *(Object_143F45D90_19 (*)[7])(s_t14B844E30))
+        static blz::vector<int> s_t14B844E30[7];
+        for (blz::vector<int>& tLocal60 : s_t14B844E30)
         {
-            sub_0000000143F4BE70(&tLocal60);
+            tLocal60.clear();
         }
-        void* pLocal61 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal62 = 357;
-        sub_0000000140593E60(pLocal61, &nLocal62);
-        void* pLocal63 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal64 = 358;
-        sub_0000000140593E60(pLocal63, &nLocal64);
-        void* pLocal65 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal66 = 370;
-        sub_0000000140593E60(pLocal65, &nLocal66);
-        void* pLocal67 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal68 = 360;
-        sub_0000000140593E60(pLocal67, &nLocal68);
-        void* pLocal69 = &((Object_143F4C0C0*)(s_t14B844E30))[4];
-        int nLocal70 = 359;
-        sub_0000000140593E60(pLocal69, &nLocal70);
-        void* pLocal71 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal72 = 361;
-        sub_0000000140593E60(pLocal71, &nLocal72);
-        void* pLocal73 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal74 = 362;
-        sub_0000000140593E60(pLocal73, &nLocal74);
-        void* pLocal75 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal76 = 363;
-        sub_0000000140593E60(pLocal75, &nLocal76);
-        void* pLocal77 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
-        int nLocal78 = 364;
-        sub_0000000140593E60(pLocal77, &nLocal78);
+        s_t14B844E30[3].push_back(357);
+        s_t14B844E30[3].push_back(358);
+        s_t14B844E30[3].push_back(370);
+        s_t14B844E30[3].push_back(360);
+        s_t14B844E30[4].push_back(359);
+        s_t14B844E30[3].push_back(361);
+        s_t14B844E30[3].push_back(362);
+        s_t14B844E30[3].push_back(363);
+        s_t14B844E30[3].push_back(364);
         void* pLocal79 = sub_00000001415B16D0((Widget*)pLocal44, (void*)"CommonSkillsContainer");
         void* pLocal80 = sub_00000001415B16D0((Widget*)pLocal44, (void*)"ItemSkillsContainer");
         if (pThis->p8F8 && pLocal79 && pLocal80)
@@ -1056,35 +1016,28 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
                     }
                     pLocal81 = pLocal80;
                 }
-                Object_143F45D90_18 tLocal84;
-                sub_0000000143F4A9C0(&tLocal84, (Object_143F45D90_18*)(s_t14B844D60) + nLocal82);
-                void* pLocal85;
-                sub_0000000143F4C070(&tLocal84, &pLocal85);
-                void* pLocal86;
-                for (; sub_0000000143F49F10(&pLocal85, sub_0000000143F4C110(&tLocal84, &pLocal86)); sub_0000000143F4B280(&pLocal85))
+                blz::vector<D2SkillStrc*> tLocal84 = s_t14B844D60[nLocal82];
+                for (blz::reverse_iterator<D2SkillStrc**> it = tLocal84.rbegin(); it != tLocal84.rend(); ++it)
                 {
                     void* pLocal87 = sub_0000000143F4B6D0(&tLocal88, pLocal81, pThis->p8F8);
-                    unsigned char nLocal89 = (unsigned char)sub_0000000140741450((SkillSelectButtonWidget*)pLocal87, ((Object_143F45D90_24*)sub_0000000143F4B200(&pLocal85))->p00, nLocal49);
-                    sub_0000000140740770((SkillSelectButtonWidget*)pLocal87, ((Object_143F45D90_24*)sub_0000000143F4B200(&pLocal85))->p00, nLocal89);
+                    unsigned char nLocal89 = (unsigned char)sub_0000000140741450((SkillSelectButtonWidget*)pLocal87, *it, nLocal49);
+                    sub_0000000140740770((SkillSelectButtonWidget*)pLocal87, *it, nLocal89);
                 }
-                void* pLocal90 = (Object_143F4C0C0*)(s_t14B844E30) + nLocal82;
-                void* pLocal91;
-                sub_0000000143F4C0C0((Object_143F4C0C0*)pLocal90, &pLocal91);
-                for (; sub_0000000143F49F70(&pLocal91, sub_0000000143F4C150(pLocal90, &tLocal8)); sub_0000000143F4B2B0(&pLocal91))
+                blz::vector<int>& tLocal90 = s_t14B844E30[nLocal82];
+                for (blz::reverse_iterator<int*> it = tLocal90.rbegin(); it != tLocal90.rend(); ++it)
                 {
                     void* pLocal92 = sub_0000000143F4B6D0(&tLocal88, pLocal81, pThis->p8F8);
-                    sub_0000000140741020((SkillSelectButtonWidget*)pLocal92, (*(int*)&((Object_1403D44C0*)sub_0000000143F4B240(&pLocal91))->p00));
+                    sub_0000000140741020((SkillSelectButtonWidget*)pLocal92, *it);
                 }
-                sub_0000000143F4B080(&tLocal84);
             }
             Object_143F45D90_26 tLocal94 = {};
             void* pLocal93 = pThis->p8F8;
-            sub_0000000143F4B2E0(&tLocal94, pLocal79, (D2PointStrc*)sub_000000014069E4D0(pLocal93, &tLocal8.n08), (D2PointStrc*)(&pThis->m_skillButtonPadding.x));
+            sub_0000000143F4B2E0(&tLocal94, pLocal79, (D2PointStrc*)sub_000000014069E4D0(pLocal93, &tLocal8.n00), (D2PointStrc*)(&pThis->m_skillButtonPadding.x));
             void* pLocal95 = pThis->p8F8;
-            sub_0000000143F4B2E0(&tLocal94, pLocal80, (D2PointStrc*)sub_000000014069E4D0(pLocal95, &tLocal8.n10), (D2PointStrc*)(&pThis->m_skillButtonPadding.x));
+            sub_0000000143F4B2E0(&tLocal94, pLocal80, (D2PointStrc*)sub_000000014069E4D0(pLocal95, &tLocal8.n08), (D2PointStrc*)(&pThis->m_skillButtonPadding.x));
         }
     }
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n2D8));
+    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8.n2D0));
 }
 
 // 0x0000000143F473C0

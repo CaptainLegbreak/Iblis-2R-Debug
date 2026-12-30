@@ -3,7 +3,9 @@
 // use, placeholders where nobody knows; void* where the sources only have a placeholder for what is pointed at. Which
 // containers stand where, both sizes and every first value come from the constructors (0x140BA2DD0, 0x140C8B6A0). Offsets in comments are Debug's.
 #include "D2R/DesecratedZones.h"
+#include "D2R/NpcItems.h"
 #include "D2R/Seed.h"
+#include "blz/vector.h"
 enum class GameType : unsigned char { Local = 0 };
 struct UNIT;
 struct ROOM;
@@ -42,36 +44,31 @@ struct D2MercenaryStrc
     int bHired;                             // 0x08
     int bAvailable;                         // 0x0C
 };
-struct D2MercenaryListStrc
+// The inventory of a townsman, with the function that frees it: a unique pointer with a deleter of its own.
+struct D2NpcInventoryPtr
 {
-    void* ap00[3];                          // 0x00
-    bool empty();                           // 0x0000000140E01080
-    D2MercenaryStrc* data();                // 0x0000000140E00F20
-    unsigned long long size();              // 0x0000000140E01660
-    D2MercenaryStrc& operator[](unsigned long long nIndex);// 0x0000000140DFF3C0
+    D2InventoryStrc* pInventory;            // 0x00
+    void* pfnFree;                          // 0x08
+
+    D2NpcInventoryPtr();                    // 0x0000000140D7FA10
+    D2NpcInventoryPtr(D2NpcInventoryPtr&& x);   // 0x0000000140D7F9A0
+    ~D2NpcInventoryPtr();                   // 0x0000000140387010
 };
 struct D2NpcRecordStrc
 {
     short nClassId;                         // 0x00
     int nUnitId;                            // 0x04
-    D2InventoryStrc* pInventory;            // 0x08  what it sells
-    void* pfnFreeInventory;                 // 0x10
-    D2MercenaryListStrc tMercenaries;       // 0x18
+    D2NpcInventoryPtr pInventory;           // 0x08  what it sells
+    blz::vector<D2MercenaryStrc> tMercenaries;   // 0x18
     int n30;                                // 0x30
     unsigned char n34;                      // 0x34
     unsigned char n35;                      // 0x35
     long long nTime;                        // 0x38  when it was last renewed; 0x140D7F0C0 does it again after 240,000 ms
-    void* ap40[3];                          // 0x40  this and the next are filled from the table of what townsmen sell (0x140D7EA20)
-    void* ap58[3];                          // 0x58
+    blz::vector<D2NpcItemStrc> tItems;      // 0x40  this and the next are filled from the table of what townsmen sell (0x140D7EA20)
+    blz::vector<unsigned int> tAlwaysItems; // 0x58
     void* p70;                              // 0x70
 };
-struct D2NpcRecords
-{
-    D2NpcRecordStrc* pData;                 // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[64 * sizeof(D2NpcRecordStrc)];// 0x18  64 of them
-};
+typedef blz::embedded_vector<D2NpcRecordStrc, 64> D2NpcRecords;
 // SUnitProxy.cpp's own part of a game: what each townsman sells, then its seed. The constructor and the function that hands out the seed (0x140D7E850) take
 // both as one.
 struct D2NpcControlStrc

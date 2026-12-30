@@ -1,5 +1,5 @@
 // Source/D2Game/Unit/SUnitProxy.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 22 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -22,16 +22,10 @@ struct Object_140387770;
 struct Object_14095E090_1;
 struct Object_140A3EBC0;
 struct D2GameStrc;
-struct Object_140D7DFD0_1;
 struct Object_140D7DFD0_3;
 struct Object_140D7E210;
 struct Object_140D7E210_1;
 struct Object_140D7E2E0;
-struct Object_140D7E850;
-struct Object_140D7E8D0;
-struct Object_140D7E8D0_1;
-struct Object_140D7E8D0_2;
-struct Object_140D7EA20_2;
 struct Object_140D7EB40;
 struct Object_140D7EB40_1;
 struct Object_140D7EC30;
@@ -68,39 +62,6 @@ struct Object_140D7EB40_1
     Object_140D7F0C0_5* p10;                // 0x10
     Object_140D7F0C0_6* p18;                // 0x18
 };
-struct Object_140D7DFD0_1
-{
-    void* _unk0x00[1];
-    unsigned char n08;                  // 0x08
-    unsigned char _unk0x09;
-    unsigned short _unk0x0A;
-    int _unk0x0C;
-    void* _unk0x10[1];
-    unsigned char n18;                  // 0x18
-    unsigned char _unk0x19;
-    unsigned short _unk0x1A;
-    int _unk0x1C;
-    void* _unk0x20[2];
-    unsigned char n30;                  // 0x30
-    unsigned char _unk0x31;
-    unsigned short _unk0x32;
-    int _unk0x34;
-    void* _unk0x38[1];
-    unsigned char n40;                  // 0x40
-    unsigned char _unk0x41;
-    unsigned short _unk0x42;
-    int _unk0x44;
-    void* _unk0x48[2];
-    unsigned char n58;                  // 0x58
-    unsigned char _unk0x59;
-    unsigned short _unk0x5A;
-    int _unk0x5C;
-    void* _unk0x60[2];
-    unsigned char n70;                  // 0x70
-    unsigned char _unk0x71;
-    unsigned short _unk0x72;
-    int _unk0x74;
-};
 struct Object_140D7DFD0_3
 {
     char _unk0x00[0x18];
@@ -119,30 +80,6 @@ struct Object_140D7E2E0
     int n00;                            // 0x00
     int n04;                            // 0x04
     void* _unk0x08[1];
-};
-struct Object_140D7E850
-{
-    char _unk0x00[0x1E18];
-    unsigned char n1E18;                    // 0x1E18
-};
-struct Object_140D7E8D0
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_140D7E8D0_1
-{
-    char _unk0x00[0x3840];
-    unsigned char n3840;                    // 0x3840
-};
-struct Object_140D7E8D0_2
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x76];
-};
-struct Object_140D7EA20_2
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
 };
 struct Object_140D7EB40
 {
@@ -229,17 +166,7 @@ void GAME_InitMonsterData(D2GameStrc* pArg1)
     {
         if (MonsterClassTestFlag(pArg1->gameVersion, nLocal2, 9))
         {
-            Object_140D7DFD0_1 tLocal3;
-            __stosb((unsigned char*)(&tLocal3.n70), 0, 8);
-            __stosb((unsigned char*)(&tLocal3), 0, 8);
-            sub_0000000140D7FA10(&tLocal3.n08);
-            sub_0000000140D7FAB0(&tLocal3.n18);
-            __stosb((unsigned char*)(&tLocal3.n30), 0, 16);
-            sub_0000000140ABA3D0(&tLocal3.n40);
-            sub_0000000140945410(&tLocal3.n58);
-            void* pLocal4 = &pArg1->tNpcControl.tRecords;
-            D2NpcRecordStrc* pLocal5 = (D2NpcRecordStrc*)sub_0000000140D7F660((Object_140D7F660*)pLocal4, &tLocal3);
-            sub_0000000140387770((Object_140387770*)(&tLocal3));
+            D2NpcRecordStrc* pLocal5 = &pArg1->tNpcControl.tRecords.emplace_back(D2NpcRecordStrc{});
             pLocal5->nClassId = *(unsigned short*)((char*)&nLocal2 + 0);
             pLocal5->nUnitId = -1;
             sub_0000000140DF8EE0(pLocal5);
@@ -260,10 +187,10 @@ void sub_0000000140D7E210(D2GameStrc* pArg1)
     Object_140D7E210_1 tLocal2;
     void* pLocal1 = ((Object_140D7E210*)sub_0000000140D7F860(&tLocal2, &pArg1))->p00;
     void* pLocal3 = pLocal1;
-    void* pLocal4 = sub_0000000140D806E0(&pArg1->tNpcControl.tRecords);
-    void* pLocal5 = sub_0000000140D805E0(&pArg1->tNpcControl.tRecords);
-    sub_0000000140D7F750((D2NpcRecordStrc*)pLocal5, (unsigned long long)pLocal4, pLocal3);
-    sub_0000000140D80580(&pArg1->tNpcControl.tRecords);
+    unsigned long long nLocal4 = pArg1->tNpcControl.tRecords.size();
+    D2NpcRecordStrc* pLocal5 = pArg1->tNpcControl.tRecords.data();
+    sub_0000000140D7F750(pLocal5, nLocal4, pLocal3);
+    pArg1->tNpcControl.tRecords.clear();
 }
 
 // 0x0000000140D7E2A0
@@ -413,8 +340,8 @@ int sub_0000000140D7E7D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 // 0x0000000140D7E850
 void* sub_0000000140D7E850(D2GameStrc* pArg1)
 {
-    Object_140D7E850* pLocal1 = (Object_140D7E850*)&pArg1->tNpcControl.tRecords;
-    return &pLocal1->n1E18;
+    D2NpcControlStrc* pLocal1 = &pArg1->tNpcControl;
+    return &pLocal1->tSeed;
 }
 
 // 0x0000000140D7E880
@@ -426,12 +353,12 @@ D2NpcRecordStrc* sub_0000000140D7E880(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140D7E8D0
 void* SUNITPROXY_GetNpcRecordFromClassId(void* pArg1, short mc, void* pArg3)
 {
-    Object_140D7E8D0* pLocal1 = (Object_140D7E8D0*)(&((Object_140D7E8D0_1*)pArg1)->n3840);
-    Object_140D7E8D0_2* pLocal2 = (Object_140D7E8D0_2*)sub_0000000140D805E0(&pLocal1->n00);
+    D2NpcControlStrc* pLocal1 = &((D2GameStrc*)pArg1)->tNpcControl;
+    D2NpcRecordStrc* pLocal2 = pLocal1->tRecords.data();
     *(int*)pArg3 = 0;
-    while ((unsigned long long)(long long)*(int*)pArg3 < (unsigned long long)sub_0000000140D806E0(pLocal1))
+    while (*(int*)pArg3 < pLocal1->tRecords.size())
     {
-        if (pLocal2[*(int*)pArg3].n00 == mc)
+        if (pLocal2[*(int*)pArg3].nClassId == mc)
             return &pLocal2[*(int*)pArg3];
         else
             ++*(int*)pArg3;
@@ -463,8 +390,8 @@ static void sub_0000000140D7EA20(D2GameStrc* pArg1, D2NpcRecordStrc* pArg2, void
         return;
     }
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    sub_0000000140D7FC50(&pArg2->ap40, ((void*)&pLocal1->tbl1998[offset]));
-    sub_0000000140BA33F0(&pArg2->ap58, &((Object_140D7EA20_2*)((void*)&pLocal1->tbl1998[offset]))->n18);
+    pArg2->tItems = pLocal1->tbl1998[offset].list00;
+    pArg2->tAlwaysItems = pLocal1->tbl1998[offset].list18;
 }
 
 // 0x0000000140D7EB00
@@ -482,11 +409,11 @@ static void* sub_0000000140D7EB40(D2GameStrc* pArg1, void* pArg2, unsigned char 
     tLocal2 = *(Object_140D7EB40_1*)sub_0000000140D7F890(&tLocal1, (void*)((unsigned long long(*)())sub_0000000143701610)(), &pArg1, &nArg3, &nArg4);
     Object_140D7EB40_1 tLocal3;
     tLocal3 = tLocal2;
-    void* pLocal4 = sub_0000000140D806E0(&pArg1->tNpcControl.tRecords);
-    void* pLocal5 = sub_0000000140D805E0(&pArg1->tNpcControl.tRecords);
+    unsigned long long nLocal4 = pArg1->tNpcControl.tRecords.size();
+    D2NpcRecordStrc* pLocal5 = pArg1->tNpcControl.tRecords.data();
     Object_140D7EB40_1 tLocal6;
     tLocal6 = tLocal3;
-    return ((void*(*)(void*, void*, void*))sub_0000000140D7F7C0)(pLocal5, pLocal4, &tLocal6);
+    return sub_0000000140D7F7C0(pLocal5, nLocal4, &tLocal6);
 }
 
 // 0x0000000140D7EC30
@@ -530,31 +457,6 @@ static void sub_0000000140D7F0C0(Object_140D7EB40_1* pArg1, D2NpcRecordStrc* pAr
     }
 }
 
-// 0x0000000140D7F4E0
-void* sub_0000000140D7F4E0(Object_140D7F4E0_1* pArg1, void* pArg2, Object_140D7F4E0* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140D7F4E0*)(&pArg3->n78), pArg1 = (Object_140D7F4E0_1*)(&pArg1->n78))
-    {
-        void* pLocal1 = operator new(120, sub_0000000140D7F590(pArg3));
-        void* pLocal2 = sub_0000000140D7F840(pArg1);
-        sub_0000000140D7FAE0((D2NpcRecordStrc*)pLocal1, (D2NpcRecordStrc*)pLocal2);
-    }
-    return pArg3;
-}
-
-// 0x0000000140D7F660
-void* sub_0000000140D7F660(Object_140D7F660* pArg1, void* pArg2)
-{
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140D80620(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_140D7F660_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = operator new(120, pLocal1);
-    void* pLocal3 = sub_0000000140D7F830(pArg2);
-    sub_0000000140D7FAE0((D2NpcRecordStrc*)pLocal2, (D2NpcRecordStrc*)pLocal3);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
 // 0x0000000140D7F750
 static void* sub_0000000140D7F750(D2NpcRecordStrc* pArg1, unsigned long long nArg2, void* pArg3)
 {
@@ -572,27 +474,6 @@ static void* sub_0000000140D7F7C0(D2NpcRecordStrc* pArg1, unsigned long long nAr
     {
         sub_0000000140D7F0C0((Object_140D7EB40_1*)pArg3, pArg1);
     }
-    return pArg1;
-}
-
-// 0x0000000140D7FAE0
-void* sub_0000000140D7FAE0(D2NpcRecordStrc* pArg1, D2NpcRecordStrc* pArg2)
-{
-    pArg1->nClassId = pArg2->nClassId;
-    pArg1->nUnitId = pArg2->nUnitId;
-    void* pLocal1 = &pArg1->pInventory;
-    sub_0000000140D7F9A0(pLocal1, &pArg2->pInventory);
-    void* pLocal2 = &pArg1->tMercenaries;
-    sub_0000000140D7FA50(pLocal2, &pArg2->tMercenaries);
-    pArg1->n30 = pArg2->n30;
-    pArg1->n34 = pArg2->n34;
-    pArg1->n35 = pArg2->n35;
-    pArg1->nTime = pArg2->nTime;
-    void* pLocal3 = &pArg1->ap40;
-    sub_0000000140ABA370(pLocal3, &pArg2->ap40);
-    void* pLocal4 = &pArg1->ap58;
-    sub_0000000140ABA130(pLocal4, &pArg2->ap58);
-    pArg1->p70 = pArg2->p70;
     return pArg1;
 }
 

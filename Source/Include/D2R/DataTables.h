@@ -3,6 +3,7 @@
 // prints it, else ours: the file it is loaded from (<file>Tbl), or tbl<offset>. The other members are what the verified sources read, placeholders where nobody knows. A row is D2<file>Txt, whole in D2R/TableRows.h; a file
 // that doesn't include that header first gets a row of the right size without members. D2Table<offset> is a row nobody has named. Under each row stand the addresses of its vector's functions.
 #include "blz/vector.h"
+#include "D2R/NpcItems.h"
 #include "D2R/TreasureClass.h"
 
 struct D2ActinfoTxt;
@@ -272,14 +273,10 @@ struct D2Table1908Row : D2TxtRow<D2Table1908, 0x100> {};
 #ifdef D2R_TABLE_ROWS
 typedef D2Table1998 D2Table1998Row;
 #else
-struct D2Table1998Entry
-{
-    char _unk0x00[0xC];
-};
 struct D2Table1998Row
 {
-    blz::vector<D2Table1998Entry> list00;   // 0x00
-    blz::vector<int> list18;                                // 0x18
+    blz::vector<D2NpcItemStrc> list00;      // 0x00
+    blz::vector<unsigned int> list18;       // 0x18
 };
 #endif
 struct D2ShrinesTxtRow : D2TxtRow<D2ShrinesTxt, 0x1C> {};

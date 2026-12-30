@@ -1,5 +1,5 @@
 // Source/D2Client/Debug/DebugConsole.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 138 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 126 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -11,6 +11,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
+#include "D2Client/DebugConsole.h"
 #include "D2Client/DebugPrivate.h"
 #include "D2Client/Types.h"
 
@@ -29,45 +30,17 @@ struct Object_1403B5500;
 struct Object_1403B5F70;
 struct Object_1403B7FE0_1;
 struct Object_1403B8650;
-struct Object_1403B8650_10;
-struct Object_1403B8650_12;
-struct Object_1403B8650_13;
-struct Object_1403B8650_14;
-struct Object_1403B8650_16;
-struct Object_1403B8650_17;
-struct Object_1403B8650_18;
-struct Object_1403B8650_1;
-struct Object_1403B8650_20;
-struct Object_1403B8650_21;
-struct Object_1403B8650_22;
-struct Object_1403B8650_24;
-struct Object_1403B8650_25;
-struct Object_1403B8650_26;
-struct Object_1403B8650_27;
-struct Object_1403B8650_28;
-struct Object_1403B8650_2;
-struct Object_1403B8650_3;
-struct Object_1403B8650_4;
-struct Object_1403B8650_5;
-struct Object_1403B8650_6;
-struct Object_1403B8650_8;
-struct Object_1403B8650_9;
 struct Object_1403B8B90;
 struct Object_1403B8CA0_3;
 struct Object_1403B8CA0_4;
 struct Object_1403B8CA0_5;
 struct Object_1403B8CA0_8;
-struct Object_1403B8CA0_9;
 struct Object_1403B98B0;
 struct Object_1403B9B00_4;
-struct Object_1403B9EB0;
 struct Object_1403BA150;
-struct Object_1403BA2B0_1;
 struct Object_1403BA2B0_2;
-struct Object_1403BA5F0_3;
 struct Object_1403BA8E0_12;
 struct Object_1403BA8E0_1;
-struct Object_1403BA8E0_2;
 struct Object_1403BA8E0_5;
 struct Object_1403BA8E0_7;
 struct Object_1403BA8E0_8;
@@ -90,7 +63,6 @@ struct Object_1403BBE50;
 struct Object_1403BCF40;
 struct Object_1403BDA70;
 struct Object_1403BDC80;
-struct Object_1403BDD30;
 struct Object_1403BE220;
 struct Object_1403BE470;
 struct Object_1403BE8E0;
@@ -99,8 +71,6 @@ struct Object_1403BF420;
 struct Object_1403BF7B0;
 struct Object_1403BF820;
 struct Object_1403BF820_1;
-struct Object_1403BF8E0;
-struct Object_1403BF8E0_inB9B00;
 struct Object_1403BF990;
 struct Object_1403BFA10;
 struct Object_1403BFA10_1;
@@ -108,7 +78,6 @@ struct Object_1403BFA70;
 struct Object_1403BFAA0;
 struct Object_1403BFD40;
 struct Object_1403BFF80;
-struct Object_1403BFFE0_1;
 struct Object_1403C0030;
 struct Object_1403C0B20;
 struct Object_1403C0B20_1;
@@ -129,15 +98,11 @@ struct Object_1403C27F0;
 struct Object_1403C27F0_1;
 struct Object_1403C2850;
 struct Object_1403C2850_1;
-struct Object_1403C2950_1;
 struct Object_1403C2A30;
-struct Object_1403C2AB0;
-struct Object_1403C2AB0_1;
 struct Object_1403C3130;
 struct Object_1403C3170;
 struct Object_1403C33D0_1;
 struct Object_1403C3560;
-struct Object_1403C3640_1;
 struct Object_1403C39E0;
 struct Object_1403C3F70;
 struct Object_1403C3F70_1;
@@ -205,22 +170,16 @@ struct Object_1403B8650
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x17];
+    blz::vector<DebugConsoleLine> tOutput;  // 0x08
     int n20;                                // 0x20
     char _unk0x24[0x4];
-    unsigned char tLines;                   // 0x28
-    char _unk0x29[0x17];
+    blz::vector<blz::string> tLines;        // 0x28  what was typed
     int n40;                                // 0x40
     char _unk0x44[0x4];
-    unsigned char n48;                      // 0x48
-    char _unk0x49[0x17];
+    blz::vector<blz::string> tCommands;     // 0x48  the commands that begin with what is typed
     int n60;                                // 0x60
     unsigned long long n68;                 // 0x68
-    unsigned char n70;                      // 0x70
-    char _unk0x71[0x17];
-    unsigned char n88;                      // 0x88
-    char _unk0x89[0x7];
+    DebugConsoleCompletions tCompletions;   // 0x70
     unsigned char n90;                      // 0x90
     char _unk0x91[0x27];
     int nB8;                                // 0xB8
@@ -244,22 +203,12 @@ struct Object_1403B8650
     char _unk0x158D[0xF];
     unsigned char tThumb;                   // 0x159C
 };
-struct Object_1403B9EB0
-{
-    char _unk0x00[0x28];
-    unsigned char n28;                      // 0x28
-    char _unk0x29[0x7];
-};
 struct Object_1403BA2B0_2
 {
     char _unk0x00[0x78];
     unsigned char n78;                      // 0x78
     char _unk0x79[0x27];
     unsigned char nA0;                      // 0xA0
-};
-struct Object_1403B8650_3
-{
-    void* _unk0x00[5];
 };
 struct Object_1403BBE50
 {
@@ -279,94 +228,6 @@ struct Object_1403B7FE0_1
     void* _unk0x00[3];
     Object_1403B9B00_1* begin();   // 0x00000001403B7FC0
     Object_1403B9B00_1* end();   // 0x00000001403B7FE0
-};
-struct Object_1403B8650_1
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_10
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_12
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_13
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_14
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_16
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_17
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_18
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_2
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_20
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_21
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_22
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_24
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_25
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_26
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_27
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_28
-{
-    long long _unk0x00[5];
-};
-struct Object_1403B8650_4
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_5
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_6
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_8
-{
-    void* _unk0x00[5];
-};
-struct Object_1403B8650_9
-{
-    void* _unk0x00[5];
 };
 struct Object_1403B8B90
 {
@@ -393,12 +254,6 @@ struct Object_1403B8CA0_8
 {
     long long _unk0x00[64];
 };
-struct Object_1403B8CA0_9
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                  // 0x28
-};
 struct Object_1403B98B0
 {
     int _unk0x00;
@@ -415,14 +270,6 @@ struct Object_1403BA150
     char _unk0x00[0x10];
     int n10;                            // 0x10
 };
-struct Object_1403BA2B0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_1403BA5F0_3
-{
-    void* _unk0x00[4];
-};
 struct Object_1403BA8E0_1
 {
     void* _unk0x00[2];
@@ -430,10 +277,6 @@ struct Object_1403BA8E0_1
 struct Object_1403BA8E0_12
 {
     void* _unk0x00[2];
-};
-struct Object_1403BA8E0_2
-{
-    void* _unk0x00[3];
 };
 struct Object_1403BA8E0_5
 {
@@ -517,10 +360,6 @@ struct Object_1403BDC80
 {
     void* _unk0x00[2];
 };
-struct Object_1403BDD30
-{
-    char _unk0x00[0xA0];
-};
 struct Object_1403BE220
 {
     unsigned char n00;                  // 0x00
@@ -603,18 +442,6 @@ struct Object_1403BF820_1
     char _unk0x00[0x28];
     unsigned char n28;                  // 0x28
 };
-struct Object_1403BF8E0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                      // 0x28
-};
-struct Object_1403BF8E0_inB9B00
-{
-    char _unk0x00[0x28];
-    unsigned char n28;                      // 0x28
-    char _unk0x29[0x7];
-};
 struct Object_1403BF990
 {
     char _unk0x00[0x4];
@@ -658,12 +485,6 @@ struct Object_1403BFF80
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
-};
-struct Object_1403BFFE0_1
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x17];
-    unsigned char n18;                  // 0x18
 };
 struct Object_1403C0030
 {
@@ -785,24 +606,10 @@ struct Object_1403C2850_1
 {
     Object_1403C2850* p00;              // 0x00
 };
-struct Object_1403C2950_1
-{
-    Object_1403B9EB0* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_1403C2A30
 {
     char _unk0x00[0x10];
     long long n10;                          // 0x10
-};
-struct Object_1403C2AB0
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_1403C2AB0_1
-{
-    long long _unk0x00[6];
 };
 struct Object_1403C3130
 {
@@ -826,12 +633,6 @@ struct Object_1403C3560
     Object_1403C3560* p08;                  // 0x08
     Object_1403C3560* p10;                  // 0x10
     unsigned char n18;                      // 0x18
-};
-struct Object_1403C3640_1
-{
-    Object_1403B8A10* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
 };
 struct Object_1403C38B0
 {
@@ -924,7 +725,8 @@ struct sub_00000001403C03E0_Pair
     void* _unk0x00[1];
 };
 
-extern char g_0000000149D30580[];   // 0x0000000149D30580
+extern blz::vector<DebugConsoleCommand> g_0000000149D30580;   // 0x0000000149D30580
+// iblis: differs the commands registered before the console starts, by their own type
 extern void* g_0000000149D30570;   // 0x0000000149D30570
 extern D2DynamicPathStrc* g_0000000149D32DA8;   // 0x0000000149D32DA8
 // iblis: differs the same type under the one name it has in these files
@@ -981,10 +783,7 @@ static void sub_00000001403BBD10(void* pArg1);
 static void sub_00000001403BBDC0(void* pArg1);
 void* sub_00000001403BF420(Object_1403BF420* pArg1);
 void* sub_00000001403BF820(Object_1403BF820_1* pArg1, Object_1403BF820* pArg2);
-static void* sub_00000001403BF8E0(Object_1403BF8E0* pArg1);
 void sub_00000001403BFD40(Object_1403BFD40* pArg1);
-static void* sub_00000001403C2950(Object_1403C2950_1* pArg1);
-static void sub_00000001403C2AB0(Object_1403C2AB0* pArg1);
 
 extern "C" unsigned long long strlen(const char*);
 extern "C" float roundf(float);
@@ -995,91 +794,30 @@ void sub_00000001403B8650()
 {
     Object_1403B8650* pLocal1 = (Object_1403B8650*)sub_00000001403C13A0();
     pLocal1->n00 = 1;
-    if (!sub_00000001403C2D20(g_0000000149D30580))
+    if (!g_0000000149D30580.empty())
     {
-        sub_00000001403B89C0(g_0000000149D30580);
+        sub_00000001403B89C0(&g_0000000149D30580);
     }
-    Object_1403B8650_1 tLocal2;
-    unsigned char nLocal3;
-    sub_00000001403353E0(&tLocal2, (void const*)"clear", (unsigned long long)sub_0000000140335370(&nLocal3));
-    Object_1403B8650_2 tLocal4;
-    unsigned char nLocal5;
-    sub_00000001403353E0(&tLocal4, (void const*)"Clear the console", (unsigned long long)sub_0000000140335370(&nLocal5));
-    Object_1403B8650_3 tLocal6;
-    sub_00000001403B2C60(&tLocal6, (void*)sub_00000001403B98F0);
-    Object_1403B8650_4 tLocal7;
-    sub_00000001403B5E00(&tLocal7);
-    unsigned char nLocal9;
-    Object_1403B8650_5 tLocal8;
-    sub_00000001403353E0(&tLocal8, (void const*)"test", (unsigned long long)sub_0000000140335370(&nLocal9));
-    Object_1403B8650_6 tLocal10;
-    unsigned char nLocal11;
-    sub_00000001403353E0(&tLocal10, (void const*)"Add test output to the console", (unsigned long long)sub_0000000140335370(&nLocal11));
-    Object_1403B8650_3 tLocal12;
-    sub_00000001403B2C60(&tLocal12, (void*)sub_00000001403BBB70);
-    Object_1403B8650_8 tLocal13;
-    sub_00000001403B5E00(&tLocal13);
-    Object_1403B8650_9 tLocal14;
-    unsigned char nLocal15;
-    sub_00000001403353E0(&tLocal14, (void const*)"color_test", (unsigned long long)sub_0000000140335370(&nLocal15));
-    Object_1403B8650_10 tLocal16;
-    unsigned char nLocal17;
-    sub_00000001403353E0(&tLocal16, (void const*)"Show all colors", (unsigned long long)sub_0000000140335370(&nLocal17));
-    Object_1403B8650_3 tLocal18;
-    sub_00000001403B2C60(&tLocal18, (void*)sub_00000001403B9EB0);
-    Object_1403B8650_12 tLocal19;
-    sub_00000001403B5E00(&tLocal19);
-    unsigned char nLocal21;
-    Object_1403B8650_13 tLocal20;
-    sub_00000001403353E0(&tLocal20, (void const*)"cheat", (unsigned long long)sub_0000000140335370(&nLocal21));
-    unsigned char nLocal23;
-    Object_1403B8650_14 tLocal22;
-    sub_00000001403353E0(&tLocal22, (void const*)"Send cheat command", (unsigned long long)sub_0000000140335370(&nLocal23));
-    Object_1403B8650_3 tLocal24;
-    sub_00000001403B2C60(&tLocal24, (void*)sub_00000001403BBD10);
-    Object_1403B8650_16 tLocal25;
-    sub_00000001403B5E00(&tLocal25);
-    unsigned char nLocal27;
-    Object_1403B8650_17 tLocal26;
-    sub_00000001403353E0(&tLocal26, (void const*)"macro", (unsigned long long)sub_0000000140335370(&nLocal27));
-    Object_1403B8650_18 tLocal28;
-    unsigned char nLocal29;
-    sub_00000001403353E0(&tLocal28, (void const*)"Execute macro", (unsigned long long)sub_0000000140335370(&nLocal29));
-    Object_1403B8650_3 tLocal30;
-    sub_00000001403B2C60(&tLocal30, (void*)sub_00000001403BBDC0);
-    Object_1403B8650_20 tLocal31;
-    sub_00000001403B5E00(&tLocal31);
-    unsigned char nLocal33;
-    Object_1403B8650_21 tLocal32;
-    sub_00000001403353E0(&tLocal32, (void const*)"help", (unsigned long long)sub_0000000140335370(&nLocal33));
-    unsigned char nLocal35;
-    Object_1403B8650_22 tLocal34;
-    sub_00000001403353E0(&tLocal34, (void const*)"Show all commands", (unsigned long long)sub_0000000140335370(&nLocal35));
-    Object_1403B8650_3 tLocal36;
-    sub_00000001403B2C60(&tLocal36, (void*)sub_00000001403BBE50);
-    Object_1403B8650_24 tLocal37;
-    sub_00000001403B5E00(&tLocal37);
-    unsigned char nLocal39;
-    Object_1403B8650_25 tLocal38;
-    sub_00000001403353E0(&tLocal38, (void const*)"debugpanel", (unsigned long long)sub_0000000140335370(&nLocal39));
-    Object_1403B8650_26 tLocal40;
-    unsigned char nLocal41;
-    sub_00000001403353E0(&tLocal40, (void const*)"Activate the QA debug panel", (unsigned long long)sub_0000000140335370(&nLocal41));
-    Object_1403B8650_27 tLocal42;
-    sub_00000001403B2C00(&tLocal42, Object_1403B5500((void*)sub_000000014065CB70));
-    Object_1403B8650_28 tLocal43;
-    sub_00000001403B5E00(&tLocal43);
-    sub_00000001403B8A10((Object_1403B8A10*)(&tLocal2), 7);
+    DebugConsoleCommand tCommands[] =
+    {
+        { "clear", "Clear the console", sub_00000001403B98F0, {} },
+        { "test", "Add test output to the console", sub_00000001403BBB70, {} },
+        { "color_test", "Show all colors", sub_00000001403B9EB0, {} },
+        { "cheat", "Send cheat command", sub_00000001403BBD10, {} },
+        { "macro", "Execute macro", sub_00000001403BBDC0, {} },
+        { "help", "Show all commands", sub_00000001403BBE50, {} },
+        { "debugpanel", "Activate the QA debug panel", Object_1403B5500((void*)sub_000000014065CB70), {} },
+    };
+    sub_00000001403B8A10((Object_1403B8A10*)tCommands, 7);
     sub_00000001403E7990(0x10010, (void*)sub_00000001403BB950);
-    VectorDestructorIterator((long long)(&tLocal2), 160, 7, (void(*)(void*))sub_00000001403B6300);
 }
 
 // 0x00000001403B89C0
 void sub_00000001403B89C0(void* pArg1)
 {
-    void* pLocal1 = sub_00000001403C45B0(pArg1);
-    void* pLocal2 = sub_00000001403C2C10(pArg1);
-    sub_00000001403B8A10((Object_1403B8A10*)pLocal2, (long long)pLocal1);
+    unsigned long long nLocal1 = ((blz::vector<DebugConsoleCommand>*)pArg1)->size();
+    DebugConsoleCommand* pLocal2 = ((blz::vector<DebugConsoleCommand>*)pArg1)->data();
+    sub_00000001403B8A10((Object_1403B8A10*)pLocal2, nLocal1);
 }
 
 // 0x00000001403B8A10
@@ -1090,7 +828,7 @@ void sub_00000001403B8A10(Object_1403B8A10* pArg1, long long nArg2)
     {
         for (long long nLocal2 = 0; (unsigned long long)nLocal2 < nArg2; ++nLocal2)
         {
-            sub_00000001403C3640((Object_1403C3640_1*)g_0000000149D30580, &pArg1[nLocal2]);
+            g_0000000149D30580.push_back(((DebugConsoleCommand*)pArg1)[nLocal2]);
         }
         return;
     }
@@ -1201,8 +939,8 @@ void ConsoleUpdateAndDraw()
     }
     int nLocal36 = sub_00000001403B97D0();
     nLocal25 -= nLocal21;
-    int nLocal37 = (int)(long long)((char*)sub_00000001403C45D0(&pLocal2->n08) - 1) - pLocal2->n1580;
-    int nLocal38 = (int)(long long)((char*)sub_00000001403C45D0(&pLocal2->n08) - 1);
+    int nLocal37 = (int)(long long)(pLocal2->tOutput.size() - 1) - pLocal2->n1580;
+    int nLocal38 = (int)(long long)(pLocal2->tOutput.size() - 1);
     int nLocal39 = sub_00000001403B9820();
     int nLocal40 = nLocal37 - ((Object_1403B8CA0_6*)sub_00000001403BE3A0(&nLocal39, &nLocal38))->n00;
     int nLocal41 = 0;
@@ -1210,19 +948,18 @@ void ConsoleUpdateAndDraw()
     int nLocal42 = nLocal37;
     for (; nLocal42 >= nLocal40; --nLocal42)
     {
-        void* pLocal43 = &pLocal2->n08;
-        Object_1403B8CA0_9* pLocal44 = (Object_1403B8CA0_9*)sub_00000001403C0260(pLocal43, (void*)(long long)nLocal42);
+        DebugConsoleLine* pLocal44 = &pLocal2->tOutput[nLocal42];
         Object_1403B8CA0_8 tLocal45;
-        sub_00000001403BE0F0(&tLocal45, sub_000000014033DC20(&pLocal44->n00));
-        sub_00000001416D2880(&tLocal45, nLocal24, nLocal25 + nLocal21, pLocal44->n28, 0, 5);
+        sub_00000001403BE0F0(&tLocal45, sub_000000014033DC20(&pLocal44->sText));
+        sub_00000001416D2880(&tLocal45, nLocal24, nLocal25 + nLocal21, pLocal44->nColor, 0, 5);
         nLocal25 -= nLocal21;
         if (nLocal25 + nLocal21 < 0)
         {
             break;
         }
     }
-    int nLocal46 = (int)(long long)sub_00000001403C45D0(&pLocal2->n08);
-    pLocal2->n1584 = sub_00000001403B9820() && sub_00000001403C45D0(&pLocal2->n08) && sub_00000001403B9820() < nLocal46 ? 1 : 0;
+    int nLocal46 = (int)(long long)pLocal2->tOutput.size();
+    pLocal2->n1584 = sub_00000001403B9820() && pLocal2->tOutput.size() && sub_00000001403B9820() < nLocal46 ? 1 : 0;
     if (pLocal2->n1584)
     {
         int nLocal47 = nLocal36;
@@ -1269,10 +1006,10 @@ static void sub_00000001403B9770()
 {
     Object_1403B8650* pLocal1 = (Object_1403B8650*)sub_00000001403C13A0();
     pLocal1->n40 = 0;
-    sub_00000001403C2B10(&pLocal1->n48);
+    pLocal1->tCommands.clear();
     pLocal1->n60 = 0;
     (*(void **)&pLocal1->n68) = 0;
-    sub_00000001403C2B10(&pLocal1->n70);
+    pLocal1->tCompletions.tWords.clear();
 }
 
 // 0x00000001403B97D0
@@ -1316,7 +1053,7 @@ static void* sub_00000001403B98B0()
 static void sub_00000001403B98F0(void* pArg1)
 {
     Object_1403B8650* pLocal1 = ((Object_1403B8650*)sub_00000001403C13A0());
-    sub_00000001403C2AB0((Object_1403C2AB0*)(&pLocal1->n08));
+    pLocal1->tOutput.clear();
     pLocal1->n1580 = 0;
 }
 
@@ -1332,7 +1069,7 @@ static void sub_00000001403B9930()
 static void sub_00000001403B9970(int nArg1)
 {
     Object_1403B8650* pLocal1 = ((Object_1403B8650*)sub_00000001403C13A0());
-    int nLocal2 = (int)sub_00000001403C45D0(&pLocal1->n08);
+    int nLocal2 = (int)pLocal1->tOutput.size();
     pLocal1->n1580 = nArg1;
     if (sub_00000001403B9820() > nLocal2)
     {
@@ -1346,7 +1083,7 @@ static void sub_00000001403B9970(int nArg1)
     }
     if (pLocal1->n1580 > nLocal2 - sub_00000001403B9820())
     {
-        int nLocal3 = sub_0000000140382210((unsigned long long)(sub_00000001403C45D0(&pLocal1->n08)));
+        int nLocal3 = sub_0000000140382210((unsigned long long)(pLocal1->tOutput.size()));
         pLocal1->n1580 = nLocal3 - sub_00000001403B9820();
     }
 }
@@ -1374,10 +1111,9 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
 {
     D2StringViewStrc tLocal1;
     D2StringViewStrc* pLocal2 = &tLocal1;
-    Object_1403B7FE0_1 tLocal3;
-    sub_00000001419F4D40(&tLocal3, sub_0000000140384160((Object_140384160*)pLocal2, pArg1), 10, 0);
-    if (sub_00000001403B8000(&tLocal3) > (void*)1 && sub_00000001403975D0(sub_00000001403C2980(&tLocal3)))
-        sub_00000001403C34C0(&tLocal3);
+    blz::vector<blz::string> tLocal3 = sub_00000001419F4D40(sub_0000000140384160((Object_140384160*)pLocal2, pArg1), 10, 0);
+    if (tLocal3.size() > 1 && sub_00000001403975D0(&tLocal3.back()))
+        tLocal3.pop_back();
     void* pLocal4 = (void*)"# ";
     int nLocal5 = 0;
     if (nArg2 == 0)
@@ -1391,7 +1127,7 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
         nLocal5 = 12;
     }
     unsigned char nLocal6 = 1;
-    for (Object_1403B9B00_1& tLocal10 : tLocal3)
+    for (blz::string& tLocal10 : tLocal3)
     {
         if (nLocal6)
         {
@@ -1422,19 +1158,15 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
             sub_000000014033E7C0(&tLocal10, nullptr, pLocal4);
     }
     Object_1403B8650* pLocal20 = ((Object_1403B8650*)sub_00000001403C13A0());
-    for (Object_1403B9B00_1& tLocal24 : tLocal3)
+    for (blz::string& tLocal24 : tLocal3)
     {
-        Object_1403BF8E0_inB9B00 tLocal25;
-        sub_00000001403BF8E0((Object_1403BF8E0*)(&tLocal25));
-        Erase(&tLocal25, &tLocal24);
-        tLocal25.n28 = (unsigned char)nLocal5;
-        void* pLocal26 = &pLocal20->n08;
-        sub_00000001403C3780(pLocal26, &tLocal25);
-        sub_00000001403BFDE0(&tLocal25);
+        DebugConsoleLine tLocal25;
+        Erase(&tLocal25.sText, &tLocal24);
+        tLocal25.nColor = (unsigned char)nLocal5;
+        pLocal20->tOutput.push_back(tLocal25);
     }
     if (pLocal20->n1580 != 0)
-        sub_00000001403B9A40(sub_0000000140382210((unsigned long long)(sub_00000001403B8000(&tLocal3))));
-    sub_0000000140335530((DynArray*)(&tLocal3));
+        sub_00000001403B9A40(sub_0000000140382210(tLocal3.size()));
 }
 
 // 0x00000001403B9EB0
@@ -1442,43 +1174,43 @@ void sub_00000001403B9EB0(void* pArg1)
 {
     Object_1403B8650* pLocal1 = ((Object_1403B8650*)sub_00000001403C13A0());
     sub_00000001403B8B90((void*)"FONTCOLOR_WHITE");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 0;
+    pLocal1->tOutput.back().nColor = 0;
     sub_00000001403B8B90((void*)"FONTCOLOR_RED");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 1;
+    pLocal1->tOutput.back().nColor = 1;
     sub_00000001403B8B90((void*)"FONTCOLOR_GREEN");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 2;
+    pLocal1->tOutput.back().nColor = 2;
     sub_00000001403B8B90((void*)"FONTCOLOR_BLUE");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 3;
+    pLocal1->tOutput.back().nColor = 3;
     sub_00000001403B8B90((void*)"FONTCOLOR_GOLD");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 4;
+    pLocal1->tOutput.back().nColor = 4;
     sub_00000001403B8B90((void*)"FONTCOLOR_GREY");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 5;
+    pLocal1->tOutput.back().nColor = 5;
     sub_00000001403B8B90((void*)"FONTCOLOR_BLACK");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 6;
+    pLocal1->tOutput.back().nColor = 6;
     sub_00000001403B8B90((void*)"FONTCOLOR_ORANGE");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 8;
+    pLocal1->tOutput.back().nColor = 8;
     sub_00000001403B8B90((void*)"FONTCOLOR_YELLOW");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 9;
+    pLocal1->tOutput.back().nColor = 9;
     sub_00000001403B8B90((void*)"FONTCOLOR_DARKGREEN");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 10;
+    pLocal1->tOutput.back().nColor = 10;
     sub_00000001403B8B90((void*)"FONTCOLOR_PURPLE");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 11;
+    pLocal1->tOutput.back().nColor = 11;
     sub_00000001403B8B90((void*)"FONTCOLOR_NEWCHAR");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 12;
+    pLocal1->tOutput.back().nColor = 12;
     sub_00000001403B8B90((void*)"FONTCOLOR_EMOTE");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 5;
+    pLocal1->tOutput.back().nColor = 5;
     sub_00000001403B8B90((void*)"FONTCOLOR_WHISPER");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 2;
+    pLocal1->tOutput.back().nColor = 2;
     sub_00000001403B8B90((void*)"FONTCOLOR_SYSOP");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 3;
+    pLocal1->tOutput.back().nColor = 3;
     sub_00000001403B8B90((void*)"FONTCOLOR_BNET");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 3;
+    pLocal1->tOutput.back().nColor = 3;
     sub_00000001403B8B90((void*)"FONTCOLOR_BLIZ");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 3;
+    pLocal1->tOutput.back().nColor = 3;
     sub_00000001403B8B90((void*)"FONTCOLOR_REFEREE");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 5;
+    pLocal1->tOutput.back().nColor = 5;
     sub_00000001403B8B90((void*)"FONTCOLOR_GUILDOP");
-    ((Object_1403B9EB0*)sub_00000001403C2950((Object_1403C2950_1*)(&pLocal1->n08)))->n28 = 7;
+    pLocal1->tOutput.back().nColor = 7;
 }
 
 // 0x00000001403BA150
@@ -1505,14 +1237,9 @@ static void sub_00000001403BA1E0(void* pArg1)
 {
     Object_1403B8650* pLocal1 = ((Object_1403B8650*)sub_00000001403C13A0());
     pLocal1->n20 = -1;
-    if (!sub_00000001403C2DA0(&pLocal1->tLines) && sub_00000001403BD260(sub_00000001403C2980(&pLocal1->tLines), pArg1))
+    if (!pLocal1->tLines.empty() && sub_00000001403BD260(&pLocal1->tLines.back(), pArg1))
         return;
-    void* pLocal2 = &pLocal1->tLines;
-    Buffer tLocal3;
-    unsigned char nLocal4;
-    sub_00000001403353E0(&tLocal3, (void const*)pArg1, (unsigned long long)sub_0000000140335370(&nLocal4));
-    sub_00000001403363A0(pLocal2, &tLocal3);
-    ((void(*)(Buffer&))FreeBuffer)(tLocal3);
+    pLocal1->tLines.push_back((const char*)pArg1);
 }
 
 // 0x00000001403BA2B0
@@ -1526,46 +1253,37 @@ static bool sub_00000001403BA2B0()
     sub_00000001403BA1E0(pLocal2);
     D2StringViewStrc tLocal3;
     D2StringViewStrc* pLocal4 = &tLocal3;
-    Object_1403BA2B0_1 tLocal5;
-    sub_00000001419F4D40(&tLocal5, sub_0000000140384160((Object_140384160*)pLocal4, pLocal2), 32, 1);
+    blz::vector<blz::string> tLocal5 = sub_00000001419F4D40(sub_0000000140384160((Object_140384160*)pLocal4, pLocal2), 32, 1);
     sub_00000001403C11C0((Object_1403C11C0*)(&pLocal1->tInput));
-    if (sub_00000001403C2DA0(&tLocal5))
+    if (tLocal5.empty())
     {
-        bool bLocal6 = false;
-        sub_0000000140335530(&tLocal5);
-        return bLocal6;
+        return false;
     }
     sub_00000001403B9970(0);
     Object_1403C1FD0* pLocal7 = (Object_1403C1FD0*)(&pLocal1->n90);
     void* pLocal8;
-    sub_00000001403C3030(pLocal7, &pLocal8, sub_00000001403C02D0(&tLocal5, nullptr));
+    sub_00000001403C3030(pLocal7, &pLocal8, &tLocal5[0]);
     void* pLocal9 = &pLocal1->n90;
     void* pLocal10;
     if (sub_00000001403C00D0((void**)(&pLocal8), (void**)(sub_00000001403C2DE0(pLocal9, &pLocal10))))
     {
-        sub_00000001403B8B90((void*)"Invalid command: %s", sub_000000014033DC20(sub_00000001403C02D0(&tLocal5, nullptr)));
-        bool bLocal11 = false;
-        sub_0000000140335530(&tLocal5);
-        return bLocal11;
+        sub_00000001403B8B90((void*)"Invalid command: %s", sub_000000014033DC20(&tLocal5[0]));
+        return false;
     }
     if (sub_00000001403BD210(&((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal8))->n78, nullptr))
     {
-        bool bLocal12 = false;
-        sub_0000000140335530(&tLocal5);
-        return bLocal12;
+        return false;
     }
     void* pLocal13 = &((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal8))->n78;
     sub_00000001403C0BF0(pLocal13, &tLocal5);
-    bool bLocal14 = true;
-    sub_0000000140335530(&tLocal5);
-    return bLocal14;
+    return true;
 }
 
 // 0x00000001403BA4A0
 void sub_00000001403BA4A0(int nStep)
 {
     Object_1403B8650* pState = ((Object_1403B8650*)sub_00000001403C13A0());
-    int nCount = (int)(long long)sub_00000001403B8000(&pState->tLines);
+    int nCount = (int)(long long)pState->tLines.size();
     if (!nStep || !nCount)
     {
         return;
@@ -1587,42 +1305,39 @@ void sub_00000001403BA4A0(int nStep)
     }
 }
 
-// 0x00000001403BA5F0
-void* sub_00000001403BA5F0(void* pArg1, void* pArg2, unsigned char nArg3)
+struct Class_1403C0B20
 {
-    D2StringStrc tLocal1;
-    InlineString16(&tLocal1);
-    if (sub_00000001403C2DA0(pArg2))
+    DebugConsoleCompletions sub_00000001403C0B20(const blz::vector<blz::string>& tWords);   // 0x00000001403C0B20
+    // iblis: differs it hands back an object
+};
+// 0x00000001403BA5F0
+blz::string sub_00000001403BA5F0(const blz::vector<blz::string>& tWords, unsigned char nArg3)
+{
+    blz::string tLocal1;
+    if (tWords.empty())
     {
-        InlineString16(pArg1);
-        ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
-        return pArg1;
+        return blz::string();
     }
     Object_1403B8650* pLocal2 = (Object_1403B8650*)sub_00000001403C13A0();
     void* pLocal3 = &pLocal2->n90;
     void* pLocal4;
-    sub_00000001403C3030((Object_1403C1FD0*)pLocal3, &pLocal4, sub_00000001403B6430(pArg2, 0));
+    sub_00000001403C3030((Object_1403C1FD0*)pLocal3, &pLocal4, (void*)&tWords[0]);
     void* pLocal5 = &pLocal2->n90;
     void* pLocal6;
     if (sub_00000001403C00D0(&pLocal4, (void**)sub_00000001403C2DE0(pLocal5, &pLocal6)))
     {
-        sub_0000000140335390(pArg1, &tLocal1);
-        ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
-        return pArg1;
+        return tLocal1;
     }
-    if (sub_00000001403C2DA0(&pLocal2->n70))
+    if (pLocal2->tCompletions.tWords.empty())
     {
         if (sub_00000001403C0440(&((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal4))->nA0))
         {
             sub_00000001403B9770();
             void* pLocal7 = &((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal4))->nA0;
-            Object_1403BA5F0_3 tLocal8;
-            sub_00000001403BFFE0((Object_1403363A0*)(&pLocal2->n70), (Object_1403BFFE0_1*)sub_00000001403C0B20((Object_1403C0B20*)pLocal7, &tLocal8, pArg2));
-            sub_00000001403B62D0(&tLocal8);
-            if (!sub_00000001403C2DA0(&pLocal2->n70))
+            pLocal2->tCompletions = ((Class_1403C0B20*)pLocal7)->sub_00000001403C0B20(tWords);
+            if (!pLocal2->tCompletions.tWords.empty())
             {
-                void* pLocal9 = &pLocal2->n70;
-                Erase(&tLocal1, &((Vector_1403C02D0*)pLocal9)->operator[]((long long)pLocal2->n60));
+                Erase(&tLocal1, &pLocal2->tCompletions.tWords[pLocal2->n60]);
             }
         }
     }
@@ -1633,23 +1348,20 @@ void* sub_00000001403BA5F0(void* pArg1, void* pArg2, unsigned char nArg3)
             --pLocal2->n60;
             if (pLocal2->n60 < 0)
             {
-                pLocal2->n60 = sub_0000000140382210((unsigned long long)(sub_00000001403B8000(&pLocal2->n70))) - 1;
+                pLocal2->n60 = sub_0000000140382210((unsigned long long)(pLocal2->tCompletions.tWords.size())) - 1;
             }
         }
         else
         {
             ++pLocal2->n60;
-            if (pLocal2->n60 >= (int)(long long)sub_00000001403B8000(&pLocal2->n70))
+            if (pLocal2->n60 >= (int)(long long)pLocal2->tCompletions.tWords.size())
             {
                 pLocal2->n60 = 0;
             }
         }
-        void* pLocal10 = &pLocal2->n70;
-        Erase(&tLocal1, &((Vector_1403C02D0*)pLocal10)->operator[]((long long)pLocal2->n60));
+        Erase(&tLocal1, &pLocal2->tCompletions.tWords[pLocal2->n60]);
     }
-    sub_0000000140335390(pArg1, &tLocal1);
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
-    return pArg1;
+    return tLocal1;
 }
 
 struct List_1403B7FC0
@@ -1679,19 +1391,17 @@ void sub_00000001403BA8E0(unsigned char nArg1)
     void* pLocal3 = sub_000000014033EFC0(pLocal2);
     Object_1403BA8E0_1 tLocal5;
     void* pLocal4 = &tLocal5;
-    Object_1403BA8E0_2 tLocal6;
-    sub_00000001419F4D40(&tLocal6, ((sub_00000001403C03E0_Pair*)pLocal2)->Make(pLocal4), 32, 0);
-    if (sub_00000001403B8000(&tLocal6) > (void*)1)
+    blz::vector<blz::string> tLocal6 = sub_00000001419F4D40(((sub_00000001403C03E0_Pair*)pLocal2)->Make(pLocal4), 32, 0);
+    if (tLocal6.size() > 1)
     {
-        D2StringStrc tLocal7;
-        sub_00000001403BA5F0(&tLocal7, &tLocal6, nArg1);
+        blz::string tLocal7 = sub_00000001403BA5F0(tLocal6, nArg1);
         if (!sub_00000001403975D0(&tLocal7))
         {
             D2StringStrc tLocal8;
             InlineString16(&tLocal8);
             if (!pLocal1->n68)
             {
-                if (pLocal1->n88)
+                if (pLocal1->tCompletions.bLastWord)
                 {
                     pLocal1->n68 = (unsigned long long)sub_0000000140397DD0((D2StringStrc*)pLocal2, 32, 0);
                 }
@@ -1719,11 +1429,10 @@ void sub_00000001403BA8E0(unsigned char nArg1)
             sub_000000014068DC30((D2StringStrc*)pLocal10, ((sub_00000001403C03E0_Pair*)(&tLocal8))->Make(pLocal11));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal8));
         }
-        ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal7));
     }
     else
     {
-        if (sub_00000001403C2DA0(&pLocal1->n48))
+        if (pLocal1->tCommands.empty())
         {
             for (Object_1403BBE50& tLocal16 : *(List_1403C29D0*)&pLocal1->n90)
             {
@@ -1731,36 +1440,34 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                 void* pLocal18 = sub_000000014033DC20(pLocal2);
                 if (!sub_00000001403B7990(pLocal18, pLocal17, (unsigned long long)pLocal3))
                 {
-                    void* pLocal19 = &pLocal1->n48;
-                    sub_00000001403C38B0((Object_1403363A0*)pLocal19, &tLocal16.n00);
+                    pLocal1->tCommands.push_back(*(blz::string*)&tLocal16.n00);
                 }
             }
             pLocal1->n40 = 0;
-            if (!sub_00000001403C2DA0(&pLocal1->n48))
+            if (!pLocal1->tCommands.empty())
             {
-                void* pLocal20 = sub_00000001403B7FE0((Object_1403B7FE0_1*)(&pLocal1->n48));
-                void* pLocal21 = sub_00000001403B7FC0(&pLocal1->n48);
+                blz::string* pLocal20 = pLocal1->tCommands.end();
+                blz::string* pLocal21 = pLocal1->tCommands.begin();
                 sub_00000001403B5610(pLocal21, pLocal20);
                 if (nArg1)
                 {
-                    pLocal1->n40 = sub_0000000140382210((unsigned long long)(sub_00000001403B8000(&pLocal1->n48))) - 1;
+                    pLocal1->n40 = sub_0000000140382210((unsigned long long)(pLocal1->tCommands.size())) - 1;
                 }
                 void* pLocal22 = &pLocal1->tInput;
                 Object_1403BA8E0_7 tLocal24;
                 void* pLocal23 = &tLocal24;
-                void* pLocal25 = &pLocal1->n48;
-                void* pLocal26 = &((Vector_1403C02D0*)pLocal25)->operator[]((long long)pLocal1->n40);
+                blz::string* pLocal26 = &pLocal1->tCommands[pLocal1->n40];
                 sub_000000014068DC30((D2StringStrc*)pLocal22, ((sub_00000001403C03E0_Pair*)pLocal26)->Make(pLocal23));
             }
-            if (sub_00000001403B8000(&pLocal1->n48) <= (void*)1)
+            if (pLocal1->tCommands.size() <= 1)
             {
             }
             else
             {
-                if (sub_00000001403B8000(&pLocal1->n48) <= (void*)5)
+                if (pLocal1->tCommands.size() <= 5)
                 {
                     sub_00000001403B8B90((void*)"Possible completions:");
-                    for (Object_1403BA8E0_8& tLocal30 : *(List_1403B7FC0*)&pLocal1->n48)
+                    for (blz::string& tLocal30 : pLocal1->tCommands)
                     {
                         Object_1403BA8E0_9* pLocal31 = (Object_1403BA8E0_9*)sub_00000001419E47F0(sub_000000014033DC20(&tLocal30));
                         if (pLocal31)
@@ -1782,13 +1489,13 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                     sub_00000001403353E0(&tLocal34, (void const*)"Possible completions: ", (unsigned long long)sub_0000000140335370(&nLocal35));
                     int nLocal36 = 0;
                     int nLocal37 = 5;
-                    for (Object_1403BA8E0_8& tLocal41 : *(List_1403B7FC0*)&pLocal1->n48)
+                    for (blz::string& tLocal41 : pLocal1->tCommands)
                     {
                         sub_000000014033DA40(&tLocal34, (void*)" %s", sub_000000014033DC20(&tLocal41));
                         ++nLocal36;
                         if (nLocal36 == 5)
                         {
-                            sub_000000014033DA40(&tLocal34, (void*)" + %d more", (char*)sub_00000001403B8000(&pLocal1->n48) - (long long)nLocal36);
+                            sub_000000014033DA40(&tLocal34, (void*)" + %d more", pLocal1->tCommands.size() - (long long)nLocal36);
                             break;
                         }
                     }
@@ -1804,13 +1511,13 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                 --pLocal1->n40;
                 if (pLocal1->n40 < 0)
                 {
-                    pLocal1->n40 = sub_0000000140382210((unsigned long long)(sub_00000001403B8000(&pLocal1->n48))) - 1;
+                    pLocal1->n40 = sub_0000000140382210((unsigned long long)(pLocal1->tCommands.size())) - 1;
                 }
             }
             else
             {
                 ++pLocal1->n40;
-                if (pLocal1->n40 >= (int)(long long)sub_00000001403B8000(&pLocal1->n48))
+                if (pLocal1->n40 >= (int)(long long)pLocal1->tCommands.size())
                 {
                     pLocal1->n40 = 0;
                 }
@@ -1818,12 +1525,10 @@ void sub_00000001403BA8E0(unsigned char nArg1)
             void* pLocal42 = &pLocal1->tInput;
             Object_1403BA8E0_12 tLocal44;
             void* pLocal43 = &tLocal44;
-            void* pLocal45 = &pLocal1->n48;
-            void* pLocal46 = &((Vector_1403C02D0*)pLocal45)->operator[]((long long)pLocal1->n40);
+            blz::string* pLocal46 = &pLocal1->tCommands[pLocal1->n40];
             sub_000000014068DC30((D2StringStrc*)pLocal42, ((sub_00000001403C03E0_Pair*)pLocal46)->Make(pLocal43));
         }
     }
-    ((SharedPtr_141472710*)(&tLocal6))->SharedPtr_141472710::~SharedPtr_141472710();
 }
 
 // 0x00000001403BB0E0
@@ -1875,7 +1580,7 @@ unsigned char sub_00000001403BB0E0(Object_1403BB0E0* pArg1)
     {
         if (nLocal3)
         {
-            sub_00000001403B9A40((int)(long long)sub_00000001403C45D0(&((Object_1403B8650*)sub_00000001403C13A0())->n08));
+            sub_00000001403B9A40((int)(long long)((Object_1403B8650*)sub_00000001403C13A0())->tOutput.size());
             nLocal4 = 1;
         }
         else
@@ -1889,7 +1594,7 @@ unsigned char sub_00000001403BB0E0(Object_1403BB0E0* pArg1)
     {
         if (nLocal3)
         {
-            sub_00000001403B9A40(-(int)(long long)sub_00000001403C45D0(&((Object_1403B8650*)sub_00000001403C13A0())->n08));
+            sub_00000001403B9A40(-(int)(long long)((Object_1403B8650*)sub_00000001403C13A0())->tOutput.size());
             nLocal4 = 1;
         }
         else
@@ -1975,7 +1680,7 @@ bool sub_00000001403BB3B0(Object_1403BB3B0* pArg1)
 bool sub_00000001403BB590(Message_1403BB590* pMessage)
 {
     Object_1403B8650* pState = ((Object_1403B8650*)sub_00000001403C13A0());
-    if (!(*(bool*)&pState->n1584) || sub_00000001403C2D60(&pState->n08))
+    if (!(*(bool*)&pState->n1584) || pState->tOutput.empty())
     {
         return false;
     }
@@ -1989,7 +1694,7 @@ bool sub_00000001403BB590(Message_1403BB590* pMessage)
         {
             fPart = (float)(nY - pState->n1588) / (float)nTrack;
         }
-        float fLines = (float)(unsigned long long)sub_00000001403C45D0(&pState->n08) - (float)sub_00000001403B9820();
+        float fLines = (float)(unsigned long long)pState->tOutput.size() - (float)sub_00000001403B9820();
         int nLine = (int)roundf(fLines - fPart * fLines);
         sub_00000001403B9970(nLine);
     }
@@ -2122,8 +1827,8 @@ static bool sub_00000001403BB950(Object_1403BB950* pArg1)
 void sub_00000001403BBB70(void* pArg1)
 {
     int nLocal1 = 0;
-    if (sub_00000001403B8000(pArg1) > (void*)1)
-        nLocal1 = sub_0000000143A6B4B0((char const*)sub_000000014033DC20(sub_00000001403B6430(pArg1, (void*)1)));
+    if (((const blz::vector<blz::string>*)pArg1)->size() > 1)
+        nLocal1 = sub_0000000143A6B4B0((char const*)sub_000000014033DC20((void*)&(*(const blz::vector<blz::string>*)pArg1)[1]));
     for (int nLocal2 = 0; nLocal2 < nLocal1; ++nLocal2)
     {
         sub_00000001403B8B90((void*)"Message! %d", nLocal2);
@@ -2230,27 +1935,11 @@ void sub_00000001403BDA70(Object_1403BDA70** pArg1, void* pArg2, unsigned char n
     *pArg1 = &(*pArg1)[(long long)pArg2];
 }
 
-// 0x00000001403BDAA0
-void sub_00000001403BDAA0(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(0xA0, pArg1);
-    sub_00000001403BF6E0(pLocal1, pArg2);
-}
-
 // 0x00000001403BDB40
 void sub_00000001403BDB40(void* pArg1, void* pArg2, unsigned char nArg3)
 {
     void* pLocal1 = operator new(40, pArg1);
     D2Value1414FAA90Strc(pLocal1, pArg2);
-}
-
-// 0x00000001403BDB90
-void sub_00000001403BDB90(Object_1403BDB90* pArg1, void* pArg2, unsigned char nArg3)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        sub_00000001403C10B0(pArg1, 0);
-    }
 }
 
 // 0x00000001403BDC80
@@ -2267,18 +1956,6 @@ void* sub_00000001403BDC80(void* pArg1, Object_1403C1FD0* pArg2, Object_1403C1FD
         }
         else
             pArg2 = pArg2->pRightmost;
-    }
-    return pArg3;
-}
-
-// 0x00000001403BDD30
-void* sub_00000001403BDD30(Object_1403BDB90* pArg1, Object_1403BDB90* pArg2, Object_1403BDD30* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        void* pLocal1 = operator new(160, sub_00000001403BDED0(pArg3));
-        void* pLocal2 = sub_00000001403BE400(pArg1);
-        sub_00000001403BF610(pLocal1, pLocal2);
     }
     return pArg3;
 }
@@ -2492,14 +2169,6 @@ void* sub_00000001403BF820(Object_1403BF820_1* pArg1, Object_1403BF820* pArg2)
     return pArg1;
 }
 
-// 0x00000001403BF8E0
-static void* sub_00000001403BF8E0(Object_1403BF8E0* pArg1)
-{
-    InlineString16(&pArg1->n00);
-    pArg1->n28 = 0;
-    return pArg1;
-}
-
 // 0x00000001403BF990
 void* sub_00000001403BF990(bool* pArg1, Object_1403BF990** pArg2)
 {
@@ -2553,14 +2222,6 @@ void* sub_00000001403BFF80(Object_1403BFF80* pArg1, void* pArg2)
     sub_00000001403BD140(pArg1->p00, pArg2);
     if (pArg1->p08)
         sub_00000001403BD1A0(pArg1->p00, pArg1->p08);
-    return pArg1;
-}
-
-// 0x00000001403BFFE0
-void* sub_00000001403BFFE0(Object_1403363A0* pArg1, Object_1403BFFE0_1* pArg2)
-{
-    sub_00000001403B63D0(&pArg1->p00, &pArg2->n00);
-    pArg1->n18 = pArg2->n18;
     return pArg1;
 }
 
@@ -2765,14 +2426,6 @@ void sub_00000001403C1520(Object_1403BB3B0_1* pArg1, int nArg2, int nArg3)
 int sub_00000001403C15A0(Object_1403C15A0* pArg1)
 {
     return pArg1->n08 - pArg1->n00;
-}
-
-// 0x00000001403C16F0
-void sub_00000001403C16F0(Object_1403C16F0* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001403BDB90((Object_1403BDB90*)(pArg1->p00), (Object_1403BDB90*)pArg1->p00 + (pArg1->n08), nLocal1);
-    sub_00000001403C1630(pArg1);
 }
 
 // 0x00000001403C17A0
@@ -3034,16 +2687,6 @@ void sub_00000001403C2640(Object_1403BFAF0* pArg1)
     }
 }
 
-// 0x00000001403C26C0
-void sub_00000001403C26C0(Object_1403C16F0* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_00000001403BDD30((Object_1403BDB90*)(pArg1->p00), (Object_1403BDB90*)((Object_1403BDB90*)pArg1->p00 + (pArg1->n08)), (Object_1403BDD30*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_00000001403BDB90((Object_1403BDB90*)(pArg1->p00), (Object_1403BDB90*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_00000001403C1630(pArg1);
-}
-
 // 0x00000001403C27F0
 void* sub_00000001403C27F0(void* pArg1, void* pArg2)
 {
@@ -3058,12 +2701,6 @@ void* sub_00000001403C2850(void* pArg1, void* pArg2)
     return ((void* (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0xA0), 16);
 }
 
-// 0x00000001403C2950
-static void* sub_00000001403C2950(Object_1403C2950_1* pArg1)
-{
-    return &pArg1->p00[(long long)((char*)pArg1->p08 - 1)];
-}
-
 // 0x00000001403C2A30
 void* sub_00000001403C2A30(Object_1403C2A30* pArg1)
 {
@@ -3076,14 +2713,6 @@ void sub_00000001403C2A60(Object_1403C2A60* pArg1, int nArg2)
     pArg1->n10 = nArg2;
     if (!pArg1->p08)
         pArg1->n10 |= 1;
-}
-
-// 0x00000001403C2AB0
-static void sub_00000001403C2AB0(Object_1403C2AB0* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001403BDBF0(pArg1->p00, (Object_1403C2AB0_1*)pArg1->p00 + (pArg1->n08), nLocal1);
-    pArg1->n08 = 0;
 }
 
 // 0x00000001403C2B70
@@ -3171,12 +2800,6 @@ void* sub_00000001403C3220(void* pArg1)
     return pArg1;
 }
 
-// 0x00000001403C32B0
-void* sub_00000001403C32B0(void* pArg1)
-{
-    return (void*)0xCCCCCCCCCCCCCC;
-}
-
 // 0x00000001403C32F0
 void* sub_00000001403C32F0(Object_1403C1FD0* pArg1)
 {
@@ -3247,46 +2870,6 @@ void* sub_00000001403C3560(Object_1403C3560* pArg1)
         pLocal1 = pLocal2;
     }
     return pLocal1;
-}
-
-// 0x00000001403C3640
-void sub_00000001403C3640(Object_1403C3640_1* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_1403B8A10*)sub_00000001403BDE90(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001403C3DA0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1403B8A10* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        ((void*(*)(void*, void*, unsigned char))sub_00000001403BDAA0)(pLocal2, &pArg1->p00[nLocal1], nLocal3);
-    }
-    else
-    {
-        unsigned char nLocal4;
-        ((void*(*)(void*, void*, unsigned char))sub_00000001403BDAA0)(pLocal2, pArg2, nLocal4);
-    }
-    ++pArg1->n08;
-}
-
-// 0x00000001403C38B0
-void sub_00000001403C38B0(Object_1403363A0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_1403C38B0*)sub_00000001403BDEB0(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        Reserve(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1403C38B0* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        ((void*(*)(void*, void*, unsigned char))sub_00000001403BDB40)(pLocal2, &pArg1->p00[nLocal1], nLocal3);
-    }
-    else
-    {
-        unsigned char nLocal4;
-        ((void*(*)(void*, void*, unsigned char))sub_00000001403BDB40)(pLocal2, pArg2, nLocal4);
-    }
-    ++pArg1->n08;
 }
 
 // 0x00000001403C39E0

@@ -26,6 +26,12 @@ public:
         _init();
         _construct(il.begin(), il.end(), random_access_iterator_tag());
     }
+    template <class I>
+    vector(I first, I last, const Allocator& alloc = Allocator(), typename iterator_traits<I>::iterator_category* = 0) : Allocator(alloc)
+    {
+        _init();
+        _construct(first, last, typename iterator_traits<I>::iterator_category());
+    }
     vector(const vector& x) : Allocator(x)
     {
         _init();
