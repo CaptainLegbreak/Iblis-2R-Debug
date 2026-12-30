@@ -2,6 +2,8 @@
 // Records many of the game's files share, one complete definition each, joined from every verified source of D2Game and D2Common that reads one.
 // Names come from asserts, then from what most sources call a member; nXX is a member nobody has named. A union stands where some code reads an array
 // and other code one element of it by itself. Offsets are Debug's.
+#include "blz/vector.h"
+#include "D2R/StatLists.h"
 #include "D2R/Game.h"
 #include "D2R/TableRows.h"
 struct D2AiCmdStrc;
@@ -264,29 +266,10 @@ struct D2StatListExStrc;
 typedef void (*StatListRemovedFn)(bool, void*, int, void*);
 typedef bool (*StatListExpireFn)(void*, int, void*);
 typedef void (*StatChangedFn)(void*, void*, void*, int, int, int);
-// Three of its members have constructors of their own in Stats.cpp.
-struct Object_140911120;
-struct StatArray
-{
-    StatArray();                            // 0x000000014091E1D0
-    long long _unk0x00[3];
-    Object_140911120* begin();   // 0x00000001409226C0
-    Object_140911120* end();   // 0x0000000140922970
-};
 struct StatListInts
 {
     int an00[6] = {};                       // 0x00
     int n18 = 0;                            // 0x18
-};
-struct StatListVectorC0
-{
-    StatListVectorC0();                     // 0x00000001403857A0
-    long long _unk0x00[3];
-};
-struct StatListMapD8
-{
-    StatListMapD8();                        // 0x000000014091DF50
-    char _unk0x00[0xA18];
 };
 struct TStats
 {
@@ -301,16 +284,13 @@ struct TStats
     float fExpireFrame;                     // 0x24  with flag 0x8000
     int nSkillId;                           // 0x28
     int nSkillLevel;                        // 0x2C
-    StatArray tBase;                        // 0x30
+    blz::vector<D2StatStrc> tBase;          // 0x30
     StatListInts t48;                       // 0x48
     TStats* pPrevious = nullptr;            // 0x68
     TStats* pNext = nullptr;                // 0x70
     D2StatListExStrc* pParent = nullptr;    // 0x78
     StatListRemovedFn pfnRemoved;           // 0x80
     StatListExpireFn pfnExpire;             // 0x88
-
-    TStats& operator=(TStats&&);            // 0x000000014091E830
-    ~TStats();                              // 0x000000014091E560
 };
 
 // The stat list of a unit itself, with the others hanging off it. The name isn't Blizzard's: the asserts only call a pointer to one ptUnitStats.
@@ -320,15 +300,12 @@ struct D2StatListExStrc
     TStats* pChildren = nullptr;            // 0x90
     TStats* pInactive = nullptr;            // 0x98  those with flag 0x2000. "children list" and "inactive list" are the program's own words
     UNIT* hUnit = nullptr;                  // 0xA0
-    StatArray tAccrued;                     // 0xA8
-    StatListVectorC0 tC0;                   // 0xC0
-    StatListMapD8 tD8;                      // 0xD8
-    int pdwState[32] = {};                  // 0xAF0  two bit fields of the states
+    blz::vector<D2StatStrc> tAccrued;       // 0xA8
+    blz::vector<int> tC0;                   // 0xC0
+    blz::embedded_vector<D2UnitStatsStrc, 16> tD8;   // 0xD8
+    int pdwState[32];                       // 0xAF0  two bit fields of the states
     StatChangedFn pfnStatChanged = nullptr; // 0xB70
     void* pStatChangedArg = nullptr;        // 0xB78
-
-    D2StatListExStrc& operator=(D2StatListExStrc&&); // 0x000000014091EA00
-    ~D2StatListExStrc();                    // 0x000000014091E590
 };
 #ifndef NDEBUG
 static_assert(sizeof(TStats) == 0x90 && sizeof(D2StatListExStrc) == 0xB80, "TStats");

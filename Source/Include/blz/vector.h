@@ -84,6 +84,9 @@ public:
     const_iterator cbegin() const { return m_elements; }
     const_iterator cend() const { return m_elements + m_size; }
 
+    reverse_iterator<iterator> rbegin() { return reverse_iterator<iterator>(m_elements + m_size); }
+    reverse_iterator<iterator> rend() { return reverse_iterator<iterator>(m_elements); }
+
     size_type size() const { return m_size; }
     size_type max_size() const { return 0x7FFFFFFFFFFFFFFFull / sizeof(T); }
     size_type capacity() const { return m_capacity; }
@@ -215,6 +218,26 @@ public:
         m_size--;
         blz::_destroy(m_elements + m_size, is_trivially_destructible<T>());
     }
+    T* insert(const T* position, const T& x)
+    {
+        size_type idx = position - m_elements;
+        insert_raw_ranges r = insert_raw(position, 1);
+        if (r.first == r.uninitialized)
+            _copy_construct(r.uninitialized, x, is_trivially_copy_constructible<T>());
+        else
+            *r.first = x;
+        return m_elements + idx;
+    }
+    T* insert(const T* position, T&& x)
+    {
+        size_type idx = position - m_elements;
+        insert_raw_ranges r = insert_raw(position, 1);
+        if (r.first == r.uninitialized)
+            _move_construct(r.uninitialized, blz::move(x), is_trivially_move_constructible<T>());
+        else
+            *r.first = blz::move(x);
+        return m_elements + idx;
+    }
     T* insert(const T* position, size_type n, const T& x)
     {
         size_type idx = position - m_elements;
@@ -222,6 +245,10 @@ public:
         blz::fill(r.first, r.uninitialized, x);
         blz::_uninitialized_fill(r.uninitialized, r.last, x);
         return m_elements + idx;
+    }
+    T* insert(const T* position, std::initializer_list<T> il)
+    {
+        return _insert(position, il.begin(), il.end(), random_access_iterator_tag());
     }
     template <class I>
     T* insert(const T* position, I first, I last)
@@ -438,6 +465,11 @@ public:
         _construct(x.m_elements, x.m_elements + x.m_size, random_access_iterator_tag());
     }
     embedded_vector(embedded_vector&& x) : vector<T, Allocator>((const Allocator&)x)
+    {
+        _init();
+        this->_assign_rv(blz::move(x));
+    }
+    embedded_vector(vector<T, Allocator>&& x) : vector<T, Allocator>((const Allocator&)x)
     {
         _init();
         this->_assign_rv(blz::move(x));

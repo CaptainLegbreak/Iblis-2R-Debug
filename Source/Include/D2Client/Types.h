@@ -1,5 +1,7 @@
 #pragma once
 #include "blz/vector.h"
+#include "D2Client/DebugMacro.h"
+#include "D2Client/ControllerSkillData.h"
 #include "D2R/Path.h"
 #include "D2R/TableRows.h"
 // Types that several of D2Client's files share, one definition each. Two types became one where a value of the first is passed, returned or
@@ -150,7 +152,6 @@ struct Object_1403CDC90;
 struct Object_1403CE6C0_2;
 struct Object_1403CE6C0_3;
 struct Object_1403CEB90;
-struct Object_1403D1350;
 struct Object_1403D1760;
 struct Object_1403D1A80;
 struct Object_1403D3110;
@@ -163,7 +164,6 @@ struct Object_1403D42B0;
 struct Object_1403D44C0;
 struct Object_1403D46C0;
 struct Object_1403D4810;
-struct Object_1403D4970;
 struct Object_1403D5840;
 struct Object_1403D58B0;
 struct Object_1403D8E70;
@@ -171,16 +171,11 @@ struct Object_1403D95B0;
 struct Object_1403D9620;
 struct Object_1403DB270;
 struct Object_1403DCBA0;
-struct Object_1403DDDE0;
 struct Object_1403DF140;
 struct Object_1403DF690;
 struct Object_1403E0AD0;
-struct Object_1403E2EC0;
 struct Object_1403E30E0;
 struct Object_1403E30E0_1;
-struct Object_1403E41F0;
-struct Object_1403E46F0_1;
-struct Object_1403E4770;
 struct D2EventManagerStrc;
 struct Object_1403E7CD0;
 struct Object_1403E9010;
@@ -223,7 +218,6 @@ struct Object_140419F90;
 struct Object_14041AA70;
 struct Object_14041AFA0;
 struct Object_14041B350;
-struct Object_14041B940;
 struct Object_14041BE50;
 struct Object_14041CDC0_2;
 struct Object_14041E1D0;
@@ -351,20 +345,17 @@ struct Object_140513000_1;
 struct Object_140513110;
 struct Object_140516F40;
 struct Object_140517D30;
-struct Object_14051EFF0;
 struct Object_14051F160;
 struct Object_14051F820;
 struct Object_140520120;
 struct Object_140520580;
 struct Object_140521330;
-struct Object_140521AB0;
 struct Object_1405224A0;
 struct Object_140522B00_2;
 struct Object_140524260_2;
 struct Object_140524C80;
 struct Object_140524F40_3;
 struct Object_140528FD0;
-struct Object_14052D2B0;
 struct Object_14052DD90;
 struct Object_14052EAB0;
 struct Object_140530230;
@@ -376,11 +367,9 @@ struct Object_140530E30;
 struct Object_1405334B0;
 struct Object_140533650;
 struct Object_140533680;
-struct Object_140533F30;
 struct Object_1405347B0;
 struct Object_140534DF0;
 struct Object_140535190;
-struct Object_140535770;
 struct Object_140536090;
 struct Object_14053BAC0;
 struct Object_14053DEB0_3;
@@ -895,11 +884,6 @@ struct Object_1404F4820
     long long _unk0x00[32];
 };
 
-struct Object_14041B940
-{
-    unsigned short n00;                     // 0x00
-};
-
 struct Object_140395660
 {
     void* p00;                              // 0x00
@@ -1179,16 +1163,6 @@ struct Object_14067A620
     Object_140672AA0* p10;                  // 0x10
 };
 
-struct Object_1403C57E0;
-struct Object_1403E41F0
-{
-    Object_1403D1A80* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-    Object_1403C57E0* begin();   // 0x00000001403E4170
-    Object_1403C57E0* end();   // 0x00000001403E4750
-};
-
 struct Object_140667750
 {
     unsigned char n00;                      // 0x00
@@ -1198,12 +1172,6 @@ struct Object_1403C5C10
 {
     void* p00;                              // 0x00
     unsigned int n08;                       // 0x08
-};
-
-struct Object_1403E2EC0
-{
-    void* p00;                              // 0x00
-    unsigned long long n08;                 // 0x08
 };
 
 struct Object_1403DCBA0
@@ -1416,8 +1384,7 @@ struct Object_1403D95B0
     char _unk0x09[0x27];
     unsigned char n30;                      // 0x30
     char _unk0x31[0x5F];
-    unsigned char n90;                      // 0x90
-    char _unk0x91[0x17];
+    blz::vector<DebugMacro> tMacros;        // 0x90
     int nA8;                                // 0xA8
 };
 
@@ -1859,13 +1826,6 @@ struct Object_140676FF0
     int n470;                               // 0x470
 };
 
-struct Object_1403E4770
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* _unk0x10;
-};
-
 struct Object_1403D58B0
 {
     void* p00;                              // 0x00
@@ -1931,12 +1891,6 @@ struct Object_14035F4C0
     unsigned short n0E;                     // 0x0E
 };
 
-struct Object_1403E46F0_1
-{
-    Object_1403D1760* p00;                  // 0x00
-    long long n08;                          // 0x08
-};
-
 struct Object_14035CA20
 {
     void* p00;                              // 0x00
@@ -1985,14 +1939,6 @@ struct Object_140571F70
     int n44;                                // 0x44
 };
 
-struct Object_1403D1350
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    unsigned char n18;                      // 0x18
-};
-
 struct Object_140570E70
 {
     Object_140574BA0_1* p00;                // 0x00
@@ -2025,14 +1971,6 @@ struct Object_1403430F0
     unsigned char n0C;                      // 0x0C
     char _unk0x0D[0x3];
     char aObject[24];                       // 0x10
-};
-
-struct Object_1403DDDE0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                      // 0x28
-    char _unk0x29[0x397];
 };
 
 struct Object_1403BF1D0
@@ -2183,8 +2121,7 @@ struct Object_1403A8960
     char _unk0x1951[0x643];
     float f1F94;                            // 0x1F94
     char _unk0x1F98[0x750];
-    unsigned char n26E8;                    // 0x26E8
-    char _unk0x26E9[0x374E7];
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
     unsigned char n39BD0;                   // 0x39BD0
     char _unk0x39BD1[0x3];
     void* p39BD4;                           // 0x39BD4
@@ -2369,12 +2306,6 @@ struct Object_14073B3B0
     float f0C;                              // 0x0C
 };
 
-struct Object_140533F30
-{
-    void* p00;                              // 0x00
-    unsigned long long n08;                 // 0x08
-};
-
 struct Object_1419FC840
 {
     unsigned char n00;                      // 0x00
@@ -2547,8 +2478,8 @@ struct Object_14051F160
     char _unk0x2329[0xDF];
     unsigned char n2408;                    // 0x2408
     char _unk0x2409[0x2DF];
-    unsigned char n26E8;                    // 0x26E8
-    char _unk0x26E9[0x374F7];
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
+    char _unk0x39BD0[0x10];
     unsigned char n39BE0;                   // 0x39BE0
 };
 
@@ -2703,21 +2634,6 @@ struct Object_140378310
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
-};
-
-struct Object_14051EFF0
-{
-    Object_140535770* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-    char _unk0x18[0x2];
-    unsigned char n1A;                      // 0x1A
-    int n1C;                                // 0x1C
-    char _unk0x20[0x4];
-    int n24;                                // 0x24
-    float f28;                              // 0x28
-    char _unk0x2C[0x4];
-    unsigned char n30;                      // 0x30
 };
 
 struct Object_1403AF8E0
@@ -3120,37 +3036,6 @@ struct Object_140481AD0
 };
 #pragma pack(pop)
 
-struct Object_140521AB0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
-    unsigned char n10;                      // 0x10
-    int n14;                                // 0x14
-    unsigned char n18;                      // 0x18
-    unsigned char n19;                      // 0x19
-    unsigned char n1A;                      // 0x1A
-    int n1C;                                // 0x1C
-    unsigned char n20;                      // 0x20
-    int n24;                                // 0x24
-    float f28;                              // 0x28
-    float f2C;                              // 0x2C
-    unsigned char n30;                      // 0x30
-    unsigned char n31;                      // 0x31
-    unsigned char n32;                      // 0x32
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    char _unk0x3C[0x4];
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0x7];
-    long long _unk0x48[27];
-    unsigned char n120;                     // 0x120
-    char _unk0x121[0xDF];
-    unsigned char n200;                     // 0x200
-    char _unk0x201[0xF];
-};
-
 struct Object_14039AD60
 {
     int n00;                                // 0x00
@@ -3314,11 +3199,6 @@ struct Object_1403FF7F0
 {
     void* p00;                              // 0x00
     void* _unk0x08;
-};
-
-struct Object_14052D2B0
-{
-    void* _unk0x00[66];
 };
 
 struct Object_1404F8920
@@ -3599,8 +3479,7 @@ struct Object_14040F760
     char _unk0x24C1[0x27];
     unsigned char n24E8;                    // 0x24E8
     char _unk0x24E9[0x1FF];
-    unsigned char n26E8;                    // 0x26E8
-    char _unk0x26E9[0x374E7];
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
     bool b39BD0;                            // 0x39BD0
     char _unk0x39BD1[0xF];
     unsigned char n39BE0;                   // 0x39BE0
@@ -3939,12 +3818,6 @@ struct Object_1403D42B0
 struct Object_1403CE6C0_2
 {
     long long _unk0x00[2];
-};
-
-struct Object_1403D4970
-{
-    char _unk0x00[0x28];
-    void* p28;                              // 0x28
 };
 
 struct Object_1403C6A90

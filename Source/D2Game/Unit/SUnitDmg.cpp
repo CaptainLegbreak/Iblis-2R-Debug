@@ -2116,14 +2116,14 @@ int sub_0000000140C23E70(int nArg1, int nArg2, int nArg3, int nArg4)
 // 0x0000000140C23EE0
 void* sub_0000000140C23EE0(void* pArg1, void* pArg2, unsigned char nArg3)
 {
-    Object_14091D3F0* pLocal1 = (Object_14091D3F0*)sub_0000000140915D10(pArg1);
+    blz::embedded_vector<D2UnitStatsStrc, 16>& tStats = *(blz::embedded_vector<D2UnitStatsStrc, 16>*)sub_0000000140915D10(pArg1);
     Object_140C23EE0 tLocal2;
     Object_140C23EE0_1 tLocal3;
     tLocal3 = *(Object_140C23EE0_1*)sub_0000000140C2D960(&tLocal2, &pArg2, &pArg1, &nArg3);
     Object_140C23EE0_1 tLocal4;
     tLocal4 = tLocal3;
-    void* pLocal5 = sub_0000000140922940(pLocal1);
-    void* pLocal6 = sub_00000001409226A0(pLocal1);
+    void* pLocal5 = tStats.end();
+    void* pLocal6 = tStats.begin();
     Object_140C23EE0_2 tLocal7;
     return ((void*(*)(void*, void*, void*, Object_140C23EE0_1))sub_0000000140C2D7E0)(&tLocal7, pLocal6, pLocal5, *(Object_140C23EE0_1*)(&tLocal4));
 }

@@ -3,6 +3,7 @@
 // the name, the type and the offset. The bases, the sizes (from the functions that make one) and those members are therefore Blizzard's; asserts show that the
 // member is the registered name with m_ in front. m_ names without a registration come from asserts. pXX, nXX, fXX and bXX are members nobody has named.
 // refs/widgets has the registrations and the values of the enums.
+#include "blz/vector.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 struct Object_1408AD810_2;
@@ -2608,9 +2609,8 @@ struct SkillSelectPanel : Panel
     void* m_buttonTemplate;                         // 0xC88
     void* m_selectionTray;                          // 0xC90
     void* pC98;                                     // 0xC98
-    unsigned char nCA0;                             // 0xCA0
-    char _unk0xCA1[0x17];
-    void* pCB8;                                     // 0xCB8
+    blz::vector<Widget*> tCA0;                      // 0xCA0  a button for each skill
+    unsigned long long nCB8;                        // 0xCB8  how many of them are in use
     bool m_wrapFocusHorizontal;                     // 0xCC0
     bool m_wrapFocusVertical;                       // 0xCC1
     char _unk0xCC2[0x6];

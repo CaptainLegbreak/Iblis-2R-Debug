@@ -1,5 +1,5 @@
 // Source/D2Client/UI/automap.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 134 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 120 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -10,6 +10,8 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "blz/vector.h"
+#include "blz/string.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "intrin.h"
@@ -26,7 +28,6 @@ struct Buffer;
 struct D2DrlgActStrc;
 struct D2ElementVector_14041C860;
 struct DynArray;
-struct Element_14041CC50;
 struct Frame_140413190_1;
 struct Frame_140414AF0_1;
 struct Frame_140415F50_1;
@@ -45,7 +46,6 @@ struct Object_140411360_1;
 struct Object_140411360_3;
 struct Object_140411660;
 struct Object_140411890;
-struct Object_140411890_14;
 struct Object_140411890_3;
 struct Object_140411890_6;
 struct Object_140411890_8;
@@ -55,8 +55,6 @@ struct Object_140412BB0_1;
 struct Object_140413090;
 struct Object_140413090_1;
 struct Object_140413640;
-struct Object_1404136B0;
-struct Object_1404136B0_4;
 struct Object_1404136B0_7;
 struct Object_140413880;
 struct Object_140413880_1;
@@ -75,9 +73,6 @@ struct Object_140414030_4;
 struct Object_140414030_5;
 struct Object_140414030_6;
 struct Object_140414440;
-struct Object_1404148C0_2;
-struct Object_1404148C0_3;
-struct Object_1404148C0_6;
 struct Object_140414AF0;
 struct Object_140414AF0_3;
 struct Object_140415660;
@@ -101,7 +96,6 @@ struct Object_140418F90_1;
 struct Object_140418F90_2;
 struct Object_140419F90_1;
 struct Object_14041A9C0;
-struct Object_14041AB60;
 struct Object_14041AD50;
 struct Object_14041AE00;
 struct Object_14041AE00_1;
@@ -112,7 +106,6 @@ struct Object_14041B520;
 struct Object_14041B520_1;
 struct Object_14041B670;
 struct Object_14041C380;
-struct Object_14041C6A0;
 struct Object_14041C710;
 struct Object_14041CB00;
 struct Object_14041CD50;
@@ -142,20 +135,11 @@ struct Object_14041E610;
 struct Object_14041E630;
 struct Object_14041E630_1;
 struct Object_14041E750;
-struct Object_14041EA30;
-struct Object_14041EA30_2;
-struct Object_14041EA30_3;
 struct Object_14041EED0;
 struct Object_14041FDF0;
 struct Object_14041FDF0_1;
-struct Object_14041FF70;
-struct Object_14041FF70_1;
 struct Object_1404200C0;
-struct Object_140420190;
 struct Object_140420350;
-struct Object_1404206B0_1;
-struct Object_1404206B0_2;
-struct Object_140420E90;
 struct Object_14050BE60_2;
 struct ROOM;
 struct Object_1415B6B30_1;
@@ -166,7 +150,6 @@ struct Result_14041E320;
 struct SaveSystem;
 struct Sprite_149D3B328;
 struct Vector_1403C02D0;
-struct Vector_14041CC50;
 
 
 typedef void (*Fn_14041D550)(void*, void*);
@@ -219,29 +202,6 @@ struct Object_140418F90
     long long n00;                          // 0x00
     unsigned char n08;                      // 0x08
 };
-struct Object_1404136B0
-{
-    void* _unk0x00[3];
-};
-struct Object_14041C6A0
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0x3];
-    unsigned char n08;                      // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x17];
-    unsigned char n38;                      // 0x38
-    char _unk0x39[0x17];
-    unsigned char n50;                      // 0x50
-    char _unk0x51[0x17];
-    unsigned char n68;                      // 0x68
-};
 struct Object_140420350
 {
     void* p00;                              // 0x00
@@ -277,12 +237,6 @@ struct Object_140411890_8
     int n14;                                // 0x14
     int n18;                                // 0x18
     char _unk0x1C[0xC];
-};
-struct Object_1404206B0_2
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
 };
 struct Frame_140413190_1
 {
@@ -494,13 +448,6 @@ struct Object_140411890
 {
     void* _unk0x00[2];
 };
-struct Object_140411890_14
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-    unsigned char n14;                  // 0x14
-};
 struct Object_140411890_3
 {
     Object_140411890_3() = default; Object_140411890_3(int);
@@ -538,18 +485,6 @@ struct Object_140413090
     short n02;                              // 0x02
     int n04;                                // 0x04
     int n08;                                // 0x08
-};
-struct Object_1404136B0_4
-{
-    Object_1404136B0_4() = default; Object_1404136B0_4(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-    int n18;                            // 0x18
-    int _unk0x1C;
 };
 struct Object_140413880
 {
@@ -644,18 +579,6 @@ struct Object_140414440
 {
     unsigned int an00[1];                   // 0x00
     char _unk0x04[0x18C];
-};
-struct Object_1404148C0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_1404148C0_3
-{
-    void* _unk0x00[2];
-};
-struct Object_1404148C0_6
-{
-    int n00;                            // 0x00
 };
 struct Object_140414AF0_3
 {
@@ -752,12 +675,6 @@ struct Object_140419F90_1
 struct Object_14041A9C0
 {
     char _unk0x00[0x10];
-};
-struct Object_14041AB60
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* _unk0x10[2];
 };
 struct Object_14041AD50
 {
@@ -957,20 +874,6 @@ struct Object_14041E750
     virtual void Slot0();
     virtual void Slot1();
 };
-struct Object_14041EA30
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-    unsigned long long n10;             // 0x10
-};
-struct Object_14041EA30_2
-{
-    void* p00;                          // 0x00
-};
-struct Object_14041EA30_3
-{
-    void* _unk0x00[2];
-};
 struct Object_14041EED0
 {
     char _unk0x00[0x8];
@@ -986,15 +889,6 @@ struct Object_14041FDF0_1
 {
     Object_14041FDF0* p00;              // 0x00
 };
-struct Object_14041FF70
-{
-    char _unk0x00[0x10];
-};
-struct Object_14041FF70_1
-{
-    Object_14041FF70* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_1404200C0
 {
     void* p00;                              // 0x00
@@ -1002,20 +896,6 @@ struct Object_1404200C0
     void* p10;                              // 0x10
     char _unk0x18[0x8];
     void* p20;                              // 0x20
-};
-struct Object_140420190
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_1404206B0_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_140420E90
-{
-    void sub_0000000140420E90(void*);   // 0x0000000140420E90
-    void* _unk0x00[1];
 };
 struct Registry_1409A3300
 {
@@ -1045,14 +925,57 @@ struct Vector_1403C02D0
     Object_1403B9B00_1& operator[](unsigned long long);   // 0x00000001403C02D0
     void* _unk0x00[1];
 };
-struct Vector_14041CC50
+// The pieces that the automap is drawn from: a list of files, and one more for the other renderer.
+class AutomapSprite
 {
-    Element_14041CC50& operator[](unsigned long long);   // 0x000000014041CC50
-    void* _unk0x00[1];
+public:
+    AutomapSprite();                        // 0x000000014041C410
+    AutomapSprite(AutomapSprite&& tOther);  // 0x00000001415B6660
+    ~AutomapSprite();                       // 0x00000001415B67F0
+    AutomapSprite& operator=(AutomapSprite&& tOther);   // 0x00000001415B6810
+
+private:
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+};
+struct AutomapTileset
+{
+    blz::vector<blz::string> tileChunkPaths;   // 0x00
+    blz::vector<blz::string> t18;           // 0x18
+    blz::vector<AutomapSprite> tileChunks;  // 0x30
+    int tilesPerChunk;                      // 0x48
+    int totalTiles;                         // 0x4C
+    void* p50;                              // 0x50  tileSize
+};
+// A piece under the cursor, for the debug text.
+struct AutomapHit
+{
+    int nTileset;                           // 0x00
+    void* pSprite;                          // 0x08
+    int nFrame;                             // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+    int n1C;                                // 0x1C
+    int n20;                                // 0x20
+};
+// A level's part of the map as the file keeps it: the sizes in bytes, then the cells of each layer.
+struct AutomapSave
+{
+    int n00;                                // 0x00
+    int nExtra;                             // 0x04
+    int n08;                                // 0x08
+    int dwFloorSize;                        // 0x0C
+    int dwWallsSize;                        // 0x10
+    int dwUnitsSize;                        // 0x14
+    int dwExtraSize;                        // 0x18
+    blz::vector<unsigned short> t20;        // 0x20
+    blz::vector<unsigned short> t38;        // 0x38
+    blz::vector<unsigned short> t50;        // 0x50
+    blz::vector<unsigned short> t68;        // 0x68
 };
 
 extern bool g_0000000149D3B2D4;   // 0x0000000149D3B2D4
-extern D2AutomapTilesetStrc s_tilesets[4];   // 0x0000000149D3B350
+extern AutomapTileset s_tilesets[4];   // 0x0000000149D3B350
 // iblis: differs this file reads it as another type
 extern int g_0000000149951AF8;   // 0x0000000149951AF8
 extern int g_0000000149951AFC;   // 0x0000000149951AFC
@@ -1071,7 +994,8 @@ extern char g_0000000149D3B328[];   // 0x0000000149D3B328
 extern void* g_0000000149D3D4B0;   // 0x0000000149D3D4B0
 extern int* g_0000000149D3D4B8;   // 0x0000000149D3D4B8
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
-extern char g_0000000149D3B338[];   // 0x0000000149D3B338
+extern blz::vector<AutomapHit> g_0000000149D3B338;   // 0x0000000149D3B338
+// iblis: differs the list's own type
 extern unsigned int g_0000000149D3D4F8;   // 0x0000000149D3D4F8
 extern long long g_0000000149D3D4D0;   // 0x0000000149D3D4D0
 extern int g_0000000149D3B2D0;   // 0x0000000149D3B2D0
@@ -1131,9 +1055,9 @@ unsigned long long GetSystemTime();   // 0x0000000143794CB0
 
 void* sub_0000000140415800(int nArg1);   // 0x0000000140415800
 
-static void sub_0000000140412BB0(D2AutomapTilesetStrc* pArg1);
-static void sub_0000000140412F60(D2AutomapTilesetStrc* pArg1);
-static void* sub_0000000140412FC0(D2AutomapTilesetStrc* pArg1, int nArg2, int* frameOut);
+static void sub_0000000140412BB0(AutomapTileset* pArg1);
+static void sub_0000000140412F60(AutomapTileset* pArg1);
+static void* sub_0000000140412FC0(const AutomapTileset* pArg1, int nArg2, int* frameOut);
 static bool sub_0000000140413090(Object_140413090* pArg1, Object_140413090_1* pArg2);
 static void* sub_0000000140413190(Object_140413190* pArg1, void* pArg2, void* pArg3, float fArg4);
 static void* sub_00000001404134B0(Object_140413190* pArg1, void** pArg2, void* pArg3);
@@ -1149,8 +1073,8 @@ static void AUTOMAP_RevealAutomapTile(unsigned char nArg1, Object_140413BF0* pAr
 static void AUTOMAP_AddAutomapCell(unsigned short nArg1, void* pArg2, void* pArg3, int nArg4);
 static void AUTOMAP_AddUnitAutomapCell(const UNIT* pUnit, int nCelNum, void* pArg3);
 static void* sub_0000000140414030(void* pArg1, void* pArg2);
-static void sub_0000000140414440(Object_14041C6A0* pArg1, void* pArg2, void* pArg3);
-static void* sub_00000001404148C0(void* pArg1, void* pArg2, Object_1404148C0_6* pArg3);
+static void sub_0000000140414440(AutomapSave* pArg1, void* pArg2, void* pArg3);
+static blz::vector<unsigned short> sub_00000001404148C0(void* pArg2, int* pnBytes);
 static int AUTOMAP_UnlinkAutomapLayer(void* pArg1, void* pArg2, unsigned int nArg3);
 static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2);
 static void sub_0000000140415660(void* pArg1);
@@ -1173,7 +1097,6 @@ static void* sub_000000014041B670(void* pArg1, void* pArg2, void* pArg3);
 void* sub_000000014041C250(void* pArg1);
 void* sub_000000014041C380(Object_14041C380* pArg1);
 void sub_000000014041C550(void** pArg1);
-static void sub_000000014041C6A0(Object_14041C6A0* pArg1);
 void sub_000000014041C710(Object_14041C710* pArg1);
 void sub_000000014041C780(ArrayRecord* pRecord);
 static void* sub_000000014041CD50(Object_14041CD50** pArg1);
@@ -1218,8 +1141,8 @@ void sub_0000000140411250(Object_140411250_2* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < 4; ++nLocal1)
     {
-        *(D2ElementVector_14041C860*)((D2AutomapTilesetStrc*)((char*)s_tilesets) + nLocal1) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&((Object_140411250_1*)pArg1)[nLocal1].n00);
-        *(D2ElementVector_14041C860*)(&((D2AutomapTilesetStrc*)((char*)s_tilesets))[nLocal1].n18) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&pArg1->a18[nLocal1]);
+        *(D2ElementVector_14041C860*)(s_tilesets + nLocal1) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&((Object_140411250_1*)pArg1)[nLocal1].n00);
+        *(D2ElementVector_14041C860*)(&s_tilesets[nLocal1].t18) = *(D2ElementVector_14041C860 const*)sub_000000014041B8B0(&pArg1->a18[nLocal1]);
     }
     sub_00000001404139F0();
 }
@@ -1240,17 +1163,15 @@ void sub_0000000140411330(float fArg1)
 // 0x0000000140411360
 void sub_0000000140411360()
 {
-    void* pLocal1 = &((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].n30;
-    sub_0000000140420DD0(pLocal1, (void*)15);
-    void* pLocal2 = &((D2AutomapTilesetStrc*)((char*)s_tilesets))[1].n30;
-    sub_0000000140420DD0(pLocal2, (void*)2);
+    s_tilesets[0].tileChunks.reserve(15);
+    s_tilesets[1].tileChunks.reserve(2);
     D2WidgetMessageStrc tLocal4;
     void* pLocal3 = ((void*(*)(Object_140355A80*, Object_140411360_1, Object_140411360_1))sub_0000000140355A80)((Object_140355A80*)(&tLocal4), By_11360::sub_000000014035B680_Arg((void*)"PanelManager", (void*)12), By_11360::sub_000000014035B680_Arg((void*)"LoadPanel", (void*)9));
     void* pLocal5 = sub_00000001404032D0(10);
     UISystem::Broadcast(sub_0000000140390D80(pLocal3, pLocal5));
     sub_0000000140356B90((Object_140356B90*)(&tLocal4));
 #line 479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[0].totalTiles > 0", "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
+    BC_ASSERT_TEXT(s_tilesets[0].totalTiles > 0, "s_tilesets[0].totalTiles > 0", "Widget did not call AutoMapSetTilesetPaths() to load the sprites!");
     int nLocal6 = 0;
     for (; nLocal6 < 0x800; ++nLocal6)
     {
@@ -1298,7 +1219,7 @@ void sub_0000000140411660()
     int nLocal5 = 0;
     for (; nLocal5 < 4; ++nLocal5)
     {
-        sub_0000000140412F60((D2AutomapTilesetStrc*)((D2AutomapTilesetStrc*)((char*)s_tilesets) + nLocal5));
+        sub_0000000140412F60(s_tilesets + nLocal5);
     }
     sub_00000001415B7020((Object_1415B69A0*)g_0000000149D3B328);
     Object_140413640* pLocal6 = (Object_140413640*)g_0000000149D3D4B0;
@@ -1343,7 +1264,7 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
     Object_140411890_3 tLocal4;
     sub_0000000140413190((Object_140413190*)(&tLocal4), &tLocal3, (*(void **)&pArg2->n00), pArg3->f00);
     sub_00000001414186F0(pArg1);
-    sub_0000000140420130(g_0000000149D3B338);
+    g_0000000149D3B338.clear();
     g_0000000149D3D4F8 = 0xFFFFFFFF;
     sub_0000000140415F50(0, &((Object_140413640*)g_0000000149D3D4B8)->n08, (Object_140413190*)(&tLocal4), pArg3);
     sub_0000000140415F50(0, &((Object_140413640*)g_0000000149D3D4B8)->n30, (Object_140413190*)(&tLocal4), pArg3);
@@ -1393,15 +1314,15 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
         }
     }
     sub_00000001414187F0();
-    if (!sub_0000000140420390(g_0000000149D3B338))
+    if (!g_0000000149D3B338.empty())
     {
         float fLocal17 = (float)(unsigned int)PrismGetFrameCount() / 25.0f * 2.0f;
         int nLocal18 = (int)fLocal17;
         float fLocal19 = (sub_0000000140420FB0(fLocal17 * 2.0f * 3.14159274f) + 1.0f) / 2.0f;
-        int nLocal20 = (int)((unsigned long long)(long long)(nLocal18 / 2) % (unsigned long long)sub_0000000140420FF0(g_0000000149D3B338));
+        int nLocal20 = (int)((unsigned long long)(long long)(nLocal18 / 2) % g_0000000149D3B338.size());
         int nLocal21 = sub_00000001416D2C70(0);
         int nLocal22 = 0;
-        for (Object_140411890_8& tLocal26 : *(List_140420060*)g_0000000149D3B338)
+        for (AutomapHit& tLocal26 : g_0000000149D3B338)
         {
             bool nLocal27 = nLocal22 == nLocal20;
             Object_141002300 tLocal28;
@@ -1414,12 +1335,11 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
                 sub_0000000141002B60(tLocal28.n00, tLocal28.n04, tLocal28.n08, tLocal28.n0C, (unsigned char)(!(nLocal18 % 2) ? 0 : 255), sub_00000001416EAAB0(fLocal19, 0), 1);
             }
             sub_0000000141002300((Object_141002300*)(&tLocal28), (unsigned char)nLocal27);
-            int nLocal29 = (int)(long long)((char*)sub_0000000140420FF0(g_0000000149D3B338) - (long long)nLocal22) * nLocal21;
-            int nLocal30 = (int)((long long)((char*)tLocal26.p08 - (char*)sub_0000000140420080(&((D2AutomapTilesetStrc*)((char*)s_tilesets))[tLocal26.n00].n30)) >> 4);
-            void* pLocal31 = (D2AutomapTilesetStrc*)((char*)s_tilesets) + tLocal26.n00;
+            int nLocal29 = (int)(g_0000000149D3B338.size() - nLocal22) * nLocal21;
+            int nLocal30 = (int)((AutomapSprite*)tLocal26.pSprite - s_tilesets[tLocal26.nTileset].tileChunks.begin());
             Object_140348EF0 tLocal32;
-            D2Value1414FAA90Strc(&tLocal32, &((Vector_1403C02D0*)pLocal31)->operator[]((long long)nLocal30));
-            sub_000000014033DA40(&tLocal32, UISystem::GetRenderingToHD() ? (void*)"_%02d" : (void*)", frame %d", tLocal26.n10);
+            D2Value1414FAA90Strc(&tLocal32, &s_tilesets[tLocal26.nTileset].tileChunkPaths[nLocal30]);
+            sub_000000014033DA40(&tLocal32, UISystem::GetRenderingToHD() ? (void*)"_%02d" : (void*)", frame %d", tLocal26.nFrame);
             int nLocal33;
             if (nLocal27)
             {
@@ -1436,11 +1356,11 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
             ++nLocal22;
             FreeBuffer(*(Buffer*)(&tLocal32));
         }
-        Object_140411890_14* pLocal37 = (Object_140411890_14*)sub_000000014041CBE0(g_0000000149D3B338, (void*)(long long)nLocal20);
+        AutomapHit* pLocal37 = &g_0000000149D3B338[nLocal20];
         Object_140405F00 tLocal38;
         sub_000000014040DD50((Object_14040DD50*)(&tLocal38));
-        tLocal38.n18 = pLocal37->n10;
-        void* pLocal39 = pLocal37->p08;
+        tLocal38.n18 = pLocal37->nFrame;
+        void* pLocal39 = pLocal37->pSprite;
         float fLocal40 = pArg3->f00;
         void* pLocal41 = &pLocal37->n14;
         void* pLocal43;
@@ -1680,28 +1600,23 @@ void sub_0000000140412B10(int nArg1)
 }
 
 // 0x0000000140412BB0
-static void sub_0000000140412BB0(D2AutomapTilesetStrc* pArg1)
+static void sub_0000000140412BB0(AutomapTileset* pArg1)
 {
 #line 636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-    BC_ASSERT_TEXT(!sub_00000001403C2DA0(&pArg1->tileChunkPaths), "!tileChunkPaths.empty()", "AutoMapTilesetsInit was never called");
-    void* pLocal1 = sub_0000000140412B80() == 1 && !sub_00000001403C2DA0(&pArg1->n18) ? (void*)(&pArg1->n18) : (void*)pArg1;
-    void* pLocal2 = pLocal1;
-    int nLocal3 = (int)(long long)sub_00000001403B8000(pLocal2);
-    void* pLocal4 = &pArg1->n30;
-    ((Object_140420E90*)pLocal4)->sub_0000000140420E90((void*)(long long)nLocal3);
+    BC_ASSERT_TEXT(!pArg1->tileChunkPaths.empty(), "!tileChunkPaths.empty()", "AutoMapTilesetsInit was never called");
+    blz::vector<blz::string>& tPaths = sub_0000000140412B80() == 1 && !pArg1->t18.empty() ? pArg1->t18 : pArg1->tileChunkPaths;
+    int nLocal3 = (int)tPaths.size();
+    pArg1->tileChunks.resize(nLocal3);
     int nLocal5 = 0;
     for (; nLocal5 < nLocal3; ++nLocal5)
     {
-        void* pLocal6 = &pArg1->n30;
-        void* pLocal7 = &((Vector_14041CC50*)pLocal6)->operator[]((long long)nLocal5);
-        void* pLocal8 = c_str(&((Vector_1403C02D0*)pLocal2)->operator[]((long long)nLocal5));
+        void* pLocal7 = &pArg1->tileChunks[nLocal5];
+        void* pLocal8 = c_str(&tPaths[nLocal5]);
         sub_00000001415B6E90((Object_1415B69A0*)pLocal7, (char*)pLocal8, 0);
         if (!nLocal5)
         {
-            void* pLocal9 = &pArg1->n30;
-            pArg1->tilesPerChunk = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal9)->operator[]((long long)nLocal5));
-            void* pLocal10 = &pArg1->n30;
-            void* pLocal11 = &((Vector_14041CC50*)pLocal10)->operator[]((long long)nLocal5);
+            pArg1->tilesPerChunk = sub_00000001415B69A0((Object_1415B69A0*)&pArg1->tileChunks[nLocal5]);
+            void* pLocal11 = &pArg1->tileChunks[nLocal5];
             void* pLocal12;
             *(Object_140412BB0_2*)&pArg1->p50 = *(Object_140412BB0_2*)&((Object_140412BB0_1*)sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal11, (D2AutomapTilesetStrc*)(&pLocal12), 0))->p00;
         }
@@ -1709,18 +1624,16 @@ static void sub_0000000140412BB0(D2AutomapTilesetStrc* pArg1)
         {
             if (nLocal5 < nLocal3 - 1)
             {
-                void* pLocal13 = &pArg1->n30;
 #line 656 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_SAY(sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal13)->operator[]((long long)nLocal5)) == pArg1->tilesPerChunk, (&c0 = *(D2AutomapTilesetStrc*)pArg1, &c1 = *(D2AutomapTilesetStrc*)(&nLocal5)), "tileChunks[i].GetNumFrames() == tilesPerChunk", "\"All tile chunks except the last must have the same number of tiles.\"", void* pLocal1 = &(&c0)->n30; int nLocal2 = sub_00000001415B69A0((Object_1415B69A0*)&((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->tileChunkPaths)); return sub_0000000140419D70(&record, (void*)"All tile chunks except the last must have the same number of tiles.", &(&c0)->tilesPerChunk, (&c1), &nLocal2););
-                void* pLocal14 = &pArg1->n30;
-                void* pLocal15 = &((Vector_14041CC50*)pLocal14)->operator[]((long long)nLocal5);
+                BC_ASSERT_SAY(sub_00000001415B69A0((Object_1415B69A0*)&pArg1->tileChunks[nLocal5]) == pArg1->tilesPerChunk, (&c0 = *pArg1, &c1 = *(D2AutomapTilesetStrc*)(&nLocal5)), "tileChunks[i].GetNumFrames() == tilesPerChunk", "\"All tile chunks except the last must have the same number of tiles.\"", int nLocal2 = sub_00000001415B69A0((Object_1415B69A0*)&(&c0)->tileChunks[*(int*)(&c1)]); return sub_0000000140419D70(&record, (void*)"All tile chunks except the last must have the same number of tiles.", &(&c0)->tilesPerChunk, (&c1), &nLocal2););
+                void* pLocal15 = &pArg1->tileChunks[nLocal5];
                 void* pLocal16;
 #line 659 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                BC_ASSERT_SAY(sub_000000014041CB00((Object_14041CB00*)sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal15, (D2AutomapTilesetStrc*)(&pLocal16), 0), (Object_140412BB0_2*)(&pArg1->p50)), (&c0 = *(D2AutomapTilesetStrc*)pArg1, &c1 = *(D2AutomapTilesetStrc*)(&nLocal5)), "tileChunks[i].GetSize() == tileSize", "\"All tile chunks must have the same dimensions.\"", void* pLocal1 = &(&c0)->n30; void* pLocal2 = &((Vector_14041CC50*)pLocal1)->operator[]((long long)(&c1)->tileChunkPaths); void* pLocal4; void* pLocal3 = sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal2, (D2AutomapTilesetStrc*)(&pLocal4), 0); void* pLocal5 = (&c1); void* pLocal6 = &(&c0)->p50; return ((bool(*)(D2AutomapTilesetStrc*, void*, void*, void*, void*))sub_0000000140419960)((D2AutomapTilesetStrc*)&record, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal3););
+                BC_ASSERT_SAY(sub_000000014041CB00((Object_14041CB00*)sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal15, (D2AutomapTilesetStrc*)(&pLocal16), 0), (Object_140412BB0_2*)(&pArg1->p50)), (&c0 = *pArg1, &c1 = *(D2AutomapTilesetStrc*)(&nLocal5)), "tileChunks[i].GetSize() == tileSize", "\"All tile chunks must have the same dimensions.\"", void* pLocal2 = &(&c0)->tileChunks[*(int*)(&c1)]; void* pLocal4; void* pLocal3 = sub_00000001415B6880((D2AutomapTilesetStrc*)pLocal2, (D2AutomapTilesetStrc*)(&pLocal4), 0); void* pLocal5 = (&c1); void* pLocal6 = &(&c0)->p50; return ((bool(*)(D2AutomapTilesetStrc*, void*, void*, void*, void*))sub_0000000140419960)((D2AutomapTilesetStrc*)&record, (void*)"All tile chunks must have the same dimensions.", pLocal6, pLocal5, pLocal3););
             }
         }
     }
-    int foundTiles = (nLocal3 - 1) * pArg1->tilesPerChunk + sub_00000001415B69A0((Object_1415B69A0*)sub_000000014041FF70((Object_14041FF70_1*)(&pArg1->n30)));
+    int foundTiles = (nLocal3 - 1) * pArg1->tilesPerChunk + sub_00000001415B69A0((Object_1415B69A0*)&pArg1->tileChunks.back());
     if (pArg1->totalTiles < 0)
     {
         pArg1->totalTiles = foundTiles;
@@ -1731,25 +1644,24 @@ static void sub_0000000140412BB0(D2AutomapTilesetStrc* pArg1)
 }
 
 // 0x0000000140412F60
-static void sub_0000000140412F60(D2AutomapTilesetStrc* pArg1)
+static void sub_0000000140412F60(AutomapTileset* pArg1)
 {
-    sub_00000001403C2B10(&pArg1->tileChunkPaths);
-    sub_00000001403C2B10(&pArg1->n18);
-    sub_0000000140420190((Object_140420190*)(&pArg1->n30));
+    pArg1->tileChunkPaths.clear();
+    pArg1->t18.clear();
+    pArg1->tileChunks.clear();
     pArg1->tilesPerChunk = -1;
     pArg1->totalTiles = -1;
 }
 
 // 0x0000000140412FC0
-static void* sub_0000000140412FC0(D2AutomapTilesetStrc* pArg1, int tileId, int* frameOut)
+static void* sub_0000000140412FC0(const AutomapTileset* pArg1, int tileId, int* frameOut)
 {
 #line 686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
     BC_ASSERT_TEXT(tileId >= 0 && tileId < pArg1->totalTiles, "0 <= tileId && tileId < totalTiles");
 #line 687 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
     BC_ASSERT(frameOut);
     *frameOut = tileId % pArg1->tilesPerChunk;
-    void* pLocal1 = &pArg1->n30;
-    return sub_000000014041CCC0(pLocal1, (void*)(long long)(tileId / pArg1->tilesPerChunk));
+    return (void*)&pArg1->tileChunks[tileId / pArg1->tilesPerChunk];
 }
 
 // 0x0000000140413090
@@ -1856,33 +1768,18 @@ static void sub_00000001404136B0(void* pArg1, void* pArg2)
     {
         return;
     }
-    Object_1404136B0_4 tLocal5 = {};
-    Object_1404136B0 tLocal1;
-    sub_000000014041C2F0(&tLocal1);
-    Object_1404136B0 tLocal2;
-    sub_000000014041C2F0(&tLocal2);
-    Object_1404136B0 tLocal3;
-    sub_000000014041C2F0(&tLocal3);
-    Object_1404136B0 tLocal4;
-    sub_000000014041C2F0(&tLocal4);
+    AutomapSave tLocal5 = {};
     tLocal5.n00 = ((Object_140413640*)g_0000000149D3D4B8)->n00;
-    tLocal5.n04 = ((Object_140413640*)g_0000000149D3D4B8)->n04;
+    tLocal5.nExtra = ((Object_140413640*)g_0000000149D3D4B8)->n04;
     tLocal5.n08 = ((Object_14036C280*)g_0000000149D2BAA0)->n04;
-    Group_1404136B0_6 tGroup6;
-
-    sub_000000014041C800(&tLocal1, sub_00000001404148C0(&tGroup6.tLocal6, &((Object_140413640*)g_0000000149D3D4B8)->n08, (Object_1404148C0_6*)(&tLocal5.n0C)));
-    sub_000000014041C640(&tGroup6.tLocal6);
-    sub_000000014041C800(&tLocal2, sub_00000001404148C0(&tGroup6.tLocal7, &((Object_140413640*)g_0000000149D3D4B8)->n30, (Object_1404148C0_6*)(&tLocal5.n10)));
-    sub_000000014041C640(&tGroup6.tLocal7);
-    sub_000000014041C800(&tLocal3, sub_00000001404148C0(&tGroup6.tLocal8, &((Object_140413640*)g_0000000149D3D4B8)->n58, (Object_1404148C0_6*)(&tLocal5.n14)));
-    sub_000000014041C640(&tGroup6.tLocal8);
-    sub_000000014041C800(&tLocal4, sub_00000001404148C0(&tGroup6.tLocal9, &((Object_140413640*)g_0000000149D3D4B8)->n80, (Object_1404148C0_6*)(&tLocal5.n18)));
-    sub_000000014041C640(&tGroup6.tLocal9);
-    if (tLocal5.n0C || tLocal5.n10 || tLocal5.n14 || tLocal5.n18)
+    tLocal5.t20 = sub_00000001404148C0(&((Object_140413640*)g_0000000149D3D4B8)->n08, &tLocal5.dwFloorSize);
+    tLocal5.t38 = sub_00000001404148C0(&((Object_140413640*)g_0000000149D3D4B8)->n30, &tLocal5.dwWallsSize);
+    tLocal5.t50 = sub_00000001404148C0(&((Object_140413640*)g_0000000149D3D4B8)->n58, &tLocal5.dwUnitsSize);
+    tLocal5.t68 = sub_00000001404148C0(&((Object_140413640*)g_0000000149D3D4B8)->n80, &tLocal5.dwExtraSize);
+    if (tLocal5.dwFloorSize || tLocal5.dwWallsSize || tLocal5.dwUnitsSize || tLocal5.dwExtraSize)
     {
-        sub_0000000140414440((Object_14041C6A0*)(&tLocal5), pArg1, pArg2);
+        sub_0000000140414440(&tLocal5, pArg1, pArg2);
     }
-    sub_000000014041C6A0((Object_14041C6A0*)(&tLocal5));
 }
 
 // 0x0000000140413880
@@ -1914,7 +1811,7 @@ static void sub_00000001404139F0()
 {
     for (int nTileset = 0; nTileset < 4; ++nTileset)
     {
-        sub_0000000140412BB0((D2AutomapTilesetStrc*)&s_tilesets[nTileset]);
+        sub_0000000140412BB0(&s_tilesets[nTileset]);
         D2PointFStrc scale = By_139F0::sub_000000014041CF60(By_139F0::sub_00000001403916E0((*(D2PointStrc*)&s_tilesets[nTileset].p50)), By_139F0::sub_00000001403916E0((*(const D2PointStrc(*)[4])&g_0000000145BE69C8)[nTileset]));
         if (nTileset == 0)
         {
@@ -2092,7 +1989,7 @@ static void* sub_0000000140414030(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140414440
-static void sub_0000000140414440(Object_14041C6A0* pArg1, void* pArg2, void* pArg3)
+static void sub_0000000140414440(AutomapSave* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = sub_0000000140414030(pArg2, pArg3);
     Object_140414440 tLocal2 = {};
@@ -2121,34 +2018,34 @@ static void sub_0000000140414440(Object_14041C6A0* pArg1, void* pArg2, void* pAr
     nLocal6 = 0;
     nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &nLocal6, 4, (void*)(unsigned long long)nLocal7);
     nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n00, 4, (void*)(unsigned long long)nLocal7);
-    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n04, 4, (void*)(unsigned long long)nLocal7);
+    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->nExtra, 4, (void*)(unsigned long long)nLocal7);
     nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n08, 4, (void*)(unsigned long long)nLocal7);
-    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n0C, 4, (void*)(unsigned long long)nLocal7);
-    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n10, 4, (void*)(unsigned long long)nLocal7);
-    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n14, 4, (void*)(unsigned long long)nLocal7);
-    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->n18, 4, (void*)(unsigned long long)nLocal7);
-    if (pArg1->n0C != 0)
+    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->dwFloorSize, 4, (void*)(unsigned long long)nLocal7);
+    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->dwWallsSize, 4, (void*)(unsigned long long)nLocal7);
+    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->dwUnitsSize, 4, (void*)(unsigned long long)nLocal7);
+    nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, &pArg1->dwExtraSize, 4, (void*)(unsigned long long)nLocal7);
+    if (pArg1->dwFloorSize != 0)
     {
-        int nLocal8 = pArg1->n0C;
-        void* pLocal9 = sub_00000001404201F0(&pArg1->n20);
+        int nLocal8 = pArg1->dwFloorSize;
+        void* pLocal9 = pArg1->t20.data();
         nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, pLocal9, nLocal8, (void*)(unsigned long long)nLocal7);
     }
-    if (pArg1->n10 != 0)
+    if (pArg1->dwWallsSize != 0)
     {
-        int nLocal10 = pArg1->n10;
-        void* pLocal11 = sub_00000001404201F0(&pArg1->n38);
+        int nLocal10 = pArg1->dwWallsSize;
+        void* pLocal11 = pArg1->t38.data();
         nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, pLocal11, nLocal10, (void*)(unsigned long long)nLocal7);
     }
-    if (pArg1->n14 != 0)
+    if (pArg1->dwUnitsSize != 0)
     {
-        int nLocal12 = pArg1->n14;
-        void* pLocal13 = sub_00000001404201F0(&pArg1->n50);
+        int nLocal12 = pArg1->dwUnitsSize;
+        void* pLocal13 = pArg1->t50.data();
         nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, pLocal13, nLocal12, (void*)(unsigned long long)nLocal7);
     }
-    if (pArg1->n18 != 0)
+    if (pArg1->dwExtraSize != 0)
     {
-        int nLocal14 = pArg1->n18;
-        void* pLocal15 = sub_00000001404201F0(&pArg1->n68);
+        int nLocal14 = pArg1->dwExtraSize;
+        void* pLocal15 = pArg1->t68.data();
         nLocal7 += ((int(*)(void*, void*, int, void*))sub_00000001419FA980)(pLocal1, pLocal15, nLocal14, (void*)(unsigned long long)nLocal7);
     }
 }
@@ -2167,31 +2064,17 @@ struct List_140420020
 };
 
 // 0x00000001404148C0
-static void* sub_00000001404148C0(void* pArg1, void* pArg2, Object_1404148C0_6* pArg3)
+static blz::vector<unsigned short> sub_00000001404148C0(void* pArg2, int* pnBytes)
 {
-    Object_140395660 tLocal1;
-    sub_000000014041C2F0(&tLocal1);
+    blz::vector<unsigned short> tCells;
     for (Object_140413090_1& tLocal5 : *(List_140420020*)pArg2)
     {
         if (!tLocal5.n00)
-        {
-            unsigned short aLocal7[] = { (*(unsigned short*)&tLocal5.n02), (*(unsigned short*)&tLocal5.n04), (*(unsigned short*)&tLocal5.n08) };
-            Object_1404148C0_2 tLocal8;
-            Object_1404148C0_3 tLocal6;
-            tLocal8 = *(Object_1404148C0_2*)sub_000000014041C160(&tLocal6, aLocal7, (char*)aLocal7 + 6);
-            void* pLocal9 = sub_0000000140420460((Object_140420460*)(&tLocal1));
-            Object_1404148C0_2 tLocal10;
-            tLocal10 = tLocal8;
-            sub_0000000140420620(&tLocal1, pLocal9, &tLocal10);
-        }
+            tCells.insert(tCells.end(), { (unsigned short)tLocal5.n02, (unsigned short)tLocal5.n04, (unsigned short)tLocal5.n08 });
     }
-    if (pArg3)
-    {
-        pArg3->n00 = (short)(unsigned short)((long long)sub_0000000140420FD0(&tLocal1) << 1);
-    }
-    sub_000000014041C290(pArg1, &tLocal1);
-    sub_000000014041C640(&tLocal1);
-    return pArg1;
+    if (pnBytes)
+        *pnBytes = (short)(unsigned short)(tCells.size() * 2);
+    return tCells;
 }
 
 // 0x0000000140414A70
@@ -2240,7 +2123,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
             if (tFrame1.tLocal3.n60 != ((Object_140413640*)g_0000000149D3D4B8)->n00)
             {
                 AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
-                sub_000000014041C6A0((Object_14041C6A0*)(&tFrame1.tLocal3.n60));
+                ((AutomapSave*)&tFrame1.tLocal3.n60)->AutomapSave::~AutomapSave();
                 return;
             }
             if (tFrame1.tLocal3.dwFloorSize)
@@ -2255,7 +2138,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 for (; (void*)(unsigned long long)nLocal8 < tFrame1.tLocal3.p20; nLocal8 += 3)
                 {
 #line 1342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal7), (void*)(unsigned long long)nLocal8))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles)
+                    if (BC_VERIFY_TEXT(s_tilesets[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal7), (void*)(unsigned long long)nLocal8))->n00 >= s_tilesets[0].totalTiles)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -2282,7 +2165,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 for (; (void*)(unsigned long long)nLocal14 < tFrame1.tLocal3.p30; nLocal14 += 3)
                 {
 #line 1363 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal13), (void*)(unsigned long long)nLocal14))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles)
+                    if (BC_VERIFY_TEXT(s_tilesets[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal13), (void*)(unsigned long long)nLocal14))->n00 >= s_tilesets[0].totalTiles)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -2311,7 +2194,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                     for (; (void*)(unsigned long long)tFrame1.nLocal20 < tFrame1.tLocal3.p40; tFrame1.nLocal20 += 3)
                     {
 #line 1388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                        if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal19), (void*)(unsigned long long)tFrame1.nLocal20))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[0].totalTiles)
+                        if (BC_VERIFY_TEXT(s_tilesets[0].totalTiles > 0, "s_tilesets[int(AutoMapTilesetId::Default)].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.pLocal19), (void*)(unsigned long long)tFrame1.nLocal20))->n00 >= s_tilesets[0].totalTiles)
                         {
                             AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                             break;
@@ -2346,7 +2229,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 for (; (void*)(unsigned long long)tFrame1.nLocal25 < tFrame1.tLocal3.p50; tFrame1.nLocal25 += 3)
                 {
 #line 1416 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
-                    if (BC_VERIFY_TEXT(((D2AutomapTilesetStrc*)((char*)s_tilesets))[tFrame1.tLocal3.n64].totalTiles > 0, "s_tilesets[tAutoData.nExtra].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.tLocal3), (void*)(unsigned long long)tFrame1.nLocal25))->n00 >= ((D2AutomapTilesetStrc*)((char*)s_tilesets))[tFrame1.tLocal3.n64].totalTiles)
+                    if (BC_VERIFY_TEXT(s_tilesets[tFrame1.tLocal3.n64].totalTiles > 0, "s_tilesets[tAutoData.nExtra].totalTiles > 0") && ((Object_140414AF0_3*)sub_000000014041CBB0((short**)(&tFrame1.tLocal3), (void*)(unsigned long long)tFrame1.nLocal25))->n00 >= s_tilesets[tFrame1.tLocal3.n64].totalTiles)
                     {
                         AUTOMAP_UnlinkAutomapLayer(pLocal1, tFrame1.aLocal2, tFrame1.nLocal4);
                         break;
@@ -2362,7 +2245,7 @@ static void AUTOMAP_LoadAutomapLayer(void* pArg1, void* pArg2)
                 sub_000000014041C5E0(&tFrame1.tLocal3);
             }
             tFrame1.nLocal4 = tFrame1.nLocal5;
-            sub_000000014041C6A0((Object_14041C6A0*)(&tFrame1.tLocal3.n60));
+            ((AutomapSave*)&tFrame1.tLocal3.n60)->AutomapSave::~AutomapSave();
         }
     }
 }
@@ -2554,7 +2437,7 @@ static float sub_0000000140415DA0(int nArg1, Object_140415DA0_2 tArg2, Object_14
 static void sub_0000000140415F50(int nArg1, void* pArg2, Object_140413190* pArg3, void* pArg4)
 {
     Frame_140415F50_1 tFrame1;
-    tFrame1.pLocal1 = (D2AutomapTilesetStrc*)((char*)s_tilesets) + nArg1;
+    tFrame1.pLocal1 = s_tilesets + nArg1;
     tFrame1.tLocal2.n10 = ((long long*)g_0000000145BE69C8)[nArg1];
     sub_000000014041BE50((Object_14041BE50*)(&tFrame1.tLocal3), *(int*)((char*)&tFrame1.tLocal2 + 16), *(int*)((char*)&tFrame1.tLocal2 + 20));
     ((void*(*)(void*, void*, void*))sub_000000014041E320)(&tFrame1.tLocal4, &pArg3->n00, &tFrame1.tLocal3);
@@ -2571,18 +2454,18 @@ static void sub_0000000140415F50(int nArg1, void* pArg2, Object_140413190* pArg3
     sub_0000000140420B00((Object_140420350*)pArg2, &tFrame1.tLocal2.n08, &tFrame1.tLocal8.n38);
     for (; sub_000000014041CB60(&tFrame1.tLocal2.n08, sub_0000000140420420(pArg2, &tFrame1.pLocal12)) && (tFrame1.pLocal13 = sub_000000014041CDA0((Object_14041CDA0**)(&tFrame1.tLocal2.n08)), sub_000000014041CFC0(tFrame1.pLocal13, &tFrame1.tLocal8.n48)); sub_000000014041CEC0((Object_14041CEC0*)(&tFrame1.tLocal2.n08), (Object_14041CEC0_1*)(&tFrame1.pLocal11), 0))
     {
-        if (sub_000000014041E1D0((Object_14041E1D0*)(&tFrame1.tLocal4), ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04) && (tFrame1.tLocal2.p18 = ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04, *(int*)((char*)&tFrame1.tLocal2 + 28) -= *(int*)((char*)&tFrame1.tLocal2 + 20), sub_0000000140413590(pArg3, &tFrame1.tLocal2.p20, tFrame1.tLocal2.p18), sub_000000014040DD50((Object_14040DD50*)(&tFrame1.tLocal8.n58)), tFrame1.pLocal14 = sub_0000000140412FC0((D2AutomapTilesetStrc*)tFrame1.pLocal1, ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->n02, &tFrame1.tLocal8.n70), tFrame1.pLocal15 = sub_00000001403576C0((Object_1403576C0_1*)(&tFrame1.tLocal2.p20), (Object_1403576C0_2*)(&tFrame1.pLocal7)), tFrame1.pLocal16 = sub_0000000140357670((D2PointStrc*)(&tFrame1.pLocal15), (D2PointStrc*)(&pArg3->n28)), tFrame1.tLocal8.f68 = ((float(*)(int, void*, void*))sub_0000000140415DA0)(nArg1, tFrame1.pLocal16, pArg4), sub_00000001415B6B30((Object_1415B69A0*)tFrame1.pLocal14, (Object_1415B6B30_1*)(&tFrame1.tLocal2.p20), (Object_1415B7510*)(&tFrame1.tLocal8.n58), pArg3->f38), g_0000000149D3DBD1) && (sub_000000014040D670((D2RectStrc*)(&tFrame1.tLocal17), tFrame1.tLocal2.p20, tFrame1.tLocal2.p28), tFrame1.pLocal18 = sub_000000014158F4B0(), tFrame1.pLocal19 = ((void*(*)(void*, void*, void*))sub_000000014041E320)(&tFrame1.tLocal8.n28, &tFrame1.tLocal17, g_0000000145BE7218), tFrame1.pLocal20 = tFrame1.pLocal18, sub_000000014041E1D0((Object_14041E1D0*)tFrame1.pLocal19, tFrame1.pLocal20)) && (tFrame1.pLocal21 = sub_000000014158F4B0(), tFrame1.tLocal2.p00 = sub_0000000140357670((D2PointStrc*)sub_000000014041E4D0(&tFrame1.tLocal17, (Object_14041E4D0*)(&tFrame1.pLocal22)), (D2PointStrc*)(&tFrame1.pLocal21)), tFrame1.tLocal2.n30 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 0)), tFrame1.tLocal2.n34 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 4)), tFrame1.tLocal2.p00 = (void*)(*(long long*)((char*)&tFrame1.tLocal2 + 48)), tFrame1.nLocal23 = *(int*)((char*)&tFrame1.tLocal2 + 0) * *(int*)((char*)&tFrame1.tLocal2 + 0) + *(int*)((char*)&tFrame1.tLocal2 + 4) * *(int*)((char*)&tFrame1.tLocal2 + 4), tFrame1.nLocal23 <= g_0000000149D3D4F8))
+        if (sub_000000014041E1D0((Object_14041E1D0*)(&tFrame1.tLocal4), ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04) && (tFrame1.tLocal2.p18 = ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->p04, *(int*)((char*)&tFrame1.tLocal2 + 28) -= *(int*)((char*)&tFrame1.tLocal2 + 20), sub_0000000140413590(pArg3, &tFrame1.tLocal2.p20, tFrame1.tLocal2.p18), sub_000000014040DD50((Object_14040DD50*)(&tFrame1.tLocal8.n58)), tFrame1.pLocal14 = sub_0000000140412FC0((AutomapTileset*)tFrame1.pLocal1, ((Object_140415F50_8*)sub_000000014041CD50((Object_14041CD50**)(&tFrame1.tLocal2.n08)))->n02, &tFrame1.tLocal8.n70), tFrame1.pLocal15 = sub_00000001403576C0((Object_1403576C0_1*)(&tFrame1.tLocal2.p20), (Object_1403576C0_2*)(&tFrame1.pLocal7)), tFrame1.pLocal16 = sub_0000000140357670((D2PointStrc*)(&tFrame1.pLocal15), (D2PointStrc*)(&pArg3->n28)), tFrame1.tLocal8.f68 = ((float(*)(int, void*, void*))sub_0000000140415DA0)(nArg1, tFrame1.pLocal16, pArg4), sub_00000001415B6B30((Object_1415B69A0*)tFrame1.pLocal14, (Object_1415B6B30_1*)(&tFrame1.tLocal2.p20), (Object_1415B7510*)(&tFrame1.tLocal8.n58), pArg3->f38), g_0000000149D3DBD1) && (sub_000000014040D670((D2RectStrc*)(&tFrame1.tLocal17), tFrame1.tLocal2.p20, tFrame1.tLocal2.p28), tFrame1.pLocal18 = sub_000000014158F4B0(), tFrame1.pLocal19 = ((void*(*)(void*, void*, void*))sub_000000014041E320)(&tFrame1.tLocal8.n28, &tFrame1.tLocal17, g_0000000145BE7218), tFrame1.pLocal20 = tFrame1.pLocal18, sub_000000014041E1D0((Object_14041E1D0*)tFrame1.pLocal19, tFrame1.pLocal20)) && (tFrame1.pLocal21 = sub_000000014158F4B0(), tFrame1.tLocal2.p00 = sub_0000000140357670((D2PointStrc*)sub_000000014041E4D0(&tFrame1.tLocal17, (Object_14041E4D0*)(&tFrame1.pLocal22)), (D2PointStrc*)(&tFrame1.pLocal21)), tFrame1.tLocal2.n30 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 0)), tFrame1.tLocal2.n34 = sub_0000000143AAECE0(*(int*)((char*)&tFrame1.tLocal2 + 4)), tFrame1.tLocal2.p00 = (void*)(*(long long*)((char*)&tFrame1.tLocal2 + 48)), tFrame1.nLocal23 = *(int*)((char*)&tFrame1.tLocal2 + 0) * *(int*)((char*)&tFrame1.tLocal2 + 0) + *(int*)((char*)&tFrame1.tLocal2 + 4) * *(int*)((char*)&tFrame1.tLocal2 + 4), tFrame1.nLocal23 <= g_0000000149D3D4F8))
         {
             if (tFrame1.nLocal23 < g_0000000149D3D4F8)
             {
-                sub_0000000140420130(g_0000000149D3B338);
+                g_0000000149D3B338.clear();
                 g_0000000149D3D4F8 = tFrame1.nLocal23;
             }
             tFrame1.tLocal8.n00 = nArg1;
             tFrame1.tLocal8.p08 = tFrame1.pLocal14;
             tFrame1.tLocal8.n10 = tFrame1.tLocal8.n70;
             *(D2RectStrc*)(&tFrame1.tLocal8.n14) = *(D2RectStrc*)(&tFrame1.tLocal17);
-            sub_0000000140420BA0(g_0000000149D3B338, &tFrame1.tLocal8);
+            g_0000000149D3B338.push_back((AutomapHit&&)*(AutomapHit*)&tFrame1.tLocal8);
         }
     }
 }
@@ -3060,38 +2943,10 @@ void* sub_000000014041AAD0(void* pArg1, void* pArg2, unsigned char nArg3)
     return (void*)((long long)pArg2 - (long long)pArg1 >> 1);
 }
 
-// 0x000000014041AB60
-void* sub_000000014041AB60(short** pArg1, short* pArg2, void* pArg3, void* pArg4)
-{
-    long long nLocal1 = pArg2 - *pArg1;
-    void* pLocal2 = sub_000000014041B5D0(pArg3, pArg4);
-    Object_14041AB60 tLocal3;
-    ((void*(*)(void*, void*, void*, void*))sub_00000001404206B0)(pArg1, &tLocal3, pArg2, pLocal2);
-    pLocal2 = sub_000000014041B590(tLocal3.p00, tLocal3.p08);
-    if (pLocal2 > nullptr)
-    {
-        void* pLocal4 = pArg3;
-        sub_000000014041B100(&pLocal4, pLocal2);
-        sub_000000014041B4B0(pArg3, pLocal4, tLocal3.p00);
-        pArg3 = pLocal4;
-    }
-    unsigned char nLocal5;
-    sub_000000014041AD80(pArg3, pArg4, tLocal3.p08, nLocal5);
-    return &(*pArg1)[nLocal1];
-}
-
 // 0x000000014041AD50
 void sub_000000014041AD50(Object_14041AD50* pArg1, Object_14041AD50* pArg2, unsigned char nArg3)
 {
     *pArg1 = *pArg2;
-}
-
-// 0x000000014041AD80
-void* sub_000000014041AD80(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
-{
-    unsigned long long nLocal1 = (long long)((char*)pArg2 - (char*)pArg1) >> 1;
-    memcpy(pArg3, pArg1, nLocal1 * 2);
-    return (short*)pArg3 + (nLocal1);
 }
 
 // 0x000000014041AE00
@@ -3111,16 +2966,6 @@ void* sub_000000014041AEA0(void* pArg1, void* pArg2, short* pArg3, unsigned char
     for (; sub_00000001404190A0(&pArg1, &pArg2); ++pArg3, sub_000000014041CE90((Object_14041CE90**)(&pArg1)))
     {
         *pArg3 = *(short*)sub_000000014041CD80(&pArg1);
-    }
-    return pArg3;
-}
-
-// 0x000000014041AF30
-void* sub_000000014041AF30(short* pArg1, short* pArg2, short* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        *pArg3 = *pArg1;
     }
     return pArg3;
 }
@@ -3165,14 +3010,6 @@ void sub_000000014041B350(void* pArg1, void* pArg2, int nArg3)
     Object_14041B350 tLocal1;
     sub_0000000143777850(&tLocal1, (void*)256, nArg3);
     _bcEnumToDebugString(pArg1, pArg2, &tLocal1, sub_000000014041B160(nArg3, (void*)"{?}"));
-}
-
-// 0x000000014041B4B0
-void* sub_000000014041B4B0(void* pArg1, void* pArg2, void* pArg3)
-{
-    unsigned long long nLocal1 = (long long)((char*)pArg2 - (char*)pArg1) >> 1;
-    memcpy(pArg3, pArg1, nLocal1 * 2);
-    return (short*)pArg3 + (nLocal1);
 }
 
 // 0x000000014041B520
@@ -3221,18 +3058,6 @@ void* sub_000000014041B7D0(void* pOwner, unsigned long long nCount)
     return pOwner;
 }
 
-// 0x000000014041B940
-void* sub_000000014041B940(Object_14041B940* pArg1, Object_14041B940* pArg2, short* pArg3)
-{
-    while (pArg1 != pArg2)
-    {
-        --pArg2;
-        --pArg3;
-        *pArg3 = *(short*)sub_000000014041B870(pArg2);
-    }
-    return pArg3;
-}
-
 // 0x000000014041BE50
 void* sub_000000014041BE50(Object_14041BE50* pArg1, int nArg2, int nArg3)
 {
@@ -3268,15 +3093,6 @@ void* sub_000000014041C380(Object_14041C380* pArg1)
 void sub_000000014041C550(void** pArg1)
 {
     sub_000000014041EED0(pArg1, *pArg1);
-}
-
-// 0x000000014041C6A0
-static void sub_000000014041C6A0(Object_14041C6A0* pArg1)
-{
-    sub_000000014041C640(&pArg1->n68);
-    sub_000000014041C640(&pArg1->n50);
-    sub_000000014041C640(&pArg1->n38);
-    sub_000000014041C640(&pArg1->n20);
 }
 
 // 0x000000014041C710
@@ -3433,16 +3249,14 @@ void sub_000000014041D8A0(Object_14041D8A0* pArg1, Object_141999910* pArg2)
 // 0x000000014041D970
 void sub_000000014041D970(Object_14041D970_1* pArg1, ...)
 {
-    void* pLocal1 = &pArg1->p00->n30;
-    int nLocal2 = sub_00000001415B69A0(sub_000000014041CC50(pLocal1, (void*)(long long)*pArg1->p08));
+    int nLocal2 = sub_00000001415B69A0(&((AutomapTileset*)pArg1->p00)->tileChunks[*pArg1->p08]);
     sub_0000000140419D70(g_0000000149951DE0, (void*)"All tile chunks except the last must have the same number of tiles.", &pArg1->p00->n48, pArg1->p08, &nLocal2);
 }
 
 // 0x000000014041DA20
 void sub_000000014041DA20(Object_14041DA20_1* pArg1, ...)
 {
-    void* pLocal1 = &pArg1->p00->n30;
-    void* pLocal2 = sub_000000014041CC50(pLocal1, (void*)(long long)*pArg1->p08);
+    void* pLocal2 = &((AutomapTileset*)pArg1->p00)->tileChunks[*pArg1->p08];
     void* pLocal3;
     void* pLocal4 = sub_00000001415B6880(pLocal2, &pLocal3, 0);
     int* pLocal5 = pArg1->p08;
@@ -3542,40 +3356,6 @@ void sub_000000014041E940(void* pArg1, void* pArg2)
     }
 }
 
-// 0x000000014041EA30
-void sub_000000014041EA30(Object_140395660* pArg1, Object_14041EA30* pArg2)
-{
-    if (sub_0000000140419090(pArg1, pArg2) || pArg2->n10 >> 63 & 1)
-    {
-        (*(void **)&pArg1->n08) = 0;
-        unsigned char nLocal2;
-        unsigned char nLocal1 = nLocal2;
-        unsigned char nLocal3 = nLocal1;
-        void* pLocal5;
-        void* pLocal4 = ((Object_14041EA30_2*)sub_000000014041C1A0(&pLocal5, (short*)pArg2->p00 + (pArg2->n08)))->p00;
-        void* pLocal6 = pLocal4;
-        Object_14041EA30_3 tLocal8;
-        void* pLocal7 = ((Object_14041EA30_2*)sub_000000014041C1A0(&tLocal8, pArg2->p00))->p00;
-        void* pLocal9 = pLocal7;
-        sub_000000014041A890(pArg1, pLocal9, pLocal6, nLocal3);
-        return;
-    }
-    sub_000000014041FBE0(pArg1, pArg2->p00);
-    (*(void **)&pArg1->n08) = (void*)pArg2->n08;
-    ((Bits64_0_63*)&pArg1->p10)->b = pArg2->n10 & 0x7FFFFFFFFFFFFFFFLL;
-    pArg2->p00 = 0;
-    pArg2->n08 = 0;
-    pArg2->n10 &= 0x8000000000000000ULL;
-}
-
-// 0x000000014041ED70
-void sub_000000014041ED70(Object_140395660* pArg1)
-{
-    unsigned char nLocal1;
-    sub_000000014041AA30(pArg1->p00, (short*)pArg1->p00 + (pArg1->n08), nLocal1);
-    sub_000000014041EC50(pArg1);
-}
-
 // 0x000000014041EE70
 static void sub_000000014041EE70(void* pArg1, void* pArg2)
 {
@@ -3598,27 +3378,11 @@ static void sub_000000014041EED0(void* pArg1, void* pArg2)
     }
 }
 
-// 0x000000014041FD60
-void sub_000000014041FD60(Array_14041FD60* pArray, void* pTo)
-{
-    unsigned char uTag0;
-    unsigned char uTag1;
-    sub_000000014041B020((Object_14041B020_1*)(pArray->pData), &pArray->pData[pArray->nSize], (Object_14041B020*)pTo, uTag0);
-    sub_000000014041AA70((Object_14041AA70*)(pArray->pData), &pArray->pData[pArray->nSize], uTag1);
-    sub_000000014041ED10(pArray);
-}
-
 // 0x000000014041FDF0
 void sub_000000014041FDF0(void* pArg1, void* pArg2)
 {
     Object_14041FDF0_1* pLocal1 = (Object_14041FDF0_1*)sub_00000001436E8960();
     ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 << 1), 16);
-}
-
-// 0x000000014041FF70
-void* sub_000000014041FF70(Object_14041FF70_1* pArg1)
-{
-    return &pArg1->p00[(long long)((char*)pArg1->p08 - 1)];
 }
 
 // 0x000000014041FFC0
@@ -3637,76 +3401,10 @@ static void sub_00000001404200C0(Object_1404200C0* pArg1)
     pArg1->p20 = nullptr;
 }
 
-// 0x0000000140420190
-void sub_0000000140420190(Object_140420190* pArg1)
-{
-    unsigned char nLocal1;
-    sub_000000014041AA70((Object_14041AA70*)(pArg1->p00), (Object_14041AA70*)pArg1->p00 + (pArg1->n08), nLocal1);
-    pArg1->n08 = 0;
-}
-
 // 0x0000000140420350
 static bool sub_0000000140420350(Object_140420350* pArg1)
 {
     return !pArg1->p20;
-}
-
-// 0x0000000140420620
-void* sub_0000000140420620(void* pArg1, void* pArg2, void* pArg3)
-{
-    unsigned char nLocal2;
-    unsigned char nLocal1 = nLocal2;
-    unsigned char nLocal3 = nLocal1;
-    void* pLocal4 = sub_0000000140420400(pArg3);
-    void* pLocal5 = sub_0000000140420000(pArg3);
-    return ((void*(*)(short**, short*, void*, void*, unsigned char))sub_000000014041AB60)((short**)pArg1, (short*)pArg2, pLocal5, pLocal4, nLocal3);
-}
-
-// 0x00000001404206B0
-void* sub_00000001404206B0(Object_140395660* pArg1, void* pArg2, void* pArg3, unsigned long long nArg4)
-{
-    void* pLocal1 = pArg3;
-    unsigned long long nLocal2 = (long long)((char*)pLocal1 - (char*)pArg1->p00) >> 1;
-    unsigned long long nLocal3 = (unsigned long long)(*(void **)&pArg1->n08);
-    (*(void **)&pArg1->n08) = (char*)(*(void **)&pArg1->n08) + nArg4;
-    Object_1404206B0_2 tLocal5;
-    if (nLocal3 + nArg4 <= (unsigned long long)((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL))
-    {
-        if (nLocal2 + nArg4 < nLocal3)
-        {
-            unsigned char nLocal4;
-            sub_000000014041AF30((short*)(&((Object_1404206B0_1*)((char*)((short*)pArg1->p00 + (nLocal3)) - nArg4 * 2))->n00), (short*)pArg1->p00 + (nLocal3), (short*)pArg1->p00 + (nLocal3), nLocal4);
-            sub_000000014041B940((Object_14041B940*)pLocal1, (Object_14041B940*)((char*)((short*)pArg1->p00 + (nLocal3)) - nArg4 * 2), (short*)pArg1->p00 + (nLocal3));
-            tLocal5.p00 = pLocal1;
-            tLocal5.p08 = (short*)pLocal1 + (nArg4);
-            tLocal5.p10 = (short*)pLocal1 + (nArg4);
-        }
-        else
-        {
-            unsigned char nLocal6;
-            sub_000000014041AF30((short*)pLocal1, (short*)pArg1->p00 + (nLocal3), (short*)((short*)pArg1->p00 + (nLocal2)) + (nArg4), nLocal6);
-            tLocal5.p00 = pLocal1;
-            tLocal5.p08 = (short*)pArg1->p00 + (nLocal3);
-            tLocal5.p10 = (short*)((short*)pArg1->p00 + (nLocal2)) + (nArg4);
-        }
-    }
-    else
-    {
-        void* pLocal7 = sub_000000014041EF50(pArg1, (void*)(nLocal3 + nArg4));
-        unsigned char nLocal9;
-        void* pLocal8 = sub_000000014041AF30((short*)pArg1->p00, (short*)pLocal1, (short*)pLocal7, nLocal9);
-        unsigned char nLocal10;
-        sub_000000014041AF30((short*)pLocal1, (short*)pArg1->p00 + (nLocal3), (short*)pLocal8 + (nArg4), nLocal10);
-        unsigned char nLocal11;
-        sub_000000014041AA30(pArg1->p00, (short*)pArg1->p00 + (nLocal3), nLocal11);
-        sub_000000014041EC50(pArg1);
-        sub_000000014041FBE0(pArg1, pLocal7);
-        tLocal5.p00 = pLocal8;
-        tLocal5.p08 = pLocal8;
-        tLocal5.p10 = (short*)pLocal8 + (nArg4);
-    }
-    *(Object_1404206B0_2*)pArg2 = *(Object_1404206B0_2*)(&tLocal5);
-    return pArg2;
 }
 
 // 0x0000000140420B00
@@ -3716,10 +3414,4 @@ static void* sub_0000000140420B00(Object_140420350* pArg1, void* pArg2, void* pA
     return pArg2;
 }
 
-// 0x0000000140420B80
-void* sub_0000000140420B80(void* pArg1)
-{
-    return (void*)0x7FFFFFFFFFFFFFF;
-}
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014041B8C0, 0x000000014041C860, 0x000000014041CC50, 0x000000014041DEA0, 0x0000000140420E90
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014041B8C0, 0x000000014041C860, 0x000000014041CC50, 0x000000014041DEA0

@@ -1,5 +1,5 @@
 // Source/D2Client/Debug/DebugMacro.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 315 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 282 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -49,17 +49,13 @@ struct Object_140384120;
 struct Object_140384120_1;
 struct Object_1403C3130;
 struct Object_1403C4D90;
-struct Object_1403C52C0;
-struct Object_1403C52C0_3;
 struct Object_1403C54B0;
-struct Object_1403C54B0_1;
 struct Object_1403C54B0_3;
 struct Object_1403C5600;
 struct Object_1403C5680_1;
 struct Object_1403C5680_2;
 struct Object_1403C5680_4;
 struct Object_1403C5680_5;
-struct Object_1403C57E0;
 struct Object_1403C6890;
 struct Object_1403C6890_2;
 struct Object_1403C6890_3;
@@ -79,12 +75,9 @@ struct Object_1403D1920;
 struct Object_1403D1B80;
 struct Object_1403D2770;
 struct Object_1403D2960;
-struct Object_1403D2A90_1;
 struct Object_1403D3060;
 struct Object_1403D3880_1;
 struct Object_1403D3880_inCEC70;
-struct Object_1403D3AC0;
-struct Object_1403D3AC0_1;
 struct Object_1403D3FA0;
 struct Object_1403D4230_1;
 struct Object_1403D42B0_1;
@@ -113,10 +106,8 @@ struct Object_1403D5D10;
 struct Object_1403D5D40;
 struct Object_1403D7010_2;
 struct Object_1403D8FC0_1;
-struct Object_1403D95B0_1;
 struct Object_1403D9620_1;
 struct Object_1403D9620_2;
-struct Object_1403D99D0_1;
 struct Object_1403D9BA0;
 struct Object_1403D9CF0;
 struct Object_1403D9E30;
@@ -129,7 +120,6 @@ struct Object_1403DB270_1;
 struct Object_1403DB3B0_1;
 struct Object_1403DBE10;
 struct Object_1403DBE80;
-struct Object_1403DBE80_1;
 struct Object_1403DBF50;
 struct Object_1403DBF50_1;
 struct Object_1403DC2A0;
@@ -161,10 +151,7 @@ struct Object_1403E1C80_2;
 struct Object_1403E1C80_3;
 struct Object_1403E2620;
 struct Object_1403E2F70;
-struct Object_1403E2F70_1;
 struct Object_1403E2FC0;
-struct Object_1403E3F00;
-struct Object_1403E3F00_1;
 struct Object_1403E4020;
 struct Object_1403E4020_1;
 struct Object_1403E4250;
@@ -312,14 +299,6 @@ struct Object_1403CA780
 {
     void* _unk0x00[3];
 };
-struct Object_1403C57E0
-{
-    char _unk0x00[0x38];
-};
-struct Object_1403E2F70_1
-{
-    void* _unk0x00[7];
-};
 struct Object_1403D9EE0_1
 {
     unsigned char n00;                      // 0x00
@@ -335,23 +314,6 @@ struct Object_1403DC390_2
     void* _unk0x08;
     unsigned long long n10;                 // 0x10
     unsigned char n18;                      // 0x18
-};
-struct Object_1403C52C0
-{
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
-    char _unk0x1C[0x4];
-    void* p20;                          // 0x20
-};
-struct Object_1403C52C0_3
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    long long n28;                      // 0x28
-};
-struct Object_1403C54B0_1
-{
-    void* _unk0x00[5];
 };
 struct Object_1403C54B0_3
 {
@@ -465,10 +427,6 @@ struct Object_1403D2770
 struct Object_1403D2960
 {
     char _unk0x00[0x10];
-};
-struct Object_1403D2A90_1
-{
-    char _unk0x00[0x3C0];
 };
 struct Object_1403D3060
 {
@@ -633,11 +591,6 @@ struct Object_1403D8FC0_1
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_1403D95B0_1
-{
-    char _unk0x00[0x28];
-    unsigned char n28;                  // 0x28
-};
 struct Object_1403D9620_1
 {
     Object_1403D9620_2* p00;                // 0x00
@@ -648,12 +601,6 @@ struct Object_1403D9620_2
 {
     char _unk0x00[0x18];
     unsigned char n18;                      // 0x18
-};
-struct Object_1403D99D0_1
-{
-    char _unk0x00[0x28];
-    unsigned char n28;                      // 0x28
-    char _unk0x29[0x397];
 };
 struct Object_1403D9BA0
 {
@@ -704,11 +651,6 @@ struct Object_1403DBE10
 struct Object_1403DBE80
 {
     void* _unk0x00[3];
-};
-struct Object_1403DBE80_1
-{
-    char _unk0x00[0x90];
-    unsigned char n90;                      // 0x90
 };
 struct Object_1403DBF50
 {
@@ -870,15 +812,6 @@ struct Object_1403E30E0_1
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
 };
-struct Object_1403E3F00
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_1403E3F00_1
-{
-    Object_1403E3F00* p00;              // 0x00
-};
 struct Object_1403E4020
 {
     char _unk0x00[0x8];
@@ -1025,7 +958,8 @@ extern unsigned char g_000000014994C6A9;   // 0x000000014994C6A9
 extern char g_0000000149D35070[];   // 0x0000000149D35070
 extern int g_0000000149D35210;   // 0x0000000149D35210
 extern char g_0000000149D35220[];   // 0x0000000149D35220
-extern char g_0000000149D35120[];   // 0x0000000149D35120
+extern DebugMacroRun g_0000000149D35120;   // 0x0000000149D35120
+// iblis: differs the macro that is running, by its own type
 extern char g_0000000149D35148[];   // 0x0000000149D35148
 extern bool g_0000000149D351C8;   // 0x0000000149D351C8
 extern char g_0000000145BDAF3B[];   // 0x0000000145BDAF3B
@@ -1089,8 +1023,8 @@ bool sub_000000014295A7F0(void*, int*, bool (*)(void*, int, void*), void*, int, 
 void sub_00000001437D55F0(void*, size_t);   // 0x00000001437D55F0
 // iblis: differs the caller's types
 
-static void sub_00000001403C5680(void* pArg1, void* pArg2);
-static void sub_00000001403C57E0(unsigned char* pArg1, Object_1403E41F0* pArg2);
+static void sub_00000001403C5680(blz::vector<DebugMacroCommand>* pArg1, void* pArg2);
+static void sub_00000001403C57E0(unsigned char* pArg1, blz::vector<DebugMacroCommand>* pArg2);
 void sub_00000001403D69D0(void** pArg1);
 
 extern "C" void* memset(void*, int, unsigned long long);
@@ -1178,11 +1112,11 @@ void sub_00000001403C4D90()
             if (pLocal8)
             {
                 Object_1403C4D90 tLocal9;
-                sub_00000001403C57E0((unsigned char*)(&tLocal9), (Object_1403E41F0*)pLocal8);
+                sub_00000001403C57E0((unsigned char*)(&tLocal9), (blz::vector<DebugMacroCommand>*)pLocal8);
                 void* pLocal10;
                 bool bLocal11 = sub_0000000142953970((void*)"Commands", &tLocal9, (void*)0x1FA0, sub_00000001403D4670((Object_1403D4670*)(&pLocal10), 0.0f, 0.0f), 0, nullptr, nullptr);
                 if (bLocal11)
-                    sub_00000001403C5680(pLocal8, &tLocal9);
+                    sub_00000001403C5680((blz::vector<DebugMacroCommand>*)pLocal8, &tLocal9);
                 if (sub_0000000140BAA520())
                 {
                     void* pLocal12;
@@ -1198,36 +1132,32 @@ void sub_00000001403C4D90()
 }
 
 // 0x00000001403C52C0
-bool sub_00000001403C52C0(Object_1403C52C0* pArg1)
+bool sub_00000001403C52C0(DebugMacroRun* pArg1)
 {
-    if ((void*)(long long)pArg1->n18 >= sub_00000001403E5770(pArg1))
+    if (pArg1->nStep >= pArg1->tSteps.size())
     {
         return true;
     }
     void* pLocal2;
-    unsigned char nLocal1 = !sub_0000000140404390() && !sub_000000014158FC90() && (sub_000000014036B460(0) || PrismCutsceneIsPlaying()) && !sub_00000001403C65D0(&pArg1->p20, sub_00000001403D4130(&pLocal2)) ? false : true;
+    unsigned char nLocal1 = !sub_0000000140404390() && !sub_000000014158FC90() && (sub_000000014036B460(0) || PrismCutsceneIsPlaying()) && !sub_00000001403C65D0(&pArg1->tLastStep, sub_00000001403D4130(&pLocal2)) ? false : true;
     if (nLocal1)
     {
         void* pLocal3;
-        *(Object_14036DB00*)&pArg1->p20 = *(Object_14036DB00*)&((Object_14036DB00*)sub_00000001403981F0(&pLocal3))->n00;
+        *(Object_14036DB00*)&pArg1->tLastStep = *(Object_14036DB00*)&((Object_14036DB00*)sub_00000001403981F0(&pLocal3))->n00;
     }
     else
     {
         void* pLocal5;
         void* pLocal4;
-        sub_000000014037A720(&pLocal4, sub_00000001403981F0(&pLocal5), &pArg1->p20);
-        void* pLocal6 = pArg1;
+        sub_000000014037A720(&pLocal4, sub_00000001403981F0(&pLocal5), &pArg1->tLastStep);
         void* pLocal8;
-        unsigned char nLocal9 = (long long)((void*)(sub_0000000140347B40(sub_0000000140381240(&pLocal8, &pLocal4)))) >= ((Object_1403C52C0_3*)sub_00000001403D5970(pLocal6, (void*)(long long)pArg1->n18))->n28 ? true : false;
+        unsigned char nLocal9 = (long long)((void*)(sub_0000000140347B40(sub_0000000140381240(&pLocal8, &pLocal4)))) >= pArg1->tSteps[pArg1->nStep].nDelay ? true : false;
         if (nLocal9)
         {
-            void* pLocal10 = pArg1;
-            void* pLocal11 = (void*)(long long)pArg1->n18;
-            ++pArg1->n18;
-            void* tmpLocal7 = sub_00000001403D5970(pLocal10, pLocal11);
-            sub_000000014038C0B0(&((Object_1403C52C0_3*)tmpLocal7)->n00);
+            DebugMacroStep& tStep = pArg1->tSteps[pArg1->nStep++];
+            sub_000000014038C0B0(&tStep.fnRun);
             void* pLocal12;
-            *(Object_14036DB00*)&pArg1->p20 = *(Object_14036DB00*)&((Object_14036DB00*)sub_00000001403981F0(&pLocal12))->n00;
+            *(Object_14036DB00*)&pArg1->tLastStep = *(Object_14036DB00*)&((Object_14036DB00*)sub_00000001403981F0(&pLocal12))->n00;
         }
     }
     return false;
@@ -1244,25 +1174,14 @@ void sub_00000001403C54B0()
     {
         return;
     }
-    void* pLocal1 = ((void*(*)(sub_00000001403E4A00_Object*))sub_00000001403E4A00)((sub_00000001403E4A00_Object*)g_0000000149D35148);
-    Group_1403C54B0_2 tGroup2;
-
-    sub_00000001403D4190(&tGroup2.tLocal2);
-    tGroup2.tLocal2.n18 = 0;
-    sub_00000001403D4130(&tGroup2.pLocal3);
-    sub_00000001403D5790((Object_1403D5790*)g_0000000149D35120, (Object_1403D5790_1*)(&tGroup2.tLocal2));
-    sub_00000001403D5120(&tGroup2.tLocal2);
-    void* pLocal4 = sub_00000001403E5790(pLocal1);
-    sub_00000001403E5310(g_0000000149D35120, pLocal4);
-    unsigned long long nLocal5 = 0;
-    for (; (void*)nLocal5 < pLocal4; ++nLocal5)
+    blz::vector<DebugMacroCommand>* pLocal1 = ((blz::vector<DebugMacroCommand>*(*)(sub_00000001403E4A00_Object*))sub_00000001403E4A00)((sub_00000001403E4A00_Object*)g_0000000149D35148);
+    g_0000000149D35120 = DebugMacroRun{};
+    unsigned long long nLocal4 = pLocal1->size();
+    g_0000000149D35120.tSteps.reserve(nLocal4);
+    for (unsigned long long nLocal5 = 0; nLocal5 < nLocal4; ++nLocal5)
     {
-        Object_1403C54B0_1 tLocal7;
-        void* pLocal6 = &tLocal7;
         void* pLocal9;
-        Object_1403D4970 tLocal8;
-        sub_00000001403E4E80(g_0000000149D35120, sub_00000001403D4970((Object_1403D4970*)(&tLocal8), sub_00000001403C6020(pLocal6, ((Object_1403C54B0_3*)sub_00000001403D2C70(&pLocal9, &nLocal5))->p00), (void*)100));
-        sub_00000001403D5150(&tLocal8);
+        g_0000000149D35120.tSteps.push_back(DebugMacroStep(sub_00000001403C6020(((Object_1403C54B0_3*)sub_00000001403D2C70(&pLocal9, &nLocal5))->p00), 100));
     }
     g_0000000149D351C8 = 1;
 }
@@ -1283,9 +1202,9 @@ bool sub_00000001403C5600(void* pArg1, int nArg2, Object_1403C5600* pArg3)
 }
 
 // 0x00000001403C5680
-static void sub_00000001403C5680(void* pArg1, void* pArg2)
+static void sub_00000001403C5680(blz::vector<DebugMacroCommand>* pArg1, void* pArg2)
 {
-    sub_00000001403E41F0((Object_1403E41F0*)pArg1);
+    pArg1->clear();
     Object_1403C0D90 tLocal1;
     sub_00000001403BECE0(&tLocal1, 24, 1);
     unsigned short nLocal3;
@@ -1300,10 +1219,8 @@ static void sub_00000001403C5680(void* pArg1, void* pArg2)
     Object_1403C5680_5* pLocal6;
     while ((pLocal6 = (Object_1403C5680_5*)sub_00000001403D2460(&tLocal1, &tLocal4, 10), sub_00000001403D5A50((Object_1403D5A50*)(&((char*)pLocal6)[pLocal6->p00->n04]))))
     {
-        Object_1403D1A80 tLocal7;
-        sub_00000001403D3BC0(&tLocal7, sub_00000001403E58A0(&tLocal4));
-        sub_00000001403E4FF0((Object_1403E41F0*)pArg1, &tLocal7);
-        sub_00000001403D4E00(&tLocal7);
+        DebugMacroCommand tCommand(*(blz::string*)sub_00000001403E58A0(&tLocal4));
+        pArg1->push_back((DebugMacroCommand&&)tCommand);
     }
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal5));
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal4));
@@ -1311,10 +1228,10 @@ static void sub_00000001403C5680(void* pArg1, void* pArg2)
 }
 
 // 0x00000001403C57E0
-static void sub_00000001403C57E0(unsigned char* pArg1, Object_1403E41F0* pArg2)
+static void sub_00000001403C57E0(unsigned char* pArg1, blz::vector<DebugMacroCommand>* pArg2)
 {
     pArg1[0] = 0;
-    for (Object_1403C57E0& tLocal4 : *pArg2)
+    for (DebugMacroCommand& tLocal4 : *pArg2)
     {
         sub_00000001403D22C0(pArg1, sub_000000014033DC20(&tLocal4));
         sub_00000001403D22C0(pArg1, (void*)"\n");
@@ -1362,38 +1279,26 @@ bool sub_00000001403C6630(void* pArg1, void* pArg2)
     return (unsigned long long)sub_0000000140347B20(sub_0000000140344E70(&pLocal2, pArg1)) == (unsigned long long)sub_0000000140347B20(sub_0000000140344E70(&pLocal1, pArg2));
 }
 
-// 0x00000001403C6890
-void* sub_00000001403C6890(void* pArg1, void* pArg2, void* pArg3)
+// Reads a macro of the file.
+struct DebugMacroReader
 {
-    Object_1403C6890 tLocal1;
-    sub_00000001403D4880((Object_1403D4810*)(&tLocal1));
-    if (!sub_00000001403CE6C0(pArg3, (void*)"name", &tLocal1, 0))
+    DebugMacro operator()(void* pValue);    // 0x00000001403C6890
+};
+// 0x00000001403C6890
+DebugMacro DebugMacroReader::operator()(void* pValue)
+{
+    DebugMacro tMacro;
+    if (!sub_00000001403CE6C0(pValue, (void*)"name", &tMacro, 0))
     {
         LogWrite("Macro", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp", 398, "Failed to parse macro name");
-        D2StringStrc tLocal2;
-        InlineString16(&tLocal2);
-        Object_1403C6890_2 tLocal3;
-        sub_00000001403D4020(&tLocal3);
-        ((Pair_0000000141095340*)(&tLocal1))->Pair_0000000141095340::Pair_0000000141095340(*(Pair_0000000141095340 const*)(&tLocal2));
-        sub_00000001403D50E0(&tLocal2);
+        tMacro = DebugMacro{};
     }
-    else
+    else if (!sub_00000001403CE890(pValue, (void*)"commands", &tMacro.tCommands, 0))
     {
-        Object_1403C6890_3 tLocal4;
-        if (!sub_00000001403CE890(pArg3, (void*)"commands", &tLocal4, 0))
-        {
-            LogWrite("Macro", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp", 403, "Failed to parse macro commands for %s", sub_000000014033DC20(&tLocal1));
-            alignas(8) char aLocal5[40];
-            InlineString16(aLocal5);
-            alignas(8) char aLocal6[920];
-            sub_00000001403D4020(aLocal6);
-            ((Pair_0000000141095340*)(&tLocal1))->Pair_0000000141095340::Pair_0000000141095340(*(Pair_0000000141095340 const*)aLocal5);
-            sub_00000001403D50E0(aLocal5);
-        }
+        LogWrite("Macro", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp", 403, "Failed to parse macro commands for %s", sub_000000014033DC20(&tMacro));
+        tMacro = DebugMacro{};
     }
-    sub_00000001403D4810((Object_1403D4810_1*)pArg2, (Object_1403D4810*)(&tLocal1));
-    sub_00000001403D50E0(&tLocal1);
-    return pArg2;
+    return tMacro;
 }
 
 // 0x00000001403C6A90
@@ -3515,7 +3420,7 @@ unsigned char sub_00000001403CE890(void* pArg1, void* pArg2, void* pArg3, int nA
     }
     if (!nArg4)
     {
-        sub_00000001403E55B0(pArg3, 0);
+        ((blz::vector<DebugMacroCommand>*)pArg3)->resize(0);
     }
     return 0;
 }
@@ -4055,45 +3960,10 @@ bool sub_00000001403D0AC0(void* pArg1, void* pArg2)
     return false;
 }
 
-// 0x00000001403D12C0
-void sub_00000001403D12C0(Object_1403D12C0** pArg1, void* pArg2, unsigned char nArg3)
-{
-    *pArg1 = &(*pArg1)[(long long)pArg2];
-}
-
 // 0x00000001403D1300
 void* sub_00000001403D1300(void* pArg1, long long nArg2, void* pArg3)
 {
     return ((void*(*)(Object_140336000*, long long, void*))sub_00000001403620E0)((Object_140336000*)pArg1, nArg2, (char*)pArg3 - nArg2);
-}
-
-// 0x00000001403D1350
-void sub_00000001403D1350(Object_1403D1350* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
-{
-    void* pLocal1 = sub_00000001403D22F0(pArg2, pArg3);
-    if (pLocal1)
-    {
-        void* pLocal2 = sub_00000001403E2760((Object_1403D1350*)pArg1, pLocal1);
-        unsigned char nLocal3;
-        sub_00000001403D1AE0((Object_1403D3B60*)pArg2, (Object_1403D3B60*)pArg3, (Object_1403D1A80*)pLocal2, nLocal3);
-        pArg1->p08 = pLocal1;
-    }
-}
-
-// 0x00000001403D1400
-void* sub_00000001403D1400(void* pArg1, void* pArg2)
-{
-    return memset(pArg1, 0, (long long)pArg2 - (long long)pArg1);
-}
-
-// 0x00000001403D1440
-void sub_00000001403D1440(Object_1403D1440* pArg1, void* pArg2)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        void* pLocal1 = operator new(56, pArg1);
-        Text_1404B0220(pLocal1);
-    }
 }
 
 // 0x00000001403D1710
@@ -4101,15 +3971,6 @@ void* sub_00000001403D1710(void* pArg1, void* pArg2, unsigned char nArg3)
 {
     void* pLocal1 = operator new(920, pArg1);
     return sub_00000001403D3FA0(pLocal1, (Object_1403D3FA0*)pArg2);
-}
-
-// 0x00000001403D1760
-void sub_00000001403D1760(Object_1403D1760* pArg1, void* pArg2, unsigned char nArg3)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        sub_00000001403D9510(pArg1, 0);
-    }
 }
 
 // 0x00000001403D18B0
@@ -4126,33 +3987,6 @@ void sub_00000001403D18B0(void* pArg1, void* pArg2, unsigned char nArg3)
 void* sub_00000001403D1920(Object_1403D1920* pArg1, Object_1403D1920* pArg2, unsigned char nArg3)
 {
     return (void*)(pArg2 - pArg1);
-}
-
-// 0x00000001403D19C0
-void sub_00000001403D19C0(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(960, pArg1);
-    void* pLocal2 = sub_00000001403D2420(pArg2);
-    sub_00000001403D4810((Object_1403D4810_1*)pLocal1, (Object_1403D4810*)pLocal2);
-}
-
-// 0x00000001403D1A80
-void sub_00000001403D1A80(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(56, pArg1);
-    void* pLocal2 = sub_00000001403D2450(pArg2);
-    sub_00000001403D3AC0((Object_1403D3AC0*)pLocal1, (Object_1403D3AC0_1*)pLocal2);
-}
-
-// 0x00000001403D1AE0
-void* sub_00000001403D1AE0(Object_1403D3B60* pArg1, Object_1403D3B60* pArg2, Object_1403D1A80* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        void* pLocal1 = operator new(56, sub_00000001403D1F30(pArg3));
-        sub_00000001403D3B60(pLocal1, (Object_1403D3B60*)pArg1);
-    }
-    return pArg3;
 }
 
 // 0x00000001403D1B80
@@ -4204,7 +4038,7 @@ void* sub_00000001403D22C0(void* pArg1, void* pArg2)
 }
 
 // 0x00000001403D23B0
-void* sub_00000001403D23B0(Object_1403D1760* pArg1, void* pArg2, void* pArg3)
+void* sub_00000001403D23B0(DebugMacro* pArg1, void* pArg2, void* pArg3)
 {
     for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
     {
@@ -4230,13 +4064,6 @@ char* sub_00000001403D25B0(char* a, char* end, char* out)
     for (; a != end; out += 0x3c0, a += 0x3c0)
         ((PairCtor*)out)->Pair_0000000141095340(sub_00000001403D24A0(a));
     return out;
-}
-
-// 0x00000001403D2740
-void* sub_00000001403D2740(void* pArg1, void* pArg2)
-{
-    sub_00000001403D1F60(&pArg1, pArg2);
-    return pArg1;
 }
 
 // 0x00000001403D2770
@@ -4293,15 +4120,17 @@ void* sub_00000001403D2960(void** pArg1, Object_1403D2960* pArg2, Object_1403D29
     return pArg1;
 }
 
+// Where the macros of the file go: at the end of a list.
+struct DebugMacroInserter
+{
+    DebugMacroInserter& operator=(DebugMacro&& x);   // 0x00000001403D54E0
+};
 // 0x00000001403D2A90
 void* sub_00000001403D2A90(void** pArg1, Object_140354340* pArg2, Object_140354340* pArg3, void* pArg4, void* pArg5)
 {
     for (; pArg2 != pArg3; sub_00000001403D5CA0(&pArg4), ++pArg2)
     {
-        Object_1403D2A90_1 tLocal1;
-        void* pLocal2 = sub_00000001403C6890(&pArg5, &tLocal1, pArg2);
-        sub_00000001403D54E0(sub_00000001403D5B10(&pArg4), pLocal2);
-        sub_00000001403D50E0(&tLocal1);
+        *(DebugMacroInserter*)sub_00000001403D5B10(&pArg4) = (*(DebugMacroReader*)&pArg5)(pArg2);
     }
     *pArg1 = pArg4;
     return pArg1;
@@ -4399,24 +4228,6 @@ void* sub_00000001403D3B60(void* pArg1, Object_1403D3B60* pArg2)
 void* sub_00000001403D3F00(void* pArg1, void* pArg2, void* pArg3)
 {
     sub_00000001403D3EC0(pArg1, pArg2, pArg3);
-    return pArg1;
-}
-
-// 0x00000001403D3FA0
-void* sub_00000001403D3FA0(void* pArg1, Object_1403D3FA0* pArg2)
-{
-    sub_00000001403D41C0(pArg1, pArg2);
-    sub_00000001403E36D0((Object_1403D1350*)pArg1);
-    unsigned char nLocal1;
-    sub_00000001403D1350((Object_1403D1350*)pArg1, pArg2->p00, &pArg2->p00[(long long)pArg2->p08], nLocal1);
-    return pArg1;
-}
-
-// 0x00000001403D41C0
-void* sub_00000001403D41C0(void* pArg1, void* pArg2)
-{
-    sub_00000001403D3A00(pArg1, pArg2);
-    sub_00000001403E3840(pArg1);
     return pArg1;
 }
 
@@ -4536,40 +4347,12 @@ void* sub_00000001403D4780(Object_1403D4780* pArg1)
     return pArg1;
 }
 
-// 0x00000001403D4810
-void* sub_00000001403D4810(Object_1403D4810_1* pArg1, Object_1403D4810* pArg2)
-{
-    void* pLocal1 = pArg1;
-    sub_0000000140335390(pLocal1, &pArg2->n00);
-    void* pLocal2 = &pArg1->n28;
-    sub_00000001403D3F40(pLocal2, &pArg2->n28);
-    return pArg1;
-}
-
-// 0x00000001403D4880
-void* sub_00000001403D4880(Object_1403D4810* pArg1)
-{
-    InlineString16(&pArg1->n00);
-    sub_00000001403D4020(&pArg1->n28);
-    return pArg1;
-}
-
 // 0x00000001403D48C0
 void* sub_00000001403D48C0(Object_1403D48C0* pArg1)
 {
     sub_00000001403D4190(&pArg1->n00);
     pArg1->n18 = 0;
     sub_00000001403D4130(&pArg1->n20);
-    return pArg1;
-}
-
-// 0x00000001403D4970
-void* sub_00000001403D4970(Object_1403D4970* pArg1, void* pArg2, void* pArg3)
-{
-    void* pLocal1 = pArg1;
-    sub_00000001403D4050(pLocal1, pArg2);
-    pArg1->p28 = pArg3;
-    ((sub_0000000140064930_Slot*)pArg2)->sub_0000000140064930_Slot::~sub_0000000140064930_Slot();
     return pArg1;
 }
 
@@ -4673,9 +4456,7 @@ void* sub_00000001403D5350(Object_14035CA20* pArg1, Object_14035CA20* pArg2)
 // 0x00000001403D5480
 void* sub_00000001403D5480(void** pArg1, void* pArg2)
 {
-    void* pLocal1 = *pArg1;
-    void* pLocal2 = sub_00000001403D2500(pArg2);
-    sub_00000001403E4FF0((Object_1403E41F0*)pLocal1, pLocal2);
+    ((blz::vector<DebugMacroCommand>*)*pArg1)->push_back(blz::move(*(DebugMacroCommand*)pArg2));
     return pArg1;
 }
 
@@ -4688,31 +4469,11 @@ void* sub_00000001403D5580(void* pArg1, void* pArg2)
     return pArg1;
 }
 
-// 0x00000001403D5620
-void* sub_00000001403D5620(void* pArg1, void* pArg2)
-{
-    if (pArg1 != pArg2)
-    {
-        sub_00000001403E2F20(pArg1);
-        sub_00000001403E2820((Array_1403E2820*)pArg1, (Array_1403E2820*)(sub_00000001403D2520(pArg2)));
-    }
-    return pArg1;
-}
-
 // 0x00000001403D56E0
 void* sub_00000001403D56E0(Object_1403D56E0* pArg1, void* pArg2)
 {
     pArg1->ap00[0] = pArg2;
     pArg1->pD00 = (void*)1;
-    return pArg1;
-}
-
-// 0x00000001403D5790
-void* sub_00000001403D5790(Object_1403D5790* pArg1, Object_1403D5790_1* pArg2)
-{
-    sub_00000001403D5620(&pArg1->n00, &pArg2->n00);
-    pArg1->n18 = pArg2->n18;
-    pArg1->t20 = pArg2->t20;
     return pArg1;
 }
 
@@ -4797,11 +4558,11 @@ void sub_00000001403D69D0(void** pArg1)
 {
     if (sub_00000001403E45F0(g_0000000149D35148))
         return;
-    void* pLocal1 = ((void*(*)(sub_00000001403E4A00_Object*))sub_00000001403E4A00)((sub_00000001403E4A00_Object*)g_0000000149D35148);
-    if (*pArg1 >= sub_00000001403E5790(pLocal1))
+    const blz::vector<DebugMacroCommand>* pLocal1 = ((blz::vector<DebugMacroCommand>*(*)(sub_00000001403E4A00_Object*))sub_00000001403E4A00)((sub_00000001403E4A00_Object*)g_0000000149D35148);
+    if ((unsigned long long)*pArg1 >= pLocal1->size())
         return;
-    void* pLocal2 = sub_00000001403D59E0(pLocal1, *pArg1);
-    char* pLocal3 = (char*)sub_000000014033DC20(pLocal2);
+    const DebugMacroCommand& tCommand = (*pLocal1)[(unsigned long long)*pArg1];
+    char* pLocal3 = (char*)sub_000000014033DC20((void*)&tCommand);
     if (bcIsStrNullOrEmpty(pLocal3) || pLocal3[0] == 35)
         return;
     LogWrite((void*)((char const*)"Macro"), 2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp"), 162, (void*)((char const*)"Running '%s'..."), pLocal3);
@@ -4941,12 +4702,11 @@ void* sub_00000001403D94C0(void* pObject, unsigned int nFlags)
 // 0x00000001403D95B0
 void* sub_00000001403D95B0(Object_1403D95B0* pArg1, void* pArg2)
 {
-    if (pArg2 >= sub_00000001403E5750(&pArg1->n90))
+    if ((unsigned long long)pArg2 >= pArg1->tMacros.size())
     {
         return 0;
     }
-    void* pLocal1 = &pArg1->n90;
-    return &((Object_1403D95B0_1*)sub_00000001403D5900(pLocal1, pArg2))->n28;
+    return &pArg1->tMacros[(unsigned long long)pArg2].tCommands;
 }
 
 // 0x00000001403D9620
@@ -5013,13 +4773,7 @@ void* sub_00000001403D9910(void* pArg1, Object_1403C5C10* pArg2, void* pArg3, vo
 // 0x00000001403D99D0
 void sub_00000001403D99D0(Object_1403D95B0* pArg1, void* pArg2)
 {
-    Object_1403E4D10* pLocal1 = (Object_1403E4D10*)(&pArg1->n90);
-    Object_1403D99D0_1 tLocal2;
-    unsigned char nLocal3;
-    sub_00000001403353E0(&tLocal2, (void const*)pArg2, (unsigned long long)sub_0000000140335370(&nLocal3));
-    sub_00000001403D4020(&tLocal2.n28);
-    sub_00000001403E4D10(pLocal1, &tLocal2);
-    sub_00000001403D50E0(&tLocal2);
+    pArg1->tMacros.push_back({ blz::string((const char*)pArg2) });
 }
 
 // 0x00000001403D9BA0
@@ -5198,11 +4952,8 @@ int sub_00000001403DA680(unsigned int nArg1)
 // 0x00000001403DA730
 void* sub_00000001403DA730(Object_1403D95B0* pArg1, void* pArg2)
 {
-    if (pArg2 < sub_00000001403E5750(&pArg1->n90))
-    {
-        void* pLocal1 = &pArg1->n90;
-        return sub_00000001403E4850((Object_1403E46F0_1*)pLocal1, (Object_1403D4810*)(sub_00000001403D2740(sub_00000001403E4130(&pArg1->n90), pArg2)));
-    }
+    if ((unsigned long long)pArg2 < pArg1->tMacros.size())
+        return pArg1->tMacros.erase(blz::next(pArg1->tMacros.begin(), (unsigned long long)pArg2));
 }
 
 // 0x00000001403DA850
@@ -5583,16 +5334,16 @@ void* sub_00000001403DBE10(Object_1403DBE10* pArg1)
 }
 
 // 0x00000001403DBE80
-void* sub_00000001403DBE80(Object_1403DBE80_1* pArg1, void* pArg2)
+void* sub_00000001403DBE80(Object_1403D95B0* pArg1, void* pArg2)
 {
     Object_1403DBE80 tLocal1;
     Object_1403DBE80* pLocal2 = &tLocal1;
     void* pLocal3 = sub_00000001403D2CE0(pLocal2, pArg2);
-    void* pLocal4 = sub_00000001403E46F0((Object_1403E46F0_1*)(&pArg1->n90));
-    void* pLocal5 = sub_00000001403E4130(&pArg1->n90);
-    Object_1403D4810* pLocal6 = (Object_1403D4810*)sub_00000001403D23B0((Object_1403D1760*)pLocal5, pLocal4, pLocal3);
-    if ((void*)pLocal6 != (void*)sub_00000001403E46F0((Object_1403E46F0_1*)(&pArg1->n90)))
-        return &pLocal6->n28;
+    void* pLocal4 = pArg1->tMacros.end();
+    DebugMacro* pLocal5 = pArg1->tMacros.begin();
+    DebugMacro* pLocal6 = (DebugMacro*)sub_00000001403D23B0(pLocal5, pLocal4, pLocal3);
+    if (pLocal6 != pArg1->tMacros.end())
+        return &pLocal6->tCommands;
     return nullptr;
 }
 
@@ -5615,16 +5366,15 @@ bool sub_00000001403DBF50(LootFilterString* pArg1)
 // 0x00000001403DC080
 void* sub_00000001403DC080(Object_1403D95B0* pArg1, void* pArg2)
 {
-    if (pArg2 >= sub_00000001403E5750(&pArg1->n90))
+    if ((unsigned long long)pArg2 >= pArg1->tMacros.size())
         return gszEmptyAssertText;
-    void* pLocal1 = &pArg1->n90;
-    return sub_000000014033DC20(sub_00000001403D5900(pLocal1, pArg2));
+    return sub_000000014033DC20(&pArg1->tMacros[(unsigned long long)pArg2].sName);
 }
 
 // 0x00000001403DC100
 int sub_00000001403DC100(Object_1403D95B0* pArg1)
 {
-    return sub_0000000140382210((unsigned long long)(sub_00000001403E5750(&pArg1->n90)));
+    return sub_0000000140382210(pArg1->tMacros.size());
 }
 
 // 0x00000001403DC2A0
@@ -5811,7 +5561,7 @@ bool sub_00000001403DCD60(void* pArg1, void* pArg2, int nArg3, unsigned char nAr
 // 0x00000001403DCE30
 void sub_00000001403DCE30(Object_1403D95B0* pArg1)
 {
-    ((sub_00000001403E4190_Vector*)(&pArg1->n90))->sub_00000001403E4190();
+    pArg1->tMacros.clear();
     void* pLocal1 = &pArg1->n30;
     if (sub_00000001403DC650(pLocal1) || !sub_000000014035E5A0((Object_14035E5A0*)pLocal1))
     {
@@ -5831,14 +5581,13 @@ void sub_00000001403DCE30(Object_1403D95B0* pArg1)
     void* pLocal4 = &((Object_14035C9C0*)sub_00000001403574B0(&pLocal2))->n10;
     void* pLocal5;
     sub_00000001403DBB70((Object_1403DC950*)pLocal4, &pLocal5);
-    void* pLocal6 = &pArg1->n90;
-    sub_00000001403E5250(pLocal6, (void*)(unsigned long long)(unsigned int)sub_00000001403DFD20(&pLocal5));
+    pArg1->tMacros.reserve((unsigned int)sub_00000001403DFD20(&pLocal5));
     Object_1403DCE30_3 tLocal8 = {};
     unsigned char nLocal7 = tLocal8.n00;
     unsigned char nLocal9 = nLocal7;
     unsigned char nLocal10 = nLocal9;
     void* pLocal12;
-    void* pLocal11 = ((Object_1403DCE30_4*)sub_00000001403D1FD0(&pLocal12, &pArg1->n90))->p00;
+    void* pLocal11 = ((Object_1403DCE30_4*)sub_00000001403D1FD0(&pLocal12, &pArg1->tMacros))->p00;
     void* pLocal13 = pLocal11;
     void* pLocal14 = pLocal13;
     void* pLocal15 = sub_00000001403E4670(&pLocal5);
@@ -5998,10 +5747,10 @@ void* sub_00000001403DDB00(Object_1403D3840* pArg1)
 }
 
 // 0x00000001403DDB40
-void sub_00000001403DDB40(void* pArg1, Object_1403E41F0* pArg2, void* pArg3)
+void sub_00000001403DDB40(void* pArg1, blz::vector<DebugMacroCommand>* pArg2, void* pArg3)
 {
     sub_00000001403DF6D0(pArg1);
-    for (Object_1403C57E0& tLocal4 : *pArg2)
+    for (DebugMacroCommand& tLocal4 : *pArg2)
     {
         Object_140354340 tLocal5;
         sub_00000001403D32B0(&tLocal5, sub_000000014033DC20(&tLocal4), pArg3);
@@ -6011,18 +5760,18 @@ void sub_00000001403DDB40(void* pArg1, Object_1403E41F0* pArg2, void* pArg3)
 }
 
 // 0x00000001403DDC50
-void sub_00000001403DDC50(void* pArg1, Object_1403DDDE0* pArg2, void* pArg3)
+void sub_00000001403DDC50(void* pArg1, DebugMacro* pArg2, void* pArg3)
 {
     sub_00000001403DF8E0(pArg1);
     Object_1403DDC50 tLocal1;
     Object_14035CE50 tLocal2;
-    sub_00000001403D32B0(&tLocal1, sub_0000000140357490(sub_0000000140350EC0(&tLocal2, sub_000000014033DC20(&pArg2->n00))), pArg3);
+    sub_00000001403D32B0(&tLocal1, sub_0000000140357490(sub_0000000140350EC0(&tLocal2, sub_000000014033DC20(&pArg2->sName))), pArg3);
     Object_1403C5C10 tLocal3;
     Object_1403C5C10* pLocal4 = &tLocal3;
     sub_00000001403D9910(pArg1, (Object_1403C5C10*)(sub_00000001403C5C10(pLocal4, (void*)"name")), &tLocal1, pArg3);
     Object_1403DDC50_3 tLocal5;
     sub_0000000140354340(&tLocal5);
-    sub_00000001403DDB40(&tLocal5, (Object_1403E41F0*)(&pArg2->n28), pArg3);
+    sub_00000001403DDB40(&tLocal5, &pArg2->tCommands, pArg3);
     Object_1403C5C10 tLocal6;
     Object_1403C5C10* pLocal7 = &tLocal6;
     sub_00000001403D9910(pArg1, (Object_1403C5C10*)(sub_00000001403C5C50(pLocal7, (void*)"commands")), &tLocal5, pArg3);
@@ -6030,21 +5779,15 @@ void sub_00000001403DDC50(void* pArg1, Object_1403DDDE0* pArg2, void* pArg3)
     sub_0000000140355DA0(&tLocal1);
 }
 
-struct List_1403E4150
-{
-    Object_1403DDDE0* begin();   // 0x00000001403E4150
-    Object_1403DDDE0* end();   // 0x00000001403E4720
-};
-
 // 0x00000001403DDDE0
 void sub_00000001403DDDE0(void* pArg1, void* pArg2, void* pArg3)
 {
     sub_00000001403DF6D0(pArg1);
-    for (Object_1403DDDE0& tLocal4 : *(List_1403E4150*)pArg2)
+    for (DebugMacro& tLocal4 : *(blz::vector<DebugMacro>*)pArg2)
     {
         Object_140354340 tLocal5;
         sub_0000000140354340(&tLocal5);
-        sub_00000001403DDC50(&tLocal5, (Object_1403DDDE0*)(&tLocal4), pArg3);
+        sub_00000001403DDC50(&tLocal5, &tLocal4, pArg3);
         sub_00000001403DE840((Object_1403DC950*)pArg1, (Object_1403DEC20*)(&tLocal5), pArg3);
         sub_0000000140355DA0(&tLocal5);
     }
@@ -6257,51 +6000,49 @@ unsigned char sub_00000001403DEC60(Object_140349160* pArg1, void* pArg2, int nAr
     return 1;
 }
 
+// The open file, closed at the end.
+struct DebugMacroFile
+{
+    DebugMacroFile();                       // 0x00000001437905E0
+    ~DebugMacroFile();                      // 0x0000000143790650
+
+    void* hFile;                            // 0x00
+};
 // 0x00000001403DED60
 void sub_00000001403DED60(Object_1403D95B0* pArg1)
 {
     if (sub_00000001403975D0(&pArg1->n08) && !sub_00000001403DBF50((LootFilterString*)(&pArg1->n08)))
         return;
-    void* pLocal1;
-    sub_00000001437905E0(&pLocal1);
-    int nLocal2 = sub_0000000143791140(&pLocal1, sub_000000014033DC20(&pArg1->n08), 2, 0);
+    DebugMacroFile tFile;
+    int nLocal2 = sub_0000000143791140(&tFile, sub_000000014033DC20(&pArg1->n08), 2, 0);
     if (!sub_000000014033AD30(&nLocal2))
     {
-        sub_0000000143790650(&pLocal1);
         return;
     }
-    unsigned int nLocal3 = ((int(*)(void*))sub_00000001403D26B0)(bcGetFileSize(&pLocal1));
+    unsigned int nLocal3 = ((int(*)(void*))sub_00000001403D26B0)(bcGetFileSize(&tFile));
     if (nLocal3 == 0)
     {
-        sub_0000000143790650(&pLocal1);
         return;
     }
-    Object_1403E4770 tLocal4;
-    sub_0000000140345050(&tLocal4);
-    sub_00000001403481C0(&tLocal4, (void*)(unsigned long long)nLocal3);
-    sub_00000001403E5490((Object_1403E4770*)(&tLocal4), (void*)(unsigned long long)nLocal3);
+    blz::vector<char> tLocal4;
+    tLocal4.reserve(nLocal3);
+    tLocal4.resize(nLocal3);
     unsigned int nLocal5 = 0;
-    int nLocal6 = bcReadFile(&pLocal1, sub_0000000140347B60(&tLocal4), nLocal3, (int*)(&nLocal5));
-    if (!sub_000000014033AD30(&nLocal6) || (unsigned long long)nLocal5 != (unsigned long long)sub_0000000140348280(&tLocal4))
+    int nLocal6 = bcReadFile((void**)&tFile, tLocal4.data(), nLocal3, (int*)(&nLocal5));
+    if (!sub_000000014033AD30(&nLocal6) || (unsigned long long)nLocal5 != tLocal4.size())
     {
-        sub_0000000140345710(&tLocal4);
-        sub_0000000143790650(&pLocal1);
         return;
     }
-    void* pLocal7 = sub_0000000140348280(&tLocal4);
-    void* pLocal8 = sub_0000000140347B60(&tLocal4);
-    if (!LoadDocument((FJSONUtils*)(&pArg1->n30), pLocal8, pLocal7, (void*)"unknown file"))
+    unsigned long long nLocal7 = tLocal4.size();
+    void* pLocal8 = tLocal4.data();
+    if (!LoadDocument((FJSONUtils*)(&pArg1->n30), pLocal8, (void*)nLocal7, (void*)"unknown file"))
     {
         void* pLocal9 = &pArg1->n30;
         sub_00000001403DD960(pLocal9, (void*)"{}");
-        sub_0000000140345710(&tLocal4);
-        sub_0000000143790650(&pLocal1);
         return;
     }
     sub_00000001403DCE30((Object_1403D95B0*)pArg1);
     sub_00000001403E1460((Object_1403D95B0*)pArg1);
-    sub_0000000140345710(&tLocal4);
-    sub_0000000143790650(&pLocal1);
 }
 
 // 0x00000001403DF010
@@ -6979,7 +6720,7 @@ void sub_00000001403E1C80(Object_1403D95B0* pArg1)
     void* pLocal2 = sub_00000001403DBAB0((Object_140349160*)(&pArg1->n30));
     Object_1403E1C80_2 tLocal3;
     sub_0000000140354340(&tLocal3);
-    sub_00000001403DDDE0(&tLocal3, &pArg1->n90, pLocal2);
+    sub_00000001403DDDE0(&tLocal3, &pArg1->tMacros, pLocal2);
     void* pLocal4 = &pArg1->n30;
     Object_1403E1C80_3 tLocal6;
     void* pLocal5 = &tLocal6;
@@ -7124,89 +6865,6 @@ unsigned char sub_00000001403E26C0(void** pArg1, int nArg2)
     return 1;
 }
 
-// 0x00000001403E2760
-void* sub_00000001403E2760(Object_1403D1350* pArg1, void* pArg2)
-{
-    if (pArg2 > (void*)((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL))
-    {
-        sub_00000001403E3C90((Array_1403E2A00*)pArg1, (Element_1403E2A00*)sub_00000001403E3FC0(pArg1, pArg2));
-        ((Bits64_0_63*)&pArg1->p10)->b = (long long)pArg2;
-    }
-    return pArg1->p00;
-}
-
-// 0x00000001403E2820
-void sub_00000001403E2820(Array_1403E2820* pThis, Array_1403E2820* pOther)
-{
-    if (sub_00000001403C6770(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_00000001403D40D0(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_00000001403D40D0(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_00000001403D14B0(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_00000001403E3C40(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x00000001403E2A00
-void sub_00000001403E2A00(Array_1403E2A00* pThis, Array_1403E2A00* pOther)
-{
-    if (sub_00000001403C6780(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_00000001403D4100(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_00000001403D4100(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_00000001403D15E0(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_00000001403E3C90(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x00000001403E2EC0
-void sub_00000001403E2EC0(Object_1403E2EC0* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001403D1760((Object_1403D1760*)(pArg1->p00), (Object_1403D1760*)pArg1->p00 + (pArg1->n08), nLocal1);
-    sub_00000001403E2DA0(pArg1);
-}
-
-// 0x00000001403E2F70
-void sub_00000001403E2F70(Object_1403E2F70* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001403D1820(pArg1->p00, (Object_1403E2F70_1*)pArg1->p00 + (pArg1->n08), nLocal1);
-    sub_00000001403E2E60(pArg1);
-}
-
 // 0x00000001403E30E0
 void sub_00000001403E30E0(Object_1403E30E0* pArg1)
 {
@@ -7235,14 +6893,6 @@ void sub_00000001403E3620(Array_1403E3620* pArray)
     pArray->bFixed = 1;
 }
 
-// 0x00000001403E36D0
-void sub_00000001403E36D0(Object_1403D1350* pArg1)
-{
-    pArg1->p00 = &pArg1->n18;
-    pArg1->p10 = (void*)((long long)pArg1->p10 & 0x8000000000000000ULL | 16);
-    pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
-}
-
 // 0x00000001403E39D0
 void sub_00000001403E39D0(Object_140336000* pArg1, void* pArg2)
 {
@@ -7268,36 +6918,11 @@ void sub_00000001403E39D0(Object_140336000* pArg1, void* pArg2)
     sub_0000000140335E50((Object_140335E50*)pArg1, (Object_140335E50_1*)sub_00000001403352C0(pArg2));
 }
 
-// 0x00000001403E3CE0
-void sub_00000001403E3CE0(Object_1403E2EC0* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_00000001403D1D00((Object_1403D1760*)(pArg1->p00), (Object_1403D1760*)((Object_1403D1760*)pArg1->p00 + (pArg1->n08)), (Object_1403D1760*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_00000001403D1760((Object_1403D1760*)(pArg1->p00), (Object_1403D1760*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_00000001403E2DA0(pArg1);
-}
-
-// 0x00000001403E3F00
-void* sub_00000001403E3F00(void* pArg1, void* pArg2)
-{
-    Object_1403E3F00_1* pLocal1 = (Object_1403E3F00_1*)FOG_GetAllocator();
-    return ((void* (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0x3C0), 16);
-}
-
 // 0x00000001403E4020
 void* sub_00000001403E4020(void* pArg1, void* pArg2)
 {
     Object_1403E4020_1* pLocal1 = (Object_1403E4020_1*)((IAllocator_415AEB00*)FOG_GetAllocator());
     return ((void* (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 920), 16);
-}
-
-// 0x00000001403E41F0
-void sub_00000001403E41F0(Object_1403E41F0* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001403D1820(((Object_1403E2F70_1 *)pArg1->p00), &((Object_1403E2F70_1 *)pArg1->p00)[(long long)(*(void **)&pArg1->n08)], nLocal1);
-    (*(void **)&pArg1->n08) = nullptr;
 }
 
 // 0x00000001403E4250
@@ -7338,43 +6963,6 @@ void* sub_00000001403E4450(double dArg1, unsigned char* pArg2, int maxDecimalPla
         sub_00000001403DC390(dArg1, pArg2, &nLocal2, &nLocal3);
         return sub_00000001403DDFA0((char*)pArg2, nLocal2, nLocal3, maxDecimalPlaces);
     }
-}
-
-// 0x00000001403E46F0
-void* sub_00000001403E46F0(Object_1403E46F0_1* pArg1)
-{
-    return &pArg1->p00[(long long)(*(void **)&pArg1->n08)];
-}
-
-// 0x00000001403E4750
-void* sub_00000001403E4750(Object_1403E41F0* pArg1)
-{
-    return &((Object_1403C57E0 *)pArg1->p00)[(long long)(*(void **)&pArg1->n08)];
-}
-
-// 0x00000001403E4770
-void* sub_00000001403E4770(Object_1403E4770* pArg1, void* pArg2, void* pArg3)
-{
-    if (pArg2 == pArg3)
-        return pArg3;
-    void* pLocal1 = pArg2;
-    void* pLocal2 = pArg3;
-    long long nLocal3 = (long long)sub_00000001403D2540(pLocal2, (void*)((*(long long*)&pArg1->p00) + (*(long long*)&pArg1->p08)), pLocal1);
-    unsigned char nLocal4;
-    sub_00000001403434C0((void*)nLocal3, (void*)((*(long long*)&pArg1->p00) + (*(long long*)&pArg1->p08)), nLocal4);
-    (*(long long*)&pArg1->p08) = nLocal3 - (*(long long*)&pArg1->p00);
-    return pLocal1;
-}
-
-// 0x00000001403E4850
-void* sub_00000001403E4850(Object_1403E46F0_1* pArg1, Object_1403D4810* pArg2)
-{
-    Object_1403D4810* pLocal1 = pArg2;
-    void* pLocal2 = sub_00000001403D25B0((char*)(&pLocal1->n3C0), (char*)(&pArg1->p00[pArg1->n08]), (char*)pLocal1);
-    unsigned char nLocal3;
-    sub_00000001403D1760((Object_1403D1760*)pLocal2, &pArg1->p00[pArg1->n08], nLocal3);
-    --pArg1->n08;
-    return pLocal1;
 }
 
 // 0x00000001403E4A00
@@ -7419,66 +7007,12 @@ double sub_00000001403E4B80()
     return (double)INFINITY;
 }
 
-// 0x00000001403E4BA0
-void* sub_00000001403E4BA0(void* pArg1)
-{
-    return (void*)0x22222222222222;
-}
-
 // 0x00000001403E4CC0
 void* sub_00000001403E4CC0(void* pArg1, void* pArg2)
 {
     void* pLocal1 = sub_00000001403E5160((Object_1403E30E0*)pArg1);
     unsigned char nLocal2;
     return sub_00000001403D1710(pLocal1, pArg2, nLocal2);
-}
-
-// 0x00000001403E4D10
-void sub_00000001403E4D10(Object_1403E4D10* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_1403D1760*)sub_00000001403D1F10(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001403E5250(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1403D1760* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        Object_1403D1760* pLocal5 = (Object_1403D1760*)sub_00000001403D24A0(&pArg1->p00[nLocal1]);
-        sub_00000001403D19C0(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        Object_1403D1760* pLocal8 = (Object_1403D1760*)sub_00000001403D24A0(pArg2);
-        sub_00000001403D19C0(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
-}
-
-// 0x00000001403E4FF0
-void sub_00000001403E4FF0(Object_1403E41F0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_1403D1A80*)sub_00000001403D1F30(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001403E53D0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1403D1A80* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        Object_1403D1A80* pLocal5 = (Object_1403D1A80*)sub_00000001403D2500(&pArg1->p00[nLocal1]);
-        sub_00000001403D1A80(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        Object_1403D1A80* pLocal8 = (Object_1403D1A80*)sub_00000001403D2500(pArg2);
-        sub_00000001403D1A80(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
 }
 
 // 0x00000001403E5160
@@ -7491,24 +7025,6 @@ void* sub_00000001403E5160(Object_1403E30E0* pArg1)
     void* pLocal1 = (char*)(*(void **)&pArg1->n10) + pArg1->n18;
     ++pArg1->n18;
     return ((Object_1403E2FC0*)pArg1)->sub_00000001403E2FC0((unsigned long long)pLocal1);
-}
-
-// 0x00000001403E5490
-void sub_00000001403E5490(Object_1403E4770* pArg1, void* sz)
-{
-#line 371 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_SAY(sz <= sub_00000001403480F0(pArg1), (&c0 = *(char*)(&sz), &c1 = *(char*)pArg1), "sz <= max_size()", "sz", void* pLocal1 = sub_00000001403480F0((&c1)); return sub_0000000140334FE0((bcErrorRecord*)&record, (const unsigned long long&)(*(void*const*)(&c0)), (const unsigned long long&)(*(void*const*)(&pLocal1))););
-    if (sz < pArg1->p08)
-    {
-        sub_00000001403E4770((Object_1403E4770*)pArg1, (void*)((long long)pArg1->p00 + (long long)sz), (void*)((long long)pArg1->p00 + (long long)pArg1->p08));
-        return;
-    }
-    if (pArg1->p08 < sz)
-    {
-        sub_00000001403481C0(pArg1, sz);
-        sub_00000001403D1400((void*)((long long)pArg1->p00 + (long long)pArg1->p08), (void*)((long long)pArg1->p00 + (long long)sz));
-        pArg1->p08 = sz;
-    }
 }
 
 // 0x00000001403E56D0

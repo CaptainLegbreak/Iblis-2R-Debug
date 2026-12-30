@@ -606,3 +606,16 @@
 - The functions with only a single source next to their file are 381, from 418.
 - Checked: all 17,038 in 439 files; the headers, 167 of 167. Tried on purpose: a wrong line for `at`, room for 7 herald tiers in place of 8, another default for the zone's duration, a 1 for a 0 in a new menu. All four fail.
 - Open: some 100 files still call the vector's functions by address. Most sites: `DebugMacro.cpp`, `SkillSelectPanel.cpp`, `automap.cpp`, `Stats.cpp`, `ControllerManager.cpp`. Some closures of the zones' reader, and what `blz::optional` and `blz::string` do inside, are still by address.
+
+**2026-12-30: the five files with the most vector calls use the template** (owner's "continue", 13:06 Pacific)
+
+- Converted: `DebugMacro.cpp`, `SkillSelectPanel.cpp`, `automap.cpp`, `Stats.cpp`, `ControllerManager.cpp`, and with the stat lists `Missile.cpp` and `SUnitDmg.cpp`.
+- **The real files hold 16,958 functions, 80 fewer**: copies of template code, constructors and assignments by hand that the compiler makes now. They are compared where they are used.
+- New headers: `D2Client/DebugMacro.h`, `D2Client/ControllerSkillData.h`, `D2R/StatLists.h`. A macro is a name and up to 16 commands without a heap; a command is a string with room for 32 characters inside, a step a callback and 100 ms. The names of these types and their members are ours. The members of `ControllerSkillData` have the names of the keys in its JSON file.
+- `TStats` and `D2StatListExStrc` hold `blz::vector<D2StatStrc>`, and what other units put there as `blz::embedded_vector<D2UnitStatsStrc, 16>`. Their copies and destructors are the compiler's.
+- `blz/vector.h` got `insert` for one element and for a list in braces, `rbegin`, `rend`, and the `embedded_vector` from an rvalue `vector`; `blz/iterator.h` got `reverse_iterator` and `next`.
+- `DebugMacro{}` writes the members out in the function, `DebugMacro tMacro;` calls the constructor. `x[i++]` on a member stores the object's address first when the result has a name.
+- A step takes its callback by value and copies it into the member: there is no `move` in the program there, and the copy and the move have two addresses.
+- `DebugMacroCommand`, `DebugMacroCallback` and `DebugMacroTime` only declare their functions: they stand for a longer `blz::string`, `blz::function` and a time point until those are templates.
+- Checked: all 16,958 in 439 files; the headers, 167 of 167. Tried on purpose: 15 commands for 16, 8 stats for 16, 428 controller skills for 429, one parameter more for `next`. All four fail.
+- Open: the controller's list per player (0x1950, eight of 0xB8 bytes) is a `blz::array` and still by address, some 47 places. `SkillsTreePanel.cpp` and some 95 smaller files still call the vector by address. The macros' reading from JSON goes through `transform` and an inserter by address.

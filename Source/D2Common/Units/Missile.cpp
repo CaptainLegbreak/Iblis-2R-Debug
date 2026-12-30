@@ -1,5 +1,5 @@
 // Source/D2Common/Units/Missile.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 126 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 125 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -11,6 +11,7 @@
 #include "D2Common/UnitsPrivate.h"
 #include "D2Common/Types.h"
 #include "D2R/Path.h"
+#include "D2R/StatLists.h"
 
 
 struct Coords;
@@ -87,9 +88,6 @@ struct Object_140AF52E0_6;
 struct Object_140AF5820_1;
 struct Object_140AF6210;
 struct Object_140AF6500;
-struct Object_140AF76A0_1;
-struct Object_140AF76A0_2;
-struct Object_140AF76A0_3;
 struct Object_140AF7D60;
 struct Object_140AF7E30;
 struct Object_140AF7E30_1;
@@ -115,7 +113,6 @@ struct Object_140AFD0F0;
 struct Object_140AFD0F0_2;
 struct Object_14091DE30;
 struct Object_14091D3F0;
-struct Object_140AFD3D0_1;
 struct Object_140AFD570;
 struct Object_140AFFDA0;
 struct Object_140AFFE40;
@@ -537,19 +534,6 @@ struct Object_140AF6210
     int n70;                            // 0x70
     int n74;                            // 0x74
 };
-struct Object_140AF76A0_1
-{
-    void* _unk0x00[324];
-};
-struct Object_140AF76A0_3
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-};
-struct Object_140AF76A0_2
-{
-    Object_140AF76A0_3 a00[128];
-};
 struct Object_140AF7D60
 {
     char _unk0x00[0x30];
@@ -647,10 +631,6 @@ struct Object_140AFCFE0
     char _unk0x00[0xA0];
 };
 struct Object_140AFCFE0_1
-{
-    char _unk0x00[0xA0];
-};
-struct Object_140AFD3D0_1
 {
     char _unk0x00[0xA0];
 };
@@ -2895,10 +2875,8 @@ void sub_0000000140AF76A0(void* pArg1, void* hMissile, Object_140AF6500* pArg3, 
     STATLIST_SetUnitStat((UNIT*)hMissile, 326, pArg3->n40, 0);
     if ((*(unsigned char*)&pArg3->b44))
     {
-        void* pLocal2 = sub_0000000140915D10(hMissile);
-        Object_140AF76A0_1 tLocal3;
-        sub_000000014091E600(pLocal2, sub_0000000140AFD3D0(&tLocal3, (Object_14091D3F0*)sub_0000000140915D10(pArg1)));
-        sub_000000014091E490(&tLocal3);
+        blz::embedded_vector<D2UnitStatsStrc, 16>& tStats = *(blz::embedded_vector<D2UnitStatsStrc, 16>*)sub_0000000140915D10(hMissile);
+        tStats = blz::embedded_vector<D2UnitStatsStrc, 16>(*(blz::embedded_vector<D2UnitStatsStrc, 16>*)sub_0000000140915D10(pArg1));
     }
     STATLIST_SetUnitStat((UNIT*)hMissile, 332, pArg3->nScale, 0);
     STATLIST_SetUnitStat((UNIT*)hMissile, 60, pArg3->n4C, 0);
@@ -2933,12 +2911,12 @@ void sub_0000000140AF76A0(void* pArg1, void* hMissile, Object_140AF6500* pArg3, 
     }
     if (pArg1)
     {
-        Object_140AF76A0_2 tLocal5;
-        int nLocal4 = sub_0000000140916770((UNIT*)pArg1, 180, &tLocal5, 128);
+        D2StatStrc atStats[128];
+        int nLocal4 = sub_0000000140916770((UNIT*)pArg1, 180, atStats, 128);
         int nLocal6 = 0;
         for (; nLocal6 < nLocal4; ++nLocal6)
         {
-            STATLIST_SetUnitStat((UNIT*)hMissile, 180, tLocal5.a00[nLocal6].n04, (unsigned short)(tLocal5.a00[nLocal6].n00 & 0xFFFF));
+            STATLIST_SetUnitStat((UNIT*)hMissile, 180, atStats[nLocal6].nValue, (unsigned short)(atStats[nLocal6].nStat & 0xFFFF));
         }
     }
 }
@@ -3625,16 +3603,6 @@ void* sub_0000000140AFD340(Object_14091DE30* pArg1, void* pArg2, int nArg3, int 
 {
     sub_000000014379ECC0((Object_14379ECC0*)pArg1, pArg2, (int)(long long)sub_0000000140343850((void*)96, (void*)8), 8, nArg3, nArg4);
     sub_000000014046CB80(&pArg1->n98);
-    return pArg1;
-}
-
-// 0x0000000140AFD3D0
-void* sub_0000000140AFD3D0(void* pArg1, Object_14091D3F0* pArg2)
-{
-    sub_0000000140AFD500(pArg1, pArg2);
-    sub_0000000140921F40(pArg1);
-    unsigned char nLocal1;
-    sub_0000000140AFCDA0(pArg1, ((Object_140AFD3D0_1 *)pArg2->p00), &((Object_140AFD3D0_1 *)pArg2->p00)[(long long)(*(void **)&pArg2->n08)], nLocal1);
     return pArg1;
 }
 

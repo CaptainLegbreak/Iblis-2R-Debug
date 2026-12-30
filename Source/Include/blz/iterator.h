@@ -26,6 +26,25 @@ private:
 template <class I> bool operator!=(const move_iterator<I>& a, const move_iterator<I>& b) { return a.base() != b.base(); }
 template <class T> long long operator-(const move_iterator<T*>& a, const move_iterator<T*>& b) { return a.base() - b.base(); }
 
+template <class I>
+class reverse_iterator
+{
+public:
+    explicit reverse_iterator(I i) : current(i) {}
+
+    I base() const { return current; }
+    decltype(*I()) operator*() const
+    {
+        I tmp = current;
+        return *--tmp;
+    }
+    reverse_iterator& operator++() { --current; return *this; }
+
+private:
+    I current;                              // 0x00
+};
+template <class I> bool operator!=(const reverse_iterator<I>& a, const reverse_iterator<I>& b) { return a.base() != b.base(); }
+
 template <class I> struct iterator_traits { typedef random_access_iterator_tag iterator_category; };
 
 template <class I>
@@ -42,5 +61,11 @@ template <class I, class N>
 void advance(I& i, N n)
 {
     _advance(i, n, typename iterator_traits<I>::iterator_category());
+}
+template <class I>
+I next(I i, long long n = 1)
+{
+    advance(i, n);
+    return i;
 }
 }

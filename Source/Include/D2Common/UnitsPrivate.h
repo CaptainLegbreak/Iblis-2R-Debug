@@ -207,7 +207,6 @@ void* sub_0000000140AFD0F0(Object_140AFD0F0* pArg1, void* pArg2, Object_140AFD0F
 bool sub_0000000140AFD1C0(int nArg1);   // 0x0000000140AFD1C0
 int sub_0000000140AFD250(char* pArg1);   // 0x0000000140AFD250
 void* sub_0000000140AFD340(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140AFD340
-void* sub_0000000140AFD3D0(void* pArg1, Object_14091D3F0* pArg2);   // 0x0000000140AFD3D0
 void* sub_0000000140AFD570(Object_140AFD570* pArg1);   // 0x0000000140AFD570
 unsigned char sub_0000000140AFF8A0(unsigned char nArg1, int nArg2);   // 0x0000000140AFF8A0
 void sub_0000000140AFFDA0(Object_140AFFDA0* pArg1, void* pArg2);   // 0x0000000140AFFDA0
@@ -617,8 +616,6 @@ int STATLIST_GetStatValue(unsigned char, TStats*, int, unsigned short);   // 0x0
 int sub_0000000140916410(unsigned char, void*, int, int, int);   // 0x0000000140916410
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
 void* sub_000000014091D1D0(void*);   // 0x000000014091D1D0
-void sub_000000014091E490(void*);   // 0x000000014091E490
-void* sub_000000014091E600(void*, void*);   // 0x000000014091E600
 void sub_0000000140921F40(void*);   // 0x0000000140921F40
 void* sub_0000000140924740(unsigned char, void*, void*, int);   // 0x0000000140924740
 void* sub_0000000140945410(void*);   // 0x0000000140945410

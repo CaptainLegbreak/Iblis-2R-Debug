@@ -1,5 +1,5 @@
 // Source/D2Client/Game/ControllerManager.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 209 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 195 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -57,7 +57,6 @@ struct Object_14051D540_4;
 struct Object_14051D8E0_1;
 struct Object_14051D8E0_2;
 struct Object_14051DE20_1;
-struct Object_14051DE20_2;
 struct Object_14051DE20_5;
 struct Object_14051E180_1;
 struct Object_14051E180_2;
@@ -69,19 +68,14 @@ struct Object_14051E700_1;
 struct Object_14051E700_3;
 struct Object_14051E700_5;
 struct Object_14051E890_1;
-struct Object_14051EF20_1;
 struct Object_14051EFF0_1;
 struct Object_14051EFF0_2;
 struct Object_14051F0A0;
 struct Object_14051F0F0;
 struct Object_14051F280_1;
-struct Object_14051F280_2;
 struct Object_14051F670;
 struct Object_14051F7E0;
 struct Object_14051F820_1;
-struct Object_14051FA70_4;
-struct Object_14051FA70_5;
-struct Object_14051FA70_6;
 struct Object_14051FA70_7;
 struct Object_14051FF90_1;
 struct Object_14051FFE0_1;
@@ -104,13 +98,10 @@ struct Object_140522B00_3;
 struct Object_140523090;
 struct Object_1405235F0_1;
 struct Object_1405235F0_2;
-struct Object_1405235F0_4;
-struct Object_140523E10_1;
 struct Object_140523E10_2;
 struct Object_1405240E0;
 struct Object_140524190_1;
 struct Object_140524200;
-struct Object_140524200_1;
 struct Object_140524260_1;
 struct Object_140524260_3;
 struct Object_140524260_5;
@@ -143,7 +134,6 @@ struct Object_14052C470_3;
 struct Object_14052C7D0_3;
 struct Object_14052C8F0_6;
 struct Object_14052D0E0;
-struct Object_14052D480;
 struct Object_14052DE00;
 struct Object_14052EA20;
 struct Object_14052EB50;
@@ -167,16 +157,12 @@ struct Object_14052F6D0;
 struct Object_14052F6D0_1;
 struct Object_14052F930;
 struct Object_14052F9F0;
-struct Object_14052FC10;
-struct Object_14052FC10_1;
-struct Object_14052FC10_2;
 struct Object_140530200;
 struct Object_1405302B0;
 struct Object_1405307C0;
 struct Object_1405309A0;
 struct Object_140530C70;
 struct Object_140530D50;
-struct Object_140530DF0;
 struct Object_140530EF0;
 struct Object_140531290;
 struct Object_140531290_2;
@@ -191,7 +177,6 @@ struct Object_140531D80_1;
 struct Object_140531D80_2;
 struct Object_140531E20;
 struct Object_140531E20_1;
-struct Object_140531E20_2;
 struct Object_140531E20_3;
 struct Object_140531FA0;
 struct Object_140532130_1;
@@ -208,9 +193,6 @@ struct Object_1405337A0;
 struct Object_140533B70;
 struct Object_140533D30;
 struct Object_1405341F0;
-struct Object_1405342D0;
-struct Object_140534750;
-struct Object_140534750_1;
 struct Object_140534880_1;
 struct Object_140534880_1_in34DF0;
 struct Object_140534BF0_1;
@@ -219,7 +201,6 @@ struct Object_140534D20;
 struct Object_140534D20_3;
 struct Object_140534DF0_3;
 struct Object_140535470;
-struct Object_140535470_1;
 struct Object_1405354A0;
 struct Object_140535520;
 struct Object_1405E5BD0_3;
@@ -238,7 +219,6 @@ struct ROOM;
 struct Streamer;
 struct TargetingController;
 struct Temp_140335510;
-struct Vector_140531BC0;
 struct sub_00000001403FF9C0_Value;
 struct AutoGoldManager
 {
@@ -472,10 +452,6 @@ struct Object_14051DE20_1
     int n48;                            // 0x48
     int n4C;                            // 0x4C
 };
-struct Object_14051DE20_2
-{
-    int n00;                            // 0x00
-};
 struct Object_14051DE20_5
 {
     int n00;                            // 0x00
@@ -598,17 +574,12 @@ struct Object_14051E700_3
 {
     int n00;                            // 0x00
 };
-struct Object_14051EF20_1
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-};
 struct Object_14051EFF0_2
 {
     char _unk0x00[0x1950];
     unsigned char n1950;                // 0x1950
     char _unk0x1951[0xD97];
-    unsigned char n26E8;                // 0x26E8
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 struct Object_14051F0A0
 {
@@ -627,15 +598,6 @@ struct Object_14051F280_1
     char _unk0x28[0x40];
     int n68;                            // 0x68
 };
-struct Object_14051F280_2
-{
-    char _unk0x00[0x38];
-    unsigned int n38;                   // 0x38
-    char _unk0x3C[0x4];
-    unsigned char n40;                  // 0x40
-    char _unk0x41[0xDF];
-    unsigned char n120;                 // 0x120
-};
 struct Object_14051F670
 {
     char _unk0x00[0x39BE0];
@@ -652,21 +614,6 @@ struct Object_14051F820_1
     float f04;                          // 0x04
     float f08;                          // 0x08
     unsigned char n0C;                  // 0x0C
-};
-struct Object_14051FA70_4
-{
-    char _unk0x00[0x14];
-    int n14;                                // 0x14
-};
-struct Object_14051FA70_5
-{
-    char _unk0x00[0x14];
-    int n14;                                // 0x14
-};
-struct Object_14051FA70_6
-{
-    char _unk0x00[0x14];
-    int n14;                                // 0x14
 };
 struct Object_14051FA70_7
 {
@@ -767,15 +714,6 @@ struct Object_1405235F0_2
     Object_1405235F0_2(int, int, int);
     long long _unk0x00[17];
 };
-struct Object_1405235F0_4
-{
-    int n00;                            // 0x00
-};
-struct Object_140523E10_1
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
-};
 struct Object_140523E10_2
 {
     char _unk0x00[0x1C];
@@ -797,12 +735,7 @@ struct Object_140524190_1
 struct Object_140524200
 {
     char _unk0x00[0x26E8];
-    unsigned char n26E8;                // 0x26E8
-};
-struct Object_140524200_1
-{
-    char _unk0x00[0x34];
-    int n34;                            // 0x34
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 struct Object_140524260_1
 {
@@ -993,10 +926,6 @@ struct Object_14052D0E0
     void* p00;                              // 0x00
     unsigned char n08;                      // 0x08
 };
-struct Object_14052D480
-{
-    char _unk0x00[0x210];
-};
 struct Object_14052DE00
 {
     char _unk0x00[0xB8];
@@ -1099,8 +1028,7 @@ struct Object_14052F5E0
     char _unk0x1F15[0x4B];
     unsigned char n1F60;                    // 0x1F60
     char _unk0x1F61[0x787];
-    unsigned char n26E8;                    // 0x26E8
-    char _unk0x26E9[0x374E7];
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
     unsigned char n39BD0;                   // 0x39BD0
     char _unk0x39BD1[0xF];
     unsigned char n39BE0;                   // 0x39BE0
@@ -1177,74 +1105,6 @@ struct Object_14052F9F0
     unsigned char n3C8;                     // 0x3C8
     char _unk0x3C9[0xDF];
     unsigned char n4A8;                     // 0x4A8
-};
-struct Object_14052FC10_2
-{
-    char _unk0x00[0xC];
-};
-struct Object_14052FC10
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x3];
-    int n14;                                // 0x14
-    unsigned char n18;                      // 0x18
-    unsigned char n19;                      // 0x19
-    unsigned char n1A;                      // 0x1A
-    char _unk0x1B[0x1];
-    int n1C;                                // 0x1C
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x3];
-    int n24;                                // 0x24
-    float f28;                              // 0x28
-    float f2C;                              // 0x2C
-    unsigned char n30;                      // 0x30
-    unsigned char n31;                      // 0x31
-    unsigned char n32;                      // 0x32
-    char _unk0x33[0x1];
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    char _unk0x3C[0x4];
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0xDF];
-    unsigned char n120;                     // 0x120
-    char _unk0x121[0xDF];
-    Object_14052FC10_2 t200;                // 0x200
-};
-struct Object_14052FC10_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    float f08;                              // 0x08
-    float f0C;                              // 0x0C
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x3];
-    int n14;                                // 0x14
-    unsigned char n18;                      // 0x18
-    unsigned char n19;                      // 0x19
-    unsigned char n1A;                      // 0x1A
-    char _unk0x1B[0x1];
-    int n1C;                                // 0x1C
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x3];
-    int n24;                                // 0x24
-    float f28;                              // 0x28
-    float f2C;                              // 0x2C
-    unsigned char n30;                      // 0x30
-    unsigned char n31;                      // 0x31
-    unsigned char n32;                      // 0x32
-    char _unk0x33[0x1];
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    char _unk0x3C[0x4];
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0xDF];
-    unsigned char n120;                     // 0x120
-    char _unk0x121[0xDF];
-    Object_14052FC10_2 t200;                // 0x200
 };
 struct Object_140530200
 {
@@ -1332,8 +1192,8 @@ struct Object_140530C70
     char _unk0x1951[0x60F];
     unsigned char n1F60;                    // 0x1F60
     char _unk0x1F61[0x787];
-    unsigned char n26E8;                    // 0x26E8
-    char _unk0x26E9[0x374F7];
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
+    char _unk0x39BD0[0x10];
     unsigned char n39BE0;                   // 0x39BE0
 };
 struct Object_140530D50
@@ -1350,13 +1210,6 @@ struct Object_140530D50
     unsigned char n3C8;                     // 0x3C8
     char _unk0x3C9[0xDF];
     unsigned char n4A8;                     // 0x4A8
-};
-struct Object_140530DF0
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0xDF];
-    unsigned char n120;                     // 0x120
 };
 struct Object_140530EF0
 {
@@ -1439,7 +1292,7 @@ struct Object_140531290
 struct Object_140531D80
 {
     char _unk0x00[0x26E8];
-    unsigned char n26E8;                    // 0x26E8
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 struct Object_140531D80_1
 {
@@ -1459,12 +1312,7 @@ struct Object_140531E20
 struct Object_140531E20_1
 {
     char _unk0x00[0x26E8];
-    unsigned char n26E8;                // 0x26E8
-};
-struct Object_140531E20_2
-{
-    int _unk0x00;
-    unsigned char n04;                      // 0x04
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 struct Object_140531E20_3
 {
@@ -1547,22 +1395,6 @@ struct Object_1405341F0
     void* p10;                          // 0x10
     unsigned char n18;                  // 0x18
 };
-struct Object_1405342D0
-{
-    void* p00;                          // 0x00
-    char _unk0x08[0x8];
-    void* p10;                          // 0x10
-    unsigned char n18;                  // 0x18
-};
-struct Object_140534750
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140534750_1
-{
-    Object_140534750* p00;              // 0x00
-};
 struct Object_140534880_1
 {
     float f00;                              // 0x00
@@ -1583,11 +1415,6 @@ struct Object_140534BF0_2
     float f08;                              // 0x08
     float f0C;                              // 0x0C
 };
-struct Object_140535470_1
-{
-    Object_140535470* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_1405354A0
 {
     unsigned char n00;                      // 0x00
@@ -1595,10 +1422,6 @@ struct Object_1405354A0
 struct Object_140535520
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_140535770
-{
-    char _unk0x00[0x210];
 };
 struct Object_141321170_1404270D0
 {
@@ -1642,11 +1465,6 @@ struct Temp_140335510
     // iblis: differs a constructor
     ~Temp_140335510();   // 0x0000000140335510
     void* aData[5];
-};
-struct Vector_140531BC0
-{
-    Object_14051EFF0& operator[](unsigned long long);   // 0x0000000140531BC0
-    void* _unk0x00[1];
 };
 struct sub_00000001403FF9C0_Value
 {
@@ -1742,7 +1560,6 @@ struct Array_1405319C0_in1DCC0
 };
 extern unsigned char g_0000000149965121;   // 0x0000000149965121
 
-struct Element_140531BC0;
 struct Object_1405247A0_3;
 struct Object_1405247A0_1
 {
@@ -1752,7 +1569,7 @@ struct Object_1405247A0_1
     float f1F98;                        // 0x1F98
     float f1F9C;                        // 0x1F9C
     char _unk0x1FA0[0x748];
-    unsigned char n26E8;                // 0x26E8
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 struct Object_1405247A0_2
 {
@@ -1778,35 +1595,17 @@ struct Object_1405247A0_3
     char _unk0x28[0x24];
     int n4C;                            // 0x4C
 };
-struct Object_1405247A0_4
-{
-    char _unk0x00[0x31];
-    unsigned char n31;                  // 0x31
-};
 struct Array_1405319C0_in247A0
 {
     Element_1405319C0& operator[](unsigned long long);   // 0x00000001405319C0
     void* _unk0x00[1];
 };
-struct Vector_140531BC0_in247A0
-{
-    Element_140531BC0& operator[](unsigned long long);   // 0x0000000140531BC0
-    void* _unk0x00[1];
-};
-
 struct Object_1405256A0_1
 {
     char _unk0x00[0x1950];
     unsigned char n1950;                // 0x1950
     char _unk0x1951[0xD97];
-    unsigned char n26E8;                // 0x26E8
-};
-struct Object_1405256A0_2
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x14];
-    unsigned char n18;                  // 0x18
-    unsigned char n19;                  // 0x19
+    ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 struct Object_1405256A0_3
 {
@@ -1822,12 +1621,6 @@ struct Array_1405319C0_in256A0
     Element_1405319C0& operator[](unsigned long long);   // 0x00000001405319C0
     void* _unk0x00[1];
 };
-struct Vector_140531BC0_in256A0
-{
-    Element_140531BC0& operator[](unsigned long long);   // 0x0000000140531BC0
-    void* _unk0x00[1];
-};
-
 // 0x000000014051D540
 void sub_000000014051D540(Object_14040F760* pArg1)
 {
@@ -1934,10 +1727,10 @@ void sub_000000014051D8E0(Object_14040F760* pArg1)
     *(StreamedFilePtr*)&pArg1->n2300 = nullptr;
     *(StreamedFilePtr*)&pArg1->n23E0 = nullptr;
     *(StreamedFilePtr*)&pArg1->n24C0 = nullptr;
-    for (Object_140535470& tLocal19 : *(List_140535170*)&pArg1->n26E8)
+    for (ControllerSkillData& tLocal19 : pArg1->m_customSkillData)
     {
-        *(StreamedFilePtr*)&tLocal19.nF8 = nullptr;
-        *(StreamedFilePtr*)&tLocal19.n1D8 = nullptr;
+        tLocal19.SkillUseRumble.ptFile = nullptr;
+        tLocal19.SkillSpecial1Rumble.ptFile = nullptr;
     }
     pArg1->m_initialized = 0;
     sub_0000000140530AA0(&tLocal4);
@@ -2001,8 +1794,7 @@ void sub_000000014051DE20(Object_1403A8960* pArg1, unsigned int nArg2, void* pAr
             ((TargetingController*)pLocal9)->LookupSkillTarget((UNIT*)pLocal5, false, &fLocal7, &fLocal8);
             void* pLocal10 = pArg1;
             unsigned char nLocal11 = (unsigned char)sub_00000001405E8020(pLocal10, nArg2, fLocal7, fLocal8);
-            void* pLocal12 = &pArg1->n26E8;
-            switch (((Object_14051DE20_2*)&((Vector_140531BC0*)pLocal12)->operator[]((long long)pLocal2->n24))->n00)
+            switch (pArg1->m_customSkillData[pLocal2->n24].usageType)
             {
             case 2:
             {
@@ -2320,10 +2112,9 @@ bool sub_000000014051EED0(void* pUnused, int nId)
 }
 
 // 0x000000014051EF20
-bool sub_000000014051EF20(Object_14040F760* pArg1, int nArg2)
+bool sub_000000014051EF20(const Object_14040F760* pArg1, int nArg2)
 {
-    void* pLocal1;
-    return sub_000000014051EED0(pArg1, nArg2) && ((Object_14051EF20_1*)(pLocal1 = &pArg1->n26E8, sub_0000000140531C30(pLocal1, (void*)(long long)nArg2)))->n20;
+    return sub_000000014051EED0((void*)pArg1, nArg2) && pArg1->m_customSkillData[nArg2].toggleSlotState;
 }
 
 // 0x000000014051EF90
@@ -2346,8 +2137,7 @@ int sub_000000014051EFF0(Object_14051EFF0_2* pArg1, void* pArg2)
         Object_14051EFF0_1* pLocal2 = (Object_14051EFF0_1*)sub_00000001405319C0(pLocal4, (void*)(unsigned long long)nLocal3);
         if (pLocal2->n24 != -1)
         {
-            void* pLocal1 = &pArg1->n26E8;
-            return ((Object_14051EFF0*)sub_0000000140531BC0(pLocal1, (void*)(long long)pLocal2->n24))->n1C;
+            return pArg1->m_customSkillData[pLocal2->n24].meleeRangeAdjustor;
         }
     }
     return 0;
@@ -2429,9 +2219,9 @@ void sub_000000014051F280(Object_14051F160* pArg1, int nArg2, int nArg3, int nAr
         }
         else
         {
-            if (!nLocal2 && ((Object_14051F280_2*)&((Vector_140531BC0*)(&pArg1->n26E8))->operator[]((long long)nArg4))->n38 > 0)
+            if (!nLocal2 && pArg1->m_customSkillData[nArg4].holdRumbleDelayMS > 0)
             {
-                nLocal2 = (unsigned int)(sub_0000000140369110() - pLocal1->n68) > ((Object_14051F280_2*)&((Vector_140531BC0*)(&pArg1->n26E8))->operator[]((long long)nArg4))->n38;
+                nLocal2 = (unsigned int)(sub_0000000140369110() - pLocal1->n68) > pArg1->m_customSkillData[nArg4].holdRumbleDelayMS;
             }
         }
         if (nLocal2)
@@ -2440,7 +2230,7 @@ void sub_000000014051F280(Object_14051F160* pArg1, int nArg2, int nArg3, int nAr
             unsigned char nLocal3 = 0;
             if (nArg4 != -1)
             {
-                nLocal3 = (unsigned char)((bool(*)(void*, int, void*))sub_0000000140526240)(&((Object_14051F280_2*)&((Vector_140531BC0*)(&pArg1->n26E8))->operator[]((long long)nArg4))->n40, nArg2, &((Object_1419FC840*)(&pArg1->n39BE0))->n00);
+                nLocal3 = (unsigned char)((bool(*)(void*, int, void*))sub_0000000140526240)(&pArg1->m_customSkillData[nArg4].SkillUseRumble, nArg2, &((Object_1419FC840*)(&pArg1->n39BE0))->n00);
             }
             if (!nLocal3)
             {
@@ -2452,7 +2242,7 @@ void sub_000000014051F280(Object_14051F160* pArg1, int nArg2, int nArg3, int nAr
     case 5:
         if (nArg4 != -1)
         {
-            ((bool(*)(void*, int, void*))sub_0000000140526240)(&((Object_14051F280_2*)&((Vector_140531BC0*)(&pArg1->n26E8))->operator[]((long long)nArg4))->n120, nArg2, &((Object_1419FC840*)(&pArg1->n39BE0))->n00);
+            ((bool(*)(void*, int, void*))sub_0000000140526240)(&pArg1->m_customSkillData[nArg4].SkillSpecial1Rumble, nArg2, &((Object_1419FC840*)(&pArg1->n39BE0))->n00);
         }
         break;
     case 6:
@@ -2535,12 +2325,10 @@ int sub_000000014051F970(Object_1403A8960* pArg1, int nArg2)
     {
         int nLocal4 = sub_0000000140369110();
         nLocal1 = nLocal4 - pLocal3->n48;
-        void* pLocal5 = &pArg1->n26E8;
-        if (((Object_14051EFF0*)sub_0000000140531BC0(pLocal5, (void*)(long long)pLocal3->n24))->n24 > 0)
+        if (pArg1->m_customSkillData[pLocal3->n24].tapWindowMS > 0)
         {
             int nLocal6 = 0;
-            void* pLocal7 = &pArg1->n26E8;
-            int nLocal8 = nLocal1 - ((Object_14051EFF0*)sub_0000000140531BC0(pLocal7, (void*)(long long)pLocal3->n24))->n24;
+            int nLocal8 = nLocal1 - pArg1->m_customSkillData[pLocal3->n24].tapWindowMS;
             nLocal1 = *(int*)bcMax((int*)(&nLocal8), (int*)(&nLocal6));
         }
     }
@@ -2553,10 +2341,8 @@ float sub_000000014051FA70(Object_1403A8960* pArg1, UNIT* pArg2, unsigned char n
     unsigned int nLocal1 = sub_000000014039CF70(pArg2);
     void* pLocal2 = &pArg1->n1950;
     Object_14051EFF0_1* pLocal3 = (Object_14051EFF0_1*)sub_00000001405319C0(pLocal2, (void*)(unsigned long long)nLocal1);
-    void* pLocal4 = &pArg1->n26E8;
-    float fLocal5 = (*(float*)&((Object_14051EFF0*)sub_0000000140531BC0(pLocal4, (void*)(long long)pLocal3->n24))->n08);
-    void* pLocal6 = &pArg1->n26E8;
-    if ((*(unsigned char*)&((Object_14051EFF0*)sub_0000000140531BC0(pLocal6, (void*)(long long)pLocal3->n24))->n10))
+    float fLocal5 = pArg1->m_customSkillData[pLocal3->n24].defaultTargetDistance;
+    if (pArg1->m_customSkillData[pLocal3->n24].useSkillScaledValueAsDefaultDist)
     {
         int nLocal7 = pLocal3->n24;
         unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg2);
@@ -2565,12 +2351,9 @@ float sub_000000014051FA70(Object_1403A8960* pArg1, UNIT* pArg2, unsigned char n
         {
             Object_1409D5AE0* pLocal10 = (Object_1409D5AE0*)sub_00000001409D4A50(pArg2, pLocal3->n24, pLocal3->n28);
             int nLocal11 = SkillsGetLevel(pArg2, pLocal10, 1, 0);
-            void* pLocal12;
-            void* pLocal13;
-            if (!nArg3 && ((Object_14051FA70_4*)(pLocal13 = &pArg1->n26E8, sub_0000000140531BC0(pLocal13, (void*)(long long)pLocal3->n24)))->n14 >= 0 && nLocal11 > ((Object_14051FA70_5*)(pLocal12 = &pArg1->n26E8, sub_0000000140531BC0(pLocal12, (void*)(long long)pLocal3->n24)))->n14)
+            if (!nArg3 && pArg1->m_customSkillData[pLocal3->n24].skillLevelLimitsScaledValueAsDefault >= 0 && nLocal11 > pArg1->m_customSkillData[pLocal3->n24].skillLevelLimitsScaledValueAsDefault)
             {
-                void* pLocal14 = &pArg1->n26E8;
-                nLocal11 = ((Object_14051FA70_6*)sub_0000000140531BC0(pLocal14, (void*)(long long)pLocal3->n24))->n14;
+                nLocal11 = pArg1->m_customSkillData[pLocal3->n24].skillLevelLimitsScaledValueAsDefault;
             }
             Object_14051FA70_7 tLocal15;
             int nLocal16;
@@ -2598,10 +2381,8 @@ float sub_000000014051FD20(Object_1403A8960* pArg1, UNIT* pArg2)
     unsigned int nLocal1 = sub_000000014039CF70(pArg2);
     void* pLocal2 = &pArg1->n1950;
     Object_14051EFF0_1* pLocal3 = (Object_14051EFF0_1*)sub_00000001405319C0(pLocal2, (void*)(unsigned long long)nLocal1);
-    void* pLocal4 = &pArg1->n26E8;
-    float fLocal5 = ((Object_14051EFF0*)sub_0000000140531BC0(pLocal4, (void*)(long long)pLocal3->n24))->f28;
-    void* pLocal6 = &pArg1->n26E8;
-    if (((Object_14051EFF0*)sub_0000000140531BC0(pLocal6, (void*)(long long)pLocal3->n24))->n30)
+    float fLocal5 = pArg1->m_customSkillData[pLocal3->n24].maxTargetDistance;
+    if (pArg1->m_customSkillData[pLocal3->n24].useSkillScaledValueAsMaxDist)
     {
         int nLocal7 = pLocal3->n24;
         unsigned char nLocal8 = UnitGetGameVersion((UNIT const*)pArg2);
@@ -2636,8 +2417,7 @@ void* sub_000000014051FF10(Object_1403A8960* pArg1, int skillType)
 #line 1246 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
     if (BC_VERIFY_TEXT(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()), "(skillType >= 0 && skillType < DataTablesGetNumSkills(GuessGameVersion()))", "Attempting to access skill data outside of the range of valid skilltypes %i", skillType))
     {
-        void* pLocal1 = &pArg1->n26E8;
-        return &((Vector_140531BC0*)pLocal1)->operator[]((long long)skillType);
+        return &pArg1->m_customSkillData[skillType];
     }
     return 0;
 }
@@ -3132,7 +2912,6 @@ void sub_0000000140521920(Object_1405E48C0* pArg1)
 struct VerifySite { const char* szFile; int nLine; const char* szMessage; const char* szTitle; const char* szExpression; unsigned char nKind; };
 struct Object_1403558F0_in21AB0;
 struct Object_140521AB0_2;
-struct Object_140521AB0_6;
 struct Object_1403558F0_in21AB0
 {
     Object_1403558F0_in21AB0(void*);   // 0x00000001403558F0
@@ -3143,53 +2922,9 @@ struct Object_140521AB0_2
 {
     long long _unk0x00[12];
 };
-struct Object_140521AB0_6
-{
-    int n00;                            // 0x00
-    int targetGroupIndex;                            // 0x04
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x3];
-    unsigned char n0C;                  // 0x0C
-    char _unk0x0D[0x3];
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x3];
-    unsigned char n14;                  // 0x14
-    char _unk0x15[0x3];
-    unsigned char n18;                  // 0x18
-    unsigned char n19;                  // 0x19
-    unsigned char n1A;                  // 0x1A
-    char _unk0x1B[0x1];
-    unsigned char n1C;                  // 0x1C
-    char _unk0x1D[0x3];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0x3];
-    unsigned char n24;                  // 0x24
-    char _unk0x25[0x3];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x3];
-    float f2C;                          // 0x2C
-    unsigned char n30;                  // 0x30
-    unsigned char n31;                  // 0x31
-    unsigned char n32;                  // 0x32
-    char _unk0x33[0x1];
-    unsigned char n34;                  // 0x34
-    char _unk0x35[0x3];
-    unsigned char n38;                  // 0x38
-    char _unk0x39[0x7];
-    unsigned char n40;                  // 0x40
-    char _unk0x41[0xDF];
-    unsigned char n120;                 // 0x120
-    char _unk0x121[0xDF];
-    unsigned char n200;                 // 0x200
-};
 struct sub_0000000140535250_Vector
 {
     void sub_0000000140535250();   // 0x0000000140535250
-    void* _unk0x00[1];
-};
-struct Vector_140531BC0_in21AB0
-{
-    Object_14051EFF0& operator[](unsigned long long);   // 0x0000000140531BC0
     void* _unk0x00[1];
 };
 extern void* g_0000000149965130;   // 0x0000000149965130
@@ -3201,32 +2936,20 @@ bool sub_0000000140529FB0(bcErrorRecord*, const char*, const void*, const void*)
 void sub_000000014052BD50(void*, void*, Object_14052BD50_2*);   // 0x000000014052BD50
 bool sub_000000014052CBF0(void*, void*, void*, int);   // 0x000000014052CBF0
 unsigned char sub_000000014052CEF0(void*, void*, float*, int);   // 0x000000014052CEF0
-void* sub_0000000140530090(Object_140521AB0*);   // 0x0000000140530090
-void sub_0000000140530DF0(void*);   // 0x0000000140530DF0
 float sub_0000000140535100(float);   // 0x0000000140535100
-void sub_0000000140535770(Object_14051EFF0*, void*);   // 0x0000000140535770
 bool sub_00000001419C9270(FJSONUtils*, Object_1403558F0_in21AB0);   // 0x00000001419C9270
 // iblis: differs its types are the ones of the function below
-struct Object_140531E20_2_in21AB0;
-struct Object_140531E20_2_in21AB0
-{
-    char _unk0x00[0x4];
-    unsigned char n04;                  // 0x04
-};
-
 // 0x0000000140521AB0
 void sub_0000000140521AB0(Object_14040F760* pArg1)
 {
     g_0000000149965121 = 0;
     unsigned char nLocal1 = GuessGameVersion();
-    Object_140521AB0 tLocal2;
-    sub_0000000140530090((Object_140521AB0*)(&tLocal2));
-    ((sub_0000000140535250_Vector*)(&pArg1->n26E8))->sub_0000000140535250();
-    int nLocal3 = sub_0000000140535AC0(&pArg1->n26E8);
+    ControllerSkillData tLocal2;
+    pArg1->m_customSkillData.clear();
+    int nLocal3 = (int)pArg1->m_customSkillData.size();
     for (; nLocal3 < DataTablesGetNumSkills(nLocal1); ++nLocal3)
     {
-        void* pLocal4 = &pArg1->n26E8;
-        sub_0000000140535770((Object_14051EFF0*)pLocal4, &tLocal2);
+        pArg1->m_customSkillData.push_back(tLocal2);
     }
     Object_140521AB0_2 tLocal5;
     sub_0000000140354060((Object_140354060*)(&tLocal5), 0, (void*)1024, 0);
@@ -3256,71 +2979,44 @@ void sub_0000000140521AB0(Object_14040F760* pArg1)
                     if (BC_VERIFY_WITH(usageType < 6, "(usageType < SKILL_USAGE_TYPE_MAX)", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"\0index\0usageType\0", sub_0000000140529FB0, "The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", &index, &usageType))
                     {
                         int nLocal15 = usageType;
-                        void* pLocal16 = &pArg1->n26E8;
-                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal16)->operator[]((long long)index))->n00 = nLocal15;
+                        pArg1->m_customSkillData[index].usageType = nLocal15;
                     }
-                    void* pLocal17 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"targetGroup", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal17)->operator[]((long long)index))->targetGroupIndex, 1);
-                    void* pLocal18 = &pArg1->n26E8;
+                    sub_000000014052CBF0(pLocal12, (void*)"targetGroup", &pArg1->m_customSkillData[index].targetGroupIndex, 1);
 #line 417 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                    if (!BC_VERIFY_SAY(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal18)->operator[]((long long)index))->targetGroupIndex < 9, (&c0 = *(D2AutomapTilesetStrc*)(&index), &c1 = *(Object_14040F760*)pArg1), "(m_customSkillData[index].targetGroupIndex < TargetingController::TARGET_GROUP_TYPE_COUNT)", "\"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.\"\0index\0m_customSkillData[index].targetGroupIndex\0", void* pLocal1 = &(&c1)->n26E8; void* pLocal2 = &((Object_140531E20_2_in21AB0*)&((Vector_140531BC0_in21AB0*)pLocal1)->operator[]((long long)(&c0)->tileChunkPaths))->n04; void* pLocal3 = (&c0); return sub_000000014052A2D0(&record, (void*)"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.", pLocal3, pLocal2);))
+                    if (!BC_VERIFY_SAY(pArg1->m_customSkillData[index].targetGroupIndex < 9, (&c0 = *(D2AutomapTilesetStrc*)(&index), &c1 = *(Object_14040F760*)pArg1), "(m_customSkillData[index].targetGroupIndex < TargetingController::TARGET_GROUP_TYPE_COUNT)", "\"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.\"\0index\0m_customSkillData[index].targetGroupIndex\0", void* pLocal2 = &(&c1)->m_customSkillData[*(int*)(&c0)].targetGroupIndex; void* pLocal3 = (&c0); return sub_000000014052A2D0(&record, (void*)"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.", pLocal3, pLocal2);))
                     {
-                        void* pLocal19 = &pArg1->n26E8;
-                        ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal19)->operator[]((long long)index))->targetGroupIndex = -1;
+                        pArg1->m_customSkillData[index].targetGroupIndex = -1;
                     }
-                    void* pLocal20 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"defaultTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal20)->operator[]((long long)index))->n08), 1);
-                    void* pLocal21 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"acceptableDistanceOffset", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal21)->operator[]((long long)index))->n0C), 1);
-                    void* pLocal22 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsDefaultDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal22)->operator[]((long long)index))->n10, 1);
-                    void* pLocal23 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"skillLevelLimitsScaledValueAsDefault", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal23)->operator[]((long long)index))->n14, 1);
-                    void* pLocal24 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"alwaysIgnoreTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal24)->operator[]((long long)index))->n18, 1);
-                    void* pLocal25 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"ignoreTargetOnHold", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal25)->operator[]((long long)index))->n19, 1);
-                    void* pLocal26 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"skillUsesDocking", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal26)->operator[]((long long)index))->n1A, 1);
-                    void* pLocal27 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"meleeRangeAdjustor", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal27)->operator[]((long long)index))->n1C, 1);
-                    void* pLocal28 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"toggleSlotState", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal28)->operator[]((long long)index))->n20, 1);
-                    void* pLocal29 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"tapWindowMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal29)->operator[]((long long)index))->n24, 1);
-                    void* pLocal30 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetDistance", (float*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal30)->operator[]((long long)index))->n28), 1);
-                    void* pLocal31 = &pArg1->n26E8;
-                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetAngleOffset", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal31)->operator[]((long long)index))->f2C, 1);
-                    void* pLocal32 = &pArg1->n26E8;
-                    float fLocal33 = sub_0000000140535100(((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal32)->operator[]((long long)index))->f2C);
-                    void* pLocal34 = &pArg1->n26E8;
-                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal34)->operator[]((long long)index))->f2C = fLocal33;
-                    void* pLocal35 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsMaxDist", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal35)->operator[]((long long)index))->n30, 1);
-                    void* pLocal36 = &pArg1->n26E8;
-                    sub_000000014052CFF0(pLocal12, (void*)"useStickyFreeTarget", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal36)->operator[]((long long)index))->n31, 1);
-                    void* pLocal37 = &pArg1->n26E8;
-                    sub_000000014052CDF0(pLocal12, (void*)"holdRumbleDelayMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal37)->operator[]((long long)index))->n38, 1);
-                    void* pLocal38 = &pArg1->n26E8;
-                    sub_000000014052CBF0(pLocal12, (void*)"skillQueueDeadzoneMS", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal38)->operator[]((long long)index))->n34, 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"defaultTargetDistance", (float*)(&pArg1->m_customSkillData[index].defaultTargetDistance), 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"acceptableDistanceOffset", (float*)(&pArg1->m_customSkillData[index].acceptableDistanceOffset), 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsDefaultDist", &pArg1->m_customSkillData[index].useSkillScaledValueAsDefaultDist, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"skillLevelLimitsScaledValueAsDefault", &pArg1->m_customSkillData[index].skillLevelLimitsScaledValueAsDefault, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"alwaysIgnoreTarget", &pArg1->m_customSkillData[index].alwaysIgnoreTarget, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"ignoreTargetOnHold", &pArg1->m_customSkillData[index].ignoreTargetOnHold, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"skillUsesDocking", &pArg1->m_customSkillData[index].skillUsesDocking, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"meleeRangeAdjustor", &pArg1->m_customSkillData[index].meleeRangeAdjustor, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"toggleSlotState", &pArg1->m_customSkillData[index].toggleSlotState, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"tapWindowMS", &pArg1->m_customSkillData[index].tapWindowMS, 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetDistance", (float*)(&pArg1->m_customSkillData[index].maxTargetDistance), 1);
+                    sub_000000014052CEF0(pLocal12, (void*)"maxTargetAngleOffset", &pArg1->m_customSkillData[index].maxTargetAngleOffset, 1);
+                    float fLocal33 = sub_0000000140535100(pArg1->m_customSkillData[index].maxTargetAngleOffset);
+                    pArg1->m_customSkillData[index].maxTargetAngleOffset = fLocal33;
+                    sub_000000014052CFF0(pLocal12, (void*)"useSkillScaledValueAsMaxDist", &pArg1->m_customSkillData[index].useSkillScaledValueAsMaxDist, 1);
+                    sub_000000014052CFF0(pLocal12, (void*)"useStickyFreeTarget", &pArg1->m_customSkillData[index].useStickyFreeTarget, 1);
+                    sub_000000014052CDF0(pLocal12, (void*)"holdRumbleDelayMS", &pArg1->m_customSkillData[index].holdRumbleDelayMS, 1);
+                    sub_000000014052CBF0(pLocal12, (void*)"skillQueueDeadzoneMS", &pArg1->m_customSkillData[index].skillQueueDeadzoneMS, 1);
                     int nLocal39 = 0;
                     sub_000000014052CCF0(pLocal12, (void*)"validationFlags", &nLocal39, 1);
-                    void* pLocal40 = &pArg1->n26E8;
-                    ((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal40)->operator[]((long long)index))->n32 = *(unsigned char*)((char*)&nLocal39 + 0);
-                    void* pLocal41 = &pArg1->n26E8;
-                    sub_000000014052BA50(pLocal12, (void*)"SkillUseRumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal41)->operator[]((long long)index))->n40);
-                    void* pLocal42 = &pArg1->n26E8;
-                    sub_000000014052BA50(pLocal12, (void*)"SkillSpecial1Rumble", &((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal42)->operator[]((long long)index))->n120);
-                    void* pLocal43 = &pArg1->n26E8;
-                    sub_000000014052BD50(pLocal12, (void*)"TriggerParams", (Object_14052BD50_2*)(&((Object_140521AB0_6*)&((Vector_140531BC0_in21AB0*)pLocal43)->operator[]((long long)index))->n200));
+                    pArg1->m_customSkillData[index].validationFlags = *(unsigned char*)((char*)&nLocal39 + 0);
+                    sub_000000014052BA50(pLocal12, (void*)"SkillUseRumble", &pArg1->m_customSkillData[index].SkillUseRumble);
+                    sub_000000014052BA50(pLocal12, (void*)"SkillSpecial1Rumble", &pArg1->m_customSkillData[index].SkillSpecial1Rumble);
+                    sub_000000014052BD50(pLocal12, (void*)"TriggerParams", (Object_14052BD50_2*)(&pArg1->m_customSkillData[index].TriggerParams));
                 }
             }
             sub_0000000140444B00(&pLocal11);
         }
     }
     sub_0000000140355D20((Object_140355D20*)(&tLocal5));
-    sub_0000000140530DF0(&tLocal2);
 }
 
 struct Element_140531960;
@@ -3758,13 +3454,11 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int eSkil
         void* pLocal8 = pArg1;
         void* pLocal9 = sub_00000001405E4FF0((TargetingController*)pLocal8, nArg2);
         sub_0000000140525A80((Object_14040F760*)pArg1, nArg2, (unsigned char*)(&nLocal7));
-        void* pLocal10 = &pArg1->n26E8;
-        bool nLocal11 = ((Object_1405235F0_4*)&((Vector_140531BC0*)pLocal10)->operator[]((long long)controllerUser->n24))->n00 != 4 || pLocal9;
+        bool nLocal11 = pArg1->m_customSkillData[controllerUser->n24].usageType != 4 || pLocal9;
         int nLocal12 = 0;
         if (sub_0000000140336790())
         {
-            void* pLocal13 = &pArg1->n26E8;
-            nLocal12 = ((Object_1405235F0_4*)&((Vector_140531BC0*)pLocal13)->operator[]((long long)controllerUser->n24))->n00;
+            nLocal12 = pArg1->m_customSkillData[controllerUser->n24].usageType;
         }
         if (!nArg4)
         {
@@ -3776,7 +3470,7 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int eSkil
             {
             default:
 #line 1594 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_VERIFY_SAY(false, (&c0 = *(Object_140531D80_2*)controllerUser, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* controllerUser = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, controllerUser););
+                BC_VERIFY_SAY(false, (&c0 = *(Object_140531D80_2*)controllerUser, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* controllerUser = &(&c1)->m_customSkillData[(&c0)->n24]; void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, controllerUser););
             case 0:
             case 3:
             case 4:
@@ -3804,7 +3498,7 @@ bool sub_00000001405235F0(Object_14040F760* pArg1, unsigned int nArg2, int eSkil
                 break;
             default:
 #line 1623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-                BC_VERIFY_SAY(false, (&c0 = *(Object_1405235F0_1*)controllerUser, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* pLocal1 = &(&c1)->n26E8; void* controllerUser = &((Vector_140531BC0*)pLocal1)->operator[]((long long)(&c0)->n24); void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, controllerUser););
+                BC_VERIFY_SAY(false, (&c0 = *(Object_1405235F0_1*)controllerUser, &c1 = *(Object_14040F760*)pArg1), "false", "\"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.\"", void* controllerUser = &(&c1)->m_customSkillData[(&c0)->n24]; void* pLocal3 = &(&c0)->n24; return sub_000000014052A140(&record, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, controllerUser););
             case 0:
             case 3:
             case 4:
@@ -3859,8 +3553,7 @@ void sub_0000000140523E10(Object_14040F760* pArg1, unsigned int nArg2, void* pAr
     Object_140523E10_2* pLocal5 = (Object_140523E10_2*)&((Array_1405319C0*)pLocal4)->operator[]((unsigned long long)nArg2);
     if (sub_0000000140336790())
     {
-        void* pLocal6 = &pArg1->n26E8;
-        if (((Object_140523E10_1*)&((Vector_140531BC0*)pLocal6)->operator[]((long long)pLocal5->n24))->n18)
+        if (pArg1->m_customSkillData[pLocal5->n24].alwaysIgnoreTarget)
         {
             SELECT_ClearSelection(nArg2);
         }
@@ -3942,8 +3635,7 @@ int sub_0000000140524200(Object_140524200* pArg1, int nArg2)
     int nLocal2;
     if (nArg2 != -1)
     {
-        void* pLocal1 = &pArg1->n26E8;
-        nLocal2 = ((Object_140524200_1*)&((Vector_140531BC0*)pLocal1)->operator[]((long long)nArg2))->n34;
+        nLocal2 = pArg1->m_customSkillData[nArg2].skillQueueDeadzoneMS;
     }
     else
     {
@@ -4070,8 +3762,7 @@ void ControllerManager::UpdateFreeTarget(unsigned long nArg2, UNIT* pArg3)
             sub_0000000140522B00(this, 0, &tLocal4.p08->n0C, (Object_140522B00_1*)&tLocal4.n18, (Object_140522B00_2*)&tLocal4.n1C);
             tLocal4.f28 = (float)nArg2 * ((Object_1405247A0_1*)this)->f1F98 * ((float)tLocal4.n18 - tLocal4.f00) + tLocal4.f00;
             tLocal4.f2C = (float)nArg2 * ((Object_1405247A0_1*)this)->f1F98 * ((float)tLocal4.n1C - tLocal4.f04) + tLocal4.f04;
-            void* pLocal9 = &((Object_1405247A0_1*)this)->n26E8;
-            if (((Object_1405247A0_4*)&((Vector_140531BC0_in247A0*)pLocal9)->operator[]((long long)tLocal4.p08->n24))->n31)
+            if (((Object_1405247A0_1*)this)->m_customSkillData[tLocal4.p08->n24].useStickyFreeTarget)
             {
                 void* pLocal10 = this;
                 void* pLocal11 = sub_00000001405E4FF0((TargetingController*)pLocal10, nLocal2);
@@ -4097,8 +3788,7 @@ void ControllerManager::UpdateFreeTarget(unsigned long nArg2, UNIT* pArg3)
         }
         else
         {
-            void* pLocal19 = &((Object_1405247A0_1*)this)->n26E8;
-            if (((Object_1405247A0_4*)&((Vector_140531BC0_in247A0*)pLocal19)->operator[]((long long)tLocal4.p08->n24))->n31)
+            if (((Object_1405247A0_1*)this)->m_customSkillData[tLocal4.p08->n24].useStickyFreeTarget)
             {
                 void* pLocal20 = this;
                 void* pLocal21 = sub_00000001405E4FF0((TargetingController*)pLocal20, nLocal2);
@@ -4118,10 +3808,9 @@ void ControllerManager::UpdateFreeTarget(unsigned long nArg2, UNIT* pArg3)
 }
 
 // 0x0000000140524C80
-bool sub_0000000140524C80(Object_1403A8960* pArg1, Object_140524C80* pArg2, UNIT* pArg3)
+bool sub_0000000140524C80(const Object_1403A8960* pArg1, Object_140524C80* pArg2, UNIT* pArg3)
 {
-    void* pLocal1;
-    return pArg2->n4C == 3 || pArg2->n4C == 0 && (pArg2->n24 == -1 || sub_000000014051EE80(pArg1, pArg2->n24) || *(int*)(pLocal1 = &pArg1->n26E8, sub_0000000140531C30(pLocal1, (void*)(long long)pArg2->n24)) != 0 || !UNITS_GetUsedSkill(pArg3));
+    return pArg2->n4C == 3 || pArg2->n4C == 0 && (pArg2->n24 == -1 || sub_000000014051EE80((void*)pArg1, pArg2->n24) || pArg1->m_customSkillData[pArg2->n24].usageType != 0 || !UNITS_GetUsedSkill(pArg3));
 }
 
 // 0x0000000140524D30
@@ -4305,8 +3994,7 @@ void ControllerManager::UpdateSkillHold(unsigned int nArg2, unsigned long nArg3)
         int nLocal5 = 0;
         if (sub_0000000140336790())
         {
-            void* pLocal6 = &((Object_1405256A0_1*)this)->n26E8;
-            nLocal5 = ((Object_1405256A0_2*)&((Vector_140531BC0_in256A0*)pLocal6)->operator[]((long long)pLocal3->n24))->n00;
+            nLocal5 = ((Object_1405256A0_1*)this)->m_customSkillData[pLocal3->n24].usageType;
         }
         switch (nLocal5)
         {
@@ -4321,9 +4009,7 @@ void ControllerManager::UpdateSkillHold(unsigned int nArg2, unsigned long nArg3)
             sub_0000000140525A80((Object_14040F760*)this, nArg2, (unsigned char*)(&nLocal9));
             void* pLocal10 = this;
             ((TargetingController*)pLocal10)->LookupSkillTarget((UNIT*)pLocal4, true, &fLocal7, &fLocal8);
-                void* pLocal12;
-                void* pLocal11;
-            if (sub_0000000140336790() && ((pLocal11 = &((Object_1405256A0_1*)this)->n26E8, ((Object_1405256A0_2*)&((Vector_140531BC0_in256A0*)pLocal11)->operator[]((long long)pLocal3->n24))->n18) || (pLocal12 = &((Object_1405256A0_1*)this)->n26E8, ((Object_1405256A0_2*)&((Vector_140531BC0_in256A0*)pLocal12)->operator[]((long long)pLocal3->n24))->n19)))
+            if (sub_0000000140336790() && (((Object_1405256A0_1*)this)->m_customSkillData[pLocal3->n24].alwaysIgnoreTarget || ((Object_1405256A0_1*)this)->m_customSkillData[pLocal3->n24].ignoreTargetOnHold))
             {
                 SELECT_ClearSelection(nArg2);
             }
@@ -4388,8 +4074,7 @@ void sub_0000000140525A80(Object_14040F760* pArg1, int nArg2, unsigned char* pAr
         Object_14040F760* pLocal4 = pArg1;
         void* pLocal5 = sub_00000001405E4FF0((TargetingController*)pLocal4, nArg2);
         Object_14040F760* pLocal6;
-        void* pLocal7;
-        if (pLocal5 && ((Object_14051EFF0*)(pLocal7 = &pArg1->n26E8, sub_0000000140531BC0(pLocal7, (void*)(long long)pLocal2->n24)))->n1A && (pLocal6 = pArg1, ((bool(*)(void*, void*, void*))sub_00000001405E8120)(pLocal6, pLocal3, pLocal5)))
+        if (pLocal5 && pArg1->m_customSkillData[pLocal2->n24].skillUsesDocking && (pLocal6 = pArg1, ((bool(*)(void*, void*, void*))sub_00000001405E8120)(pLocal6, pLocal3, pLocal5)))
         {
             *pArg3 = 0;
             sub_00000001405259C0((Object_1403A8960*)pArg1, (unsigned int)nArg2, 2);
@@ -4896,34 +4581,6 @@ void sub_000000014052D0E0(Object_14052D0E0* pArg1, unsigned char nArg2, void* pA
     ((void(*)(void*, void*, void*))sub_000000014052E110)(pLocal3, pLocal2, pLocal1);
 }
 
-// 0x000000014052D1D0
-void sub_000000014052D1D0(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(0x210, pArg1);
-    sub_000000014052FE50(pLocal1, pArg2);
-}
-
-// 0x000000014052D2B0
-void sub_000000014052D2B0(Object_14052D2B0* pArg1, void* pArg2, unsigned char nArg3)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        sub_0000000140532FE0(pArg1, 0);
-    }
-}
-
-// 0x000000014052D480
-void* sub_000000014052D480(Object_14052D2B0* pArg1, Object_14052D2B0* pArg2, Object_14052D480* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        void* pLocal1 = operator new(528, sub_000000014052D560(pArg3));
-        void* pLocal2 = sub_000000014052E240(pArg1);
-        sub_000000014052FC10((Object_14052FC10*)pLocal1, (Object_14052FC10_1*)pLocal2);
-    }
-    return pArg3;
-}
-
 // 0x000000014052D630
 int sub_000000014052D630(int* pArg1, int nArg2)
 {
@@ -5190,7 +4847,7 @@ void* sub_000000014052F5E0(Object_14052F5E0* pArg1)
     pArg1->n1F10 = 0;
     sub_000000014052EC90((Object_14052EC90*)(&pArg1->n1F14));
     sub_000000014052F9F0((Object_14052F9F0*)(&pArg1->n1F60));
-    sub_000000014052F0B0(&pArg1->n26E8);
+    sub_000000014052F0B0(&pArg1->m_customSkillData);
     pArg1->n39BD0 = 0;
     sub_00000001419FC790(&pArg1->n39BE0);
     return pArg1;
@@ -5254,64 +4911,6 @@ void* sub_000000014052F9F0(Object_14052F9F0* pArg1)
     sub_000000014052F930((Object_14052F930*)(&pArg1->n2E8));
     sub_000000014052F930((Object_14052F930*)(&pArg1->n3C8));
     sub_000000014052F930((Object_14052F930*)(&pArg1->n4A8));
-    return pArg1;
-}
-
-// 0x000000014052FC10
-void* sub_000000014052FC10(Object_14052FC10* pArg1, Object_14052FC10_1* pArg2)
-{
-    pArg1->n00 = pArg2->n00;
-    pArg1->n04 = pArg2->n04;
-    pArg1->f08 = pArg2->f08;
-    pArg1->f0C = pArg2->f0C;
-    pArg1->n10 = pArg2->n10;
-    pArg1->n14 = pArg2->n14;
-    pArg1->n18 = pArg2->n18;
-    pArg1->n19 = pArg2->n19;
-    pArg1->n1A = pArg2->n1A;
-    pArg1->n1C = pArg2->n1C;
-    pArg1->n20 = pArg2->n20;
-    pArg1->n24 = pArg2->n24;
-    pArg1->f28 = pArg2->f28;
-    pArg1->f2C = pArg2->f2C;
-    pArg1->n30 = pArg2->n30;
-    pArg1->n31 = pArg2->n31;
-    pArg1->n32 = pArg2->n32;
-    pArg1->n34 = pArg2->n34;
-    pArg1->n38 = pArg2->n38;
-    Object_14052F6D0* pLocal1 = (Object_14052F6D0*)(&pArg1->n40);
-    sub_000000014052F6D0(pLocal1, (Object_14052F6D0_1*)(&pArg2->n40));
-    Object_14052F6D0* pLocal2 = (Object_14052F6D0*)(&pArg1->n120);
-    sub_000000014052F6D0(pLocal2, (Object_14052F6D0_1*)(&pArg2->n120));
-    pArg1->t200 = pArg2->t200;
-    return pArg1;
-}
-
-// 0x0000000140530090
-void* sub_0000000140530090(Object_140521AB0* pArg1)
-{
-    pArg1->n00 = 0;
-    pArg1->n04 = -1;
-    pArg1->f08 = 2.0f;
-    pArg1->f0C = 6.0f;
-    pArg1->n10 = 0;
-    pArg1->n14 = -1;
-    pArg1->n18 = 0;
-    pArg1->n19 = 0;
-    pArg1->n1A = 0;
-    pArg1->n1C = 0;
-    pArg1->n20 = 0;
-    pArg1->n24 = 0;
-    pArg1->f28 = 0.0f;
-    pArg1->f2C = 0.0f;
-    pArg1->n30 = 0;
-    pArg1->n31 = 0;
-    pArg1->n32 = 0;
-    pArg1->n34 = 160;
-    pArg1->n38 = 0;
-    sub_000000014052F930((Object_14052F930*)(&pArg1->n40));
-    sub_000000014052F930((Object_14052F930*)(&pArg1->n120));
-    sub_00000001405308E0((Object_1405308E0*)(&pArg1->n200));
     return pArg1;
 }
 
@@ -5464,7 +5063,7 @@ void sub_00000001405309A0(Object_1405309A0* pArg1)
 void sub_0000000140530C70(Object_140530C70* pArg1)
 {
     sub_0000000140530E90(&pArg1->n39BE0);
-    sub_0000000140530AE0(&pArg1->n26E8);
+    sub_0000000140530AE0(&pArg1->m_customSkillData);
     ((float(*)(void*))sub_0000000140530D50)(&pArg1->n1F60);
     sub_00000001405309A0((Object_1405309A0*)(&pArg1->n1950));
     sub_0000000140530C40(&pArg1->n1918);
@@ -5480,13 +5079,6 @@ void sub_0000000140530D50(Object_140530D50* pArg1)
     ((Owner_1407DE680*)(&pArg1->n208))->Clear();
     ((Owner_1407DE680*)(&pArg1->n128))->Clear();
     ((Owner_1407DE680*)(&pArg1->n48))->Clear();
-}
-
-// 0x0000000140530DF0
-void sub_0000000140530DF0(void* pArg1)
-{
-    ((Owner_1407DE680*)(&((Object_140530DF0*)pArg1)->n120))->Clear();
-    ((Owner_1407DE680*)(&((Object_140530DF0*)pArg1)->n40))->Clear();
 }
 
 // 0x0000000140530E30
@@ -5581,8 +5173,7 @@ void* sub_0000000140531CE0(void* pArg1, float fArg2)
 // 0x0000000140531D80
 void sub_0000000140531D80(Object_140531D80_1* pArg1, ...)
 {
-    void* pLocal1 = &pArg1->p08->n26E8;
-    void* pLocal2 = sub_0000000140531BC0(pLocal1, (void*)(long long)pArg1->p00->n24);
+    void* pLocal2 = &pArg1->p08->m_customSkillData[pArg1->p00->n24];
     void* pLocal3 = &pArg1->p00->n24;
     sub_000000014052A140(g_0000000149965518, (void*)"The skill %i is set to an invalid usageType value %i. Defaulting to the default usage type.", pLocal3, pLocal2);
 }
@@ -5590,8 +5181,7 @@ void sub_0000000140531D80(Object_140531D80_1* pArg1, ...)
 // 0x0000000140531E20
 void sub_0000000140531E20(Object_140531E20* pArg1, ...)
 {
-    void* pLocal1 = &pArg1->p08->n26E8;
-    void* pLocal2 = &((Object_140531E20_2*)sub_0000000140531BC0(pLocal1, (void*)(long long)pArg1->p00->n00))->n04;
+    void* pLocal2 = &pArg1->p08->m_customSkillData[pArg1->p00->n00].targetGroupIndex;
     void* pLocal3 = pArg1->p00;
     sub_000000014052A2D0(g_0000000149965358, (void*)"The skill %i is set to an invalid targetGroupIndex value %i. Defaulting to no target group type.", pLocal3, pLocal2);
 }
@@ -5649,18 +5239,6 @@ void* sub_0000000140532D40(Object_140532D40* pArg1, Object_140532D40_1* pArg2)
     *(float*)((char*)&fLocal1 + 4) = pArg1->f04 - pArg2->f04;
     *(long long*)((char*)pArg1 + 0) = (long long)(*(void**)&fLocal1);
     return pArg1;
-}
-
-// 0x0000000140532FE0
-void* sub_0000000140532FE0(void* pObject, unsigned int nFlags)
-{
-    sub_0000000140530DF0(pObject);
-    if (nFlags & 1)
-    {
-        sub_00000001437D55F0(pObject, 0x210);
-    }
-
-    return pObject;
 }
 
 // 0x00000001405334B0
@@ -5769,45 +5347,12 @@ void* sub_0000000140533D30(void* pArg1, Object_140533D30* pArg2)
     return pArg2;
 }
 
-// 0x0000000140533F30
-void sub_0000000140533F30(Object_140533F30* pArg1)
-{
-    unsigned char nLocal1;
-    sub_000000014052D2B0((Object_14052D2B0*)(pArg1->p00), (Object_14052D2B0*)pArg1->p00 + (pArg1->n08), nLocal1);
-    sub_0000000140533E70(pArg1);
-}
-
 // 0x00000001405341F0
 void sub_00000001405341F0(Object_1405341F0* pArg1)
 {
     pArg1->p00 = &pArg1->n18;
     pArg1->p10 = (void*)((long long)pArg1->p10 & 0x8000000000000000ULL | 8);
     pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
-}
-
-// 0x00000001405342D0
-void sub_00000001405342D0(Object_1405342D0* pArg1)
-{
-    pArg1->p00 = &pArg1->n18;
-    pArg1->p10 = (void*)((long long)pArg1->p10 & 0x8000000000000000ULL | 0x1AD);
-    pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
-}
-
-// 0x0000000140534650
-void sub_0000000140534650(Object_140533F30* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_000000014052D480((Object_14052D2B0*)(pArg1->p00), (Object_14052D2B0*)((Object_14052D2B0*)pArg1->p00 + (pArg1->n08)), (Object_14052D480*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014052D2B0((Object_14052D2B0*)(pArg1->p00), (Object_14052D2B0*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_0000000140533E70(pArg1);
-}
-
-// 0x0000000140534750
-void sub_0000000140534750(void* pArg1, void* pArg2)
-{
-    Object_140534750_1* pLocal1 = (Object_140534750_1*)sub_00000001436E8960();
-    ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0x210), 16);
 }
 
 // 0x00000001405347B0
@@ -5927,12 +5472,6 @@ void sub_0000000140535190(Object_140535190* pArg1)
     }
 }
 
-// 0x0000000140535470
-void* sub_0000000140535470(Object_140535470_1* pArg1)
-{
-    return &pArg1->p00[(long long)pArg1->p08];
-}
-
 // 0x00000001405354A0
 void* sub_00000001405354A0(Object_1405354A0* pArg1, void* pArg2)
 {
@@ -5943,32 +5482,6 @@ void* sub_00000001405354A0(Object_1405354A0* pArg1, void* pArg2)
 void* sub_0000000140535520(Object_140535520* pArg1, void* pArg2)
 {
     return sub_000000014052DE70(&pArg1->n00, (void*)16, pArg2);
-}
-
-// 0x00000001405355F0
-void* sub_00000001405355F0(void* pArg1)
-{
-    return (void*)0x3E0F83E0F83E0F;
-}
-
-// 0x0000000140535770
-void sub_0000000140535770(Object_14051EFF0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_140535770*)sub_000000014052D540(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001405359B0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_140535770* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        ((void*(*)(void*, void*, unsigned char))sub_000000014052D1D0)(pLocal2, &pArg1->p00[nLocal1], nLocal3);
-    }
-    else
-    {
-        unsigned char nLocal4;
-        ((void*(*)(void*, void*, unsigned char))sub_000000014052D1D0)(pLocal2, pArg2, nLocal4);
-    }
-    ++pArg1->n08;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0, 0x0000000140535250

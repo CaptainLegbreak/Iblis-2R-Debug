@@ -20,8 +20,6 @@ struct SkillSelectPanelEntry                 // an entry of its table
 };
 struct Allocator_140335370;
 struct Buffer;
-struct Class_143F665F0_143F68E40;
-struct Class_143F66E30_143F68E40;
 struct Class_sub_000000014069E540;
 struct Class_sub_0000000143F66F20;
 struct Container_143F68920;
@@ -31,9 +29,7 @@ struct EnumType_0000000140122310;
 struct Extra1_143F68920;
 struct Extra2_143F68920;
 struct Extra3_143F68920;
-struct Ids_14B845590;
 struct Interface_143F64350;
-struct Iterator_143F4C0C0;
 struct Key_140384160;
 struct Lambda_143F68510_in64DF0;
 struct LootFilterString;
@@ -54,7 +50,6 @@ struct Rect_14040D610;
 struct Row_143F64DF0_in64DF0;
 struct Rows_143F686E0_in64DF0;
 struct SkillSelectPanel_in64DF0;
-struct Skills_14B8454C0;
 struct String_140335390;
 struct Text11;
 struct Text7;
@@ -64,22 +59,11 @@ struct TypeField;
 struct Types_143F686A0;
 struct View_1403C03E0;
 struct Widget_in64DF0;
-struct Widgets_143F6A7B0_in64DF0;
 
 
 struct Allocator_140335370
 {
     Allocator_140335370();   // 0x0000000140335370
-};
-struct Class_143F665F0_143F68E40
-{
-    void* sub_0000000143F68E40(void*);   // 0x0000000143F68E40
-    // iblis: differs this file has another name for it
-};
-struct Class_143F66E30_143F68E40
-{
-    void* sub_0000000143F68E40(void*);   // 0x0000000143F68E40
-    // iblis: differs this file has another name for it
 };
 struct Class_sub_000000014069E540
 {
@@ -115,19 +99,6 @@ struct Extra3_143F68920
 {
     Extra3_143F68920();   // 0x0000000143F68780
 };
-struct Ids_14B845590
-{
-    Ids_14B845590();   // 0x0000000140590D10
-    ~Ids_14B845590();   // 0x00000001405910D0
-    void sub_0000000143F4BE70();   // 0x0000000143F4BE70
-    void sub_0000000140593E60(const int&);   // 0x0000000140593E60
-    int sub_00000001405941C0();   // 0x00000001405941C0
-    Iterator_143F4C0C0 sub_0000000143F4C0C0();   // 0x0000000143F4C0C0
-    Iterator_143F4C0C0 sub_0000000143F4C150();   // 0x0000000143F4C150
-    void* p00;
-    void* p08;
-    void* p10;
-};
 struct Interface_143F64350
 {
     virtual void vf0();
@@ -141,13 +112,6 @@ struct Interface_143F64350
     virtual void vf8();
     virtual void vf9(int);
     virtual void vf10(int);
-};
-struct Iterator_143F4C0C0
-{
-    Iterator_143F4C0C0(void*);
-    int& sub_0000000143F4B240();   // 0x0000000143F4B240
-    void operator++();   // 0x0000000143F4B2B0
-    void* p00;
 };
 struct Key_140384160
 {
@@ -290,14 +254,6 @@ struct Rows_143F686E0_in64DF0
     void* p00;
     void* p08;
 };
-struct Widgets_143F6A7B0_in64DF0
-{
-    void sub_0000000143F6A6D0(unsigned long long);   // 0x0000000143F6A6D0
-    unsigned long long sub_0000000143F6A7B0();   // 0x0000000143F6A7B0
-    Widget_in64DF0*& operator[](unsigned long long);   // 0x0000000143F68E40
-    void sub_0000000143F6A0B0(Widget_in64DF0* const&);   // 0x0000000143F6A0B0
-    char _unk0x00[0x18];
-};
 struct Widget_in64DF0
 {
     virtual void vf0();
@@ -345,20 +301,8 @@ struct SkillSelectPanel_in64DF0 : Widget_in64DF0
     Widget_in64DF0* pC88;                       // 0xC88
     Widget_in64DF0* pC90;                       // 0xC90
     Widget_in64DF0* pC98;                       // 0xC98
-    Widgets_143F6A7B0_in64DF0 tCA0;             // 0xCA0
+    blz::vector<Widget_in64DF0*> tCA0;  // 0xCA0
     unsigned long long nCB8;            // 0xCB8
-};
-struct Skills_14B8454C0
-{
-    Skills_14B8454C0();   // 0x0000000143F4AA40
-    ~Skills_14B8454C0();   // 0x0000000143F4B080
-    void sub_0000000143F4BE10();   // 0x0000000143F4BE10
-    void sub_0000000143F4BF40(D2SkillStrc* const&);   // 0x0000000143F4BF40
-    unsigned long long sub_0000000143F6A790();   // 0x0000000143F6A790
-    D2SkillStrc*& operator[](unsigned long long);   // 0x0000000143F68DD0
-    void* p00;
-    void* p08;
-    void* p10;
 };
 struct Text_1403353E0 : String_140335390
 {
@@ -398,7 +342,8 @@ struct sub_0000000143F68C30
 extern char g_00000001489CBE60[];   // 0x00000001489CBE60
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
-D2PointStrc operator*(const D2PointStrc&, float);   // 0x000000014041CE20
+D2PointStrc sub_000000014041CE20(const D2PointStrc&, float);   // 0x000000014041CE20  operator*; by its name the checker would take the iterator's for it
+// iblis: differs it hands a point back
 // iblis: differs the records it compares
 namespace Object_140C448F0
 {
@@ -431,7 +376,7 @@ void sub_0000000143F642C0(SkillSelectPanel* pThis)
     (void*&)pThis->pVTable = g_00000001489CBE60;
     if (sub_000000014038FF10(pThis))
         ((Object_140513140*)sub_0000000140512880())->sub_0000000140513140();
-    sub_0000000143F68D30(&*(unsigned char*)((char*)pThis + 0xCA0));
+    sub_0000000143F68D30(&pThis->tCA0);
     VectorDestructorIterator((long long)(&pThis->m_displayGroups), 400, 7, (void(*)(void*))sub_0000000143F68D50);
     sub_00000001415B5CC0(pThis);
 }
@@ -439,7 +384,7 @@ void sub_0000000143F642C0(SkillSelectPanel* pThis)
 // 0x0000000143F64350
 void sub_0000000143F64350(SkillSelectPanel* pThis)
 {
-    pThis->pCB8 = 0;
+    pThis->nCB8 = 0;
     pThis->m_buttonTemplate = sub_0000000143F4A150(pThis, (void*)"ButtonTemplate");
     pThis->m_selectionTray = sub_00000001415B16D0(pThis, (void*)"SelectionTray");
     void* pLocal2;
@@ -568,31 +513,31 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
         }
     }
     float fScale = ((SkillSelectPanel_in64DF0*)pThis)->sub_000000014069E380();
-    static Skills_14B8454C0 s_skills[7];
-    for (Skills_14B8454C0& tSkills : s_skills)
+    static blz::vector<D2SkillStrc*> s_skills[7];
+    for (blz::vector<D2SkillStrc*>& tSkills : s_skills)
     {
-        tSkills.sub_0000000143F4BE10();
+        tSkills.clear();
     }
     for (D2SkillStrc* pSkill = UNITS_GetStartSkill(pUnit); pSkill; pSkill = SKILLS_GetNextSkill(pSkill))
     {
         int nType = sub_0000000143F66380(pSkill, (unsigned char)(nSide == 1 ? true : false), nClass);
         if (nType != 7)
         {
-            s_skills[nType].sub_0000000143F4BF40(pSkill);
+            s_skills[nType].push_back(pSkill);
         }
     }
-    static Ids_14B845590 s_ids[7];
-    for (Ids_14B845590& tIds : s_ids)
+    static blz::vector<int> s_ids[7];
+    for (blz::vector<int>& tIds : s_ids)
     {
-        tIds.sub_0000000143F4BE70();
+        tIds.clear();
     }
     if (sub_0000000140336790())
     {
-        s_ids[0].sub_0000000140593E60(357);
-        s_ids[0].sub_0000000140593E60(358);
-        s_ids[0].sub_0000000140593E60(370);
+        s_ids[0].push_back(357);
+        s_ids[0].push_back(358);
+        s_ids[0].push_back(370);
     }
-    D2PointStrc tSize = ((SkillSelectPanel_in64DF0*)pThis)->pC88->sub_000000014069E4D0() * ((SkillSelectPanel_in64DF0*)pThis)->pC88->sub_000000014069E330();
+    D2PointStrc tSize = sub_000000014041CE20(((SkillSelectPanel_in64DF0*)pThis)->pC88->sub_000000014069E4D0(), ((SkillSelectPanel_in64DF0*)pThis)->pC88->sub_000000014069E330());
     if (((SkillSelectPanel_in64DF0*)pThis)->nC80 != 0x7FFFFFFF)
     {
         ((SkillSelectPanel_in64DF0*)pThis)->pC90->sub_00000001415B1220({ ((SkillSelectPanel_in64DF0*)pThis)->nC80, 0, sub_0000000140348780() - ((SkillSelectPanel_in64DF0*)pThis)->nC80 * 2, 0 });
@@ -608,10 +553,10 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
         int nCount = 0;
         for (int nType : tTypes)
         {
-            nCount += (int)s_skills[nType].sub_0000000143F6A790();
+            nCount += (int)s_skills[nType].size();
             if (sub_0000000140336790())
             {
-                nCount += s_ids[nType].sub_00000001405941C0();
+                nCount += (int)s_ids[nType].size();
             }
         }
         if (tRow.p188)
@@ -622,11 +567,11 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
         {
             continue;
         }
-        ((SkillSelectPanel_in64DF0*)pThis)->tCA0.sub_0000000143F6A6D0(nButton + nCount);
-        while (((SkillSelectPanel_in64DF0*)pThis)->tCA0.sub_0000000143F6A7B0() < (unsigned int)(nButton + nCount))
+        ((SkillSelectPanel_in64DF0*)pThis)->tCA0.reserve(nButton + nCount);
+        while (((SkillSelectPanel_in64DF0*)pThis)->tCA0.size() < (unsigned int)(nButton + nCount))
         {
-            String_140335390 tName = ((String_140335390&&(*)(const String_140335390&, String_140335390&&))sub_000000014037A820)(((SkillSelectPanel_in64DF0*)pThis)->pC88->sub_0000000140699950(), sub_000000014376FAD0(((SkillSelectPanel_in64DF0*)pThis)->tCA0.sub_0000000143F6A7B0()));
-            ((SkillSelectPanel_in64DF0*)pThis)->tCA0.sub_0000000143F6A0B0(((SkillSelectPanel_in64DF0*)pThis)->pC90->sub_0000000143F49FD0(((SkillSelectPanel_in64DF0*)pThis)->pC88, tName.c_str()));
+            String_140335390 tName = ((String_140335390&&(*)(const String_140335390&, String_140335390&&))sub_000000014037A820)(((SkillSelectPanel_in64DF0*)pThis)->pC88->sub_0000000140699950(), sub_000000014376FAD0(((SkillSelectPanel_in64DF0*)pThis)->tCA0.size()));
+            ((SkillSelectPanel_in64DF0*)pThis)->tCA0.push_back(((SkillSelectPanel_in64DF0*)pThis)->pC90->sub_0000000143F49FD0(((SkillSelectPanel_in64DF0*)pThis)->pC88, tName.c_str()));
             bCreated = true;
         }
         if (tRow.p188)
@@ -649,12 +594,12 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
         tNextRow();
         for (int nType : tTypes)
         {
-            Skills_14B8454C0& tSkills = s_skills[nType];
-            int nLast = (int)tSkills.sub_0000000143F6A790() - 1;
-            for (int i = 0; i < tSkills.sub_0000000143F6A790(); ++i)
+            blz::vector<D2SkillStrc*>& tSkills = s_skills[nType];
+            int nLast = (int)tSkills.size() - 1;
+            for (int i = 0; i < tSkills.size(); ++i)
             {
                 int nIndex = nSide == 1 ? i : nLast - i;
-                if (nIndex >= 0 && nIndex < tSkills.sub_0000000143F6A790())
+                if (nIndex >= 0 && nIndex < tSkills.size())
                 {
                     D2SkillStrc*& pSkill = tSkills[nIndex];
                     Widget_in64DF0*& pButton = ((SkillSelectPanel_in64DF0*)pThis)->tCA0[nButton];
@@ -683,12 +628,12 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
             }
             if (sub_0000000140336790())
             {
-                Ids_14B845590& tIds = s_ids[nType];
-                for (Iterator_143F4C0C0 it = tIds.sub_0000000143F4C0C0(); ((bool(*)(const Iterator_143F4C0C0&, const Iterator_143F4C0C0&))sub_0000000143F49F70)(it, tIds.sub_0000000143F4C150()); ++it)
+                blz::vector<int>& tIds = s_ids[nType];
+                for (blz::reverse_iterator<int*> it = tIds.rbegin(); it != tIds.rend(); ++it)
                 {
                     Widget_in64DF0*& pButton = ((SkillSelectPanel_in64DF0*)pThis)->tCA0[nButton];
                     ++nButton;
-                    pButton->sub_0000000140741020(it.sub_0000000143F4B240());
+                    pButton->sub_0000000140741020(*it);
                     pButton->vf9(true);
                     pButton->vf10(true);
                     pButton->sub_00000001415B0AE0({ nX, nY });
@@ -710,7 +655,7 @@ void sub_0000000143F64DF0(SkillSelectPanel* pThis)
     }
     ((SkillSelectPanel_in64DF0*)pThis)->pC90->sub_00000001415B0C20(-nY);
     int nUsed = nButton;
-    for (; (unsigned int)nButton < ((SkillSelectPanel_in64DF0*)pThis)->tCA0.sub_0000000143F6A7B0(); ++nButton)
+    for (; (unsigned int)nButton < ((SkillSelectPanel_in64DF0*)pThis)->tCA0.size(); ++nButton)
     {
         ((SkillSelectPanel_in64DF0*)pThis)->tCA0[nButton]->vf9(false);
         ((SkillSelectPanel_in64DF0*)pThis)->tCA0[nButton]->vf10(false);
@@ -792,8 +737,7 @@ void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
         if (pLocal2)
         {
             void* pLocal3 = sub_0000000140699950(pLocal2);
-            void* pLocal4 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal4))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n60), pLocal3);
+            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]))->n60), pLocal3);
         }
         else
         {
@@ -802,13 +746,10 @@ void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
                 int nLocal5 = nArg2 - 1;
                 for (; nLocal5 >= 0; --nLocal5)
                 {
-                    void* pLocal6 = &pArg1->nCA0;
-                    if (sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal6))->sub_0000000143F68E40((void*)(long long)nLocal5))->p00) == sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(&pArg1->nCA0))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))
+                    if (sub_000000014069E540(pArg1->tCA0[nLocal5]) == sub_000000014069E540(pArg1->tCA0[nLocal1]))
                     {
-                        void* pLocal8 = &pArg1->nCA0;
-                        void* pLocal9 = sub_0000000140699950(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal8))->sub_0000000143F68E40((void*)(long long)nLocal5))->p00);
-                        void* pLocal10 = &pArg1->nCA0;
-                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal10))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n60), pLocal9);
+                        void* pLocal9 = sub_0000000140699950(pArg1->tCA0[nLocal5]);
+                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]))->n60), pLocal9);
                         break;
                     }
                 }
@@ -818,8 +759,7 @@ void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
         if (pLocal11)
         {
             void* pLocal12 = sub_0000000140699950(pLocal11);
-            void* pLocal13 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal13))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n90), pLocal12);
+            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]))->n90), pLocal12);
         }
         else
         {
@@ -828,13 +768,10 @@ void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
                 int nLocal14 = 0;
                 for (; nLocal14 < nArg2; ++nLocal14)
                 {
-                    void* pLocal15 = &pArg1->nCA0;
-                    if (sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal15))->sub_0000000143F68E40((void*)(long long)nLocal14))->p00) == ((Class_sub_000000014069E540*)(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(((void*)(&pArg1->nCA0))))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->sub_000000014069E540())
+                    if (sub_000000014069E540(pArg1->tCA0[nLocal14]) == ((Class_sub_000000014069E540*)(pArg1->tCA0[nLocal1]))->sub_000000014069E540())
                     {
-                        void* pLocal17 = &pArg1->nCA0;
-                        void* pLocal18 = sub_0000000140699950(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal17))->sub_0000000143F68E40((void*)(long long)nLocal14))->p00);
-                        void* pLocal19 = &pArg1->nCA0;
-                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal19))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n90), pLocal18);
+                        void* pLocal18 = sub_0000000140699950(pArg1->tCA0[nLocal14]);
+                        sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]))->n90), pLocal18);
                         break;
                     }
                 }
@@ -844,19 +781,17 @@ void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
         if (pLocal20)
         {
             void* pLocal21 = sub_0000000140699950(pLocal20);
-            void* pLocal22 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal22))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), pLocal21);
+            sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]), pLocal21);
         }
         else
         {
             if ((*(unsigned char*)&pArg1->m_wrapFocusVertical))
             {
-                void* pLocal25 = ((Class_sub_0000000143F66F20*)(pArg1))->sub_0000000143F66F20(sub_00000001406BBDB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(((void*)(&pArg1->nCA0))))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), ((int)(nArg2 - 1)), 0);
+                void* pLocal25 = ((Class_sub_0000000143F66F20*)(pArg1))->sub_0000000143F66F20(sub_00000001406BBDB0(pArg1->tCA0[nLocal1]), ((int)(nArg2 - 1)), 0);
                 if (pLocal25)
                 {
                     void* pLocal26 = sub_0000000140699950(pLocal25);
-                    void* pLocal27 = &pArg1->nCA0;
-                    sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal27))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), pLocal26);
+                    sub_0000000140387B90((LootFilterString*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]), pLocal26);
                 }
             }
         }
@@ -864,42 +799,37 @@ void sub_0000000143F665F0(SkillSelectPanel* pArg1, int nArg2)
         if (pLocal28)
         {
             void* pLocal29 = sub_0000000140699950(pLocal28);
-            void* pLocal30 = &pArg1->nCA0;
-            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal30))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n30), pLocal29);
+            sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]))->n30), pLocal29);
         }
         else
         {
             if ((*(unsigned char*)&pArg1->m_wrapFocusVertical))
             {
-                void* pLocal31 = &pArg1->nCA0;
-                void* pLocal32 = sub_0000000143F66F20(pArg1, sub_00000001406BBDB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal31))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00), 0, 1);
+                void* pLocal32 = sub_0000000143F66F20(pArg1, sub_00000001406BBDB0(pArg1->tCA0[nLocal1]), 0, 1);
                 if (pLocal32)
                 {
                     void* pLocal33 = sub_0000000140699950(pLocal32);
-                    void* pLocal34 = &pArg1->nCA0;
-                    sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(((SkillSelectPanelEntry*)((Class_143F665F0_143F68E40*)(pLocal34))->sub_0000000143F68E40((void*)(long long)nLocal1))->p00))->n30), pLocal33);
+                    sub_0000000140387B90((LootFilterString*)(&((Object_1408BE920_5*)sub_00000001406A3DB0(pArg1->tCA0[nLocal1]))->n30), pLocal33);
                 }
             }
         }
     }
-    pArg1->pCB8 = (void*)(long long)nArg2;
+    pArg1->nCB8 = (long long)nArg2;
 }
 
 // 0x0000000143F66C50
 void* sub_0000000143F66C50(SkillSelectPanel* pThis, int nArg2, unsigned char nArg3)
 {
-    void* pLocal1 = &*(unsigned char*)((char*)pThis + 0xCA0);
-    void* pLocal2 = *(void**)sub_0000000143F68E40(pLocal1, (void*)(long long)nArg2);
+    void* pLocal2 = pThis->tCA0[nArg2];
     Object_143F66C50_1 tLocal3;
     GetRect(pLocal2, &tLocal3);
     int nLocal4 = 0x7FFFFFFF;
     int nLocal5 = 0;
     void* pLocal6 = nullptr;
     int nLocal7 = nArg3 ? 1 : -1;
-    for (int nLocal8 = nArg2 + nLocal7; nLocal8 >= 0 && (unsigned long long)(long long)nLocal8 < (unsigned long long)sub_0000000143F6A7B0(&*(unsigned char*)((char*)pThis + 0xCA0)); nLocal8 += nLocal7)
+    for (int nLocal8 = nArg2 + nLocal7; nLocal8 >= 0 && (unsigned long long)(long long)nLocal8 < pThis->tCA0.size(); nLocal8 += nLocal7)
     {
-        void* pLocal9 = &*(unsigned char*)((char*)pThis + 0xCA0);
-        void* pLocal10 = *(void**)sub_0000000143F68E40(pLocal9, (void*)(long long)nLocal8);
+        void* pLocal10 = pThis->tCA0[nLocal8];
         Object_143F66C50_2 tLocal11;
         GetRect(pLocal10, &tLocal11);
         if (tLocal11.n04 == tLocal3.n04)
@@ -911,8 +841,7 @@ void* sub_0000000143F66C50(SkillSelectPanel* pThis, int nArg2, unsigned char nAr
         int nLocal12 = sub_0000000143AAECE0(tLocal3.n00 - tLocal11.n00);
         if (!pLocal6 || nLocal12 < nLocal4)
         {
-            void* pLocal13 = &*(unsigned char*)((char*)pThis + 0xCA0);
-            pLocal6 = *(void**)sub_0000000143F68E40(pLocal13, (void*)(long long)nLocal8);
+            pLocal6 = pThis->tCA0[nLocal8];
             nLocal4 = nLocal12;
         }
     }
@@ -923,10 +852,10 @@ void* sub_0000000143F66C50(SkillSelectPanel* pThis, int nArg2, unsigned char nAr
 void* sub_0000000143F66E30(SkillSelectPanel* pThis, int nArg2, unsigned char nArg3)
 {
     int nLocal2 = nArg2 + (nArg3 ? 1 : -1);
-    if (nLocal2 >= 0 && (void*)(long long)nLocal2 < sub_0000000143F6A7B0(&*(unsigned char*)((char*)pThis + 0xCA0)))
+    if (nLocal2 >= 0 && (unsigned long long)(long long)nLocal2 < pThis->tCA0.size())
     {
-        void* pLocal1 = ((SkillSelectPanelEntry*)((Class_143F66E30_143F68E40*)(&*(unsigned char*)((char*)pThis + 0xCA0)))->sub_0000000143F68E40((void*)(long long)nLocal2))->p00;
-        if (sub_000000014069E540(pLocal1) == sub_000000014069E540(((SkillSelectPanelEntry*)((Class_143F66E30_143F68E40*)(&*(unsigned char*)((char*)pThis + 0xCA0)))->sub_0000000143F68E40((void*)(long long)nArg2))->p00))
+        void* pLocal1 = pThis->tCA0[nLocal2];
+        if (sub_000000014069E540(pLocal1) == sub_000000014069E540(pThis->tCA0[nArg2]))
         {
             return pLocal1;
         }
@@ -940,20 +869,17 @@ void* sub_0000000143F66F20(SkillSelectPanel* pArg1, int nArg2, int nArg3, unsign
     int nLocal1 = 0x7FFFFFFF;
     void* pLocal2 = nullptr;
     int nLocal3 = nArg4 ? 1 : -1;
-    for (int nLocal4 = nArg3; nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < (unsigned long long)sub_0000000143F6A7B0(&pArg1->nCA0); nLocal4 += nLocal3)
+    for (int nLocal4 = nArg3; nLocal4 >= 0 && (unsigned long long)(long long)nLocal4 < pArg1->tCA0.size(); nLocal4 += nLocal3)
     {
-        void* pLocal5 = &pArg1->nCA0;
-        void* pLocal6 = *(void**)sub_0000000143F68E40(pLocal5, (void*)(long long)nLocal4);
+        void* pLocal6 = pArg1->tCA0[nLocal4];
         Object_143F66F20_1 tLocal7;
         GetRect(pLocal6, &tLocal7);
-        void* pLocal8 = &pArg1->nCA0;
-        if (tLocal7.n04 != sub_000000014069E540(*(void**)sub_0000000143F68E40(pLocal8, (void*)(long long)nArg3)))
+        if (tLocal7.n04 != sub_000000014069E540(pArg1->tCA0[nArg3]))
             break;
         int nLocal9 = sub_0000000143AAECE0(nArg2 - tLocal7.n00);
         if (!pLocal2 || nLocal9 < nLocal1)
         {
-            void* pLocal10 = &pArg1->nCA0;
-            pLocal2 = *(void**)sub_0000000143F68E40(pLocal10, (void*)(long long)nLocal4);
+            pLocal2 = pArg1->tCA0[nLocal4];
             nLocal1 = nLocal9;
         }
     }
@@ -985,8 +911,8 @@ void* sub_0000000143F68A70(SkillSelectPanel* pArg1, void* pArg2, void* pArg3)
     pArg1->m_buttonTemplate = 0;
     pArg1->m_selectionTray = 0;
     pArg1->pC98 = 0;
-    sub_0000000143F689C0(&pArg1->nCA0);
-    pArg1->pCB8 = 0;
+    sub_0000000143F689C0(&pArg1->tCA0);
+    pArg1->nCB8 = 0;
     (*(unsigned char*)&pArg1->m_wrapFocusHorizontal) = 0;
     (*(unsigned char*)&pArg1->m_wrapFocusVertical) = 0;
     return pArg1;
