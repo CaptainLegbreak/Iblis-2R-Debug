@@ -12,6 +12,7 @@
 #include "blz/string_view.h"
 #include "D2Client/DebugPrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/Drlg.h"
 
 
 struct Array_140572060;
@@ -47,7 +48,7 @@ struct Object_14056B730_1;
 struct Object_14056B730_2;
 struct Object_14056B730_8;
 struct Object_14056BC50;
-struct Object_14056BC50_1;
+struct DRLG_ROOM;
 struct Object_14056BC50_3;
 struct Object_14056BEC0;
 struct Object_14056BEC0_1;
@@ -454,11 +455,6 @@ struct Object_14056B730_8
 {
     char _unk0x00[0x12F0];
     void* p12F0;                        // 0x12F0
-};
-struct Object_14056BC50_1
-{
-    char _unk0x00[0x1C0];
-    void* p1C0;                             // 0x1C0
 };
 struct Object_14056BC50_3
 {
@@ -2136,7 +2132,7 @@ void sub_000000014056BC50(void* pArg1, UNIT* pArg2, void* pArg3)
         if (pLocal2)
         {
             tLocal1.n20 = RoomGetLevelID(pLocal2);
-            tLocal1.p28 = ((Object_14056BC50_1*)sub_000000014090E3B0((Object_1404AEA20*)pLocal2))->p1C0;
+            tLocal1.p28 = (*(void **)&((DRLG_ROOM*)sub_000000014090E3B0((Object_1404AEA20*)pLocal2))->uniqueId);
         }
     }
     Object_14056BC50 tLocal3;

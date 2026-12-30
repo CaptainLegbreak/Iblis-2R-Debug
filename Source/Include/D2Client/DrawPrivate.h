@@ -41,7 +41,7 @@ struct Object_14068CE50;
 struct Object_140715020;
 struct Object_140715020_2;
 struct Object_140716760;
-struct Object_14090B890;
+struct ROOM;
 struct Object_14090B9C0;
 struct Object_1414A1450_1;
 struct Object_143EA7800;
@@ -240,7 +240,7 @@ void* sub_000000014068DAB0(void*, void*);   // 0x000000014068DAB0
 float sub_000000014068DB60(float, float, float);   // 0x000000014068DB60
 void* sub_000000014068DBC0(void*);   // 0x000000014068DBC0
 void sub_000000014090B7B0(unsigned char, void*, void*, void*, void*, void*);   // 0x000000014090B7B0
-void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
+void* DungeonGetRoomFloorTiles(ROOM*, int*);   // 0x000000014090B890
 void* DUNGEON_GetTileDataFromAct(Object_14090B9C0*);   // 0x000000014090B9C0
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80

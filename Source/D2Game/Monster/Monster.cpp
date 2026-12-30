@@ -26,19 +26,17 @@ struct D2MonsterInitStrc;
 struct D2MonsterLevelOverrideStrc;
 struct D2PropertyStrc;
 struct D2StatListExStrc;
-struct Game;
+struct D2GameStrc;
 struct GameCreateInfo;
 struct Local;
 struct MonsterData;
 struct UNIT;
 struct Object_140C16DB0;
 struct D2MonsterModeEvent;
-struct Object_140C18400_1;
 struct Object_140CAA350;
 struct Object_140DF9660;
 struct Object_140E03160;
 struct Object_140E03160_1;
-struct D2GameStrc;
 struct Object_140E03880_1;
 struct Object_140E03990;
 struct Object_140E03990_1;
@@ -238,7 +236,7 @@ int sub_0000000140E03040(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     MONSTERMODE_GetModeChangeInfo((UNIT*)pArg2, nLocal1, (Object_140C16DB0*)((D2MonsterModeEvent*)(&tLocal7)));
     tLocal7.nX = nArg3;
     tLocal7.nY = nArg4;
-    return D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal7), 1);
+    return D2GAME_ModeChange(pArg1, (D2MonsterModeEvent*)(&tLocal7), 1);
 }
 
 // 0x0000000140E03160
@@ -325,7 +323,7 @@ void sub_0000000140E03160(D2GameStrc* pArg1, ROOM* pArg2, UNIT* pArg3, int nArg4
     unsigned char nLocal23 = pArg1->gameVersion;
     D2MonStatsExTxt* pLocal24 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal23, nLocal22));
     if (pLocal24 && pLocal24->SpawnUniqueMod > 0 && pLocal24->SpawnUniqueMod < DataTablesGetNumMonUniqueMods(pArg1->gameVersion))
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)pArg1, pArg3, pLocal24->SpawnUniqueMod, 0);
+        D2GAME_BOSSES_AssignUMod(pArg1, pArg3, pLocal24->SpawnUniqueMod, 0);
     if (((bool(*)(void*))sub_0000000140ADC090)(pArg3))
     {
         if (nLocal2)
@@ -493,7 +491,7 @@ void MONSTER_UpdateAiCallbackEvent(D2GameStrc* pArg1, UNIT* pArg2, unsigned char
     if (nLocal1 == 1)
     {
         EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-        EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 2, 0, 0, 0);
+        EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 2, 0, 0, 0);
     }
     if (nLocal1 != 12 && nLocal1 != 0)
     {
@@ -506,13 +504,13 @@ void MONSTER_UpdateAiCallbackEvent(D2GameStrc* pArg1, UNIT* pArg2, unsigned char
         case 136:
         case 247:
             EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-            EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 2, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 2, 0, 0, 0);
             return;
         }
         if (nArg3 && !sub_0000000140C173C0(pArg2, nLocal1))
         {
             EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-            EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 2, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 2, 0, 0, 0);
         }
     }
 }
@@ -640,7 +638,7 @@ void MONSTER_ResetMonsterModesInLevel(D2GameStrc* pArg1, short nArg2, short nArg
             {
                 D2MonsterModeEvent tLocal7;
                 MONSTERMODE_GetModeChangeInfo((UNIT*)pLocal5, 0, (Object_140C16DB0*)(&tLocal7));
-                D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal7), 1);
+                D2GAME_ModeChange(pArg1, (D2MonsterModeEvent*)(&tLocal7), 1);
             }
             pLocal5 = pLocal6;
         }

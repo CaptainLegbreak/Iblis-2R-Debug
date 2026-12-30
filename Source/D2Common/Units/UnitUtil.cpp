@@ -29,7 +29,7 @@ struct Object_1409A3FA0;
 struct Object_1409A4020;
 struct Object_1409A40D0_Arg3;
 struct Object_1409A4B50_1;
-struct Room_140263330;
+struct ROOM;
 
 
 typedef int (*Fn_1409A2930)(bool, void*, void*);

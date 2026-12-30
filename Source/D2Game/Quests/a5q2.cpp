@@ -12,10 +12,9 @@
 
 
 struct D2QuestDataStrc_a5q2;
-struct Game;
-struct Object_14090BA80;
-struct Object_1409F7650_1;
 struct D2GameStrc;
+struct ROOM;
+struct Object_1409F7650_1;
 struct Object_140DA07C0;
 struct Object_140E09E80;
 struct Object_140E09E80_1;
@@ -73,15 +72,6 @@ struct D2QuestDataStrc_a5q2
     void* ap270[1];                         // 0x270
     char _unk0x278[0x78];
     int nQuestFlag;                     // 0x2F0
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x206C];
-    QuestHead* ptQuestHead;                 // 0x21E0
 };
 struct Object_140E09E80_1
 {
@@ -418,7 +408,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             {
                 void* pLocal8;
                 int nLocal9;
-                RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal6), (ROOM***)(&pLocal8), &nLocal9);
+                RoomGetClientRooms((ROOM*)((ROOM*)pLocal6), (ROOM***)(&pLocal8), &nLocal9);
                 unsigned int nLocal10 = 0;
                 for (; nLocal10 < (unsigned int)nLocal9; ++nLocal10)
                 {
@@ -470,7 +460,7 @@ void sub_0000000140E0AA20(void* pArg1, void* pArg2, void* pArg3)
             {
                 pLocal2->aF8[nLocal3] = 1;
                 pLocal2->aEC[nLocal3] = UnitGetIdEx((UNIT*)pLocal13, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q2.cpp", 961);
-                EVENT_SetEvent((D2GameStrc*)((Game*)pLocal1->pGame), (UNIT*)((Unit*)pLocal13), 7, pLocal1->pGame->nFrame + 25, 0, 0, 0);
+                EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pLocal1->pGame), (UNIT*)((Unit*)pLocal13), 7, pLocal1->pGame->nFrame + 25, 0, 0, 0);
                 DUNGEON_ToggleHasPortalFlag(UnitGetRoom((UNIT*)pLocal13), 0);
             }
             void* pLocal15 = sub_0000000140BC9360((D2GameStrc*)pArg1, pArg2);
@@ -557,7 +547,7 @@ void sub_0000000140E0DB30(D2QuestDataStrc* pArg1, UNIT* pArg2)
     case 3:
         ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg2, 4);
     }
-    ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(Game**)&pArg1->pGame), (Unit*)pArg2, 7, (*(Game**)&pArg1->pGame)->n170 + 25, 0, 0, 0);
+    ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(D2GameStrc**)&pArg1->pGame), (Unit*)pArg2, 7, (*(D2GameStrc**)&pArg1->pGame)->nFrame + 25, 0, 0, 0);
 }
 
 // 0x0000000140E0FC80

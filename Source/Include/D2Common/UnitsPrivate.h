@@ -33,7 +33,7 @@ struct UNIT;
 struct Object_1402B3DB0;
 struct Object_140385C00;
 struct Object_1405DFF60;
-struct Object_14090DB00;
+struct ROOM;
 struct Object_140914E60;
 struct Object_1409A2890;
 struct Object_1409A3F40;
@@ -586,7 +586,7 @@ void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 int sub_000000014090D280(unsigned char, int);   // 0x000000014090D280
 int sub_000000014090D340(ROOM*);   // 0x000000014090D340
 void* sub_000000014090D8B0(void*);   // 0x000000014090D8B0
-void sub_000000014090DB00(Object_14090DB00*);   // 0x000000014090DB00
+void sub_000000014090DB00(ROOM*);   // 0x000000014090DB00
 void sub_000000014090DB40(void*);   // 0x000000014090DB40
 int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0
 void* sub_000000014090E170(void*);   // 0x000000014090E170

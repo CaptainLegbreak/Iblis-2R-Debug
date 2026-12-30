@@ -44,7 +44,7 @@ struct D2TreasureClassItemsStrc;
 struct D2TreasureClassStackStrc;
 struct D2TreasureClassStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct ROOM;
 struct Object_1409F7650_1;
 struct Object_140A04F50;
@@ -58,7 +58,6 @@ struct Object_140C07DC0;
 struct Object_140C08050;
 struct Object_140A55350;
 struct Object_140C08450;
-struct D2GameStrc;
 struct Object_140C086C0;
 struct Object_140C08B10;
 struct Object_140C08B10_2;
@@ -89,7 +88,6 @@ struct Object_140C14E60;
 struct Object_140C156C0_1;
 struct Object_140C166B0;
 struct Original;
-struct Room;
 
 enum class D2ItemQuest : unsigned char
 {
@@ -245,11 +243,6 @@ struct D2TreasureClassStrc
     D2MagicFindStrc tMagicFind;             // 0x26
     char _unk0x32[0x6];
     D2TreasureClassItemsStrc tItems;        // 0x38
-};
-struct Game
-{
-    char _unk0x00[0x170];
-    int n170;                               // 0x170
 };
 struct Object_1409F7650_1
 {
@@ -623,8 +616,8 @@ UNIT* ITEMSCreateEx(D2GameStrc* ptGame, UNIT* pArg2, void* pArg3, int nArg4, int
     }
     ItemSetFlags(hNewItem, 0x80000, 1);
     ItemSetFlags(hNewItem, 0x2000, 0);
-    sub_0000000140C0AFE0((Game*)ptGame, hNewItem);
-    sub_0000000140C0B090((Game*)ptGame, hNewItem);
+    sub_0000000140C0AFE0(ptGame, hNewItem);
+    sub_0000000140C0B090(ptGame, hNewItem);
     ItemInitGUID(hNewItem, 0);
     return (UNIT*)(hNewItem);
 }
@@ -990,8 +983,8 @@ UNIT* GAME_CreateItemEx(D2GameStrc* ptGame, D2ItemCreateStrc* ptCreate, int bKee
     BC_ASSERT(hTest);
     if (hTest)
         GameFreeUnit(ptGame, hTest);
-    sub_0000000140C0AFE0((Game*)ptGame, hNewItem);
-    sub_0000000140C0B090((Game*)ptGame, hNewItem);
+    sub_0000000140C0AFE0(ptGame, hNewItem);
+    sub_0000000140C0B090(ptGame, hNewItem);
     return hNewItem;
 }
 
@@ -1333,7 +1326,7 @@ void* sub_0000000140C08050(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg
 #line 2744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\Items.cpp"
     BC_ASSERT_TEXT(nLocal2, "eLevelId != LEVEL_ID_NONE");
     int nLocal3 = 0;
-    if (!nLocal2 || DungeonTestRoomTown((Room*)pArg2))
+    if (!nLocal2 || DungeonTestRoomTown((ROOM*)pArg2))
     {
         nLocal3 = 1;
     }
@@ -1686,7 +1679,7 @@ void sub_0000000140C094B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
             if (nLocal5 > 0)
             {
                 nLocal5 = nLocal5 < StatsGetCurrentMaxDurability(pArg3) ? nLocal5 : StatsGetCurrentMaxDurability(pArg3);
-                sub_0000000140C0AFE0((Game*)pArg1, pArg3);
+                sub_0000000140C0AFE0(pArg1, pArg3);
                 sub_0000000140C0A390(pArg3, UnitGetClient(pArg2), 1, 72, nLocal5, 0);
                 return;
             }
@@ -1716,8 +1709,8 @@ void sub_0000000140C094B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
                     pArg3 = (UNIT*)SUNIT_GetServerUnit(pArg1, 4, nLocal3);
                     if (pArg3 && ITEMSGetMaxStack(pArg3) > 0)
                     {
-                        sub_0000000140C0B090((Game*)pArg1, pArg3);
-                        sub_0000000140C0AFE0((Game*)pArg1, pArg3);
+                        sub_0000000140C0B090(pArg1, pArg3);
+                        sub_0000000140C0AFE0(pArg1, pArg3);
                     }
                     return;
                 }
@@ -2065,30 +2058,30 @@ void* sub_0000000140C0ABD0(D2GameStrc* pArg1, UNIT* hItem, void* pArg3)
         }
     }
     ItemSetFlags(hItem, 0x8000000, 1);
-    sub_0000000140C0AFE0((Game*)pArg1, pLocal8);
-    sub_0000000140C0B090((Game*)pArg1, pLocal8);
+    sub_0000000140C0AFE0(pArg1, pLocal8);
+    sub_0000000140C0B090(pArg1, pLocal8);
     return pLocal8;
 }
 
 // 0x0000000140C0AFE0
-void sub_0000000140C0AFE0(Game* pArg1, UNIT* pArg2)
+void sub_0000000140C0AFE0(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = StatsGetCurrentStat(pArg2, 252, 0);
     if (nLocal1 != 0 && !EVENT_GetEventFrame(pArg1, pArg2, 3, 0))
     {
         int nLocal2 = 0x9C4 / nLocal1 + 1;
-        EVENT_SetEvent((D2GameStrc*)pArg1, pArg2, 3, pArg1->n170 + nLocal2, 0, 0, 0);
+        EVENT_SetEvent(pArg1, pArg2, 3, pArg1->nFrame + nLocal2, 0, 0, 0);
     }
 }
 
 // 0x0000000140C0B090
-void sub_0000000140C0B090(Game* pArg1, UNIT* pArg2)
+void sub_0000000140C0B090(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1 = StatsGetCurrentStat(pArg2, 253, 0);
     if (nLocal1 != 0 && !EVENT_GetEventFrame(pArg1, pArg2, 3, 0))
     {
         int nLocal2 = 0x9C4 / nLocal1 + 1;
-        EVENT_SetEvent((D2GameStrc*)pArg1, pArg2, 3, pArg1->n170 + nLocal2, 0, 0, 0);
+        EVENT_SetEvent(pArg1, pArg2, 3, pArg1->nFrame + nLocal2, 0, 0, 0);
     }
 }
 

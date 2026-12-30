@@ -24,7 +24,7 @@ struct D2MonsterInitStrc;
 struct D2SuperUniqueTreasureStrc;
 struct D2UnitEventStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct GameCreateInfo;
 struct IAllocator;
 struct Local;
@@ -41,13 +41,11 @@ struct Object_140C17510_2;
 struct Object_140C17510_3;
 struct Object_140C17800;
 struct Object_140C17800_1;
-struct D2GameStrc;
 struct Object_140C17FA0;
 struct Object_140C180E0_1;
 struct Object_140C180E0_2;
 struct Object_140C180E0_3;
 struct Object_140C18170;
-struct Object_140C18400_1;
 struct Object_140C190E0;
 struct Object_140CADE90;
 struct Object_140C191D0_2;
@@ -71,9 +69,7 @@ struct Object_140C1BB60;
 struct Object_140C1D510;
 struct Object_140A04810_1;
 struct Object_140C1F9A0;
-struct Object_140C9B2D0;
-struct Object_140E7FC10;
-struct Room;
+struct ROOM;
 struct Unit;
 
 enum class Byte : unsigned char {};
@@ -127,13 +123,6 @@ struct D2UnitEventStrc
 
     D2UnitEventStrc();   // 0x0000000140BC1400
     ~D2UnitEventStrc();   // 0x0000000140BC1940
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
 };
 struct GameCreateInfo
 {
@@ -213,11 +202,6 @@ struct Object_140C18170
 {
     char _unk0x00[0x1C];
     unsigned char n1C;                      // 0x1C
-};
-struct Object_140C18400_1
-{
-    char _unk0x00[0x56B8];
-    int an56B8[1];                          // 0x56B8
 };
 struct Object_140C190E0
 {
@@ -341,7 +325,7 @@ extern int g_0000000149E9F2F8;   // 0x0000000149E9F2F8
 static void sub_0000000140C180E0(Object_140C17420* pArg1, Object_140C180E0_1* pArg2, Object_140C180E0_2* pArg3, Object_140C180E0_3* pArg4);
 static int MONSTERMODE_ComputePath(UNIT* pArg1, int nArg2, Object_140C17420* pArg3, unsigned char nArg4);
 static void MONSTERMODE_SetVelocityPercent(UNIT* pArg1, D2AiParamStrc* pArg2);
-static void MONSTERMODE_UpdateModePath(Object_140C18400_1* pArg1, UNIT* pArg2, D2AiParamStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6);
+static void MONSTERMODE_UpdateModePath(D2GameStrc* pArg1, UNIT* pArg2, D2AiParamStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6);
 static int MONSTERMODE_IsActionFrame(UNIT* hUnit);
 static void MONSTERMODE_CleanupDeath(D2GameStrc* pArg1, void* pArg2, unsigned char nArg3);
 static void* MONSTERMODE_DropTreasure(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, D2ModeChangeStrc* ptModeChange);
@@ -373,7 +357,7 @@ int MONSTERMODE_StartAttackOrSkill(D2GameStrc* pArg1, Object_140C1AF10* pArg2);
 static int MONSTERMODE_UpdateAttackOrSkill(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);
 int MONSTERMODE_StartBlock(void* pArg1, Object_140C1B290* pArg2);
 int MONSTERMODE_StartKnockback(D2GameStrc* pArg1, Object_140C1B2E0* pArg2);
-static void sub_0000000140C1B450(Game* pArg1, UNIT* pArg2);
+static void sub_0000000140C1B450(D2GameStrc* pArg1, UNIT* pArg2);
 int sub_0000000140C1B620(void* pArg1, void* pArg2, int nArg3, int nArg4);
 int MONSTERMODE_StartSequence(void* pArg1, Object_140C1B690* pArg2);
 int sub_0000000140C1B6F0(void* pArg1, void* pArg2, int nArg3, int nArg4);
@@ -410,7 +394,7 @@ void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int eMode, Object_140C16DB0* 
 }
 
 // 0x0000000140C16F40
-int D2GAME_ModeChange(Object_140C18400_1* pArg1, D2MonsterModeEvent* pArg2, int nArg3)
+int D2GAME_ModeChange(D2GameStrc* pArg1, D2MonsterModeEvent* pArg2, int nArg3)
 {
     UNIT* hMonster = pArg2->pUnit;
 #line 2063 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
@@ -441,7 +425,7 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, D2MonsterModeEvent* pArg2, int 
         pLocal4 = MONSTER_GetAiParam(hMonster);
         MONSTERMODE_UpdateModePath(pArg1, hMonster, pLocal4, pArg2->nPathType, pArg2->n24, pArg2->n28);
         MONSTERMODE_UpdateModeAttackStats(hMonster, nLocal2);
-        MONSTERUNIQUE_ExecuteUModModeStartCallbacks((D2GameStrc*)pArg1, hMonster);
+        MONSTERUNIQUE_ExecuteUModModeStartCallbacks(pArg1, hMonster);
     }
     Object_140C173C0* cptModeEntry = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal2);
 #line 2109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
@@ -465,17 +449,17 @@ int D2GAME_ModeChange(Object_140C18400_1* pArg1, D2MonsterModeEvent* pArg2, int 
         if (nLocal2 != 0 && nLocal2 != 12 && UnitIsDead(hMonster))
             return 1;
         else
-            MONSTERMODE_StartNeutral((D2GameStrc*)pArg1, (D2ModeChangeStrc*)pArg2);
+            MONSTERMODE_StartNeutral(pArg1, (D2ModeChangeStrc*)pArg2);
     }
     sub_00000001409F58D0(hMonster, 1);
     SUNIT_InitializeAnimation(hMonster);
     if (pLocal4)
         MONSTERMODE_SetVelocityPercent(hMonster, pLocal4);
-    MONSTERUNIQUE_ExecuteUModModeChangeCallbacks((D2GameStrc*)pArg1, hMonster);
+    MONSTERUNIQUE_ExecuteUModModeChangeCallbacks(pArg1, hMonster);
     nLocal3 = UnitGetMode((UNIT const*)hMonster);
     if (nArg3 != 0 && nLocal2 == nLocal3)
         UNITS_SetUsedSkill(hMonster, nullptr, -1);
-    D2GAME_DeletePlayerPerFrameEvents((D2GameStrc*)pArg1, hMonster);
+    D2GAME_DeletePlayerPerFrameEvents(pArg1, hMonster);
     cptModeEntry = (Object_140C173C0*)MONSTERMODE_GetCallbackTableRecord(hMonster, nLocal3);
 #line 2159 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp"
     BC_ASSERT(cptModeEntry);
@@ -596,7 +580,7 @@ void sub_0000000140C17570(D2GameStrc* pArg1, void* pArg2, int eEvent, int nArg4,
         if (nLocal1)
         {
             int nLocal3 = 25;
-            EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pArg2), eEvent, pArg1->nFrame + 25, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), eEvent, pArg1->nFrame + 25, 0, 0, 0);
             return;
         }
     }
@@ -851,7 +835,7 @@ static void MONSTERMODE_SetVelocityPercent(UNIT* pArg1, D2AiParamStrc* pArg2)
 }
 
 // 0x0000000140C18400
-static void MONSTERMODE_UpdateModePath(Object_140C18400_1* pArg1, UNIT* pArg2, D2AiParamStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6)
+static void MONSTERMODE_UpdateModePath(D2GameStrc* pArg1, UNIT* pArg2, D2AiParamStrc* pArg3, int nArg4, int nArg5, unsigned char nArg6)
 {
     sub_0000000140C180E0((Object_140C17420*)pArg3, (Object_140C180E0_1*)(&nArg4), (Object_140C180E0_2*)(&nArg5), (Object_140C180E0_3*)(&nArg6));
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
@@ -903,7 +887,7 @@ static void MONSTERMODE_CleanupDeath(D2GameStrc* pArg1, void* pArg2, unsigned ch
     int nLocal2 = (short)UnitGetClassEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterMode.cpp", 344);
     unsigned char nLocal3 = pArg1->gameVersion;
     void* pLocal4 = ((void*)DATATBLS_GetMonStatsTxtRecord(nLocal3, nLocal2));
-    sub_0000000140E7FC10((Object_140E7FC10*)pArg1, (UNIT*)pArg2);
+    sub_0000000140E7FC10(pArg1, (UNIT*)pArg2);
     sub_00000001409F47E0((UNIT*)pArg2, 0);
     UNITS_SetUnitFlag04((UNIT*)pArg2, 0);
     sub_00000001409F5860(pArg2, 0);
@@ -997,7 +981,7 @@ void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int 
     sub_0000000140BC5E70(ptGame, hUnit);
     if (StatsGetState(hUnit, 52) && nRegen >= 0)
         return;
-    EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 3, ptGame->nFrame + 1, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (UNIT*)((Unit*)hUnit), 3, ptGame->nFrame + 1, 0, 0, 0);
     nRegen = nRegen;
     if (!nRegen)
     {
@@ -1011,7 +995,7 @@ void MONSTERMODE_ApplyStatRegen(D2GameStrc* ptGame, UNIT* hUnit, int nArg3, int 
         ROOM* hRoom = UnitGetRoom(hUnit);
         if (!hRoom)
             return;
-        if (DungeonTestRoomTown((Room*)hRoom))
+        if (DungeonTestRoomTown(hRoom))
             return;
     }
     nLife += nRegen;
@@ -1214,7 +1198,7 @@ static void sub_0000000140C19640(D2GameStrc* pArg1, UNIT* pArg2)
     D2MonsterModeEvent tLocal5;
     MONSTERMODE_GetModeChangeInfo(pArg2, 1, (Object_140C16DB0*)(&tLocal5));
     tLocal5.pOwner = SUNIT_GetTargetUnit(pArg1, pArg2);
-    D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal5), 1);
+    D2GAME_ModeChange(pArg1, (D2MonsterModeEvent*)(&tLocal5), 1);
 }
 
 // 0x0000000140C19960
@@ -1224,7 +1208,7 @@ void sub_0000000140C19960(void* pArg1, void* pArg2)
     D2MonsterModeEvent tLocal1;
     MONSTERMODE_GetModeChangeInfo((UNIT*)pArg2, 8, (Object_140C16DB0*)(&tLocal1));
     (*(void **)&tLocal1.pOwner) = SUNIT_GetTargetUnit((D2GameStrc*)pArg1, (UNIT*)pArg2);
-    D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal1), 1);
+    D2GAME_ModeChange((D2GameStrc*)pArg1, (D2MonsterModeEvent*)(&tLocal1), 1);
     sub_0000000140C17570((D2GameStrc*)pArg1, pArg2, 2, 0, 0, 0);
 }
 
@@ -1349,7 +1333,7 @@ int MONSTERMODE_StartDeath(D2GameStrc* ptGame, D2ModeChangeStrc* ptModeChange)
     else if (MonsterUniqueTestFlag(hUnit, 0x200))
     {
         int nMost = sub_0000000140A0D700(ptGame->gameVersion, ptGame->bDifficultyLevel);
-        ptGame->heraldTier = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptGame->heraldTier + 1, 1, ((const int&(*)(const int&, const int&))bcMax)(nMost, 1));
+        ptGame->desecratedZonesData.heraldTier = ((const int&(*)(const int&, const int&, const int&))sub_0000000140502C70)(ptGame->desecratedZonesData.heraldTier + 1, 1, ((const int&(*)(const int&, const int&))bcMax)(nMost, 1));
     }
     return 1;
 }
@@ -1425,12 +1409,12 @@ static int MONSTERMODE_StartNeutral(D2GameStrc* ptGame, D2ModeChangeStrc* ptMode
 {
     UNIT* hUnit = ptModeChange->hUnit;
     const GameCreateInfo& gameCreateInfo = sub_0000000140C99B60(ptGame, hUnit);
-    SUNIT_SetCombatMode((D2GameStrc*)((Object_140C9B2D0*)ptGame), hUnit, 1);
+    SUNIT_SetCombatMode((D2GameStrc*)(ptGame), hUnit, 1);
     if (EVENT_GetEventFrame(ptGame, hUnit, 2, 0) > ptGame->nFrame)
         return 1;
     if (StatsGetState(hUnit, 21))
     {
-        EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + 45, 0, 0, 0);
+        EVENT_SetEvent(ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + 45, 0, 0, 0);
     }
     else
     {
@@ -1444,7 +1428,7 @@ static int MONSTERMODE_StartNeutral(D2GameStrc* ptGame, D2ModeChangeStrc* ptMode
                 nDelay = ptMonsterStats->aidel[gameCreateInfo.bDifficultyLevel];
             if (nDelay <= 0)
                 nDelay = 15;
-            EVENT_SetEvent((Game*)ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + nDelay, 0, 0, 0);
+            EVENT_SetEvent(ptGame, (UNIT*)((Unit*)hUnit), 2, ptGame->nFrame + nDelay, 0, 0, 0);
         }
     }
     return 1;
@@ -1475,7 +1459,7 @@ int MONSTERMODE_StartSkill4(D2GameStrc* pArg1, Object_140C1AC00* pArg2)
 {
     void* pLocal1 = pArg2->p08;
     SUNIT_SetCombatMode(pArg1, pLocal1, 11);
-    EVENT_SetEvent((Game*)pArg1, (UNIT*)pLocal1, 2, pArg1->nFrame + 15, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (UNIT*)pLocal1, 2, pArg1->nFrame + 15, 0, 0, 0);
     return 1;
 }
 
@@ -1674,7 +1658,7 @@ int MONSTERMODE_StartKnockback(D2GameStrc* pArg1, Object_140C1B2E0* pArg2)
 }
 
 // 0x0000000140C1B450
-static void sub_0000000140C1B450(Game* pArg1, UNIT* pArg2)
+static void sub_0000000140C1B450(D2GameStrc* pArg1, UNIT* pArg2)
 {
     D2DynamicPathStrc* pLocal1 = UnitGetPath(pArg2);
     PATH_ResetToPreviousType(pLocal1);
@@ -1682,7 +1666,7 @@ static void sub_0000000140C1B450(Game* pArg1, UNIT* pArg2)
     unsigned char nLocal3 = pArg1->gameVersion;
     if (!sub_000000014049F0B0(nLocal3, nLocal2, 3))
     {
-        EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->n170 + 1, 0, 0, 0);
+        EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     int nLocal4 = sub_00000001403A8EA0(pArg2);
@@ -1692,10 +1676,10 @@ static void sub_0000000140C1B450(Game* pArg1, UNIT* pArg2)
         D2MonsterModeEvent tLocal6;
         MONSTERMODE_GetModeChangeInfo(pArg2, 3, (Object_140C16DB0*)(&tLocal6));
         UnitSetNodeIndex(pArg2, 160);
-        D2GAME_ModeChange((Object_140C18400_1*)((D2GameStrc*)pArg1), (D2MonsterModeEvent*)(&tLocal6), 1);
+        D2GAME_ModeChange((D2GameStrc*)(pArg1), (D2MonsterModeEvent*)(&tLocal6), 1);
         return;
     }
-    EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, StatsGetState(pArg2, 21) ? pArg1->n170 + 45 : pArg1->n170 + 15, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 2, StatsGetState(pArg2, 21) ? pArg1->nFrame + 45 : pArg1->nFrame + 15, 0, 0, 0);
 }
 
 // 0x0000000140C1B620
@@ -1705,7 +1689,7 @@ int sub_0000000140C1B620(void* pArg1, void* pArg2, int nArg3, int nArg4)
     UNITS_StopSequence((UNIT*)pArg2, 1.0f);
     if (sub_00000001409FB4E0((UNIT*)pArg2))
     {
-        sub_0000000140C1B450((Game*)pArg1, (UNIT*)pArg2);
+        sub_0000000140C1B450((D2GameStrc*)pArg1, (UNIT*)pArg2);
         return 2;
     }
     return 1;

@@ -12,7 +12,7 @@
 struct D2PathCoordStrc;
 struct D2PathInfoStrc;
 struct D2DynamicPathStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct Object_140B7D740;
 struct Object_140B7DBD0;
 struct Object_140B7DBD0_1;
@@ -44,7 +44,7 @@ struct D2PathInfoStrc
 {
     D2PathCoordStrc tStart;                 // 0x00
     D2PathCoordStrc tTarget;                // 0x04
-    D2RoomStrc* pStartRoom;                 // 0x08
+    ROOM* pStartRoom;                 // 0x08
     char _unk0x10[0x20];
     int nCollisionPattern;                  // 0x30
     int nCollisionMask;                     // 0x34
@@ -229,7 +229,7 @@ int sub_0000000140B7D300(D2PathInfoStrc* ptPathInfo)
 #line 752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathWF.cpp"
     BC_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
     D2DynamicPathStrc* ptPath = ptPathInfo->ptPath;
-    D2RoomStrc* pStartRoom = ptPathInfo->pStartRoom;
+    ROOM* pStartRoom = ptPathInfo->pStartRoom;
     int nCollisionPattern = ptPathInfo->nCollisionPattern;
     int nCollisionMask = ptPathInfo->nCollisionMask;
     int nPoints = 0;
@@ -454,7 +454,7 @@ static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pAr
             tLocal10.n02 = nLocal9;
             if (sub_0000000140B08950(*(int*)((char*)&tLocal10 + 0), pLocal2->n2B4, (int*)(&pLocal2->n2B8), pLocal2->n380))
             {
-                if (!sub_0000000140A35850((D2RoomStrc*)pLocal1, nLocal8, nLocal9, nLocal3, nLocal4))
+                if (!sub_0000000140A35850((ROOM*)pLocal1, nLocal8, nLocal9, nLocal3, nLocal4))
                 {
                     pArg2->n0C = nLocal8;
                     pArg2->n0E = nLocal9;
@@ -467,7 +467,7 @@ static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pAr
     }
     pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
     pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
-    if (!sub_0000000140A35850((D2RoomStrc*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
+    if (!sub_0000000140A35850((ROOM*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
     {
         return 1;
     }
@@ -476,7 +476,7 @@ static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pAr
         pArg2->n00 = ((int*)pArg2->p20)[pArg2->n00];
         pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
         pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
-        if (!sub_0000000140A35850((D2RoomStrc*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
+        if (!sub_0000000140A35850((ROOM*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
         {
             return 1;
         }
@@ -486,7 +486,7 @@ static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pAr
         pArg2->n00 = ((int*)pArg2->p20)[pArg2->n00];
         pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
         pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
-        if (!sub_0000000140A35850((D2RoomStrc*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
+        if (!sub_0000000140A35850((ROOM*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
         {
             return 1;
         }
@@ -495,7 +495,7 @@ static int sub_0000000140B7DBD0(Object_140B7DBD0* pArg1, Object_140B7DBD0_2* pAr
     pArg2->n00 = ((int*)pArg2->p20)[pArg2->n00];
     pArg2->n0C = (unsigned short)(pArg2->n08 + g_0000000145CFEF90[pArg2->n00].n00);
     pArg2->n0E = (unsigned short)(pArg2->n0A + g_0000000145CFEF90[pArg2->n00].n04);
-    if (!sub_0000000140A35850((D2RoomStrc*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
+    if (!sub_0000000140A35850((ROOM*)pLocal1, pArg2->n0C, pArg2->n0E, nLocal3, nLocal4))
     {
         return 1;
     }

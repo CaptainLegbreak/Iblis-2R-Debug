@@ -13,11 +13,7 @@ struct D2CoordStrc;
 struct D2FieldStrc;
 struct D2RoomCollisionGridStrc;
 struct Frame_140A35960_1;
-struct Object_14090B810;
-struct Object_14090B890;
 struct ROOM;
-struct Object_14090B9F0;
-struct Object_14090BA80;
 struct Object_140A35690;
 struct Object_140A35960;
 struct Object_140A35960_1;
@@ -66,7 +62,6 @@ struct Object_140A3B210;
 struct Object_140A3B210_1;
 struct Object_140A3B210_2;
 struct Object_140A3BA50_1;
-struct Room_140263330;
 
 enum { NUM_COLLISION_SIZES = 4 };
 enum { NUM_COLPAT = 6 };
@@ -1176,7 +1171,7 @@ void sub_0000000140A37C60(void* hRoomCenter)
         return;
     }
     Object_140A37C60 tLocal1;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)hRoomCenter, &tLocal1);
+    DUNGEON_GetRoomCoordinates((ROOM*)hRoomCenter, &tLocal1);
     int nLocal2 = tLocal1.n08 * tLocal1.n0C;
     int nLocal3 = tLocal1.n0C;
     void* pLocal4 = (void*)((long long)nLocal2 * 2 + ((long long)nLocal3 << 2) + 48);
@@ -1188,15 +1183,15 @@ void sub_0000000140A37C60(void* hRoomCenter)
     pLocal6->pwMap = &pLocal6->n30;
     int nLocal8;
     void* pLocal7;
-    RoomGetClientRooms((Object_14090BA80*)hRoomCenter, &pLocal7, &nLocal8);
+    RoomGetClientRooms((ROOM*)hRoomCenter, &pLocal7, &nLocal8);
     int nLocal9 = 0;
     for (; nLocal9 < nLocal8; ++nLocal9)
     {
         void* pLocal10 = sub_000000014090D900((void*)((long long*)pLocal7)[nLocal9]);
         int nLocal12;
-        void* pLocal11 = DungeonGetRoomFloorTiles((Object_14090B890*)((long long*)pLocal7)[nLocal9], &nLocal12);
+        void* pLocal11 = DungeonGetRoomFloorTiles((ROOM*)((long long*)pLocal7)[nLocal9], &nLocal12);
         sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A37C60*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
-        pLocal11 = DUNGEON_GetWallTilesFromRoom((Object_14090B810*)((long long*)pLocal7)[nLocal9], &nLocal12);
+        pLocal11 = DUNGEON_GetWallTilesFromRoom((ROOM*)((long long*)pLocal7)[nLocal9], &nLocal12);
         sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A37C60*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
         pLocal11 = sub_000000014090B940((ROOM*)((long long*)pLocal7)[nLocal9], &nLocal12);
         sub_0000000140A39AA0((Object_140A39AA0_2*)pLocal6, (Object_140A37C60*)pLocal10, (Object_140A39AA0*)pLocal11, nLocal12, 0);
@@ -1277,7 +1272,7 @@ int sub_0000000140A38260(void* pArg1, int nArg2, int nArg3, void* pArg4, int nAr
 }
 
 // 0x0000000140A382D0
-int sub_0000000140A382D0(ROOM* pArg1, int nArg2, int nArg3, Room_140263330* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
+int sub_0000000140A382D0(ROOM* pArg1, int nArg2, int nArg3, ROOM* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9)
 {
     if (pArg1)
         COLLISION_ResetMaskWithPattern(pArg1, nArg2, nArg3, nArg7, (unsigned int)nArg8);

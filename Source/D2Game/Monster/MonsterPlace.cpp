@@ -13,11 +13,9 @@
 
 struct D2ActInfoStrc;
 struct Element_1403B01F0;
-struct Game;
-struct Object_14090D790;
+struct D2GameStrc;
+struct ROOM;
 struct D2MonsterRegionStrc;
-struct Object_140D8B680;
-struct Object_140D8C5E0;
 struct Object_140D8C5E0_2;
 struct DrlgCoords;
 struct Object_140D8C5E0_5;
@@ -26,13 +24,11 @@ struct Object_140D8CB70_1;
 struct Object_140D8CB70_2;
 struct Object_140D8CB70_in8C3A0;
 struct Object_140D8CCB0;
-struct D2GameStrc;
 struct Object_140CA4480;
 struct Object_140D8DF40_3;
 struct Object_140D8DF40_4;
 struct Object_140D8E140_2;
 struct D2MonsterRegionListStrc;
-struct Object_140E7F720;
 struct Unit;
 struct Vector_1403B01F0;
 struct Vector_1403B01F0_in8DF40;
@@ -42,31 +38,6 @@ struct D2ActInfoStrc
 {
     char _unk0x00[0x24];
     int nChance;                            // 0x24
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-};
-struct Object_140D8B680
-{
-    char _unk0x00[0x104];
-    unsigned char n104;                 // 0x104
-    char _unk0x105[0x1];
-    unsigned char n106;                 // 0x106
-    char _unk0x107[0x69];
-    int n170;                           // 0x170
-    char _unk0x174[0x64];
-    unsigned char n1D8;                 // 0x1D8
-};
-struct Object_140D8C5E0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                 // 0x106
-    char _unk0x107[0xD1];
-    unsigned char n1D8;                 // 0x1D8
 };
 struct Object_140D8C5E0_2
 {
@@ -158,7 +129,7 @@ static void sub_0000000140D8D6A0(void* pArg1, UNIT* pArg2, void* pArg3, int nArg
 static int sub_0000000140D8D780(void* pArg1, void* pArg2, void* pArg3, int nArg4);
 static int sub_0000000140D8D830(unsigned char nArg1, int nArg2, int nArg3);
 static int sub_0000000140D8D910(unsigned char nArg1, int nArg2);
-static void* sub_0000000140D8DA50(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7);
+static void* sub_0000000140D8DA50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7);
 static int sub_0000000140D8DDA0(D2GameStrc* pArg1, ROOM* pArg2);
 static int sub_0000000140D8DEF0(unsigned char nArg1, int nArg2);
 static void sub_0000000140D8DF40(D2GameStrc* pArg1, void* pArg2, D2MonsterRegionStrc* pArg3, D2LevelsTxt* pArg4);
@@ -166,7 +137,7 @@ static void sub_0000000140D8E140(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, D2Le
 
 
 // 0x0000000140D8B680
-void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7)
+void* sub_0000000140D8B680(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7)
 {
     if (!gbPlaceMonsters)
     {
@@ -179,11 +150,11 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
     int nLocal1 = 1;
     void* pLocal2 = 0;
     int nLocal3;
-    if (nArg3 >= (nLocal3 = DataTablesGetMonsterCount(pArg1->n106)))
+    if (nArg3 >= (nLocal3 = DataTablesGetMonsterCount(pArg1->gameVersion)))
     {
         nArg3 -= nLocal3;
         int nLocal4;
-        if (nArg3 >= (nLocal4 = sub_0000000140A8ED40(pArg1->n106)))
+        if (nArg3 >= (nLocal4 = sub_0000000140A8ED40(pArg1->gameVersion)))
         {
             nArg3 -= nLocal4;
             nLocal1 = 0;
@@ -195,29 +166,29 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
     }
     if (nLocal1 == 2)
     {
-        pLocal2 = GAME_GenerateUniqueMonster((D2GameStrc*)pArg1, (ROOM*)pArg2, nArg4, nArg5, nArg3, nArg7);
+        pLocal2 = GAME_GenerateUniqueMonster(pArg1, (ROOM*)pArg2, nArg4, nArg5, nArg3, nArg7);
         return pLocal2;
     }
     int nLocal5 = RoomGetLevelID((ROOM*)pArg2);
     if (nLocal1 == 1)
     {
-        switch ((int)sub_00000001403A8E10(pArg1->n106, nArg3))
+        switch ((int)sub_00000001403A8E10(pArg1->gameVersion, nArg3))
         {
         case 498:
-            if (QuestIsActive((Game*)pArg1, 31) && RoomGetLevelID((ROOM*)pArg2) == 110)
+            if (QuestIsActive(pArg1, 31) && RoomGetLevelID((ROOM*)pArg2) == 110)
             {
-                nArg3 = sub_0000000140ADECE0(pArg1->n106, 499);
+                nArg3 = sub_0000000140ADECE0(pArg1->gameVersion, 499);
             }
             break;
         case 517:
-            if (QuestIsActive((Game*)pArg1, 31) && RoomGetLevelID((ROOM*)pArg2) == 110)
+            if (QuestIsActive(pArg1, 31) && RoomGetLevelID((ROOM*)pArg2) == 110)
             {
-                nArg3 = sub_0000000140ADECE0(pArg1->n106, 518);
+                nArg3 = sub_0000000140ADECE0(pArg1->gameVersion, 518);
             }
         }
-        if (pArg1->n104 > 0)
+        if (pArg1->bDifficultyLevel > 0)
         {
-            switch ((int)sub_00000001403A8E10(pArg1->n106, nArg3))
+            switch ((int)sub_00000001403A8E10(pArg1->gameVersion, nArg3))
             {
             case 453:
             case 529:
@@ -227,7 +198,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
                 }
             }
         }
-        pLocal2 = sub_0000000140D8DA50((Game*)pArg1, (UNIT*)pArg2, nArg3, nArg4, nArg5, nArg6, nArg7);
+        pLocal2 = sub_0000000140D8DA50(pArg1, (UNIT*)pArg2, nArg3, nArg4, nArg5, nArg6, nArg7);
         return pLocal2;
     }
     switch (nArg3)
@@ -265,35 +236,35 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
             nLocal6 = 0;
         }
         }
-        int nLocal7 = sub_0000000140ADECE0(pArg1->n106, 261);
-        unsigned char nLocal8 = pArg1->n106;
+        int nLocal7 = sub_0000000140ADECE0(pArg1->gameVersion, 261);
+        unsigned char nLocal8 = pArg1->gameVersion;
         nArg3 = sub_0000000140ADEB60(nLocal8, nLocal7, nLocal6);
         pLocal2 = ((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nArg4, nArg5, nArg3, nArg6, -1, nArg7);
         break;
     }
     case 5:
     {
-        nArg3 = sub_0000000140ADECE0(pArg1->n106, 267);
+        nArg3 = sub_0000000140ADECE0(pArg1->gameVersion, 267);
         pLocal2 = ((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nArg4, nArg5, nArg3, nArg6, -1, nArg7);
         break;
     }
     case 2:
     {
-        void* pLocal9 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
+        void* pLocal9 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->aptMonsterRegions), sub_000000014090C740(pArg2));
             void* pLocal10;
-        nArg3 = sub_0000000140BCA880((D2GameStrc*)pArg1, (D2MonsterRegionStrc*)pLocal9, (ROOM*)pArg2, &pLocal10, 0, 1);
+        nArg3 = sub_0000000140BCA880(pArg1, (D2MonsterRegionStrc*)pLocal9, (ROOM*)pArg2, &pLocal10, 0, 1);
         if (!pLocal10)
         {
             return 0;
         }
-        MONSTERUNIQUE_SpawnRandomUnique((D2GameStrc*)pArg1, (ROOM*)pArg2, 0, nArg3, 0, 0, 0, 1, nArg7);
+        MONSTERUNIQUE_SpawnRandomUnique(pArg1, (ROOM*)pArg2, 0, nArg3, 0, 0, 0, 1, nArg7);
         break;
     }
     case 3:
     {
-        void* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
+        void* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->aptMonsterRegions), sub_000000014090C740(pArg2));
             void* pLocal12;
-        nArg3 = sub_0000000140BCA880((D2GameStrc*)pArg1, (D2MonsterRegionStrc*)pLocal11, (ROOM*)pArg2, &pLocal12, 0, 1);
+        nArg3 = sub_0000000140BCA880(pArg1, (D2MonsterRegionStrc*)pLocal11, (ROOM*)pArg2, &pLocal12, 0, 1);
         if (!pLocal12)
         {
             return 0;
@@ -308,13 +279,13 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
     }
     case 4:
     {
-        nArg3 = sub_0000000140ADECE0(pArg1->n106, 266);
+        nArg3 = sub_0000000140ADECE0(pArg1->gameVersion, 266);
         pLocal2 = ((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nArg4, nArg5, 266, nArg6, -1, nArg7);
         break;
     }
     case 8:
     {
-        nArg3 = sub_0000000140ADECE0(pArg1->n106, 284);
+        nArg3 = sub_0000000140ADECE0(pArg1->gameVersion, 284);
         pLocal2 = ((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nArg4, nArg5, 284, nArg6, -1, (unsigned short)(nArg7 | 8));
         break;
     }
@@ -384,11 +355,11 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
             nLocal13 = 12;
         }
         }
-        int nLocal15 = sub_0000000140ADECE0(pArg1->n106, (short)nLocal14);
-        unsigned char nLocal16 = pArg1->n106;
+        int nLocal15 = sub_0000000140ADECE0(pArg1->gameVersion, (short)nLocal14);
+        unsigned char nLocal16 = pArg1->gameVersion;
         nArg3 = sub_0000000140ADD550(nLocal16, (ROOM*)pArg2, nLocal15);
-        nArg3 = sub_0000000140D8D830(pArg1->n106, nArg3, nLocal5);
-        D2MonStatsTxt* pLocal17 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n106, nArg3));
+        nArg3 = sub_0000000140D8D830(pArg1->gameVersion, nArg3, nLocal5);
+        D2MonStatsTxt* pLocal17 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
         if (pLocal17->pdwFlags[2] & ((int*)gdwBitMasks)[2])
         {
             nArg7 = (unsigned short)(nArg7 | 8);
@@ -398,11 +369,11 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
         {
             pLocal2 = ((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nArg4, nArg5, nArg3, nLocal13, 4, nArg7);
         }
-        if (pLocal2 && sub_00000001403A8E10(pArg1->n106, nArg3) == 438)
+        if (pLocal2 && sub_00000001403A8E10(pArg1->gameVersion, nArg3) == 438)
         {
-            int nLocal18 = pArg1->n170;
+            int nLocal18 = pArg1->nFrame;
             unsigned int nLocal19 = nLocal18 + (int)(long long)((void*)sub_0000000140491090(UNITS_GetSeed((UNIT*)pLocal2), 50)) + 250;
-            EVENT_SetEvent((Game*)pArg1, (UNIT*)((Unit*)pLocal2), 7, nLocal19, 34, 0, 0);
+            EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pLocal2), 7, nLocal19, 34, 0, 0);
         }
         if (pLocal2 && nLocal13 == 12)
         {
@@ -413,7 +384,7 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
     case 24:
     case 26:
     {
-        if (pArg1->n104 > 0)
+        if (pArg1->bDifficultyLevel > 0)
         {
             return 0;
         }
@@ -430,10 +401,10 @@ void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int 
             nLocal20 = 453;
         }
         }
-        int nLocal21 = sub_0000000140ADECE0(pArg1->n106, (short)nLocal20);
-        unsigned char nLocal22 = pArg1->n106;
+        int nLocal21 = sub_0000000140ADECE0(pArg1->gameVersion, (short)nLocal20);
+        unsigned char nLocal22 = pArg1->gameVersion;
         int nLocal23 = sub_0000000140ADD550(nLocal22, (ROOM*)pArg2, nLocal21);
-        sub_0000000140D8D420((D2GameStrc*)pArg1, (ROOM*)pArg2, nLocal23, nArg4, nArg5, nArg7);
+        sub_0000000140D8D420(pArg1, (ROOM*)pArg2, nLocal23, nArg4, nArg5, nArg7);
     }
     }
     return pLocal2;
@@ -488,18 +459,18 @@ int sub_0000000140D8C3A0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int 
 }
 
 // 0x0000000140D8C5E0
-void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
+void sub_0000000140D8C5E0(D2GameStrc* pArg1, void* pArg2)
 {
-    if (!sub_0000000140D8DDA0((D2GameStrc*)pArg1, (ROOM*)pArg2))
+    if (!sub_0000000140D8DDA0(pArg1, (ROOM*)pArg2))
     {
         return;
     }
-    Object_140D8C5E0_2* pLocal1 = (Object_140D8C5E0_2*)sub_000000014090D790((Object_14090D790*)pArg2);
+    Object_140D8C5E0_2* pLocal1 = (Object_140D8C5E0_2*)sub_000000014090D790((ROOM*)pArg2);
     if (!pLocal1)
     {
         return;
     }
-    D2MonsterRegionStrc* pLocal2 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->n1D8), sub_000000014090C740(pArg2));
+    D2MonsterRegionStrc* pLocal2 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->aptMonsterRegions), sub_000000014090C740(pArg2));
     pLocal2->n2B8 = pLocal2->n2B8 > 0x2710 ? 0x2710 : pLocal2->n2B8;
     int nLocal3 = 0;
     for (; pLocal1; pLocal1 = (Object_140D8C5E0_2*)pLocal1->p30)
@@ -531,7 +502,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
                 continue;
             }
             Object_140D8C5E0_5* pLocal9;
-            int nLocal8 = sub_0000000140BCA880((D2GameStrc*)pArg1, pLocal2, (ROOM*)pArg2, (void**)(&pLocal9), 20, 0);
+            int nLocal8 = sub_0000000140BCA880(pArg1, pLocal2, (ROOM*)pArg2, (void**)(&pLocal9), 20, 0);
             if (!pLocal9)
             {
                 return;
@@ -546,7 +517,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
             {
             case 0:
             {
-                nLocal8 = sub_0000000140BCA880((D2GameStrc*)pArg1, pLocal2, (ROOM*)pArg2, (void**)(&pLocal9), 0, 1);
+                nLocal8 = sub_0000000140BCA880(pArg1, pLocal2, (ROOM*)pArg2, (void**)(&pLocal9), 0, 1);
                 nLocal11 = sub_0000000140D8D780(pArg1, pArg2, pLocal1, nLocal8);
                 break;
             }
@@ -560,7 +531,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
             {
                 unsigned char nLocal13 = 1;
                 unsigned char nLocal14 = 1;
-                if (!sub_0000000140D8DEF0(pArg1->n106, nLocal8))
+                if (!sub_0000000140D8DEF0(pArg1->gameVersion, nLocal8))
                 {
                     nLocal13 = pLocal9->n65;
                     nLocal14 = pLocal9->n66;
@@ -569,7 +540,7 @@ void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2)
                 {
                     break;
                 }
-                nLocal11 = sub_0000000140D8D1B0((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal1, nLocal8, nLocal13, nLocal14) != 0;
+                nLocal11 = sub_0000000140D8D1B0(pArg1, (UNIT*)pArg2, pLocal1, nLocal8, nLocal13, nLocal14) != 0;
             }
             }
             if (nLocal11)
@@ -862,7 +833,7 @@ static int sub_0000000140D8D910(unsigned char nArg1, int nArg2)
 }
 
 // 0x0000000140D8DA50
-static void* sub_0000000140D8DA50(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7)
+static void* sub_0000000140D8DA50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7)
 {
     D2MonStatsTxt* pLocal1 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nArg3));
     if (!pLocal1)
@@ -888,13 +859,13 @@ static void* sub_0000000140D8DA50(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4
         {
             int nLocal3 = UnitGetGameY(pLocal2);
             int nLocal4 = UnitGetGameX(pLocal2);
-            sub_0000000140C98E50(2, 571, nLocal4, nLocal3, (D2GameStrc*)pArg1, pArg2, 1, 0, 0, nullptr);
+            sub_0000000140C98E50(2, 571, nLocal4, nLocal3, pArg1, pArg2, 1, 0, 0, nullptr);
         }
         else if (sub_00000001403A8E10(pArg1->gameVersion, (int)nArg3) == 433)
         {
             int nLocal5 = UnitGetGameY(pLocal2);
             int nLocal6 = UnitGetGameX(pLocal2);
-            sub_0000000140C98E50(2, 572, nLocal6, nLocal5, (D2GameStrc*)pArg1, pArg2, 1, 0, 0, nullptr);
+            sub_0000000140C98E50(2, 572, nLocal6, nLocal5, pArg1, pArg2, 1, 0, 0, nullptr);
         }
     }
     return pLocal2;
@@ -970,7 +941,7 @@ static void sub_0000000140D8DF40(D2GameStrc* pArg1, void* pArg2, D2MonsterRegion
     void* pLocal12 = ((void*(*)(void*, void*, int, int, int, int, int, unsigned short))D2GAME_SpawnMonster)(pArg1, pArg2, nLocal10, nLocal11, nLocal9, 1, -1, 0);
     if (pLocal12)
     {
-        sub_0000000140E7F720((Object_140E7F720*)pArg1, (UNIT*)pLocal12, 0, 8);
+        sub_0000000140E7F720(pArg1, (UNIT*)pLocal12, 0, 8);
         ++pArg3->n2C4;
     }
 }

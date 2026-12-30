@@ -1,4 +1,4 @@
-// Source/D2Client/Game/ControllerManager.cpp
+// Source/D2Client/D2GameStrc/ControllerManager.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 203 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -241,7 +241,7 @@ struct Object_1419C9270;
 struct Object_1419FC8B0_1;
 struct Owner_1407DE680;
 struct Result_140366EE0;
-struct Room;
+struct ROOM;
 struct Streamer;
 struct TargetingController;
 struct Temp_140335510;
@@ -4197,7 +4197,7 @@ void sub_0000000140525A80(Object_14040F760* pArg1, int nArg2, unsigned char* pAr
     {
         Object_14040F760* pLocal10 = pArg1;
         void* pLocal11 = sub_00000001405E4FF0((TargetingController*)pLocal10, nArg2);
-        unsigned char nLocal12 = (unsigned char)(pLocal11 ? sub_00000001409F4750(pLocal11) && CUNIT_IsHostileTo(pLocal3, (UNIT*)pLocal11, -1) && !DungeonTestRoomTown((Room*)UnitGetRoom(pLocal3)) ? 1 : 0 : 0);
+        unsigned char nLocal12 = (unsigned char)(pLocal11 ? sub_00000001409F4750(pLocal11) && CUNIT_IsHostileTo(pLocal3, (UNIT*)pLocal11, -1) && !DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal3)) ? 1 : 0 : 0);
         if (!nLocal12)
             *pArg3 = 1;
         return;

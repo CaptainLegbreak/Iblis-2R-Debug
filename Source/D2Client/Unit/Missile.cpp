@@ -65,8 +65,7 @@ struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF4F60;
 struct Object_140AF6210;
-struct Room;
-struct Room_140263330;
+struct ROOM;
 struct Search_14061C6E0;
 
 
@@ -1374,7 +1373,7 @@ void MISSILE_CltDoMissile(UNIT* hUnit)
         int nLocal5 = UnitGetGameX(hUnit);
         pLocal3 = COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal5, nLocal4);
     }
-    if (!(pLocal2->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown((Room*)pLocal3))
+    if (!(pLocal2->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown((ROOM*)pLocal3))
     {
         MISSILE_CltDoDefault(hUnit);
         return;
@@ -1418,7 +1417,7 @@ void sub_000000014061C590(UNIT* ptUnit)
         int nLocal5 = UnitGetGameX(ptUnit);
         pLocal3 = COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal5, nLocal4);
     }
-    if (!(pLocal2->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown((Room*)pLocal3))
+    if (!(pLocal2->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown((ROOM*)pLocal3))
         return;
     sub_000000014061CD20(ptUnit, sub_0000000140369130());
 }
@@ -1513,7 +1512,7 @@ L_61C7BA:;
             else
             {
                 void* pLocal9 = UnitGetRoom((UNIT*)pLocal8);
-                if (pLocal9 && DungeonTestRoomTown((Room*)pLocal9))
+                if (pLocal9 && DungeonTestRoomTown((ROOM*)pLocal9))
                 {
                     nLocal7 = 1;
                 }
@@ -1712,7 +1711,7 @@ void MISSILE_SpawnMissilesInRange(void* pArg1, void* pArg2, int nArg3, int nArg4
             if (sub_000000014061D060(UnitGetRoom((UNIT*)pArg1), nLocal5, nLocal6 + nLocal3, nLocal7 + nLocal4, nLocal6, nLocal7))
             {
                 void* pLocal8 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom((UNIT*)pArg1), nLocal6 + nLocal3, nLocal7 + nLocal4);
-                if (pLocal8 && !DungeonTestRoomTown((Room*)pLocal8))
+                if (pLocal8 && !DungeonTestRoomTown((ROOM*)pLocal8))
                 {
                     if (nArg5)
                     {
@@ -1988,7 +1987,7 @@ void MISSILE_CltDoSeekTarget(UNIT* pArg1, float fArg2)
         return;
     }
     void* pLocal4 = sub_000000014039A770(pArg1);
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(pArg1)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg1)))
     {
         MISSILE_CltDoDefault(pArg1);
         return;
@@ -3371,7 +3370,7 @@ void sub_00000001406230F0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         nLocal6 += UnitGetGameX(pArg2);
         nLocal7 += UnitGetGameY(pArg2);
         ROOM* pLocal8 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(pArg2), nLocal6, nLocal7);
-        if (pLocal8 && !sub_0000000140A35850((Room_140263330*)pLocal8, nLocal6, nLocal7, 0, 1))
+        if (pLocal8 && !sub_0000000140A35850((ROOM*)pLocal8, nLocal6, nLocal7, 0, 1))
         {
             tLocal3.n24 = nLocal6;
             tLocal3.n28 = nLocal7;
@@ -4438,7 +4437,7 @@ int sub_00000001406272C0(UNIT* pArg1, void* pArg2)
     if (!pLocal2 || UnitIsDead(pLocal2))
         return 1;
     ROOM* pLocal3 = UnitGetRoom(pArg1);
-    if (pLocal3 && DungeonTestRoomTown((Room*)pLocal3))
+    if (pLocal3 && DungeonTestRoomTown((ROOM*)pLocal3))
         return 1;
     int nLocal4 = sub_0000000140AF1860(pArg1);
     if (!pArg2 && nLocal4 & 4)

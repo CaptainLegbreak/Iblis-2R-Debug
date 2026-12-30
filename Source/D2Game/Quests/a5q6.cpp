@@ -11,7 +11,7 @@
 
 
 struct SCLIENT;
-struct Object_140C903A0;
+struct D2GameStrc;
 struct Object_140E17400;
 struct Object_140E17400_1;
 struct Object_140E17400_2;
@@ -474,7 +474,7 @@ void ACT5Q6_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, D2QuestArgStrc* pAr
                 tLocal11.n01 = 19;
                 tLocal11.n03 = 0;
                 GameBroadcastSystemMessage(pArg2->ptGame, &tLocal11);
-                sub_0000000140C90480((Object_140C903A0*)pArg2->ptGame, 1);
+                sub_0000000140C90480((D2GameStrc*)pArg2->ptGame, 1);
                 void* pLocal12 = DesecrateGetCurrentScheduledZone(nullptr);
                 if (pLocal12)
                     sub_0000000140C900A0(pArg2->ptGame, pLocal12, 1);

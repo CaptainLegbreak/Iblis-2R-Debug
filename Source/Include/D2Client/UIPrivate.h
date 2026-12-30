@@ -232,8 +232,7 @@ struct Object_1408EC400_1;
 struct Object_1408EC6D0;
 struct Object_1408ED4A0;
 struct Object_1408F7190_1;
-struct Object_14090B890;
-struct Object_14090C6D0;
+struct ROOM;
 struct TStats;
 struct Object_1409D76F0;
 struct Object_1409F7770_1;
@@ -241,7 +240,6 @@ struct Object_140A6A060;
 struct Object_140A71510;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
-struct Object_140A74310;
 struct Object_140ADBD30;
 struct Object_140B19410;
 struct Object_140B194B0;
@@ -2352,10 +2350,10 @@ void sub_00000001408F9CA0(void*);   // 0x00000001408F9CA0
 void* sub_00000001408FF9F0();   // 0x00000001408FF9F0
 void* sub_000000014090B2D0(ROOM*, void*);   // 0x000000014090B2D0
 void* DUNGEON_GetWallTilesFromRoom(void*, void*);   // 0x000000014090B810
-void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
+void* DungeonGetRoomFloorTiles(ROOM*, int*);   // 0x000000014090B890
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
-int sub_000000014090C6D0(unsigned char, Object_14090C6D0*, int);   // 0x000000014090C6D0
+int sub_000000014090C6D0(unsigned char, ROOM*, int);   // 0x000000014090C6D0
 int sub_000000014090D260(int);   // 0x000000014090D260
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void* sub_000000014090E3B0(Object_1404AEA20*);   // 0x000000014090E3B0
@@ -2587,11 +2585,11 @@ void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
 void* INVENTORY_GetLeftHandWeapon(void*);   // 0x0000000140A6CA10
 void Inventory_SetContainer(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
 UNIT* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
-void* INVENTORY_FindBackPackItemForStack(Object_140A74310*, UNIT*, UNIT*);   // 0x0000000140A6D500
+void* INVENTORY_FindBackPackItemForStack(D2InventoryStrc*, UNIT*, UNIT*);   // 0x0000000140A6D500
 void* InventoryFindStackable(void*, void*, void*);   // 0x0000000140A6D7E0
-void* INVENTORY_FindFillableBook(Object_140A74310*, UNIT*, UNIT*);   // 0x0000000140A6DA10
+void* INVENTORY_FindFillableBook(D2InventoryStrc*, UNIT*, UNIT*);   // 0x0000000140A6DA10
 int INVENTORY_PlaceItemInBeltSlot(void*, UNIT*, int);   // 0x0000000140A6DD10
-int sub_0000000140A6DDF0(Object_140A74310*, UNIT*, int*, unsigned char);   // 0x0000000140A6DDF0
+int sub_0000000140A6DDF0(D2InventoryStrc*, UNIT*, int*, unsigned char);   // 0x0000000140A6DDF0
 int INVENTORY_GetEquippedShield(void*, UNIT**);   // 0x0000000140A6F0A0
 int sub_0000000140A6F3A0(D2InventoryStrc*);   // 0x0000000140A6F3A0
 UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc*);   // 0x0000000140A6F520

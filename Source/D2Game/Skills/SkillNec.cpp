@@ -55,13 +55,11 @@ struct D2UnitPacketListStrc;
 struct UNIT;
 struct D2GameStrc;
 struct DrlgRoom;
-struct Game;
 struct GamePrefix;
 struct Level;
 struct Local;
 struct MissileParams;
 struct Object_140BF7980;
-struct Object_140CAB2E0;
 struct Object_140E2B430;
 struct Object_140E2FD70;
 struct Object_140E30140;
@@ -70,12 +68,8 @@ struct Object_140E314A0;
 struct Object_140E316B0;
 struct D2CurseStrc;
 struct Object_140E31BE0;
-struct Object_140E7F4E0;
-struct Object_140E7F720;
-struct Object_140E7FC10;
 struct Path;
-struct ROOM_in2BD50;
-struct Room;
+struct ROOM;
 struct StatList;
 struct Unit;
 
@@ -154,13 +148,6 @@ struct D2UnitLevelSettingsStrc
     GameType nField08 = GameType::Local;    // 0x08
 };
 struct DrlgRoom{char gap[0x90];Level*level;};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-};
 struct Level{char gap[0x1f8];int id;};
 struct Object_140E2B430
 {
@@ -199,7 +186,7 @@ struct Object_140E30140_1
 };
 struct Object_140E314A0
 {
-    Game* p00;                              // 0x00
+    D2GameStrc* p00;                              // 0x00
     void* p08;                              // 0x08
     char _unk0x10[0x8];
     unsigned char n18;                      // 0x18
@@ -234,7 +221,6 @@ struct Path
     char p[112];                            // 0x00
     UNIT* target;                           // 0x70
 };
-struct ROOM_in2BD50{char gap[0x18];DrlgRoom*drlg;};
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern const int g_0000000145D6B2F8[];   // 0x0000000145D6B2F8
@@ -312,7 +298,7 @@ int sub_0000000140E2A520(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget)
         return 0;
     if (UnitIsDead(hTarget))
         return 0;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hTarget)))
         return 0;
     if (!sub_0000000140C9D9E0(ptGame, hUnit, hTarget))
         return 0;
@@ -553,7 +539,7 @@ int SKILLS_SrvSt15_RaiseSkeleton_Mage(D2GameStrc* ptGame, UNIT* hUnit, int nSkil
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hTarget)))
         return 0;
     return SkillsCheckRaisableCorpse(hTarget, 0);
 }
@@ -567,7 +553,7 @@ int SKILLS_SrvSt16_PoisonDagger(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, i
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 1;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hTarget)))
         return 0;
     D2DamageStrc tDamage = {};
     tDamage.wResultFlags = ((short(*)(D2GameStrc*, UNIT*, UNIT*, int, bool, int))SUNITDMG_GetResultFlags)(ptGame, hUnit, hTarget, SKILLS_GetToHitFactor(hUnit, nSkillId, nSkillLevel), ((unsigned char*)&ptSkillsTxt->flags)[5] & gdwBitMasks[0] ? true : false, 0);
@@ -590,7 +576,7 @@ int SKILLS_SrvSt16_PoisonDagger(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, i
 }
 
 // 0x0000000140E2BD50
-int SKILLS_SrvSt19_BonePrison(GamePrefix*g,UNIT*u,int skill,int level){auto target=((UNIT*(*)(GamePrefix*, UNIT*))SUNIT_GetTargetUnit)(g,u);if(!target)return 0;if(((int(*)(ROOM_in2BD50*))DungeonTestRoomTown)(((ROOM_in2BD50*(*)(UNIT*))UnitGetRoom)(target)))return 0;return 1;}
+int SKILLS_SrvSt19_BonePrison(GamePrefix*g,UNIT*u,int skill,int level){auto target=((UNIT*(*)(GamePrefix*, UNIT*))SUNIT_GetTargetUnit)(g,u);if(!target)return 0;if(((int(*)(ROOM*))DungeonTestRoomTown)(((ROOM*(*)(UNIT*))UnitGetRoom)(target)))return 0;return 1;}
 
 // 0x0000000140E2BDC0
 int sub_0000000140E2BDC0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4)
@@ -753,7 +739,7 @@ int sub_0000000140E2C5F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     SKILLS_SetNecroPetComponents(ptGame, hUnit, hPet, nHeight, nSkillId, nSkillLevel);
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
     SKILLS_SetSummonResistance(hUnit, hPet);
-    sub_0000000140E7F4E0((D2GameStrc*)((Object_140E7F4E0*)ptGame), hPet, 0, UnitGetTargetListNo(hUnit));
+    sub_0000000140E7F4E0((D2GameStrc*)(ptGame), hPet, 0, UnitGetTargetListNo(hUnit));
     return 1;
 }
 
@@ -774,7 +760,7 @@ int sub_0000000140E2CB70(D2GameStrc* pGame, UNIT* pUnit, int nSkill, int nLevel)
     UNIT* pTarget = SUNIT_GetTargetUnit(pGame, pUnit);
     if (!pTarget || !sub_00000001409D7D60(pTarget, 0))
         return 0;
-    return sub_0000000140E2CBF0((D2GameStrc*)((Game*)pGame), (UNIT*)((Unit*)pUnit), (UNIT*)((Unit*)pTarget), nSkill, nLevel, (unsigned char)false);
+    return sub_0000000140E2CBF0((D2GameStrc*)(pGame), (UNIT*)((Unit*)pUnit), (UNIT*)((Unit*)pTarget), nSkill, nLevel, (unsigned char)false);
 }
 
 // 0x0000000140E2CBF0
@@ -891,7 +877,7 @@ int sub_0000000140E2D3B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     SKILLS_SetGolemStats(ptGame, hUnit, hGolem, nSkillId, nSkillLevel, GetUnitCastId(hUnit));
     if (bCorpse)
     {
-        sub_0000000140CA9A90((Object_140CAB2E0*)ptGame, hGolem, hTarget);
+        sub_0000000140CA9A90(ptGame, hGolem, hTarget);
         if (UnitGetType(hTarget) == 1)
             SKILLS_ClearMonsterMinionOwnership(hTarget);
 #line 1972 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillNec.cpp"
@@ -1023,7 +1009,7 @@ int sub_0000000140E2E210(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     unsigned char nDifficulty = sub_0000000140C99B60(ptGame, hUnit).nDifficulty;
     UNITS_SetUnitFlag40(hUnit, 1);
     SUNIT_SetAlignment(hTarget, 1, 1);
-    sub_0000000140E7F720((Object_140E7F720*)ptGame, hTarget, 0, 9);
+    sub_0000000140E7F720(ptGame, hTarget, 0, 9);
     SKILLS_ClearMonsterMinionOwnership(hTarget);
     int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
     int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
@@ -1063,7 +1049,7 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal4 = nLocal2;
     ROOM* pLocal5 = UnitGetRoom(pArg2);
     ROOM* pLocal6 = COLLISION_GetRoomBySubTileCoordinates(pLocal5, nLocal4, nLocal3);
-    if (!pLocal6 || DungeonTestRoomTown((Room*)pLocal6))
+    if (!pLocal6 || DungeonTestRoomTown(pLocal6))
         return 0;
     UNITS_SetUnitFlag40(pArg2, 1);
     D2SkillsTxt* ptSkill = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
@@ -1099,10 +1085,10 @@ int sub_0000000140E2E670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     sub_0000000140CC45A0(pArg1, pLocal11, nLocal13, nLocal12, 0, 1);
     D2GAME_BOSSES_AssignUMod(pArg1, pLocal11, 15, 0);
     D2GAME_SetSummonPassiveStats(pArg1, pArg2, pLocal11, nArg3, nArg4, GetUnitCastId(pArg2), 0);
-    sub_0000000140E7F720((Object_140E7F720*)pArg1, pLocal11, 0, 9);
+    sub_0000000140E7F720(pArg1, pLocal11, 0, 9);
     nLocal2 = UnitGetGameX(pLocal11);
     nLocal1 = UnitGetGameY(pLocal11);
-    if (!pLocal6 || DungeonTestRoomTown((Room*)pLocal6))
+    if (!pLocal6 || DungeonTestRoomTown(pLocal6))
         return 0;
     int nLocal14 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&ptSkill->calc)[1]), nArg3, nArg4) / 2;
     if (nLocal14 <= 1)
@@ -1700,7 +1686,7 @@ static void SKILLS_CurseStateCallback_EndAttract(unsigned char nVersion, UNIT* h
 {
     SUNIT_SetAlignment(hUnit, 0, 1);
     SKILLS_GetPassiveState(hUnit, nState, 0);
-    sub_0000000140E7FC10((Object_140E7FC10*)SUNIT_GetGameFromUnit(hUnit), hUnit);
+    sub_0000000140E7FC10((D2GameStrc*)SUNIT_GetGameFromUnit(hUnit), hUnit);
 }
 
 // 0x0000000140E314A0
@@ -1713,7 +1699,7 @@ static int SKILLS_AuraCallback_SetAttractTarget(Unit* pArg1, Object_140E314A0* p
         MONSTERAI_SetTargetOverride(pArg1, 1, pLocal1->n1C);
     else
         MONSTERAI_SetTargetOverride(pArg1, 2, pLocal1->n1C);
-    EVENT_SetEvent(pLocal1->p00, pArg1, 10, pLocal1->p00->n170 + pLocal1->n20, 0, 0, 0);
+    EVENT_SetEvent(pLocal1->p00, pArg1, 10, pLocal1->p00->nFrame + pLocal1->n20, 0, 0, 0);
     return 1;
 }
 
@@ -1724,7 +1710,7 @@ static void sub_0000000140E31580(D2GameStrc* ptGame, UNIT* hUnit)
     {
         EVENT_DeleteEvent(ptGame, hUnit, 2, 0);
         const int nDelay = 1;
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 2, ptGame->nFrame + nDelay, 0, 0, 0);
+        EVENT_SetEvent(ptGame, (Unit*)hUnit, 2, ptGame->nFrame + nDelay, 0, 0, 0);
     }
 }
 
@@ -1735,7 +1721,7 @@ static void SKILLS_CurseStateCallback_ResetAlignment(unsigned char nVersion, UNI
     if (UnitGetType(hUnit) == 1 && STATLIST_GetStatValue(nVersion, ptStatList, 84, 0) == 1)
     {
         SUNIT_SetAlignment(hUnit, 0, 1);
-        sub_0000000140E7FC10((Object_140E7FC10*)SUNIT_GetGameFromUnit(hUnit), hUnit);
+        sub_0000000140E7FC10((D2GameStrc*)SUNIT_GetGameFromUnit(hUnit), hUnit);
     }
 }
 
@@ -1802,7 +1788,7 @@ static int SKILLS_AuraCallback_ApplyConfuse(UNIT* pArg1, Object_140E316B0* pArg2
         if (bLocal11)
         {
             EVENT_DeleteEvent(pLocal1->p00, pArg1, 10, 0);
-            EVENT_SetEvent((Game*)pLocal1->p00, (Unit*)pArg1, 10, pLocal1->p00->nFrame + pLocal1->n24, 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)pLocal1->p00, (Unit*)pArg1, 10, pLocal1->p00->nFrame + pLocal1->n24, 0, 0, 0);
         }
     }
     return 1;
@@ -1963,7 +1949,7 @@ static void SKILLS_InitializeRevivedMonster(D2GameStrc* pArg1, UNIT* pArg2, UNIT
     sub_0000000140CC45A0(pArg1, pArg3, nLocal3, nLocal2, 0, 0);
     AIUTIL_SetOwnerGUIDAndType(pArg3, pArg2);
     EVENT_DeleteEvent(pArg1, pArg3, 2, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 2, pArg1->nFrame + 15, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pArg3, 2, pArg1->nFrame + 15, 0, 0, 0);
     SUNIT_SetAlignment(pArg3, 2, 0);
     MONSTERAI_ClearTargetOverride(pArg3);
     sub_00000001409F3A00(pArg3, 0x80000000, 1);
@@ -1972,7 +1958,7 @@ static void SKILLS_InitializeRevivedMonster(D2GameStrc* pArg1, UNIT* pArg2, UNIT
     if (nLocal4 > 0)
     {
         D2GAME_BOSSES_AssignUMod(pArg1, pArg3, 21, 0);
-        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 7, pArg1->nFrame + nLocal4, 21, 0, 0);
+        EVENT_SetEvent(pArg1, (Unit*)pArg3, 7, pArg1->nFrame + nLocal4, 21, 0, 0);
     }
 }
 
@@ -1994,7 +1980,7 @@ static UNIT* SKILLS_SpawnBonePrisonPet(D2GameStrc* ptGame, UNIT* hUnit, int nX, 
     if (nPetType < 0 || nPetType >= DataTablesGetNumPetTypes(ptGame->gameVersion))
         nPetType = 0;
     ROOM* hRoom = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(hUnit), nX, nY);
-    if (DungeonTestRoomTown((Room*)hRoom))
+    if (DungeonTestRoomTown(hRoom))
         return nullptr;
     D2SummonStrc tSummon;
     memset(&tSummon, 0, sizeof(tSummon));
@@ -2012,7 +1998,7 @@ static UNIT* SKILLS_SpawnBonePrisonPet(D2GameStrc* ptGame, UNIT* hUnit, int nX, 
         return nullptr;
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, nArg7, 0);
     D2GAME_BOSSES_AssignUMod(ptGame, hPet, 15, 0);
-    sub_0000000140E7F720((Object_140E7F720*)ptGame, hPet, 0, 9);
+    sub_0000000140E7F720(ptGame, hPet, 0, 9);
     return hPet;
 }
 

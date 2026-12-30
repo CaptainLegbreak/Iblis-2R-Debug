@@ -114,7 +114,7 @@ struct Object_143ED69C0_3;
 struct Object_143ED85B0_1;
 struct Object_143ED85B0_2;
 struct Object_143ED85B0_3;
-struct Room;
+struct ROOM;
 struct Static_1404AAC00;
 struct StringView_1406013D0;
 struct String_1400357E0;
@@ -1666,7 +1666,7 @@ bool sub_0000000143ED5C70(PartyPanel* pThis, void* pArg2)
 bool sub_0000000143ED5CD0(PartyPanel* pThis)
 {
     ROOM* pLocal1 = UnitGetRoom(UnitGetControl(UnitGetControlIndex()));
-    return pLocal1 && DungeonTestRoomTown((Room*)pLocal1);
+    return pLocal1 && DungeonTestRoomTown((ROOM*)pLocal1);
 }
 
 // 0x0000000143ED5D30

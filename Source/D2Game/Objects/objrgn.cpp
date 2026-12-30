@@ -20,10 +20,9 @@ struct D2ObjectInitStrc;
 struct D2PoolStrc;
 struct D2WaypointListStrc;
 struct D2WaypointRoomStrc;
-struct Game;
+struct D2GameStrc;
 struct IAllocator;
 struct Object_140A3EBC0;
-struct D2GameStrc;
 struct Object_140BAA550;
 struct Object_140D99310_1;
 struct Object_140D99310_3;
@@ -362,7 +361,7 @@ void OBJECTS_InitFunction17_Waypoint(D2ObjectInitStrc* pObjectParam)
                 UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
 #line 298 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\objrgn.cpp"
                 D2ObjectsTxt* ptObjectsTxt = sub_0000000140A82780(nVersion, (unsigned int)(UnitGetClassEx(pObjectParam->hObject, __FILE__, __LINE__)));
-                EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
+                EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, pObjectParam->ptGame->nFrame + (ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
             }
             if (pPrevious)
             {
@@ -378,7 +377,7 @@ void OBJECTS_InitFunction17_Waypoint(D2ObjectInitStrc* pObjectParam)
         }
         pRoom = pRoom->pNext;
     }
-    if (DungeonTestRoomTown((Room*)(pObjectParam->hRoom)))
+    if (DungeonTestRoomTown((ROOM*)(pObjectParam->hRoom)))
         UNITS_ChangeAnimMode(pObjectParam->hObject, 2);
 }
 

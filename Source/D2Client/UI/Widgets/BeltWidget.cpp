@@ -74,7 +74,6 @@ struct Object_1407262E0_1;
 struct Object_1407262E0_2;
 struct Object_140727C70;
 struct Object_140728290_1;
-struct Object_140A74310;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct Rect_140723740;
@@ -712,7 +711,7 @@ void sub_0000000140722F80(BeltWidget* pThis)
             }
             else
             {
-                if (sub_0000000140A6E330((Object_140A74310*)tFrame1.pLocal12, (UNIT*)pLocal13, nLocal14))
+                if (sub_0000000140A6E330((D2InventoryStrc*)tFrame1.pLocal12, (UNIT*)pLocal13, nLocal14))
                 {
                     sub_0000000140725640(pThis, nLocal14, 3);
                 }

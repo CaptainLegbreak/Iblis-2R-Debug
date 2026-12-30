@@ -36,7 +36,6 @@ struct Object_14090BF60_2;
 struct Object_140914E60;
 struct TStats;
 struct Object_140A3EBC0;
-struct Object_140A74310;
 struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140BC19B0;
@@ -226,7 +225,7 @@ void ItemSetItemCell(UNIT*, unsigned char);   // 0x0000000140A44100
 int ITEMS_IsMagSetRarUniCrfOrTmp(UNIT*);   // 0x0000000140A48C70
 void* INVENTORY_GetLeftHandWeapon(void*);   // 0x0000000140A6CA10
 UNIT* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
-void* Inventory_FindItemByState(Object_140A74310*, int, UNIT*);   // 0x0000000140A6F7B0
+void* Inventory_FindItemByState(D2InventoryStrc*, int, UNIT*);   // 0x0000000140A6F7B0
 int INVENTORY_GetWieldType(void*, void*, unsigned char);   // 0x0000000140A704A0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 bool MonsterUniqueTestFlag(void*, unsigned short);   // 0x0000000140A80620

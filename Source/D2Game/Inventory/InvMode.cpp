@@ -1,4 +1,4 @@
-// Source/D2Game/Inventory/InvMode.cpp
+// Source/D2Game/D2InventoryStrc/InvMode.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -13,7 +13,6 @@ struct D2InventoryStrc;
 struct D2IsRoomOf;
 struct D2IsRoomOfOwner;
 struct D2ItemUpdateGuard;
-struct Object_140A70680;
 struct Object_140DD9E50;
 struct Object_140DDB030;
 struct Object_140DDB180;
@@ -275,7 +274,7 @@ static int INVMODE_SendItemToClient(UNIT* pArg1, UNIT* pArg2, void* pArg3, SCLIE
     bool nLocal6 = sub_0000000140C9E770(pArg1) && ITEMSIsA(pArg2, 13) && !UnitGetMode((UNIT const*)pArg2) && !ItemGetInvPage(pArg2);
     bool nLocal7 = ((void*)pArg1) == pLocal3;
     int nLocal8;
-    if (StatsGetState(pArg1, 186) && pLocal3 && INVENTORYGetLinkUnitId((Object_140A70680*)UNITS_GetInventory(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46))
+    if (StatsGetState(pArg1, 186) && pLocal3 && INVENTORYGetLinkUnitId((D2InventoryStrc*)UNITS_GetInventory(pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46)) == UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Inventory\\InvMode.cpp", 46))
     {
         nLocal8 = 1;
     }

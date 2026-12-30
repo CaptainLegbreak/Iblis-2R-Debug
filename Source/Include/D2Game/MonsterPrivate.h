@@ -31,12 +31,11 @@ struct D2StatListExStrc;
 struct D2SuperUniquesTxt;
 struct D2UnitEventStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct GameCreateInfo;
 struct IAllocator;
 struct MissileParams;
-struct Object_14090B890;
-struct Object_14090D790;
+struct ROOM;
 struct Object_1409E9810;
 struct D2CoordStrc;
 struct Object_140ADB6F0;
@@ -46,15 +45,12 @@ struct D2MonsterModeEvent;
 struct Object_140C17510;
 struct Object_140C17510_2;
 struct Object_140C17510_3;
-struct D2GameStrc;
 struct Object_140C18170;
-struct Object_140C18400_1;
 struct Object_140C1F9A0;
 struct Object_140CA4480;
 struct Object_140CA80A0;
 struct Object_140CA8E80;
 struct Object_140CAA350;
-struct Object_140CAB2E0;
 struct Object_140CB8EE0;
 struct Object_140CB48E0;
 struct Object_140CBA220;
@@ -70,10 +66,7 @@ struct Object_140CBB670;
 struct Object_140CBB670_1;
 struct Object_140CBBAB0;
 struct Object_140CBC490;
-struct Object_140D8A2C0;
 struct Object_140D8B4A0;
-struct Object_140D8B680;
-struct Object_140D8C5E0;
 struct Object_140D8CB70;
 struct Object_140DF9660;
 struct Object_140E03160;
@@ -81,9 +74,6 @@ struct Object_140E03990;
 struct Object_140E041B0_3;
 struct Object_140E045F0_1;
 struct Object_140E770C0_1;
-struct Object_140E7F4E0;
-struct Object_140E7F720;
-struct Object_140E7FC10;
 struct Object_1419D8AB0;
 
 // Monster.cpp
@@ -143,7 +133,7 @@ void MONSTERMODE_UpdateModeAttackStats(UNIT* hMonster, int nMode);   // 0x000000
 
 // MonsterMode.cpp
 void MONSTERMODE_GetModeChangeInfo(UNIT* hMonster, int nArg2, Object_140C16DB0* ptModeInit);   // 0x0000000140C16DB0
-int D2GAME_ModeChange(Object_140C18400_1* pArg1, D2MonsterModeEvent* pArg2, int nArg3);   // 0x0000000140C16F40
+int D2GAME_ModeChange(D2GameStrc* pArg1, D2MonsterModeEvent* pArg2, int nArg3);   // 0x0000000140C16F40
 bool sub_0000000140C173C0(void* pArg1, int nArg2);   // 0x0000000140C173C0
 void MONSTERMODE_SetVelocityParams(void* pArg1, int nArg2, int nArg3, unsigned char nArg4);   // 0x0000000140C17420
 void sub_0000000140C174A0(void* pArg1);   // 0x0000000140C174A0
@@ -167,9 +157,9 @@ void MONSTERMSG_SendMonsterModeUpdate(void* pArg1, void* hMonster, void* hClient
 void MONSTERMSG_SendMonsterUpdates(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, int nArg4);   // 0x0000000140E9E7A0
 
 // MonsterPlace.cpp
-void* sub_0000000140D8B680(Object_140D8B680* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7);   // 0x0000000140D8B680
+void* sub_0000000140D8B680(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned short nArg7);   // 0x0000000140D8B680
 int sub_0000000140D8C3A0(void* pArg1, ROOM* pArg2, Object_140D8CB70* pArg3, int nArg4, int* pArg5, int* pArg6, int nArg7);   // 0x0000000140D8C3A0
-void sub_0000000140D8C5E0(Object_140D8C5E0* pArg1, void* pArg2);   // 0x0000000140D8C5E0
+void sub_0000000140D8C5E0(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D8C5E0
 void MONSTERPLACE_PopulateRoom(D2GameStrc* ptGame, ROOM* hRoom);   // 0x0000000140D8CA10
 
 // MonsterRegion.cpp
@@ -182,7 +172,7 @@ void MonsterRegion_OnAlignmentChange(D2MonsterRegionListStrc* pArg1, UNIT* pArg2
 void MonsterRegion_TransferOnMove(D2MonsterRegionListStrc* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, UNIT* pArg7);   // 0x0000000140D8A0E0
 void MONSTERREGION_RecordMonsterKill(void* pArg1, void* pArg2);   // 0x0000000140D8A1E0
 void MONSTERREGION_UndoMonsterKill(void* pArg1, void* pArg2);   // 0x0000000140D8A250
-void GAME_InitDRLG(Object_140D8A2C0* pArg1);   // 0x0000000140D8A2C0
+void GAME_InitDRLG(D2GameStrc* pArg1);   // 0x0000000140D8A2C0
 bool MonsterRegionIsDesecrated(D2MonsterRegionStrc* pArg1);   // 0x0000000140D8A3A0
 int sub_0000000140D8A3C0(D2GameStrc* pArg1, int nArg2, unsigned char nArg3, int nArg4);   // 0x0000000140D8A3C0
 int MonsterRegion_AdjustMonsterLevel(D2GameStrc* pArg1, int nArg2, int nArg3);   // 0x0000000140D8A420
@@ -233,9 +223,9 @@ int sub_0000000140CA96B0(UNIT* pArg1);   // 0x0000000140CA96B0
 int sub_0000000140CA9790(void* pArg1);   // 0x0000000140CA9790
 bool sub_0000000140CA97F0(void* pArg1, unsigned char nArg2);   // 0x0000000140CA97F0
 void MONSTERUNIQUE_MakeUnique(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CA9870
-void sub_0000000140CA9A90(Object_140CAB2E0* pArg1, UNIT* hTarget, UNIT* hSource);   // 0x0000000140CA9A90
+void sub_0000000140CA9A90(D2GameStrc* pArg1, UNIT* hTarget, UNIT* hSource);   // 0x0000000140CA9A90
 void sub_0000000140CA9C10(void* pArg1, void* pArg2, int nArg3);   // 0x0000000140CA9C10
-void D2GAME_BOSSES_AssignUMod(Object_140CAB2E0* pArg1, UNIT* hUnit, int nArg3, int nArg4);   // 0x0000000140CA9D20
+void D2GAME_BOSSES_AssignUMod(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4);   // 0x0000000140CA9D20
 void MONSTERUNIQUE_ExecuteUModSuccessfulHitCallbacks(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CA9E30
 void MONSTERUNIQUE_ExecuteUModDamagedCallbacks(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140CA9E80
 void MONSTERUNIQUE_ExecuteUModMissileCallbacks(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hMissile);   // 0x0000000140CA9ED0
@@ -287,7 +277,7 @@ void* sub_0000000140504970(void*, void*, void*);   // 0x0000000140504970
 void* sub_000000014052E040(void*);   // 0x000000014052E040
 void* sub_000000014055BBC0(void*);   // 0x000000014055BBC0
 bool sub_0000000140618670(void*);   // 0x0000000140618670
-void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
+void* DungeonGetRoomFloorTiles(ROOM*, int*);   // 0x000000014090B890
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 void* sub_000000014090C0D0(unsigned char, void*, int, int, void*, void*);   // 0x000000014090C0D0
@@ -299,7 +289,7 @@ int DUNGEON_GetNumberOfPopulatedRoomsInLevel(unsigned char, void*, int);   // 0x
 void* sub_000000014090D520(void*);   // 0x000000014090D520
 int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
 void* DUNGEON_GetRoomCoordListAtSubtile(ROOM*, int, int);   // 0x000000014090D750
-void* sub_000000014090D790(Object_14090D790*);   // 0x000000014090D790
+void* sub_000000014090D790(ROOM*);   // 0x000000014090D790
 void sub_000000014090D850(ROOM*, int);   // 0x000000014090D850
 void sub_000000014090DCB0(ROOM*, void**, void**);   // 0x000000014090DCB0
 void* sub_000000014090DF40(void*);   // 0x000000014090DF40
@@ -556,7 +546,7 @@ bool GameLevelIsDesecrated(D2GameStrc*, int);   // 0x0000000140C8F820
 unsigned char sub_0000000140C906C0(D2GameStrc*, int);   // 0x0000000140C906C0
 void CopyChildren(void*, const void*);   // 0x0000000140C932D0
 void sub_0000000140C93320(void*, void*);   // 0x0000000140C93320
-void EVENT_SetEvent(Game*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140C94D70(void*, void*);   // 0x0000000140C94D70
@@ -675,7 +665,7 @@ void sub_0000000140D7E670(void*, UNIT*, UNIT*, unsigned char);   // 0x0000000140
 void* SUNITPROXY_GetNpcRecordFromClassId(void*, short, void*);   // 0x0000000140D7E8D0
 void sub_0000000140D8B2B0(void*, void*);   // 0x0000000140D8B2B0
 void sub_0000000140D8B4D0(void*);   // 0x0000000140D8B4D0
-int QuestIsActive(Game*, int);   // 0x0000000140D9B420
+int QuestIsActive(D2GameStrc*, int);   // 0x0000000140D9B420
 void sub_0000000140D9B880(void*, void*);   // 0x0000000140D9B880
 void sub_0000000140D9C140(D2GameStrc*, UNIT*);   // 0x0000000140D9C140
 void sub_0000000140D9D600(D2GameStrc*, void*, ROOM*, int);   // 0x0000000140D9D600
@@ -697,9 +687,9 @@ void sub_0000000140E1DE80(D2GameStrc*, UNIT*);   // 0x0000000140E1DE80
 void SKILLS_EquipMonsterFromTable(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E47680
 void sub_0000000140E5BD80(void*, void*);   // 0x0000000140E5BD80
 int SUNITEVENT_Trigger(D2GameStrc*, int, UNIT*, UNIT*, void*, D2UnitEventStrc*);   // 0x0000000140E76220
-void sub_0000000140E7F4E0(Object_140E7F4E0*, UNIT*, int, int);   // 0x0000000140E7F4E0
-void sub_0000000140E7F720(Object_140E7F720*, UNIT*, int, int);   // 0x0000000140E7F720
-void sub_0000000140E7FC10(Object_140E7FC10*, UNIT*);   // 0x0000000140E7FC10
+void sub_0000000140E7F4E0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F4E0
+void sub_0000000140E7F720(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F720
+void sub_0000000140E7FC10(D2GameStrc*, UNIT*);   // 0x0000000140E7FC10
 void AIUTIL_SetOwnerGUIDAndType(UNIT*, UNIT*);   // 0x0000000140E8ED50
 void sub_0000000140E8EDE0(UNIT*, int);   // 0x0000000140E8EDE0
 void AIUTIL_ToggleAiControlFlag(void*, unsigned short, int);   // 0x0000000140E905A0

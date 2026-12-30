@@ -15,7 +15,7 @@ struct Object_140C1F9A0;
 struct Object_140F43D80;
 struct Object_140E9A290_3;
 struct Object_140F43D80_2;
-struct Room;
+struct ROOM;
 
 
 struct alignas(8) Object_140F43D80
@@ -78,7 +78,7 @@ void OBJEVAL_ApplyTrapObjectDamage(D2GameStrc* pArg1, UNIT* pArg2, UNIT* hEnemy,
     Object_140F43D80 tLocal1;
     tLocal1.p20 = UnitGetRoom(hEnemy);
     tLocal1.n28 = RoomGetLevelID((ROOM*)(tLocal1.p20));
-    if (DungeonTestRoomTown((Room*)tLocal1.p20))
+    if (DungeonTestRoomTown((ROOM*)tLocal1.p20))
     {
         return;
     }

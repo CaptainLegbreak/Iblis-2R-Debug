@@ -13,7 +13,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct D2InventoryStrc;
-struct Object_140A6CA10;
 struct Object_140AEF200;
 struct Object_140AEE920;
 struct Object_140AEF0E0;
@@ -41,7 +40,7 @@ bool ITEMS_GetComponent(UNIT*);   // 0x0000000140A41F50
 unsigned short sub_0000000140A48A40(UNIT*);   // 0x0000000140A48A40
 int ITEMS_CanBeEquipped(void*);   // 0x0000000140A4A4B0
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORY_GetLeftHandWeapon(Object_140A6CA10*);   // 0x0000000140A6CA10
+void* INVENTORY_GetLeftHandWeapon(D2InventoryStrc*);   // 0x0000000140A6CA10
 void INVENTORY_UpdateWeaponGUIDOnInsert(void*, void*);   // 0x0000000140A70130
 int INVENTORY_GetWieldType(void*, void*, unsigned char);   // 0x0000000140A704A0
 void* sub_0000000140B09CA0(unsigned char, int, int);   // 0x0000000140B09CA0

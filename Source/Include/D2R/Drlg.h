@@ -56,7 +56,7 @@ struct DRLG_ROOM
     void* pA0;                          // 0xA0
     int nA8;                            // 0xA8
     void* pB0;                          // 0xB0
-    unsigned char nB8;                  // 0xB8
+    unsigned char nB8;                  // 0xB8  the first of 256 bytes a copy of the room takes as one (0x1409AAD00)
     char _unk0xB9[0xFF];
     DRLG_ROOM* p1B8;                    // 0x1B8
     unsigned long long uniqueId;        // 0x1C0
@@ -113,7 +113,7 @@ struct DRLG
     void* p118;                         // 0x118
     int n120;                           // 0x120
     unsigned char n124;                 // 0x124
-    char _unk0x125[0xB];
+    void* p128;                         // 0x128
     DRLG_ROOM at130[4];                 // 0x130  the heads of four lists of rooms
     unsigned char n850;                 // 0x850
     void* p858;                         // 0x858
@@ -121,7 +121,7 @@ struct DRLG
     unsigned char n864;                 // 0x864
     DRLG_ROOM* p868;                    // 0x868
     int n870;                           // 0x870
-    char _unk0x874[0xC];
+    void* p878;                         // 0x878
     int n880;                           // 0x880
     int n884;                           // 0x884
     DRLG_LEVEL* ptLevelFirst;           // 0x888  ours
@@ -166,8 +166,8 @@ struct ROOM
 #ifndef NDEBUG
 static_assert(offsetof(DRLG_ROOM, p40) == 0x40 && offsetof(DRLG_ROOM, ptDrlgLevel) == 0x98 && sizeof(DRLG_ROOM) == 0x1C8, "DRLG_ROOM");
 static_assert(offsetof(DRLG_LEVEL, ptNext) == 0x1B8 && offsetof(DRLG_LEVEL, eLevelId) == 0x1F8 && offsetof(DRLG_LEVEL, p258) == 0x258, "DRLG_LEVEL");
-static_assert(offsetof(DRLG, n124) == 0x124 && offsetof(DRLG, n850) == 0x850 && offsetof(DRLG, p898) == 0x898, "DRLG");
-static_assert(offsetof(ROOM, tCoords) == 0x80 && offsetof(ROOM, pB0) == 0xB0, "ROOM");
+static_assert(offsetof(DRLG, n124) == 0x124 && offsetof(DRLG, n850) == 0x850 && offsetof(DRLG, p898) == 0x898 && sizeof(DRLG) == 0x8A0, "DRLG");
+static_assert(offsetof(ROOM, tCoords) == 0x80 && offsetof(ROOM, pB0) == 0xB0 && sizeof(ROOM) == 0xC0, "ROOM");
 #else
 static_assert(offsetof(DRLG_ROOM, p40) == 0x38 && offsetof(DRLG_ROOM, ptDrlgLevel) == 0x90 && sizeof(DRLG_ROOM) == 0x1C0, "DRLG_ROOM");
 static_assert(offsetof(DRLG_LEVEL, ptNext) == 0x1B8 && offsetof(DRLG_LEVEL, eLevelId) == 0x1F8 && offsetof(DRLG_LEVEL, p258) == 0x258, "DRLG_LEVEL");

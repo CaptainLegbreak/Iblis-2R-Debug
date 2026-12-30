@@ -1,4 +1,4 @@
-// Source/Game/CmdLine.cpp
+// Source/D2GameStrc/CmdLine.cpp
 // D2R 91923 Debug - 9 functions, 2,885 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet

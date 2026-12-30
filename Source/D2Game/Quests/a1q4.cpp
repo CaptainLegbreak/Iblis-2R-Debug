@@ -24,10 +24,9 @@ struct D2QuestObjectArgStrc;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
 struct UNIT;
-struct Game;
-struct Object_14090BA80;
+struct D2GameStrc;
+struct ROOM;
 struct Object_1409F7650_1;
-struct Object_140D81190;
 struct Object_140DA07C0;
 struct Object_140DA52F0;
 struct Object_140E1D750;
@@ -40,7 +39,6 @@ struct Object_140F0FD60_1;
 struct Object_140F0FDC0;
 struct Object_140F0FFD0_1;
 struct Object_140F10050;
-struct Object_140F10800;
 struct Object_140F10A00;
 struct Object_140F10A00_2;
 struct Object_140F10A00_3;
@@ -94,7 +92,6 @@ struct Object_140E1D5D0;
 struct Object_140F232B0_1;
 struct Object_140F232B0_2;
 struct Quest;
-struct Room;
 struct Unit;
 struct Value_140F19B50;
 
@@ -304,11 +301,6 @@ struct Object_140F10050
 {
     char _unk0x00[0x66];
     unsigned char n66;                      // 0x66
-};
-struct Object_140F10800
-{
-    char _unk0x00[0x1AAD8];
-    unsigned char n1AAD8;                   // 0x1AAD8
 };
 struct Object_140F10A00
 {
@@ -1011,27 +1003,27 @@ int sub_0000000140F10680(D2GameStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140F10800
-int Game_TrySpawnInTown_Limited(Object_140F10800* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
+int Game_TrySpawnInTown_Limited(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
-    if (pLocal1 && DungeonTestRoomTown((Room*)pLocal1))
+    if (pLocal1 && DungeonTestRoomTown(pLocal1))
     {
         void* pLocal2;
-        if (nArg5 > 0 && nArg5 <= *(int*)(pLocal2 = &pArg1->n1AAD8, sub_0000000140F235A0(pLocal2, &nArg3)))
+        if (nArg5 > 0 && nArg5 <= *(int*)(pLocal2 = &pArg1->t1AAD8, sub_0000000140F235A0(pLocal2, &nArg3)))
             return 0;
         void* pLocal3 = nullptr;
         Object_1409F7650_1 tLocal4;
         UNITS_GetCoords(pArg2, (D2CoordStrc*)(&tLocal4));
         ((void(*)(void*, void*, void*, int, int, void*, int, int))QUESTS_GetFreePosition)(pArg1, pLocal1, &tLocal4, 3, 0x400, &pLocal3, 5, 100);
         void* pLocal5;
-        if (pLocal3 && D2GAME_CreatePortalObject((D2GameStrc*)pArg1, pArg2, (ROOM*)pLocal3, tLocal4.n00, tLocal4.n04, nArg4, (UNIT**)(&pLocal5), 60, 0, 1))
+        if (pLocal3 && D2GAME_CreatePortalObject(pArg1, pArg2, (ROOM*)pLocal3, tLocal4.n00, tLocal4.n04, nArg4, (UNIT**)(&pLocal5), 60, 0, 1))
         {
             if (pLocal5)
             {
                 bool bLocal6 = sub_000000014074B420(nArg4);
                 void* pLocal7 = pLocal5;
                 UnitSetObjectInteractType((UNIT*)pLocal7, bLocal6);
-                void* pLocal8 = &pArg1->n1AAD8;
+                void* pLocal8 = &pArg1->t1AAD8;
                 int* pLocal9 = (int*)sub_0000000140F235A0(pLocal8, &nArg3);
                 ++*pLocal9;
             }
@@ -1120,7 +1112,7 @@ int sub_0000000140F10A00(Object_140F10A00* pArg1)
     --pLocal5->n84;
     void* pLocal16 = 0;
     int nLocal17 = 0;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)UnitGetRoom((UNIT*)pArg1->p08)), (ROOM***)(&pLocal16), &nLocal17);
+    RoomGetClientRooms((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pArg1->p08)), (ROOM***)(&pLocal16), &nLocal17);
     void* pLocal18 = 0;
     unsigned int nLocal19 = 0;
     for (; nLocal19 < (unsigned int)nLocal17 && !pLocal18; ++nLocal19)
@@ -1242,7 +1234,7 @@ int ACT1Q4_OperateCainGibbet(D2QuestObjectArgStrc* pObjectParam)
 void sub_0000000140F11BA0(Object_140F11BA0* pArg1)
 {
     UNITS_ChangeAnimMode((UNIT*)pArg1->p08, 1);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->p00), (UNIT*)((Unit*)pArg1->p08), 7, pArg1->p00->nFrame + 25, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pArg1->p00), (UNIT*)((Unit*)pArg1->p08), 7, pArg1->p00->nFrame + 25, 0, 0, 0);
 }
 
 // 0x0000000140F11C10
@@ -1873,7 +1865,7 @@ static void ACT1Q4_UnitIterate_RemoveCainFromTristram(Quest* pArg1, unsigned cha
     if (nArg3)
     {
         if (!pLocal1->n62)
-            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->p08, 1, 146, 0);
+            SUNITINACTIVE_DeleteSingleListNode((D2GameStrc*)pArg1->p08, 1, 146, 0);
         if (!pLocal1->n51)
             pLocal1->n52 = 1;
     }

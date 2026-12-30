@@ -22,7 +22,7 @@ struct D2LevelMonstersStrc;
 struct D2MonsterRegionStrc;
 struct D2RegionMonstersStrc;
 struct IAllocator;
-struct Object_140D8A2C0;
+struct D2GameStrc;
 struct Object_140D8A420_1;
 struct Object_140CAAA80_4;
 struct D2MonsterRegionListStrc;
@@ -82,17 +82,6 @@ struct D2RegionMonstersStrc
     unsigned char nRarity;                  // 0x11
     unsigned char n12;                      // 0x12
     D2RegionMonsterStrc atMonsters[13];     // 0x14
-};
-struct Object_140D8A2C0
-{
-    char _unk0x00[0x104];
-    unsigned char n104;                     // 0x104
-    char _unk0x105[0x1];
-    unsigned char n106;                     // 0x106
-    char _unk0x107[0xC9];
-    unsigned int n1D0;                      // 0x1D0
-    char _unk0x1D4[0x4];
-    unsigned char n1D8;                     // 0x1D8
 };
 struct Object_140D8A420_1
 {
@@ -321,15 +310,15 @@ void MONSTERREGION_UndoMonsterKill(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140D8A2C0
-void GAME_InitDRLG(Object_140D8A2C0* pArg1)
+void GAME_InitDRLG(D2GameStrc* pArg1)
 {
     D2SeedStrc tLocal1;
     D2SeedStrc* pLocal2 = &tLocal1;
     sub_0000000140A3EBC0(pLocal2);
     unsigned int nLocal3 = SEED_RollRandomNumber((D2SeedStrc*)sub_0000000140BA5230(pArg1));
     sub_0000000140A3EC10(pLocal2, nLocal3);
-    pArg1->n1D0 = nLocal3;
-    MonsterRegion_InitActRegions(pArg1->n106, (D2MonsterRegionStrc**)(&pArg1->n1D8), pLocal2, nLocal3, pArg1->n104, Byte(pArg1->n106) != Byte(1) ? 1 : 0);
+    (*(unsigned int*)&pArg1->n1D0) = nLocal3;
+    MonsterRegion_InitActRegions(pArg1->gameVersion, (D2MonsterRegionStrc**)(&pArg1->aptMonsterRegions), pLocal2, nLocal3, pArg1->bDifficultyLevel, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0);
 }
 
 // 0x0000000140D8A3A0

@@ -45,15 +45,13 @@ struct D2StaticCoordStrc;
 struct D2TradeStateStrc;
 struct D2TradeStateStrc_in6B250;
 struct D2UnknownStrc;
-struct Game;
+struct D2GameStrc;
 struct Local;
-struct Object_140A6A9A0;
-struct Object_140A6CA10;
+struct D2InventoryStashStrc;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72870;
 struct Object_140B10880;
-struct D2GameStrc;
 struct Object_140C61640;
 struct Object_140C62BB0;
 struct ItemData;
@@ -144,7 +142,6 @@ struct Object_140C71C00;
 struct Object_140C71C00_1;
 struct Object_140C71C00_2;
 struct Object_140C71C00_3;
-struct Object_140C71EB0;
 struct Object_140C71EB0_1;
 struct Object_140C724D0;
 struct Object_140C72540;
@@ -177,7 +174,7 @@ struct Object_140C746F0;
 struct Object_140C746F0_1;
 struct Object_140C746F0_2;
 struct Object_140C74950;
-struct Room;
+struct ROOM;
 struct Unit;
 
 enum class Byte : unsigned char {};
@@ -292,7 +289,7 @@ struct Object_140C71C90
 {
     UNIT* p00;                              // 0x00
     D2InventoryStrc* p08;                   // 0x08
-    Object_140C71EB0* p10;                  // 0x10
+    D2GameStrc* p10;                  // 0x10
 };
 struct Object_140C62BB0_3
 {
@@ -383,11 +380,6 @@ struct D2TradeStateStrc_in6B250
     unsigned long long nUniques;            // 0x4880
 };
 struct D2UnknownStrc
-{
-    char _unk0x00[0x170];
-    int n170;                               // 0x170
-};
-struct Game
 {
     char _unk0x00[0x170];
     int n170;                               // 0x170
@@ -846,11 +838,6 @@ struct Object_140C71C00_3
     char _unk0x423B[0x63D];
     unsigned char n4878;                // 0x4878
 };
-struct Object_140C71EB0
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
-};
 struct Object_140C71EB0_1
 {
     void* _unk0x00[3];
@@ -1004,8 +991,8 @@ static unsigned char ITEMMODE_PickupStackable(D2GameStrc* pArg1, UNIT* pArg2, UN
 static void ITEMMODE_DetachItemAndUpdate(D2GameStrc* pGame, UNIT* pUnit, UNIT* pItem);
 static void ITEMMODE_UpdateEquippedItemStats(void* pArg1, UNIT* pArg2, UNIT* pArg3);
 static void sub_0000000140C6DC50(D2GameStrc* pArg1, void* pArg2);
-static int sub_0000000140C6E350(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);
-void ITEMMODE_ReplenishItem(Game* pArg1, UNIT* pArg2);
+static int sub_0000000140C6E350(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);
+void ITEMMODE_ReplenishItem(D2GameStrc* pArg1, UNIT* pArg2);
 void sub_0000000140C6E520(D2UnknownStrc* pThis, void* pTarget);
 static void* sub_0000000140C71C00(Object_140C71C00_2* pArg1, Object_140C71C00* pArg2);
 static void sub_0000000140C71C90(Object_140C71C90** pArg1, void* pArg2);
@@ -1405,7 +1392,7 @@ void D2GAME_ITEMS_UpdateTransferredProperties(D2GameStrc* pArg1, UNIT* hItem, UN
     }
     if (tLocal1.p18)
     {
-        tLocal1.p08 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)tLocal1.p18);
+        tLocal1.p08 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)tLocal1.p18);
     }
     int nLocal5 = 1;
     if (ITEMSDataTestFlagsDebug(hItem, 256, 1022, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp") && !nArg4)
@@ -1585,7 +1572,7 @@ bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
     {
         return false;
     }
-    if (DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg2)) || pLocal3->PreventTownPortal)
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg2)) || pLocal3->PreventTownPortal)
     {
         return false;
     }
@@ -1593,7 +1580,7 @@ bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
     tLocal4.nX = UnitGetGameX((UNIT*)pArg2);
     tLocal4.nY = UnitGetGameY((UNIT*)pArg2);
     void* pLocal5 = sub_0000000140A36A30(UnitGetRoom((UNIT*)pArg2), &tLocal4, &tLocal4, 3, 0x3E01, 0xC01, 0);
-    if (!pLocal5 || DungeonTestRoomTown((Room*)pLocal5) || pLocal3->PreventTownPortal)
+    if (!pLocal5 || DungeonTestRoomTown((ROOM*)pLocal5) || pLocal3->PreventTownPortal)
     {
         return false;
     }
@@ -1619,7 +1606,7 @@ bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
     {
         pLocal9 = pLocal14;
     }
-    if (!DungeonTestRoomTown((Room*)pLocal9))
+    if (!DungeonTestRoomTown((ROOM*)pLocal9))
     {
         return false;
     }
@@ -1745,8 +1732,8 @@ BC_ASSERT(result && sizeof(fixupGuid) == sizeof(tGuid));
             ItemSetGUID(hItem, &tGuid);
         }
     }
-    sub_0000000140C0AFE0((Game*)ptGame, hItem);
-    sub_0000000140C0B090((Game*)ptGame, hItem);
+    sub_0000000140C0AFE0(ptGame, hItem);
+    sub_0000000140C0B090(ptGame, hItem);
     return 1;
 }
 
@@ -2548,7 +2535,7 @@ bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4
 }
 
 // 0x0000000140C67940
-void* sub_0000000140C67940(Object_140C67940* pArg1, UNIT* pArg2, Object_140A6CA10* pArg3, void* pArg4, void** pArg5, long long nArg6)
+void* sub_0000000140C67940(Object_140C67940* pArg1, UNIT* pArg2, D2InventoryStrc* pArg3, void* pArg4, void** pArg5, long long nArg6)
 {
     pArg1->p00 = pArg2;
     pArg1->p08 = pArg3;
@@ -2607,7 +2594,7 @@ void* sub_0000000140C67CE0(void* pArg1, void* pArg2, void* pArg3, D2GameStrc* pA
     }
     Object_140C67CE0_2 tLocal2;
     Object_140C67940 tLocal1;
-    sub_0000000140C72FF0((Object_140C67940*)(&tLocal1), sub_0000000140C67940((Object_140C67940*)(&tLocal2), (UNIT*)pArg2, (Object_140A6CA10*)pArg3, pArg4, (void**)pArg5, nArg6));
+    sub_0000000140C72FF0((Object_140C67940*)(&tLocal1), sub_0000000140C67940((Object_140C67940*)(&tLocal2), (UNIT*)pArg2, (D2InventoryStrc*)pArg3, pArg4, (void**)pArg5, nArg6));
     void* pLocal3 = INVENTORYGetHandItem((D2InventoryStrc*)pArg3);
     if (pLocal3)
     {
@@ -3539,7 +3526,7 @@ void* UnitGetAdvancedStashProxy(UNIT* playerUnit)
     if (!playerUnit)
         return nullptr;
     D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xE9F);
-    for (Object_140A6A9A0* pLocal2 = (Object_140A6A9A0*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (Object_140A6A9A0*)sub_0000000140A6AB70(pLocal2))
+    for (D2InventoryStashStrc* pLocal2 = (D2InventoryStashStrc*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (D2InventoryStashStrc*)sub_0000000140A6AB70(pLocal2))
     {
         if (SharedInventoryIsAdvancedTab(pLocal2) && !sub_0000000140A6AC30(pLocal2))
         {
@@ -3559,7 +3546,7 @@ void* UnitGetAdvancedStashPrevSeasonProxy(UNIT* playerUnit)
     if (!playerUnit)
         return nullptr;
     D2InventoryStrc* pLocal1 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(playerUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0xEBC);
-    for (Object_140A6A9A0* pLocal2 = (Object_140A6A9A0*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (Object_140A6A9A0*)sub_0000000140A6AB70(pLocal2))
+    for (D2InventoryStashStrc* pLocal2 = (D2InventoryStashStrc*)sub_0000000140A6AB50(pLocal1); pLocal2; pLocal2 = (D2InventoryStashStrc*)sub_0000000140A6AB70(pLocal2))
     {
         if (SharedInventoryIsAdvancedTab(pLocal2) && sub_0000000140A6AC30(pLocal2))
         {
@@ -3750,7 +3737,7 @@ void sITEMSAddStatsList(unsigned char nArg1, UNIT* hItem, UNIT* hUnit, int nArg4
     if (nLocal5 == 1)
         pLocal7 = sub_0000000140ADD250(hUnit);
     if (pLocal7)
-        pLocal6 = (UNIT*)((void*(*)(Object_140A6CA10*))INVENTORY_GetLeftHandWeapon)((Object_140A6CA10*)pLocal7);
+        pLocal6 = (UNIT*)((void*(*)(D2InventoryStrc*))INVENTORY_GetLeftHandWeapon)(pLocal7);
     int nLocal8 = 1;
     int nLocal9 = 1;
     if (((int(*)(void*))sub_00000001409FF3C0)(hUnit))
@@ -4077,7 +4064,7 @@ void GAME_ProcessItemMode(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
         return;
     Object_140C63070 tLocal1;
     ITEMMODE_SaveEquipmentRefreshState(pArg2, &tLocal1);
-    UNIT* pLocal2 = (UNIT*)((void*(*)(Object_140A6CA10*))INVENTORY_GetLeftHandWeapon)((Object_140A6CA10*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
+    UNIT* pLocal2 = (UNIT*)((void*(*)(D2InventoryStrc*))INVENTORY_GetLeftHandWeapon)((D2InventoryStrc*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
 #line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
     BC_ASSERT_TEXT(sub_0000000140C74CA0(&ptGame->savedActiveItemAuras), "ptGame->savedActiveItemAuras.empty()");
     D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x682);
@@ -4161,23 +4148,23 @@ void GAME_ProcessItemMode(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
 }
 
 // 0x0000000140C6E350
-static int sub_0000000140C6E350(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
+static int sub_0000000140C6E350(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5)
 {
     int nLocal1 = StatsGetCurrentStat(pArg2, nArg3, 0);
     if (nLocal1 == 0)
         return 0;
-    if (sub_0000000140C65520((D2GameStrc*)pArg1, pArg2, nArg4, nArg5))
+    if (sub_0000000140C65520(pArg1, pArg2, nArg4, nArg5))
     {
         int nLocal2 = 0x9C4 / nLocal1 + 1;
         if (nLocal2 < 125)
             nLocal2 = 125;
-        EVENT_SetEvent((D2GameStrc*)pArg1, pArg2, 3, pArg1->n170 + nLocal2, 0, 0, 0);
+        EVENT_SetEvent(pArg1, pArg2, 3, pArg1->nFrame + nLocal2, 0, 0, 0);
     }
     return 1;
 }
 
 // 0x0000000140C6E420
-void ITEMMODE_ReplenishItem(Game* pArg1, UNIT* pArg2)
+void ITEMMODE_ReplenishItem(D2GameStrc* pArg1, UNIT* pArg2)
 {
     int nLocal1;
     do
@@ -4306,7 +4293,7 @@ void sub_0000000140C71EB0(Object_140C6B580_1** pArg1, D2ItemSpotStrc* pArg2)
         UNITS_ChangeAnimMode(item, 0);
         ItemSetBodyLoc(item, 0);
         nLocal6 = (*(unsigned char*)&pArg2->n04);
-        nLocal5 = sub_00000001409F8DC0((*((Object_140C71C90**)pArg1))->p00, (*(unsigned char*)&pArg2->n04), Byte((*((Object_140C71C90**)pArg1))->p10->n106) != Byte(1) ? 1 : 0);
+        nLocal5 = sub_00000001409F8DC0((*((Object_140C71C90**)pArg1))->p00, (*(unsigned char*)&pArg2->n04), Byte((*((Object_140C71C90**)pArg1))->p10->gameVersion) != Byte(1) ? 1 : 0);
         nLocal4 = pArg2->n0A;
         nLocal3 = pArg2->n08;
         pLocal2 = (*((Object_140C71C90**)pArg1))->p08;

@@ -17,29 +17,20 @@ struct D2CoordStrc;
 struct D2Record14143B310Strc;
 struct ROOM;
 struct Object_14090B330_1;
-struct Object_14090B3C0;
 struct Object_14090B530_2;
 struct Object_14090B6B0;
 struct Object_14090B6B0_2;
-struct Object_14090B890;
 struct Object_14090B9C0;
-struct Object_14090BA80;
 struct Object_14090BAF0;
 struct Object_14090BAF0_1;
 struct Object_14090BC00;
 struct Object_14090BC80;
-struct Object_14090B330;
-struct Object_14090BDD0;
 struct Object_14090BF60_2;
 struct Object_14090C150;
-struct Object_14090C1E0;
 struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
 struct Object_14090C2A0;
-struct Object_14090C490;
 struct Object_14090C490_1;
-struct Object_14090C6D0;
-struct Object_14090C850;
 struct Object_14090C8E0;
 struct Object_14090C990;
 struct Object_14090CB00;
@@ -48,7 +39,6 @@ struct Object_14090CDF0;
 struct Object_14090D140;
 struct Object_14090D140_1;
 struct Object_14090D430;
-struct Object_14090D790;
 struct Object_14090D7C0;
 struct Object_14090DA00;
 struct Object_14090DA00_1;
@@ -60,51 +50,48 @@ struct Object_14090E360;
 struct Object_14090F5F0;
 struct Object_14090FD70;
 struct Object_14090FEC0;
-struct Object_14090FFC0;
-struct Object_140910010;
 struct Object_1409A6230;
 struct DRLG_ROOM;
 struct Object_140A2A780;
 struct Object_140B39C60;
-struct Object_140B39D90;
 
 // Dungeon.cpp
 void* sub_000000014090B1B0(unsigned char nArg1, ROOM* pArg2, int nArg3, void** pArg4);   // 0x000000014090B1B0
 void* sub_000000014090B2D0(ROOM* pArg1, void* pArg2);   // 0x000000014090B2D0
 void* sub_000000014090B330(Object_14090B330_1* pArg1, int nArg2, int nArg3);   // 0x000000014090B330
-void* sub_000000014090B3C0(Object_14090B3C0* pArg1, int nArg2, int nArg3);   // 0x000000014090B3C0
+void* sub_000000014090B3C0(ROOM* pArg1, int nArg2, int nArg3);   // 0x000000014090B3C0
 int sub_000000014090B530(void* pArg1, Object_14090B530_2* pArg2);   // 0x000000014090B530
 int sub_000000014090B6B0(Object_14090B6B0* pArg1, Object_14090B6B0_2* pArg2);   // 0x000000014090B6B0
 void sub_000000014090B7B0(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x000000014090B7B0
 void* DUNGEON_GetWallTilesFromRoom(ROOM* pArg1, int* pArg2);   // 0x000000014090B810
-void* DungeonGetRoomFloorTiles(Object_14090B890* pArg1, int* pArg2);   // 0x000000014090B890
+void* DungeonGetRoomFloorTiles(ROOM* pArg1, int* pArg2);   // 0x000000014090B890
 void* sub_000000014090B940(ROOM* pArg1, int* pArg2);   // 0x000000014090B940
 void* DUNGEON_GetTileDataFromAct(Object_14090B9C0* pArg1);   // 0x000000014090B9C0
 void* DUNGEON_GetRoomCoordinates(ROOM* pArg1, void* pArg2);   // 0x000000014090B9F0
-void RoomGetClientRooms(Object_14090BA80* pArg1, void** pArg2, int* pArg3);   // 0x000000014090BA80
+void RoomGetClientRooms(ROOM* pArg1, void** pArg2, int* pArg3);   // 0x000000014090BA80
 int sub_000000014090BAF0(Object_14090BAF0* pArg1, Object_14090BAF0_1* pArg2);   // 0x000000014090BAF0
 void* sub_000000014090BC00(Object_14090BC00* pArg1, int nArg2, int nArg3);   // 0x000000014090BC00
 int sub_000000014090BC80(Object_14090BC80* pArg1, int nArg2, int nArg3);   // 0x000000014090BC80
-int sub_000000014090BD20(Object_14090B330* pArg1, int nArg2, int nArg3);   // 0x000000014090BD20
-int sub_000000014090BDD0(Object_14090BDD0* pArg1);   // 0x000000014090BDD0
+int sub_000000014090BD20(ROOM* pArg1, int nArg2, int nArg3);   // 0x000000014090BD20
+int sub_000000014090BDD0(ROOM* pArg1);   // 0x000000014090BDD0
 int sub_000000014090BE10(UNIT* pArg1);   // 0x000000014090BE10
 ROOM* sub_000000014090BF60(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, D2CoordStrc* pArg5, Object_14090BF60_2* pArg6, int nArg7);   // 0x000000014090BF60
 void* sub_000000014090C0D0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void* pArg6);   // 0x000000014090C0D0
 int sub_000000014090C150(Object_14090C150* pArg1);   // 0x000000014090C150
 void* sub_000000014090C190(void* pArg1);   // 0x000000014090C190
-void sub_000000014090C1E0(Object_14090C1E0_2* pArg1, Object_14090C1E0* pArg2, Object_14090C1E0_1* pArg3);   // 0x000000014090C1E0
+void sub_000000014090C1E0(Object_14090C1E0_2* pArg1, ROOM* pArg2, Object_14090C1E0_1* pArg3);   // 0x000000014090C1E0
 void sub_000000014090C2A0(Object_14090C2A0* pArg1, ROOM* pArg2);   // 0x000000014090C2A0
-void sub_000000014090C490(unsigned char nArg1, Object_14090C490* pArg2, Object_14090C490_1* pArg3);   // 0x000000014090C490
+void sub_000000014090C490(unsigned char nArg1, ROOM* pArg2, Object_14090C490_1* pArg3);   // 0x000000014090C490
 void DungeonRemovePastLevels(unsigned char nArg1, void* pArg2);   // 0x000000014090C530
 int sub_000000014090C590(void* pArg1);   // 0x000000014090C590
 void* DUNGEON_GetRoomFromAct(Object_14090C2A0* pArg1);   // 0x000000014090C5E0
 int RoomGetLevelID(ROOM* pArg1);   // 0x000000014090C630
 int sub_000000014090C690(ROOM* pArg1);   // 0x000000014090C690
-int sub_000000014090C6D0(unsigned char nArg1, Object_14090C6D0* pArg2, int nArg3);   // 0x000000014090C6D0
+int sub_000000014090C6D0(unsigned char nArg1, ROOM* pArg2, int nArg3);   // 0x000000014090C6D0
 int sub_000000014090C740(void* pArg1);   // 0x000000014090C740
 int sub_000000014090C7A0(void* pArg1);   // 0x000000014090C7A0
 int sub_000000014090C7F0(void* pArg1);   // 0x000000014090C7F0
-void sub_000000014090C850(unsigned char nArg1, Object_14090C850* pArg2, Object_14090C490_1* pArg3);   // 0x000000014090C850
+void sub_000000014090C850(unsigned char nArg1, ROOM* pArg2, Object_14090C490_1* pArg3);   // 0x000000014090C850
 void sub_000000014090C8E0(unsigned char nArg1, Object_14090C8E0* pArg2, int nArg3, int nArg4, int nArg5, ROOM* pArg6);   // 0x000000014090C8E0
 void sub_000000014090C990(unsigned char nArg1, Object_14090C990* pArg2, int nArg3, int nArg4, int nArg5, ROOM* pArg6);   // 0x000000014090C990
 int sub_000000014090CA40(Object_14090C2A0* pArg1, ROOM* pArg2);   // 0x000000014090CA40
@@ -136,7 +123,7 @@ void sub_000000014090D630(void* pArg1, int nArg2, int nArg3, int nArg4);   // 0x
 void sub_000000014090D6A0(void* pArg1, void* pArg2, void* pArg3);   // 0x000000014090D6A0
 int sub_000000014090D6E0(ROOM* pArg1, int nArg2, int nArg3);   // 0x000000014090D6E0
 void* DUNGEON_GetRoomCoordListAtSubtile(ROOM* pArg1, int nArg2, int nArg3);   // 0x000000014090D750
-void* sub_000000014090D790(Object_14090D790* pArg1);   // 0x000000014090D790
+void* sub_000000014090D790(ROOM* pArg1);   // 0x000000014090D790
 int sub_000000014090D7C0(Object_14090D7C0* pArg1);   // 0x000000014090D7C0
 void* sub_000000014090D7F0(ROOM* pArg1);   // 0x000000014090D7F0
 void sub_000000014090D850(ROOM* pArg1, int nArg2);   // 0x000000014090D850
@@ -181,8 +168,8 @@ void sub_000000014090FA10(void* pArg1, void* pArg2);   // 0x000000014090FA10
 void** sub_000000014090FA60(const char* szName, unsigned long long nCount);   // 0x000000014090FA60
 void* sub_000000014090FD70(Object_14090FD70* pArg1, Object_14090FD70* pArg2, void* pArg3, unsigned char nArg4);   // 0x000000014090FD70
 void* sub_000000014090FEC0(Object_14090FEC0* pArg1, Object_14090FEC0* pArg2, void** pArg3);   // 0x000000014090FEC0
-void* sub_000000014090FFC0(Object_14090FFC0* pArg1);   // 0x000000014090FFC0
-void sub_0000000140910010(Object_140910010* pArg1);   // 0x0000000140910010
+void* sub_000000014090FFC0(ROOM* pArg1);   // 0x000000014090FFC0
+void sub_0000000140910010(ROOM* pArg1);   // 0x0000000140910010
 void* sub_0000000140910760(void*** pArg1, void** pArg2, void** pArg3);   // 0x0000000140910760
 
 // outside the folder
@@ -260,7 +247,7 @@ void* sub_0000000140B395C0(unsigned char, void*, int, void*, void*);   // 0x0000
 void* sub_0000000140B39770(void*, void*);   // 0x0000000140B39770
 void* sub_0000000140B398B0(unsigned char, void*, int, int, int*, int*);   // 0x0000000140B398B0
 void DRLGWARP_UpdateWarpRoomSelect(Object_140B39C60*, int);   // 0x0000000140B39C60
-void DRLGWARP_UpdateWarpRoomDeselect(Object_140B39D90*, int);   // 0x0000000140B39D90
+void DRLGWARP_UpdateWarpRoomDeselect(DRLG_ROOM*, int);   // 0x0000000140B39D90
 void sub_0000000140B3C0C0(void*, int, int, int);   // 0x0000000140B3C0C0
 void sub_0000000140B3C760(DRLG_ROOM*, void**, int*);   // 0x0000000140B3C760
 int sub_0000000140B4DBD0(void*, int, int);   // 0x0000000140B4DBD0

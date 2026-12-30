@@ -1,4 +1,4 @@
-// Source/D2Client/Game/TargetingController.cpp
+// Source/D2Client/D2GameStrc/TargetingController.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 60 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -95,7 +95,7 @@ struct Object_1405EF210;
 struct Object_1405EF250;
 struct Object_1409FC010_1;
 struct Rect_1405E81A0;
-struct Room;
+struct ROOM;
 struct TargetingBest;
 struct TargetingBestArray;
 struct TargetingController;
@@ -756,7 +756,7 @@ void* GetSelectedTargetForSkill(TargetingController* pArg1, int nArg2)
     float fLocal9 = -1.0f;
     Object_1405EDEB0 tLocal10;
     sub_00000001405EDEB0((Object_1405EDEB0*)(&tLocal10), &fLocal9, &nArg2, &playerUnit, &pLocal8, pArg1, &pLocal6);
-    unsigned char nLocal11 = DungeonTestRoomTown((Room*)UnitGetRoom(UnitGetControl(UnitGetControlIndex()))) ? true : false;
+    unsigned char nLocal11 = DungeonTestRoomTown((ROOM*)UnitGetRoom(UnitGetControl(UnitGetControlIndex()))) ? true : false;
     if (pLocal6->n04 != -1)
     {
         void* pLocal12;
@@ -769,7 +769,7 @@ void* GetSelectedTargetForSkill(TargetingController* pArg1, int nArg2)
                 Object_1405EE2F0* pLocal16 = (Object_1405EE2F0*)(&pArg1->nC20);
                 int nLocal17 = *(int*)pLocal16->operator[]((void*)(long long)nLocal13);
                 UNIT* pLocal18 = (UNIT*)UnitGetFromId(nLocal17, nLocal15);
-                if (nArg2 != 357 && nLocal13 == 10 && nLocal11 && pLocal18 && DungeonTestRoomTown((Room*)UnitGetRoom(pLocal18)))
+                if (nArg2 != 357 && nLocal13 == 10 && nLocal11 && pLocal18 && DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal18)))
                     pLocal18 = nullptr;
                 void* pLocal19;
                 if (pLocal18 && ((Object_1405E5080_3*)(pLocal19 = &pArg1->n1798, sub_00000001405EE350(pLocal19, (void*)(long long)pLocal6->n04)))->n04 & 1 << nLocal13)
@@ -789,7 +789,7 @@ void* GetSelectedTargetForSkill(TargetingController* pArg1, int nArg2)
                 Object_1405EE2F0* pLocal25 = (Object_1405EE2F0*)(&pArg1->nCB0);
                 int nLocal26 = *(int*)pLocal25->operator[]((void*)(long long)nLocal22);
                 UNIT* pLocal27 = (UNIT*)UnitGetFromId(nLocal26, nLocal24);
-                if (nArg2 != 357 && nLocal22 == 10 && nLocal11 && pLocal27 && DungeonTestRoomTown((Room*)UnitGetRoom(pLocal27)))
+                if (nArg2 != 357 && nLocal22 == 10 && nLocal11 && pLocal27 && DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal27)))
                     pLocal27 = nullptr;
                 void* pLocal28 = &pArg1->n1798;
                 if (((Object_1405E5080_3*)sub_00000001405EE350(pLocal28, (void*)(long long)pLocal6->n04))->n06 & 1 << nLocal22 && pLocal27 && sub_00000001405E6C70(pArg1, pLocal27, nArg2))
@@ -2051,7 +2051,7 @@ unsigned char sub_00000001405EA6A0(void* pArg1, UNIT* pArg2, int nArg3, int nArg
     pLocal6 = COLLISION_GetRoomBySubTileCoordinates(pLocal6, nArg3, nArg4);
     if (!pLocal6)
         return 0;
-    if (!(((unsigned char*)&pLocal5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal6))
+    if (!(((unsigned char*)&pLocal5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((ROOM*)pLocal6))
         return 0;
     return 1;
 }

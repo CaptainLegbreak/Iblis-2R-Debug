@@ -29,27 +29,19 @@ struct Object_140384120;
 struct Object_140384120_1;
 struct Object_14090E210;
 struct Object_14095E090_1;
-struct Object_1409A6030;
-struct Object_1409A6150;
-struct Object_1409A6150_1;
-struct Object_1409A6230;
 struct DRLG;
-struct Object_1409A6BA0_6;
+struct Object_1409A6150;
+struct DRLG_ROOM;
+struct Object_1409A6230;
 struct DrlgCoords;
-struct Object_1409A70A0;
 struct Object_1409A75F0;
 struct Object_1409A8770;
 struct Object_1409A9540_2;
 struct Object_14091DE30;
 struct Object_1409AA710;
-struct Object_1409AA950;
-struct Object_1409AAA20;
 struct Object_1409AAD00;
 struct Object_1409AAD00_1;
-struct Object_1409ACD20;
-struct Object_1409ACE90;
 struct Object_1409AD030;
-struct Object_140A2A1D0;
 struct Object_140A2A260;
 struct Object_140A2A780;
 struct Object_140A2B3D0;
@@ -64,7 +56,6 @@ struct Object_140A2C880;
 struct Object_140A8D6D0_1;
 struct Object_140B395C0_1;
 struct Object_140B39C60;
-struct Object_140B39D90;
 struct Object_140B39F70;
 struct Object_140B3B9F0;
 struct Object_140B3BC30;
@@ -149,8 +140,8 @@ struct sub_0000000143EAE510_Object;
 void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2);   // 0x00000001409AC930
 void sub_00000001409ACBE0(unsigned char nArg1, void* pArg2, void* pArg3);   // 0x00000001409ACBE0
 int sub_00000001409ACC60(unsigned char nArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409ACC60
-void sub_00000001409ACD20(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, Object_1409ACD20* pArg6);   // 0x00000001409ACD20
-void sub_00000001409ACE90(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, Object_1409ACE90* pArg6);   // 0x00000001409ACE90
+void sub_00000001409ACD20(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, DRLG_ROOM* pArg6);   // 0x00000001409ACD20
+void sub_00000001409ACE90(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, DRLG_ROOM* pArg6);   // 0x00000001409ACE90
 void sub_00000001409AD030(Object_1409AD030* pArg1, int nArg2);   // 0x00000001409AD030
 int sub_00000001409AD080(DRLG_ROOM* pArg1);   // 0x00000001409AD080
 int sub_00000001409AD160(D2Record14143B310Strc* pRecord);   // 0x00000001409AD160
@@ -167,8 +158,8 @@ int DRLG_GetSaveMonstersFromLevelId(unsigned char nArg1, int nArg2);   // 0x0000
 bool sub_00000001409A5CF0(unsigned char nArg1, int nArg2);   // 0x00000001409A5CF0
 int DRLG_GetLOSDrawFromLevelId(unsigned char nArg1, int nArg2);   // 0x00000001409A5D30
 void* sub_00000001409A5D70(unsigned char nArg1, void* pArg2, unsigned char nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, unsigned char nArg8, void* pArg9, void* pArg10);   // 0x00000001409A5D70
-void sub_00000001409A6030(unsigned char nArg1, Object_1409A6030* pArg2);   // 0x00000001409A6030
-void sub_00000001409A6150(unsigned char nArg1, Object_1409A6150* pArg2, Object_1409A6150_1* pArg3);   // 0x00000001409A6150
+void sub_00000001409A6030(unsigned char nArg1, DRLG* pArg2);   // 0x00000001409A6030
+void sub_00000001409A6150(unsigned char nArg1, Object_1409A6150* pArg2, DRLG_ROOM* pArg3);   // 0x00000001409A6150
 void sub_00000001409A6230(unsigned char nArg1, Object_1409A6230* pArg2);   // 0x00000001409A6230
 int sub_00000001409A6310(void* pArg1);   // 0x00000001409A6310
 int LevelIsTown(int nArg1);   // 0x00000001409A6350
@@ -180,11 +171,11 @@ void* DRLG_AllocLevel(unsigned char nArg1, DRLG* ptDrlg, int nArg3);   // 0x0000
 DRLG_LEVEL* DRLG_GetLevel(unsigned char nArg1, DRLG* ptDrlg, int nArg3);   // 0x00000001409A68D0
 void* sub_00000001409A69F0(unsigned char nArg1, void* ptAct, int nArg3);   // 0x00000001409A69F0
 int sub_00000001409A6B20(DRLG* pArg1, int nArg2, int nArg3);   // 0x00000001409A6B20
-void sub_00000001409A6BA0(Object_1409A6BA0_6* pArg1, DRLG_ROOM* ptRoom);   // 0x00000001409A6BA0
+void sub_00000001409A6BA0(DRLG* pArg1, DRLG_ROOM* ptRoom);   // 0x00000001409A6BA0
 void sub_00000001409A6E50(unsigned char nArg1, DRLG_LEVEL* pArg2);   // 0x00000001409A6E50
 int DRLG_GetDirectionFromCoordinates(DrlgCoords* pArg1, DrlgCoords* pArg2);   // 0x00000001409A6F10
 void* sub_00000001409A6FD0(DRLG_LEVEL* ptDrlgLevel, int nArg2, int nArg3);   // 0x00000001409A6FD0
-void* sub_00000001409A70A0(unsigned char nArg1, int nArg2, int nArg3, void* ptDrlg, Object_1409A70A0* pArg5, DRLG_LEVEL* pArg6);   // 0x00000001409A70A0
+void* sub_00000001409A70A0(unsigned char nArg1, int nArg2, int nArg3, void* ptDrlg, DRLG_ROOM* pArg5, DRLG_LEVEL* pArg6);   // 0x00000001409A70A0
 void DRLG_SetLevelPositionAndSize(unsigned char nArg1, DRLG* ptDrlg, Object_1409A8770* pArg3);   // 0x00000001409A7220
 int sub_00000001409A7380(unsigned char nArg1, int nArg2);   // 0x00000001409A7380
 void sub_00000001409A7420(DRLG_LEVEL* ptDrlgLevel);   // 0x00000001409A7420
@@ -202,8 +193,8 @@ void* sub_00000001409AA460(Object_14091DE30* pArg1, void* pArg2, int nArg3, int 
 void* sub_00000001409AA4F0(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409AA4F0
 void* sub_00000001409AA580(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409AA580
 void* sub_00000001409AA710(Object_1409AA710* pArg1);   // 0x00000001409AA710
-void sub_00000001409AA950(Object_1409AA950* pArg1);   // 0x00000001409AA950
-void* sub_00000001409AAA20(Object_1409AAA20* pArg1, Object_1409AA950* pArg2);   // 0x00000001409AAA20
+void sub_00000001409AA950(DRLG* pArg1);   // 0x00000001409AA950
+void* sub_00000001409AAA20(DRLG* pArg1, DRLG* pArg2);   // 0x00000001409AAA20
 void* sub_00000001409AAD00(Object_1409AAD00* pArg1, Object_1409AAD00_1* pArg2);   // 0x00000001409AAD00
 void* DataTablesGetNumActs(unsigned char nArg1);   // 0x00000001409ABEB0
 
@@ -250,7 +241,7 @@ int sub_0000000140A29DF0(DRLG_ROOM* pArg1);   // 0x0000000140A29DF0
 int sub_0000000140A29E70(DRLG_ROOM* pArg1, void** phVisibleRooms);   // 0x0000000140A29E70
 int sub_0000000140A2A010(void* pArg1);   // 0x0000000140A2A010
 int sub_0000000140A2A090(unsigned char nArg1, void* hRoom, int nArg3);   // 0x0000000140A2A090
-int sub_0000000140A2A1D0(Object_140A2A1D0* pArg1);   // 0x0000000140A2A1D0
+int sub_0000000140A2A1D0(DRLG_ROOM* pArg1);   // 0x0000000140A2A1D0
 int sub_0000000140A2A260(Object_140A2A260* pArg1);   // 0x0000000140A2A260
 void* sub_0000000140A2A2E0(DRLG_ROOM* pArg1);   // 0x0000000140A2A2E0
 void sub_0000000140A2A370(DRLG_ROOM* pArg1, int* pArg2, int* pArg3);   // 0x0000000140A2A370
@@ -299,7 +290,7 @@ void sub_0000000140B39850(void* pArg1, int nArg2);   // 0x0000000140B39850
 void* sub_0000000140B398B0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int* pArg5, int* pArg6);   // 0x0000000140B398B0
 int sub_0000000140B39B50(DRLG_ROOM* pArg1, void* pArg2, int* pArg3);   // 0x0000000140B39B50
 void DRLGWARP_UpdateWarpRoomSelect(Object_140B39C60* pArg1, int nArg2);   // 0x0000000140B39C60
-void DRLGWARP_UpdateWarpRoomDeselect(Object_140B39D90* pArg1, int nArg2);   // 0x0000000140B39D90
+void DRLGWARP_UpdateWarpRoomDeselect(DRLG_ROOM* pArg1, int nArg2);   // 0x0000000140B39D90
 void* sub_0000000140B39EC0(unsigned char nArg1, void* pArg2, int nArg3);   // 0x0000000140B39EC0
 void* sub_0000000140B39F70(unsigned char nArg1, Object_140B39F70* pArg2);   // 0x0000000140B39F70
 int sub_0000000140B39FB0(unsigned char nArg1, void* ptDrlgLevel, unsigned char nArg3);   // 0x0000000140B39FB0

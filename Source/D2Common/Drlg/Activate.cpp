@@ -11,17 +11,13 @@
 
 struct D2Record14143B310Strc;
 struct Object_1409AC930;
-struct Object_1409ACD20;
+struct DRLG_ROOM;
 struct Object_1409ACD20_1;
-struct Object_1409ACE90;
 struct Object_1409ACE90_1;
 struct Object_1409AD030;
-struct Object_1409AD080_2;
 struct DRLG;
 struct Object_1409AD350_1;
 struct Object_1409AD9E0_3;
-struct Object_1409AD9E0_4;
-struct DRLG_ROOM;
 
 
 typedef void (*Fn_1409ADBD0)(bool, void*);
@@ -31,20 +27,10 @@ struct D2Record14143B310Strc
     unsigned char pad0x00[0x78];        // 0x00
     unsigned char nField;               // 0x78
 };
-struct Object_1409ACD20
-{
-    char _unk0x00[0x98];
-    Object_1409ACD20_1* p98;                // 0x98
-};
 struct Object_1409ACD20_1
 {
     char _unk0x00[0x1F8];
     int n1F8;                               // 0x1F8
-};
-struct Object_1409ACE90
-{
-    char _unk0x00[0x98];
-    Object_1409ACE90_1* p98;                // 0x98
 };
 struct Object_1409ACE90_1
 {
@@ -69,11 +55,6 @@ struct Object_1409AD350_1
 struct Object_1409AD9E0_3
 {
     void* _unk0x00[57];
-};
-struct Object_1409AD9E0_4
-{
-    char _unk0x00[0x1B8];
-    DRLG_ROOM* p1B8;           // 0x1B8
 };
 
 extern char g_0000000145CCB570[];   // 0x0000000145CCB570
@@ -185,16 +166,16 @@ int sub_00000001409ACC60(unsigned char nArg1, void* pArg2, int nArg3, int nArg4)
 }
 
 // 0x00000001409ACD20
-void sub_00000001409ACD20(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, Object_1409ACD20* pArg6)
+void sub_00000001409ACD20(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, DRLG_ROOM* pArg6)
 {
     void* ptDrlg = pArg2;
 #line 481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT(ptDrlg);
     void* pLocal2 = DRLG_GetLevel(nArg1, (DRLG*)ptDrlg, nArg3);
-    Object_1409ACD20* pLocal3 = pArg6;
-    if (pLocal3 && pLocal3->p98->n1F8 != nArg3)
+    DRLG_ROOM* pLocal3 = pArg6;
+    if (pLocal3 && ((Object_1409ACD20_1 *)pLocal3->ptDrlgLevel)->n1F8 != nArg3)
         pLocal3 = nullptr;
-    DRLG_ROOM* ptRoom = (DRLG_ROOM*)sub_00000001409A70A0(nArg1, nArg4, nArg5, ptDrlg, (Object_1409A70A0*)pLocal3, (DRLG_LEVEL*)pLocal2);
+    DRLG_ROOM* ptRoom = (DRLG_ROOM*)sub_00000001409A70A0(nArg1, nArg4, nArg5, ptDrlg, pLocal3, (DRLG_LEVEL*)pLocal2);
 #line 494 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT(ptRoom);
     if (ptRoom->an28[1])
@@ -203,7 +184,7 @@ void sub_00000001409ACD20(unsigned char nArg1, void* pArg2, int nArg3, int nArg4
 }
 
 // 0x00000001409ACE90
-void sub_00000001409ACE90(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, Object_1409ACE90* pArg6)
+void sub_00000001409ACE90(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, DRLG_ROOM* pArg6)
 {
     void* ptDrlg = pArg2;
 #line 513 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
@@ -211,10 +192,10 @@ void sub_00000001409ACE90(unsigned char nArg1, void* pArg2, int nArg3, int nArg4
     void* ptDrlgLevel = DRLG_GetLevel(nArg1, (DRLG*)ptDrlg, nArg3);
 #line 517 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT(ptDrlgLevel);
-    Object_1409ACE90* pLocal3 = pArg6;
-    if (pLocal3 && pLocal3->p98->n1F8 != nArg3)
+    DRLG_ROOM* pLocal3 = pArg6;
+    if (pLocal3 && ((Object_1409ACE90_1 *)pLocal3->ptDrlgLevel)->n1F8 != nArg3)
         pLocal3 = nullptr;
-    DRLG_ROOM* ptRoom = (DRLG_ROOM*)sub_00000001409A70A0(nArg1, nArg4, nArg5, ptDrlg, (Object_1409A70A0*)pLocal3, (DRLG_LEVEL*)ptDrlgLevel);
+    DRLG_ROOM* ptRoom = (DRLG_ROOM*)sub_00000001409A70A0(nArg1, nArg4, nArg5, ptDrlg, pLocal3, (DRLG_LEVEL*)ptDrlgLevel);
 #line 529 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT(ptRoom);
     if (!ptRoom)
@@ -245,12 +226,12 @@ int sub_00000001409AD080(DRLG_ROOM* pArg1)
         return 0;
     if (!sub_00000001409AE380(pLocal1->ptDrlgLevel->eLevelId))
     {
-        Object_1409AD080_2* pLocal2 = (*(Object_1409AD080_2 **)&pLocal1->ptDrlgLevel->ptRoomFirst);
+        DRLG_ROOM* pLocal2 = (*(DRLG_ROOM **)&pLocal1->ptDrlgLevel->ptRoomFirst);
         while (pLocal2)
         {
-            if (pLocal2->n78 <= 1)
+            if (pLocal2->bZoneCurr <= 1)
                 return 0;
-            pLocal2 = pLocal2->p50;
+            pLocal2 = pLocal2->ptNext;
         }
     }
     return 1;
@@ -388,7 +369,7 @@ static void sub_00000001409AD7F0(unsigned char nArg1, DRLG_ROOM* pArg2)
         sub_0000000140A2BA70(nArg1, pArg2);
     sub_0000000140B6ED10(nArg1, pArg2);
     sub_0000000140B6EC60(nArg1, pArg2);
-    sub_00000001409A6BA0((Object_1409A6BA0_6*)pLocal1, pArg2);
+    sub_00000001409A6BA0(pLocal1, pArg2);
     ++pLocal1->n124;
     ++pLocal1->n0C;
 }
@@ -419,7 +400,7 @@ static void sub_00000001409AD9E0(DRLG_ROOM* ptRoom, unsigned char nArg2)
     sub_00000001409AD910(ptRoom);
     if (nArg2 < 4)
     {
-        Object_1409AD9E0_4* pLocal1 = (Object_1409AD9E0_4*)(&((Object_1409AD9E0_3*)((DRLG*)ptRoom->ptDrlgLevel->ptDrlg)->at130)[nArg2]);
+        DRLG_ROOM* pLocal1 = (DRLG_ROOM*)(&((Object_1409AD9E0_3*)((DRLG*)ptRoom->ptDrlgLevel->ptDrlg)->at130)[nArg2]);
         (*(void **)&ptRoom->p40) = pLocal1;
         (*(void **)&ptRoom->p1B8) = pLocal1->p1B8;
         (*(void **)&pLocal1->p1B8->p40) = ptRoom;

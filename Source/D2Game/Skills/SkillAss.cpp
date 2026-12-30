@@ -37,14 +37,12 @@ struct UNIT;
 struct DamagePair;
 struct D2GameStrc;
 struct DynamicPath;
-struct Game;
 struct MissileData;
 struct MissileParams;
 struct NullOptStrc;
 struct TStats;
 struct Object_140914E60;
 struct Object_1409D5AE0;
-struct Object_140A6CA10;
 struct Object_140ADBD30;
 struct Object_140BC19B0;
 struct Object_140BF7980;
@@ -57,8 +55,7 @@ struct Object_140E51B70;
 struct Object_140E51B70_1;
 struct Object_140E54750;
 struct Object_140E54880;
-struct Object_140E7F4E0;
-struct Room;
+struct ROOM;
 struct StatList;
 struct StaticPath;
 struct Unit;
@@ -170,13 +167,6 @@ struct DamagePair
     int n04;                                // 0x04
 };
 struct DynamicPath{unsigned short unused,x,unused4,y;char gap08[8];unsigned short targetX,targetY;char gap14[0x5c];void* targetUnit;};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-};
 struct MissileData{char gap[0xc];short skill,level,totalFrames;char gap12[2];float currentFrame;};
 struct MissileParams
 {
@@ -277,7 +267,7 @@ extern SkillFunction g_00000001499C46A0[];   // 0x00000001499C46A0
 extern const int g_0000000145D1694C;   // 0x0000000145D1694C
 
 
-static int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);
+static int sub_0000000140E4DA40(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);
 static void SKILLS_ApplyProgressiveDamageBonus(D2GameStrc* pArg1, UNIT* pArg2, TStats* pArg3, Object_140BC19B0* pArg4);
 static void SKILLS_ApplyProgressiveLeech(D2GameStrc* pArg1, UNIT* pArg2, TStats* pArg3, D2DamageStrc* pArg4);
 static void SKILLS_ApplyProgressiveElementalDamage(UNIT* pArg1, TStats* pArg2, Object_140BC19B0* pArg3);
@@ -494,7 +484,7 @@ int SKILLS_SrvSt22_PsychicHammer(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, 
     UNIT* hTarget = SUNIT_GetTargetUnit(ptGame, hUnit);
     if (!hTarget)
         return 0;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(hUnit)) || DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hUnit)) || DungeonTestRoomTown((ROOM*)UnitGetRoom(hTarget)))
         return 0;
     switch (UnitGetType(hTarget))
     {
@@ -583,7 +573,7 @@ int SKILLS_SrvDo034_TigerStrike_CobraStrike_RoyalStrike(D2GameStrc* ptGame, UNIT
     SUNITDMG_AllocCombat(ptGame, hUnit, hTarget, (D2DamageStrc*)&tDamage, nSrcDamage);
     D2DamageStrc* ptResult = SUNITDMG_GetDamageFromUnits(hUnit, hTarget);
     if (ptResult && (ptResult->wResultFlags & 1))
-        sub_0000000140E4DA40((Game*)ptGame, hUnit, nSkillId, nSkillLevel, ptSkill->wAuraState, ptSkill->wAuraStat[0]);
+        sub_0000000140E4DA40(ptGame, hUnit, nSkillId, nSkillLevel, ptSkill->wAuraState, ptSkill->wAuraStat[0]);
     Drain(ptGame, hUnit, hTarget, 0, true);
     return 1;
 }
@@ -914,7 +904,7 @@ int sub_0000000140E49E90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tCommand.nTargetY = nY;
     sub_0000000140CC5110(ptGame, hPet, &tCommand);
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 1, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hPet, 2, ptGame->nFrame + 1, 0, 0, 0);
     sub_00000001409F47E0(hPet, 0);
     return 1;
 }
@@ -1075,7 +1065,7 @@ int sub_0000000140E4AB00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         hStatList = sub_0000000140914660(2, nExpireFrame, UnitGetType(hUnit), UnitGetIdEx(hUnit, __FILE__, __LINE__));
         if (!hStatList)
             return 0;
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
+        EVENT_SetEvent(ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
         sub_0000000140911120(hUnit, (D2StatListExStrc*)hStatList, 1);
         ((int(*)(GameVersion, StatList*, int, int, unsigned short))StatListSetStat)((GameVersion)ptGame->gameVersion, (StatList*)hStatList, 350, nSkillId, 0);
         sub_0000000140915950((TStats*)hStatList, (void*)&sub_0000000140E50DE0);
@@ -1087,7 +1077,7 @@ int sub_0000000140E4AB00(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         int nExpireFrame = ptGame->nFrame + 7;
         sub_00000001409164B0(hStatList, nExpireFrame);
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
+        EVENT_SetEvent(ptGame, (Unit*)hUnit, 12, nExpireFrame, 0, 0, 0);
         D2GAME_SKILLS_RewindSkillEx(ptGame, hUnit, ptSkillsTxt->seqinput - 1);
     }
     return 1;
@@ -1179,14 +1169,14 @@ int sub_0000000140E4B040(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     nItemLevel = D2_MIN(D2_MAX(nItemLevel, 1), DATATBLS_GetMaxLevel(ptGame->gameVersion, 0));
     SKILLS_EquipMonsterFromTable(ptGame, hUnit, hPet, nSkillId, nSkillLevel, nItemLevel, 0);
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
     if (ptSkill->wAuraState > 0 && ptSkill->wAuraState < DataTablesGetNumStates(ptGame->gameVersion))
         SKILLS_GetPassiveState(hPet, ptSkill->wAuraState, 1);
     UNITS_StoreOwner(hPet, hUnit);
     int nLength = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->auralencalc), nSkillId, nSkillLevel);
     if (nLength > 0)
     {
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 7, ptGame->nFrame + nLength, 21, 0, 0);
+        EVENT_SetEvent(ptGame, (Unit*)hPet, 7, ptGame->nFrame + nLength, 21, 0, 0);
         D2GAME_BOSSES_AssignUMod(ptGame, hPet, 21, 0);
     }
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
@@ -1439,7 +1429,7 @@ int sub_0000000140E4CC20(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4)
     void* pLocal1 = SKILLS_GetHighestLevelSkillFromUnitAndId(pArg2, nArg3, 0);
     if (!pLocal1)
         return 0;
-    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
         sub_0000000140E4C960(ptGame, pArg2, nArg3, nArg4);
     return 1;
 }
@@ -1594,14 +1584,14 @@ void SKILLS_ReleaseProgressiveCharges(D2GameStrc* ptGame, UNIT* hUnit, int nUsed
 }
 
 // 0x0000000140E4DA40
-static int sub_0000000140E4DA40(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
+static int sub_0000000140E4DA40(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6)
 {
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
         return 0;
     int nLocal2 = 3;
     int nLocal3 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(pLocal1->auralencalc), nArg3, nArg4);
-    int nLocal4 = pArg1->n170 + nLocal3;
+    int nLocal4 = pArg1->nFrame + nLocal3;
     TStats* pLocal5 = STATLIST_GetStatListFromUnitAndState(pArg2, nArg5);
     if (!pLocal5)
     {
@@ -1939,7 +1929,7 @@ static void SKILLS_FillKickDamage(D2GameStrc* ptGame, D2DamageStrc* ptDamage, UN
     D2InventoryStrc* hInventory = (D2InventoryStrc*)UNITS_GetInventory(hUnit, __FILE__, __LINE__);
     if (!hInventory)
         return;
-    UNIT* hWeapon = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)hInventory);
+    UNIT* hWeapon = (UNIT*)INVENTORY_GetLeftHandWeapon(hInventory);
     UNIT* hOtherWeapon = nullptr;
     if (hWeapon)
     {
@@ -2025,7 +2015,7 @@ static void* SKILLS_SummonSkillMonster(D2GameStrc* pArg1, UNIT* hUnit, int nArg3
     ROOM* pLocal8 = COLLISION_GetRoomBySubTileCoordinates(pLocal7, nLocal6, nLocal5);
     if (!pLocal8)
         return nullptr;
-    if (!(((unsigned char*)&pArg5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal8))
+    if (!(((unsigned char*)&pArg5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown(pLocal8))
         return nullptr;
     D2SummonStrc tLocal9;
     memset(&tLocal9, 0, 48);
@@ -2234,10 +2224,10 @@ static int sub_0000000140E51530(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
         SKILLS_GetPassiveState(hTarget, 53, 1);
     }
     sub_00000001409164B0(hStatList, nExpire);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hTarget, 12, nExpire, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hTarget, 12, nExpire, 0, 0, 0);
     SKILLS_ClearMonsterMinionOwnership(hTarget);
     SUNIT_SetAlignment(hTarget, 2, 1);
-    sub_0000000140E7F4E0((D2GameStrc*)((Object_140E7F4E0*)ptGame), hTarget, 0, UnitGetTargetListNo(hUnit));
+    sub_0000000140E7F4E0((D2GameStrc*)(ptGame), hTarget, 0, UnitGetTargetListNo(hUnit));
     void* hOldList = sub_0000000140912C50(hTarget, 8);
     while (hOldList)
     {
@@ -2356,7 +2346,7 @@ static void sub_0000000140E54C80(D2ChargeClosureStrc* ptThis)
         int nLength = sub_0000000140AE7590((*ptThis->pptGame)->gameVersion, (UNIT*)*ptThis->phUnit, (unsigned int)((*ptThis->pptSkillsTxt)->auralencalc), *ptThis->pnSkill, *ptThis->pnSkillLevel);
         int nExpire = (*ptThis->pptGame)->nFrame + nLength;
         sub_00000001409164B0(*ptThis->phStatList, nExpire);
-        EVENT_SetEvent((Game*)*ptThis->pptGame, (Unit*)*ptThis->phUnit, 12, nExpire, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)*ptThis->pptGame, (Unit*)*ptThis->phUnit, 12, nExpire, 0, 0, 0);
     }
 }
 

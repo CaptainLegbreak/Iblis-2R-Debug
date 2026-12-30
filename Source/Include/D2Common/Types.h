@@ -24,7 +24,7 @@ struct Object_140903C20;
 struct Object_140903D10;
 struct Object_140906EB0;
 struct Object_140909580;
-struct Object_14090B330;
+struct ROOM;
 struct Object_14090C150;
 struct Object_14090C2A0;
 struct Object_14090C490_1;
@@ -81,9 +81,7 @@ struct Object_1409A75F0;
 struct Object_1409A9540;
 struct Object_1409A9540_1;
 struct Object_1409A9540_2;
-struct Object_1409AA950;
 struct Object_1409AC930;
-struct Object_1409AD080_2;
 struct Object_1409AF590;
 struct Object_1409B58F0;
 struct Object_1409BA470;
@@ -174,9 +172,8 @@ struct Object_140A55350;
 struct Object_140A651C0_2;
 struct Object_140A66210_4;
 struct Object_140A684E0_1;
-struct Object_140A6A5A0;
-struct Object_140A6A660;
-struct Object_140A6A9A0;
+struct D2InventoryStrc;
+struct D2InventoryStashStrc;
 struct Object_140A6EA40_2;
 struct Object_140A70CA0_1;
 struct Object_140A72870;
@@ -329,8 +326,6 @@ struct Object_140E7B020;
 struct Object_1419D8AB0;
 struct Object_1419DA690;
 struct Object_1419F3BD0;
-struct ROOM;
-struct Room_140263330;
 struct UNIT;
 
 struct Object_140E7B020
@@ -362,16 +357,6 @@ struct Object_140A4CBA0_5
     int n00;                                // 0x00
 };
 
-struct Object_140A6A5A0
-{
-    int dwDebugMagicTag;                    // 0x00
-    UNIT* hUnit;                            // 0x08
-    char _unk0x10[0x28];
-    int n38;                                // 0x38
-    UNIT* p40;                              // 0x40
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-};
 
 struct Object_140A448A0
 {
@@ -651,14 +636,6 @@ struct Object_140AF4BF0_2
     int n00;                                // 0x00
 };
 
-struct Object_140A6A9A0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x5];
-    unsigned char nField09;                 // 0x09
-    unsigned char n0A;                      // 0x0A
-    Object_140A6A9A0* p10;                  // 0x10
-};
 
 struct Object_140A77380
 {
@@ -1359,14 +1336,6 @@ struct Object_140A6EA40_2
     short _unk0x02;
 };
 
-struct Object_140A6A660
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x1C];
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x27];
-    int n48;                                // 0x48
-};
 
 struct Object_140A803A0
 {
@@ -1718,7 +1687,7 @@ struct Object_140AD4E60
 {
     unsigned int n00;                       // 0x00
     int n04;                                // 0x04
-    Room_140263330* p08;                    // 0x08
+    ROOM* p08;                    // 0x08
     char _unk0x10[0xC];
     unsigned char n1C;                      // 0x1C
     int n20;                                // 0x20
@@ -2073,32 +2042,6 @@ struct Object_140B69E40
     int n1C;                                // 0x1C
 };
 
-struct Object_1409AA950
-{
-    unsigned char a00[12];                  // 0x00
-    int n0C;                                // 0x0C
-    unsigned char a10[256];                 // 0x10
-    int n110;                               // 0x110
-    void* p118;                             // 0x118
-    int n120;                               // 0x120
-    unsigned char n124;                     // 0x124
-    void* p128;                             // 0x128
-    unsigned char n130;                     // 0x130
-    char _unk0x131[0x71F];
-    unsigned char n850;                     // 0x850
-    void* p858;                             // 0x858
-    int n860;                               // 0x860
-    unsigned char n864;                     // 0x864
-    void* p868;                             // 0x868
-    int n870;                               // 0x870
-    void* p878;                             // 0x878
-    int n880;                               // 0x880
-    int n884;                               // 0x884
-    void* p888;                             // 0x888
-    unsigned char n890;                     // 0x890
-    int n894;                               // 0x894
-    void* p898;                             // 0x898
-};
 
 struct Object_140B3E390
 {
@@ -2630,13 +2573,6 @@ struct Object_140B64340
     Object_140B64340* p10;                  // 0x10
 };
 
-struct Object_14090B330
-{
-    char _unk0x00[0x80];
-    unsigned char n80;                      // 0x80
-    char _unk0x81[0x37];
-    Object_14090B330* pB8;                  // 0xB8
-};
 
 struct D2RoomTileStrc
 {
@@ -2922,15 +2858,6 @@ struct Object_140A2B160
     Object_140A2B160* p20;                  // 0x20
 };
 
-struct Object_1409AD080_2
-{
-    char _unk0x00[0x50];
-    Object_1409AD080_2* p50;                // 0x50
-    char _unk0x58[0x10];
-    unsigned char n68;                      // 0x68
-    char _unk0x69[0xF];
-    unsigned char n78;                      // 0x78
-};
 
 struct Object_140A811B0
 {

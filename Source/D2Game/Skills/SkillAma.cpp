@@ -18,7 +18,6 @@
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 struct D2GameStrc;
-struct Game;
 struct Group_140E25110_5;
 struct MissileParams;
 struct UNIT;
@@ -772,7 +771,7 @@ int SKILLS_SrvDo015_Dopplezon(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
     D2GAME_SKILLS_SetSummonBaseStats((D2GameStrc*)(ptGame), (UNIT*)((Unit*)hUnit), (UNIT*)((Unit*)hPet), 0, nSkillLevel);
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), 0);
     int nFrames = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 7, ptGame->nFrame + nFrames, 21, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hPet, 7, ptGame->nFrame + nFrames, 21, 0, 0);
     D2GAME_BOSSES_AssignUMod(ptGame, hPet, 21, 0);
     UNITS_SetOverlay(hPet, (int)171, 0);
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));
@@ -814,7 +813,7 @@ int SKILLS_SrvDo016_Valkyrie(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int 
     int nArg7 = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[1]), nSkillId, nSkillLevel);
     D2GAME_SetSummonPassiveStats(ptGame, hUnit, hPet, nSkillId, nSkillLevel, GetUnitCastId(hUnit), nArg7);
     EVENT_DeleteEvent(ptGame, hPet, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hPet, 2, ptGame->nFrame + 20, 0, 0, 0);
     SKILLS_GetPassiveState(hPet, 93, 1);
     UNITS_StoreOwner(hPet, hUnit);
     sub_0000000140E7F4E0(ptGame, hPet, 0, UnitGetTargetListNo(hUnit));

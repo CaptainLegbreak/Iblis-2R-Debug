@@ -1,4 +1,4 @@
-// Source/D2Game/Game/SCmd.cpp
+// Source/D2Game/D2GameStrc/SCmd.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 185 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -199,7 +199,6 @@ struct Object_140C80D30_in7A070;
 struct Object_140C92890;
 struct Object_140C849A0_1;
 struct Object_140C849A0_2;
-struct Object_140C868E0;
 struct D2GameStrc;
 struct Object_1419F3AF0;
 struct Object_1419F3B90;
@@ -2148,7 +2147,7 @@ void sub_0000000140C76550(void* pArg1, int nArg2, short nArg3, short nArg4)
 void sub_0000000140C76590(SCLIENT* pArg1)
 {
     D2GameStrc* pLocal1 = (D2GameStrc*)ClientGetGame(pArg1);
-    void* pLocal2 = &pLocal1->n5830;
+    void* pLocal2 = &pLocal1->desecratedZonesData;
     Object_140C76590_1 tLocal3 = {};
     *(unsigned char*)((char*)&tLocal3 + 0) = 112;
     int nLocal4 = 0;
@@ -3992,16 +3991,16 @@ void sub_0000000140C7C530(void* pArg1, void* pArg2)
 // 0x0000000140C7C650
 void ClientSend_SCMD_ECHOCLOOP(SCLIENT* pArg1)
 {
-    if (ClientGetPrevCLoopValue(pArg1) != ClientGetCLoopValue((Object_140C868E0*)pArg1))
+    if (ClientGetPrevCLoopValue(pArg1) != ClientGetCLoopValue(pArg1))
     {
         unsigned char nLocal1 = (unsigned char)sub_0000000140B99C50((D2GameStrc*)(*(void**)&pArg1->ptGame));
         Object_140C7C650_1 tLocal3;
         unsigned char nLocal2 = (unsigned char)ClientGetQueuedPacketData(pArg1, (Object_140C849A0_1*)(&tLocal3.n10), (Object_140C849A0_2*)(&tLocal3));
         if (nLocal1 || !nLocal2)
         {
-            ClientSetPrevCLoopValue(pArg1, ClientGetCLoopValue((Object_140C868E0*)pArg1));
+            ClientSetPrevCLoopValue(pArg1, ClientGetCLoopValue(pArg1));
             tLocal3.n04 = 45;
-            tLocal3.n05 = ClientGetCLoopValue((Object_140C868E0*)pArg1);
+            tLocal3.n05 = ClientGetCLoopValue(pArg1);
             sub_0000000140C7DA10(pArg1, (long long)(&tLocal3.n04), 5);
         }
     }

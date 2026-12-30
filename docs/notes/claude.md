@@ -442,3 +442,17 @@
   the cel context's `dwUnitToken`, `dwComponentToken`, `dwItemToken`, `dwWClassToken`, `pszFileName`, and so on. In a cel context those five are inside a record `tUnitInfo`; where it begins isn't known.
 - `ROOM` keeps `n44` and `n68` as second names of nPlayerUnits and hClients: five sources in queue/ read them through D2R/Drlg.h.
 - Left as they are: `ClientFn` and `Code` in Objects.txt's and Shrines.txt's rows are the columns' names (the asserts: bClientProcessFunction, bCode).
+
+**2026-12-29: the game, client, room and inventory records, whole** (owner's yes in chat, 14:11 Pacific)
+
+- Sizes, all from what makes the record: `D2GameStrc` 0x1AAF8, `SCLIENT` 0x9E8, `D2InventoryStrc` 0x80, `ROOM` 0xC0, `DRLG_ROOM` 0x1C8, `DRLG` 0x8A0. Each header asserts its own.
+- A game, a client and an inventory are now made with `new (...) T()`, from the shared record. The compiler writes their constructors, seven of them, and the checker compares those with Blizzard's: a wrong first value in the header fails.
+  Six functions written by hand went for it (0x140A7B850, 0x140C8B580, 0x140C8B5F0, 0x140C8B6A0, 0x140BA2BA0, 0x140BA2DD0), so the real files hold 17,397 functions now, not 17,403. Their single sources stay in queue/.
+- `D2R/Game.h` has the containers where the constructors put them, each its own type, since each has its own constructor. What most of them hold isn't known.
+- `desecratedZonesData` begins at 0x5830 and is 0x14DB0 long; `heraldTier` is its member, starting at 1. `colossalData` is 0x1A610 to 0x1A6E8, every member with its first value; `monsterHealedOnEscalationState` is Blizzard's name.
+- Two sizes in Game.cpp were wrong and hidden by calls: `szGameDesc` is 125 characters, not 126, and there are four `platformSessions`, not six (0x140BA0850 and 0x140BA07B0 pass the numbers).
+- Blizzard's names, from asserts: `hsQuestList` (was pQuestControl), `ptSrvNext` (a client's 0x630), `pages` with its `size()`. Community names where the use agrees: `monsterCorpseRing`, `monRegSeed`, `pTargetNodes`, `creationTimestamp`, `joinDisabled`, `uberItemCounter`,
+  `pendingActions`, `debugDataPtr`, `rngSeed`.
+- `D2R/Inventory.h` is new: the inventory, its pages, the corpse list (INVENTORY_CreateCorpseForPlayer) and the shared stash's tabs. Its other names are 1.10's for members used the same way.
+- 160-odd private views joined these records. Left: two of `DRLG_ROOM` that are used by value, and the copies of `DRLG` and `DRLG_ROOM` (0x1409AAA20, 0x1409AAD00), which the compiler wrote for Blizzard and we still write by hand.
+- `ROOM` has its constructor (0x14090FFC0) by hand too: its container `hClients` has to keep the second name `n68` for five sources in queue/, and a member with a constructor can't share its place.

@@ -19,18 +19,15 @@ struct D2CurseAreaStrc;
 struct D2DynamicPathStrc;
 struct UNIT;
 struct Fn_140BF6D90;
-struct Game;
-struct MissileParams;
 struct D2GameStrc;
+struct MissileParams;
 struct Object_140E5BD80;
 struct D2SkillsTxt;
 struct Object_140E5D0C0;
 struct Object_140E5EB10;
-struct Object_140E634A0;
 struct Object_140E63800;
 struct Path;
-struct Room;
-struct Room_140263330;
+struct ROOM;
 struct Unit;
 struct UnitList;
 
@@ -949,7 +946,7 @@ int SKILLS_SrvDo095_MonInferno(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         SKILLS_ScheduleInfernoEndAnim(ptGame, hUnit);
         return 0;
     }
-    SKILLS_UpdateInfernoAnimationParameters((D2GameStrc*)((Object_140E634A0*)ptGame), hUnit, hMissile, nSkillId, nSkillLevel);
+    SKILLS_UpdateInfernoAnimationParameters((D2GameStrc*)(ptGame), hUnit, hMissile, nSkillId, nSkillLevel);
     sub_0000000140E5C1A0((D2SkillsTxt*)((D2SkillsTxt*)ptSkill), hUnit);
     D2SkillStrc* ptSkillData = hSkill;
     int nEndFrame = ptSkillData->nParam1;
@@ -959,7 +956,7 @@ int SKILLS_SrvDo095_MonInferno(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         nFrames = nFrames < 1 ? 1 : nFrames;
         EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
         EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->nFrame + nFrames, 0, 0, 0);
+        EVENT_SetEvent(ptGame, (Unit*)hUnit, 0, ptGame->nFrame + nFrames, 0, 0, 0);
     }
     else
     {
@@ -1004,7 +1001,7 @@ int SKILLS_SrvDo152_DiabLight(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
         SKILLS_ScheduleInfernoEndAnim(ptGame, hUnit);
         return 0;
     }
-    SKILLS_UpdateInfernoAnimationParameters((D2GameStrc*)((Object_140E634A0*)ptGame), hUnit, hMissile, nSkillId, nSkillLevel);
+    SKILLS_UpdateInfernoAnimationParameters((D2GameStrc*)(ptGame), hUnit, hMissile, nSkillId, nSkillLevel);
     sub_0000000140E5C1A0((D2SkillsTxt*)((D2SkillsTxt*)ptSkill), hUnit);
     int nEndFrame = ptSkillData->nParam1;
     if (ptGame->nFrame < nEndFrame && StatsGetState(hUnit, 12))
@@ -1013,7 +1010,7 @@ int SKILLS_SrvDo152_DiabLight(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int
         nFrames = nFrames < 1 ? 1 : nFrames;
         EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
         EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-        EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->nFrame + nFrames, 0, 0, 0);
+        EVENT_SetEvent(ptGame, (Unit*)hUnit, 0, ptGame->nFrame + nFrames, 0, 0, 0);
     }
     else
     {
@@ -1087,7 +1084,7 @@ int SKILLS_SrvDo097_Resurrect(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nAr
     if (!pLocal6)
         return 0;
     int nLocal7 = PATH_GetUnitCollisionPattern(pLocal2);
-    if (sub_0000000140A35850((Room_140263330*)pLocal6, nLocal3, nLocal4, nLocal7, nLocal5))
+    if (sub_0000000140A35850(pLocal6, nLocal3, nLocal4, nLocal7, nLocal5))
         return 0;
     PATH_SetPathTarget(UnitGetPath(pArg2), pLocal2);
     SKILLS_ResurrectUnit(pArg1, pLocal2);
@@ -1399,7 +1396,7 @@ int SKILLS_SrvDo104_DiabPrison(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     if (!hTarget)
         return 0;
     ROOM* hRoom = UnitGetRoom(hTarget);
-    if (!hRoom || DungeonTestRoomTown((Room*)hRoom))
+    if (!hRoom || DungeonTestRoomTown(hRoom))
         return 0;
     sub_0000000140CA4480(ptGame, UnitGetRoom(hTarget), 0, 0, hTarget, (short)nMonster, 0);
     return 1;
@@ -1938,7 +1935,7 @@ static int SKILLS_ScheduleInfernoEndAnim(D2GameStrc* pArg1, UNIT* pArg2)
             nLocal1 = pLocal4->InfernoLen;
     }
     EVENT_DeleteEvent(pArg1, pArg2, 0, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 1, pArg1->nFrame + nLocal1, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pArg2, 1, pArg1->nFrame + nLocal1, 0, 0, 0);
     return 1;
 }
 

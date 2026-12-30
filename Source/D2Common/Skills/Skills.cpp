@@ -143,10 +143,9 @@ struct Object_1409E4840;
 struct Object_1409E4880;
 struct Object_1409E4A70;
 struct Object_1409E4A70_1;
-struct Object_140A6CA10;
 struct Object_14379ECC0;
 struct Record_1400C5F30;
-struct Room;
+struct ROOM;
 struct S;
 struct Temp_1409DCDE0_1;
 struct Temp_1409DCDE0_6;
@@ -2329,7 +2328,7 @@ bool sub_00000001409D8560(void* pArg1, void* hSkill)
     void* pLocal5 = sub_0000000140A6C8B0(pLocal3, 5);
     if (ptData->n00 == 4 || ptData->n00 == 5)
     {
-        void* pLocal6 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal3);
+        void* pLocal6 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal3);
         if (pLocal6 == pLocal4)
         {
             pLocal4 = 0;
@@ -3815,7 +3814,7 @@ void SKILLS_CalculateKickDamage(void* hUnit, Object_1409DC410* pArg2, Object_140
     {
         return;
     }
-    void* pLocal3 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal2);
+    void* pLocal3 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal2);
     void* pLocal4 = 0;
     if (pLocal3)
     {
@@ -4945,7 +4944,7 @@ static int SKILLS_IsPointOutsideTown(void* pArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown((ROOM*)pLocal1))
     {
         return 0;
     }

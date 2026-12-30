@@ -1,6 +1,6 @@
 #pragma once
 #include "D2Client/Types.h"
-// What the files of D2Client/Game share: the functions they call in each other, and those they call outside the folder. One prototype
+// What the files of D2Client/D2GameStrc share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
@@ -101,7 +101,7 @@ struct Object_140387630;
 struct Object_1403876A0;
 struct Object_140387700;
 struct Object_140387770;
-struct Object_140387810;
+struct D2GameStrc;
 struct Object_140387960;
 struct Object_140387960_1;
 struct Object_140387A00;
@@ -359,13 +359,11 @@ struct Object_14073D050;
 struct Object_14073D370;
 struct Object_14073D6A0;
 struct Object_14090AF00;
-struct Object_14090B890;
+struct ROOM;
 struct Object_14090D430;
-struct Object_14090D790;
 struct Object_14090DC40_1;
 struct Object_1409E8980;
 struct Object_140A3EBC0;
-struct Object_140A70680;
 struct Object_140AE6180;
 struct Object_140AE7010;
 struct Object_1419A8F70_1;
@@ -748,7 +746,7 @@ void sub_0000000140493B60(void* pArg1);   // 0x0000000140493B60
 void sub_0000000140494310(Object_1419FBAA0* pArg1, void** pArg2);   // 0x0000000140494310
 int sub_0000000140497D80(void* pArg1, int nArg2, int nArg3, void* pArg4, int nArg5);   // 0x0000000140497D80
 
-// Game.cpp
+// D2GameStrc.cpp
 void* sub_0000000140367C30(void* pArg1);   // 0x0000000140367C30
 int sub_0000000140367DA0();   // 0x0000000140367DA0
 void* sub_0000000140367DC0();   // 0x0000000140367DC0
@@ -991,7 +989,7 @@ void sub_0000000140387630(Object_140387630* pArg1);   // 0x0000000140387630
 void sub_00000001403876A0(Object_1403876A0* pArg1);   // 0x00000001403876A0
 void sub_0000000140387700(Object_140387700* pArg1);   // 0x0000000140387700
 void* sub_0000000140387770(Object_140387770* pArg1);   // 0x0000000140387770
-void sub_0000000140387810(Object_140387810* pArg1);   // 0x0000000140387810
+void sub_0000000140387810(D2GameStrc* pArg1);   // 0x0000000140387810
 void* sub_0000000140387960(Object_140387960* pArg1, Object_140387960_1* pArg2);   // 0x0000000140387960
 void* sub_0000000140387A00(Object_140387A00* pArg1, Object_140387A00_1* pArg2);   // 0x0000000140387A00
 void* sub_0000000140387AA0(void* pArg1, void* pArg2);   // 0x0000000140387AA0
@@ -2924,7 +2922,7 @@ void D2DrlgActStrc_dtor(unsigned char, Object_14090AF00*);   // 0x000000014090AF
 void* sub_000000014090B2D0(ROOM*, void*);   // 0x000000014090B2D0
 int sub_000000014090B530(void*, void*);   // 0x000000014090B530
 void* DUNGEON_GetWallTilesFromRoom(void*, void*);   // 0x000000014090B810
-void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
+void* DungeonGetRoomFloorTiles(ROOM*, int*);   // 0x000000014090B890
 void* sub_000000014090B940(void*, void*);   // 0x000000014090B940
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
@@ -2940,7 +2938,7 @@ int sub_000000014090D480(void*);   // 0x000000014090D480
 void DUNGEON_UpdateWarpRoomSelect(void*, int);   // 0x000000014090D570
 void sub_000000014090D5D0(void*, int);   // 0x000000014090D5D0
 int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
-void* sub_000000014090D790(Object_14090D790*);   // 0x000000014090D790
+void* sub_000000014090D790(ROOM*);   // 0x000000014090D790
 void* sub_000000014090D7F0(void*);   // 0x000000014090D7F0
 void DungeonAnimateTiles(Object_14090DC40_1*, float);   // 0x000000014090DC40
 int sub_000000014090DD60(void*);   // 0x000000014090DD60
@@ -3101,7 +3099,7 @@ int INVENTORYGetNumSharedStashProxies(void*);   // 0x0000000140A6AC70
 void* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
 UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc*);   // 0x0000000140A6F520
 void INVENTORY_SetOwnerId(D2InventoryStrc*, int);   // 0x0000000140A705D0
-int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
+int INVENTORYGetLinkUnitId(D2InventoryStrc*);   // 0x0000000140A70680
 void* sub_0000000140A71480(void*);   // 0x0000000140A71480
 void* ItemGetNextItem(UNIT*);   // 0x0000000140A72320
 void* INVENTORY_UnitIsItem(UNIT*);   // 0x0000000140A72430

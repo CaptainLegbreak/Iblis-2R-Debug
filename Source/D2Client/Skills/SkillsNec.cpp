@@ -17,7 +17,7 @@ struct Object_14089A7F0_5;
 struct Object_14089A7F0_6;
 struct Object_14089A7F0_7;
 struct UNIT;
-struct Room;
+struct ROOM;
 
 enum class Byte : unsigned char {};
 
@@ -326,7 +326,7 @@ int sub_000000014089AF50(UNIT* pArg1, int nArg2, int nArg3)
     pLocal3 = COLLISION_GetRoomBySubTileCoordinates(pLocal3, nLocal4, nLocal5);
     if (!pLocal3)
         return 0;
-    if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
+    if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((ROOM*)pLocal3))
         return 0;
     return 1;
 }

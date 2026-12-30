@@ -59,7 +59,7 @@ struct Object_140A67CD0_5;
 struct Object_140AD46A0;
 struct Object_140A684E0_1;
 struct Object_140AD4390;
-struct Room_140263330;
+struct ROOM;
 struct Vec2;
 
 typedef struct D2DynamicPathStrc D2DynamicPathStrc;
@@ -421,7 +421,7 @@ int sub_0000000140A65690(D2DynamicPathStrc* pArg1, void* pArg2, void* pArg3, uns
 }
 
 // 0x0000000140A65700
-int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, Room_140263330* pArg3, int nArg4, int nArg5)
+int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
 {
     D2DynamicPathStrc* pLocal1 = (pArg1);
 #line 1557 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp"
@@ -434,7 +434,7 @@ int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, Room_140263330* 
     tLocal2.n00 = ((nArg4 << 16) + 0x8000 & 0xFFFF0000) + 0x8000;
     tLocal2.n04 = ((nArg5 << 16) + 0x8000 & 0xFFFF0000) + 0x8000;
     sub_0000000140A66650(pLocal1, (void*)*(long long*)&tLocal2, pArg3);
-    (void)(COLLISION_GetRoomBySubTileCoordinates((ROOM*)pArg3, nArg4, nArg5) || (_wassert((wchar_t const*)L"DungeonFindRoomGame(hRoomDest, nX, nY)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 0x62C), 0));
+    (void)(COLLISION_GetRoomBySubTileCoordinates(pArg3, nArg4, nArg5) || (_wassert((wchar_t const*)L"DungeonFindRoomGame(hRoomDest, nX, nY)", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp", 0x62C), 0));
     sub_0000000140A67B00(pLocal1);
     return 1;
 }

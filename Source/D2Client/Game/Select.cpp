@@ -1,4 +1,4 @@
-// Source/D2Client/Game/Select.cpp
+// Source/D2Client/D2GameStrc/Select.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 43 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -28,7 +28,7 @@ struct Object_140489F30_1;
 struct Object_14048A6E0_1;
 struct Object_14048C3E0;
 struct Object_14048CE10;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_1409F7650_1;
 struct Object_140AE6180;
 struct TargetingController;
@@ -215,7 +215,7 @@ void sub_0000000140488B70(void* pArg1)
     }
     int nLocal6;
     void* pLocal5;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal4), (ROOM***)(&pLocal5), &nLocal6);
+    RoomGetClientRooms((ROOM*)((ROOM*)pLocal4), (ROOM***)(&pLocal5), &nLocal6);
     unsigned int nLocal7 = 0;
     for (; nLocal7 < (unsigned int)nLocal6; ++nLocal7)
     {
@@ -715,7 +715,7 @@ void SelectUpdate(int nArg1)
     sub_00000001405E74B0_ResetTargets((TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0()));
     void* pLocal15;
     int nLocal16;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal11), (ROOM***)(&pLocal15), &nLocal16);
+    RoomGetClientRooms((ROOM*)((ROOM*)pLocal11), (ROOM***)(&pLocal15), &nLocal16);
     unsigned int nLocal17 = 0;
     for (; nLocal17 < (unsigned int)nLocal16; ++nLocal17)
     {

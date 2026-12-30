@@ -9,7 +9,7 @@
 #include "D2Common/Types.h"
 
 
-struct Object_14090DB00;
+struct ROOM;
 struct Object_140A816F0;
 struct UNIT;
 struct Object_140A81D50;
@@ -51,11 +51,11 @@ int sub_0000000140A81570(UNIT* hUnit, ROOM* hRoom, int nArg3)
     switch (UnitGetType(hUnit))
     {
     case 0:
-        sub_000000014090DB00((Object_14090DB00*)hRoom);
+        sub_000000014090DB00(hRoom);
         break;
     case 1:
         if (StatsGetAlignment(hUnit) == 2)
-            sub_000000014090DB00((Object_14090DB00*)hRoom);
+            sub_000000014090DB00(hRoom);
     }
     return 1;
 }

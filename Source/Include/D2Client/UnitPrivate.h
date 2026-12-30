@@ -87,19 +87,13 @@ struct Object_140695870;
 struct Object_140695BD0;
 struct Object_140696260;
 struct Object_140696260_1;
-struct Object_14090B890;
+struct ROOM;
 struct Object_14090BC00;
-struct Object_14090BDD0;
-struct Object_14090C1E0;
 struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
-struct Object_14090C6D0;
-struct Object_14090DB00;
 struct TStats;
 struct Object_1409D4600;
 struct Object_1409E9B00_1;
-struct Object_140A70680;
-struct Object_140A74310;
 struct Object_140ADB6F0;
 struct Object_140ADBD30;
 struct Object_140AF4810;
@@ -107,8 +101,6 @@ struct Object_140AF4850_1;
 struct Object_140AF4F60;
 struct Object_140AF6210;
 struct Object_143EACD00;
-struct Room;
-struct Room_140263330;
 struct String_140BBDA90;
 struct Unit;
 struct sub_000000014035B680_Value;
@@ -513,7 +505,7 @@ void* sub_00000001404A07A0(UNIT* pArg1);   // 0x00000001404A07A0
 bool sub_00000001404A07E0(UNIT* hUnit, int nArg2);   // 0x00000001404A07E0
 void sub_00000001404A0980(UNIT* hUnit, unsigned int nArg2);   // 0x00000001404A0980
 void sub_00000001404A0B50(UNIT* hUnit, unsigned int nArg2);   // 0x00000001404A0B50
-void PLAYER_InitClientPlayer(UNIT* pArg1, Room* pArg2, int nArg3, int nArg4);   // 0x00000001404A0D10
+void PLAYER_InitClientPlayer(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4);   // 0x00000001404A0D10
 void PLAYER_FreeClientPlayer(UNIT* pArg1);   // 0x00000001404A1040
 void sub_00000001404A1230(UNIT* pArg1);   // 0x00000001404A1230
 bool sub_00000001404A13E0(UNIT* pArg1);   // 0x00000001404A13E0
@@ -1187,20 +1179,20 @@ void SKILLSPAL_DrawMotionTrail(void*, int, int);   // 0x000000014072C430
 void sub_000000014072E900(void*, int, int);   // 0x000000014072E900
 int sub_0000000140736280(int);   // 0x0000000140736280
 void* sub_000000014090B2D0(void*, void*);   // 0x000000014090B2D0
-void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
+void* DungeonGetRoomFloorTiles(ROOM*, int*);   // 0x000000014090B890
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 void* sub_000000014090BC00(Object_14090BC00*, int, int);   // 0x000000014090BC00
-int sub_000000014090BDD0(Object_14090BDD0*);   // 0x000000014090BDD0
+int sub_000000014090BDD0(ROOM*);   // 0x000000014090BDD0
 void* sub_000000014090C190(void*);   // 0x000000014090C190
-void sub_000000014090C1E0(Object_14090C1E0_2*, Object_14090C1E0*, Object_14090C1E0_1*);   // 0x000000014090C1E0
+void sub_000000014090C1E0(Object_14090C1E0_2*, ROOM*, Object_14090C1E0_1*);   // 0x000000014090C1E0
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
-int sub_000000014090C6D0(unsigned char, Object_14090C6D0*, int);   // 0x000000014090C6D0
+int sub_000000014090C6D0(unsigned char, ROOM*, int);   // 0x000000014090C6D0
 int sub_000000014090D280(unsigned char, int);   // 0x000000014090D280
 int DUNGEON_GetTownLevelIdFromActNo(unsigned char, unsigned char);   // 0x000000014090D370
 int sub_000000014090D400(void*);   // 0x000000014090D400
 void sub_000000014090D630(void*, int, int, int);   // 0x000000014090D630
-void sub_000000014090DB00(Object_14090DB00*);   // 0x000000014090DB00
+void sub_000000014090DB00(ROOM*);   // 0x000000014090DB00
 void sub_000000014090DB40(void*);   // 0x000000014090DB40
 void* sub_000000014090DF90(ROOM*);   // 0x000000014090DF90
 void* sub_000000014090E170(void*);   // 0x000000014090E170
@@ -1487,7 +1479,7 @@ void* sub_0000000140A2E750();   // 0x0000000140A2E750
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 int sub_0000000140A355A0(void*, int, int, int, int);   // 0x0000000140A355A0
 unsigned short sub_0000000140A35740(void*, int, int, int, int);   // 0x0000000140A35740
-int sub_0000000140A35850(Room_140263330*, int, int, int, int);   // 0x0000000140A35850
+int sub_0000000140A35850(ROOM*, int, int, int, int);   // 0x0000000140A35850
 void sub_0000000140A35FA0(void*, int, int, int);   // 0x0000000140A35FA0
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, unsigned int);   // 0x0000000140A36170
 void sub_0000000140A36320(ROOM*, int, int, int);   // 0x0000000140A36320
@@ -1542,8 +1534,8 @@ int SharedInventoryGetProxyUnitId(int*);   // 0x0000000140A6ABF0
 int Inventory_RemoveItem(void*, UNIT*, int);   // 0x0000000140A6B210
 int INVENTORYHasItemTest(void*, void*);   // 0x0000000140A6B450
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
-int INVENTORY_GetFreePosition(Object_140A74310*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
-int INVENTORY_CanItemBePlaced(Object_140A74310*, UNIT*, int, int, int, UNIT**, int*, unsigned char);   // 0x0000000140A6B9B0
+int INVENTORY_GetFreePosition(D2InventoryStrc*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
+int INVENTORY_CanItemBePlaced(D2InventoryStrc*, UNIT*, int, int, int, UNIT**, int*, unsigned char);   // 0x0000000140A6B9B0
 int INVENTORY_PlaceItemAtInventoryPage(void*, void*, int, int, int, int, unsigned char);   // 0x0000000140A6C1A0
 int sub_0000000140A6C510(void*, void*, int);   // 0x0000000140A6C510
 void sub_0000000140A6C5E0(void*, int);   // 0x0000000140A6C5E0
@@ -1559,7 +1551,7 @@ UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc*);   // 0x0000000140A6F520
 void INVENTORY_UpdateWeaponGUIDOnInsert(void*, void*);   // 0x0000000140A70130
 void INVENTORY_UpdateWeaponGUIDOnRemoval(D2InventoryStrc*, UNIT*);   // 0x0000000140A70340
 void INVENTORY_SetOwnerId(D2InventoryStrc*, int);   // 0x0000000140A705D0
-int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
+int INVENTORYGetLinkUnitId(D2InventoryStrc*);   // 0x0000000140A70680
 void sub_0000000140A70CA0(void*, void*, void*);   // 0x0000000140A70CA0
 void* sub_0000000140A71480(void*);   // 0x0000000140A71480
 void* ItemGetNextItem(UNIT*);   // 0x0000000140A72320

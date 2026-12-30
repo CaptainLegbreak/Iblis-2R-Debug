@@ -31,7 +31,7 @@ struct D2StatEx;
 struct D2StateDamageStrc;
 struct D2TwoNumbers;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct MissileFunction;
 struct MissileFunctionBase;
 struct MissileFunction_inE34B0;
@@ -41,7 +41,6 @@ struct Object_140914E60;
 struct Object_1409F7650_1;
 struct Object_140BC19B0;
 struct D2MonsterModeEvent;
-struct Object_140C18400_1;
 struct Object_140C1F9A0;
 struct Object_140C2DC50;
 struct Object_140DDDF10;
@@ -61,7 +60,6 @@ struct D2SkillsTxt;
 struct Object_140DE4950;
 struct Object_140DE4950_1;
 struct Object_140DE4C10;
-struct D2GameStrc;
 struct Object_140DE4C10_2;
 struct Object_140DE4C10_3;
 struct Object_140DE5030;
@@ -77,10 +75,9 @@ struct Object_140DEB610;
 struct Object_140DEB6A0;
 struct Object_140DEC260;
 struct Object_140DEC440;
-struct Object_140E7F4E0;
 struct PetEventCallback;
 struct PetEventFunction;
-struct Room;
+struct ROOM;
 struct Search_140466350;
 struct StatList;
 struct StateList;
@@ -202,13 +199,6 @@ struct D2TwoNumbers
 enum D2UnitStateId
 {
     UNIT_STATE_NONE = 0
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
 };
 struct MissileFunction
 {
@@ -398,7 +388,7 @@ struct Object_140DE64E0
 };
 struct Object_140DE64E0_1
 {
-    Game* p00;                              // 0x00
+    D2GameStrc* p00;                              // 0x00
     UNIT* p08;                          // 0x08
     char _unk0x10[0x8];
     Object_140DE64E0* p18;                  // 0x18
@@ -526,7 +516,7 @@ int sub_0000000140DDDF10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     int nLocal13 = pLocal1->wAuraState;
     bool bLocal14 = sub_00000001409DD0B0(pArg2, pLocal5, nLocal6, nLocal13, nLocal12, nLocal7, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140BF13E0), pLocal11);
     if (bLocal14)
-        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal7, 0, 0, 0);
+        EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal7, 0, 0, 0);
     return 1;
 }
 
@@ -642,7 +632,7 @@ int sub_0000000140DDE7F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     int nY;
     if (!D2GAME_GetXAndYFromTargetUnit(ptGame, hUnit, &nX, &nY))
         return 0;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(hUnit)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hUnit)))
         return 0;
     int nMaxSquare = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel) * sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nSkillLevel);
     int nSquare = PATH_ComputeSquaredDistance(UnitGetGameX(hUnit), UnitGetGameY(hUnit), nX, nY);
@@ -662,7 +652,7 @@ int sub_0000000140DDE7F0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         {
         case 0:
         case 1:
-            if (!sub_0000000140C9D9E0(ptGame, hUnit, hTarget) || DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
+            if (!sub_0000000140C9D9E0(ptGame, hUnit, hTarget) || DungeonTestRoomTown((ROOM*)UnitGetRoom(hTarget)))
                 hTarget = nullptr;
             break;
         default:
@@ -1792,17 +1782,17 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     D2MonsterModeEvent tEvent;
     memset(&tEvent, 0, sizeof(tEvent));
     MONSTERMODE_GetModeChangeInfo(hTarget, 1, &tEvent);
-    D2GAME_ModeChange((D2GameStrc*)((Object_140C18400_1*)ptGame), (D2MonsterModeEvent*)((D2MonsterModeEvent*)&tEvent), 1);
+    D2GAME_ModeChange((D2GameStrc*)(ptGame), (D2MonsterModeEvent*)((D2MonsterModeEvent*)&tEvent), 1);
     {
         PetEventFunction tFunction(PetEventCallback{});
         sub_0000000140C94B50(ptGame, hTarget, 8, tFunction);
     }
     EVENT_DeleteEvent(ptGame, hTarget, 2, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hTarget, 2, ptGame->nFrame + 15, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hTarget, 2, ptGame->nFrame + 15, 0, 0, 0);
     sub_00000001409F3A00(hTarget, 0x80000000, 1);
     SUNIT_SetAlignment(hTarget, 2, 1);
     MONSTERAI_ClearTargetOverride(hTarget);
-    sub_0000000140E7F4E0((D2GameStrc*)((Object_140E7F4E0*)ptGame), hTarget, 0, UnitGetTargetListNo(hUnit));
+    sub_0000000140E7F4E0((D2GameStrc*)(ptGame), hTarget, 0, UnitGetTargetListNo(hUnit));
     if (UnitGetPath(hUnit))
         UNITS_SetTargetUnitForDynamicUnit(hUnit, nullptr);
     int nPetMax = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->petmax), nSkillId, nSkillLevel);
@@ -2260,7 +2250,7 @@ static int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2)
             if (!pLocal10)
                 continue;
             int nLocal11 = sub_0000000140AE7590(pArg1->p00->gameVersion, pArg1->p08, (unsigned int)(((int*)&pLocal10->calc)[0]), nLocal8, nLocal9);
-            int nLocal12 = pArg1->p00->n170 + nLocal11;
+            int nLocal12 = pArg1->p00->nFrame + nLocal11;
             sub_00000001409164B0(pLocal7, nLocal12);
             EVENT_SetEvent(pArg1->p00, (Unit*)pArg2, 12, nLocal12, 0, 0, 0);
         }

@@ -17,7 +17,6 @@
 struct DRLG_ROOM;
 struct Object_140A2A010;
 struct Object_140A2A010_1;
-struct Object_140A2A1D0;
 struct Object_140A2A1D0_1;
 struct Object_140A2A260;
 struct Object_140A2A780;
@@ -41,7 +40,6 @@ struct Object_140A2BE10_3;
 struct Object_140A2C020;
 struct Object_140A2C020_1;
 struct Object_140A2C020_2;
-struct Object_1409AD080_2;
 struct Object_140A2C220_3;
 struct Object_140A2C880;
 struct Object_140A2C880_2;
@@ -66,13 +64,6 @@ struct Object_140A2A010_1
 {
     char _unk0x00[0x98];
     Object_140A2A010* p98;              // 0x98
-};
-struct Object_140A2A1D0
-{
-    char _unk0x00[0x58];
-    int n58;                                // 0x58
-    char _unk0x5C[0x3C];
-    Object_140A2A1D0_1* p98;                // 0x98
 };
 struct Object_140A2A1D0_1
 {
@@ -268,12 +259,12 @@ int sub_0000000140A2A090(unsigned char nArg1, void* hRoom, int nArg3)
 }
 
 // 0x0000000140A2A1D0
-int sub_0000000140A2A1D0(Object_140A2A1D0* pArg1)
+int sub_0000000140A2A1D0(DRLG_ROOM* pArg1)
 {
-    Object_140A2A1D0* ptRoom = pArg1;
+    DRLG_ROOM* ptRoom = pArg1;
 #line 781 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgRoom.cpp"
     BC_VERIFY(ptRoom);
-    return ptRoom->n58 & 0x800000 ? 0 : ptRoom->p98->n1F8;
+    return ptRoom->dwFlags & 0x800000 ? 0 : ((Object_140A2A1D0_1 *)ptRoom->ptDrlgLevel)->n1F8;
 }
 
 // 0x0000000140A2A260
@@ -913,9 +904,9 @@ static void sub_0000000140A2C020(Object_140A2C020_2* pArg1, void* pArg2)
 static void sub_0000000140A2C140(DRLG_ROOM* pArg1)
 {
     sub_00000001409AC840((unsigned char*)&pArg1->ptVisibleRooms);
-    for (Object_1409AD080_2* pLocal1 = (*(Object_1409AD080_2 **)&pArg1->ptDrlgLevel->ptRoomFirst); pLocal1; pLocal1 = pLocal1->p50)
+    for (DRLG_ROOM* pLocal1 = (*(DRLG_ROOM **)&pArg1->ptDrlgLevel->ptRoomFirst); pLocal1; pLocal1 = pLocal1->ptNext)
     {
-        if (sub_0000000140A2B380((unsigned char*)&pArg1->tCoords, &pLocal1->n68, 6))
+        if (sub_0000000140A2B380((unsigned char*)&pArg1->tCoords, &pLocal1->tCoords, 6))
             continue;
         void* pLocal2 = (unsigned char*)&pArg1->ptVisibleRooms;
         sub_0000000140A2E540(pLocal2, &pLocal1);

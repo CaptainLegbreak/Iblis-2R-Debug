@@ -17,12 +17,10 @@ struct D2AnyaSoundGuardStrc;
 struct D2AnyaSoundStrc;
 struct D2DataTablesSlotStrc;
 struct D2QuestObjectArgStrc;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct ModeChange;
 struct Object_1409F7650_1;
-struct Object_140D81190;
-struct D2GameStrc;
 struct Object_140D9F480_1;
 struct Object_140DA07C0;
 struct Object_140E096C0;
@@ -107,15 +105,6 @@ struct D2QuestObjectArgStrc
     short n28;                              // 0x28
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x206C];
-    QuestHead* ptQuestHead;                 // 0x21E0
 };
 struct ModeChange
 {
@@ -437,7 +426,7 @@ extern int g_00000001499DE9E8[];   // 0x00000001499DE9E8
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
 
-static bool sub_0000000140E150D0(Game* pArg1, Object_140E150D0_1* pArg2);
+static bool sub_0000000140E150D0(D2GameStrc* pArg1, Object_140E150D0_1* pArg2);
 static int sub_0000000140E15290(void* pArg1, void* pArg2, void* pArg3);
 void ACT5Q5_Callback02_NpcDeactivate(void* pArg1, Object_140E15340* pArg2);
 static bool ACT5Q5_RemoveAncientMonster(D2GameStrc* pGame, unsigned int nUnitId);
@@ -661,7 +650,7 @@ void sub_0000000140E0DCE0(D2QuestDataStrc* pArg1, UNIT* pArg2)
     UNIT* pLocal5 = (UNIT*)((void*(*)(D2GameStrc*, UNIT*, Object_140D9F480_1*, int, int))sub_0000000140D9F480)((D2GameStrc*)pArg1->pGame, pArg2, (Object_140D9F480_1*)(&tLocal4), 2, nLocal3);
     if (!pLocal5)
     {
-        ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((Game*)pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->nFrame + 10, 0, 0, 0);
+        ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((D2GameStrc*)pArg1->pGame, (Unit*)pArg2, 7, pArg1->pGame->nFrame + 10, 0, 0, 0);
         return;
     }
     else
@@ -681,7 +670,7 @@ void sub_0000000140E0DCE0(D2QuestDataStrc* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140E150D0
-static bool sub_0000000140E150D0(Game* pArg1, Object_140E150D0_1* pArg2)
+static bool sub_0000000140E150D0(D2GameStrc* pArg1, Object_140E150D0_1* pArg2)
 {
     Object_140E150D0* pLocal1 = (Object_140E150D0*)(&pArg2->n20);
     unsigned char nLocal2 = 0;
@@ -701,7 +690,7 @@ static bool sub_0000000140E150D0(Game* pArg1, Object_140E150D0_1* pArg2)
                 int nLocal5 = UnitGetClassEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q5.cpp", 108);
                 unsigned char nLocal6 = pArg1->gameVersion;
                 D2ObjectsTxt* pLocal7 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal6, (unsigned int)nLocal5);
-                EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pLocal4), 1, (pLocal7->FrameCnt[1] >> 8) + pArg1->n170, 0, 0, 0);
+                EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pLocal4), 1, (pLocal7->FrameCnt[1] >> 8) + pArg1->nFrame, 0, 0, 0);
                 pLocal1->an3C[nLocal3] = 0;
                 pLocal1->an30[nLocal3] = 2;
             }
@@ -776,7 +765,7 @@ static int ACT5Q5_ActivateAncientStatues(D2QuestDataStrc* pArg1, Object_140E154B
     for (; nLocal1 < 3; ++nLocal1)
     {
         UNITS_ChangeAnimMode(tLocal2.ap00[nLocal1], 3);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->pGame), (UNIT*)((Unit*)tLocal2.ap00[nLocal1]), 7, pArg1->pGame->nFrame + 20, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pArg1->pGame), (UNIT*)((Unit*)tLocal2.ap00[nLocal1]), 7, pArg1->pGame->nFrame + 20, 0, 0, 0);
         pArg2->an30[nLocal1] = 3;
     }
     pArg2->n40 = 0;
@@ -798,7 +787,7 @@ static void ACT5Q5_DeactivateAncientMonsters(D2GameStrc* pArg1, D2QuestDataStrc*
                 --pArg3->n44;
             }
             else
-                SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1, 1, (unsigned short)(nLocal1 + 540), 4);
+                SUNITINACTIVE_DeleteSingleListNode(pArg1, 1, (unsigned short)(nLocal1 + 540), 4);
             pArg3->an2C[nLocal1] = 0;
         }
     }

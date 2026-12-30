@@ -22,8 +22,7 @@ struct D2RoomCoordsStrc;
 struct D2SpawnStrc;
 struct D2UnitCreateStrc;
 struct GameCreateInfo;
-struct Object_14090B890;
-struct Object_14090B9F0;
+struct ROOM;
 struct Object_14095E090_1;
 struct Object_140CA4480;
 struct Object_140CA47B0;
@@ -33,7 +32,7 @@ struct Object_140A39AA0;
 struct Object_140CA65C0_3;
 struct Object_140CA65C0_4;
 struct Object_140CA80A0;
-struct Object_140CAB2E0;
+struct D2GameStrc;
 
 
 struct D2PetItemStrc
@@ -596,8 +595,8 @@ static void MONSTERSPAWN_SetupBossMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
         }
         else
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 6, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 18, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 6, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 18, 1);
         }
         break;
     case 175:
@@ -611,37 +610,37 @@ static void MONSTERSPAWN_SetupBossMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
     case 243:
         if (ptSpawn->nClassId != 705)
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
             QUESTS_CreateChainRecord(ptGame, hUnit, 23);
         }
         else
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 8, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 6, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 8, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 6, 1);
         }
         break;
     case 366:
         QUESTS_CreateChainRecord(ptGame, hUnit, 19);
         sub_00000001409F4550(hUnit, 1);
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         break;
     case 526:
         QUESTS_CreateChainRecord(ptGame, hUnit, 34);
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         break;
     case 544:
         if (ptSpawn->nClassId != 709)
         {
             QUESTS_CreateChainRecord(ptGame, hUnit, 36);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         }
         else
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 18, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 8, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 6, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 18, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 8, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 6, 1);
         }
         break;
     case 540:
@@ -658,28 +657,28 @@ static void MONSTERSPAWN_SetupBossMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
         if (ptSpawn->nClassId != 704)
         {
             QUESTS_CreateChainRecord(ptGame, hUnit, 20);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         }
         else
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 30, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 17, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 8, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 6, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 30, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 17, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 8, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 6, 1);
         }
         break;
     case 156:
         if (ptSpawn->nClassId != 707)
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
             QUESTS_CreateChainRecord(ptGame, hUnit, 6);
         }
         else
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 23, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 6, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 29, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 23, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 6, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 29, 1);
         }
         break;
     case 409:
@@ -688,13 +687,13 @@ static void MONSTERSPAWN_SetupBossMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
     case 256:
         if (ptSpawn->nClassId != 706)
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
             QUESTS_CreateChainRecord(ptGame, hUnit, 22);
         }
         else
         {
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 6, 1);
-            D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 18, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 6, 1);
+            D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 18, 1);
         }
         break;
     case 407:
@@ -707,20 +706,20 @@ static void MONSTERSPAWN_SetupBossMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
         QUESTS_CreateChainRecord(ptGame, hUnit, 32);
         break;
     case 267:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 12, 1);
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 12, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         QUESTS_CreateChainRecord(ptGame, hUnit, 2);
         SKILLS_GetPassiveState(hUnit, 118, 1);
         break;
     case 284:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 23, 1);
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 23, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         break;
     case 402:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         break;
     case 292:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 31, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 31, 0);
         break;
     }
 }
@@ -738,20 +737,20 @@ static void MONSTERSPAWN_SetupNormalMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
     case 341:
     case 342:
     case 343:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 15, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 15, 0);
         break;
     case 96:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 10, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 10, 0);
         break;
     case 211:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 11, 0);
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 11, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         break;
     case 24:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 13, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 13, 0);
         break;
     case 91:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 20, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 20, 0);
         break;
     case 326:
     case 327:
@@ -759,29 +758,29 @@ static void MONSTERSPAWN_SetupNormalMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
     case 329:
     case 330:
     case 354:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 14, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 14, 0);
         break;
     case 461:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 33, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 33, 0);
         break;
     case 436:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 34, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 34, 0);
         break;
     case 562:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 43, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 43, 0);
         break;
     case 501:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 35, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 35, 0);
         break;
     case 540:
     case 541:
     case 542:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 1);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 1);
         break;
     case 745:
     case 746:
     case 747:
-        D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hUnit, 22, 0);
+        D2GAME_BOSSES_AssignUMod(ptGame, hUnit, 22, 0);
         break;
     }
 }
@@ -790,7 +789,7 @@ static void MONSTERSPAWN_SetupNormalMods(D2SpawnStrc* ptSpawn, UNIT* hUnit)
 static int MONSTERSPAWN_FindFloorPosition(D2GameStrc* pArg1, ROOM* pArg2, Object_140CA65C0_3* pArg3, Object_140CA65C0_4* pArg4)
 {
     int nLocal2;
-    void* pLocal1 = DungeonGetRoomFloorTiles((Object_14090B890*)pArg2, &nLocal2);
+    void* pLocal1 = DungeonGetRoomFloorTiles(pArg2, &nLocal2);
     if (!pLocal1)
     {
         return 0;
@@ -807,7 +806,7 @@ static int MONSTERSPAWN_FindFloorPosition(D2GameStrc* pArg1, ROOM* pArg2, Object
         ++nLocal5;
     }
     Object_140A37C60 tLocal6;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg2, &tLocal6);
+    DUNGEON_GetRoomCoordinates(pArg2, &tLocal6);
     int nLocal7 = nLocal5;
     for (; nLocal7 != nLocal5 - 1; nLocal7 = (unsigned int)(nLocal7 + 1) % (unsigned int)nLocal2)
     {
@@ -877,7 +876,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
     if (!ptSpawn->ptCoordList)
     {
         D2RoomCoordsStrc tCoords;
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)hRoom, &tCoords);
+        DUNGEON_GetRoomCoordinates(hRoom, &tCoords);
         tRect.nBottom = tCoords.nY + tCoords.nHeight;
         tRect.nLeft = tCoords.nX;
         tRect.nRight = tCoords.nX + tCoords.nWidth;
@@ -1046,7 +1045,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             if (!(wFlags & 2))
                 MONSTERSPAWN_SetupNormalMods(ptSpawn, hUnit);
             MONSTERSPAWN_SetupBossMods(ptSpawn, hUnit);
-            if (hRoom && ptSpawn->ptGame->n1A5D0 > 0 && sub_0000000140CAA690(hUnit, tMonster.wFlags))
+            if (hRoom && (*(unsigned int*)&ptSpawn->ptGame->desecratedZonesData.n14DA0) > 0 && sub_0000000140CAA690(hUnit, tMonster.wFlags))
             {
                 int nLevelId = RoomGetLevelID(hRoom);
                 if (nLevelId)

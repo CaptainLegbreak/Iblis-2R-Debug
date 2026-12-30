@@ -135,12 +135,11 @@ struct Object_140A6A060;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
-struct Object_140A74310;
 struct Object_140B10880;
 struct Point_1405546A0;
 struct Pool_140559550;
 struct PropertyStore;
-struct Room;
+struct ROOM;
 struct S;
 struct sub_0000000140A6A0C0_Record;
 
@@ -2188,7 +2187,7 @@ bool sub_0000000140551310(void* pArg1, void* pArg2, unsigned char nArg3, unsigne
     {
         Object_140551310 tLocal2 = {};
         int nLocal1 = sub_00000001409F8DC0((UNIT*)pArg2, nArg3, !sub_000000014036B040());
-        if (INVENTORY_GetFreePosition((Object_140A74310*)UnitGetInventoryEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x511), (UNIT*)pArg1, nLocal1, &tLocal2, &tLocal2.n04, nArg3))
+        if (INVENTORY_GetFreePosition((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x511), (UNIT*)pArg1, nLocal1, &tLocal2, &tLocal2.n04, nArg3))
         {
             sub_0000000140557CF0(pArg6, &tLocal2);
         }
@@ -2400,7 +2399,7 @@ bool sub_0000000140551C50(UNIT* pArg1)
 {
     unsigned char nLocal1 = 1;
     void* pLocal2;
-    return ITEMSIsBeltable(pArg1) && sub_0000000140A6DDF0((Object_140A74310*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x5C9), pArg1, (int*)(&pLocal2), 1);
+    return ITEMSIsBeltable(pArg1) && sub_0000000140A6DDF0((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x5C9), pArg1, (int*)(&pLocal2), 1);
 }
 
 // 0x0000000140551CD0
@@ -2409,7 +2408,7 @@ void sub_0000000140551CD0(void* pArg1, void* pArg2, unsigned char nArg3, unsigne
     if (!sub_0000000140561820(pArg5))
     {
         int nLocal1 = 0;
-        if (sub_0000000140A6DDF0((Object_140A74310*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x5D1), (UNIT*)pArg1, &nLocal1, nArg4))
+        if (sub_0000000140A6DDF0((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x5D1), (UNIT*)pArg1, &nLocal1, nArg4))
         {
             sub_0000000140557C60(pArg5, &nLocal1);
         }
@@ -2537,7 +2536,7 @@ bool sub_00000001405524A0()
     if (sub_000000014040C970(pLocal2, (void*)0x5C084B9ABBD8DF60))
     {
         ROOM* pLocal3 = UnitGetRoom(UnitGetControl(UnitGetControlIndex()));
-        if (pLocal3 && DungeonTestRoomTown((Room*)pLocal3))
+        if (pLocal3 && DungeonTestRoomTown((ROOM*)pLocal3))
             sub_00000001404035B0(24, 0);
         else
         {
@@ -3017,7 +3016,7 @@ bool sub_0000000140553BE0(void* toRemove, void* pArg2, void* pArg3, D2ItemCellSt
         }
         else
         {
-            if (!INVENTORY_GetFreePosition((Object_140A74310*)tLocal2.p20, (UNIT*)pArg2, sub_00000001409F8DC0((UNIT*)pLocal1, 0, !sub_000000014036B040()), &tLocal2, &tLocal2.n04, 0))
+            if (!INVENTORY_GetFreePosition((D2InventoryStrc*)tLocal2.p20, (UNIT*)pArg2, sub_00000001409F8DC0((UNIT*)pLocal1, 0, !sub_000000014036B040()), &tLocal2, &tLocal2.n04, 0))
             {
                 return false;
             }

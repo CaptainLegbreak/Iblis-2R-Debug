@@ -13,7 +13,7 @@
 
 struct D2DynamicPathStrc;
 struct Object_1407210D0;
-struct Room;
+struct ROOM;
 
 
 struct Object_1407210D0
@@ -457,7 +457,7 @@ int sub_000000014072D890(UNIT* pArg1, int nArg2, int nArg3)
 {
     unsigned char ver = UnitGetGameVersion((UNIT const*)pArg1);
     ROOM* pLocal1 = UnitGetRoom(pArg1);
-    if (!pLocal1 || DungeonTestRoomTown((Room*)pLocal1))
+    if (!pLocal1 || DungeonTestRoomTown((ROOM*)pLocal1))
         return 0;
     D2SkillsTxt* pLocal2 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(ver, nArg2);
     if (!pLocal2)

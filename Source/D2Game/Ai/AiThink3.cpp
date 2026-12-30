@@ -141,8 +141,7 @@ struct Object_140EE29F0;
 struct Object_140EE2FB0;
 struct Object_140EE2FB0_1;
 struct Object_140EE2FB0_2;
-struct Room;
-struct Room_140263330;
+struct ROOM;
 struct Search_140466350;
 
 typedef struct D2GameStrc D2GameStrc;
@@ -2468,7 +2467,7 @@ void sub_0000000140EDC210(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDC210* pArg
     int nLocal22 = UnitGetGameY(pArg2);
     int nLocal23 = UnitGetGameX(pArg2);
     ROOM* pLocal24 = UnitGetRoom(pArg2);
-    if (sub_0000000140A35850((ROOM*)((Room_140263330*)pLocal24), nLocal23, nLocal22, nLocal21, 64))
+    if (sub_0000000140A35850((ROOM*)(pLocal24), nLocal23, nLocal22, nLocal21, 64))
     {
         nLocal20 = 1;
         int nLocal25 = 6;
@@ -2480,7 +2479,7 @@ void sub_0000000140EDC210(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDC210* pArg
             return;
         }
     }
-    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
     {
         int nLocal26;
         void* pLocal27 = AIUTIL_SelectAiTargetWithCollisionCheck(pArg1, pArg2, (int*)(&nLocal18), (int*)(&nLocal26));
@@ -3287,7 +3286,7 @@ void sub_0000000140EDF070(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDF070_1* pA
     }
     unsigned char nLocal3 = pArg3->n38;
     D2SeedStrc* pLocal4 = UNITS_GetSeed(pArg2);
-    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
     {
         Object_140EDF070_2 tLocal5;
         int nLocal6;
@@ -3343,7 +3342,7 @@ void sub_0000000140EDF300(D2GameStrc* pArg1, UNIT* pArg2, Object_140EDF300* pArg
     }
     unsigned char nLocal2 = pArg3->n38;
     D2SeedStrc* pLocal3 = UNITS_GetSeed(pArg2);
-    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
     {
         Object_140CC81C0 tLocal4;
         int nLocal5;
@@ -3774,14 +3773,14 @@ void sub_0000000140EE0360(void* pArg1, void* pArg2, D2AiTickStrc* pArg3)
             return;
         }
     }
-    if (pLocal2 && (!pLocal12 || DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg2))))
+    if (pLocal2 && (!pLocal12 || DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg2))))
     {
         sub_0000000140CC86D0((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal2, 4);
         return;
     }
     else
     {
-        if (!pLocal12 || DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg2)))
+        if (!pLocal12 || DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg2)))
         {
             sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 20);
             return;
@@ -3866,14 +3865,14 @@ void sub_0000000140EE0870(void* pArg1, void* pArg2, D2AiTickStrc* pArg3)
             return;
         }
     }
-    if (pLocal4 && (!pLocal12 || DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg2))))
+    if (pLocal4 && (!pLocal12 || DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg2))))
     {
         sub_0000000140CC86D0((D2GameStrc*)pArg1, (UNIT*)pArg2, pLocal4, 4);
         return;
     }
     else
     {
-        if (!pLocal12 || DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg2)))
+        if (!pLocal12 || DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg2)))
         {
             sub_0000000140CC9980((D2GameStrc*)pArg1, (UNIT*)pArg2, 20);
             return;

@@ -12,7 +12,7 @@
 struct Object_140B91C50;
 struct Object_140B91C50_1;
 struct Object_1409FB510;
-struct Object_140CAB2E0;
+struct D2GameStrc;
 
 
 struct Object_140B91C50
@@ -120,7 +120,7 @@ void sub_0000000140B91C50(void* pArg1, int nArg2)
             {
                 tLocal1.n10 = sub_0000000143A6B4B0((char const*)((long long*)pArg1)[nLocal9]);
                 void* pLocal10 = g_0000000149E92DE0;
-                D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)pLocal2, (UNIT*)pLocal10, tLocal1.n10, 1);
+                D2GAME_BOSSES_AssignUMod(pLocal2, (UNIT*)pLocal10, tLocal1.n10, 1);
             }
             if (nLocal8)
             {

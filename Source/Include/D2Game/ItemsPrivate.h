@@ -40,18 +40,16 @@ struct D2TradeStateStrc;
 struct D2TreasureClassItemStrc;
 struct D2TreasureClassStrc;
 struct D2UniqueItemsTxt;
-struct Game;
+struct D2GameStrc;
 struct Object_1409F7650_1;
 struct Object_140A04F50;
 struct Object_140A448A0;
-struct Object_140A6A9A0;
-struct Object_140A6CA10;
+struct D2InventoryStashStrc;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140B10880;
 struct Object_140B1B7D0;
 struct Object_140B1B990;
-struct D2GameStrc;
 struct Object_140C05090;
 struct Object_140C05510;
 struct Object_140C08450;
@@ -131,7 +129,7 @@ D2FoundPlaceStrc ITEMMODE_FindPlace(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hIt
 bool sub_0000000140C664A0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, unsigned char nArg6);   // 0x0000000140C664A0
 bool ITEMMODE_MoveItems(UNIT* hPlayer, D2ItemSpotStrc* aFrom, D2ItemSpotStrc* aTo, int* anFromGUIDs, int* anToGUIDs, unsigned long long nFrom, unsigned long long nTo, bool bForce);   // 0x0000000140C66C50
 bool ITEMMODE_EquipCursorItem(void* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char nArg5);   // 0x0000000140C67340
-void* sub_0000000140C67940(Object_140C67940* pArg1, UNIT* pArg2, Object_140A6CA10* pArg3, void* pArg4, void** pArg5, long long nArg6);   // 0x0000000140C67940
+void* sub_0000000140C67940(Object_140C67940* pArg1, UNIT* pArg2, D2InventoryStrc* pArg3, void* pArg4, void** pArg5, long long nArg6);   // 0x0000000140C67940
 void* sub_0000000140C67CE0(void* pArg1, void* pArg2, void* pArg3, D2GameStrc* pArg4, void* pArg5, long long nArg6);   // 0x0000000140C67CE0
 void sub_0000000140C680E0(D2ItemMoverStrc* pArg1, D2ItemSpotStrc* pArg2, unsigned long long nArg3);   // 0x0000000140C680E0
 bool sub_0000000140C681A0(Object_140C681A0* pArg1, Object_140C681A0_1* pArg2);   // 0x0000000140C681A0
@@ -233,8 +231,8 @@ void sub_0000000140C0A740(void* pArg1, UNIT* pArg2, int nArg3);   // 0x000000014
 void sub_0000000140C0A810(D2GameStrc* pArg1, UNIT* hPlayer);   // 0x0000000140C0A810
 int sub_0000000140C0AA10(UNIT* pArg1);   // 0x0000000140C0AA10
 void* sub_0000000140C0ABD0(D2GameStrc* pArg1, UNIT* hItem, void* pArg3);   // 0x0000000140C0ABD0
-void sub_0000000140C0AFE0(Game* pArg1, UNIT* pArg2);   // 0x0000000140C0AFE0
-void sub_0000000140C0B090(Game* pArg1, UNIT* pArg2);   // 0x0000000140C0B090
+void sub_0000000140C0AFE0(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140C0AFE0
+void sub_0000000140C0B090(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140C0B090
 void D2GAME_DropTC(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hKiller, D2TreasureClassStrc* ptTC, int nForcedQuality, int nItemLevel, int bCanSkipNoDrop, UNIT** ptItems, int* pnItems, int nMaxItems);   // 0x0000000140C0B140
 void sub_0000000140C0C4D0(void* pArg1, void* pArg2, void* pArg3, unsigned short nArg4, int nArg5, int nArg6, int nArg7, void* pArg8, void* pArg9, int nArg10);   // 0x0000000140C0C4D0
 void* sub_0000000140C0C580(D2GameStrc* pArg1, void* pArg2, unsigned short nArg3);   // 0x0000000140C0C580
@@ -563,7 +561,7 @@ void* sub_0000000140A6AB90(void*, int);   // 0x0000000140A6AB90
 int SharedInventoryGetProxyUnitId(int*);   // 0x0000000140A6ABF0
 bool sub_0000000140A6AC30(void*);   // 0x0000000140A6AC30
 unsigned char sub_0000000140A6AC50(void*);   // 0x0000000140A6AC50
-int SharedInventoryIsAdvancedTab(Object_140A6A9A0*);   // 0x0000000140A6B1B0
+int SharedInventoryIsAdvancedTab(D2InventoryStashStrc*);   // 0x0000000140A6B1B0
 int Inventory_RemoveItem(void*, UNIT*, int);   // 0x0000000140A6B210
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
 int INVENTORY_GetFreePosition(void*, void*, int, void*, void*, unsigned char);   // 0x0000000140A6B630

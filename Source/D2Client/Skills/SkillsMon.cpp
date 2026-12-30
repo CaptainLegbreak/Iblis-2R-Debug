@@ -16,7 +16,7 @@ struct UNIT;
 struct Group_14071B320_8;
 struct Object_14071B7F0;
 struct Object_1407210D0;
-struct Room;
+struct ROOM;
 
 
 struct Group_14071B320_8
@@ -115,7 +115,7 @@ void* sub_000000014071AEA0(void* pArg1)
         nLocal12 += nLocal16;
         nLocal13 += nLocal17;
         pLocal11 = COLLISION_GetRoomBySubTileCoordinates((ROOM*)pLocal11, nLocal12, nLocal13);
-        if (!DungeonTestRoomTown((Room*)pLocal11))
+        if (!DungeonTestRoomTown((ROOM*)pLocal11))
         {
             memset(&tLocal2, 0, 152);
             tLocal2.n00 = 37;

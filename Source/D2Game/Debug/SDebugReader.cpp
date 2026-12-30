@@ -11,13 +11,14 @@
 #include "D2Game/DebugPrivate.h"
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
+#include "D2R/Drlg.h"
 
 
 struct Array_140572060;
 struct Array_140DAFA20;
 struct D2DebugString;
 struct D2DebugWriter;
-struct D2DrlgRoomStrc;
+struct DRLG_ROOM;
 struct D2InventoryStrc;
 struct D2MinionFunction;
 struct D2PetDebugData;
@@ -35,7 +36,7 @@ struct Object_140DAA7F0_2;
 struct Object_140DAA7F0_3;
 struct Object_140DAAA40;
 struct Object_140DAB720;
-struct Object_140DAB820;
+struct D2GameStrc;
 struct Object_140C941A0;
 struct Object_140DABC20;
 struct Object_140BB52B0_3;
@@ -100,11 +101,6 @@ struct D2DebugWriter
     void WriteShort(const char* szName, unsigned short nValue, int nIndex);   // 0x0000000140B15820
     void WriteInt(const char* szName, int nValue, int nIndex);   // 0x0000000140B15870
     void WriteLong(const char* szName, long long nValue, int nIndex);   // 0x0000000140B158C0
-};
-struct D2DrlgRoomStrc
-{
-    char _unk0x00[0x1C0];
-    long long nDrlgId;                      // 0x1C0
 };
 struct D2MinionFunction
 {
@@ -202,28 +198,6 @@ struct Object_140DAB720
     Object_140DAF190_4* p10;                // 0x10
     void* p18;                              // 0x18
     void* _unk0x20;
-};
-struct Object_140DAB820
-{
-    char _unk0x00[0x104];
-    unsigned char n104;                     // 0x104
-    char _unk0x105[0x1];
-    unsigned char n106;                     // 0x106
-    char _unk0x107[0xD1];
-    void * p1D8[1];                         // 0x1D8
-    char _unk0x1E0[0x2058];
-    unsigned char n2238;                    // 0x2238
-    char _unk0x2239[0x3FF];
-    unsigned char n2638;                    // 0x2638
-    char _unk0x2639[0x3FF];
-    unsigned char n2A38;                    // 0x2A38
-    char _unk0x2A39[0x2DF7];
-    unsigned char n5830;                    // 0x5830
-    char _unk0x5831[0x1F07];
-    unsigned char n7738;                    // 0x7738
-    char _unk0x7739[0x12E97];
-    int n1A5D0;                             // 0x1A5D0
-    int n1A5D4;                             // 0x1A5D4
 };
 struct Object_140DABC20
 {
@@ -352,8 +326,8 @@ void sub_0000000140D77FF0(D2GameStrc*, UNIT*, void (*)(D2GameStrc*, UNIT*, UNIT*
 
 static void sub_0000000140DAAA40(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140DAAA40* pArg4);
 static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tWriter, int nId, int nType);
-static void sub_0000000140DAB720(Object_140DAB820* pArg1, void* pArg2, int nArg3, int nArg4);
-static void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3, int nArg4);
+static void sub_0000000140DAB720(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4);
+static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4);
 static void sub_0000000140DABC20(Object_140DABC20* pArg1, void* pArg2, int nArg3, int nArg4);
 static void DebugData_PopulateTreasure(Object_140DABC20* pArg1, void* pArg2, void* pArg3);
 static void sub_0000000140DAC1E0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5);
@@ -438,7 +412,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
     tWriter.WriteInt("Transform#Mode", UnitGetMode(hUnit), -1);
     ROOM* hRoom = UnitGetRoom(hUnit);
     tWriter.WriteInt("Transform#LevelID", hRoom ? RoomGetLevelID(hRoom) : 0, -1);
-    tWriter.WriteLong("Transform#DrlgID", hRoom ? sub_000000014090E3B0(hRoom)->nDrlgId : -1, -1);
+    tWriter.WriteLong("Transform#DrlgID", hRoom ? (*(long long*)&sub_000000014090E3B0(hRoom)->uniqueId) : -1, -1);
     if (nUnitType == 0 || nUnitType == 1 || nUnitType == 4)
     {
         D2StatArray tStats;
@@ -558,7 +532,7 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
 }
 
 // 0x0000000140DAB720
-static void sub_0000000140DAB720(Object_140DAB820* pArg1, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140DAB720(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     unsigned char nLocal1 = (unsigned char)nArg3;
     int nLocal2 = nArg4;
@@ -566,14 +540,14 @@ static void sub_0000000140DAB720(Object_140DAB820* pArg1, void* pArg2, int nArg3
     sub_0000000140DAD250(&tLocal3, &nLocal2, &nLocal1, &pArg1, pArg2);
     Object_140DAB720* pLocal4 = &tLocal3;
     int nLocal5 = 0;
-    sub_0000000140DAF190(pLocal4, &pArg1->n2238, (Object_140DAF190_5*)(&nLocal5));
-    sub_0000000140DAF190(pLocal4, &pArg1->n2638, (Object_140DAF190_5*)(&nLocal5));
-    sub_0000000140DAF190(pLocal4, &pArg1->n2A38, (Object_140DAF190_5*)(&nLocal5));
+    sub_0000000140DAF190(pLocal4, &pArg1->pPlayerList, (Object_140DAF190_5*)(&nLocal5));
+    sub_0000000140DAF190(pLocal4, &pArg1->pMonsterList, (Object_140DAF190_5*)(&nLocal5));
+    sub_0000000140DAF190(pLocal4, &pArg1->pObjectList, (Object_140DAF190_5*)(&nLocal5));
     sub_0000000140B15870(pArg2, (void*)"UnitList#Count", nLocal5, -1);
 }
 
 // 0x0000000140DAB820
-static void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3, int nArg4)
+static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
 {
     void* pLocal1;
     sub_0000000140DAD0B0(&pLocal1, pArg2);
@@ -583,7 +557,7 @@ static void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3
     int nLocal4 = nArg3;
     bool bLocal5 = nArg4 == 1;
     int nLocal6 = 0;
-    void* pLocal7 = &pArg1->n5830;
+    void* pLocal7 = &pArg1->desecratedZonesData;
     D2SubstTxt* pLocal8 = (D2SubstTxt*)sub_0000000140C94130(pLocal7);
     for (D2SubstTxt* pLocal9 = (D2SubstTxt*)sub_0000000140C94170(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
@@ -591,11 +565,11 @@ static void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3
         sub_0000000140DADAC0(&pLocal1, pLocal10, nLocal3);
         if (nLocal4 == pLocal10->n00 && !bLocal5)
         {
-            D2MonsterRegionStrc* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&pArg1->p1D8[0]), pLocal10->n00);
+            D2MonsterRegionStrc* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&(*(void *(*)[1])&pArg1->aptMonsterRegions)[0]), pLocal10->n00);
             if (pLocal11)
             {
                 sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#BaseLevel", pLocal11->n2EC, -1);
-                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#AdjustedLevel", sub_0000000140D8A3C0(pArg1, pLocal10->n00, pArg1->n104, Byte(pArg1->n106) != Byte(1) ? 1 : 0), -1);
+                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#AdjustedLevel", sub_0000000140D8A3C0(pArg1, pLocal10->n00, pArg1->bDifficultyLevel, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0), -1);
                 sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (Object_140CAAA80_4*)(&pLocal11->n2F0));
             }
         }
@@ -604,7 +578,7 @@ static void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3
     }
     sub_0000000140B15870(pArg2, (void*)"Desecrate#ActiveLevelsCount", nLocal6, -1);
     nLocal6 = 0;
-    Object_140C92980* pLocal12 = (Object_140C92980*)(&pArg1->n7738);
+    Object_140C92980* pLocal12 = (Object_140C92980*)(&pArg1->desecratedZonesData.t1F08);
     Object_140C941A0* pLocal13 = (Object_140C941A0*)sub_0000000140C94150(pLocal12);
     for (Object_140C941A0* pLocal14 = (Object_140C941A0*)sub_0000000140C941A0(pLocal12); pLocal13 != pLocal14; ++pLocal13)
     {
@@ -616,10 +590,10 @@ static void sub_0000000140DAB820(Object_140DAB820* pArg1, void* pArg2, int nArg3
         ++nLocal3;
     }
     sub_0000000140B15870(pArg2, (void*)"Desecrate#QueuedLevelsCount", nLocal6, -1);
-    sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTokens", pArg1->n1A5D0, -1);
-    sub_0000000140B15870(pArg2, (void*)"Desecrate#MaxHeraldTokens", sub_0000000140A0D6C0(pArg1->n106, pArg1->n104), -1);
-    sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTier", pArg1->n1A5D4, -1);
-    sub_0000000140B15870(pArg2, (void*)"Desecrate#MaxHeraldTiers", sub_0000000140A0D700(pArg1->n106, pArg1->n104), -1);
+    sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTokens", pArg1->desecratedZonesData.n14DA0, -1);
+    sub_0000000140B15870(pArg2, (void*)"Desecrate#MaxHeraldTokens", sub_0000000140A0D6C0(pArg1->gameVersion, pArg1->bDifficultyLevel), -1);
+    sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTier", pArg1->desecratedZonesData.heraldTier, -1);
+    sub_0000000140B15870(pArg2, (void*)"Desecrate#MaxHeraldTiers", sub_0000000140A0D700(pArg1->gameVersion, pArg1->bDifficultyLevel), -1);
 }
 
 // 0x0000000140DABC20
@@ -725,10 +699,10 @@ static void sub_0000000140DAC260(void* pArg1, void* pArg2, void* pArg3, int nArg
         ((void(*)(void*, void*, int, int))sub_0000000140DAAB80_WriteUnit)(pArg1, pArg3, nArg5, nArg6);
         return;
     case 1:
-        sub_0000000140DAB720((Object_140DAB820*)pArg1, pArg3, nArg5, nArg6);
+        sub_0000000140DAB720((D2GameStrc*)pArg1, pArg3, nArg5, nArg6);
         return;
     case 2:
-        sub_0000000140DAB820((Object_140DAB820*)pArg1, pArg3, nArg5, nArg6);
+        sub_0000000140DAB820((D2GameStrc*)pArg1, pArg3, nArg5, nArg6);
         return;
     case 3:
         sub_0000000140DAC1E0(pArg1, pArg2, pArg3, nArg5, nArg6);

@@ -72,14 +72,11 @@ struct Object_1404AC7B0;
 struct Object_1404AC7B0_1;
 struct Object_1404ACA50;
 struct Object_1404ACA50_1;
-struct Object_14090BDD0;
-struct Object_14090C1E0;
+struct ROOM;
 struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
 struct Object_1409D4600;
 struct Object_1409D5AE0;
-struct Object_140A70680;
-struct Room;
 struct String_140BBDA90;
 struct TargetingController;
 struct sub_0000000140388900_UniquePtr;
@@ -917,7 +914,7 @@ void sub_00000001404A0B50(UNIT* hUnit, unsigned int nArg2)
 }
 
 // 0x00000001404A0D10
-void PLAYER_InitClientPlayer(UNIT* pArg1, Room* pArg2, int nArg3, int nArg4)
+void PLAYER_InitClientPlayer(UNIT* pArg1, ROOM* pArg2, int nArg3, int nArg4)
 {
     UNIT* pLocal1 = pArg1;
     sub_00000001404ADB10(pLocal1);
@@ -982,7 +979,7 @@ void PLAYER_FreeClientPlayer(UNIT* pArg1)
     sub_00000001404ADB70(pArg1);
     if (StatsGetState(pLocal1, 186))
     {
-        UNIT* pLocal2 = (UNIT*)UnitGetFromId(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"), 402)), 0);
+        UNIT* pLocal2 = (UNIT*)UnitGetFromId(INVENTORYGetLinkUnitId((D2InventoryStrc*)UnitGetInventoryEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"), 402)), 0);
         if (pLocal2)
         {
             int nLocal3 = UnitGetIdEx(pLocal1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"), 405);
@@ -1270,7 +1267,7 @@ int sub_00000001404A1AD0(int nArg1, UNIT* pArg2, Object_1404A3D30* pArg3, int nA
     PATH_ResetToPreviousType(pLocal9);
     int nLocal10;
     int nLocal11;
-    if (DungeonTestRoomTown((Room*)((ROOM*(*)(UNIT*))UnitGetRoom)(((UNIT*)pArg2))))
+    if (DungeonTestRoomTown((ROOM*)((ROOM*(*)(UNIT*))UnitGetRoom)(((UNIT*)pArg2))))
     {
         nLocal11 = 5;
         nLocal10 = 6;
@@ -1737,9 +1734,9 @@ static void PLAYER_UpdateRoomState(void* pArg1)
     void* pLocal5 = UnitGetRoom((UNIT*)pArg1);
     void* pLocal6 = PATH_GetNextRoom((D2DynamicPathStrc*)UnitGetPath((UNIT*)pArg1));
     void* pLocal7 = gpGlobal_007A0634;
-    sub_000000014090C1E0((Object_14090C1E0_2*)pLocal7, (Object_14090C1E0*)pLocal6, (Object_14090C1E0_1*)pLocal5);
+    sub_000000014090C1E0((Object_14090C1E0_2*)pLocal7, (ROOM*)pLocal6, (Object_14090C1E0_1*)pLocal5);
     int nLocal8;
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown((ROOM*)pLocal1))
     {
         nLocal8 = 1;
     }
@@ -1752,7 +1749,7 @@ static void PLAYER_UpdateRoomState(void* pArg1)
         sub_00000001404B9730((UNIT*)pArg1);
     }
     g_0000000149D5E170 = nLocal8;
-    sub_0000000140491E30(sub_000000014090BDD0((Object_14090BDD0*)pLocal1));
+    sub_0000000140491E30(sub_000000014090BDD0((ROOM*)pLocal1));
     sub_000000014057C200((ROOM*)pLocal1);
     sub_00000001404E9640((void(*)())pLocal1);
 }
@@ -2588,7 +2585,7 @@ static int PLAYER_PrepareCommand(Object_1404A00B0* pArg1)
         if (!pLocal2)
             return 0;
         ROOM* pLocal3 = UnitGetRoom(pArg1->hUnit);
-        if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
+        if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((ROOM*)pLocal3))
         {
             UNITSND_PlayPlayerSpeech(pArg1->hUnit, 25);
             return 0;
@@ -2902,7 +2899,7 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
             {
                 if (!nLocal16)
                 {
-                    if (DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal6)) && DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal7)) && (!pArg1->p28 || sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA66) != 52))
+                    if (DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal6)) && DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal7)) && (!pArg1->p28 || sub_00000001409D54B0(pArg1->p28, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp", 0xA66) != 52))
                     {
                         PLAYER_InteractWithTarget((Object_1404A00B0*)pArg1, nLocal17);
                     }
@@ -2913,7 +2910,7 @@ static void PLAYER_ExecuteCommand(Object_1404A00B0* pArg1)
                 }
                 else
                 {
-                    if (DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal6)))
+                    if (DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal6)))
                     {
                         if (PLAYER_IsSkillFlagSet(nLocal18, pArg1->p28))
                         {

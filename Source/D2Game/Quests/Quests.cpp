@@ -30,11 +30,11 @@ struct D2QuestPacketStrc;
 struct D2QuestSignalPacketStrc;
 struct D2QuestStrc;
 struct D2QuestTimerStrc;
-struct Game;
+struct D2GameStrc;
 struct Group_140DA0C40_1;
 struct Group_140DA0C40_3;
 struct IAllocator;
-struct Object_14090B9F0;
+struct ROOM;
 struct Object_14090C150;
 struct Object_140A3EBC0;
 struct Object_140B00AA0;
@@ -46,7 +46,6 @@ struct Object_140DA18F0;
 struct Object_140D9B510_2;
 struct Object_140D9B510_3;
 struct Object_140D9B790;
-struct D2GameStrc;
 struct Object_140D9B790_2;
 struct Object_140D9B790_3;
 struct Object_140F33B70;
@@ -61,7 +60,6 @@ struct Object_140D9CCB0_1;
 struct Object_140D9CCB0_2;
 struct Object_140D9CD70;
 struct Object_140D9CD70_1;
-struct Object_140D9CD70_2;
 struct Object_140D9CD70_3;
 struct D2QuestDataStrc;
 struct Object_140D9CD70_in9CA50;
@@ -251,15 +249,6 @@ struct D2QuestTimerStrc
     int nDelay;                             // 0x14
     D2QuestTimerStrc* pNext;                // 0x18
 };
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x206C];
-    QuestHead* ptQuestHead;                 // 0x21E0
-};
 struct Group_140DA0C40_1
 {
     unsigned int nLocal1;
@@ -412,11 +401,6 @@ struct Object_140D9CD70
 struct Object_140D9CD70_1
 {
     char _unk0x00[0x1];
-};
-struct Object_140D9CD70_2
-{
-    char _unk0x00[0x21E0];
-    Object_140D9CD70_3* hsQuestList;        // 0x21E0
 };
 struct Object_140D9CD70_3
 {
@@ -807,17 +791,17 @@ void* sub_0000000140D9B3D0(D2GameStrc* pArg1)
     D2GameStrc* pLocal1 = pArg1;
     if (!sub_0000000140D9B350(pLocal1))
         return nullptr;
-    D2QuestInfoStrc* pLocal2 = pLocal1->pQuestControl;
+    D2QuestInfoStrc* pLocal2 = pLocal1->hsQuestList;
     return pLocal2->p10;
 }
 
 // 0x0000000140D9B420
-int QuestIsActive(Game* hGame, int eQuest)
+int QuestIsActive(D2GameStrc* hGame, int eQuest)
 {
-    Game* ptGame = hGame;
+    D2GameStrc* ptGame = hGame;
 #line 2124 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(ptGame != nullptr);
-    QuestHead* pQuestHead = ptGame->ptQuestHead;
+    QuestHead* pQuestHead = ((QuestHead *)ptGame->hsQuestList);
 #line 2126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(pQuestHead->bPickedSet);
     QuestData* ptQuest = pQuestHead->ptFirst;
@@ -877,13 +861,13 @@ void GAME_InitQuestManager(D2GameStrc* pArg1)
     sub_0000000140A3EC10((D2SeedStrc*)(&pLocal6->n24), SEED_RollRandomNumber((D2SeedStrc*)sub_0000000140BA5230(pArg1)));
     pLocal6->n08 = 0;
     pLocal6->p10 = sub_00000001409A53E0();
-    (*(void**)&pArg1->pQuestControl) = pLocal6;
+    (*(void**)&pArg1->hsQuestList) = pLocal6;
 }
 
 // 0x0000000140D9B790
 void GameFree_QuestControl(D2GameStrc* pArg1)
 {
-    Object_140D9B790* pLocal1 = ((Object_140D9B790 *)pArg1->pQuestControl);
+    Object_140D9B790* pLocal1 = ((Object_140D9B790 *)pArg1->hsQuestList);
     if (pLocal1)
     {
         Object_140D9B790_2* pLocal2 = pLocal1->p00;
@@ -1258,7 +1242,7 @@ void QUESTS_RunTimers(D2GameStrc* ptGame)
                 PLAYER_DropGold(ptGame, hPlayer, 0, 1);
         }
     }
-    D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->pQuestControl);
+    D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->hsQuestList);
     if (pQuestHead)
     {
         ++pQuestHead->nTick;
@@ -1309,20 +1293,20 @@ void QUESTS_RunTimers(D2GameStrc* ptGame)
 }
 
 // 0x0000000140D9CA50
-void sub_0000000140D9CA50(Object_140D9CD70_2* pArg1, UNIT* pArg2)
+void sub_0000000140D9CA50(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    QUESTS_UpdatePlayerFlags((D2GameStrc*)((D2GameStrc*)pArg1), pArg2);
+    QUESTS_UpdatePlayerFlags((D2GameStrc*)(pArg1), pArg2);
     SCLIENT* pLocal1 = UnitGetClient(pArg2);
     Object_140D9CA50 tLocal2;
     Object_140D9CD70_in9CA50 tLocal3;
-    tLocal2 = *(Object_140D9CA50*)sub_0000000140D9CD70((Object_140D9CD70*)(&tLocal3), (Object_140D9CD70_2*)((D2GameStrc*)pArg1), pArg2);
+    tLocal2 = *(Object_140D9CA50*)sub_0000000140D9CD70((Object_140D9CD70*)(&tLocal3), (D2GameStrc*)(pArg1), pArg2);
     unsigned char nLocal4 = 0;
     Object_140C79BB0 tLocal5 = {};
     Object_140D9CA50_2 tLocal6;
     Object_140D9CA50_3 tLocal7;
     if (tLocal2.an01[1])
     {
-        D2QuestDataStrc* pLocal8 = QUESTS_GetQuestData((D2GameStrc*)((D2GameStrc*)pArg1), 1);
+        D2QuestDataStrc* pLocal8 = QUESTS_GetQuestData((D2GameStrc*)(pArg1), 1);
         if (pLocal8)
         {
             nLocal4 = 1;
@@ -1331,19 +1315,19 @@ void sub_0000000140D9CA50(Object_140D9CD70_2* pArg1, UNIT* pArg2)
     }
     if (tLocal2.an01[36])
     {
-        D2QuestDataStrc* pLocal9 = QUESTS_GetQuestData((D2GameStrc*)((D2GameStrc*)pArg1), 32);
+        D2QuestDataStrc* pLocal9 = QUESTS_GetQuestData((D2GameStrc*)(pArg1), 32);
         if (pLocal9)
         {
             nLocal4 = 1;
             tLocal5.a03[2] = ((unsigned short(*)(void*))sub_0000000140E0DA70)(pLocal9);
         }
     }
-    void* pLocal10 = sub_0000000140BC9360((D2GameStrc*)((D2GameStrc*)pArg1), pArg2);
+    void* pLocal10 = sub_0000000140BC9360((D2GameStrc*)(pArg1), pArg2);
     void* pLocal11;
-    if ((sub_00000001409A5180(pLocal10, 12, 0) || sub_00000001409A5180(pLocal10, 12, 13)) && *(void**)(pLocal11 = &((D2GameStrc*)pArg1)->tActs, sub_0000000140BA3D00(pLocal11, (void*)1)))
+    if ((sub_00000001409A5180(pLocal10, 12, 0) || sub_00000001409A5180(pLocal10, 12, 13)) && *(void**)(pLocal11 = &(pArg1)->tActs, sub_0000000140BA3D00(pLocal11, (void*)1)))
     {
         nLocal4 = 1;
-        void* pLocal12 = &((D2GameStrc*)pArg1)->tActs;
+        void* pLocal12 = &(pArg1)->tActs;
         tLocal5.a03[1] = (unsigned short)(sub_000000014090C150(*(Object_14090C150**)sub_0000000140BA3D00(pLocal12, (void*)1)) - 66);
     }
     if (nLocal4)
@@ -1358,7 +1342,7 @@ void sub_0000000140D9CA50(Object_140D9CD70_2* pArg1, UNIT* pArg2)
 // 0x0000000140D9CCB0
 void sub_0000000140D9CCB0(D2GameStrc* pArg1, void* pArg2)
 {
-    Object_140D9CCB0_1* pQuestHead = (Object_140D9CCB0_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140D9CCB0_1* pQuestHead = (Object_140D9CCB0_1*)(*(void**)&pArg1->hsQuestList);
 #line 2150 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(pQuestHead->bPickedSet);
     Object_140D9CCB0_2 tLocal2;
@@ -1368,7 +1352,7 @@ void sub_0000000140D9CCB0(D2GameStrc* pArg1, void* pArg2)
 }
 
 // 0x0000000140D9CD70
-void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, Object_140D9CD70_2* game, void* pArg3)
+void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, D2GameStrc* game, void* pArg3)
 {
     Object_140D9CD70 tLocal1;
     tLocal1.n00 = 82;
@@ -1376,8 +1360,8 @@ void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, Object_140D9CD70_2* game, vo
     memset(&tLocal1.an01, 0, 41);
 #line 1142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(game->hsQuestList);
-    void* pLocal3 = sub_0000000140BC9360((D2GameStrc*)game, pArg3);
-    for (D2QuestDataStrc* pQuest = game->hsQuestList->p00; pQuest; pQuest = pQuest->pNext)
+    void* pLocal3 = sub_0000000140BC9360(game, pArg3);
+    for (D2QuestDataStrc* pQuest = ((Object_140D9CD70_3 *)game->hsQuestList)->p00; pQuest; pQuest = pQuest->pNext)
     {
 #line 1147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
         BC_ASSERT(pQuest->Id < (41) && pQuest->Id >= 0);
@@ -1388,7 +1372,7 @@ void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, Object_140D9CD70_2* game, vo
         else
         {
             unsigned char nLocal4 = 0;
-            if (((Fn_140D9CD70)pQuest->p2F8)(pQuest, pArg3, game->hsQuestList->p10, pLocal3, &nLocal4))
+            if (((Fn_140D9CD70)pQuest->p2F8)(pQuest, pArg3, ((Object_140D9CD70_3 *)game->hsQuestList)->p10, pLocal3, &nLocal4))
                 tLocal1.an01[pQuest->nQuestFlag] = nLocal4;
         }
     }
@@ -1746,7 +1730,7 @@ void sub_0000000140D9DF40(Object_140D9DF40* pArg1)
 // 0x0000000140D9DFB0
 int sub_0000000140D9DFB0(D2GameStrc* pArg1, int nArg2, int nArg3)
 {
-    Object_140D9DFB0_1* pQuestHead = (Object_140D9DFB0_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140D9DFB0_1* pQuestHead = (Object_140D9DFB0_1*)(*(void**)&pArg1->hsQuestList);
 #line 2226 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(pQuestHead->bPickedSet);
     return sub_00000001409A5180(pQuestHead->p10, nArg2, nArg3);
@@ -1780,7 +1764,7 @@ void sub_0000000140D9E050(void* pArg1, void* pArg2, int nArg3, unsigned short nA
 void QUESTS_PlayerJoinedGame(D2GameStrc* ptGame, UNIT* hPlayer, int bNoPick)
 {
     int Index;
-    D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->pQuestControl);
+    D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->hsQuestList);
     if (!pQuestHead->bPickedSet)
     {
         void* hQuestRecord = sub_0000000140BC9360(ptGame, hPlayer);
@@ -2006,7 +1990,7 @@ int QUESTS_ActiveCycler(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNPC)
 #line 2168 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     if (!MonsterClassTestFlag(ptGame->gameVersion, UnitGetClassEx(hNPC, __FILE__, __LINE__), 9))
         return 0;
-    D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->pQuestControl);
+    D2QuestHeadStrc* pQuestHead = (*(D2QuestHeadStrc**)&ptGame->hsQuestList);
 #line 2173 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
     BC_ASSERT(pQuestHead->bPickedSet);
     SCLIENT* hClient = UnitGetClient(hPlayer);
@@ -2135,7 +2119,7 @@ void QUESTS_InitScrollTextChain(Object_140D9F560* pArg1, void* pArg2, short nArg
 // 0x0000000140D9F660
 D2QuestDataStrc* QUESTS_GetQuestData(D2GameStrc* ptGame, int nId)
 {
-    D2QuestInfoStrc* ptInfo = ptGame->pQuestControl;
+    D2QuestInfoStrc* ptInfo = ptGame->hsQuestList;
     if (nId < 0)
     {
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
@@ -2174,7 +2158,7 @@ void* sub_0000000140D9F710(void* hUnit, int nArg2)
 // 0x0000000140D9F7B0
 void QUESTS_CreateTimer(Quest* pArg1, void* pArg2, int nArg3)
 {
-    D2QuestInfoStrc* pQuestHead = pArg1->p08->pQuestControl;
+    D2QuestInfoStrc* pQuestHead = pArg1->p08->hsQuestList;
     if (pQuestHead)
     {
 #line 1020 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
@@ -2193,7 +2177,7 @@ void QUESTS_CreateTimer(Quest* pArg1, void* pArg2, int nArg3)
 // 0x0000000140D9F8A0
 void sub_0000000140D9F8A0(Object_140D9F8A0_1* pArg1, void* pArg2)
 {
-    D2QuestInfoStrc* pQuestHead = pArg1->p08->pQuestControl;
+    D2QuestInfoStrc* pQuestHead = pArg1->p08->hsQuestList;
     if (pQuestHead)
     {
 #line 1041 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\Quests.cpp"
@@ -2399,7 +2383,7 @@ void QUESTS_StatusCyclerEx(D2GameStrc* pArg1, UNIT* pArg2, unsigned char nArg3)
             else
             {
                 unsigned char nLocal8 = 0;
-                if ((*(Fn_140DA04C0*)&pLocal1->p2F8)(pLocal1, pArg2, (*(Object_140DA04C0_2**)&pArg1->pQuestControl)->p10, pLocal7, &nLocal8) == true)
+                if ((*(Fn_140DA04C0*)&pLocal1->p2F8)(pLocal1, pArg2, (*(Object_140DA04C0_2**)&pArg1->hsQuestList)->p10, pLocal7, &nLocal8) == true)
                     tLocal5.n03 = nLocal8;
             }
             if (pLocal1->nQuestFlag == 1)
@@ -2548,7 +2532,7 @@ void QUESTS_GetFreePosition(void* pArg1, void* pArg2, D2CoordStrc* pArg3, unsign
     tGroup3.nLocal3 = tGroup1.nLocal1;
     tGroup3.nLocal4 = tGroup1.nLocal2;
     Object_140DA0C40_1 tLocal5;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg2, &tLocal5);
+    DUNGEON_GetRoomCoordinates((ROOM*)pArg2, &tLocal5);
     int nLocal6 = 1;
     for (; nLocal6 < nArg8; ++nLocal6)
     {
@@ -2569,7 +2553,7 @@ void QUESTS_GetFreePosition(void* pArg1, void* pArg2, D2CoordStrc* pArg3, unsign
             for (; nLocal9 < nLocal6; nLocal9 += 2)
             {
                 void* pLocal10 = pLocal8;
-                DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal10, &tLocal5);
+                DUNGEON_GetRoomCoordinates((ROOM*)pLocal10, &tLocal5);
                 tGroup3.nLocal3 = tGroup1.nLocal1 + nLocal9;
                 if ((int)tGroup3.nLocal3 < tLocal5.n00 || tGroup3.nLocal4 >= tLocal5.n00 + tLocal5.n08)
                 {
@@ -2616,7 +2600,7 @@ void QUESTS_UpdatePlayerFlags(D2GameStrc* ptGame, UNIT* hUnit)
 // 0x0000000140DA1040
 void* QUESTS_GetGlobalSeed(D2GameStrc* pArg1)
 {
-    Object_140DA1040_1* pQuestHead = (Object_140DA1040_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140DA1040_1* pQuestHead = (Object_140DA1040_1*)(*(void**)&pArg1->hsQuestList);
     if (pQuestHead)
     {
         return &pQuestHead->n24;
@@ -2644,7 +2628,7 @@ void QUESTS_SendScrollMessage(void* pArg1, void* pArg2, void* pArg3, unsigned sh
 // 0x0000000140DA1180
 void* QUESTS_TriggerFX(D2GameStrc* pArg1, unsigned char nArg2)
 {
-    Object_140DA1180_1* pLocal1 = (Object_140DA1180_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140DA1180_1* pLocal1 = (Object_140DA1180_1*)(*(void**)&pArg1->hsQuestList);
     pLocal1->n30 = nArg2;
     return ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1, 0, 0, (int(*)(D2GameStrc*,UNIT*,void*))sub_0000000140DA2E00);
 }
@@ -3218,7 +3202,7 @@ int sub_0000000140DA2D40(UNIT* pArg1)
 // 0x0000000140DA2E00
 static int sub_0000000140DA2E00(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
-    Object_140DA2E00_1* pLocal1 = (Object_140DA2E00_1*)(*(void**)&pArg1->pQuestControl);
+    Object_140DA2E00_1* pLocal1 = (Object_140DA2E00_1*)(*(void**)&pArg1->hsQuestList);
     unsigned char nLocal2 = 137;
     unsigned char nLocal3 = pLocal1->n30;
     QUESTS_UpdatePlayerFlags(pArg1, (UNIT*)pArg2);

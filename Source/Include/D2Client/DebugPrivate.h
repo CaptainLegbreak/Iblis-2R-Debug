@@ -340,9 +340,7 @@ struct Object_140877BA0;
 struct Object_140877F30;
 struct Object_140878910;
 struct Object_14087A060;
-struct Object_14090B9F0;
-struct Object_14090BA80;
-struct Object_140A6CA10;
+struct ROOM;
 struct Object_140ADBD30;
 struct Object_140B1B6F0;
 struct Object_14102DFF0_1;
@@ -2384,8 +2382,8 @@ void* sub_0000000140879350(void*, void*);   // 0x0000000140879350
 void* sub_00000001408793B0(void*, void*);   // 0x00000001408793B0
 void* sub_0000000140879750(void*, void*);   // 0x0000000140879750
 void* sub_000000014087A060(Object_14087A060*, void*);   // 0x000000014087A060
-void* DUNGEON_GetRoomCoordinates(Object_14090B9F0*, void*);   // 0x000000014090B9F0
-void RoomGetClientRooms(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
+void* DUNGEON_GetRoomCoordinates(ROOM*, void*);   // 0x000000014090B9F0
+void RoomGetClientRooms(ROOM*, void**, int*);   // 0x000000014090BA80
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void* sub_000000014090E3B0(Object_1404AEA20*);   // 0x000000014090E3B0
 TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
@@ -2420,7 +2418,7 @@ unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A3556
 int ITEMSDataTestFlagsDebug(UNIT*, int, int, void*);   // 0x0000000140A40170
 int ITEMS_CheckType(unsigned char, int, int);   // 0x0000000140A41060
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORY_GetLeftHandWeapon(Object_140A6CA10*);   // 0x0000000140A6CA10
+void* INVENTORY_GetLeftHandWeapon(D2InventoryStrc*);   // 0x0000000140A6CA10
 UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc*);   // 0x0000000140A6F520
 void* ItemGetNextItem(UNIT*);   // 0x0000000140A72320
 bool MonsterUniqueTestFlag(UNIT*, unsigned short);   // 0x0000000140A80620

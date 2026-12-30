@@ -33,7 +33,7 @@ struct Object_1408A59D0_1;
 struct Object_1408A61C0_1;
 struct Object_1408A73E0_1;
 struct Object_1408A73E0_2;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_1409D4600;
 struct Object_1409F7650_1;
 struct Object_1409FC080_1;
@@ -431,7 +431,7 @@ void* sub_00000001408A7A40(void*, void*);   // 0x00000001408A7A40
 int sub_00000001408AC0D0(unsigned char, int);   // 0x00000001408AC0D0
 int sub_00000001408C6710(UNIT*, int);   // 0x00000001408C6710
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
-void RoomGetClientRooms(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
+void RoomGetClientRooms(ROOM*, void**, int*);   // 0x000000014090BA80
 int RoomGetLevelID(void*);   // 0x000000014090C630
 void* sub_000000014090E170(void*);   // 0x000000014090E170
 void sub_0000000140911120(UNIT*, D2StatListExStrc*, int);   // 0x0000000140911120

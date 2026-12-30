@@ -57,9 +57,7 @@ struct Object_1404B6FC0_100;
 struct Object_1404B7470;
 struct Object_1404B7920;
 struct Object_1404B7920_1;
-struct Object_14090B890;
-struct Object_14090B9F0;
-struct Room;
+struct ROOM;
 struct String_140BBDA90;
 struct sub_00000001403C03E0_Pair;
 
@@ -742,7 +740,7 @@ void UNITSND_UpdateModeSound(UNIT* pArg1)
         if (nLocal11 - UNITSND_ReadAsyncSoundTick((UNIT*)pArg1) < nLocal12)
             return;
         ROOM* pLocal13 = UnitGetRoom(pArg1);
-        if (pLocal13 && DungeonTestRoomTown((Room*)pLocal13))
+        if (pLocal13 && DungeonTestRoomTown((ROOM*)pLocal13))
             return;
         if (!sub_0000000140602260(pArg1))
             return;
@@ -1848,11 +1846,11 @@ static void sub_00000001404B39C0(void* pArg1, int nArg2)
 static void* UNITSND_FindFloorTileAt(void* pArg1, int nArg2, int nArg3)
 {
     Object_1404B3A20 tLocal1;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg1, &tLocal1);
+    DUNGEON_GetRoomCoordinates((ROOM*)pArg1, &tLocal1);
     int nLocal2 = (nArg2 - tLocal1.n00) / 5;
     int nLocal3 = (nArg3 - tLocal1.n04) / 5;
     int nLocal5;
-    void* pLocal4 = DungeonGetRoomFloorTiles((Object_14090B890*)pArg1, &nLocal5);
+    void* pLocal4 = DungeonGetRoomFloorTiles((ROOM*)pArg1, &nLocal5);
     unsigned int nLocal6 = 0;
     for (; nLocal6 < (unsigned int)nLocal5; ++nLocal6)
     {

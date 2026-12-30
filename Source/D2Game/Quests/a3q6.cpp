@@ -15,7 +15,7 @@ struct D2QuestDataStrc_ACT3Q6_Callback11_ScrollMessage;
 struct D2QuestDataStrc_ACT3Q6_UnitIterate_SetPrimaryGoalDone;
 struct D2QuestDataStrc_ACT3Q6_Callback08_MonsterKilled;
 struct Frame_140F3D690_1;
-struct Game;
+struct D2GameStrc;
 struct Object_140F31C60;
 struct Object_140F31C60_1;
 struct Object_140F31C60_2;
@@ -244,7 +244,7 @@ void sub_0000000140F32640(Object_140F32640* pArg1)
         pLocal2->n08 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q6.cpp", 680);
         ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(pArg1->p08, pLocal2->n10);
         if (pLocal2->n10 != 2)
-            ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((Game*)pArg1->p00, (Unit*)pArg1->p08, 7, pArg1->p00->nFrame + 20, 0, 0, 0);
+            ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((D2GameStrc*)pArg1->p00, (Unit*)pArg1->p08, 7, pArg1->p00->nFrame + 20, 0, 0, 0);
     }
 }
 

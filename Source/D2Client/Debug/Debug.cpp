@@ -35,8 +35,7 @@ struct Object_1404E8280;
 struct Object_1404E8750;
 struct Object_1404E8D90;
 struct Object_1404E8E30;
-struct Object_14090B9F0;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_14102DFF0_1;
 struct Object_14102DFF0_2;
 struct SaveSystem;
@@ -509,20 +508,20 @@ void sub_00000001404E70C0(unsigned char nArg1)
     }
     void* pLocal2;
     int nLocal3;
-    RoomGetClientRooms((Object_14090BA80*)pLocal1, &pLocal2, &nLocal3);
+    RoomGetClientRooms((ROOM*)pLocal1, &pLocal2, &nLocal3);
     unsigned int nLocal4 = 0;
     for (; nLocal4 < (unsigned int)nLocal3; ++nLocal4)
     {
         pLocal1 = (void*)((long long*)pLocal2)[nLocal4];
         Object_1404E70C0 tCoords;
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal1, &tCoords);
+        DUNGEON_GetRoomCoordinates((ROOM*)pLocal1, &tCoords);
         int nLocal6 = RoomGetLevelID((ROOM*)pLocal1);
         unsigned char nLocal7 = DrlgGetActNum(nArg1, nLocal6);
         void* pLocal8 = sub_0000000140BC4F70(nLocal7, tCoords.nBackCornerGameX, tCoords.nBackCornerGameY);
         if (pLocal8)
         {
             Object_1404E70C0_1 tCoordsServer;
-            DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal8, &tCoordsServer);
+            DUNGEON_GetRoomCoordinates((ROOM*)pLocal8, &tCoordsServer);
 #line 484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"
             BC_ASSERT(tCoordsServer.nBackCornerGameX == tCoords.nBackCornerGameX);
 #line 485 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\Debug.cpp"

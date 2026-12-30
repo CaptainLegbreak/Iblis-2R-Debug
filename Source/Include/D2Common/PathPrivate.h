@@ -18,14 +18,13 @@ struct D2FixedPointCoords;
 struct D2LinkCollideStrc;
 struct D2PathCoordStrc;
 struct D2PathInfoStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillStrc;
 struct D2Vector;
 struct Object_140388AC0_1;
 struct Object_14073C0F0;
 struct Object_14073C0F0_2;
 struct Object_14073C0F0_3;
-struct Object_14090B9F0;
 struct Object_1409E8710;
 struct Object_1409E8770;
 struct Object_1409E8900;
@@ -77,7 +76,6 @@ struct Object_140B7E180_7;
 struct Object_140B7E280_4;
 struct Object_140B7EA10_1;
 struct PathTrail;
-struct Room_140263330;
 
 // IDAstar.cpp
 int sub_0000000140B7BFE0(Object_140B7BFE0* pArg1);   // 0x0000000140B7BFE0
@@ -251,7 +249,7 @@ int sub_0000000140B7EA10(int nArg1, D2PathCoordStrc* pArg2, Object_140B7EA10_1* 
 // Step.cpp
 int sub_0000000140A651C0(UNIT* pArg1, float fArg2, unsigned char nArg3);   // 0x0000000140A651C0
 void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char nArg4);   // 0x0000000140A65470
-int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, Room_140263330* pArg3, int nArg4, int nArg5);   // 0x0000000140A65700
+int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5);   // 0x0000000140A65700
 void D2Common_10235_PATH_UpdateRiderPath(void* pArg1, void* pArg2);   // 0x0000000140A65970
 int sub_0000000140A65AC0(UNIT* pArg1);   // 0x0000000140A65AC0
 int sub_0000000140A65B80(UNIT* pArg1, int nArg2);   // 0x0000000140A65B80
@@ -280,7 +278,7 @@ void* sub_0000000140638720(void*);   // 0x0000000140638720
 float sub_0000000140739980(float);   // 0x0000000140739980
 void* sub_000000014073BC30(void*, void*, void*);   // 0x000000014073BC30
 void* sub_000000014073C0F0(Object_14073C0F0*, Object_14073C0F0_2*, Object_14073C0F0_3*);   // 0x000000014073C0F0
-void* DUNGEON_GetRoomCoordinates(Object_14090B9F0*, void*);   // 0x000000014090B9F0
+void* DUNGEON_GetRoomCoordinates(ROOM*, void*);   // 0x000000014090B9F0
 int DungeonTestRoomGame(ROOM*, int, int);   // 0x000000014090DEA0
 int sub_00000001409A2640(UNIT*, UNIT*);   // 0x00000001409A2640
 int sub_00000001409A27E0(void*, int, int);   // 0x00000001409A27E0
@@ -324,8 +322,8 @@ int ObjectGetTxtFlagFC(void*);   // 0x00000001409F8C70
 int UNITS_TestCollisionBetweenInteractingUnits(void*, void*, int);   // 0x00000001409FE3D0
 int sub_00000001409FF670(UNIT*, UNIT*);   // 0x00000001409FF670
 int sub_0000000140A355A0(void*, int, int, int, int);   // 0x0000000140A355A0
-unsigned short sub_0000000140A35740(D2RoomStrc*, int, int, int, int);   // 0x0000000140A35740
-int sub_0000000140A35850(D2RoomStrc*, int, int, int, int);   // 0x0000000140A35850
+unsigned short sub_0000000140A35740(ROOM*, int, int, int, int);   // 0x0000000140A35740
+int sub_0000000140A35850(ROOM*, int, int, int, int);   // 0x0000000140A35850
 int sub_0000000140A35960(void*, unsigned short, unsigned short, void*, void*, int, int);   // 0x0000000140A35960
 void sub_0000000140A35FE0(void*, int, int, int, int);   // 0x0000000140A35FE0
 void sub_0000000140A360B0(ROOM*, int, int, int, int, int);   // 0x0000000140A360B0
@@ -337,7 +335,7 @@ unsigned short sub_0000000140A37FB0(void*, int, int, int, int, int, int, int);  
 unsigned short sub_0000000140A38080(ROOM*, int, int, int, int, int, int, int);   // 0x0000000140A38080
 void sub_0000000140A381F0(ROOM*, int, int, void*, int, int, int, int);   // 0x0000000140A381F0
 int sub_0000000140A38260(void*, int, int, void*, int, int, int, int);   // 0x0000000140A38260
-int sub_0000000140A382D0(ROOM*, int, int, Room_140263330*, int, int, int, int, int);   // 0x0000000140A382D0
+int sub_0000000140A382D0(ROOM*, int, int, ROOM*, int, int, int, int, int);   // 0x0000000140A382D0
 unsigned short sub_0000000140A383B0(void*, int, int, void*, int, int, int, int, int);   // 0x0000000140A383B0
 ROOM* COLLISION_GetRoomBySubTileCoordinates(ROOM*, int, int);   // 0x0000000140A80530
 int sub_0000000140A81540(void*, void*);   // 0x0000000140A81540

@@ -15,7 +15,7 @@ struct D2AiParamStrc;
 struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
 struct D2MonsterDataStrc;
-struct Game;
+struct D2GameStrc;
 struct UNIT;
 struct Object_140CC7B00;
 struct Object_140CC7B00_1;
@@ -24,7 +24,7 @@ struct Object_140CC81C0;
 struct Object_140CC8240;
 struct Object_140CC8240_1;
 struct Object_140CC9D60_1;
-struct Room_140263330;
+struct ROOM;
 struct Unit;
 
 enum
@@ -114,7 +114,7 @@ void sub_0000000140CC7B00(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned 
     {
         sub_00000001409F3B40((UNIT*)pArg2, pLocal4);
         sub_00000001409F48D0(pArg2, 1);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 6, sub_0000000140B193E0((D2HoverTextStrc*)pLocal4), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 6, sub_0000000140B193E0((D2HoverTextStrc*)pLocal4), 0, 0, 0);
     }
 }
 
@@ -164,7 +164,7 @@ void* sub_0000000140CC7E70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg
     ROOM* pLocal7 = UnitGetRoom(pArg2);
     int nLocal8;
     unsigned char nLocal9;
-    if (sub_0000000140A35850((ROOM*)((Room_140263330*)pLocal7), nLocal6, nLocal5, nLocal4, 64) && (nLocal8 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp", 51), (nLocal9 = pArg1->gameVersion, sub_000000014049F0B0(nLocal9, nLocal8, 2))))
+    if (sub_0000000140A35850((ROOM*)(pLocal7), nLocal6, nLocal5, nLocal4, 64) && (nLocal8 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp", 51), (nLocal9 = pArg1->gameVersion, sub_000000014049F0B0(nLocal9, nLocal8, 2))))
     {
         sub_0000000140CC8570(pArg1, pArg2, 5);
         return nullptr;
@@ -195,7 +195,7 @@ void* sub_0000000140CC8080(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pA
     ROOM* pLocal5 = UnitGetRoom(pArg2);
     int nLocal6;
     unsigned char nLocal7;
-    if (sub_0000000140A35850((ROOM*)((Room_140263330*)pLocal5), nLocal4, nLocal3, nLocal2, 64) && (nLocal6 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp", 106), (nLocal7 = pArg1->gameVersion, sub_000000014049F0B0(nLocal7, nLocal6, 2))))
+    if (sub_0000000140A35850((ROOM*)(pLocal5), nLocal4, nLocal3, nLocal2, 64) && (nLocal6 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiTactics.cpp", 106), (nLocal7 = pArg1->gameVersion, sub_000000014049F0B0(nLocal7, nLocal6, 2))))
     {
         sub_0000000140CC8570(pArg1, pArg2, 5);
         return nullptr;
@@ -656,7 +656,7 @@ void sub_0000000140CC98F0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
         nArg3 = 1;
     }
     EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + nArg3, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + nArg3, 0, 0, 0);
 }
 
 // 0x0000000140CC9980
@@ -667,7 +667,7 @@ void sub_0000000140CC9980(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     if (UnitGetMode((UNIT const*)pArg2) != 1)
         sub_0000000140CC9740(pArg1, pArg2, 1, pArg2);
     EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + nArg3, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + nArg3, 0, 0, 0);
 }
 
 // 0x0000000140CC9A30
@@ -679,7 +679,7 @@ void sub_0000000140CC9A30(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     if (nLocal1 == 0 || nLocal1 == pArg1->nFrame || nLocal1 >= pArg1->nFrame + nArg3)
     {
         EVENT_DeleteEvent(pArg1, pArg2, 2, 0);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + nArg3, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 2, pArg1->nFrame + nArg3, 0, 0, 0);
     }
 }
 

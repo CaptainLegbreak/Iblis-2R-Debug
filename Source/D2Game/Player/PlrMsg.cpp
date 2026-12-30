@@ -364,31 +364,27 @@ struct D2WearError;
 struct D2WearError_SWAPITEMBODY;
 struct D2WidthError;
 struct D2WidthError_SWAPITEMINVGRID;
-struct Game;
+struct D2GameStrc;
 struct Grid_140CED540;
 struct Group_140CE9FD0_15;
 struct Interface_140CE2AE0;
 struct Interface_140CE4140;
 struct Item_140CED540;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_1409D4600;
 struct Object_1409D5AE0;
 struct Object_1409F7650_1;
 struct Object_140A43490;
 struct Object_140A6A010;
 struct Object_140A6A060;
-struct Object_140A70680;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
-struct Object_140A74310;
 struct Object_140B00AA0;
 struct Object_140B00C70_1;
 struct Object_140B10880;
-struct D2GameStrc;
 struct D2PathCoordStrc;
-struct Object_140C868E0;
-struct Object_140C871D0;
+struct SCLIENT;
 struct Object_140CCAE30;
 struct Object_140BEA7E0;
 struct Object_140CCB9F0;
@@ -2580,7 +2576,6 @@ struct Object_140D75440;
 struct Object_140D75BD0;
 struct Object_140D75BD0_2;
 struct Object_140D76420;
-struct Object_140D9CD70_2;
 struct Pair_140CDC510;
 struct Rect_140CED540;
 struct Spot_140CDC510;
@@ -2588,7 +2583,7 @@ struct Spot_140CED540;
 struct Object_140A77380;
 struct Unit;
 struct Unk_1401979B0_Cache;
-struct Object_140A6A9A0;
+struct D2InventoryStashStrc;
 
 enum class D2TakeTo : unsigned char;
 enum class Byte : unsigned char {};
@@ -22890,7 +22885,7 @@ int UnitSendPlayerDataUpdate(UNIT* hPlayer, UNIT* hClientUnit, int nArg3)
         nLocal16 = (unsigned char)(nLocal19 - sub_00000001409E9090(pLocal17));
     }
     SCLIENT* pLocal20 = UnitGetClient(hPlayer);
-    int nLocal21 = pLocal20 ? ClientGetCLoopValue((Object_140C868E0*)pLocal20) : 0;
+    int nLocal21 = pLocal20 ? ClientGetCLoopValue(pLocal20) : 0;
     D2PlayerDataStrc* pLocal22 = UnitGetPlayerInfo(hPlayer);
     if (pLocal22)
     {
@@ -23450,10 +23445,10 @@ static int sub_0000000140CCD5A0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int
         return 1;
     int nLocal1 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 844);
     D2InventoryStrc* pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 844);
-    Object_140A6A9A0* pLocal3 = (Object_140A6A9A0*)sub_0000000140A6AB90(pLocal2, nLocal1);
+    D2InventoryStashStrc* pLocal3 = (D2InventoryStashStrc*)sub_0000000140A6AB90(pLocal2, nLocal1);
     if (nArg5 && sub_0000000140A6AC30(pLocal3))
         return 2;
-    if (!sub_0000000140A6AC50((Object_140A6A9A0 const*)pLocal3))
+    if (!sub_0000000140A6AC50((D2InventoryStashStrc const*)pLocal3))
         return 4;
     if (nArg4 != 4)
         return 3;
@@ -23467,12 +23462,12 @@ static int sub_0000000140CCD6C0(void* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned 
         return 1;
     int nLocal1 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 874);
     D2InventoryStrc* pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 874);
-    Object_140A6A9A0* pLocal3 = (Object_140A6A9A0*)sub_0000000140A6AB90(pLocal2, nLocal1);
+    D2InventoryStashStrc* pLocal3 = (D2InventoryStashStrc*)sub_0000000140A6AB90(pLocal2, nLocal1);
     if (!pLocal3)
         return 2;
     if (nArg4 && sub_0000000140A6AC30(pLocal3))
         return 3;
-    if (!sub_0000000140A6AC50((Object_140A6A9A0 const*)pLocal3))
+    if (!sub_0000000140A6AC50((D2InventoryStashStrc const*)pLocal3))
         return 4;
     return 0;
 }
@@ -24602,7 +24597,7 @@ int Handle_CCMD_OPERATE_WARP(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     }
     void* pLocal3 = 0;
     int nLocal4 = 0;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)UnitGetRoom((UNIT*)pArg2)), (ROOM***)(&pLocal3), &nLocal4);
+    RoomGetClientRooms((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pArg2)), (ROOM***)(&pLocal3), &nLocal4);
     void* pLocal5 = 0;
     unsigned int nLocal6 = 0;
     for (; nLocal6 < (unsigned int)nLocal4 && !pLocal5; ++nLocal6)
@@ -24750,7 +24745,7 @@ int Handle_CCMD_LOOTCORPSE(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg
     if ((unsigned int)sub_00000001409A2640(pArg2, pLocal5) > 8 || UNITS_TestCollisionBetweenInteractingUnits(pArg2, pLocal5, 0x804))
         return 4;
     D2InventoryStrc* pLocal12 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0xA92);
-    int nLocal13 = ((int(*)(Object_140A70680*))INVENTORYGetLinkUnitId)((Object_140A70680*)pLocal12);
+    int nLocal13 = ((int(*)(D2InventoryStrc*))INVENTORYGetLinkUnitId)(pLocal12);
     if (nLocal13 != tLocal1.n05)
     {
         Object_140CD17F0_6 tLocal14;
@@ -26009,7 +26004,7 @@ static int sub_0000000140CD89C0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int n
             return 3;
         }
         int nLocal4;
-        if (UnitGetItemCode((UNIT*)pLocal2) == 0x20786F62 && INVENTORY_GetFreePosition((Object_140A74310*)UNITS_GetInventory(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x100C), (UNIT*)pLocal1, sub_00000001409F8DC0(pArg2, 3, (*(E8*)&pArg1->gameVersion) != (E8)1), &nLocal4, &nLocal4, 3))
+        if (UnitGetItemCode((UNIT*)pLocal2) == 0x20786F62 && INVENTORY_GetFreePosition((D2InventoryStrc*)UNITS_GetInventory(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x100C), (UNIT*)pLocal1, sub_00000001409F8DC0(pArg2, 3, (*(E8*)&pArg1->gameVersion) != (E8)1), &nLocal4, &nLocal4, 3))
         {
             return 4;
         }
@@ -27207,7 +27202,7 @@ int Handle_CCMD_QUICKDISPLACEITEMS(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
             unsigned int nLocal61;
             int nLocal65;
             int nLocal64;
-        if (!INVENTORY_GetFreePosition((Object_140A74310*)pLocal59, (UNIT*)pLocal17, nLocal58, &nLocal60, &nLocal61, tLocal2.n16) || (nLocal62 = sub_0000000140CCD4C0(nLocal60, nLocal61), nLocal63 = sub_0000000140CCD490(tLocal2.n09), nLocal64 = nLocal62, nLocal65 = sub_0000000140CCD530(tLocal2.n16), pLocal66 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal67), nLocal65, nLocal64), nLocal68 = nLocal63, nLocal69 = sub_0000000140CCD530(tLocal2.n16), pLocal70 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal71), nLocal69, nLocal68), ((Class_140A6A550*)pLocal70)->operator!=(pLocal66)))
+        if (!INVENTORY_GetFreePosition((D2InventoryStrc*)pLocal59, (UNIT*)pLocal17, nLocal58, &nLocal60, &nLocal61, tLocal2.n16) || (nLocal62 = sub_0000000140CCD4C0(nLocal60, nLocal61), nLocal63 = sub_0000000140CCD490(tLocal2.n09), nLocal64 = nLocal62, nLocal65 = sub_0000000140CCD530(tLocal2.n16), pLocal66 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal67), nLocal65, nLocal64), nLocal68 = nLocal63, nLocal69 = sub_0000000140CCD530(tLocal2.n16), pLocal70 = sub_0000000140A6A120((Object_140A6A120*)(&tLocal71), nLocal69, nLocal68), ((Class_140A6A550*)pLocal70)->operator!=(pLocal66)))
         {
                 Object_140CDECC0_29 tLocal72;
             return sub_0000000140D22840((Object_140D22840_2*)sub_0000000140D00C50(&tLocal72, &pArg1, &pArg2, &tLocal2));
@@ -27533,7 +27528,7 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
     memcpy(&tLocal1, pArg3, (long long)nArg4);
     void* pLocal2 = 0;
     int nLocal3 = 0;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)UnitGetRoom((UNIT*)pArg2)), (ROOM***)(&pLocal2), &nLocal3);
+    RoomGetClientRooms((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pArg2)), (ROOM***)(&pLocal2), &nLocal3);
     void* pLocal4 = 0;
     unsigned int nLocal5 = 0;
     for (; nLocal5 < (unsigned int)nLocal3 && !pLocal4; ++nLocal5)
@@ -27561,7 +27556,7 @@ int Handle_CCMD_BANKGOLD(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4)
             return sub_0000000140D38680((Object_140D38680_2*)sub_0000000140D035A0(&tLocal9, &pArg1, &pArg2));
         }
         pLocal8 = SUNIT_GetServerUnit(pArg1, 0, tLocal1.n01);
-        if (!pLocal8 || !StatsGetState((UNIT*)pLocal8, 186) || INVENTORYGetLinkUnitId((D2InventoryStrc*)((Object_140A70680*)UNITS_GetInventory((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156F))) != UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156F))
+        if (!pLocal8 || !StatsGetState((UNIT*)pLocal8, 186) || INVENTORYGetLinkUnitId((D2InventoryStrc*)((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pLocal8, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156F))) != UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x156F))
         {
             Object_140CE1720_4 tLocal10;
             return sub_0000000140D2C510((Object_140D2C510_2*)sub_0000000140D01EC0(&tLocal10, &pArg1, &pArg2, &pLocal8));
@@ -28017,7 +28012,7 @@ int Handle_CCMD_GET_QUEST_DIALOG(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
     sub_0000000140B00C70((Object_140B00AA0*)pLocal5, (Object_140B00C70_1*)(&tLocal8.n06));
     sub_0000000140B00A30((Unk_1401979B0_Cache*)pLocal5);
     EVENT_DeleteEvent(pArg1, (UNIT*)pLocal3, 2, 0);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pLocal3), 2, pArg1->nFrame + 1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pLocal3), 2, pArg1->nFrame + 1, 0, 0, 0);
     D2GAME_PACKETS_SendPacket0x27(UnitGetClient((UNIT*)pArg2), &tLocal8);
     void* pLocal9 = UnitGetClient((UNIT*)pArg2);
     void* pLocal10 = pArg1;
@@ -28890,7 +28885,7 @@ int Handle_CCMD_REQUESTQUESTSTATUS(void* pArg1, void* pArg2, void* pArg3, int nA
 {
 #line 6703 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     BC_ASSERT_TEXT((long long)nArg4 == 1, "len == sizeof(CCmd)");
-    sub_0000000140D9CA50((Object_140D9CD70_2*)pArg1, (UNIT*)pArg2);
+    sub_0000000140D9CA50((D2GameStrc*)pArg1, (UNIT*)pArg2);
     return 0;
 }
 
@@ -29014,7 +29009,7 @@ int Handle_CCMD_WARP_TO_WAYPOINT(D2GameStrc* pArg1, void* pArg2, void* pArg3, in
     }
     void* pLocal25 = 0;
     int nLocal26 = 0;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)UnitGetRoom((UNIT*)pArg2)), (ROOM***)(&pLocal25), &nLocal26);
+    RoomGetClientRooms((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pArg2)), (ROOM***)(&pLocal25), &nLocal26);
     void* pLocal27 = 0;
     unsigned int nLocal28 = 0;
     for (; nLocal28 < (unsigned int)nLocal26 && !pLocal27; ++nLocal28)
@@ -29130,7 +29125,7 @@ int Handle_CCMD_UNITREMOVEDBYCLIENT(void* pArg1, void* pArg2, void* pArg3, int n
     {
         void* pLocal5 = 0;
         int nLocal6 = 0;
-        RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal2), (ROOM***)(&pLocal5), &nLocal6);
+        RoomGetClientRooms((ROOM*)((ROOM*)pLocal2), (ROOM***)(&pLocal5), &nLocal6);
         unsigned int nLocal7 = 0;
         for (; nLocal7 < (unsigned int)nLocal6 && !pLocal4; ++nLocal7)
         {
@@ -29582,7 +29577,7 @@ int Handle_CCMD_GIVETOHIREABLE(D2GameStrc* pArg1, void* pArg2, void* pArg3, int 
     UNITS_RefreshInventory((UNIT*)pArg2, 1);
     UNITS_RefreshInventory((UNIT*)pLocal3, 1);
     EVENT_DeleteEvent(pArg1, (UNIT*)pLocal3, 3, 0);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pLocal3), 3, pArg1->nFrame + 1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pLocal3), 3, pArg1->nFrame + 1, 0, 0, 0);
     if (pLocal22)
     {
         SUNIT_AttachSound((UNIT*)pLocal3, 94, (UNIT*)pArg2);
@@ -30169,7 +30164,7 @@ int Handle_CCMD_CLIENTSHARE(void* pArg1, void* pArg2, long long nArg3, int nArg4
     void* pLocal1 = UnitGetClient((UNIT*)pArg2);
 #line 7862 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp"
     BC_ASSERT_TEXT(pArg2 == ClientGetControlUnit((SCLIENT*)pLocal1, 0), "player == ClientGetControlUnit(client)");
-    ClientSetShareData((Object_140C871D0*)pLocal1, nArg3, *(unsigned char*)&nArg4);
+    ClientSetShareData((SCLIENT*)pLocal1, nArg3, *(unsigned char*)&nArg4);
     ClientSetClientHasShareData(pLocal1, 1);
     return 0;
 }
@@ -33047,7 +33042,7 @@ static int sub_0000000140D2C510(Object_140D2C510_2* pArg1)
     {
         int nLocal6;
         if (*pArg1->p10)
-            nLocal6 = ((int(*)(Object_140A70680*))INVENTORYGetLinkUnitId)((Object_140A70680*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(*pArg1->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1570));
+            nLocal6 = ((int(*)(D2InventoryStrc*))INVENTORYGetLinkUnitId)((D2InventoryStrc*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(*pArg1->p10, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsg.cpp", 0x1570));
         else
             nLocal6 = 0;
         int nLocal7;

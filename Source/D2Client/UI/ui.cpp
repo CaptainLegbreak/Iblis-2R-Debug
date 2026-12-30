@@ -91,7 +91,7 @@ struct Object_1409F7770_1;
 struct Object_140A8D820_1;
 struct Object_140F887E0_1;
 struct PropertyStore;
-struct Room;
+struct ROOM;
 struct String_140BBDA90;
 struct TerrorZoneLevelGroupTxt;
 struct Unit;
@@ -1440,7 +1440,7 @@ void sub_00000001404043D0(void* pArg1)
         {
             void* pLocal33 = UnitGetRoom((UNIT*)pArg1);
             int nLocal34 = UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 0x435);
-            int nLocal35 = sub_000000014090C6D0(UnitGetGameVersion((UNIT const*)pArg1), (Object_14090C6D0*)pLocal33, nLocal34);
+            int nLocal35 = sub_000000014090C6D0(UnitGetGameVersion((UNIT const*)pArg1), (ROOM*)pLocal33, nLocal34);
             D2LevelsTxt* pLocal36 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal35);
             if (!pLocal36)
             {
@@ -2267,7 +2267,7 @@ static int sub_0000000140407690(UNIT* pArg1, int nArg2, int nArg3)
         nLocal1 = nArg3;
         int nLocal2 = nArg2;
         UNIT* pLocal3 = UnitGetControl(UnitGetControlIndex());
-        bool bLocal4 = sub_00000001409F4750(pArg1) && CUNIT_IsHostileTo(pLocal3, pArg1, -1) && !DungeonTestRoomTown((Room*)UnitGetRoom(pLocal3));
+        bool bLocal4 = sub_00000001409F4750(pArg1) && CUNIT_IsHostileTo(pLocal3, pArg1, -1) && !DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal3));
         int nLocal5 = sub_0000000140511370(UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp", 347));
         if (!bLocal4 && nLocal5 > 0)
             nLocal2 = nLocal5 * nArg2 / 100;
@@ -2323,7 +2323,7 @@ void sub_00000001404078F0(void* pArg1, void* pArg2, unsigned char nArg3)
     unsigned char nLocal9 = 0;
     if (UnitGetMode((UNIT const*)pArg1) == 12)
     {
-        if (DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg1)))
+        if (DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg1)))
         {
             return;
         }

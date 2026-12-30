@@ -14,7 +14,7 @@ struct D2UnitFindArgStrc;
 struct D2UnitFindDataStrc;
 struct D2UnitFindStrc;
 struct D2UnitsFoundStrc;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct Object_140AE6180;
 struct Unit;
@@ -111,7 +111,7 @@ void QUESTSFX_SpawnCompellingOrbMissile(D2GameStrc* pArg1, UNIT* pArg2)
     {
         ((void(*)(UNIT*, int))UNITS_ChangeAnimMode)(hStairs, 1);
         D2ObjectsTxt* pLocal4 = (D2ObjectsTxt*)((void*(*)(unsigned char, int))sub_0000000140A82780)(pArg1->gameVersion, 386);
-        ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((Game*)pArg1, (Unit*)hStairs, 1, (pLocal4->FrameCnt[1] >> 8) + pArg1->nFrame, 0, 0, 0);
+        ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)(pArg1, (Unit*)hStairs, 1, (pLocal4->FrameCnt[1] >> 8) + pArg1->nFrame, 0, 0, 0);
     }
 }
 

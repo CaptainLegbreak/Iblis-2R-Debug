@@ -9,7 +9,7 @@
 
 
 struct D2StatListExStrc;
-struct Game;
+struct D2GameStrc;
 struct TStats;
 struct Object_140E94630;
 struct Object_140E94630_1;
@@ -177,15 +177,15 @@ void GameApplyClientBonuses(D2GameStrc* game, SCLIENT* hClient, UNIT* hPlayer)
     void* pLocal6;
     void* pLocal7 = *(void**)sub_0000000140E95930(&pLocal6, &nLocal5);
     void* pLocal8 = pLocal7;
-    void* pLocal9 = sub_0000000140E96830(&hClient->n150);
-    void* pLocal10 = sub_0000000140E96620(&hClient->n150);
+    void* pLocal9 = sub_0000000140E96830(&hClient->t150);
+    void* pLocal10 = sub_0000000140E96620(&hClient->t150);
     if (sub_0000000140E95820((Object_140E95240*)pLocal10, pLocal9, pLocal8))
         return;
     Object_140E94870_1 tLocal11;
     sub_0000000140E95B30(&tLocal11);
     Object_140E95DA0 tLocal12;
     sub_0000000140E95890(&tLocal12, &tLocal11, &game, &hPlayer);
-    void* pLocal13 = &hClient->n150;
+    void* pLocal13 = &hClient->t150;
     Object_140E95240* pLocal14 = (Object_140E95240*)sub_0000000140E96620(pLocal13);
     for (Object_140E95240* pLocal15 = (Object_140E95240*)sub_0000000140E96830(pLocal13); pLocal14 != pLocal15; ++pLocal14)
     {
@@ -366,7 +366,7 @@ static void* sub_0000000140E95DA0(Object_140E95DA0* pArg1, void* pArg2)
             ((Object_140E95DA0_5*)sub_0000000140E95BC0((Object_140E95BC0*)pLocal9, &pArg2))->p00 = pLocal8;
             sub_0000000140911120((UNIT*)pArg1->p10->p00, (D2StatListExStrc*)pLocal8, 1);
             sub_0000000140915950((TStats*)pLocal8, (void*)sub_0000000140E94D70);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->p08->p00), (UNIT*)((Unit*)pArg1->p10->p00), 12, nLocal5, 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pArg1->p08->p00), (UNIT*)((Unit*)pArg1->p10->p00), 12, nLocal5, 0, 0, 0);
         }
     }
     void* pLocal10 = pArg1->p00;

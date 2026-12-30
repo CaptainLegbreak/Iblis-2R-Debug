@@ -1,4 +1,4 @@
-// Source/D2Client/Game/scroll.cpp
+// Source/D2Client/D2GameStrc/scroll.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 16 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -23,10 +23,7 @@ struct Object_1403F43B0;
 struct Object_1403F45C0;
 struct Object_1403F46F0_2;
 struct Object_1403F46F0_3;
-struct Object_14090B810;
-struct Object_14090B890;
-struct Object_14090B9F0;
-struct Object_14090D790;
+struct ROOM;
 struct Object_1409E8980;
 struct D2DynamicPathStrc;
 struct Object_143EAE470;
@@ -124,7 +121,7 @@ extern Object_1403F3D10_3 g_0000000145BDEE20[];   // 0x0000000145BDEE20
 
 static void sub_00000001403F3900(UNIT* pArg1);
 static void sub_00000001403F3D10(Object_1403F3D10* pArg1, Object_140413BF0* pArg2);
-static void sub_00000001403F3EC0(Object_14090B890* pArg1);
+static void sub_00000001403F3EC0(ROOM* pArg1);
 static void sub_00000001403F45C0(void* pArg1, int nArg2);
 static void sub_00000001403F46F0(void* pArg1, int nArg2);
 
@@ -362,7 +359,7 @@ static void sub_00000001403F3D10(Object_1403F3D10* pArg1, Object_140413BF0* pArg
 }
 
 // 0x00000001403F3EC0
-static void sub_00000001403F3EC0(Object_14090B890* pArg1)
+static void sub_00000001403F3EC0(ROOM* pArg1)
 {
     Object_1403F3D10 tLocal1;
     DUNGEON_GetRoomCoordinates(pArg1, &tLocal1);
@@ -403,7 +400,7 @@ void sub_00000001403F4090()
     RoomGetClientRooms(pLocal1, (ROOM***)(&pLocal2), &nLocal3);
     for (int nLocal4 = 0; nLocal4 < nLocal3; ++nLocal4)
     {
-        sub_00000001403F3EC0((Object_14090B890*)(pLocal2[nLocal4]));
+        sub_00000001403F3EC0((ROOM*)(pLocal2[nLocal4]));
     }
 }
 
@@ -413,7 +410,7 @@ void sub_00000001403F4100()
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UnitGetRoom((UNIT*)pLocal1);
     Object_1403F4100 tLocal3;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pLocal2, &tLocal3);
+    DUNGEON_GetRoomCoordinates((ROOM*)pLocal2, &tLocal3);
     int nLocal4 = tLocal3.n00;
     int nLocal5 = tLocal3.n04;
     int nLocal6 = tLocal3.n00 + tLocal3.n08;
@@ -503,10 +500,10 @@ static void sub_00000001403F45C0(void* pArg1, int nArg2)
 static void sub_00000001403F46F0(void* pArg1, int nArg2)
 {
     int nLocal2;
-    void* pLocal1 = DUNGEON_GetWallTilesFromRoom((Object_14090B810*)pArg1, &nLocal2);
+    void* pLocal1 = DUNGEON_GetWallTilesFromRoom((ROOM*)pArg1, &nLocal2);
     pLocal1 || !nLocal2 || (_wassert(L"ptWallTiles || !nWallTiles", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\scroll.cpp", 671), 0);
     Object_1403F3D10 tLocal3;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg1, &tLocal3);
+    DUNGEON_GetRoomCoordinates((ROOM*)pArg1, &tLocal3);
     unsigned int nLocal4 = 0;
     for (; nLocal4 < (unsigned int)nLocal2; ++nLocal4)
     {
@@ -552,7 +549,7 @@ static void sub_00000001403F46F0(void* pArg1, int nArg2)
     {
         return;
     }
-    Object_1403F46F0_3* pLocal11 = (Object_1403F46F0_3*)sub_000000014090D790((Object_14090D790*)pArg1);
+    Object_1403F46F0_3* pLocal11 = (Object_1403F46F0_3*)sub_000000014090D790((ROOM*)pArg1);
     while (pLocal11)
     {
         int aLocal12[4];

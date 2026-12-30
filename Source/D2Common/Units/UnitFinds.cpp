@@ -10,12 +10,11 @@
 
 
 struct D2FieldStrc;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_140AE6180;
 struct Object_140AE6460;
 struct Object_140AE6900;
 struct Object_140AE69C0;
-struct Room;
 
 
 typedef int (*Fn_140AE6180)(bool, void*, void*);
@@ -125,7 +124,7 @@ void* UnitFindNearestXY(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, 
     BC_ASSERT(hRoom);
     void* pLocal2;
     int nLocal3;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)hRoom), (ROOM***)(&pLocal2), &nLocal3);
+    RoomGetClientRooms((ROOM*)((ROOM*)hRoom), (ROOM***)(&pLocal2), &nLocal3);
     void* pLocal4 = 0;
     int nLocal5 = 0;
     int nLocal6 = 0xFFFF;
@@ -169,11 +168,11 @@ int UNITFINDS_InitializeUnitFindData(unsigned char nArg1, Object_140AE6180* ufDa
         LOGMANAGER_LogWritePrefixedLine((char const*)g_0000000145CEDBF4, (char const*)"    nX = %d, nY = %d, nRange = %d", ufData->n34, ufData->n38, ufData->n3C);
         return 0;
     }
-    Room** pLocal1;
+    ROOM** pLocal1;
     unsigned int nLocal2;
     if (!sub_0000000140AE6900(ufData->p18, ufData->n34, ufData->n38, ufData->n3C))
     {
-        pLocal1 = (Room**)(&ufData->p18);
+        pLocal1 = (ROOM**)(&ufData->p18);
         nLocal2 = 1;
     }
     else
@@ -282,7 +281,7 @@ int UNITFINDS_TestUnit(UNIT* pArg1, Object_140AE6460* pArg2)
         return 0;
     if (ptData->n00 & 0x400 && !sub_00000001409F47B0(pArg1))
         return 0;
-    if (ptData->n00 & 0x100 && DungeonTestRoomTown((Room*)UnitGetRoom(pArg1)))
+    if (ptData->n00 & 0x100 && DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg1)))
         return 0;
     if (ptData->n00 & 0x200)
     {

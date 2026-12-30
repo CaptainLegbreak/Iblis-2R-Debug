@@ -28,7 +28,7 @@ struct D2QuestDifficultyStrc;
 struct D2QuestObjectArgStrc;
 struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
-struct Game;
+struct D2GameStrc;
 struct IAllocator;
 struct MissileParams;
 struct Object_14090C150;
@@ -37,10 +37,7 @@ struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140B00AA0;
 struct Object_140B00C70_1;
-struct Object_140C903A0;
-struct D2GameStrc;
 struct Object_140D9CD70;
-struct Object_140D9CD70_2;
 struct Object_140D9DD40;
 struct Object_140D9DDB0;
 struct Object_140D9DEA0;
@@ -85,7 +82,6 @@ struct Object_140EA3550_2;
 struct Object_140EA8060;
 struct Object_140EABE50_1;
 struct Object_140EAD110;
-struct Object_140F10800;
 struct Object_140F10A00;
 struct Object_140F11250;
 struct Object_140F11570;
@@ -126,7 +122,7 @@ struct Unk_1401979B0_Cache;
 bool sub_0000000140D9AFE0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4);   // 0x0000000140D9AFE0
 int sub_0000000140D9B350(void* pArg1);   // 0x0000000140D9B350
 void* sub_0000000140D9B3D0(D2GameStrc* pArg1);   // 0x0000000140D9B3D0
-int QuestIsActive(Game* hGame, int eQuest);   // 0x0000000140D9B420
+int QuestIsActive(D2GameStrc* hGame, int eQuest);   // 0x0000000140D9B420
 void GAME_InitQuestManager(D2GameStrc* pArg1);   // 0x0000000140D9B510
 void GameFree_QuestControl(D2GameStrc* pArg1);   // 0x0000000140D9B790
 void sub_0000000140D9B880(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D9B880
@@ -144,9 +140,9 @@ void sub_0000000140D9C140(void* pArg1, void* pArg2);   // 0x0000000140D9C140
 void sub_0000000140D9C1A0(void* pArg1, UNIT* pArg2, unsigned char nArg3);   // 0x0000000140D9C1A0
 void sub_0000000140D9C2E0(void* pArg1, UNIT* pArg2, int nArg3, void* pArg4);   // 0x0000000140D9C2E0
 void QUESTS_RunTimers(D2GameStrc* ptGame);   // 0x0000000140D9C540
-void sub_0000000140D9CA50(Object_140D9CD70_2* pArg1, UNIT* pArg2);   // 0x0000000140D9CA50
+void sub_0000000140D9CA50(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140D9CA50
 void sub_0000000140D9CCB0(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D9CCB0
-void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, Object_140D9CD70_2* game, void* pArg3);   // 0x0000000140D9CD70
+void* sub_0000000140D9CD70(Object_140D9CD70* pArg1, D2GameStrc* game, void* pArg3);   // 0x0000000140D9CD70
 void sub_0000000140D9CF70(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, int nArg4, int nArg5);   // 0x0000000140D9CF70
 int sub_0000000140D9D490(void* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x0000000140D9D490
 int sub_0000000140D9D540(void* pArg1, void* pArg2, int nArg3, void* pArg4);   // 0x0000000140D9D540
@@ -245,7 +241,7 @@ void sub_0000000140F10050(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140F100
 int sub_0000000140F10110(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140F10110
 int sub_0000000140F102F0(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140F102F0
 int sub_0000000140F10680(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140F10680
-int Game_TrySpawnInTown_Limited(Object_140F10800* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140F10800
+int Game_TrySpawnInTown_Limited(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140F10800
 int sub_0000000140F10A00(Object_140F10A00* pArg1);   // 0x0000000140F10A00
 int sub_0000000140F11570(Object_140F11570* pObjectParam);   // 0x0000000140F11570
 int ACT1Q4_OperateCainGibbet(D2QuestObjectArgStrc* pObjectParam);   // 0x0000000140F11890
@@ -596,7 +592,7 @@ void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 void LEVEL_WarpUnit(void*, void*, int, int);   // 0x0000000140C8F4B0
 bool sub_0000000140C8FFD0(void*);   // 0x0000000140C8FFD0
 void sub_0000000140C900A0(void*, void*, unsigned char);   // 0x0000000140C900A0
-void sub_0000000140C90480(Object_140C903A0*, unsigned char);   // 0x0000000140C90480
+void sub_0000000140C90480(D2GameStrc*, unsigned char);   // 0x0000000140C90480
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 UNIT* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50

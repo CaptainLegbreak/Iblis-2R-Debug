@@ -34,9 +34,9 @@ struct D2TargetGridStrc;
 struct D2TargetQueriesStrc;
 struct D2TargetQueryStrc;
 struct D2TargetRowStrc;
-struct Game;
+struct D2GameStrc;
 struct IntSettings;
-struct Object_14090BDD0;
+struct ROOM;
 struct Object_140ADBD30;
 struct Object_140EFE7C0;
 struct Object_140EFE7C0_1;
@@ -124,7 +124,6 @@ struct Object_140F0D390_3;
 struct Object_140F0D390_4;
 struct Object_140F0D390_5;
 struct Object_140F0E250;
-struct Room;
 
 
 typedef void (*D2SearchCallback)(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hFound, D2PetInitSearchStrc* pSearch);
@@ -1081,7 +1080,7 @@ void sub_0000000140EFE7C0(void* pArg1, void* pArg2, void* pArg3)
         ((IntSettings*)(&tLocal2.n18))->IntSettings::~IntSettings();
         return;
     }
-    if (!DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pArg2)) && (!pLocal1 || !DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal1))) && ((bool(*)(void*, void*, void*, void*))sub_0000000140F05E70)(pArg1, pArg2, pLocal1, &tLocal2.n18))
+    if (!DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pArg2)) && (!pLocal1 || !DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal1))) && ((bool(*)(void*, void*, void*, void*))sub_0000000140F05E70)(pArg1, pArg2, pLocal1, &tLocal2.n18))
     {
         sub_0000000140F0C100(&tLocal3);
         ((IntSettings*)(&tLocal2.n18))->IntSettings::~IntSettings();
@@ -1379,7 +1378,7 @@ static void sub_0000000140EFFE60(D2GameStrc* pArg1, void* pArg2)
     int nLocal2 = EVENT_GetEventFrame(pArg1, pArg2, 2, 0);
     if (nLocal2 <= 0 || nLocal2 > pArg1->nFrame + 50)
     {
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)pArg2, 2, pArg1->nFrame + 50, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)pArg2, 2, pArg1->nFrame + 50, 0, 0, 0);
     }
 }
 
@@ -2021,7 +2020,7 @@ static unsigned char sub_0000000140F026A0(UNIT* pArg1, UNIT* pArg2, unsigned int
         return 0;
     *pArg7 = 1;
     *pArg8 = 1;
-    if (sub_000000014090BDD0((Object_14090BDD0*)UnitGetRoom(pArg1)))
+    if (sub_000000014090BDD0((ROOM*)UnitGetRoom(pArg1)))
         return 0;
     else if (UnitGetType(pArg2) != 1 || AIUTIL_CheckAiControlFlag((D2AiControlStrc*)CMNACCESS_GetMonsterUnk30(pArg2), 8))
         return 0;

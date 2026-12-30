@@ -18,9 +18,8 @@ struct D2PetInfoStrc;
 struct UNIT;
 struct MonsterData;
 struct Object_1409D5AE0;
-struct Object_140CAB2E0;
+struct D2GameStrc;
 struct Object_140E08080;
-struct Object_140E7F4E0;
 
 enum class D2DataSet : unsigned char
 {
@@ -100,7 +99,7 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
     sub_00000001409F4550(hMerc, 1);
     SUNIT_SetAlignment(hMerc, 2, 0);
     if (!bKeepTarget)
-        sub_0000000140E7F4E0((Object_140E7F4E0*)ptGame, hMerc, 0, UnitGetTargetListNo(hPlayer));
+        sub_0000000140E7F4E0(ptGame, hMerc, 0, UnitGetTargetListNo(hPlayer));
     UNIT* hOldMerc = sub_0000000140D78200(ptGame, hPlayer, 7, 1);
     if (hOldMerc)
     {
@@ -142,7 +141,7 @@ void MONSTERAI_AssignHireling(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hMerc, un
         MONSTERAI_UpdateMercStatsAndSkills(ptGame, hPlayer, hMerc, nLevel);
         MONSTERAI_SendMercStats(ptGame, hPlayer, 1);
     }
-    D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hMerc, 19, 0);
+    D2GAME_BOSSES_AssignUMod(ptGame, hMerc, 19, 0);
     int n70 = 0;
     int n74 = 0;
     int n78 = 0;

@@ -28,11 +28,7 @@ struct Object_140651D90;
 struct Object_140656970;
 struct Object_140656C00;
 struct TStats;
-struct Object_140A6B210;
 struct Object_140A6C5F0_1;
-struct Object_140A6CA10;
-struct Object_140A70680;
-struct Object_140A74310;
 struct sub_0000000140355A80_Arg;
 struct sub_000000014035B680_Value;
 
@@ -739,7 +735,7 @@ void ITEM_HandleEquipItem(Object_14064AC50* pArg1)
     {
         nLocal8 = 4;
     }
-    if (!Inventory_RemoveItem((Object_140A6B210*)pLocal7, (UNIT*)pLocal6, nLocal8))
+    if (!Inventory_RemoveItem((D2InventoryStrc*)pLocal7, (UNIT*)pLocal6, nLocal8))
     {
         DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
         return;
@@ -890,7 +886,7 @@ void ITEM_HandleIndirectSwapBodyItem(Object_14064AC50* pArg1)
     {
         nLocal11 = 4;
     }
-    if (!Inventory_RemoveItem((Object_140A6B210*)pLocal7, (UNIT*)pLocal10, nLocal11))
+    if (!Inventory_RemoveItem((D2InventoryStrc*)pLocal7, (UNIT*)pLocal10, nLocal11))
     {
         DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
         return;
@@ -1173,7 +1169,7 @@ void ITEM_HandleShopItem(Object_14064AAF0* pArg1)
     ItemSetInvPage((UNIT*)pLocal7, tLocal3.bPage);
     void* pLocal14;
     int nLocal15;
-    if (!INVENTORY_CanItemBePlaced((Object_140A74310*)pLocal6, (UNIT*)pLocal7, tLocal3.n04, tLocal3.n06, sub_00000001409F8DC0((UNIT*)pLocal5, tLocal3.bPage, !sub_000000014036B040()), (UNIT**)(&pLocal14), &nLocal15, tLocal3.bPage))
+    if (!INVENTORY_CanItemBePlaced((D2InventoryStrc*)pLocal6, (UNIT*)pLocal7, tLocal3.n04, tLocal3.n06, sub_00000001409F8DC0((UNIT*)pLocal5, tLocal3.bPage, !sub_000000014036B040()), (UNIT**)(&pLocal14), &nLocal15, tLocal3.bPage))
     {
         return;
     }
@@ -1204,7 +1200,7 @@ void ITEM_HandlePutInBelt(Object_14064AAF0* pArg1)
     UNITS_SetYForStaticUnit((UNIT*)pLocal5, tLocal3.n06);
     void* pLocal6 = UnitGetInventoryEx((UNIT*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x8DA);
     pLocal6 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0x8DB), 0);
-    if (Inventory_RemoveItem((Object_140A6B210*)pLocal6, (UNIT*)pLocal5, 2))
+    if (Inventory_RemoveItem((D2InventoryStrc*)pLocal6, (UNIT*)pLocal5, 2))
     {
         INVENTORY_PlaceItemInBeltSlot(pLocal6, (UNIT*)pLocal5, UnitGetGameX((UNIT*)pLocal5));
     }
@@ -1332,7 +1328,7 @@ void ITEM_HandleAutoUnequip(Object_14064AC50* pArg1)
         }
         if (INVENTORY_PlaceItemAtInventoryPage(pLocal6, pLocal7, tLocal3.n04, tLocal3.n06, nLocal5, 1, 0))
         {
-            if (Inventory_RemoveItem((Object_140A6B210*)pLocal6, (UNIT*)pLocal7, 1))
+            if (Inventory_RemoveItem((D2InventoryStrc*)pLocal6, (UNIT*)pLocal7, 1))
             {
                 ItemSetBodyLoc((UNIT*)pLocal7, 0);
                 Inventory_SetContainer((D2InventoryStrc*)pLocal6, 0);
@@ -1399,7 +1395,7 @@ void ITEM_HandleItemToSocket(Object_14064AC50* pArg1)
     }
     void* pLocal6 = UnitGetInventoryEx((UNIT*)pLocal4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB34);
     pLocal6 || (_wassert(L"hInventory", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xB35), 0);
-    if (Inventory_RemoveItem((Object_140A6B210*)pLocal6, (UNIT*)pLocal5, 1))
+    if (Inventory_RemoveItem((D2InventoryStrc*)pLocal6, (UNIT*)pLocal5, 1))
     {
         if (!ITEMS_CheckIfFlagIsSet(tLocal3.dwFlags, 8))
         {
@@ -1469,7 +1465,7 @@ void ITEM_HandleGridItemToBody(Object_14064AC50* pArg1)
     {
         nLocal9 = 4;
     }
-    if (!Inventory_RemoveItem((Object_140A6B210*)pLocal6, (UNIT*)pLocal7, nLocal9))
+    if (!Inventory_RemoveItem((D2InventoryStrc*)pLocal6, (UNIT*)pLocal7, nLocal9))
     {
         DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
         return;
@@ -1519,7 +1515,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
         return 0;
     }
 #line 3024 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"
-    if (StatsGetState((UNIT*)hUnit, 186) && !BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0)) == UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0), "!StatsGetState(hUnit, UNIT_STATE_SHAREDSTASH) || INVENTORYGetLinkUnitId(UnitGetInventory(hUnit)) == UnitGetId(hCtrlUnit)"))
+    if (StatsGetState((UNIT*)hUnit, 186) && !BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)hUnit, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0)) == UnitGetIdEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xBD0), "!StatsGetState(hUnit, UNIT_STATE_SHAREDSTASH) || INVENTORYGetLinkUnitId(UnitGetInventory(hUnit)) == UnitGetId(hCtrlUnit)"))
     {
         return 0;
     }
@@ -1616,7 +1612,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
             {
                 nLocal20 = 4;
             }
-            if (!Inventory_RemoveItem((Object_140A6B210*)pLocal7, (UNIT*)pLocal1, nLocal20))
+            if (!Inventory_RemoveItem((D2InventoryStrc*)pLocal7, (UNIT*)pLocal1, nLocal20))
             {
                 DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
                 return 0;
@@ -1669,7 +1665,7 @@ void* ITEM_HandleBodyGridSwap(Object_14064AC50* pArg1)
                 tInfo.bMode == 2 || (_wassert(L"tInfo.bMode == ITEM_MODE_INVBELT", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp", 0xC54), 0);
                 UNITS_SetXForStaticUnit((UNIT*)pLocal1, tInfo.n04);
                 UNITS_SetYForStaticUnit((UNIT*)pLocal1, tInfo.n06);
-                if (Inventory_RemoveItem((Object_140A6B210*)pLocal7, (UNIT*)pLocal1, 2))
+                if (Inventory_RemoveItem((D2InventoryStrc*)pLocal7, (UNIT*)pLocal1, 2))
                 {
                     if (!INVENTORY_PlaceItemInBeltSlot(pLocal7, (UNIT*)pLocal1, UnitGetGameX((UNIT*)pLocal1)))
                     {
@@ -2211,7 +2207,7 @@ static void ITEM_ApplyItemStats(UNIT* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         if (nLocal6 == 1)
             pLocal8 = sub_0000000140ADD250(pArg2);
         if (pLocal8)
-            pLocal7 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal8);
+            pLocal7 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal8);
         if ((nLocal6 == 0 || nLocal6 == 1) && sub_00000001409FF3C0(pArg2))
         {
             int nLocal9 = 1;
@@ -2438,7 +2434,7 @@ static void sub_0000000140651D90(UNIT* pArg1)
     }
     Object_1406519D0 tLocal5;
     sub_00000001406519D0(pArg1, (Object_1406519D0*)(&tLocal5));
-    UNIT* pLocal6 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)UnitGetInventoryEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"), 505));
+    UNIT* pLocal6 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)UnitGetInventoryEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Item.cpp"), 505));
     UNIT* pLocal7 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal1);
     while (pLocal7)
     {
@@ -2731,7 +2727,7 @@ static void ITEM_HandleItemToBody(Object_14064AC50* pArg1, Object_14064AAF0_2* p
     {
         nLocal5 = 4;
     }
-    if (!Inventory_RemoveItem((Object_140A6B210*)pLocal4, (UNIT*)pLocal2, nLocal5))
+    if (!Inventory_RemoveItem((D2InventoryStrc*)pLocal4, (UNIT*)pLocal2, nLocal5))
     {
         DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
         return;
@@ -2844,7 +2840,7 @@ static void sub_00000001406534E0(Object_14064AC50* pArg1, Object_14064AAF0_2* pA
     {
         nLocal6 = 4;
     }
-    if (!Inventory_RemoveItem((Object_140A6B210*)pLocal2, (UNIT*)pLocal3, nLocal6))
+    if (!Inventory_RemoveItem((D2InventoryStrc*)pLocal2, (UNIT*)pLocal3, nLocal6))
     {
         DebugTrace("[INVENTORY ERROR] Trying to add a nullptr item!\n");
         return;

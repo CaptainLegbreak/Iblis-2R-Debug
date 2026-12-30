@@ -30,13 +30,12 @@ struct Object_140708800;
 struct Object_140708840;
 struct Object_140708840_1;
 struct Object_140709080_1;
-struct Object_14090BA80;
+struct ROOM;
 struct TStats;
 struct Object_1409D4600;
 struct Object_1409D5AE0;
 struct Object_140AF7E30_1;
 struct Object_140AF7FD0_1;
-struct Room;
 
 enum
 {
@@ -229,11 +228,11 @@ void SKILLS_ScanArea(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, vo
     int nLocal3 = nArg4 * nArg4;
     int nLocal5;
     void* pLocal4;
-    RoomGetClientRooms((Object_14090BA80*)pLocal1, &pLocal4, &nLocal5);
+    RoomGetClientRooms((ROOM*)pLocal1, &pLocal4, &nLocal5);
     unsigned int nLocal6 = 0;
     for (; nLocal6 < (unsigned int)nLocal5; ++nLocal6)
     {
-        if (nArg5 & 0x2000 && DungeonTestRoomTown((Room*)((long long*)pLocal4)[nLocal6]))
+        if (nArg5 & 0x2000 && DungeonTestRoomTown((ROOM*)((long long*)pLocal4)[nLocal6]))
         {
             continue;
         }
@@ -1779,7 +1778,7 @@ int SKILLS_CanScanUnit(UNIT* pArg1, UNIT* pArg2, int nArg3)
         return 0;
     if (nArg3 & 0x400 && !sub_00000001409F47B0(pArg2))
         return 0;
-    if (nArg3 & 0x100 && DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (nArg3 & 0x100 && DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
         return 0;
     if (nArg3 & 0x10000)
     {
@@ -2164,7 +2163,7 @@ static int SKILLS_StartClientSkill(void* pArg1, int nArg2, int nArg3, int nLevel
     if (!(pLocal2->flags[1] & ((int*)gdwBitMasks)[0]))
     {
         void* pLocal15 = UnitGetRoom((UNIT*)pArg1);
-        if (DungeonTestRoomTown((Room*)pLocal15))
+        if (DungeonTestRoomTown((ROOM*)pLocal15))
         {
             UNITS_SetUsedSkill((UNIT*)pArg1, 0, -1);
             Object_140709080_1 tLocal16;

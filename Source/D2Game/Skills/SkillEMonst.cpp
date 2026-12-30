@@ -47,7 +47,7 @@ struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
 struct D2UnitPacketListStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct NullOptStrc;
 struct Object_140CC5260_1;
@@ -56,7 +56,6 @@ struct Object_140E71810_2;
 struct Object_140E71810_4;
 struct D2CurseStrc;
 struct Object_140E74070;
-struct D2GameStrc;
 struct Unit;
 
 enum class DataSet : unsigned char
@@ -327,7 +326,7 @@ int SKILLITEM_HandleItemEffectSkill(D2GameStrc* pArg1, void* pArg2, int nArg3, i
     if (pArg1->nFrame < pLocal5->n24 && StatsGetState((UNIT*)pArg2, 12))
     {
         EVENT_DeleteEvent(pArg1, (UNIT*)pArg2, 1, 0);
-        EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 3, 0, 0, 0);
+        EVENT_SetEvent(pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 3, 0, 0, 0);
     }
     else
     {
@@ -693,7 +692,7 @@ int sub_0000000140E73440(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         return 0;
     SKILLS_GetPassiveState(hTarget, 104, 1);
     sub_0000000140A81DE0(hTarget);
-    sub_0000000140BF8050((Game*)ptGame, (UNIT*)(hUnit), (Unit*)hUnit, ptSkill->wAuraState, nSkillId, nSkillLevel);
+    sub_0000000140BF8050(ptGame, (UNIT*)(hUnit), (Unit*)hUnit, ptSkill->wAuraState, nSkillId, nSkillLevel);
     int nState = ptSkill->wAuraState;
     int nCastId = GetUnitCastId(hUnit);
     sub_0000000140BF4AA0(ptGame, hUnit, nSkillId, nSkillLevel, nCastId, 1, nState, (const short*)ptSkill->auraevent, (const short*)((int*)&ptSkill->auraeventfunc), 4);
@@ -873,7 +872,7 @@ static void sub_0000000140E74190(D2GameStrc* ptGame, UNIT* hUnit)
 {
     int nFrames = 13;
     EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 2, ptGame->nFrame + nFrames, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hUnit, 2, ptGame->nFrame + nFrames, 0, 0, 0);
 }
 
 // 0x0000000140E74210

@@ -16,7 +16,7 @@ struct UNIT;
 struct Object_140718140;
 struct Object_140719CA0_1;
 struct TStats;
-struct Room;
+struct ROOM;
 
 
 struct Object_140718140
@@ -66,7 +66,7 @@ void sub_0000000140717C90(UNIT* pArg1)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(ver))
         return;
     ROOM* pLocal4 = UnitGetRoom(pArg1);
-    if (DungeonTestRoomTown((Room*)pLocal4))
+    if (DungeonTestRoomTown((ROOM*)pLocal4))
         return;
     int nLocal5 = UnitGetGameX(pArg1);
     int nLocal6 = UnitGetGameY(pArg1);
@@ -282,10 +282,10 @@ int sub_00000001407188C0(UNIT* pArg1, int nArg2, int nArg3)
     case 0:
     case 1:
         pLocal10 = UnitGetRoom(pArg1);
-        if (!pLocal10 || DungeonTestRoomTown((Room*)pLocal10))
+        if (!pLocal10 || DungeonTestRoomTown((ROOM*)pLocal10))
             return 0;
         pLocal10 = UnitGetRoom(pLocal3);
-        if (!pLocal10 || DungeonTestRoomTown((Room*)pLocal10))
+        if (!pLocal10 || DungeonTestRoomTown((ROOM*)pLocal10))
             return 0;
         if (!CUNIT_IsHostileTo(pArg1, pLocal3, -1))
             return 0;
@@ -342,7 +342,7 @@ int sub_0000000140718BF0(UNIT* pArg1, int nArg2, int nArg3)
     if (!pLocal5)
         return 0;
     pLocal5 = COLLISION_GetRoomBySubTileCoordinates(pLocal5, nLocal4, nLocal3);
-    if (!(((unsigned char*)&pLocal1->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal5))
+    if (!(((unsigned char*)&pLocal1->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((ROOM*)pLocal5))
         return 0;
     int nLocal6 = sub_0000000140AE7590(ver, pArg1, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg2, nArg3);
     if (nLocal6 > 0)
@@ -492,7 +492,7 @@ int sub_0000000140719530(UNIT* pArg1, int nArg2, int nArg3)
     D2SkillsTxt* pLocal5 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(nLocal4, nArg2);
     if (!pLocal5)
         return 0;
-    if (!(((unsigned char*)&pLocal5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal1))
+    if (!(((unsigned char*)&pLocal5->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((ROOM*)pLocal1))
         return 0;
     return 1;
 }

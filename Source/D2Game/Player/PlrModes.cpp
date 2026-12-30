@@ -20,17 +20,15 @@ struct D2InventoryStrc;
 struct D2ItemSpotStrc;
 struct D2Record140A1D890Strc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct Object_140600F40;
 struct Object_1409D4600;
 struct Object_1409F7650_1;
 struct Object_140A6A010;
 struct Object_140A6A060;
-struct Object_140A70680;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
-struct Object_140A74310;
 struct Object_140B10880;
 struct Object_140BE5600_1;
 struct Object_140BE5D50;
@@ -77,7 +75,6 @@ struct Object_140AD46A0;
 struct D2PathCoordStrc;
 struct Object_140BE8BA0_4;
 struct Object_140BE8BA0_5;
-struct D2GameStrc;
 struct Object_140BE9080_1;
 struct Object_140BE9080_2;
 struct Object_140BE2220;
@@ -112,7 +109,7 @@ struct Object_140BED3D0;
 struct Object_140BED6A0;
 struct Object_140BEDD80;
 struct SCLIENT;
-struct Room;
+struct ROOM;
 struct Unit;
 
 enum D2ItemCellPart : unsigned short;
@@ -135,15 +132,6 @@ struct D2Record140A1D890Strc
 {
     unsigned char pad0x00[0x34];        // 0x00
     int nField;                         // 0x34
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char nDataFlag;                // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x54F4];
-    int dwGameFlags;                        // 0x5668
 };
 struct Object_140BED3D0
 {
@@ -515,7 +503,7 @@ static void PLRMODE_RestoreWeaponSkills(void* pArg1, Object_140BE9FC0* pArg2);
 static void EVENTS_StaminaRegen(void* pArg1, void* pArg2);
 static int EVENTS_HpRegen(D2GameStrc* pArg1, UNIT* pArg2);
 static bool EVENTS_ManaRegen(D2GameStrc* pArg1, UNIT* pArg2);
-void sub_0000000140BEABD0(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4);
+void sub_0000000140BEABD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);
 void PLRMODE_EventSynchronizePartyAndPets(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4);
 static void sub_0000000140BEC3C0(Object_140BEC3C0_1* pArg1, Object_140BED6C0* pArg2);
 static bool sub_0000000140BEC550(Object_140BEC550* pArg1, void* pArg2);
@@ -996,7 +984,7 @@ void* sub_0000000140BE7000(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
         return pArg1;
     }
     int nLocal33 = StatsGetCurrentStat((UNIT*)pArg4, 13, 0);
-    if (INVENTORYGetLinkUnitId((D2InventoryStrc*)((Object_140A70680*)UNITS_GetInventory((UNIT*)pArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x40A))) == UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x40A) && nLocal33)
+    if (INVENTORYGetLinkUnitId((D2InventoryStrc*)((D2InventoryStrc*)UNITS_GetInventory((UNIT*)pArg4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x40A))) == UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x40A) && nLocal33)
     {
         STATLIST_SetUnitStat((UNIT*)pArg4, 13, 0, 0);
         sub_0000000140C238B0(pArg2, (UNIT*)pArg3, nLocal33);
@@ -1410,7 +1398,7 @@ static void PLRMODE_StartXY_Neutral(void* pArg1, void* pArg2, int nArg3, int nAr
     void* pLocal1 = UnitGetRoom((UNIT*)pArg2);
     if (pLocal1)
     {
-        if (DungeonTestRoomTown((Room*)pLocal1))
+        if (DungeonTestRoomTown((ROOM*)pLocal1))
         {
             nArg3 = 5;
         }
@@ -1447,7 +1435,7 @@ static void PLRMODE_StartMovement(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
     case 2:
     case 6:
         pLocal2 = UnitGetRoom(pArg2);
-        if (DungeonTestRoomTown((Room*)pLocal2))
+        if (DungeonTestRoomTown(pLocal2))
             nArg3 = 6;
         else
             nArg3 = 2;
@@ -1551,7 +1539,7 @@ static int PLRMODE_DrainRunStamina(D2GameStrc* pArg1, UNIT* hPlayer)
     BC_ASSERT(hPlayer);
     if (!hPlayer)
         return 0;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(hPlayer)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hPlayer)))
         return 1;
     int nLocal1 = UnitGetClassEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 620);
     unsigned char nLocal2 = pArg1->gameVersion;
@@ -1753,7 +1741,7 @@ void PLRMODE_StartXY_Block(void* pArg1, void* hPlayer, int nArg3, int nArg4)
     SUNIT_InitializeAnimation((UNIT*)hPlayer);
     UNITS_SetUsedSkill((UNIT*)hPlayer, 0, -1);
     D2GAME_DeletePlayerPerFrameEvents((D2GameStrc*)pArg1, (UNIT*)hPlayer);
-    SUNIT_ScheduleAnimationEvents((Game*)pArg1, (UNIT*)hPlayer);
+    SUNIT_ScheduleAnimationEvents((D2GameStrc*)pArg1, (UNIT*)hPlayer);
 }
 
 // 0x0000000140BE99A0
@@ -1764,7 +1752,7 @@ int PLRMODE_StartXY_AttackCastThrowKickSpecialSequence(void* pArg1, void* pArg2,
     UNITS_SetTargetUnitForDynamicUnit((UNIT*)pArg2, 0);
     SUNIT_InitializeAnimation((UNIT*)pArg2);
     D2GAME_DeletePlayerPerFrameEvents((D2GameStrc*)pArg1, (UNIT*)pArg2);
-    SUNIT_ScheduleAnimationEvents((Game*)pArg1, (UNIT*)pArg2);
+    SUNIT_ScheduleAnimationEvents((D2GameStrc*)pArg1, (UNIT*)pArg2);
     UNITS_SetUnitFlag40((UNIT*)pArg2, 0);
     return SKILLS_StartUsedSkill((D2GameStrc*)pArg1, (UNIT*)pArg2);
 }
@@ -1812,7 +1800,7 @@ static void sRestoreWeapon(void* pArg1, void* pArg2, void* pArg3)
     {
         int nLocal2;
         void* pLocal3;
-        while ((nLocal2 = ITEMSGetType((UNIT*)pArg3), pLocal3 = UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x5CA), pLocal1 = Inventory_FindItemByState((Object_140A74310*)pLocal3, nLocal2, (UNIT*)pLocal1), pLocal1) && (UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x5CA) != UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x5CA) || ITEMSDataTestFlagsDebug((UNIT*)pLocal1, 256, 0x5CA, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp")))
+        while ((nLocal2 = ITEMSGetType((UNIT*)pArg3), pLocal3 = UNITS_GetInventory((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x5CA), pLocal1 = Inventory_FindItemByState((D2InventoryStrc*)pLocal3, nLocal2, (UNIT*)pLocal1), pLocal1) && (UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x5CA) != UnitGetClassEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x5CA) || ITEMSDataTestFlagsDebug((UNIT*)pLocal1, 256, 0x5CA, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp")))
         {
         }
     }
@@ -2051,15 +2039,15 @@ void PLRMODE_EventUpdateStatListsExpiration(Object_140BEA7A0* pArg1, void* pArg2
 }
 
 // 0x0000000140BEA7E0
-void D2GAME_EVENTS_StatRegen(Game* pArg1, Unit* pArg2, int nArg3, int nArg4)
+void D2GAME_EVENTS_StatRegen(D2GameStrc* pArg1, Unit* pArg2, int nArg3, int nArg4)
 {
-    EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)pArg2, 3, pArg1->n170 + 1, nArg3, nArg4, 0);
+    EVENT_SetEvent(pArg1, (UNIT*)pArg2, 3, pArg1->nFrame + 1, nArg3, nArg4, 0);
     if (UnitIsDead((UNIT*)pArg2))
         return;
-    if (!EVENTS_HpRegen((D2GameStrc*)pArg1, (UNIT*)pArg2))
+    if (!EVENTS_HpRegen(pArg1, (UNIT*)pArg2))
         return;
     EVENTS_StaminaRegen(pArg1, pArg2);
-    if (EVENTS_ManaRegen((D2GameStrc*)pArg1, (UNIT*)pArg2))
+    if (EVENTS_ManaRegen(pArg1, (UNIT*)pArg2))
     {
         Object_140BEA7E0* pLocal1 = (Object_140BEA7E0*)ClientGetPlayerData(UnitGetClient((UNIT*)pArg2));
         if (pLocal1)
@@ -2131,20 +2119,20 @@ void sub_0000000140BEAAC0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
 }
 
 // 0x0000000140BEABD0
-void sub_0000000140BEABD0(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+void sub_0000000140BEABD0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2HoverTextStrc* pLocal1 = UNITS_GetHoverText(pArg2);
     if (!pLocal1)
         return;
     unsigned int nLocal2 = sub_0000000140B193E0(pLocal1);
-    if (nLocal2 <= (*(unsigned int*)&pArg1->n170))
+    if (nLocal2 <= (*(unsigned int*)&pArg1->nFrame))
     {
         sub_0000000140B19370(pLocal1);
         sub_00000001409F3B40(pArg2, nullptr);
         sub_00000001409F48D0(pArg2, 1);
         return;
     }
-    EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 6, nLocal2, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 6, nLocal2, 0, 0, 0);
 }
 
 // 0x0000000140BEAC90
@@ -2152,7 +2140,7 @@ void PLRMODE_EventSynchronizePartyAndPets(D2GameStrc* pArg1, void* pArg2, int nA
 {
     PARTY_SynchronizeWithClient(pArg1, (UNIT*)pArg2);
     sub_0000000140D77E60(pArg1, (UNIT*)pArg2);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 11, pArg1->nFrame + 30, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 11, pArg1->nFrame + 30, 0, 0, 0);
 }
 
 // 0x0000000140BEC3C0
@@ -2269,7 +2257,7 @@ void sub_0000000140BECB00(Object_140BECB00_4* pArg1, D2ItemPlaceStrc* pArg2)
             void* pLocal11 = UNITS_GetInventory((UNIT*)pArg1->p18->p00, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrModes.cpp", 0x42E);
             Object_140BECB00_11 tLocal12;
             Object_140A72C10_1 tLocal13;
-            if (INVENTORY_GetFreePosition((Object_140A74310*)pLocal11, (UNIT*)pLocal6, nLocal10, &tLocal12, &tLocal13, 0))
+            if (INVENTORY_GetFreePosition((D2InventoryStrc*)pLocal11, (UNIT*)pLocal6, nLocal10, &tLocal12, &tLocal13, 0))
             {
                 Object_140BECB00_13 tLocal14;
                 tLocal14.n00 = tLocal12.n00;

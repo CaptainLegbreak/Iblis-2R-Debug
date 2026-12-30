@@ -23,7 +23,7 @@ struct D2DirectionStrc;
 struct D2DynamicPathStrc;
 struct D2LinkCollideStrc;
 struct D2PathInfoStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct D2SkillStrc;
 struct UNIT;
 struct D2Vector;
@@ -135,8 +135,6 @@ struct PathCommand;
 struct PathPoints;
 struct PathState;
 struct PathTrail;
-struct Room;
-struct Room_140263330;
 struct Vec2;
 struct Wide;
 
@@ -235,7 +233,7 @@ struct D2PathInfoStrc
 {
     D2PathCoordStrc tStart;                 // 0x00
     D2PathCoordStrc tTarget;                // 0x04
-    D2RoomStrc* pStartRoom;                 // 0x08
+    ROOM* pStartRoom;                 // 0x08
     char _unk0x10[0x20];
     int nCollisionPattern;                  // 0x30
     int nCollisionMask;                     // 0x34
@@ -726,7 +724,7 @@ struct Object_1409EE310
     unsigned short n02;                     // 0x02
     unsigned short n04;                     // 0x04
     unsigned short n06;                     // 0x06
-    Room_140263330* p08;                    // 0x08
+    ROOM* p08;                    // 0x08
     char _unk0x10[0x20];
     int n30;                                // 0x30
     int n34;                                // 0x34
@@ -1108,7 +1106,7 @@ int PATH_CalculatePath(void* pArg1, void* pArg2, int nArg3, int nArg4)
     Object_1409E7B60_Coord tEnd;
     tEnd.nX = tInfo.tTarget.nX;
     tEnd.nY = tInfo.tTarget.nY;
-    if (pLocal1->dwFlags & 0x1000 && sub_0000000140A35850((D2RoomStrc*)(tInfo.ptRoom), tEnd.nX, tEnd.nY, pLocal1->eCollisionPattern, pLocal1->eTestMask))
+    if (pLocal1->dwFlags & 0x1000 && sub_0000000140A35850((ROOM*)(tInfo.ptRoom), tEnd.nX, tEnd.nY, pLocal1->eCollisionPattern, pLocal1->eTestMask))
     {
         bClear = sub_00000001409EE480((D2PathInfoStrc*)(&tInfo.tStart));
     }
@@ -3069,7 +3067,7 @@ static void sub_00000001409EE310(Object_1409EE310* pArg1)
         {
             nLocal9 += nLocal8;
             nLocal10 += nLocal7;
-            if (sub_0000000140A35850((D2RoomStrc*)(pArg1->p08), nLocal9, nLocal10, nLocal5, nLocal6))
+            if (sub_0000000140A35850((ROOM*)(pArg1->p08), nLocal9, nLocal10, nLocal5, nLocal6))
                 break;
             pArg1->n04 = (unsigned short)nLocal9;
             pArg1->n06 = (unsigned short)nLocal10;
@@ -3088,7 +3086,7 @@ static int sub_00000001409EE480(D2PathInfoStrc* ptInfo)
     unsigned short nStartY = ptInfo->tStart.wY;
     unsigned short nTargetX = ptInfo->tTarget.wX;
     unsigned short nTargetY = ptInfo->tTarget.wY;
-    D2RoomStrc* pStartRoom = ptInfo->pStartRoom;
+    ROOM* pStartRoom = ptInfo->pStartRoom;
     int nCollisionPattern = ptInfo->nCollisionPattern;
     int nCollisionMask = ptInfo->nCollisionMask;
     UNIT* hUnit = ptInfo->ptPath->hUnit;
@@ -3258,7 +3256,7 @@ static int sub_00000001409EEE00(UNIT* pArg1, Object_1409EEE00* pArg2)
         pLocal1 = COLLISION_GetRoomBySubTileCoordinates(pArg2->p08, nLocal2 + (nLocal4 - nLocal2) / 2, nLocal3 + (nLocal5 - nLocal3) / 2);
         pLocal1 = COLLISION_GetRoomBySubTileCoordinates(pLocal1, nLocal4, nLocal5);
     }
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown(pLocal1))
         return 0;
     return 1;
 }
@@ -3522,7 +3520,7 @@ void sub_00000001409F2940(Object_1409F2940* pArg1, ...)
 // 0x00000001409F2AA0
 static bool sub_00000001409F2AA0(Object_1409F2AA0* pArg1, Object_1409F2AA0_2* pArg2)
 {
-    unsigned short nLocal2 = sub_0000000140A35740((D2RoomStrc*)(((Object_1409F2AA0_1*)pArg1->p00)->p00), (int)pArg2->n00, (int)pArg2->n02, pArg1->p08->n00, pArg1->p10->n00);
+    unsigned short nLocal2 = sub_0000000140A35740((ROOM*)(((Object_1409F2AA0_1*)pArg1->p00)->p00), (int)pArg2->n00, (int)pArg2->n02, pArg1->p08->n00, pArg1->p10->n00);
     if (!nLocal2)
     {
         return false;

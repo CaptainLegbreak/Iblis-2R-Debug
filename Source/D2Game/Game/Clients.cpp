@@ -1,4 +1,4 @@
-// Source/D2Game/Game/Clients.cpp
+// Source/D2Game/D2GameStrc/Clients.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 125 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -28,22 +28,18 @@ struct IAllocator;
 struct IAllocator_415AEB00;
 struct Object_140472C10;
 struct Object_140C84B60;
-struct Object_14090BA80;
+struct ROOM;
 struct SCLIENT;
 struct Object_140A37C60;
-struct Object_140C831A0;
 struct Object_140C83200;
 struct Object_140C834B0;
-struct Object_140C834F0;
 struct Object_140C83540;
 struct Object_140C83590;
 struct Object_140C835D0;
 struct Object_140C83610;
-struct Object_140C83610_1;
 struct Object_140C83610_2;
 struct Object_140C83610_3;
 struct Object_140C83930;
-struct Object_140C83990;
 struct D2GameStrc;
 struct Object_140C83A00_2;
 struct Object_140C83B00_1;
@@ -58,33 +54,21 @@ struct Object_140C83EC0;
 struct Object_140C83EF0;
 struct Object_140C83F30;
 struct Object_140C84540;
-struct Object_140C84610;
-struct Object_140C84610_ClientDeallocate;
-struct Object_140C84780;
 struct Object_140C84800_1;
-struct Object_140C84910;
 struct Object_140C849A0_1;
 struct Object_140C849A0_2;
 struct Object_140C84B60_1;
 struct Object_140C84B60_2;
-struct Object_140C84C20_1;
 struct Object_140B3C0C0;
 struct Object_140C84CA0_2;
 struct Object_140C84CA0_3;
 struct Object_140C84CA0_4;
 struct Object_140C84FB0_2;
-struct Object_140C86070;
 struct Object_140C86120_1;
 struct Object_140C86120_2;
-struct Object_140C86880_1;
-struct Object_140C868E0;
 struct Object_140C86990_1;
 struct Object_140C86990_2;
 struct Object_140C86E60;
-struct Object_140C86EC0;
-struct Object_140C86F60;
-struct Object_140C87010;
-struct Object_140C871D0;
 struct Object_140C871D0_1;
 struct Object_140C872A0;
 struct Object_140C872A0_1;
@@ -106,9 +90,6 @@ struct Object_140C8AD80;
 struct Object_140C8AD80_1;
 struct Object_140C8AE50;
 struct Object_140C8B4F0;
-struct Object_140C8B580;
-struct Object_140C8B5F0;
-struct Object_140C8B6A0;
 struct Object_140C8BA80;
 struct Object_14093F4F0;
 struct Object_140C8C170;
@@ -116,7 +97,6 @@ struct Object_140C8C170_1;
 struct Object_140C8C1E0;
 struct Object_140C8C1E0_1;
 struct Object_140C8E900;
-struct Object_140D81190;
 struct Registry_1409A3300;
 
 enum class Byte : unsigned char {};
@@ -164,11 +144,6 @@ struct Object_140C83C10
     char _unk0x00[0x208];
     void* p208;                             // 0x208
 };
-struct Object_140C831A0
-{
-    char _unk0x00[0x2C];
-    unsigned char n2C;                  // 0x2C
-};
 struct Object_140C83200
 {
     char _unk0x00[0xC];
@@ -178,11 +153,6 @@ struct Object_140C834B0
 {
     char _unk0x00[0x572];
     unsigned short n572;                    // 0x572
-};
-struct Object_140C834F0
-{
-    char _unk0x00[0x574];
-    unsigned char n574;                 // 0x574
 };
 struct Object_140C83540
 {
@@ -203,13 +173,6 @@ struct Object_140C83610
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_140C83610_1
-{
-    char _unk0x00[0x594];
-    unsigned char n594;                 // 0x594
-    unsigned char n595;                 // 0x595
-    unsigned char n596;                 // 0x596
-};
 struct Object_140C83610_2
 {
     unsigned char n00;                  // 0x00
@@ -219,11 +182,6 @@ struct Object_140C83610_3
     unsigned char n00;                  // 0x00
 };
 struct Object_140C83930
-{
-    char _unk0x00[0x2B9];
-    unsigned char n2B9;                 // 0x2B9
-};
-struct Object_140C83990
 {
     char _unk0x00[0x2B9];
     unsigned char n2B9;                 // 0x2B9
@@ -295,38 +253,9 @@ struct Object_140C84540
     char _unk0x00[0x608];
     unsigned char n608;                 // 0x608
 };
-struct Object_140C84610
-{
-    char _unk0x00[0x630];
-    Object_140C84610* p630;                 // 0x630
-    char _unk0x638[0x78];
-    unsigned char n6B0;                     // 0x6B0
-};
-struct Object_140C84610_ClientDeallocate
-{
-    int n00;                                // 0x00
-    char _unk0x04[0xC];
-    void* p10;                              // 0x10
-    char _unk0x18[0x14];
-    unsigned char n2C;                      // 0x2C
-    char _unk0x2D[0x603];
-    Object_140C84610_ClientDeallocate* ptSrvNext;            // 0x630
-};
-struct Object_140C84780
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x62C];
-    void* p630;                         // 0x630
-};
 struct Object_140C84800_1
 {
     void* _unk0x00[5];
-};
-struct Object_140C84910
-{
-    char _unk0x00[0x970];
-    int n970;                           // 0x970
-    unsigned char n974;                 // 0x974
 };
 struct Object_140C849A0_1
 {
@@ -343,11 +272,6 @@ struct Object_140C84B60_1
 struct Object_140C84B60_2
 {
     void* _unk0x00[3];
-};
-struct Object_140C84C20_1
-{
-    char _unk0x00[0x628];
-    void* p628;                         // 0x628
 };
 struct Object_140C84CA0_3
 {
@@ -366,23 +290,6 @@ struct Object_140C84FB0_2
     char _unk0x03[0x1];
     int n04;                            // 0x04
 };
-struct Object_140C86070
-{
-    char _unk0x00[0x6B8];
-    int n6B8;                               // 0x6B8
-    int n6BC;                               // 0x6BC
-    int n6C0;                               // 0x6C0
-    char _unk0x6C4[0x4];
-    int n6C8;                               // 0x6C8
-    int n6CC;                               // 0x6CC
-    unsigned char n6D0;                     // 0x6D0
-    char _unk0x6D1[0x17];
-    unsigned char n6E8;                     // 0x6E8
-    char _unk0x6E9[0x17];
-    unsigned char n700;                     // 0x700
-    char _unk0x701[0x17];
-    unsigned char n718;                     // 0x718
-};
 struct Object_140C86120_1
 {
     char _unk0x00[0x208];
@@ -392,17 +299,6 @@ struct Object_140C86120_2
 {
     char _unk0x00[0x20];
     Fn_140C86120 p20;                       // 0x20
-};
-struct Object_140C86880_1
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x624];
-    void* p628;                         // 0x628
-};
-struct Object_140C868E0
-{
-    char _unk0x00[0x690];
-    int n690;                               // 0x690
 };
 struct Object_140C86990_2
 {
@@ -420,34 +316,6 @@ struct Object_140C86E60
 {
     char _unk0x00[0x4];
     int n04;                            // 0x04
-};
-struct Object_140C86EC0
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    char _unk0x08[0x628];
-    void* p630;                         // 0x630
-};
-struct Object_140C86F60
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x28];
-    unsigned char n2C;                  // 0x2C
-    char _unk0x2D[0x603];
-    void* p630;                         // 0x630
-};
-struct Object_140C87010
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x14];
-    void* p18;                          // 0x18
-    char _unk0x20[0x610];
-    void* p630;                         // 0x630
-};
-struct Object_140C871D0
-{
-    char _unk0x00[0x980];
-    unsigned char n980;                     // 0x980
 };
 struct Object_140C871D0_1
 {
@@ -534,55 +402,6 @@ struct Object_140C8B4F0
     char _unk0x09[0x27];
     unsigned char n30;                  // 0x30
 };
-struct Object_140C8B580
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
-    char _unk0x19[0x17];
-    unsigned char n30;                  // 0x30
-    char _unk0x31[0x17];
-    unsigned char n48;                  // 0x48
-    char _unk0x49[0x17];
-    unsigned char n60;                  // 0x60
-};
-struct Object_140C8B5F0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
-    char _unk0x09[0x17];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0x27];
-    unsigned char n48;                  // 0x48
-    char _unk0x49[0x27];
-    unsigned char n70;                  // 0x70
-};
-struct Object_140C8B6A0
-{
-    char _unk0x00[0x90];
-    unsigned char n90;                      // 0x90
-    char _unk0x91[0x27];
-    unsigned char nB8;                      // 0xB8
-    char _unk0xB9[0x97];
-    unsigned char n150;                     // 0x150
-    char _unk0x151[0x12F];
-    unsigned char n280;                     // 0x280
-    char _unk0x281[0x327];
-    unsigned char n5A8;                     // 0x5A8
-    char _unk0x5A9[0x10F];
-    unsigned char n6B8;                     // 0x6B8
-    char _unk0x6B9[0x77];
-    unsigned char n730;                     // 0x730
-    char _unk0x731[0x17];
-    unsigned char n748;                     // 0x748
-    char _unk0x749[0x237];
-    unsigned char n980;                     // 0x980
-    char _unk0x981[0x1B];
-    unsigned char n99C;                     // 0x99C
-    char _unk0x99D[0x27];
-    int n9C4;                               // 0x9C4
-    unsigned char n9C8;                     // 0x9C8
-};
 struct Object_140C8BA80
 {
     char _unk0x00[0x8];
@@ -644,7 +463,8 @@ struct Registry_1409A3300
     char _unk0x01[0x3C];
 };
 
-extern Object_140C84610* g_0000000149EA9900[];   // 0x0000000149EA9900
+extern SCLIENT* g_0000000149EA9900[];   // 0x0000000149EA9900
+// iblis: differs clients are one record; the single sources have their own placeholder of it
 extern int g_0000000149EAA100;   // 0x0000000149EAA100
 extern char g_0000000149EA98E0[];   // 0x0000000149EA98E0
 // iblis: differs this file reads it as another type
@@ -957,10 +777,10 @@ void* sub_0000000140C83010(SCLIENT* pArg1, int nArg2, void* pArg3)
 // 0x0000000140C831A0
 void* ClientGetPlayerName(void* pArg1)
 {
-    Object_140C831A0* ptClient = (Object_140C831A0*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2343 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    return &ptClient->n2C;
+    return &ptClient->szName;
 }
 
 // 0x0000000140C83200
@@ -1046,7 +866,7 @@ void ClientSetGuildFlags(Object_140C834B0* pArg1, unsigned short nArg2)
 // 0x0000000140C834F0
 void* ClientGetGuildTag(void* pArg1, void* pArg2)
 {
-    Object_140C834F0* pLocal1 = (Object_140C834F0*)pArg1;
+    SCLIENT* pLocal1 = (SCLIENT*)pArg1;
     return memcpy(pArg2, &pLocal1->n574, 4);
 }
 
@@ -1074,7 +894,7 @@ void ClientSetGuildName(void* pArg1, void* pArg2)
 // 0x0000000140C83610
 void ClientGetGuildColorAndEmblem(void* pArg1, Object_140C83610* pArg2, Object_140C83610_2* pArg3, Object_140C83610_3* pArg4)
 {
-    Object_140C83610_1* pLocal1 = (Object_140C83610_1*)pArg1;
+    SCLIENT* pLocal1 = (SCLIENT*)pArg1;
     pArg2->n00 = pLocal1->n594;
     pArg3->n00 = pLocal1->n595;
     pArg4->n00 = pLocal1->n596;
@@ -1155,7 +975,7 @@ unsigned char ClientGetActCopy(void* pArg1)
 // 0x0000000140C83990
 void ClientSetActCopy(void* pArg1, unsigned char nArg2)
 {
-    Object_140C83990* ptClient = (Object_140C83990*)pArg1;
+    SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 1977 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
     ptClient->n2B9 = nArg2;
@@ -1297,14 +1117,14 @@ void sub_0000000140C83F30(Object_140C83F30* pArg1, int nArg2)
 void ClientGetTradeState(SCLIENT* pArg1, void** pArg2)
 {
     SCLIENT* pLocal1 = pArg1;
-    *pArg2 = &pLocal1->n6B8;
+    *pArg2 = &pLocal1->tTrade;
 }
 
 // 0x0000000140C83FA0
 void* sub_0000000140C83FA0(SCLIENT* pArg1)
 {
     SCLIENT* pLocal1 = pArg1;
-    return &pLocal1->n748;
+    return &pLocal1->t748;
 }
 
 // 0x0000000140C83FD0
@@ -1337,11 +1157,11 @@ void* ClientGetSaveSectionData(void* pArg1, void* pArg2)
     SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2443 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    if (pArg2 >= sub_0000000140C8EF90(&ptClient->n280))
+    if (pArg2 >= sub_0000000140C8EF90(&ptClient->t280))
     {
         return 0;
     }
-    void* pLocal2 = &ptClient->n280;
+    void* pLocal2 = &ptClient->t280;
     return sub_0000000140486430(sub_0000000140C8C2A0(pLocal2, pArg2));
 }
 
@@ -1351,8 +1171,8 @@ void ClientClearSaveData(void* pArg1)
     SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2467 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    sub_0000000140C8EA50(&ptClient->n280);
-    sub_0000000140C8EE50(&ptClient->n280);
+    sub_0000000140C8EA50(&ptClient->t280);
+    sub_0000000140C8EE50(&ptClient->t280);
     ptClient->dwFlags &= 0xFFFFFFEF;
 }
 
@@ -1371,7 +1191,7 @@ bool ClientSetSaveData(int nArg1, long long nArg2, long long nArg3, unsigned cha
     SCLIENT* pLocal1 = (SCLIENT*)ClientOpenFromId(nArg1);
     if (!pLocal1)
         return false;
-    Object_140C8AD80* pLocal2 = (Object_140C8AD80*)(&pLocal1->n280);
+    Object_140C8AD80* pLocal2 = (Object_140C8AD80*)(&pLocal1->t280);
     if (nArg4)
         sub_0000000140C8AD80(pLocal2);
     if (sub_0000000140C8ED30(pLocal2))
@@ -1393,7 +1213,7 @@ int ClientHasSaveData(void* pArg1)
     SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2491 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    if (ptClient->dwFlags & 16 && !sub_0000000140C8ED30(&ptClient->n280))
+    if (ptClient->dwFlags & 16 && !sub_0000000140C8ED30(&ptClient->t280))
     {
         return 1;
     }
@@ -1432,14 +1252,14 @@ void* sub_0000000140C84610(void* pArg1)
     }
     for (int nLocal3 = 0; nLocal3 < 256; ++nLocal3)
     {
-        Object_140C84610* pLocal4 = g_0000000149EA9900[nLocal3];
+        SCLIENT* pLocal4 = g_0000000149EA9900[nLocal3];
         while (pLocal4)
         {
-            if (Byte(pLocal4->n6B0) != Byte(1))
+            if (Byte(pLocal4->nVersion) != Byte(1))
                 ++nLocal2;
             else
                 ++nLocal1;
-            pLocal4 = pLocal4->p630;
+            pLocal4 = pLocal4->ptSrvNext;
         }
     }
     sub_0000000140C8AEF0(pArg1, &nLocal1, &nLocal2);
@@ -1467,14 +1287,14 @@ SCLIENT* GameGetClientByID(D2GameStrc* ptGame, int nArg2)
 void* ClientOpenFromId(int nArg1)
 {
     int nLocal1 = sub_0000000140C874D0(&nArg1);
-    Object_140C84780* pLocal2 = (Object_140C84780*)((long long*)g_0000000149EA9900)[nLocal1];
+    SCLIENT* pLocal2 = (SCLIENT*)((long long*)g_0000000149EA9900)[nLocal1];
     while (pLocal2)
     {
-        if (pLocal2->n00 == nArg1)
+        if (pLocal2->nId == nArg1)
         {
             return pLocal2;
         }
-        pLocal2 = (Object_140C84780*)pLocal2->p630;
+        pLocal2 = (SCLIENT*)pLocal2->ptSrvNext;
     }
     return 0;
 }
@@ -1505,7 +1325,7 @@ void ClientSetQueuedPacketData(SCLIENT* ptClient, void* pArg2, int len, int nArg
 }
 
 // 0x0000000140C84910
-void ClientSetQueuedPacketFrame(Object_140C84910* ptClient, int nArg2)
+void ClientSetQueuedPacketFrame(SCLIENT* ptClient, int nArg2)
 {
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
@@ -1568,11 +1388,11 @@ void GAME_ClearClientList(D2GameStrc* pArg1)
 // 0x0000000140C84C20
 void GameDeallocateClients(D2GameStrc* pArg1)
 {
-    Object_140C84C20_1* pLocal1 = (Object_140C84C20_1*)pArg1->pClientList;
+    SCLIENT* pLocal1 = (SCLIENT*)pArg1->pClientList;
     while (pLocal1)
     {
         void* pLocal2 = pLocal1;
-        pLocal1 = (Object_140C84C20_1*)pLocal1->p628;
+        pLocal1 = (SCLIENT*)pLocal1->pNext;
         sub_0000000140C84B60(ClientGetID((int*)pLocal2));
         void* pLocal3 = sub_0000000141A00380();
         sub_0000000140C8A520(pLocal3, pLocal2);
@@ -1580,26 +1400,26 @@ void GameDeallocateClients(D2GameStrc* pArg1)
 }
 
 // 0x0000000140C84CA0
-void* GameCreateClient(Object_140C84CA0_1* pArg1, int nArg2, Object_140C84CA0_2* pArg3)
+void* GameCreateClient(D2GameStrc* pArg1, int nArg2, Object_140C84CA0_2* pArg3)
 {
     SCLIENT* pLocal1 = (SCLIENT*)sub_0000000140C8A780(sub_0000000141A00380());
     if (!pLocal1)
         return nullptr;
     pLocal1->nId = nArg2;
     (*(void **)&pLocal1->n4E8) = &((Object_140B3C0C0*)((unsigned long long(*)())sub_0000000143701610)())->n2BF20;
-    pLocal1->ptGame = ((D2GameStrc*)pArg1);
+    pLocal1->ptGame = (pArg1);
     (*(void **)&pLocal1->nSession) = pArg3->p20;
     (*(void **)&pLocal1->nAccountId) = pArg3->p00;
     pLocal1->n28 = pArg3->n08;
     (*(void **)&pLocal1->n20) = pArg3->p10;
     pLocal1->n84 = pArg3->n18;
     pLocal1->n88 = pArg3->n30;
-    Erase(&pLocal1->n90, &pArg3->n38);
-    sub_0000000140C8C1E0((Object_140C8C1E0*)(&pLocal1->nB8), (Object_140C8C1E0_1*)(sub_0000000140C8AF70(&pArg3->n60)));
-    sub_0000000140C8BBE0(&pLocal1->n150, sub_0000000140C8AF80(&pArg3->nF8));
+    Erase(&pLocal1->t90, &pArg3->n38);
+    sub_0000000140C8C1E0((Object_140C8C1E0*)(&pLocal1->tB8.n00), (Object_140C8C1E0_1*)(sub_0000000140C8AF70(&pArg3->n60)));
+    sub_0000000140C8BBE0(&pLocal1->t150, sub_0000000140C8AF80(&pArg3->nF8));
     void* pLocal2 = (void*)sub_0000000143794CB0();
     (*(void **)&pLocal1->p5A0) = pLocal2;
-    ClientInitTradeState((Object_140C86070*)pLocal1);
+    ClientInitTradeState(pLocal1);
     Object_140C84CA0_3* pLocal3 = (Object_140C84CA0_3*)(&pLocal1->atHotkeys);
     Object_140C84CA0_3* pLocal4 = pLocal3;
     for (Object_140C84CA0_3* pLocal5 = pLocal3 + 16; pLocal4 != pLocal5; ++pLocal4)
@@ -1615,13 +1435,13 @@ void* GameCreateClient(Object_140C84CA0_1* pArg1, int nArg2, Object_140C84CA0_2*
         Object_140C84CA0_4* pLocal10 = pLocal8;
         pLocal10->n00 = 0;
     }
-    pLocal1->pNext = ((D2GameStrc*)pArg1)->pClientList;
-    ((D2GameStrc*)pArg1)->pClientList = pLocal1;
+    pLocal1->pNext = (pArg1)->pClientList;
+    (pArg1)->pClientList = pLocal1;
     int nLocal11 = sub_0000000140C874D0(&nArg2);
-    (*(Object_140C84610 **)&pLocal1->p630) = g_0000000149EA9900[nLocal11];
-    g_0000000149EA9900[nLocal11] = (Object_140C84610*)pLocal1;
-    pLocal1->nVersion = ((D2GameStrc*)pArg1)->gameVersion;
-    ++((D2GameStrc*)pArg1)->nNumClients;
+    (*(SCLIENT **)&pLocal1->ptSrvNext) = g_0000000149EA9900[nLocal11];
+    g_0000000149EA9900[nLocal11] = pLocal1;
+    pLocal1->nVersion = (pArg1)->gameVersion;
+    ++(pArg1)->nNumClients;
     return pLocal1;
 }
 
@@ -1636,17 +1456,17 @@ int ClientAddPlayerToGame(SCLIENT* pArg1, D2GameStrc* ptGame)
     BC_ASSERT(ptClient);
     ptClient->dwFlags |= 1;
     int nLocal4 = sub_0000000140D9B350(ptGame);
-    sub_0000000140BA72B0(&ptGame->tListA);
+    sub_0000000140BA72B0(&ptGame->pendingActions);
     int nLocal1 = sub_0000000140BCAED0(ptGame, pArg1, ClientGetPlayerName(pArg1), &pLocal2);
     ClientClearSaveData(pArg1);
     if (nLocal1)
     {
-        sub_0000000140BA72B0(&ptGame->tListA);
+        sub_0000000140BA72B0(&ptGame->pendingActions);
         LOGMANAGER_LogWritePrefixedLine((char const*)g_0000000145D2A923, "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", ClientGetPlayerName(pArg1), nLocal1, GetSysErrorEnumName(nLocal1));
         ClientSetPlayerUnit(pArg1, 0);
         return nLocal1;
     }
-    sub_0000000140BA72B0(&ptGame->tListA);
+    sub_0000000140BA72B0(&ptGame->pendingActions);
     void* pLocal7 = pLocal2;
     void* pLocal8 = UnitGetClient((UNIT*)pLocal2);
     for (; pLocal8; pLocal8 = CLIENTS_GetNext((SCLIENT*)pLocal8))
@@ -1666,7 +1486,7 @@ int ClientAddPlayerToGame(SCLIENT* pArg1, D2GameStrc* ptGame)
     {
         sub_0000000140C900A0(ptGame, (Object_140C900A0_3*)pLocal10, (E8)1);
     }
-    sub_0000000140E96DC0((Object_140D81190*)ptGame);
+    sub_0000000140E96DC0(ptGame);
     ClientSend_SCMD_UNITCTRL(pArg1, pLocal2);
     int nLocal11 = UnitGetPortalFlags((UNIT*)pLocal2);
     D2GAME_SendPacketSize05(pArg1, 95, nLocal11);
@@ -1875,17 +1695,17 @@ int sub_0000000140C85800_AddPlayerToGame(SCLIENT* hClient, D2GameStrc* ptGame, v
 }
 
 // 0x0000000140C86070
-void ClientInitTradeState(Object_140C86070* pArg1)
+void ClientInitTradeState(SCLIENT* pArg1)
 {
-    pArg1->n6B8 = 0;
-    pArg1->n6BC = 0;
-    pArg1->n6C0 = -1;
-    pArg1->n6C8 = 0;
-    pArg1->n6CC = 0;
-    sub_0000000140C8E9F0(&pArg1->n6D0);
-    sub_0000000140C8E9F0(&pArg1->n6E8);
-    sub_0000000140C8E930(&pArg1->n700);
-    sub_0000000140C8E990(&pArg1->n718);
+    pArg1->tTrade.n00 = 0;
+    pArg1->tTrade.n04 = 0;
+    pArg1->tTrade.n08 = -1;
+    pArg1->tTrade.n10 = 0;
+    pArg1->tTrade.n14 = 0;
+    sub_0000000140C8E9F0(&pArg1->tTrade.t18);
+    sub_0000000140C8E9F0(&pArg1->tTrade.t30);
+    sub_0000000140C8E930(&pArg1->tTrade.t48);
+    sub_0000000140C8E990(&pArg1->tTrade.t60);
 }
 
 // 0x0000000140C86120
@@ -1925,25 +1745,25 @@ void ClientDeallocate(D2GameStrc* ptGame, int nArg2)
     char szLocal9[61];
     szLocal9[0] = 0;
     void* pLocal10 = nullptr;
-    if (g_0000000149EAA100 != 0 && ((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8])
+    if (g_0000000149EAA100 != 0 && ((SCLIENT**)g_0000000149EA9900)[nLocal8])
     {
-        if (((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8]->n00 == nArg2)
+        if (((SCLIENT**)g_0000000149EA9900)[nLocal8]->nId == nArg2)
         {
-            sub_00000001404853B0((Registry_1409A3300*)szLocal9, &((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8]->n2C);
-            pLocal10 = ((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8]->p10;
-            ((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8] = ((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8]->ptSrvNext;
+            sub_00000001404853B0((Registry_1409A3300*)szLocal9, &((SCLIENT**)g_0000000149EA9900)[nLocal8]->szName);
+            pLocal10 = (*(void **)&((SCLIENT**)g_0000000149EA9900)[nLocal8]->nSession);
+            ((SCLIENT**)g_0000000149EA9900)[nLocal8] = ((SCLIENT**)g_0000000149EA9900)[nLocal8]->ptSrvNext;
         }
         else
         {
-            Object_140C84610_ClientDeallocate* ptSrvClient = ((Object_140C84610_ClientDeallocate**)g_0000000149EA9900)[nLocal8];
-            while (ptSrvClient->ptSrvNext->n00 != nArg2)
+            SCLIENT* ptSrvClient = ((SCLIENT**)g_0000000149EA9900)[nLocal8];
+            while (ptSrvClient->ptSrvNext->nId != nArg2)
             {
                 ptSrvClient = ptSrvClient->ptSrvNext;
             }
 #line 1286 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
             BC_ASSERT(ptSrvClient->ptSrvNext);
-            sub_00000001404853B0((Registry_1409A3300*)szLocal9, &ptSrvClient->ptSrvNext->n2C);
-            pLocal10 = ptSrvClient->ptSrvNext->p10;
+            sub_00000001404853B0((Registry_1409A3300*)szLocal9, &ptSrvClient->ptSrvNext->szName);
+            pLocal10 = (*(void **)&ptSrvClient->ptSrvNext->nSession);
             ptSrvClient->ptSrvNext = ptSrvClient->ptSrvNext->ptSrvNext;
         }
     }
@@ -2016,20 +1836,20 @@ void ClientDeallocate(D2GameStrc* ptGame, int nArg2)
 // 0x0000000140C86880
 int GameHasClientById(D2GameStrc* pArg1, int nArg2)
 {
-    Object_140C86880_1* pLocal1 = (Object_140C86880_1*)pArg1->pClientList;
+    SCLIENT* pLocal1 = (SCLIENT*)pArg1->pClientList;
     while (pLocal1)
     {
-        if (pLocal1->n00 == nArg2)
+        if (pLocal1->nId == nArg2)
         {
             return 1;
         }
-        pLocal1 = (Object_140C86880_1*)pLocal1->p628;
+        pLocal1 = (SCLIENT*)pLocal1->pNext;
     }
     return 0;
 }
 
 // 0x0000000140C868E0
-int ClientGetCLoopValue(Object_140C868E0* pArg1)
+int ClientGetCLoopValue(SCLIENT* pArg1)
 {
     return pArg1 ? pArg1->n690 : 0;
 }
@@ -2054,7 +1874,7 @@ void ClientProcessUnitUpdates(SCLIENT* pArg1, int nArg2)
     BC_ASSERT_TEXT((*(void**)&pArg1->hRoom), "ptClient->hRoom");
     int nLocal2;
     void* phRoom;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)(*(void**)&pArg1->hRoom)), (ROOM***)(&phRoom), &nLocal2);
+    RoomGetClientRooms((ROOM*)((ROOM*)(*(void**)&pArg1->hRoom)), (ROOM***)(&phRoom), &nLocal2);
 #line 1722 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(phRoom);
     void* pLocal3 = ClientGetControlUnit(pArg1, 0);
@@ -2166,12 +1986,12 @@ int ClientAtState(int nArg1, int nArg2)
         return 0;
     }
     int nLocal1 = sub_0000000140C874D0(&nArg1);
-    Object_140C86EC0* pLocal2 = (Object_140C86EC0*)((long long*)g_0000000149EA9900)[nLocal1];
-    for (; pLocal2; pLocal2 = (Object_140C86EC0*)pLocal2->p630)
+    SCLIENT* pLocal2 = (SCLIENT*)((long long*)g_0000000149EA9900)[nLocal1];
+    for (; pLocal2; pLocal2 = (SCLIENT*)pLocal2->ptSrvNext)
     {
-        if (pLocal2->n00 == nArg1)
+        if (pLocal2->nId == nArg1)
         {
-            return pLocal2->n04 == nArg2;
+            return pLocal2->eState == nArg2;
         }
     }
     return 0;
@@ -2185,14 +2005,14 @@ int ClientSetName(int nArg1, void* pArg2)
         return 1;
     }
     int nLocal1 = sub_0000000140C874D0(&nArg1);
-    Object_140C86F60* pLocal2 = (Object_140C86F60*)((long long*)g_0000000149EA9900)[nLocal1];
-    for (; pLocal2; pLocal2 = (Object_140C86F60*)pLocal2->p630)
+    SCLIENT* pLocal2 = (SCLIENT*)((long long*)g_0000000149EA9900)[nLocal1];
+    for (; pLocal2; pLocal2 = (SCLIENT*)pLocal2->ptSrvNext)
     {
-        if (pLocal2->n00 == nArg1)
+        if (pLocal2->nId == nArg1)
         {
             if (pArg2)
             {
-                ((void(*)(void*, void*, int))SStrCopySafe)(pArg2, &pLocal2->n2C, 61);
+                ((void(*)(void*, void*, int))SStrCopySafe)(pArg2, &pLocal2->szName, 61);
             }
             return 0;
         }
@@ -2206,12 +2026,12 @@ int ClientGetIDFromBattlenetAccountID(void* pArg1)
     int nLocal2 = 0;
     for (; nLocal2 < 256; ++nLocal2)
     {
-        Object_140C87010* pLocal1 = (Object_140C87010*)((long long*)g_0000000149EA9900)[nLocal2];
-        for (; pLocal1; pLocal1 = (Object_140C87010*)pLocal1->p630)
+        SCLIENT* pLocal1 = (SCLIENT*)((long long*)g_0000000149EA9900)[nLocal2];
+        for (; pLocal1; pLocal1 = (SCLIENT*)pLocal1->ptSrvNext)
         {
-            if (pArg1 == pLocal1->p18)
+            if (pArg1 == (*(void **)&pLocal1->nAccountId))
             {
-                return pLocal1->n00;
+                return pLocal1->nId;
             }
         }
     }
@@ -2246,17 +2066,17 @@ int sub_0000000140C87160(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140C871D0
-void* ClientSetShareData(Object_140C871D0* hClient, long long nArg2, unsigned char nArg3)
+void* ClientSetShareData(SCLIENT* hClient, long long nArg2, unsigned char nArg3)
 {
 #line 2920 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(hClient);
-    Object_140C871D0* pLocal1 = hClient;
-    sub_00000001404863D0(&pLocal1->n980);
-    void* pLocal2 = &pLocal1->n980;
+    SCLIENT* pLocal1 = hClient;
+    sub_00000001404863D0(&pLocal1->t980);
+    void* pLocal2 = &pLocal1->t980;
     sub_00000001403990B0(pLocal2, (void*)(unsigned long long)(unsigned int)nArg3);
     Object_140C871D0_1 tLocal3;
     void* pLocal4;
-    return sub_0000000140C8ACF0(&tLocal3, (void*)nArg2, (void*)(nArg2 + (unsigned long long)(unsigned int)nArg3), *(void**)sub_0000000140502C40(&pLocal4, &pLocal1->n980));
+    return sub_0000000140C8ACF0(&tLocal3, (void*)nArg2, (void*)(nArg2 + (unsigned long long)(unsigned int)nArg3), *(void**)sub_0000000140502C40(&pLocal4, &pLocal1->t980));
 }
 
 // 0x0000000140C872A0
@@ -2670,10 +2490,8 @@ void sub_0000000140C886F0(SCLIENT* pArg1, UNIT* pArg2)
 void* sub_0000000140C8A780(void* pArg1)
 {
     Object_140A04810_1* pLocal1 = (Object_140A04810_1*)sub_0000000141A00430();
-    void* pLocal3 = operator new(2536, ((void* (*)(void*, int, int))((Object_140C8A780 *)pLocal1->p00)->p08)(pLocal1, 0x9E8, 16));
-    __stosb((unsigned char*)pLocal3, 0, 2536);
-    void* pLocal4 = sub_0000000140C8B6A0((Object_140C8B6A0*)pLocal3);
-    return pLocal4;
+    SCLIENT* pLocal2 = new (((void* (*)(void*, int, int))((Object_140C8A780 *)pLocal1->p00)->p08)(pLocal1, sizeof(SCLIENT), 16)) SCLIENT();
+    return pLocal2;
 }
 
 // 0x0000000140C8A990
@@ -2731,45 +2549,6 @@ void* sub_0000000140C8B4F0(Object_140C8B4F0* pArg1, Object_140C8AA30_1* pArg2)
     D2Value1414FAA90Strc(pLocal1, &pArg2->n08);
     void* pLocal2 = &pArg1->n30;
     D2Value1414FAA90Strc(pLocal2, &pArg2->n30);
-    return pArg1;
-}
-
-// 0x0000000140C8B580
-void* sub_0000000140C8B580(Object_140C8B580* pArg1)
-{
-    sub_0000000140C8B430(&pArg1->n18);
-    sub_0000000140C8B430(&pArg1->n30);
-    sub_0000000140C8B3D0(&pArg1->n48);
-    sub_0000000140C8B400(&pArg1->n60);
-    return pArg1;
-}
-
-// 0x0000000140C8B5F0
-void* sub_0000000140C8B5F0(Object_140C8B5F0* pArg1)
-{
-    pArg1->n00 = 0;
-    sub_0000000140C8B3A0(&pArg1->n08);
-    InlineString16(&pArg1->n20);
-    InlineString16(&pArg1->n48);
-    InlineString16(&pArg1->n70);
-    return pArg1;
-}
-
-// 0x0000000140C8B6A0
-void* sub_0000000140C8B6A0(Object_140C8B6A0* pArg1)
-{
-    InlineString16(&pArg1->n90);
-    sub_0000000140C8B5F0((Object_140C8B5F0*)(&pArg1->nB8));
-    sub_0000000140C8B370(&pArg1->n150);
-    sub_0000000140C8B460(&pArg1->n280);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n5A8, 16, 6, (void(*)(void*))sub_0000000140C8B670);
-    sub_0000000140C8B580((Object_140C8B580*)(&pArg1->n6B8));
-    sub_0000000140385710(&pArg1->n730);
-    sub_0000000140385710(&pArg1->n748);
-    sub_0000000140385710(&pArg1->n980);
-    __stosb((unsigned char*)(&pArg1->n99C), 0, 40);
-    pArg1->n9C4 = 0;
-    sub_0000000140C8B320(&pArg1->n9C8);
     return pArg1;
 }
 
@@ -2834,4 +2613,4 @@ void* sub_0000000140C8E900(Object_140C8AD80* pArg1)
     return &pArg1->p00[(long long)((char*)(*(void **)&pArg1->n08) - 1)];
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140C8AC10, 0x0000000140C8AC80, 0x0000000140C8BA10, 0x0000000140C8BBE0, 0x0000000140C8BE80
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140C8B580, 0x0000000140C8B5F0, 0x0000000140C8B6A0, 0x0000000140C8AC10, 0x0000000140C8AC80, 0x0000000140C8BA10, 0x0000000140C8BBE0, 0x0000000140C8BE80

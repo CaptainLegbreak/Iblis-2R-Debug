@@ -156,8 +156,7 @@ struct Object_1404206B0_1;
 struct Object_1404206B0_2;
 struct Object_140420E90;
 struct Object_14050BE60_2;
-struct Object_14090B890;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_1415B6B30_1;
 struct Object_1415B7510;
 struct Object_143EAE560;
@@ -1366,7 +1365,7 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
     }
     void* pLocal6;
     int nLocal7;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal2), (ROOM***)(&pLocal6), &nLocal7);
+    RoomGetClientRooms((ROOM*)((ROOM*)pLocal2), (ROOM***)(&pLocal6), &nLocal7);
     Object_140411890_6 tLocal8;
     sub_000000014041BDC0(&tLocal8, pLocal6, (void*)(unsigned long long)(unsigned int)nLocal7);
     void* pLocal9 = &tLocal8;
@@ -2491,7 +2490,7 @@ static void AUTOMAP_RevealRoomTiles(unsigned char nArg1, Object_1404AEA20* pArg2
 {
     void* pLocal1 = sub_000000014090E3B0(pArg2);
     unsigned int nLocal2 = 0;
-    Object_140413BF0* pLocal3 = (Object_140413BF0*)DungeonGetRoomFloorTiles((Object_14090B890*)pArg2, (int*)(&nLocal2));
+    Object_140413BF0* pLocal3 = (Object_140413BF0*)DungeonGetRoomFloorTiles((ROOM*)pArg2, (int*)(&nLocal2));
     for (unsigned int nLocal4 = 0; nLocal4 < nLocal2; ++nLocal4)
     {
         if (pLocal3[(unsigned long long)nLocal4].n18 & 8)

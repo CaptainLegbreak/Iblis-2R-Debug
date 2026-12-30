@@ -20,9 +20,8 @@ struct D2OrificeReplyStrc;
 struct D2OrificeSoundGuardStrc;
 struct D2OrificeSoundStrc;
 struct D2QuestObjectArgStrc;
-struct Game;
-struct Object_14090C150;
 struct D2GameStrc;
+struct Object_14090C150;
 struct Object_140EA1770;
 struct Object_140EA1770_1;
 struct Object_140EA1820;
@@ -913,7 +912,7 @@ void ACT2Q6_Callback08_MonsterKilled(void* pArg1, D2QuestArgStrc* pArg2)
             int nLocal6 = UnitGetClassEx((UNIT*)pLocal5, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q6.cpp", 722);
             unsigned char nLocal7 = pLocal1->pGame->gameVersion;
             D2ObjectsTxt* pLocal8 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal7, nLocal6);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pLocal1->pGame), (UNIT*)((Unit*)pLocal5), 1, pLocal1->pGame->nFrame + ((unsigned int)((int*)pLocal8->FrameCnt)[1] >> 8), 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pLocal1->pGame), (UNIT*)((Unit*)pLocal5), 1, pLocal1->pGame->nFrame + ((unsigned int)((int*)pLocal8->FrameCnt)[1] >> 8), 0, 0, 0);
             pLocal4->n18 = 2;
         }
         else

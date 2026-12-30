@@ -15,7 +15,7 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct Object_140CAB2E0;
+struct D2GameStrc;
 
 // DLLMain.cpp
 void sub_0000000140B91C50(void* pArg1, int nArg2);   // 0x0000000140B91C50
@@ -38,7 +38,7 @@ void SUNIT_SetAlignment(UNIT*, unsigned char, int);   // 0x0000000140C9E540
 void* D2GAME_SpawnMonster(void*, void*, int, int, int, int, int, unsigned short);   // 0x0000000140CA3EF0
 void* GAME_GenerateUniqueMonster(void*, void*, int, int, int, unsigned short);   // 0x0000000140CA8180
 void* MONSTERUNIQUE_SpawnRandomUnique(void*, void*, void*, int, int, unsigned short, unsigned short, int, unsigned short);   // 0x0000000140CA8C80
-void D2GAME_BOSSES_AssignUMod(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
+void D2GAME_BOSSES_AssignUMod(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 int sub_0000000140CC8320(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CC8320

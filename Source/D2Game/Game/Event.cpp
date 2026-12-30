@@ -1,4 +1,4 @@
-// Source/D2Game/Game/Event.cpp
+// Source/D2Game/D2GameStrc/Event.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 29 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -14,7 +14,7 @@
 
 struct D2EventTimerQueueStrc;
 struct D2EventTimerStrc;
-struct Game;
+struct D2GameStrc;
 struct IAllocator;
 struct Object_140C94E70;
 struct Object_140C94E70_2;
@@ -161,9 +161,9 @@ void EVENT_SetRecurringEvent(void* pArg1, void* pArg2, int nArg3, int nArg4, int
 }
 
 // 0x0000000140C945D0
-void EVENT_SetEvent(Game* game, UNIT* unit, int type, unsigned int frame, int param, int extra, int flags)
+void EVENT_SetEvent(D2GameStrc* game, UNIT* unit, int type, unsigned int frame, int param, int extra, int flags)
 {
-    Event((D2GameStrc*)game, unit, type, (int)frame, nullptr, param, extra, flags);
+    Event(game, unit, type, (int)frame, nullptr, param, extra, flags);
 }
 
 // 0x0000000140C94630

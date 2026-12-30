@@ -27,7 +27,7 @@ struct D2CriticalSectionStrc;
 struct D2DrlgActStrc;
 struct D2DrlgCoordsStrc;
 struct D2DrlgDeleteStrc;
-struct D2DrlgRoomStrc;
+struct DRLG_ROOM;
 struct D2DrlgRoomTilesStrc;
 struct D2DynamicPathStrc;
 struct D2EventTimerQueueStrc;
@@ -80,13 +80,12 @@ struct D2UnitPacketListStrc;
 struct UNIT;
 struct D2UnknownStrc;
 struct DamageCallbackStorage;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct NullOptStrc;
 struct Object_14063B800_1;
 struct TStats;
 struct Object_1409F7650_1;
-struct D2GameStrc;
 struct Object_140BC19B0;
 struct Object_140C026E0;
 struct Object_140C50C20;
@@ -187,11 +186,8 @@ struct Object_140C52A80;
 struct Object_140C52A80_1;
 struct Object_140C52FC0_1;
 struct Object_140C54270;
-struct Object_140CAB2E0;
 struct Object_140E770C0_1;
-struct Object_140E7F720;
-struct ROOM_MISSMODE_SrvHit33_TowerChestSpawner;
-struct Room;
+struct ROOM;
 struct Unit;
 struct sub_0000000140C02660_Arg;
 
@@ -1035,31 +1031,6 @@ struct Object_140E770C0_1
     int n144;                               // 0x144
     unsigned char n148;                     // 0x148
 };
-struct ROOM_MISSMODE_SrvHit33_TowerChestSpawner
-{
-    ROOM_MISSMODE_SrvHit33_TowerChestSpawner** ppRoomList;
-    unsigned int nMaxClients;
-    D2DrlgRoomTilesStrc* pRoomTiles;
-    int nTileCount;
-    D2DrlgRoomStrc* pDrlgRoom;
-    unsigned char nCurrentDeathIndex;
-    unsigned char pad0x15[3];
-    D2DrlgDeleteStrc* pDrlgDelete;
-    UNIT* pUnitUpdate;
-    D2RoomCollisionGridStrc* pCollisionGrid;
-    int nNumRooms;
-    int nAllies;
-    D2DrlgActStrc* pAct;
-    int unused0x30;
-    unsigned int dwFlags;
-    int nLastDeadGUIDs[4];
-    SCLIENT** ppClients;
-    D2DrlgCoordsStrc tCoords;
-    D2SeedStrc pSeed;
-    UNIT* pUnitFirst;
-    unsigned int nNumClients;
-    ROOM_MISSMODE_SrvHit33_TowerChestSpawner* pRoomNext;
-};
 struct sub_0000000140C02660_Arg
 {
     sub_0000000140C02660_Arg(unsigned char);   // 0x0000000140C02660
@@ -1139,8 +1110,8 @@ int MISSMODE_SrvHit59_BaalTauntPoisonControl(D2GameStrc* pArg1, UNIT* pArg2, voi
 int MISSMODE_SrvHit23_ExecuteSkillDo(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 void MISSMODE_SrvDmg01_FireArrow_MagicArrow_ColdArrow(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140BC19B0* pArg4);
 void MISSMODE_SrvDmg12_LightningJavelin(D2GameStrc* pArg1, UNIT* hMissile, void* pArg3, Object_140BC19B0* pArg4);
-static int MISSMODE_RadamentDeathAreaEffectCallback(Game* game, UNIT* unit, UNIT* target, int value);
-static int MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame(Game* game, UNIT* unit, UNIT* target, int value);
+static int MISSMODE_RadamentDeathAreaEffectCallback(D2GameStrc* game, UNIT* unit, UNIT* target, int value);
+static int MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame(D2GameStrc* game, UNIT* unit, UNIT* target, int value);
 int sub_0000000140C43300(D2GameStrc* pArg1, UNIT* pArg2);
 static void MISSMODE_BaalFxOpenPortal(D2GameStrc* pGame, UNIT* pMissile);
 int sub_0000000140C43480(D2GameStrc* pGame, UNIT* pMissile);
@@ -2270,7 +2241,7 @@ void MISSMODE_CreateImmolationArrowHitSubmissiles(D2GameStrc* ptGame, UNIT* hMis
             if (MISSMODE_CheckDistanceAndLineOfSight(UnitGetRoom(hMissile), nSquare, i + nX, j + nY, i, j))
             {
                 ROOM* hRoom = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(hMissile), i + nX, j + nY);
-                if (hRoom && !DungeonTestRoomTown((Room*)hRoom))
+                if (hRoom && !DungeonTestRoomTown(hRoom))
                 {
                     if (nFrames)
                         tMissile.n5C = nFrames;
@@ -2474,7 +2445,7 @@ int sub_0000000140C343E0(D2GameStrc* pArg1, UNIT* pArg2)
     if (!pLocal3)
         return 2;
     UNIT* pLocal4 = SUNIT_GetOwner(pArg1, pArg2);
-    if (!pLocal4 || UnitIsDead(pLocal4) || DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (!pLocal4 || UnitIsDead(pLocal4) || DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
         return 2;
     if (sub_0000000140AF1860(pArg2) & 1)
     {
@@ -2726,10 +2697,10 @@ int MISSMODE_SrvDo_SummonPet(D2GameStrc* ptGame, UNIT* hMissile)
             {
                 sub_0000000140CC45A0(ptGame, hPet, UnitGetIdEx(hTarget, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x7A2), 1, 0, 0);
                 AIGENERAL_AllocMinionList(ptGame, hTarget, hPet);
-                D2GAME_BOSSES_AssignUMod((Object_140CAB2E0*)ptGame, hPet, 15, 0);
+                D2GAME_BOSSES_AssignUMod(ptGame, hPet, 15, 0);
                 D2GAME_SetSummonPassiveStats(ptGame, hOwner, hPet, nSkillId, nLevel, GetUnitCastId(hMissile), 0);
                 UNITS_StoreOwner(hPet, hOwner);
-                sub_0000000140E7F720((Object_140E7F720*)ptGame, hPet, 0, 9);
+                sub_0000000140E7F720(ptGame, hPet, 0, 9);
                 sub_0000000140AF2720(hMissile, sub_0000000140AF26E0(hMissile) - 1);
             }
         }
@@ -4040,7 +4011,7 @@ static int MISSMODE_FindGuidedMissileTarget(D2GameStrc* pArg1, UNIT* pArg2)
 int MISSMODE_SrvHit10_GuidedArrow_BoneSpirit(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown(pLocal1))
         return 1;
     int nLocal2 = sub_0000000140AF1860(pArg2);
     if (!pArg3 && nLocal2 & 4)
@@ -4371,7 +4342,7 @@ int MISSMODE_SrvHit16_SpiderGoo_VinesTrail_VinesWither(D2GameStrc* pArg1, UNIT* 
     SKILLS_ApplyAuraStatsToStatList(pArg3, pLocal6, pLocal3, nLocal1, nLocal2);
     sub_00000001409D1D40(pArg3, pLocal3->wAuraTargetState, 1);
     sub_00000001409164B0(pLocal6, pArg1->nFrame + nLocal5);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 12, pArg1->nFrame + nLocal5, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pArg3, 12, pArg1->nFrame + nLocal5, 0, 0, 0);
     return 0;
 }
 
@@ -4449,7 +4420,7 @@ int MISSMODE_SrvHit19_FingerMageSpider(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pAr
     SKILLS_ApplyAuraStatsToStatList(pArg3, pLocal7, pLocal3, nLocal1, nLocal2);
     sub_00000001409D1D40(pArg3, pLocal3->wAuraTargetState, 1);
     sub_00000001409164B0(pLocal7, nLocal6);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg3, 12, nLocal6, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pArg3, 12, nLocal6, 0, 0, 0);
     return 3;
 }
 
@@ -4888,10 +4859,10 @@ int MISSMODE_SrvHit33_TowerChestSpawner(D2GameStrc* pGame, UNIT* pMissile, UNIT*
 {
     if (!pUnit)
     {
-        ROOM_MISSMODE_SrvHit33_TowerChestSpawner* pRoom = ((ROOM_MISSMODE_SrvHit33_TowerChestSpawner*)UnitGetRoom(pMissile));
+        ROOM* pRoom = ((ROOM*)UnitGetRoom(pMissile));
         if (pRoom)
         {
-            DUNGEON_ToggleHasPortalFlag((ROOM*)pRoom, 1);
+            DUNGEON_ToggleHasPortalFlag(pRoom, 1);
         }
     }
 
@@ -4970,7 +4941,7 @@ int MISSMODE_SrvHit35_OrbMist(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         D2ObjectsTxt* pLocal5 = (D2ObjectsTxt*)sub_0000000140A82780(nLocal4, (unsigned int)nLocal3);
         if (pLocal5)
         {
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal1, 1, ((unsigned int)((int*)pLocal5->FrameCnt)[1] >> 8) + pArg1->nFrame, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (Unit*)pLocal1, 1, ((unsigned int)((int*)pLocal5->FrameCnt)[1] >> 8) + pArg1->nFrame, 0, 0, 0);
         }
     }
     return 1;
@@ -5904,13 +5875,13 @@ void sub_0000000140C430D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, void* pAr
 }
 
 // 0x0000000140C43260
-static int MISSMODE_RadamentDeathAreaEffectCallback(Game* game, UNIT* unit, UNIT* target, int value)
+static int MISSMODE_RadamentDeathAreaEffectCallback(D2GameStrc* game, UNIT* unit, UNIT* target, int value)
 {
     return ApplyEffect(game, unit, target, 124, value, 0);
 }
 
 // 0x0000000140C432B0
-static int MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame(Game* game, UNIT* unit, UNIT* target, int value)
+static int MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame(D2GameStrc* game, UNIT* unit, UNIT* target, int value)
 {
     return ApplyEffect(game, unit, target, 124, value, 1);
 }
@@ -5923,13 +5894,13 @@ int sub_0000000140C43300(D2GameStrc* pArg1, UNIT* pArg2)
     {
         int nLocal2 = UnitGetGameY(pArg2);
         int nLocal3 = UnitGetGameX(pArg2);
-        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal3, nLocal2, pArg2, 124, 1, (void*)((int(*)(Game*, Unit*, Unit*, int))MISSMODE_RadamentDeathAreaEffectCallback));
+        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal3, nLocal2, pArg2, 124, 1, (void*)((int(*)(D2GameStrc*, Unit*, Unit*, int))MISSMODE_RadamentDeathAreaEffectCallback));
     }
     else if (nLocal1 == 1)
     {
         int nLocal4 = UnitGetGameY(pArg2);
         int nLocal5 = UnitGetGameX(pArg2);
-        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal5, nLocal4, pArg2, 124, 1, (void*)((int(*)(Game*, Unit*, Unit*, int))MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame));
+        SKILLS_ApplyAreaEffectAtCoordinates(pArg1, 0x3002, nLocal5, nLocal4, pArg2, 124, 1, (void*)((int(*)(D2GameStrc*, Unit*, Unit*, int))MISSMODE_RadamentDeathAreaEffectCallbackFirstFrame));
     }
     return sub_0000000140C30D70(pArg1, pArg2);
 }
@@ -6744,12 +6715,12 @@ static void sub_0000000140C46740(D2GameStrc* pArg1, UNIT* pArg2)
         if (pLocal3->flags[1] & gdwBitMasks[3] && pLocal8)
         {
             ROOM* pLocal9 = UnitGetRoom(pLocal8);
-            if (pLocal9 && DungeonTestRoomTown((Room*)pLocal9))
+            if (pLocal9 && DungeonTestRoomTown(pLocal9))
                 nLocal7 = 1;
         }
         if (sub_0000000140AF4A70(pArg2) && MISSMODE_CheckMissileLink(pArg1, pArg2))
             nLocal7 = 1;
-        if (nLocal7 == 0 && !(pLocal3->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown((Room*)pLocal4))
+        if (nLocal7 == 0 && !(pLocal3->flags[1] & gdwBitMasks[2]) && DungeonTestRoomTown(pLocal4))
             nLocal7 = 1;
         if (nLocal7 == 0 && g_00000001499C80C0[pLocal3->pSrvDoFunc](pArg1, pArg2) == 2)
             nLocal7 = 1;

@@ -33,7 +33,6 @@ struct Object_140958DA0;
 struct Object_1409D5AE0;
 struct Object_140C16DB0;
 struct D2MonsterModeEvent;
-struct Object_140C18400_1;
 struct D2GameStrc;
 struct Object_140D76B60_2;
 struct Object_140D780D0;
@@ -1451,7 +1450,7 @@ static void PLAYERPETS_KillPet(D2GameStrc* pArg1, int nArg2)
                 D2MonsterModeEvent tLocal4;
                 MONSTERMODE_GetModeChangeInfo(hPet, 0, (Object_140C16DB0*)(&tLocal4));
                 (*(void **)&tLocal4.pOwner) = SUNIT_GetOwner(pArg1, (UNIT*)hPet);
-                D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal4), 1);
+                D2GAME_ModeChange(pArg1, (D2MonsterModeEvent*)(&tLocal4), 1);
             }
         }
         Object_140D78B10_2 tLocal5;
@@ -1582,7 +1581,7 @@ static void PLAYERPETS_ClearPetList(void* pArg1, void* pArg2, Object_140D780D0* 
                         {
                             MONSTERMODE_GetModeChangeInfo(pLocal3, 0, (Object_140C16DB0*)(&tLocal4));
                             tLocal4.p10 = SUNIT_GetOwner((D2GameStrc*)pArg1, (UNIT*)pLocal3);
-                            D2GAME_ModeChange((Object_140C18400_1*)pArg1, (D2MonsterModeEvent*)(&tLocal4), 1);
+                            D2GAME_ModeChange((D2GameStrc*)pArg1, (D2MonsterModeEvent*)(&tLocal4), 1);
                         }
                         D2PetInfoStrc* pLocal7 = (D2PetInfoStrc*)PLAYERPETS_GetPetInfoFromPetGUID((UNIT*)pArg2, UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlayerPets.cpp", 305));
                         Object_140D79100_3 tLocal9;

@@ -1,4 +1,4 @@
-// Source/D2Client/Game/Wall2.cpp
+// Source/D2Client/D2GameStrc/Wall2.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -59,8 +59,7 @@ struct Object_1407133B0_2;
 struct Object_1407133B0_3;
 struct Object_1407133B0_4;
 struct Object_1407133B0_in133B0;
-struct Object_14090B490;
-struct Object_14090B9F0;
+struct ROOM;
 struct Temp;
 struct sub_0000000143EAE600_Object;
 
@@ -462,7 +461,8 @@ extern int g_00000001460164C0[];   // 0x00000001460164C0
 extern int g_adwInvertedBits[];   // 0x00000001460164C0
 
 
-void sub_000000014090B490(Object_14090B490*, int (*)(void*, void*), void*);   // 0x000000014090B490
+void sub_000000014090B490(ROOM*, int (*)(void*, void*), void*);   // 0x000000014090B490
+// iblis: differs a room is one record; the single source has its own placeholder of it
 
 static void sub_0000000140711F70(Object_14048DE90* pArg1);
 static int sub_0000000140712110(Object_140712110* pArg1, int nArg2, int nArg3);
@@ -539,7 +539,7 @@ void sub_0000000140711B50(Object_14048DE90* pArg1, int nArg2)
     g_0000000149E8D660 = sub_000000014090D6E0((ROOM*)pLocal9, tLocal6.n1C, tLocal6.n18);
     if (tLocal3.p10)
     {
-        sub_000000014090B490((Object_14090B490*)tLocal3.p10, (int(*)(void*,void*))sub_00000001407133B0, &pLocal2);
+        sub_000000014090B490((ROOM*)tLocal3.p10, (int(*)(void*,void*))sub_00000001407133B0, &pLocal2);
     }
 }
 
@@ -758,7 +758,7 @@ static void sub_0000000140712930(Object_140712930_2* pArg1, Object_140712930_1* 
         pLocal3->p10 = (Object_140413BF0*)pArg3;
         pLocal3->p18 = 0;
         Object_140712930_5 tLocal4;
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg4, &tLocal4);
+        DUNGEON_GetRoomCoordinates((ROOM*)pArg4, &tLocal4);
         pLocal3->n04 = tLocal4.n00 + pArg3->n08 * 5 << 3;
         pLocal3->n08 = tLocal4.n04 + pArg3->n0C * 5 << 3;
         int nLocal5;
@@ -816,7 +816,7 @@ static void sub_0000000140712C10(Object_140712C10* pArg1, Object_140712C10_5* pA
         pLocal3->p10 = (Object_140413BF0*)pArg3;
         pLocal3->p18 = 0;
         Object_140712C10_3 tLocal4;
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg4, &tLocal4);
+        DUNGEON_GetRoomCoordinates((ROOM*)pArg4, &tLocal4);
         pLocal3->n04 = tLocal4.n00 + pArg3->n08 * 5 << 3;
         pLocal3->n08 = tLocal4.n04 + pArg3->n0C * 5 << 3;
         int nLocal5;
@@ -874,7 +874,7 @@ static void sub_0000000140712EA0(Object_140712EA0* pArg1, Object_140712EA0_5* pA
         pLocal3->p10 = pArg3;
         pLocal3->p18 = 0;
         Object_140712EA0_3 tLocal4;
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg4, &tLocal4);
+        DUNGEON_GetRoomCoordinates((ROOM*)pArg4, &tLocal4);
         pLocal3->n04 = tLocal4.n00 + pArg3->n08 * 5 << 3;
         pLocal3->n08 = tLocal4.n04 + pArg3->n0C * 5 << 3;
         int nLocal5;

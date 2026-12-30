@@ -18,10 +18,8 @@ struct D2GameCreateInfoStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
 struct Frame_140BE18C0_1;
-struct Game;
-struct Object_1409F7650_1;
-struct Object_140A70680;
 struct D2GameStrc;
+struct Object_1409F7650_1;
 struct Object_140BE2E20;
 struct Object_140BE2220;
 struct Object_140BE2E20_2;
@@ -35,7 +33,7 @@ struct Object_140BE3B90;
 struct Object_140BE40A0;
 struct Object_140BE40F0;
 struct Object_140E08F60;
-struct Object_140A6A9A0;
+struct D2InventoryStashStrc;
 
 enum class Byte : unsigned char {};
 
@@ -54,15 +52,6 @@ struct Frame_140BE18C0_1
     int nLocal2;
     D2CharStatsTxt* pLocal4;
     void* pLocal6;
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char nDataFlag;                // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x54F4];
-    int dwGameFlags;                        // 0x5668
 };
 struct Object_140BE2E20_2
 {
@@ -206,11 +195,11 @@ void PLAYER_RemoveAllPlayers(D2GameStrc* pArg1)
 }
 
 // 0x0000000140BE17A0
-void PLAYER_InitializePosition(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+void PLAYER_InitializePosition(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     ((int(*)(void*, void*, void*, int, int, int, int, int))PLRMODE_ChangeModeToCoords)(pArg1, pArg2, nullptr, 1, nArg3, nArg4, 1, 0);
-    EVENT_SetEvent((D2GameStrc*)pArg1, pArg2, 3, pArg1->n170 + 1, 0, 0, 0);
-    EVENT_SetEvent((D2GameStrc*)pArg1, pArg2, 11, pArg1->n170 + 250, 0, 0, 0);
+    EVENT_SetEvent(pArg1, pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
+    EVENT_SetEvent(pArg1, pArg2, 11, pArg1->nFrame + 250, 0, 0, 0);
 }
 
 // 0x0000000140BE1880
@@ -254,17 +243,17 @@ void sub_0000000140BE1990(UNIT* pArg1, SCLIENT* pArg2)
         void* pLocal2 = INVENTORY_UnitIsItem(pLocal1);
         UNIT* pLocal3 = ClientGetControlUnit(pArg2, 0);
         bool bLocal4 = pArg1 == pLocal3;
-        bool bLocal5 = pLocal3 && StatsGetState(pArg1, 186) && ((int(*)(Object_140A70680*))INVENTORYGetLinkUnitId)((Object_140A70680*)hInventory) == UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 331);
+        bool bLocal5 = pLocal3 && StatsGetState(pArg1, 186) && ((int(*)(D2InventoryStrc*))INVENTORYGetLinkUnitId)(hInventory) == UnitGetIdEx(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 331);
         int nLocal6 = StatsGetState(pArg1, 209);
         bool bLocal7 = ((unsigned char(*)(UNIT*))sub_0000000140C9E770)(pArg1) && ITEMSIsA(pLocal1, 13) && !ItemGetInvPage(pLocal1);
         if (nLocal6 != 0)
         {
             int nLocal8 = UnitGetIdEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 341);
             D2InventoryStrc* pLocal9 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pLocal3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp", 341);
-            Object_140A6A9A0* proxy = (Object_140A6A9A0*)sub_0000000140A6AB90(pLocal9, nLocal8);
+            D2InventoryStashStrc* proxy = (D2InventoryStashStrc*)sub_0000000140A6AB90(pLocal9, nLocal8);
 #line 342 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\Player.cpp"
             BC_ASSERT(proxy);
-            if (sub_0000000140A6AC50((Object_140A6A9A0 const*)proxy))
+            if (sub_0000000140A6AC50((D2InventoryStashStrc const*)proxy))
                 sub_0000000140C7CC30(pArg2, pArg1, pLocal2, 0);
         }
         else if (sub_0000000140A725A0(pLocal1) == 3)

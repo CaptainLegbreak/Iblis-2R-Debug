@@ -7,14 +7,15 @@
 #include "D2Game/PlayerPrivate.h"
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
+#include "D2R/Game.h"
 
 
-struct Game;
+struct D2GameStrc;
 struct Object_140CCF550;
 struct Object_140F24C90;
 struct Object_140F24DF0;
 struct Object_140B3C0C0;
-struct Room;
+struct ROOM;
 struct Unit;
 
 enum
@@ -22,15 +23,6 @@ enum
     GAME_HARDCORE_MASK = 2048,
 };
 
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char nDataFlag;                // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x54F4];
-    int dwGameFlags;                        // 0x5668
-};
 struct Object_140F24C90
 {
     UNIT* p00;                              // 0x00
@@ -55,9 +47,9 @@ void SUNIT_IterateLivingPlayers(void*, void (*)(void*, void*, void*), void*);   
 
 static void PARTYSCREEN_SendEventUpdateToClient(void* pArg1, int nArg2, int nArg3);
 static bool PARTYSCREEN_SetPlayerListFlag(void* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned short nArg4, int nArg5);
-bool GAME_HardcoreCheck(Game* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4);
-int sub_0000000140F24B00(Game* game, UNIT* unit, UNIT* target, int value);
-int sub_0000000140F24B50(Game* game, UNIT* unit, UNIT* target, int value);
+bool GAME_HardcoreCheck(D2GameStrc* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4);
+int sub_0000000140F24B00(D2GameStrc* game, UNIT* unit, UNIT* target, int value);
+int sub_0000000140F24B50(D2GameStrc* game, UNIT* unit, UNIT* target, int value);
 static void PARTYSCREEN_UpdatePartyStateWithPlayer(UNIT* pArg1, UNIT* pArg2);
 static void PARTYSCREEN_PlayerIterate_PartyJoined(void* pArg1, UNIT* pArg2, Object_140F24C90* pArg3);
 bool PARTYSCREEN_AcceptInvitation(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4);
@@ -141,14 +133,14 @@ static bool PARTYSCREEN_SetPlayerListFlag(void* pArg1, UNIT* pArg2, UNIT* pArg3,
 }
 
 // 0x0000000140F249B0
-bool GAME_HardcoreCheck(Game* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4)
+bool GAME_HardcoreCheck(D2GameStrc* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4)
 {
     SCLIENT* pLocal1 = UnitGetClient(pArg2);
     if (!ClientTestFlag(pLocal1, 4))
         return false;
 #line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp"
     BC_ASSERT(ptGame->dwGameFlags & GAME_HARDCORE_MASK);
-    ((int(*)(Game*, Unit*, Unit*, short, int))PARTYSCREEN_SetPlayerListFlag)(ptGame, (Unit*)pArg2, pArg3, 1, nArg4);
+    ((int(*)(D2GameStrc*, Unit*, Unit*, short, int))PARTYSCREEN_SetPlayerListFlag)(ptGame, (Unit*)pArg2, pArg3, 1, nArg4);
     int nLocal2;
     switch (UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PartyScreen.cpp", 90))
     {
@@ -175,15 +167,15 @@ bool GAME_HardcoreCheck(Game* ptGame, UNIT* pArg2, Unit* pArg3, int nArg4)
 }
 
 // 0x0000000140F24B00
-int sub_0000000140F24B00(Game* game, UNIT* unit, UNIT* target, int value)
+int sub_0000000140F24B00(D2GameStrc* game, UNIT* unit, UNIT* target, int value)
 {
-    return ((int(*)(Game*, UNIT*, UNIT*, short, int))PARTYSCREEN_SetPlayerListFlag)(game, unit, target, 2, value);
+    return ((int(*)(D2GameStrc*, UNIT*, UNIT*, short, int))PARTYSCREEN_SetPlayerListFlag)(game, unit, target, 2, value);
 }
 
 // 0x0000000140F24B50
-int sub_0000000140F24B50(Game* game, UNIT* unit, UNIT* target, int value)
+int sub_0000000140F24B50(D2GameStrc* game, UNIT* unit, UNIT* target, int value)
 {
-    return ((int(*)(Game*, UNIT*, UNIT*, short, int))PARTYSCREEN_SetPlayerListFlag)(game, unit, target, 4, value);
+    return ((int(*)(D2GameStrc*, UNIT*, UNIT*, short, int))PARTYSCREEN_SetPlayerListFlag)(game, unit, target, 4, value);
 }
 
 // 0x0000000140F24BA0
@@ -398,7 +390,7 @@ static void PARTYSCREEN_OpenHostilityWithPlayerOrParty(void* pArg1, UNIT* pArg2,
 bool PARTYSCREEN_ToggleHostile(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg2);
-    if (!pLocal1 || !DungeonTestRoomTown((Room*)pLocal1) || STATLIST_GetUnitBaseStat(pArg2, 12, 0) < 9 || STATLIST_GetUnitBaseStat(pArg3, 12, 0) < 9)
+    if (!pLocal1 || !DungeonTestRoomTown(pLocal1) || STATLIST_GetUnitBaseStat(pArg2, 12, 0) < 9 || STATLIST_GetUnitBaseStat(pArg3, 12, 0) < 9)
         return false;
     PLAYERLIST_AllocPlayerList(pArg1, pArg2, pArg3);
     PLAYERLIST_AllocPlayerList(pArg1, pArg3, pArg2);

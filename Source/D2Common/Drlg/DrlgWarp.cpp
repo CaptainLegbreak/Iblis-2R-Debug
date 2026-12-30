@@ -12,7 +12,7 @@
 #include "D2Common/Types.h"
 
 
-struct Object_1409A70A0;
+struct DRLG_ROOM;
 struct UNIT;
 struct DRLG;
 struct D2RoomTileStrc;
@@ -25,7 +25,6 @@ struct Object_140B39C60;
 struct Object_140B39C60_1;
 struct Object_140B39C60_2;
 struct Object_140B39C60_3;
-struct Object_140B39D90;
 struct Object_140B39D90_1;
 struct Object_140B39D90_2;
 struct Object_140B39D90_3;
@@ -94,11 +93,6 @@ struct Object_140B39C60_3
 {
     char _unk0x00[0x2C];
     int n2C;                                // 0x2C
-};
-struct Object_140B39D90
-{
-    char _unk0x00[0x80];
-    Object_140B39D90_1* p80;                // 0x80
 };
 struct Object_140B39D90_1
 {
@@ -348,10 +342,10 @@ void DRLGWARP_UpdateWarpRoomSelect(Object_140B39C60* pArg1, int nArg2)
 }
 
 // 0x0000000140B39D90
-void DRLGWARP_UpdateWarpRoomDeselect(Object_140B39D90* pArg1, int nArg2)
+void DRLGWARP_UpdateWarpRoomDeselect(DRLG_ROOM* pArg1, int nArg2)
 {
-    Object_140B39D90* pLocal1 = pArg1;
-    Object_140B39D90_1* ptWarp = pLocal1->p80;
+    DRLG_ROOM* pLocal1 = pArg1;
+    Object_140B39D90_1* ptWarp = ((Object_140B39D90_1 *)pLocal1->ptWarps);
     Object_140B39D90_2* pLocal3 = nullptr;
     while (ptWarp && ptWarp->p20->n2C != nArg2)
     {

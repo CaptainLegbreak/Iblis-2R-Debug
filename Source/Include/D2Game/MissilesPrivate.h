@@ -25,7 +25,7 @@ struct D2OptionalAreaStrc;
 struct D2UnitFoundStrc;
 struct UNIT;
 struct D2UnknownStrc;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct Object_14063B800_1;
 struct TStats;
@@ -33,7 +33,6 @@ struct Object_1409F7650_1;
 struct Object_140AF4810;
 struct Object_140AF4850_1;
 struct Object_140AF6210;
-struct D2GameStrc;
 struct Object_140BC19B0;
 struct Object_140C026E0;
 struct Object_140C33020;
@@ -60,10 +59,8 @@ struct Object_140C507A0;
 struct Object_140C30350;
 struct Object_140C50950;
 struct Object_140C54270;
-struct Object_140CAB2E0;
 struct Object_140DDB830;
 struct Object_140E770C0_1;
-struct Object_140E7F720;
 struct Unit;
 struct sub_0000000140C50720_Flags;
 
@@ -497,7 +494,7 @@ void* sub_0000000140C83BB0(void*);   // 0x0000000140C83BB0
 SCLIENT* CLIENTS_GetNext(SCLIENT*);   // 0x0000000140C83BD0
 void* ClientGetRoom(void*);   // 0x0000000140C86E00
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
-void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 void sub_0000000140C94D70(void*, void*);   // 0x0000000140C94D70
 void sub_0000000140C94DF0(void*, void*);   // 0x0000000140C94DF0
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
@@ -518,7 +515,7 @@ int SUNIT_CanAllyBeTargetedBySkill(D2GameStrc*, void*, void*, int);   // 0x00000
 int SUNIT_AreUnitsAligned(void*, void*, void*);   // 0x0000000140C9DCD0
 int PlayerTrackMovement_ValidateMove(void*, void*, void*, int, int, int, int);   // 0x0000000140C9DF60
 int sub_0000000140CA4570(D2GameStrc*, ROOM*, int, int);   // 0x0000000140CA4570
-void D2GAME_BOSSES_AssignUMod(Object_140CAB2E0*, UNIT*, int, int);   // 0x0000000140CA9D20
+void D2GAME_BOSSES_AssignUMod(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
 void MONSTERUNIQUE_ExecuteUModMissileCallbacks(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CA9ED0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
@@ -532,13 +529,13 @@ DamageList sub_0000000140DE3A60(int, int);   // 0x0000000140DE3A60
 void sub_0000000140DEEE70(void*, UNIT*, unsigned char, int, int, int);   // 0x0000000140DEEE70
 void sub_0000000140E0C960(D2GameStrc*, ROOM*, UNIT*);   // 0x0000000140E0C960
 int D2GAME_SetSummonPassiveStats(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E2A610
-int ApplyEffect(Game*, UNIT*, UNIT*, int, int, int);   // 0x0000000140E358C0
+int ApplyEffect(D2GameStrc*, UNIT*, UNIT*, int, int, int);   // 0x0000000140E358C0
 int sub_0000000140E3DEC0(void*, void*, void*, int, int);   // 0x0000000140E3DEC0
 int Around(D2GameStrc*, UNIT*, void*, int, int, int, int, int, int);   // 0x0000000140E479C0
 void SKILLS_ApplyAuraStatsToStatList(UNIT*, void*, D2SkillsTxt*, int, int);   // 0x0000000140E55470
 int sub_0000000140E55790(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E55790
 int SUNITEVENT_Trigger(void*, int, UNIT*, void*, void*, void*);   // 0x0000000140E76220
 void D2GAME_MONSTER_ApplyCriticalDamage(UNIT*, void*, Object_140E770C0_1*);   // 0x0000000140E770C0
-void sub_0000000140E7F720(Object_140E7F720*, UNIT*, int, int);   // 0x0000000140E7F720
+void sub_0000000140E7F720(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F720
 void OBJMODE_OpenSparklyChest(D2ObjectOperateStrc*);   // 0x0000000140E81B40
 void sub_0000000140E8EBD0(D2GameStrc*, void*, UNIT*, int, int, int);   // 0x0000000140E8EBD0

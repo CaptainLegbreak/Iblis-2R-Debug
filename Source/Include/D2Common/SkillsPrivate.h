@@ -50,7 +50,6 @@ struct Object_1409E4880;
 struct Object_1409E3970;
 struct Object_1409E4A70;
 struct Object_1409E4A70_1;
-struct Object_140A6CA10;
 struct Object_14379ECC0;
 struct S;
 
@@ -345,7 +344,7 @@ unsigned short ITEMS_GetDexBonus(UNIT*);   // 0x0000000140A471C0
 int ITEMS_CanBeEquipped(void*);   // 0x0000000140A4A4B0
 int ITEMS_GetWeaponAttackSpeed(void*, void*);   // 0x0000000140A4AB30
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORY_GetLeftHandWeapon(Object_140A6CA10*);   // 0x0000000140A6CA10
+void* INVENTORY_GetLeftHandWeapon(D2InventoryStrc*);   // 0x0000000140A6CA10
 int INVENTORY_GetEquippedWeapon(void*, UNIT**, int*, int*);   // 0x0000000140A6F1B0
 UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc*);   // 0x0000000140A6F520
 int INVENTORY_GetWieldType(void*, void*, unsigned char);   // 0x0000000140A704A0

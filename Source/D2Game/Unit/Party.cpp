@@ -8,7 +8,6 @@
 
 
 struct D2InventoryStrc;
-struct Object_140A70680;
 struct D2GameStrc;
 struct Object_140D867D0;
 struct Object_140D87870;
@@ -531,7 +530,7 @@ unsigned short PARTY_GetPartyIdForUnitOwner(D2GameStrc* ptGame, UNIT* hPlayer)
     int nLocal5 = UnitGetIdEx(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 630);
     pLocal2 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(hPlayer, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp", 633);
     if (pLocal2)
-        nLocal5 = ((int(*)(Object_140A70680*))INVENTORYGetLinkUnitId)((Object_140A70680*)pLocal2);
+        nLocal5 = ((int(*)(D2InventoryStrc*))INVENTORYGetLinkUnitId)(pLocal2);
 #line 638 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"
     BC_ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 #line 639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\Party.cpp"

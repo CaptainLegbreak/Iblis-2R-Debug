@@ -13,7 +13,7 @@
 
 
 struct DrlgCoords;
-struct Object_140B6EA90;
+struct DRLG;
 struct Object_140B4F140;
 struct Object_140B6EE30_2;
 struct Object_140B6F0C0_2;
@@ -62,13 +62,6 @@ struct Object_143EAE560;
 struct sub_0000000143EAE510_Object;
 
 
-struct Object_140B6EA90
-{
-    char _unk0x00[0x870];
-    int n870;                               // 0x870
-    char _unk0x874[0x4];
-    void* p878;                             // 0x878
-};
 struct Object_140B70960_1
 {
     int a00[1];                             // 0x00
@@ -321,7 +314,7 @@ static void sub_0000000140B73130(DRLG_ROOM* pArg1);
 void sub_0000000140B6EA90(DRLG_ROOM* pArg1, int nArg2)
 {
     DRLG_ROOM* pLocal1 = pArg1;
-    Object_140B6EA90* pLocal2 = (*(Object_140B6EA90 **)&pLocal1->ptDrlgLevel->ptDrlg);
+    DRLG* pLocal2 = (*(DRLG **)&pLocal1->ptDrlgLevel->ptDrlg);
 #line 1636 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT_TEXT(nArg2 != 0 && pLocal1->bZoneCurr <= 1 ? 0 : 1, "!fServer || ptRoom->bZoneCurr > MAX_SERVER_TILED_ZONE");
     if (nArg2 == 0 && (*(void **)&pLocal1->hRoom))

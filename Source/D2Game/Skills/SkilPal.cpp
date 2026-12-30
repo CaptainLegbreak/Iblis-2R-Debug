@@ -26,16 +26,14 @@ struct D2InventoryStrc;
 struct D2SeqFrameStrc;
 struct D2UnitLevelSettingsStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct TStats;
 struct Object_140914850;
 struct Object_140914A40;
 struct Object_140914E60;
 struct Object_140BC19B0;
-struct Object_140E3BB00;
-struct Object_140E7F4E0;
-struct Room;
+struct ROOM;
 struct StatList;
 struct Unit;
 
@@ -97,13 +95,6 @@ struct D2UnitLevelSettingsStrc
     int nField04 = 0;                       // 0x04
     GameType nField08 = GameType::Local;    // 0x08
 };
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-};
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
@@ -112,7 +103,7 @@ void sub_0000000140BF3D20(D2GameStrc* ptGame, UNIT* hUnit, AuraCallback pfnCallb
 // iblis: differs the caller's types
 
 static void sub_0000000140E3A3A0(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);
-static int sub_0000000140E3A410(Game* pArg1, UNIT* pArg2, int nArg3);
+static int sub_0000000140E3A410(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);
 static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static int sub_0000000140E3AFE0(UNIT* pArg1);
 static int sub_0000000140E3B360(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
@@ -558,7 +549,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
                 if (UnitGetType(hUnit) != 1 || sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hUnit))) != 436 || sub_00000001403A8E10(ptGame->gameVersion, (int)(sub_00000001403A8EA0(hUnit))) != 441)
                 {
                     EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
-                    EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
+                    EVENT_SetEvent(ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
                 }
                 return 0;
             }
@@ -571,7 +562,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
                 SKILLS_SetFlags((D2SkillStrc*)hSkill, 0x1001);
             }
             EVENT_DeleteEvent(ptGame, hUnit, 0, 0);
-            EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 0, ptGame->nFrame + 1, 1, 0, 0);
+            EVENT_SetEvent(ptGame, (Unit*)hUnit, 0, ptGame->nFrame + 1, 1, 0, 0);
             UNITS_SetUnitFlag40(hUnit, 0);
         }
     }
@@ -592,7 +583,7 @@ int SKILLS_SrvDo067_Charge(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nS
             if (!hTarget)
             {
                 EVENT_DeleteEvent(ptGame, hUnit, 1, 0);
-                EVENT_SetEvent((Game*)ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
+                EVENT_SetEvent(ptGame, (Unit*)hUnit, 1, ptGame->nFrame + 1, 0, 0, 0);
                 return 0;
             }
         }
@@ -787,7 +778,7 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
     int bConvert = 0;
     void* ptDamage = SUNITDMG_GetDamageFromUnits(hUnit, hTarget);
     if (ptDamage)
-        bConvert = SKILLS_CanConvertTarget((D2GameStrc*)((Object_140E3BB00*)ptGame), (UNIT*)(hUnit), hTarget, nSkillId, nSkillLevel, ptDamage, 1);
+        bConvert = SKILLS_CanConvertTarget((D2GameStrc*)(ptGame), (UNIT*)(hUnit), hTarget, nSkillId, nSkillLevel, ptDamage, 1);
 #line 1570 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp"
     BC_ASSERT(ptSkill->wAuraTargetState >= 0 && ptSkill->wAuraTargetState < DataTablesGetNumStates(ptGame->gameVersion));
     if (ptSkill->wAuraTargetState < 0 || ptSkill->wAuraTargetState >= DataTablesGetNumStates(ptGame->gameVersion))
@@ -819,10 +810,10 @@ int SKILLS_SrvDo079_Conversion(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, in
         nPassiveLevel = (nPassiveLevel << 1) | (ptSkill->Param[4] == 1);
     sub_0000000140916670(hStatList, nPassiveLevel);
     sub_00000001409164B0(hStatList, nExpire);
-    EVENT_SetEvent((Game*)ptGame, (Unit*)hTarget, 12, nExpire, 0, 0, 0);
+    EVENT_SetEvent(ptGame, (Unit*)hTarget, 12, nExpire, 0, 0, 0);
     SKILLS_ClearMonsterMinionOwnership(hTarget);
     SUNIT_SetAlignment(hTarget, 2, 1);
-    sub_0000000140E7F4E0((D2GameStrc*)((Object_140E7F4E0*)ptGame), hTarget, 0, UnitGetTargetListNo(hUnit));
+    sub_0000000140E7F4E0((D2GameStrc*)(ptGame), hTarget, 0, UnitGetTargetListNo(hUnit));
     UNITS_SetTargetUnitForDynamicUnit(hUnit, nullptr);
     void* hOldList = sub_0000000140912C50(hTarget, 8);
     while (hOldList)
@@ -1043,7 +1034,7 @@ static void sub_0000000140E3A3A0(unsigned char nVersion, UNIT* hUnit, int nState
 }
 
 // 0x0000000140E3A410
-static int sub_0000000140E3A410(Game* pArg1, UNIT* pArg2, int nArg3)
+static int sub_0000000140E3A410(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     int nLocal1 = 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
@@ -1057,8 +1048,8 @@ static int sub_0000000140E3A410(Game* pArg1, UNIT* pArg2, int nArg3)
             TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal6);
             if (pLocal7)
             {
-                int nLocal8 = sub_0000000140916490(pLocal7) - pArg1->n170;
-                int nLocal9 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal8, nArg3, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp", 263) + pArg1->n170;
+                int nLocal8 = sub_0000000140916490(pLocal7) - pArg1->nFrame;
+                int nLocal9 = (int)(long long)((void*(*)(int, int, int, void*, int))sub_000000014040F460)(nLocal8, nArg3, 100, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkilPal.cpp", 263) + pArg1->nFrame;
                 sub_00000001409164B0(pLocal7, nLocal9);
                 EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal9, 0, 0, 0);
                 nLocal1 = 1;
@@ -1164,7 +1155,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
             continue;
         if (nStat == 110)
         {
-            if (sub_0000000140E3A410((Game*)pAuraCallback->pGame, hUnit, nValue))
+            if (sub_0000000140E3A410((D2GameStrc*)pAuraCallback->pGame, hUnit, nValue))
                 ++ptPulse->nApplied;
             continue;
         }
@@ -1237,7 +1228,7 @@ static int sub_0000000140E3A5A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
 static int sub_0000000140E3AFE0(UNIT* pArg1)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg1);
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown(pLocal1))
         return 0;
     return 1;
 }

@@ -1,4 +1,4 @@
-// Source/D2Client/Game/Game.cpp
+// Source/D2Client/D2GameStrc/D2GameStrc.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 429 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -19,6 +19,8 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "intrin.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
+#include "D2R/Game.h"
+#include "D2R/Drlg.h"
 
 
 struct Allocator_140335370;
@@ -75,7 +77,7 @@ struct Object_1403692A0_1;
 struct Object_1403692A0_3;
 struct Object_140369D20;
 struct Object_140369E70;
-struct Object_14036A0A0_1;
+struct DRLG_ROOM;
 struct Object_14036A0A0_2;
 struct Object_14036A370_1;
 struct Object_14036A8A0;
@@ -114,7 +116,7 @@ struct Object_14036F980;
 struct Object_14036F9C0;
 struct Object_14036FAB0;
 struct Object_14036FAB0_1;
-struct Object_14036FAB0_3;
+struct ROOM;
 struct Object_14036FAB0_4;
 struct Object_14036FAB0_5;
 struct Object_14036FAB0_6;
@@ -243,7 +245,7 @@ struct Object_140387630;
 struct Object_1403876A0;
 struct Object_140387700;
 struct Object_140387770;
-struct Object_140387810;
+struct D2GameStrc;
 struct Object_140387960;
 struct Object_140387960_1;
 struct Object_140387A00;
@@ -337,7 +339,6 @@ struct Object_1404EFCB0;
 struct Object_140511FB0_1;
 struct Object_140716760;
 struct Object_14090AF00;
-struct Object_14090BA80;
 struct Object_14090C8E0;
 struct Object_14090C990;
 struct Object_14090D430;
@@ -863,16 +864,6 @@ struct Object_140369E70
     int _unk0x04;
     void* _unk0x08[1];
 };
-struct Object_14036A0A0_1
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x57];
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    char _unk0x70[0x28];
-    Object_14036A0A0_2* p98;                // 0x98
-};
 struct Object_14036A0A0_2
 {
     char _unk0x00[0x1F8];
@@ -1082,11 +1073,6 @@ struct Object_14036FAB0_1
 {
     char _unk0x00[0x518];
     void* p518;                         // 0x518
-};
-struct Object_14036FAB0_3
-{
-    char _unk0x00[0x18];
-    void* p18;                          // 0x18
 };
 struct Object_14036FAB0_4
 {
@@ -1713,35 +1699,6 @@ struct Object_140387770
     unsigned char n40;                  // 0x40
     char _unk0x41[0x17];
     unsigned char n58;                  // 0x58
-};
-struct Object_140387810
-{
-    char _unk0x00[0x190];
-    unsigned char n190;                     // 0x190
-    char _unk0x191[0x27];
-    unsigned char n1B8;                     // 0x1B8
-    char _unk0x1B9[0x3687];
-    unsigned char n3840;                    // 0x3840
-    char _unk0x3841[0x1FD7];
-    unsigned char n5818;                    // 0x5818
-    char _unk0x5819[0x17];
-    unsigned char n5830;                    // 0x5830
-    char _unk0x5831[0x14DDF];
-    unsigned char n1A610;                   // 0x1A610
-    char _unk0x1A611[0x2EF];
-    unsigned char n1A900;                   // 0x1A900
-    char _unk0x1A901[0x157];
-    unsigned char n1AA58;                   // 0x1AA58
-    char _unk0x1AA59[0x1F];
-    unsigned char n1AA78;                   // 0x1AA78
-    char _unk0x1AA79[0x17];
-    unsigned char n1AA90;                   // 0x1AA90
-    char _unk0x1AA91[0x1F];
-    unsigned char n1AAB0;                   // 0x1AAB0
-    char _unk0x1AAB1[0x7];
-    unsigned char n1AAB8;                   // 0x1AAB8
-    char _unk0x1AAB9[0x1F];
-    unsigned char n1AAD8;                   // 0x1AAD8
 };
 struct Object_140387960
 {
@@ -3441,18 +3398,18 @@ void sub_000000014036A0A0(UNIT* ptLocalPortal)
     ROOM* destRoom = (ROOM*)sub_000000014090BC00(gpGlobal_007A0634, nLocal1, nLocal2);
 #line 3084 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     BC_ASSERT(destRoom);
-    Object_14036A0A0_1* drlgDestRoom = (*(Object_14036A0A0_1 **)&destRoom->p18);
+    DRLG_ROOM* drlgDestRoom = (*(DRLG_ROOM **)&destRoom->p18);
 #line 3086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     BC_ASSERT(drlgDestRoom);
-    for (int nLocal6 = 0; (unsigned long long)(long long)nLocal6 < (unsigned long long)sub_000000014039A110(&drlgDestRoom->n10); ++nLocal6)
+    for (int nLocal6 = 0; (unsigned long long)(long long)nLocal6 < (unsigned long long)sub_000000014039A110(&drlgDestRoom->ptVisibleRooms); ++nLocal6)
     {
-        void* pLocal7 = &drlgDestRoom->n10;
-        Object_14036A0A0_1* pLocal8 = *(Object_14036A0A0_1**)sub_0000000140388120(pLocal7, (void*)(long long)nLocal6);
+        void* pLocal7 = &drlgDestRoom->ptVisibleRooms;
+        DRLG_ROOM* pLocal8 = *(DRLG_ROOM**)sub_0000000140388120(pLocal7, (void*)(long long)nLocal6);
         if (pLocal8 && pLocal8 != drlgDestRoom)
         {
-            int nLocal9 = pLocal8->n68;
-            int nLocal10 = pLocal8->n6C;
-            sub_000000014090C8E0(nLocal5, (Object_14090C8E0*)gpGlobal_007A0634, pLocal8->p98->n1F8, nLocal9, nLocal10, nullptr);
+            int nLocal9 = pLocal8->tCoords.nBackCornerTileX;
+            int nLocal10 = pLocal8->tCoords.nBackCornerTileY;
+            sub_000000014090C8E0(nLocal5, (Object_14090C8E0*)gpGlobal_007A0634, ((Object_14036A0A0_2 *)pLocal8->ptDrlgLevel)->n1F8, nLocal9, nLocal10, nullptr);
         }
     }
     int nLocal11 = 1;
@@ -3467,10 +3424,10 @@ void sub_000000014036A370()
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 3109 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
-    BC_ASSERT_TEXT(!DungeonTestRoomTown((Room*)((ROOM*)UnitGetRoom((UNIT*)pLocal1))), "!DungeonTestRoomTown(UnitGetRoom(controlUnit))");
+    BC_ASSERT_TEXT(!DungeonTestRoomTown((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pLocal1))), "!DungeonTestRoomTown(UnitGetRoom(controlUnit))");
     void* pLocal2 = 0;
     int nLocal3 = 0;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)UnitGetRoom((UNIT*)pLocal1)), (ROOM***)(&pLocal2), &nLocal3);
+    RoomGetClientRooms((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pLocal1)), (ROOM***)(&pLocal2), &nLocal3);
     Object_14036A370_1* pLocal4 = (Object_14036A370_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n74);
     unsigned char nLocal5 = 1;
     int nLocal6 = pLocal4->n04;
@@ -5413,7 +5370,7 @@ static void sub_000000014036FAB0()
     sub_00000001416D4C10(20, nLocal6, (void*)"Seed:          %u", ((Object_14036C280*)g_0000000149D2BAA0)->n00);
     nLocal6 += 10;
     sub_00000001416D4C10(20, nLocal6, (void*)"Coords:        %i, %i", nLocal3, tLocal1.n00);
-    tLocal1.p38 = (Object_14036FAB0_4*)((Object_14036FAB0_3*)UnitGetRoom((UNIT*)tLocal1.p10))->p18;
+    tLocal1.p38 = (Object_14036FAB0_4*)((ROOM*)UnitGetRoom((UNIT*)tLocal1.p10))->p18;
     if (tLocal1.p38 && tLocal1.p38->n7C == 2)
     {
         tLocal1.n04 = nLocal3;
@@ -7942,21 +7899,21 @@ void* sub_0000000140387770(Object_140387770* pArg1)
 }
 
 // 0x0000000140387810
-void sub_0000000140387810(Object_140387810* pArg1)
+void sub_0000000140387810(D2GameStrc* pArg1)
 {
-    sub_0000000140387110(&pArg1->n1AAD8);
-    sub_0000000140387130(&pArg1->n1AAB8);
-    sub_00000001403870B0(&pArg1->n1AAB0);
-    sub_0000000140387390(&pArg1->n1AA90);
-    sub_0000000140387350(&pArg1->n1AA78);
-    sub_00000001403873B0(&pArg1->n1AA58);
-    sub_0000000140386C00(&pArg1->n1A900);
-    sub_0000000140387530((Object_140077640*)(&pArg1->n1A610));
-    sub_00000001403876A0((Object_1403876A0*)(&pArg1->n5830));
-    sub_0000000140386E80(&pArg1->n5818);
-    sub_0000000140387740(&pArg1->n3840);
-    sub_0000000140387230(&pArg1->n1B8);
-    sub_0000000140387210(&pArg1->n190);
+    sub_0000000140387110(&pArg1->t1AAD8);
+    sub_0000000140387130(&pArg1->t1AAB8);
+    sub_00000001403870B0(&pArg1->eventTable);
+    sub_0000000140387390(&pArg1->tListB);
+    sub_0000000140387350(&pArg1->pendingActions);
+    sub_00000001403873B0(&pArg1->pfnCallback);
+    sub_0000000140386C00(&pArg1->savedActiveItemAuras);
+    sub_0000000140387530((Object_140077640*)(&pArg1->colossalData.anObjectGUIDs));
+    sub_00000001403876A0((Object_1403876A0*)(&pArg1->desecratedZonesData));
+    sub_0000000140386E80(&pArg1->tEvents);
+    sub_0000000140387740(&pArg1->t3840);
+    sub_0000000140387230(&pArg1->t1B8);
+    sub_0000000140387210(&pArg1->tActs);
 }
 
 // 0x0000000140387960

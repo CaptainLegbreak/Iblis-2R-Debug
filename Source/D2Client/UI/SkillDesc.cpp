@@ -156,7 +156,6 @@ struct Object_14085A630_2;
 struct Object_14085F5B0_1;
 struct Object_1408E0D90;
 struct Object_1409D5AE0;
-struct Object_140A6CA10;
 struct Registry_1409A3300;
 struct sub_0000000140384160_Arg;
 
@@ -2908,7 +2907,7 @@ static void SKILLDESC_GetWeaponDamage(UNIT* pArg1, int* pArg2, int* pArg3, int* 
     if (!pLocal2)
         return;
     if (!pArg9)
-        pArg9 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal2);
+        pArg9 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal2);
     unsigned char nLocal3 = UnitGetGameVersion((UNIT const*)pArg1);
     D2ItemsTxt* pLocal4 = nullptr;
     if (pArg9)
@@ -3206,7 +3205,7 @@ void PLRSKILLS_DescAttackRating(unsigned char nArg1, UNIT* pArg2, void* pArg3, O
     D2InventoryStrc* pLocal1 = UnitGetInventoryEx(pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x4ED);
     UNIT* pLocal2 = nullptr;
     if (pLocal1)
-        pLocal2 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal1);
+        pLocal2 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal1);
     *pArg6 = 0;
     *pArg7 = 0;
     if (!pArg2 || !pArg3)
@@ -3374,7 +3373,7 @@ static bool SKILLDESC_EvaluateForEachWeapon(unsigned char nArg1, UNIT* pArg2, in
     }
     else
     {
-        UNIT* pLocal5 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal1);
+        UNIT* pLocal5 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal1);
         if (pLocal5 && ITEMS_CanBeEquipped(pLocal5))
             sub_0000000140912FC0(pArg2, pLocal5, 1);
         pArg10(*(bool*)&nArg1, pArg2, pArg3, pArg4, pArg5, nArg11, nArg12, pArg9, 0, nullptr);
@@ -3702,7 +3701,7 @@ static void SKILLDESC_ThrowDamageCallback(unsigned char nArg1, UNIT* pArg2, int*
         D2InventoryStrc* pLocal1 = UnitGetInventoryEx(pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x752);
         if (!pLocal1)
             return;
-        pArg10 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal1);
+        pArg10 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal1);
     }
     if (!pArg10 || !ITEMS_CheckIfThrowable(pArg10))
         return;
@@ -3788,7 +3787,7 @@ void SKILLDESC_DrawWeaponStatDamage(unsigned char nArg1, UNIT* pArg2, void* pArg
         D2InventoryStrc* pLocal4 = UnitGetInventoryEx(pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp"), 0x7C7);
         if (!pLocal4)
             return;
-        pLocal3 = (UNIT*)INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal4);
+        pLocal3 = (UNIT*)INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal4);
     }
     if (!pLocal3 || !ITEMS_CheckIfThrowable(pLocal3))
         return;
@@ -4426,7 +4425,7 @@ void SKILLDESC_DrawKickDamagePercent(unsigned char nArg1, void* pArg2, void* pAr
     void* pLocal17 = UnitGetInventoryEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\SkillDesc.cpp", 0xA88);
     if (pLocal17)
     {
-        void* pLocal18 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal17);
+        void* pLocal18 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal17);
         void* pLocal19 = 0;
         if (pLocal18)
         {

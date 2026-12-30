@@ -123,7 +123,7 @@ struct Object_140AFFE40_1;
 struct Object_140AFFEC0;
 struct Object_14379ECC0;
 struct Path;
-struct Room;
+struct ROOM;
 struct Spec;
 struct StaticPath;
 struct Unit;
@@ -2368,7 +2368,7 @@ bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
 int sub_0000000140AF5BB0(UNIT* pArg1, UNIT* pArg2, void* pArg3)
 {
     ROOM* pLocal1 = UnitGetRoom(pArg1);
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown(pLocal1))
         return 2;
     D2DynamicPathStrc* pLocal2 = UnitGetPath(pArg1);
     if (!pLocal2)

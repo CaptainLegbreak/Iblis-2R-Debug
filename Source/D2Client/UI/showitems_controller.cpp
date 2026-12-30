@@ -16,7 +16,7 @@ struct Object_14041E610;
 struct Object_14041E630;
 struct Object_14041E630_1;
 struct Object_1406427E0;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_14141D640;
 struct Object_143FC2D40_1;
 struct Object_143FC4110_1;
@@ -234,7 +234,7 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
     }
     int nLocal6;
     void* pLocal5;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal3), (ROOM***)(&pLocal5), &nLocal6);
+    RoomGetClientRooms((ROOM*)((ROOM*)pLocal3), (ROOM***)(&pLocal5), &nLocal6);
     void* pLocal7;
     sub_0000000140391BE0((UNIT*)pLocal2, (D2ScreenPosStrc*)((Object_140391BE0*)(&pLocal7)));
     void* pLocal8 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());

@@ -22,9 +22,8 @@ struct D2QuestRewardCallStrc;
 struct D2QuestRewardStrc;
 struct D2QuestStatePacketStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct Object_1409F7650_1;
-struct Object_140D81190;
 struct Object_140DA52F0;
 struct Object_140E09A10;
 struct Object_140E09A10_1;
@@ -174,15 +173,6 @@ struct D2QuestStatePacketStrc
     unsigned char n03;                      // 0x03
     unsigned char n04;                      // 0x04
     unsigned char n05;                      // 0x05
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x206C];
-    QuestHead* ptQuestHead;                 // 0x21E0
 };
 struct Object_1409F7650_1
 {
@@ -726,7 +716,7 @@ void sub_0000000140E0A500(Object_140E0A500* pArg1)
         Object_140E0A500_1* pLocal2 = (Object_140E0A500_1*)(&pLocal1->tState);
         pLocal2->nF8 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArg1->p08, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 0x5C4);
         if (!pLocal2->nA4)
-            ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(Game**)&pLocal1->pGame), (Unit*)pArg1->p08, 7, (*(Game**)&pLocal1->pGame)->n170 + 25, 0, 0, 0);
+            ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(D2GameStrc**)&pLocal1->pGame), (Unit*)pArg1->p08, 7, (*(D2GameStrc**)&pLocal1->pGame)->nFrame + 25, 0, 0, 0);
     }
 }
 
@@ -849,7 +839,7 @@ void sub_0000000140E0E0E0(D2GameStrc* pArg1, UNIT* pArg2)
                 pLocal2->nA8 = ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pLocal7, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 0x5B1);
                 return;
             }
-            ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(Game**)&pLocal1->pGame), (Unit*)pArg2, 7, (*(Game**)&pLocal1->pGame)->n170 + 25, 0, 0, 0);
+            ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(D2GameStrc**)&pLocal1->pGame), (Unit*)pArg2, 7, (*(D2GameStrc**)&pLocal1->pGame)->nFrame + 25, 0, 0, 0);
         }
     }
 }
@@ -1023,7 +1013,7 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1)
             UNITROOM_RemoveUnitFromRoom((UNIT*)(pLocal2));
         }
         else
-            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->pGame, 1, 512, 4);
+            SUNITINACTIVE_DeleteSingleListNode((D2GameStrc*)pArg1->pGame, 1, 512, 4);
         pLocal1->n91 = 0;
     }
     if (pLocal1->n93)
@@ -1034,10 +1024,10 @@ static void ACT5Q3_RemoveTownNpcs(D2QuestDataStrc* pArg1)
             ACT5Q3_KillNihlathakInTown(pArg1, pLocal7);
             Unit* pLocal8 = (Unit*)SUNIT_GetServerUnit(pArg1->pGame, 2, pLocal1->n11C);
             if (pLocal8)
-                EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->pGame), (UNIT*)pLocal8, 7, pArg1->pGame->nFrame + 1, 0, 0, 0);
+                EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pArg1->pGame), (UNIT*)pLocal8, 7, pArg1->pGame->nFrame + 1, 0, 0, 0);
         }
         else
-            SUNITINACTIVE_DeleteSingleListNode((Object_140D81190*)pArg1->pGame, 1, 514, 4);
+            SUNITINACTIVE_DeleteSingleListNode((D2GameStrc*)pArg1->pGame, 1, 514, 4);
         pLocal1->n93 = 0;
     }
     if (pLocal1->n88 == 0)

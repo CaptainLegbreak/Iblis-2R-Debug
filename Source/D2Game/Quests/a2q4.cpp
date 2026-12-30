@@ -14,7 +14,7 @@
 struct D2Act2Quest4StateStrc;
 struct D2QuestDataStrc_a2q4;
 struct D2QuestObjectArgStrc;
-struct Game;
+struct D2GameStrc;
 struct Group_140EA33B0_4;
 struct Object_1409F7650_1;
 struct Object_140EA1A10;
@@ -83,15 +83,6 @@ struct D2QuestObjectArgStrc
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
 };
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x206C];
-    QuestHead* ptQuestHead;                 // 0x21E0
-};
 struct Group_140EA33B0_4
 {
     int nLocal4;
@@ -139,7 +130,7 @@ struct Object_140EA3550
 };
 struct Object_140EA3550_2
 {
-    Game* p00;                              // 0x00
+    D2GameStrc* p00;                              // 0x00
     UNIT* p08;                              // 0x08
     void* p10;                              // 0x10
     char _unk0x18[0x10];
@@ -405,7 +396,7 @@ void sub_0000000140EA3550(D2QuestDataStrc* pArg1, Object_140EA3550_2* pArg2)
         pLocal2->n38 = pArg2->n2C;
         sub_0000000140CA41B0(pArg1->pGame, pLocal3, pLocal2->n34, pLocal2->n38, 331, 1, 0);
     }
-    EVENT_SetEvent((D2GameStrc*)(pArg2->p00), pArg2->p08, 7, pArg2->p00->n170 + 1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg2->p00), pArg2->p08, 7, pArg2->p00->nFrame + 1, 0, 0, 0);
     D2CoordStrc tLocal4;
     tLocal4.nX = pArg2->n28;
     tLocal4.nY = pArg2->n2C;

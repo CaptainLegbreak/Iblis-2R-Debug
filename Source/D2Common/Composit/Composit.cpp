@@ -11,7 +11,6 @@
 
 
 struct D2InventoryStrc;
-struct Object_140A6CA10;
 struct Object_140AED840;
 struct Object_140A70CA0_1;
 struct Object_140AED840_2;
@@ -343,7 +342,7 @@ int COMPOSIT_GetWeaponClassCode(void* pArg1, int nArg2, int nArg3, int nArg4, vo
                 }
                 if (nArg3 == 4 && ITEMSIsA((UNIT*)pLocal5, 45) && ITEMSIsA((UNIT*)pLocal6, 45))
                 {
-                    void* pLocal7 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pArg5);
+                    void* pLocal7 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pArg5);
                     if (!pLocal7)
                     {
                         INVENTORY_UpdateWeaponGUIDOnInsert(pArg5, pLocal5);

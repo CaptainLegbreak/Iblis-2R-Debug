@@ -356,7 +356,7 @@ struct Object_14068C450_1;
 struct Object_14068C560;
 struct Object_14068C710;
 struct Object_14087A060;
-struct Object_140A6CA10;
+struct D2InventoryStrc;
 struct Object_140B1B6F0;
 struct Object_14294F280_5;
 struct Object_142995050;
@@ -4543,7 +4543,7 @@ static void sub_0000000140663C00()
         Object_140663C00_2* pLocal6 = (Object_140663C00_2*)sub_0000000140672CD0(pLocal5, nLocal4);
         void* pLocal7 = sub_0000000140672BF0(pLocal5, nLocal4);
         void* pLocal8 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp", 0x84E);
-        void* pLocal9 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal8);
+        void* pLocal9 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal8);
         if (!pLocal9)
         {
             sub_000000014294E2D0((void*)"No equipped weapon found");

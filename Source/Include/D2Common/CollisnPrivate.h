@@ -14,16 +14,12 @@ enum class E8 : unsigned char {};
 
 struct D2CoordStrc;
 struct D2FieldStrc;
-struct Object_14090B810;
-struct Object_14090B890;
 struct ROOM;
-struct Object_14090BA80;
 struct Object_140A35960;
 struct Object_140A35960_1;
 struct Object_1409D8330;
 struct Object_1409D8330_1;
 struct Object_140A39C40_1;
-struct Room_140263330;
 
 // Collisn.cpp
 unsigned short COLLISION_CheckMask(ROOM* pRoom, int nX, int nY, int nMask);   // 0x0000000140A35560
@@ -51,17 +47,17 @@ unsigned short sub_0000000140A38080(ROOM* pArg1, int nArg2, int nArg3, int nArg4
 int sub_0000000140A38150(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140A38150
 void sub_0000000140A381F0(ROOM* pArg1, int nArg2, int nArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140A381F0
 int sub_0000000140A38260(void* pArg1, int nArg2, int nArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8);   // 0x0000000140A38260
-int sub_0000000140A382D0(ROOM* pArg1, int nArg2, int nArg3, Room_140263330* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);   // 0x0000000140A382D0
+int sub_0000000140A382D0(ROOM* pArg1, int nArg2, int nArg3, ROOM* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);   // 0x0000000140A382D0
 unsigned short sub_0000000140A383B0(void* pArg1, int nArg2, int nArg3, void* pArg4, int nArg5, int nArg6, int nArg7, int nArg8, int nArg9);   // 0x0000000140A383B0
 void sub_0000000140A39C40(ROOM* hRoom, Object_140A39C40_1* pArg2, void* pArg3);   // 0x0000000140A39C40
 
 // outside the folder
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
-void* DUNGEON_GetWallTilesFromRoom(Object_14090B810*, int*);   // 0x000000014090B810
-void* DungeonGetRoomFloorTiles(Object_14090B890*, int*);   // 0x000000014090B890
+void* DUNGEON_GetWallTilesFromRoom(ROOM*, int*);   // 0x000000014090B810
+void* DungeonGetRoomFloorTiles(ROOM*, int*);   // 0x000000014090B890
 void* sub_000000014090B940(ROOM*, int*);   // 0x000000014090B940
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
-void RoomGetClientRooms(Object_14090BA80*, void**, int*);   // 0x000000014090BA80
+void RoomGetClientRooms(ROOM*, void**, int*);   // 0x000000014090BA80
 int sub_000000014090BC80(void*, int, int);   // 0x000000014090BC80
 void* sub_000000014090D900(void*);   // 0x000000014090D900
 void sub_000000014090D950(void*, void*);   // 0x000000014090D950

@@ -42,7 +42,7 @@ struct Float3;
 struct IAllocator;
 struct IAllocator_415AEB00;
 struct Object_140385240;
-struct Object_14090BDD0;
+struct ROOM;
 struct Object_1409F7650_1;
 struct Object_140ADBD30;
 struct Object_140AE6180;
@@ -67,8 +67,6 @@ struct Object_140CC6E50;
 struct Object_140CC7020;
 struct Object_140CC81C0;
 struct Object_140CC8240_1;
-struct Object_140D81190;
-struct Object_140E7F720;
 struct Object_140E8F560_5;
 struct Object_140E92B80;
 struct Object_140E93420;
@@ -78,7 +76,6 @@ struct Object_140E93AB0_2;
 struct Object_140E91D10;
 struct Object_140E93C60;
 struct Object_140E94460;
-struct Object_140E96FF0_1;
 struct Object_140E992B0;
 struct Object_140E992B0_3;
 struct Object_140E99490_1;
@@ -92,8 +89,6 @@ struct Object_140E9C930;
 struct Object_140E9CB30;
 struct Object_140E9CE20;
 struct Object_140E9D400;
-struct Object_140E9D560;
-struct Object_140E9DA30_2;
 struct Object_140EDE870;
 struct Object_140EB42D0_1;
 struct Object_140EB9760;
@@ -298,8 +293,8 @@ void* sub_0000000140EB9970(Object_140EB9970* pArg1, Object_140EB6F20* pArg2);   
 void* sub_0000000140EB9D80(void* pArg1, Object_140EB9D80* pArg2);   // 0x0000000140EB9D80
 
 // AiColossal.cpp
-void sub_0000000140E96DC0(Object_140D81190* pArg1);   // 0x0000000140E96DC0
-void sub_0000000140E96FF0(Object_140E96FF0_1* pArg1, UNIT* pArg2);   // 0x0000000140E96FF0
+void sub_0000000140E96DC0(D2GameStrc* pArg1);   // 0x0000000140E96DC0
+void sub_0000000140E96FF0(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140E96FF0
 void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick);   // 0x0000000140E973A0
 void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick);   // 0x0000000140E97DF0
 void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140E989D0
@@ -327,17 +322,17 @@ void sub_0000000140E9CE20(Object_140E9CE20* pArg1, void* pArg2);   // 0x00000001
 void sub_0000000140E9CF50(Object_140E9C930* pArg1, unsigned long long nArg2);   // 0x0000000140E9CF50
 void sub_0000000140E9D400(Object_140E9D400* pArg1);   // 0x0000000140E9D400
 int AICOLOSSAL_GetPercentAtLeastOne(int nValue, int nPercent);   // 0x0000000140E9D440
-int sub_0000000140E9D560(Object_140E9D560* pArg1);   // 0x0000000140E9D560
+int sub_0000000140E9D560(D2GameStrc* pArg1);   // 0x0000000140E9D560
 int sub_0000000140E9D5B0(void* pArg1, UNIT* pArg2);   // 0x0000000140E9D5B0
 int sub_0000000140E9D630(D2GameStrc* pArg1, UNIT* pArg2, D2MonStatsTxt* pArg3, unsigned long long nArg4);   // 0x0000000140E9D630
 void* sub_0000000140E9D8C0(Object_140385240* pArg1, void* pArg2, UNIT* pArg3);   // 0x0000000140E9D8C0
 int sub_0000000140E9D950(UNIT* pArg1);   // 0x0000000140E9D950
-void* GAME_ProcessColossalAI(void* pArg1, Object_140E9DA30_2* pArg2, void* pArg3);   // 0x0000000140E9DA30
+void* GAME_ProcessColossalAI(void* pArg1, D2GameStrc* pArg2, void* pArg3);   // 0x0000000140E9DA30
 int sub_0000000140E9DC40(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140E9DC40
 bool sub_0000000140E9DCF0(UNIT* pArg1, int nArg2);   // 0x0000000140E9DCF0
 void sub_0000000140E9DD50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140E9DD50
 void sub_0000000140E9DDD0(void* pArg1, UNIT* pArg2);   // 0x0000000140E9DDD0
-void sub_0000000140E9DE10(Object_140E9D560* pArg1, UNIT* pArg2);   // 0x0000000140E9DE10
+void sub_0000000140E9DE10(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140E9DE10
 
 // AiGeneral.cpp
 void sub_0000000140CC4310(void* pArg1, Object_140CC4310* pArg2);   // 0x0000000140CC4310
@@ -665,7 +660,7 @@ void AITHINK_Fn107_Raven(D2GameStrc* pArg1, UNIT* pArg2, Object_140EEF8C0_1* pAr
 void AITHINK_Fn108_DruidWolf(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140EF00F0
 void AITHINK_Fn112_DruidBear(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF0160_1* pArg3);   // 0x0000000140EF0160
 void AITHINK_Fn109_Totem(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140EF06D0
-void sub_0000000140EF0A50(Object_140E7F720* pArg1, UNIT* pArg2, Object_140EF0A50* pArg3);   // 0x0000000140EF0A50
+void sub_0000000140EF0A50(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF0A50* pArg3);   // 0x0000000140EF0A50
 void AITHINK_Fn126_CatapultSpotter(D2GameStrc* pArg1, void* pArg2, Object_140EF0DD0* pArg3);   // 0x0000000140EF0DD0
 void AITHINK_Fn130_DeathMauler(D2GameStrc* pArg1, UNIT* pArg2, Object_140EF1140* pArg3);   // 0x0000000140EF1140
 void AITHINK_Fn131_Wussie(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140EF1360
@@ -777,7 +772,7 @@ void sub_0000000140735840(void*, void*);   // 0x0000000140735840
 int sub_0000000140860CA0(unsigned char, int);   // 0x0000000140860CA0
 void* DUNGEON_GetRoomCoordinates(void*, void*);   // 0x000000014090B9F0
 void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
-int sub_000000014090BDD0(Object_14090BDD0*);   // 0x000000014090BDD0
+int sub_000000014090BDD0(ROOM*);   // 0x000000014090BDD0
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void DUNGEON_AllocDrlgDelete(ROOM*, int, int);   // 0x000000014090CBB0
 int sub_000000014090D6E0(ROOM*, int, int);   // 0x000000014090D6E0
@@ -1021,7 +1016,7 @@ int sub_0000000140D771C0(UNIT*, int);   // 0x0000000140D771C0
 void* PLAYERPETS_GetPetInfoFromPetGUID(void*, int);   // 0x0000000140D772D0
 void sub_0000000140D77FF0(D2GameStrc*, UNIT*, void*, D2SearchStrc*, bool);   // 0x0000000140D77FF0
 int sub_0000000140D78400(UNIT*, int, unsigned char);   // 0x0000000140D78400
-void SUNITINACTIVE_DeleteSingleListNode(Object_140D81190*, unsigned short, unsigned short, unsigned char);   // 0x0000000140D81190
+void SUNITINACTIVE_DeleteSingleListNode(D2GameStrc*, unsigned short, unsigned short, unsigned char);   // 0x0000000140D81190
 void sub_0000000140D812D0(D2GameStrc*, unsigned short, int, unsigned char);   // 0x0000000140D812D0
 int sub_0000000140D81420(void*, void*, int, int, short);   // 0x0000000140D81420
 D2MonsterRegionStrc* MonsterRegion_GetByLevelId(D2MonsterRegionListStrc*, int);   // 0x0000000140D89DA0
@@ -1064,7 +1059,7 @@ int sub_0000000140E416B0(D2GameStrc*, UNIT*, unsigned short, D2SkillStrc*);   //
 int sub_0000000140E42AB0(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E42AB0
 void* sub_0000000140E710E0(D2GameStrc*, UNIT*, void*, int);   // 0x0000000140E710E0
 int sub_0000000140E71410(UNIT*, UNIT*);   // 0x0000000140E71410
-void sub_0000000140E7F720(Object_140E7F720*, UNIT*, int, int);   // 0x0000000140E7F720
+void sub_0000000140E7F720(D2GameStrc*, UNIT*, int, int);   // 0x0000000140E7F720
 D2PlayerEntryStrc** sub_0000000140E80040(D2GameStrc*);   // 0x0000000140E80040
 int sub_0000000140E81360(D2GameStrc*, void*, UNIT*);   // 0x0000000140E81360
 int sub_0000000140E90640(void*);   // 0x0000000140E90640

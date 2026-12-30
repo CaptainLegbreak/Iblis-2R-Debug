@@ -16,7 +16,7 @@ struct Object_14041E570;
 struct Object_14041E570_1;
 struct Object_14041E610;
 struct Object_1406427E0;
-struct Object_14090BA80;
+struct ROOM;
 struct Object_143FBF9C0;
 struct Object_143FC0030;
 struct Object_143FC0030_10;
@@ -150,7 +150,7 @@ void sub_0000000143FC0030(Object_143FC0030* pArg1)
     }
     int nLocal4;
     void* pLocal3;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal2), (ROOM***)(&pLocal3), &nLocal4);
+    RoomGetClientRooms((ROOM*)((ROOM*)pLocal2), (ROOM***)(&pLocal3), &nLocal4);
     unsigned char nLocal5 = 0;
     sub_0000000143FC3110(&pArg1->n00);
     Object_143FC2900 tLocal6;

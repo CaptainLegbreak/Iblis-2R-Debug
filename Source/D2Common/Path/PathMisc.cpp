@@ -20,7 +20,7 @@ struct D2PathCoordStrc;
 struct D2DynamicPathStrc;
 struct D2FixedCoord;
 struct D2PathInfoStrc;
-struct D2RoomStrc;
+struct ROOM;
 struct Object_140B7D740;
 struct D2Vector;
 struct Extra2_140AD9430;
@@ -134,7 +134,6 @@ struct PathCorrection;
 struct PathPoints;
 struct PathState;
 struct PathTrail;
-struct Room_140263330;
 struct SnapshotCollection;
 struct Vec2;
 
@@ -204,7 +203,7 @@ struct D2PathInfoStrc
 {
     D2PathCoordStrc tStart;                 // 0x00
     D2PathCoordStrc tTarget;                // 0x04
-    D2RoomStrc* pStartRoom;                 // 0x08
+    ROOM* pStartRoom;                 // 0x08
     char _unk0x10[0x20];
     int nCollisionPattern;                  // 0x30
     int nCollisionMask;                     // 0x34
@@ -842,7 +841,7 @@ void sub_0000000140AD9430(void*, std::initializer_list<float>, const Extra2_140A
 static int sub_0000000140AD46A0(void* pArg1, int nArg2, Object_140AD46A0_1* pArg3, int nArg4, int nArg5, float fArg6);
 static bool sub_0000000140AD4780(Object_140AD4780_1 tArg1, Object_140AD4780 tArg2, void* pArg3, void* pArg4, Object_140AD4780_2* pArg5);
 static int sub_0000000140AD4930(void* pArg1, int nArg2, int nArg3, int nArg4, float fArg5, Object_140AD4930_2* pArg6);
-static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathCoordStrc tBefore, const D2PathCoordStrc* atPoints, int nPoints, int nFirst, D2RoomStrc* hRoom, D2PathCoordStrc* ptPoint, int* pnIndex);
+static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathCoordStrc tBefore, const D2PathCoordStrc* atPoints, int nPoints, int nFirst, ROOM* hRoom, D2PathCoordStrc* ptPoint, int* pnIndex);
 static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2, int* pArg3, int* pArg4);
 static int sub_0000000140AD52B0(Object_140AD52B0* pArg1, int nArg2, Object_140AD52B0_1* pArg3, D2FixedPointCoords* pArg4);
 static int PATH_TraceSegment(Object_140AD52B0* pArg1, int nArg2, int nArg3);
@@ -1171,7 +1170,7 @@ int sub_0000000140AD3060(Object_140AD3060_1* pArg1)
         tLocal1.n00 = ((int*)tLocal1.p28)[tLocal1.n04];
         if (sub_000000014041DF40(*(unsigned short*)((char*)&tLocal1 + 0) - *(unsigned short*)((char*)&tLocal1 + 8)) <= 1 && sub_000000014041DF40(*(unsigned short*)((char*)&tLocal1 + 2) - *(unsigned short*)((char*)&tLocal1 + 10)) <= 1)
         {
-            if (sub_0000000140A35850((D2RoomStrc*)(tLocal1.p30), *(unsigned short*)((char*)&tLocal1 + 0), *(unsigned short*)((char*)&tLocal1 + 2), tLocal1.n20, tLocal1.n1C))
+            if (sub_0000000140A35850((ROOM*)(tLocal1.p30), *(unsigned short*)((char*)&tLocal1 + 0), *(unsigned short*)((char*)&tLocal1 + 2), tLocal1.n20, tLocal1.n1C))
             {
                 return 0;
             }
@@ -1567,7 +1566,7 @@ static int sub_0000000140AD4930(void* pArg1, int nArg2, int nArg3, int nArg4, fl
 }
 
 // 0x0000000140AD4B50
-static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathCoordStrc tBefore, const D2PathCoordStrc* atPoints, int nPoints, int nFirst, D2RoomStrc* hRoom, D2PathCoordStrc* ptPoint, int* pnIndex)
+static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathCoordStrc tBefore, const D2PathCoordStrc* atPoints, int nPoints, int nFirst, ROOM* hRoom, D2PathCoordStrc* ptPoint, int* pnIndex)
 {
     const float fAngle = 0.785398185f;
     D2Vector tDirection = tIdeal;
@@ -1595,7 +1594,7 @@ static void sub_0000000140AD4B50(D2Vector tIdeal, D2PathCoordStrc tFrom, D2PathC
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
     LogWrite("\"PathCorrections\"", 2, __FILE__, __LINE__, "First valid clip index is %d", nextIndex);
     D2PathCoordStrc tPrevious = nextIndex > 0 ? atPoints[nextIndex - 1] : tBefore;
-    D2PathCoordStrc tClipped = ((D2PathCoordStrc(*)(D2Vector, D2PathCoordStrc, D2PathCoordStrc, D2PathCoordStrc, float, D2RoomStrc*))sub_0000000140AD4930)(tDirection, tFrom, tPrevious, atPoints[nextIndex], fAngle, hRoom);
+    D2PathCoordStrc tClipped = ((D2PathCoordStrc(*)(D2Vector, D2PathCoordStrc, D2PathCoordStrc, D2PathCoordStrc, float, ROOM*))sub_0000000140AD4930)(tDirection, tFrom, tPrevious, atPoints[nextIndex], fAngle, hRoom);
     *ptPoint = tClipped;
     *pnIndex = nextIndex;
 }
@@ -1606,12 +1605,12 @@ static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\PathMisc.cpp"
     BC_ASSERT((UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_PLAYER) || (UnitGetType(ptPathInfo->ptPath->hUnit) == UNIT_MONSTER));
     Object_140AD4E60_1* pLocal1 = ptPathInfo->ptPath;
-    Room_140263330* pLocal2 = ptPathInfo->p08;
+    ROOM* pLocal2 = ptPathInfo->p08;
     int nLocal3 = ptPathInfo->n30;
     int nLocal4 = ptPathInfo->n34;
     int nLocal5 = (unsigned short)((unsigned short)nArg2 + g_0000000145CEB260[pArg3[0]].n00);
     int nLocal6 = (unsigned short)((unsigned short)*(short*)((char*)&nArg2 + 2) + g_0000000145CEB260[pArg3[0]].n04);
-    if (!sub_0000000140A35850((D2RoomStrc*)pLocal2, nLocal5, nLocal6, nLocal3, nLocal4))
+    if (!sub_0000000140A35850(pLocal2, nLocal5, nLocal6, nLocal3, nLocal4))
     {
         *pArg4 = pArg3[0];
         return 1;
@@ -1626,7 +1625,7 @@ static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2
         tLocal10.n02 = nLocal9;
         if (sub_0000000140B08950(*(int*)&tLocal10, pLocal1->n2B4, (int*)(&pLocal1->n2B8), pLocal1->n380))
         {
-            if (!sub_0000000140A35850((D2RoomStrc*)pLocal2, nLocal8, nLocal9, nLocal3, nLocal4))
+            if (!sub_0000000140A35850(pLocal2, nLocal8, nLocal9, nLocal3, nLocal4))
             {
                 *pArg4 = pArg3[2];
                 return 1;
@@ -1636,7 +1635,7 @@ static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2
     }
     int nLocal11 = (unsigned short)((unsigned short)nArg2 + g_0000000145CEB260[pArg3[1]].n00);
     int nLocal12 = (unsigned short)((unsigned short)*(short*)((char*)&nArg2 + 2) + g_0000000145CEB260[pArg3[1]].n04);
-    if (!sub_0000000140A35850((D2RoomStrc*)pLocal2, nLocal11, nLocal12, nLocal3, nLocal4))
+    if (!sub_0000000140A35850(pLocal2, nLocal11, nLocal12, nLocal3, nLocal4))
     {
         *pArg4 = pArg3[1];
         return 1;
@@ -1647,7 +1646,7 @@ static int sub_0000000140AD4E60(Object_140AD4E60* ptPathInfo, unsigned int nArg2
         BC_ASSERT_TEXT(pArg3[2] != 255, "pnTestDir[2] != PATH_DIR_NULL");
         int nLocal13 = (unsigned short)((unsigned short)nArg2 + g_0000000145CEB260[pArg3[2]].n00);
         int nLocal14 = (unsigned short)((unsigned short)*(short*)((char*)&nArg2 + 2) + g_0000000145CEB260[pArg3[2]].n04);
-        if (!sub_0000000140A35850((D2RoomStrc*)pLocal2, nLocal13, nLocal14, nLocal3, nLocal4))
+        if (!sub_0000000140A35850(pLocal2, nLocal13, nLocal14, nLocal3, nLocal4))
         {
             *pArg4 = pArg3[2];
             return 1;
@@ -1682,7 +1681,7 @@ static int sub_0000000140AD52B0(Object_140AD52B0* pArg1, int nArg2, Object_140AD
             int nLocal13 = nLocal7 + nLocal11;
             *(unsigned short*)((char*)&nLocal14 + 0) = (unsigned short)(nLocal12 >> 16);
             *(unsigned short*)((char*)&nLocal14 + 2) = (unsigned short)(nLocal13 >> 16);
-            if ((*(unsigned short*)((char*)&nLocal5 + 0) != *(unsigned short*)((char*)&nLocal14 + 0) || *(unsigned short*)((char*)&nLocal5 + 2) != *(unsigned short*)((char*)&nLocal14 + 2)) && sub_0000000140A35850((D2RoomStrc*)pLocal1, *(unsigned short*)((char*)&nLocal14 + 0), *(unsigned short*)((char*)&nLocal14 + 2), nLocal2, nLocal3))
+            if ((*(unsigned short*)((char*)&nLocal5 + 0) != *(unsigned short*)((char*)&nLocal14 + 0) || *(unsigned short*)((char*)&nLocal5 + 2) != *(unsigned short*)((char*)&nLocal14 + 2)) && sub_0000000140A35850((ROOM*)pLocal1, *(unsigned short*)((char*)&nLocal14 + 0), *(unsigned short*)((char*)&nLocal14 + 2), nLocal2, nLocal3))
             {
                 pArg3->n00 = nLocal5;
                 return 0;
@@ -1700,7 +1699,7 @@ static int sub_0000000140AD52B0(Object_140AD52B0* pArg1, int nArg2, Object_140AD
             int nLocal16 = nLocal7 + nLocal11;
             *(unsigned short*)((char*)&nLocal14 + 0) = (unsigned short)(nLocal15 >> 16);
             *(unsigned short*)((char*)&nLocal14 + 2) = (unsigned short)(nLocal16 >> 16);
-            if ((*(unsigned short*)((char*)&nLocal5 + 0) != *(unsigned short*)((char*)&nLocal14 + 0) || *(unsigned short*)((char*)&nLocal5 + 2) != *(unsigned short*)((char*)&nLocal14 + 2)) && sub_0000000140A35850((D2RoomStrc*)pLocal1, *(unsigned short*)((char*)&nLocal14 + 0), *(unsigned short*)((char*)&nLocal14 + 2), nLocal2, nLocal3))
+            if ((*(unsigned short*)((char*)&nLocal5 + 0) != *(unsigned short*)((char*)&nLocal14 + 0) || *(unsigned short*)((char*)&nLocal5 + 2) != *(unsigned short*)((char*)&nLocal14 + 2)) && sub_0000000140A35850((ROOM*)pLocal1, *(unsigned short*)((char*)&nLocal14 + 0), *(unsigned short*)((char*)&nLocal14 + 2), nLocal2, nLocal3))
             {
                 pArg3->n00 = nLocal5;
                 return 0;
@@ -2183,7 +2182,7 @@ static unsigned char sub_0000000140AD7370(void* pArg1, D2DynamicPathStrc* pArg2,
             D2PathCoordStrc tHere;
             tHere.wX = (unsigned short)sub_00000001409E8C20((pArg2));
             tHere.wY = (unsigned short)sub_00000001409E8C70((pArg2));
-            if (!sub_0000000140A35850((D2RoomStrc*)((pArg2)->pRoom), tHere.wX, tHere.wY, (pArg2)->eCollisionPattern, (pArg2)->eTestMask))
+            if (!sub_0000000140A35850((ROOM*)((pArg2)->pRoom), tHere.wX, tHere.wY, (pArg2)->eCollisionPattern, (pArg2)->eTestMask))
             {
                 nLocal3 = *(int*)&tHere;
             }

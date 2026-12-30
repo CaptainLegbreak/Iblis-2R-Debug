@@ -23,9 +23,6 @@ struct Object_14049D850;
 struct Object_14049D850_1;
 struct Object_14090BC00;
 struct Object_1409D5AE0;
-struct Object_140A6CA10;
-struct Object_140A70680;
-struct Object_140A74310;
 struct sub_0000000140388900_UniquePtr;
 
 
@@ -650,7 +647,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
             {
                 if (!UnitGetMode((UNIT const*)pLocal2))
                 {
-                    void* pLocal11 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 616));
+                    void* pLocal11 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 616));
                     if (pLocal11 && UnitGetItemCode((UNIT*)pLocal11) == 0x20326671)
                     {
                         tLocal9.n00 = sub_00000001409D54B0(sub_00000001409D4A50(pLocal1, 0, -1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 619);
@@ -675,7 +672,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
                     }
                     if (UnitGetMode((UNIT const*)pLocal2) == 2)
                     {
-                        void* pLocal14 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 638));
+                        void* pLocal14 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 638));
                         if (pLocal14 && UnitGetItemCode((UNIT*)pLocal14) == 0x20686668)
                         {
                             tLocal9.n00 = sub_00000001409D54B0(sub_00000001409D4A50(pLocal1, 0, -1), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 641);
@@ -760,7 +757,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
                 void* pLocal32 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 705);
                     unsigned int nLocal34;
                     unsigned int nLocal33;
-                if (!INVENTORY_GetFreePosition((Object_140A74310*)pLocal32, (UNIT*)pLocal2, nLocal31, &nLocal33, &nLocal34, 3))
+                if (!INVENTORY_GetFreePosition((D2InventoryStrc*)pLocal32, (UNIT*)pLocal2, nLocal31, &nLocal33, &nLocal34, 3))
                 {
                     UNITSND_PlayPlayerSpeech(pLocal1, 24);
                     return;
@@ -817,7 +814,7 @@ void UNITMODE_InteractWithUnit(unsigned short nArg1, int nArg2)
     }
     if (StatsGetState((UNIT*)pLocal2, 7))
     {
-        int nLocal52 = INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 740));
+        int nLocal52 = INVENTORYGetLinkUnitId((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)pLocal2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp", 740));
         int nLocal53 = 19;
         int nLocal55;
         unsigned char nLocal54 = (unsigned char)((bool(*)(int*))sub_0000000140381860)((int*)sub_00000001403837F0((Object_1403837F0*)(&nLocal55), &nLocal53));

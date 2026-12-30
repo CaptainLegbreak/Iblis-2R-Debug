@@ -1,4 +1,4 @@
-// Source/D2Game/Game/CCmd.cpp
+// Source/D2Game/D2GameStrc/CCmd.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -22,13 +22,12 @@ struct Element_140DAA1E0;
 struct GameInit_140DA5BB0;
 struct Object_140DA8F70;
 struct JoinPacket_140DA5BB0;
-struct Object_140B9AD40_1;
+struct D2GameStrc;
 struct Object_140BA2940;
 struct Object_140C54930_1;
 struct Object_140C84CA0_2;
 struct Object_140C8BA80;
 struct Object_140DA5BB0;
-struct Object_140DA5BB0_10;
 struct Object_140906EB0;
 struct Object_140DA5BB0_12;
 struct Object_1404819E0;
@@ -157,22 +156,6 @@ struct Object_140BA2940
     Object_140BA2940();   // 0x0000000140BA2940
     Object_140BA2940(const Object_140BA2940&);
     void* _unk0x00[3];
-};
-struct Object_140DA5BB0_10
-{
-    char _unk0x00[0x47];
-    unsigned char n47;                  // 0x47
-    char _unk0x48[0xBD];
-    unsigned char n105;                 // 0x105
-    char _unk0x106[0xA];
-    void* p110;                         // 0x110
-    char _unk0x118[0x28];
-    int n140;                           // 0x140
-    char _unk0x144[0x5524];
-    int n5668;                          // 0x5668
-    char _unk0x566C[0x14F7C];
-    int n1A5E8;                         // 0x1A5E8
-    int n1A5EC;                         // 0x1A5EC
 };
 struct Object_140DA5BB0_12
 {
@@ -471,7 +454,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             sub_0000000140DA8DE0(&tLocal9);
             return;
         }
-        Object_140DA5BB0_10* pLocal14 = (Object_140DA5BB0_10*)GAME_LookupByHandleImpl(pLocal13);
+        D2GameStrc* pLocal14 = (D2GameStrc*)GAME_LookupByHandleImpl(pLocal13);
         if (!pLocal14)
         {
             sub_0000000140DA8E60(&tLocal4);
@@ -484,19 +467,19 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             sub_0000000140DA8DE0(&tLocal9);
             return;
         }
-        if (pLocal14->n1A5EC)
+        if (pLocal14->joinDisabled)
         {
             sub_0000000140DA8E60(&tLocal4);
             sub_0000000140DA8DE0(&tLocal9);
             return;
         }
-        if (pLocal14->n140 >= 8 || pLocal14->n140 >= pLocal14->n105)
+        if (pLocal14->nNumClients >= 8 || pLocal14->nNumClients >= pLocal14->nMaxPlayers)
         {
             sub_0000000140DA8E60(&tLocal4);
             sub_0000000140DA8DE0(&tLocal9);
             return;
         }
-        if (pLocal14->n5668 & 0x20000 && pLocal14->p110 != ((Object_140DA5BB0_7*)sub_0000000140DA8F70((Object_140DA8F70*)(&tLocal4)))->p00)
+        if (pLocal14->dwGameFlags & 0x20000 && (*(void **)&pLocal14->nHostAccountId) != ((Object_140DA5BB0_7*)sub_0000000140DA8F70((Object_140DA8F70*)(&tLocal4)))->p00)
         {
             sub_0000000140DA8E60(&tLocal4);
             sub_0000000140DA8DE0(&tLocal9);
@@ -508,7 +491,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             Object_140DA5BB0_12 tLocal17;
         sub_0000000140C54930(&tLocal17, &tLocal16, (Object_140C54930_1*)(&nLocal15));
             Object_140906EB0 tLocal18;
-        sub_0000000140384160((Object_140384160*)(&tLocal18), &pLocal14->n47);
+        sub_0000000140384160((Object_140384160*)(&tLocal18), &pLocal14->szGamePass);
             Object_1404819E0 tLocal19;
         sub_0000000140C54930(&tLocal19, &tLocal18, (Object_140C54930_1*)(&nLocal15));
         if (nLocal15 || sub_000000014066A300(&tLocal17, &tLocal19))
@@ -523,7 +506,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
         FreeBuffer(*(Buffer*)(&tLocal17));
         void* pLocal20 = sub_0000000140DAA680(&tLocal4);
         int nLocal21 = nLocal1;
-        tLocal9.p10 = GameCreateClient((Object_140C84CA0_1*)((D2GameStrc*)pLocal14), nLocal21, (Object_140C84CA0_2*)pLocal20);
+        tLocal9.p10 = GameCreateClient((D2GameStrc*)(pLocal14), nLocal21, (Object_140C84CA0_2*)pLocal20);
         if (!tLocal9.p10)
         {
             sub_0000000140DA8E60(&tLocal4);
@@ -531,7 +514,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
             return;
         }
         sub_0000000140DA9E50(&tLocal9);
-        SrvSendGameInit(tLocal9.p10, (Object_140B9AD40_1*)pLocal14);
+        SrvSendGameInit(tLocal9.p10, pLocal14);
         if (!nLocal1)
         {
             sub_0000000140C873F0(tLocal9.p10);
@@ -797,7 +780,7 @@ void sub_0000000140DA9490(Object_140DA9490* pArg1, D2GameStrc* pArg2)
     if (pLocal1)
     {
         sub_0000000140DAA450(pArg1->p08);
-        ClientSetQueuedPacketFrame((Object_140C84910*)pLocal1, pArg2->nFrame);
+        ClientSetQueuedPacketFrame((SCLIENT*)pLocal1, pArg2->nFrame);
     }
 }
 

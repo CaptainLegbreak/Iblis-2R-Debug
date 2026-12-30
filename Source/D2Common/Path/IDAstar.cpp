@@ -8,7 +8,7 @@
 #include "D2Common/Types.h"
 
 
-struct Object_14090B9F0;
+struct ROOM;
 struct Object_140B7BFE0;
 struct Object_140B7BFE0_1;
 struct Object_140B7BFE0_2;
@@ -265,12 +265,12 @@ int sub_0000000140B7BFE0(Object_140B7BFE0* pArg1)
 {
     pArg1->n1C = (unsigned char)(pArg1->n1C << 1);
     Object_140B7BFE0_1 tLocal2;
-    DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg1->p08, &tLocal2);
+    DUNGEON_GetRoomCoordinates((ROOM*)pArg1->p08, &tLocal2);
     Object_140B7BFE0_2 tLocal3;
     memcpy(&tLocal3, &tLocal2, 32);
     if (pArg1->p10 && pArg1->p08 != pArg1->p10)
     {
-        DUNGEON_GetRoomCoordinates((Object_14090B9F0*)pArg1->p10, &tLocal3.n20);
+        DUNGEON_GetRoomCoordinates((ROOM*)pArg1->p10, &tLocal3.n20);
         if (tLocal3.n20 < tLocal3.n00)
         {
             tLocal2.n00 = tLocal3.n20;

@@ -53,7 +53,7 @@ struct Object_1409E91D0_2;
 struct Object_140A3EBC0;
 struct Object_140ADB6F0;
 struct Object_140ADBD30;
-struct Room;
+struct ROOM;
 
 enum class Byte : unsigned char {};
 
@@ -1526,7 +1526,7 @@ void sub_0000000140611CB0(int nArg1, UNIT* pArg2, Object_1404A2B40* pArg3, int n
         }
         sub_00000001409F4720((UNIT*)pLocal2, 0);
         sub_00000001409F4840(pLocal2, 1);
-        if (sub_00000001409D2F70(pLocal2) || sub_00000001409D2F20(pLocal2) || (MonsterIsHireable((UNIT*)pLocal2) && DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal2))))
+        if (sub_00000001409D2F70(pLocal2) || sub_00000001409D2F20(pLocal2) || (MonsterIsHireable((UNIT*)pLocal2) && DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal2))))
         {
             sub_00000001409F4060((UNIT*)pLocal2, 1);
             sub_00000001409F4840(pLocal2, 1);

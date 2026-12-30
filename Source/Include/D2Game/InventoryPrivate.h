@@ -1,5 +1,5 @@
 #pragma once
-// What the files of D2Game/Inventory share: the functions they call in each other, and those they call outside the folder. One prototype
+// What the files of D2Game/D2InventoryStrc share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -16,7 +16,6 @@ enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_
 enum class E8 : unsigned char {};
 
 struct D2InventoryStrc;
-struct Object_140A70680;
 
 // InvMode.cpp
 void sub_0000000140DD9710(void* pArg1, void* pArg2);   // 0x0000000140DD9710
@@ -53,7 +52,7 @@ unsigned char ItemGetItemCell(UNIT*);   // 0x0000000140A44040
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
 UNIT* INVENTORYGetHandItem(void*);   // 0x0000000140A6D450
 UNIT* INVENTORY_GetFirstItem(const D2InventoryStrc*);   // 0x0000000140A6F520
-int INVENTORYGetLinkUnitId(Object_140A70680*);   // 0x0000000140A70680
+int INVENTORYGetLinkUnitId(D2InventoryStrc*);   // 0x0000000140A70680
 void ClientSend_SCMD_REMOVEUNIT(void*, unsigned char, unsigned char, int);   // 0x0000000140C76EA0
 void D2GAME_SendP0x9C_ItemAction_AddOrRemoveFromShop(void*, void*, UNIT*, unsigned char);   // 0x0000000140C799D0
 int D2GAME_SendP0x9C_ItemAction_GroundToCursor(void*, void*, void*, int);   // 0x0000000140C7C790

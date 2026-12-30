@@ -9,10 +9,9 @@ struct D2AiControlStrc;
 struct D2GameStrc;
 struct D2RealmStrc;
 struct Element_140C04B90;
-struct Object_140A6CA10;
+struct D2InventoryStrc;
 struct Object_140B97BE0;
 struct Object_140B98EB0;
-struct Object_140B99370;
 struct Object_140B99F20_1;
 struct Object_140B99FF0;
 struct Object_140B9B330_3;
@@ -454,11 +453,6 @@ struct Object_140CCB9F0
     char _unk0x58[0x108];
 };
 
-struct Object_140B99370
-{
-    char _unk0x00[0x1AAB8];
-    unsigned char n1AAB8;                   // 0x1AAB8
-};
 
 struct Object_140DC19C0_1
 {
@@ -1145,7 +1139,7 @@ struct Object_140C63070
 struct Object_140C67940
 {
     UNIT* p00;                              // 0x00
-    Object_140A6CA10* p08;                  // 0x08
+    D2InventoryStrc* p08;                  // 0x08
     Object_140C6B6F0_2* p10;                // 0x10
     void* p18;                              // 0x18
     bool b20;                               // 0x20

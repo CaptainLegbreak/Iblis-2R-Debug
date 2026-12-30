@@ -24,7 +24,7 @@ struct Object_140715020_3;
 struct Object_1407155A0;
 struct Object_140715B10;
 struct Object_140715F30;
-struct Object_14090B890;
+struct ROOM;
 struct Object_14090B9C0;
 
 
@@ -309,7 +309,7 @@ void sub_0000000140714910(Object_140715020_2* pArg1, Object_140714910* pArg2)
         sub_0000000140490D60(&nLocal1);
         return;
     }
-    Object_14090B890** pLocal5;
+    ROOM** pLocal5;
     int nLocal6;
     RoomGetClientRooms(pLocal4, (ROOM***)(&pLocal5), &nLocal6);
     int nLocal7 = RoomGetLevelID(pLocal4);

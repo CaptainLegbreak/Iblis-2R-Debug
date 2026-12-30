@@ -21,7 +21,7 @@ struct D2UnitFindArgStrc;
 struct D2UnitFindDataStrc;
 struct D2UnitFindStrc;
 struct D2UnitsFoundStrc;
-struct Game;
+struct D2GameStrc;
 struct Object_1409D5AE0;
 struct Object_1409F7650_1;
 struct Object_140AE6180;
@@ -5446,7 +5446,7 @@ void sub_0000000140EC5730(D2GameStrc* pArg1, UNIT* pArg2, Object_140EC5730* pArg
         else
         {
             sub_0000000140CC9740(pArg1, pArg2, 8, pLocal3);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 0, pArg1->nFrame + 1, 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 0, pArg1->nFrame + 1, 0, 0, 0);
             pLocal6->n44 = 2;
             return;
         }

@@ -28,16 +28,13 @@ struct D2ObjectDataStrc;
 struct D2RoomCoordsStrc;
 struct D2UnitLevelSettingsStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct IAllocator;
 struct ROOM;
-struct Object_14090DB00;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
 struct Object_1409F84E0;
 struct Object_140A3EBC0;
-struct D2GameStrc;
-struct Object_140C09890;
 struct Object_140C98E50;
 struct Object_140C98E50_1;
 struct Object_140C992A0;
@@ -77,9 +74,7 @@ struct Object_140CA2A30;
 struct Object_140CA2A30_1;
 struct Object_140CA3680;
 struct Object_140CA3950;
-struct Object_140E7F300;
 struct Registry_1409A3300;
-struct Room;
 struct Unit;
 struct sub_0000000140CA1B90_Arg;
 
@@ -125,15 +120,6 @@ struct D2RoomCoordsStrc
     int nTileY;                             // 0x14
     int nTileWidth;                         // 0x18
     int nTileHeight;                        // 0x1C
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x1C];
-    unsigned char n190;                     // 0x190
 };
 struct Object_140C98E50
 {
@@ -342,11 +328,6 @@ struct Object_140CA3950
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
 };
-struct Object_140E7F300
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
-};
 struct sub_0000000140CA1B90_Arg
 {
     sub_0000000140CA1B90_Arg(void*);   // 0x0000000140CA1B90
@@ -372,14 +353,14 @@ static int sub_0000000140C9F070(void* pArg1, UNIT* pArg2);
 static void sub_0000000140C9F2D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT** pArg4, UNIT** pArg5);
 static int sub_0000000140C9F3D0(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);
 static void sub_0000000140C9F4A0(UNIT* pArg1, int nArg2, int nArg3, int nArg4);
-static void sub_0000000140CA1F10(void* pArg1, Object_140E7F300* pArg2, UNIT* pArg3, int nArg4, Object_140CA1F10* pArg5);
+static void sub_0000000140CA1F10(void* pArg1, D2GameStrc* pArg2, UNIT* pArg3, int nArg4, Object_140CA1F10* pArg5);
 void sub_0000000140CA2A30(Object_140CA2A30* pArg1, ...);
 void sub_0000000140CA3950(Object_140CA3950* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140C98890
-void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM* hRoom, int nArg6)
+void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, D2GameStrc* ptGame, ROOM* hRoom, int nArg6)
 {
 #line 947 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptGame);
@@ -389,7 +370,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
     int nLocal1 = RoomGetLevelID(hRoom);
     unsigned char nLocal2 = ptGame->gameVersion;
     bool bLocal3 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal2, nLocal1);
-    void* pLocal4 = &ptGame->n190;
+    void* pLocal4 = &ptGame->tActs;
     UNITS_SetDrlgAct(pArg1, bLocal3, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal4, (void*)(unsigned long long)bLocal3));
     D2ObjectsTxt* pLocal5;
     switch (ptUnit->eType)
@@ -402,7 +383,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
         PATH_AllocDynamicPath(hRoom, (int)nArg2, (int)nArg3, pArg1, 0);
         sub_0000000140E03040(ptGame, ptUnit, nArg2, nArg3, nArg6);
         if (sub_0000000140C9F070(ptGame, ptUnit))
-            MONSTER_UpdateAiCallbackEvent((D2GameStrc*)ptGame, pArg1, 0);
+            MONSTER_UpdateAiCallbackEvent(ptGame, pArg1, 0);
         else
             SUNIT_ClearUpdateData(ptGame, ptUnit);
         break;
@@ -439,7 +420,7 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, Game* ptGame, ROOM*
 #line 1023 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT(0);
     }
-    SUNIT_AddToList((D2GameStrc*)ptGame, ptUnit);
+    SUNIT_AddToList(ptGame, ptUnit);
     if (UnitGetRoom(pArg1))
         sub_0000000140A81DE0(pArg1);
     if (nArg6 == 0)
@@ -653,7 +634,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     pLocal12->tCachedSizeInfo.nSizeY = UnitCalculateSizeY(pLocal12);
     if (nLocal6 & 1)
     {
-        sub_0000000140C98890(pLocal12, nLocal3, nLocal4, (Game*)pArg1, pLocal5, 1);
+        sub_0000000140C98890(pLocal12, nLocal3, nLocal4, pArg1, pLocal5, 1);
         switch (nLocal1)
         {
         case 0:
@@ -1103,8 +1084,8 @@ void sub_0000000140C9AB00(D2GameStrc* ptGame, ROOM* pArg2)
                 {
                     if (pLocal2->n04 != 402)
                     {
-                        ++ptGame->n1A600;
-                        if (ptGame->n1A600 == (*(unsigned int*)&ptGame->dwSeed) % 3 + 3)
+                        ++ptGame->uberItemCounter;
+                        if (ptGame->uberItemCounter == (*(unsigned int*)&ptGame->dwSeed) % 3 + 3)
                         {
                             nLocal3 = pLocal2->n08;
                             nLocal4 = pLocal2->n24;
@@ -1460,9 +1441,9 @@ void D2GAME_DeletePlayerPerFrameEvents(D2GameStrc* pGame, UNIT* pUnit)
 }
 
 // 0x0000000140C9BC30
-void SUNIT_ScheduleAnimationEvents(Game* pArg1, UNIT* pArg2)
+void SUNIT_ScheduleAnimationEvents(D2GameStrc* pArg1, UNIT* pArg2)
 {
-    int nLocal1 = pArg1->n170;
+    int nLocal1 = pArg1->nFrame;
     UNIT* pLocal2 = pArg2;
     int nLocal3 = sub_00000001409FDB20(pArg2) << 8;
     int nLocal4;
@@ -1481,7 +1462,7 @@ void SUNIT_ScheduleAnimationEvents(Game* pArg1, UNIT* pArg2)
     BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
-        EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 1, pArg1->n170 + 1, 0, 0, 0);
+        EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     UNIT* pLocal5 = UnitGetUpdateUnit(pArg2);
@@ -1508,11 +1489,11 @@ void SUNIT_ScheduleAnimationEvents(Game* pArg1, UNIT* pArg2)
                 case 1:
                 case 2:
                 case 4:
-                    EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, nLocal7, 0);
+                    EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, nLocal7, 0);
                     ++nLocal7;
                     break;
                 case 3:
-                    EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
+                    EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
                 }
             }
             ++nLocal6;
@@ -1520,10 +1501,10 @@ void SUNIT_ScheduleAnimationEvents(Game* pArg1, UNIT* pArg2)
     }
     if (!UnitGetType(pArg2) && pArg2->hAnimSequence)
         ++nLocal1;
-    if (nLocal1 == pArg1->n170)
+    if (nLocal1 == pArg1->nFrame)
         ++nLocal1;
     ++nLocal1;
-    EVENT_SetEvent((D2GameStrc*)pArg1, (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
     sub_00000001409F5610(pArg2, 0);
 }
 
@@ -1563,7 +1544,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
     BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     UNIT* pLocal6 = UnitGetUpdateUnit(pArg2);
@@ -1593,7 +1574,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
                 case 2:
                 case 3:
                 case 4:
-                    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
+                    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
                 }
             }
             ++nPrevFrame;
@@ -1602,7 +1583,7 @@ void SUNIT_RewindAnimationByPercentage(D2GameStrc* pArg1, UNIT* pArg2, int nArg3
     if (nLocal1 == pArg1->nFrame)
         ++nLocal1;
     ++nLocal1;
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
 }
 
 // 0x0000000140C9C310
@@ -1638,7 +1619,7 @@ void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback
     BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     UNIT* pLocal6 = UnitGetUpdateUnit(pArg2);
@@ -1668,7 +1649,7 @@ void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback
                 case 2:
                 case 3:
                 case 4:
-                    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
+                    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
                 }
             }
             ++nPrevFrame;
@@ -1677,7 +1658,7 @@ void SUNIT_RewindAnimationByFrames(D2GameStrc* pArg1, UNIT* pArg2, int nRollback
     if (nLocal1 == pArg1->nFrame)
         ++nLocal1;
     ++nLocal1;
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
 }
 
 // 0x0000000140C9C6A0
@@ -1707,7 +1688,7 @@ void D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     BC_ASSERT(nAnimRate);
     if (nAnimRate == 0)
     {
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     UNIT* pLocal5 = UnitGetUpdateUnit(pArg2);
@@ -1737,7 +1718,7 @@ void D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
                 case 2:
                 case 3:
                 case 4:
-                    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal8, 0, 0);
+                    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal8, 0, 0);
                 }
             }
             ++nPrevFrame;
@@ -1746,7 +1727,7 @@ void D2GAME_SKILLS_RewindSkillEx(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     if (nLocal1 == pArg1->nFrame)
         ++nLocal1;
     ++nLocal1;
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
 }
 
 // 0x0000000140C9C9D0
@@ -1775,7 +1756,7 @@ void sub_0000000140C9C9D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     BC_ASSERT(animRate);
     if (animRate == 0)
     {
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, pArg1->nFrame + 1, 0, 0, 0);
         return;
     }
     UNIT* pLocal5 = UnitGetUpdateUnit(pArg2);
@@ -1803,11 +1784,11 @@ void sub_0000000140C9C9D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
                 case 1:
                 case 2:
                 case 4:
-                    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, nLocal6, 0);
+                    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, nLocal6, 0);
                     ++nLocal6;
                     break;
                 case 3:
-                    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
+                    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 0, nLocal1, nLocal9, 0, 0);
                 }
             }
             ++prevLoopFrame;
@@ -1816,7 +1797,7 @@ void sub_0000000140C9C9D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (nLocal1 == pArg1->nFrame)
         ++nLocal1;
     ++nLocal1;
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg2), 1, nLocal1, 0, 0, 0);
 }
 
 // 0x0000000140C9CD50
@@ -1947,7 +1928,7 @@ void sub_0000000140C9D250(void* pArg1)
 }
 
 // 0x0000000140C9D2A0
-void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
+void SUNIT_Restore(D2GameStrc* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
 {
 #line 1044 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
     BC_ASSERT(ptGame);
@@ -1957,7 +1938,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
     int nLocal2 = RoomGetLevelID(pArg3);
     unsigned char nLocal3 = ptGame->gameVersion;
     bool bLocal4 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal3, nLocal2);
-    void* pLocal5 = &ptGame->n190;
+    void* pLocal5 = &ptGame->tActs;
     UNITS_SetDrlgAct(hUnit, bLocal4, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal4));
     UNITS_SetFlag(hUnit, 256, 0);
     D2ObjectsTxt* pLocal6;
@@ -1981,7 +1962,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
         PATH_AllocDynamicPath(pArg3, (int)nArg4, (int)nArg5, hUnit, 0);
         sub_0000000140E03040(ptGame, pLocal1, nArg4, nArg5, 0);
         if (sub_0000000140C9F070(ptGame, pLocal1))
-            MONSTER_UpdateAiCallbackEvent((D2GameStrc*)ptGame, hUnit, 0);
+            MONSTER_UpdateAiCallbackEvent(ptGame, hUnit, 0);
         else
             SUNIT_ClearUpdateData(ptGame, pLocal1);
         if (MONSTERS_IsDead(hUnit))
@@ -2005,7 +1986,7 @@ void SUNIT_Restore(Game* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5)
             sub_00000001409F84E0((Object_1409F84E0*)hUnit, pArg3, nArg4, nArg5);
             UNITS_BlockCollisionPath(hUnit, pArg3, nArg4, nArg5);
             sub_0000000140A81540(hUnit, pArg3);
-            sub_0000000140C16700(hUnit, sub_0000000140C09890((D2GameStrc*)((Object_140C09890*)ptGame), hUnit));
+            sub_0000000140C16700(hUnit, sub_0000000140C09890((D2GameStrc*)(ptGame), hUnit));
         }
         break;
     case 3:
@@ -2070,13 +2051,13 @@ int sub_0000000140C9D890(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     if (!UnitGetType(pLocal1))
     {
         ROOM* pLocal3 = UnitGetRoom(pLocal1);
-        if (!pLocal3 || DungeonTestRoomTown((Room*)pLocal3))
+        if (!pLocal3 || DungeonTestRoomTown(pLocal3))
             return 0;
     }
     ROOM* pLocal4 = UnitGetRoom(pLocal2);
     if (!pLocal4)
         return 0;
-    if (!UnitGetType(pLocal2) && DungeonTestRoomTown((Room*)pLocal4))
+    if (!UnitGetType(pLocal2) && DungeonTestRoomTown(pLocal4))
         return 0;
     if (!UnitGetType(pLocal1) && !UnitGetType(pLocal2))
         return PLAYERLIST_CheckFlag(pLocal1, pLocal2, 8);
@@ -2681,7 +2662,7 @@ static void sub_0000000140C9F4A0(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
         if (pLocal2)
         {
             if (nArg3 == 2)
-                sub_000000014090DB00((Object_14090DB00*)pLocal2);
+                sub_000000014090DB00(pLocal2);
             else if (nArg2 == 2)
                 sub_000000014090DB40(pLocal2);
         }
@@ -2732,7 +2713,7 @@ void* sub_0000000140CA1C60(Object_140CA1C60* pArg1)
 }
 
 // 0x0000000140CA1F10
-static void sub_0000000140CA1F10(void* pArg1, Object_140E7F300* pArg2, UNIT* pArg3, int nArg4, Object_140CA1F10* pArg5)
+static void sub_0000000140CA1F10(void* pArg1, D2GameStrc* pArg2, UNIT* pArg3, int nArg4, Object_140CA1F10* pArg5)
 {
     void* pLocal1;
     void* pLocal2;
@@ -2750,7 +2731,7 @@ static void sub_0000000140CA1F10(void* pArg1, Object_140E7F300* pArg2, UNIT* pAr
         break;
     case 2:
         (*(void***)&pArg3->uTypeData) = (void**)sub_0000000140CA18C0(sub_0000000141A00380());
-        pLocal1 = sub_0000000140A82780(pArg2->n106, (unsigned int)(pArg5->n04));
+        pLocal1 = sub_0000000140A82780(pArg2->gameVersion, (unsigned int)(pArg5->n04));
         *(*(void***)&pArg3->uTypeData) = pLocal1;
         pArg3->dwAnimMode = pArg5->n1C;
         sub_00000001409FF310(pArg3);
@@ -2759,7 +2740,7 @@ static void sub_0000000140CA1F10(void* pArg1, Object_140E7F300* pArg2, UNIT* pAr
     case 4:
         pArg3->dwAnimMode = pArg5->n1C;
         sub_00000001409FF310(pArg3);
-        sub_0000000140C05330(pArg3, (D2GameStrc*)pArg2, nArg4, pArg5->p10);
+        sub_0000000140C05330(pArg3, pArg2, nArg4, pArg5->p10);
         break;
     case 3:
         pArg3->dwAnimMode = pArg5->n1C;
@@ -2793,7 +2774,7 @@ void sub_0000000140CA3950(Object_140CA3950* pArg1, void* pArg2, void* pArg3, voi
     int nLocal3 = *(int*)sub_0000000140570B10(pArg4);
     void* pLocal4 = *(void**)sub_0000000140638720(pArg3);
     void* pLocal5 = *(void**)sub_0000000140CA1970(pArg2);
-    sub_0000000140CA1F10(pLocal1, (Object_140E7F300*)pLocal5, (UNIT*)pLocal4, nLocal3, (Object_140CA1F10*)pLocal2);
+    sub_0000000140CA1F10(pLocal1, (D2GameStrc*)pLocal5, (UNIT*)pLocal4, nLocal3, (Object_140CA1F10*)pLocal2);
 }
 
 // 0x0000000140CA3EE0

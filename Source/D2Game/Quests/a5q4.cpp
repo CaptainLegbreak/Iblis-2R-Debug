@@ -30,7 +30,7 @@ struct Object_140E14E30_1;
 struct Object_140E14FC0;
 struct Object_140E14FC0_1;
 struct Quest;
-struct Room;
+struct ROOM;
 
 
 struct Object_140E13DD0
@@ -177,7 +177,7 @@ static bool ACT5Q4_OpenDrehyaPortal(D2QuestDataStrc* pArg1, UNIT* pArg2)
     Object_140E13DD0* pLocal1 = (Object_140E13DD0*)(&pArg1->tState);
     if (pLocal1->n88)
         return false;
-    if (!DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+    if (!DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
         return false;
     int nLocal2 = UnitGetGameY(pArg2) + 5;
     int nLocal3 = UnitGetGameX(pArg2) + 10;

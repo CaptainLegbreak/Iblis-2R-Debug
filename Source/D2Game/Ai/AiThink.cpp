@@ -22,7 +22,7 @@ struct D2AiTickStrc_AITHINK_ExecuteAi;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2MonStats2Txt;
-struct Object_14090D750;
+struct ROOM;
 struct Object_140ADBD30;
 struct Object_140CC00A0;
 struct D2GameStrc;
@@ -52,7 +52,6 @@ struct Object_140CC39D0;
 struct Object_140CC40F0;
 struct Object_140CC40F0_1;
 struct Object_140CC40F0_2;
-struct Room;
 
 enum
 {
@@ -757,13 +756,13 @@ int AITHINK_TryTeleportAway(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3)
         ROOM* pLocal8 = UnitGetRoom(pArg2);
         int nLocal9 = UnitGetGameY(pArg2);
         int nLocal10 = UnitGetGameX(pArg2);
-        void* pLocal11 = DUNGEON_GetRoomCoordListAtSubtile((ROOM*)((Object_14090D750*)pLocal8), nLocal10, nLocal9);
+        void* pLocal11 = DUNGEON_GetRoomCoordListAtSubtile((ROOM*)(pLocal8), nLocal10, nLocal9);
         int nLocal12;
         int nLocal13;
         if (!sub_0000000140D8C3A0(pArg1, pLocal8, pLocal11, nLocal3, &nLocal12, &nLocal13, 0))
             return 0;
         pLocal8 = COLLISION_GetRoomBySubTileCoordinates(pLocal8, nLocal12, nLocal13);
-        if (!pLocal8 || DungeonTestRoomTown((Room*)pLocal8))
+        if (!pLocal8 || DungeonTestRoomTown(pLocal8))
             return 0;
         if (nLocal7 < 30 && sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < 25 && !StatsGetState(pArg2, 52))
         {

@@ -121,7 +121,6 @@ struct UNIT;
 struct Object_1409F7770_1;
 struct Object_140A6A010;
 struct Object_140A6A060;
-struct Object_140A74310;
 struct Object_140B00F40;
 struct PropertyStore;
 struct Registry_1409A3300;
@@ -4144,14 +4143,14 @@ static void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, u
         void* pLocal36 = ((void*(*)(UNIT*, void*, int))UnitGetInventoryEx)((UNIT*)pLocal35, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\npcmenu.cpp", 0xE02);
         Object_1404C53D0 tLocal37;
         sub_00000001404C8340((Object_1404C8340*)(&tLocal37));
-        if (!g_0000000149D5F968 && ITEMSIsA((UNIT*)pLocal26, 22) && INVENTORY_FindFillableBook((Object_140A74310*)pLocal36, (UNIT*)pLocal26, 0))
+        if (!g_0000000149D5F968 && ITEMSIsA((UNIT*)pLocal26, 22) && INVENTORY_FindFillableBook((D2InventoryStrc*)pLocal36, (UNIT*)pLocal26, 0))
         {
             Object_1404D2BA0 tLocal38;
             sub_00000001404C53D0(&tLocal37, ((void*(*)(Object_140A6A010*))sub_0000000140A6A010)((Object_140A6A010*)(&tLocal38)));
         }
         else
         {
-            if (nLocal31 & 2 && (INVENTORY_FindBackPackItemForStack((Object_140A74310*)pLocal36, (UNIT*)pLocal26, 0) || InventoryFindStackable(pLocal36, pLocal26, 0)))
+            if (nLocal31 & 2 && (INVENTORY_FindBackPackItemForStack((D2InventoryStrc*)pLocal36, (UNIT*)pLocal26, 0) || InventoryFindStackable(pLocal36, pLocal26, 0)))
             {
                 Object_1404D2BA0 tLocal39;
                 sub_00000001404C53D0(&tLocal37, ((void*(*)(Object_140A6A010*))sub_0000000140A6A010)((Object_140A6A010*)(&tLocal39)));
@@ -4165,7 +4164,7 @@ static void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, u
                 }
                 else
                 {
-                    if (ITEMSIsBeltable((UNIT*)pLocal26) && ITEMS_CheckIfAutoBeltable(pLocal36, (UNIT*)pLocal26) && sub_0000000140A6DDF0((Object_140A74310*)pLocal36, (UNIT*)pLocal26, (int*)(&nX33), 0))
+                    if (ITEMSIsBeltable((UNIT*)pLocal26) && ITEMS_CheckIfAutoBeltable(pLocal36, (UNIT*)pLocal26) && sub_0000000140A6DDF0((D2InventoryStrc*)pLocal36, (UNIT*)pLocal26, (int*)(&nX33), 0))
                     {
                         Object_1404C1060_11 tLocal41;
                         sub_00000001404C53D0(&tLocal37, &((sub_0000000140A6A0C0_Record*)(&tLocal41))->sub_0000000140A6A0C0_Record::sub_0000000140A6A0C0_Record((short)*(unsigned short*)&nX33));
@@ -4173,7 +4172,7 @@ static void NPCMENU_SendTradeRequest(unsigned char nArg1, unsigned char nArg2, u
                     else
                     {
                         Object_1404C1060_12 tLocal42;
-                        if (((int(*)(Object_140A74310*, UNIT*, int, void*, void*, unsigned char))INVENTORY_GetFreePosition)((Object_140A74310*)pLocal36, (UNIT*)pLocal26, sub_00000001409F8DC0((UNIT*)pLocal35, 0, !sub_000000014036B040()), &nY33, &tLocal42, 0))
+                        if (((int(*)(D2InventoryStrc*, UNIT*, int, void*, void*, unsigned char))INVENTORY_GetFreePosition)((D2InventoryStrc*)pLocal36, (UNIT*)pLocal26, sub_00000001409F8DC0((UNIT*)pLocal35, 0, !sub_000000014036B040()), &nY33, &tLocal42, 0))
                         {
                             Object_1404C1060_13 tLocal43;
                             tLocal43.n00 = *(unsigned short*)&nY33;

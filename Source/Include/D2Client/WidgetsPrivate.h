@@ -182,10 +182,8 @@ struct Object_1408E0D90;
 struct Object_1408F4840;
 struct Object_1408F4AD0;
 struct Object_14095E770;
-struct Object_140A6CA10;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
-struct Object_140A74310;
 struct Object_140B10880;
 struct Object_140B2B6B0;
 struct Object_140FA0D20;
@@ -3646,18 +3644,18 @@ void* sub_0000000140A6B120(void*);   // 0x0000000140A6B120
 int INVENTORYHasItemTest(void*, void*);   // 0x0000000140A6B450
 void* sub_0000000140A6B520(void*, UNIT*);   // 0x0000000140A6B520
 int INVENTORY_GetFreePosition(void*, UNIT*, int, void*, void*, unsigned char);   // 0x0000000140A6B630
-int INVENTORY_CanItemBePlaced(Object_140A74310*, UNIT*, int, int, int, UNIT**, int*, unsigned char);   // 0x0000000140A6B9B0
-int INVENTORY_CanItemsBeExchanged(Object_140A74310*, UNIT*, int, int, int, UNIT**, unsigned char, int);   // 0x0000000140A6BD80
+int INVENTORY_CanItemBePlaced(D2InventoryStrc*, UNIT*, int, int, int, UNIT**, int*, unsigned char);   // 0x0000000140A6B9B0
+int INVENTORY_CanItemsBeExchanged(D2InventoryStrc*, UNIT*, int, int, int, UNIT**, unsigned char, int);   // 0x0000000140A6BD80
 void* sub_0000000140A6C250(void*, int, int, void*, void*, int, unsigned char);   // 0x0000000140A6C250
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORY_GetLeftHandWeapon(Object_140A6CA10*);   // 0x0000000140A6CA10
+void* INVENTORY_GetLeftHandWeapon(D2InventoryStrc*);   // 0x0000000140A6CA10
 void* INVENTORY_GetCompositItem(void*, unsigned char);   // 0x0000000140A6CD30
 void Inventory_SetContainer(D2InventoryStrc*, UNIT*);   // 0x0000000140A6D250
 UNIT* INVENTORYGetHandItem(D2InventoryStrc*);   // 0x0000000140A6D450
 int INVENTORY_PlaceItemInBeltSlot(void*, UNIT*, int);   // 0x0000000140A6DD10
-int sub_0000000140A6DDF0(Object_140A74310*, UNIT*, int*, unsigned char);   // 0x0000000140A6DDF0
+int sub_0000000140A6DDF0(D2InventoryStrc*, UNIT*, int*, unsigned char);   // 0x0000000140A6DDF0
 void* sub_0000000140A6E210(void*, int);   // 0x0000000140A6E210
-int sub_0000000140A6E330(Object_140A74310*, UNIT*, int);   // 0x0000000140A6E330
+int sub_0000000140A6E330(D2InventoryStrc*, UNIT*, int);   // 0x0000000140A6E330
 int sub_0000000140A6E520(void*, void*, void*, void*, D2ItemCellStrc*, D2ItemCellStrc*);   // 0x0000000140A6E520
 int sub_0000000140A6EA40(void*, void*, void*, void*, void*);   // 0x0000000140A6EA40
 int INVENTORY_GetEquippedShield(void*, UNIT**);   // 0x0000000140A6F0A0

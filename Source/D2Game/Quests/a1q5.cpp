@@ -12,7 +12,7 @@
 
 struct D2Act1Quest5StateStrc;
 struct D2QuestObjectArgStrc;
-struct Game;
+struct D2GameStrc;
 struct Object_1409F7650_1;
 struct Object_140F11CF0;
 struct Object_140F11CF0_1;
@@ -61,15 +61,6 @@ struct D2QuestObjectArgStrc
     short n28;                              // 0x28
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x206C];
-    QuestHead* ptQuestHead;                 // 0x21E0
 };
 struct Object_140F11CF0
 {
@@ -312,7 +303,7 @@ void sub_0000000140F11CF0(Object_140F11CF0* pArg1)
         }
         ((void(*)(void*, void*))ACT1Q5_SpawnTowerChestMissiles)(pLocal1, pLocal2);
         if (pLocal2->n118 && !pLocal2->n119)
-            ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(Game**)&pLocal1->pGame), (Unit*)pArg1->p08, 7, (*(Game**)&pLocal1->pGame)->n170 + 10, 0, 0, 0);
+            ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(D2GameStrc**)&pLocal1->pGame), (Unit*)pArg1->p08, 7, (*(D2GameStrc**)&pLocal1->pGame)->nFrame + 10, 0, 0, 0);
     }
 }
 
@@ -833,7 +824,7 @@ void ACT1Q5_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F1CBD0_1*
     ((void(*)(UNIT*, Object_1409F7650_1*))UNITS_GetCoords)(pArg2->p10, (Object_1409F7650_1*)(&pLocal2->n110));
     if (pLocal1->bInThisGame)
     {
-        QUESTS_DebugOutput((*(Game**)&pLocal1->pGame), (void*)"Finished quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 848);
+        QUESTS_DebugOutput((*(D2GameStrc**)&pLocal1->pGame), (void*)"Finished quest", (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 848);
         ((void**)&pLocal1->apfnCallbacks)[2] = nullptr;
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pLocal1, 5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q5.cpp", 850);
         pLocal2->n11A = 1;
@@ -849,6 +840,6 @@ void ACT1Q5_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F1CBD0_1*
     }
     ((void(*)(void*, void*))ACT1Q5_SpawnTowerChestMissiles)(pLocal1, pLocal2);
     if (!pLocal2->n119)
-        ((void(*)(Game*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(Game**)&pLocal1->pGame), (Unit*)pArg2->p10, 7, (*(Game**)&pLocal1->pGame)->n170 + 10, 22, 0, 0);
+        ((void(*)(D2GameStrc*, Unit*, int, unsigned int, int, int, int))EVENT_SetEvent)((*(D2GameStrc**)&pLocal1->pGame), (Unit*)pArg2->p10, 7, (*(D2GameStrc**)&pLocal1->pGame)->nFrame + 10, 22, 0, 0);
 }
 

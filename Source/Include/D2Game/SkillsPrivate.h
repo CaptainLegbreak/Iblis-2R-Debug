@@ -42,21 +42,19 @@ struct D2UnitLevelSettingsStrc;
 struct UNIT;
 struct D2Value_140E54830;
 struct D2Value_140E6DFE0;
-struct Game;
+struct D2GameStrc;
 struct GamePrefix;
 struct IAllocator;
 struct MissileParams;
 struct TStats;
 struct Object_140914E60;
 struct Object_1409F7650_1;
-struct Object_140A6CA10;
 struct Object_140ADBD30;
 struct Object_140AE6460;
 struct Object_140BEE9F0;
 struct Object_140BEE9F0_1;
 struct Object_140BF1500;
 struct Object_140BF3980_1;
-struct D2GameStrc;
 struct Object_140BC19B0;
 struct Object_140BF7980;
 struct Object_140BF8960;
@@ -69,9 +67,8 @@ struct Object_140C02770;
 struct Object_140C027E0;
 struct Object_140C02C80_1;
 struct Object_140C04E50;
-struct Object_140C868E0;
+struct SCLIENT;
 struct Object_140C92980;
-struct Object_140CAB2E0;
 struct Object_140CC5260_1;
 struct Object_140DDE210_2;
 struct Object_140DDFAB0;
@@ -99,7 +96,7 @@ struct Object_140E6EFE0;
 struct Object_140E70020;
 struct Object_140E716F0;
 struct PetEventFunction;
-struct Room_140263330;
+struct ROOM;
 struct Unit;
 struct UnitDistance;
 struct UnitDistanceList;
@@ -187,7 +184,7 @@ int SKILLS_AuraCallback_MindBlast(D2AuraCallbackStrc* pAuraCallback, UNIT* pUnit
 int SKILLS_AuraCallback_AllocSkillCombat(Object_140E51B70_1* pArg1, UNIT* pArg2);   // 0x0000000140E51B70
 
 // SkillBar.cpp
-int sub_0000000140E3DEC0(Game* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5);   // 0x0000000140E3DEC0
+int sub_0000000140E3DEC0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, int nArg5);   // 0x0000000140E3DEC0
 int sub_0000000140E3E110(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E3E110
 int SKILLS_SrvSt32_Conversion_Bash_Stun_Concentrate_BearSmite(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, const D2SkillsTxt* ptSkill, int nSkillId, int nSkillLevel, int nFlags, unsigned char nSrcDamage, unsigned char bSpeed);   // 0x0000000140E3E250
 int sub_0000000140E3E880(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E3E880
@@ -219,7 +216,7 @@ int sub_0000000140E42E50(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140E42E
 int SKILLS_ApplyFrenzyStats(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel, D2EventStrc* ptEvent);   // 0x0000000140E42EE0
 void SKILLS_CurseStateCallback_Whirlwind(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);   // 0x0000000140E43310
 int SKILLS_RemoveWhirlwindStats(D2GameStrc* pArg1, UNIT* pArg2, D2SkillStrc* pArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140E438D0
-bool sub_0000000140E44A30(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140E44A30
+bool sub_0000000140E44A30(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140E44A30
 bool sub_0000000140E44C90(D2GameStrc* ptGame, UNIT* unit, UNIT* target, int nSkillId, int nSkillLevel, D2DamageStrc* ptDamage);   // 0x0000000140E44C90
 
 // SkillDruid.cpp
@@ -228,7 +225,7 @@ void SKILLS_ApplyPassiveStatsToStatList(UNIT* pArg1, void* pArg2, D2SkillsTxt* p
 int sub_0000000140E55790(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nLength, int nSkillId, int nSkillLevel, int nCastId);   // 0x0000000140E55790
 int sub_0000000140E55830(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E55830
 int sub_0000000140E55C90(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E55C90
-int SKILLS_SrvDo116_Wearwolf_Wearbear(Game* ptGame, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E56020
+int SKILLS_SrvDo116_Wearwolf_Wearbear(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E56020
 int sub_0000000140E56480(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E56480
 int sub_0000000140E565F0(D2GameStrc* ptGame, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E565F0
 int sub_0000000140E56760(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140E56760
@@ -447,7 +444,7 @@ int SKILLS_EventFunc01_ChillingArmor(D2GameStrc* pArg1, int nArg2, void* pArg3, 
 int SKILLS_EventFunc02_FrozenArmor(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, void* pDamage, int nParam1, int nParam2, int nParam3);   // 0x0000000140E21630
 int SKILLS_EventFunc03_ShiverArmor(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTarget, void* pDamage, int nParam1, int nParam2, int nParam3);   // 0x0000000140E21930
 int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAttacker, void* ptData, int nEventSkill, int nEventLevel);   // 0x0000000140E21C20
-int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E22370
+int sub_0000000140E22370(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140E22370
 int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140E22670
 void sub_0000000140E22B20(unsigned char nVersion, UNIT* hUnit, int nState, TStats* ptStatList);   // 0x0000000140E22B20
 
@@ -498,7 +495,7 @@ void sub_0000000140BEEC60(D2GameStrc* ptGame, UNIT* hUnit, D2AreaSearchStrc* ptS
 void* SKILLS_AllocUnitSearch(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5);   // 0x0000000140BEEDA0
 void SKILLS_FreeUnitSearch(void* pArg1, void* pArg2);   // 0x0000000140BEEEB0
 int D2GAME_CheckSkillIfUnitsClassSkill(UNIT* hUnit, int nArg2);   // 0x0000000140BEEEF0
-void sub_0000000140BEEFC0(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140BEEFC0
+void sub_0000000140BEEFC0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140BEEFC0
 void D2GAME_AssignSkill(UNIT* hUnit, int bOn, unsigned int nSkillId, int nOwnerId);   // 0x0000000140BEF0B0
 int sub_0000000140BEF420(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140BEF420
 bool SKILLS_CheckUsedSkillTarget(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140BEF530
@@ -570,7 +567,7 @@ void* sub_0000000140BF6720(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 int sub_0000000140BF68B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, unsigned char nArg4);   // 0x0000000140BF68B0
 int sub_0000000140BF6B00(void* pArg1, UNIT* pArg2, unsigned char nArg3);   // 0x0000000140BF6B00
 void sub_0000000140BF6CC0(UNIT* pArg1, Object_140BC19B0* pArg2, int nArg3, int nArg4);   // 0x0000000140BF6CC0
-void sub_0000000140BF6FE0(Game* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4);   // 0x0000000140BF6FE0
+void sub_0000000140BF6FE0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4);   // 0x0000000140BF6FE0
 int SKILLS_GetCrossbowClassFlag(UNIT* hUnit);   // 0x0000000140BF7230
 void SKILLS_RewindUnitAnimation(UNIT* pArg1, int nArg2);   // 0x0000000140BF72A0
 int SKILLS_StartBasicAttack(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget);   // 0x0000000140BF72E0
@@ -582,7 +579,7 @@ void sub_0000000140BF7CC0(UNIT* pArg1);   // 0x0000000140BF7CC0
 int sub_0000000140BF7DC0(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140BF7DC0
 void SKILLS_ClearMonsterMinionOwnership(UNIT* hUnit);   // 0x0000000140BF7F10
 int SKILLS_GetBaseWalkVelocity(UNIT* pArg1);   // 0x0000000140BF7F70
-void* sub_0000000140BF8050(Game* pArg1, UNIT* pArg2, Unit* pArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140BF8050
+void* sub_0000000140BF8050(D2GameStrc* pArg1, UNIT* pArg2, Unit* pArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140BF8050
 unsigned short SKILLS_SetDamageResultFlagsFromSkill(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, D2DamageStrc* ptDamage, int nArg8);   // 0x0000000140BF8210
 void SKILLS_ApplyDamageToTarget(D2GameStrc* pGame, UNIT* pAttacker, UNIT* pDefender, D2DamageStrc* pDamage, int nFlags);   // 0x0000000140BF8340
 int sub_0000000140BF8520(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel);   // 0x0000000140BF8520
@@ -907,7 +904,7 @@ void* sub_0000000140A18F10(void*, void*, void*, void*);   // 0x0000000140A18F10
 unsigned short COLLISION_CheckMask(ROOM*, int, int, int);   // 0x0000000140A35560
 unsigned short COLLISION_CheckMaskWithSizeXY(ROOM*, int, int, int, int, int);   // 0x0000000140A35690
 unsigned short sub_0000000140A35740(void*, int, int, int, int);   // 0x0000000140A35740
-int sub_0000000140A35850(Room_140263330*, int, int, int, int);   // 0x0000000140A35850
+int sub_0000000140A35850(ROOM*, int, int, int, int);   // 0x0000000140A35850
 int sub_0000000140A35960(void*, unsigned short, unsigned short, unsigned short*, unsigned short*, int, int);   // 0x0000000140A35960
 void COLLISION_ResetMaskWithPattern(ROOM*, int, int, int, unsigned int);   // 0x0000000140A36170
 void sub_0000000140A364D0(void*, int, int, int, int);   // 0x0000000140A364D0
@@ -943,7 +940,7 @@ void sub_0000000140A658C0(void*);   // 0x0000000140A658C0
 int sub_0000000140A65920(D2DynamicPathStrc*);   // 0x0000000140A65920
 void D2Common_10235_PATH_UpdateRiderPath(UNIT*, UNIT*);   // 0x0000000140A65970
 void* sub_0000000140A6C8B0(void*, int);   // 0x0000000140A6C8B0
-void* INVENTORY_GetLeftHandWeapon(Object_140A6CA10*);   // 0x0000000140A6CA10
+void* INVENTORY_GetLeftHandWeapon(D2InventoryStrc*);   // 0x0000000140A6CA10
 void* INVENTORY_GetCompositItem(void*, unsigned char);   // 0x0000000140A6CD30
 int INVENTORY_GetEquippedShield(void*, UNIT**);   // 0x0000000140A6F0A0
 int INVENTORY_GetEquippedWeapon(void*, UNIT**, int*, int*);   // 0x0000000140A6F1B0
@@ -1135,7 +1132,7 @@ void D2GAME_PACKETS_SendPacket0x23(SCLIENT*, unsigned char, int, int, unsigned s
 void sub_0000000140C7CFC0(void*, void*, unsigned char, int, unsigned int, unsigned short);   // 0x0000000140C7CFC0
 void sub_0000000140C7D1B0(SCLIENT*, unsigned short);   // 0x0000000140C7D1B0
 void* sub_0000000140C820E0(void*);   // 0x0000000140C820E0
-int ClientGetCLoopValue(Object_140C868E0*);   // 0x0000000140C868E0
+int ClientGetCLoopValue(SCLIENT*);   // 0x0000000140C868E0
 bool sub_0000000140C90050(void*);   // 0x0000000140C90050
 void sub_0000000140C900A0(void*, void*, unsigned char);   // 0x0000000140C900A0
 void* sub_0000000140C94130(void*);   // 0x0000000140C94130
@@ -1143,7 +1140,7 @@ void* sub_0000000140C94150(void*);   // 0x0000000140C94150
 void* sub_0000000140C94170(void*);   // 0x0000000140C94170
 void* sub_0000000140C941A0(Object_140C92980*);   // 0x0000000140C941A0
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
-void EVENT_SetEvent(Game*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
+void EVENT_SetEvent(D2GameStrc*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
 void sub_0000000140C94B50(D2GameStrc*, UNIT*, int, const PetEventFunction&);   // 0x0000000140C94B50
@@ -1179,7 +1176,7 @@ void* sub_0000000140CA4040(void*, void*, int, int, int, unsigned short);   // 0x
 void* sub_0000000140CA43D0(D2GameStrc*, UNIT*, int, int, int, unsigned short);   // 0x0000000140CA43D0
 int sub_0000000140CA4480(void*, void*, int, int, UNIT*, int, unsigned short);   // 0x0000000140CA4480
 bool sub_0000000140CA97F0(UNIT*, unsigned char);   // 0x0000000140CA97F0
-void sub_0000000140CA9A90(Object_140CAB2E0*, UNIT*, UNIT*);   // 0x0000000140CA9A90
+void sub_0000000140CA9A90(D2GameStrc*, UNIT*, UNIT*);   // 0x0000000140CA9A90
 void D2GAME_BOSSES_AssignUMod(D2GameStrc*, UNIT*, int, int);   // 0x0000000140CA9D20
 void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 void AITHINK_SetAiControlParams(void*, int, int, int);   // 0x0000000140CC0520

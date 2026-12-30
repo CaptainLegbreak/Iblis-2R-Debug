@@ -19,7 +19,7 @@ enum class E8 : unsigned char {};
 
 struct Array_140DAFA20;
 struct Buffer;
-struct D2DrlgRoomStrc;
+struct DRLG_ROOM;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2MinionFunction;
@@ -126,7 +126,7 @@ float sub_0000000140877F30(Object_140877F30*);   // 0x0000000140877F30
 void* sub_00000001408D6900(void*);   // 0x00000001408D6900
 void* sub_000000014090BC00(Object_14090BC00*, int, int);   // 0x000000014090BC00
 int RoomGetLevelID(void*);   // 0x000000014090C630
-D2DrlgRoomStrc* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
+DRLG_ROOM* sub_000000014090E3B0(ROOM*);   // 0x000000014090E3B0
 TStats* STATLIST_GetStatListFromUnitAndState(UNIT*, int);   // 0x0000000140911C30
 void* sub_0000000140911E50(void*, void*, int);   // 0x0000000140911E50
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380

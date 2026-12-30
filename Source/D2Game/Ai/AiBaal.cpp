@@ -19,7 +19,6 @@ struct UNIT;
 struct D2AiCmdStrc;
 struct Object_140E041B0_3;
 struct D2GameStrc;
-struct Object_140E80040;
 struct Object_140EB42D0;
 struct Object_140EB42D0_1;
 struct Object_140EB42D0_2;
@@ -51,7 +50,7 @@ struct Object_140EB9970;
 struct Object_140EB9970_2;
 struct Object_140EB9970_AIBAAL_SummonClone;
 struct Object_140EB9D80;
-struct Room_140263330;
+struct ROOM;
 
 
 struct D2GameCreateInfoStrc
@@ -509,7 +508,7 @@ static void* AIBAAL_GetUberTarget(void* pArg1, void* pArg2, Object_140EB4F80_3* 
     void* pLocal1 = 0;
     int nLocal2 = 0;
     int nLocal3 = 0;
-    Object_140EB4F80* pLocal4 = (Object_140EB4F80*)sub_0000000140E80040((D2GameStrc*)((Object_140E80040*)pArg1));
+    Object_140EB4F80* pLocal4 = (Object_140EB4F80*)sub_0000000140E80040((D2GameStrc*)((D2GameStrc*)pArg1));
     Object_140EB4F80_1* pLocal5 = (Object_140EB4F80_1*)pLocal4->p00;
     int nLocal6 = UnitGetGameX((UNIT*)pArg2);
     int nLocal7 = UnitGetGameY((UNIT*)pArg2);
@@ -842,7 +841,7 @@ static int AIBAAL_RollRandomAiParam(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB
         ROOM* pLocal2;
         int nLocal3;
         int nLocal4;
-        if ((nLocal4 = UnitGetGameY(pArg2), (nLocal3 = UnitGetGameX(pArg2), (pLocal2 = UnitGetRoom(pArg2), sub_0000000140A35850((ROOM*)((Room_140263330*)pLocal2), nLocal3, nLocal4, 2, 64)))))
+        if ((nLocal4 = UnitGetGameY(pArg2), (nLocal3 = UnitGetGameX(pArg2), (pLocal2 = UnitGetRoom(pArg2), sub_0000000140A35850((ROOM*)(pLocal2), nLocal3, nLocal4, 2, 64)))))
             return 4;
         if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(pArg2)), 100) < 8)
             return 9;

@@ -22,7 +22,7 @@ struct Object_140F26F30_1;
 struct Object_140F29A10;
 struct Object_140D9F560;
 struct Object_140F29C00_1;
-struct Object_140F29C00_2;
+struct D2GameStrc;
 struct Object_140F29FD0;
 struct Object_140F2A070;
 struct Object_140F2A0F0;
@@ -135,11 +135,6 @@ struct Object_140F29C00_1
     void* p18;                              // 0x18
     char _unk0x20[0x8];
     void* p28;                              // 0x28
-};
-struct Object_140F29C00_2
-{
-    char _unk0x00[0x106];
-    unsigned char n106;                     // 0x106
 };
 struct Object_140F29FD0
 {
@@ -499,7 +494,7 @@ void ACT4Q2_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F29C00_1* 
     int nLocal7 = sub_00000001409A5180(pLocal2, 26, 6);
     int nLocal8 = sub_00000001409A5180(pLocal2, 26, 9);
     int nLocal9 = sub_00000001409A5180(pLocal2, 26, 8);
-    if (Byte(((Object_140F29C00_2 *)pLocal1->p08)->n106) == Byte(1))
+    if (Byte(((D2GameStrc *)pLocal1->p08)->gameVersion) == Byte(1))
     {
         if (nLocal6 != 0 && nLocal5 == 367)
         {
@@ -526,7 +521,7 @@ void ACT4Q2_Callback00_NpcActivate(Object_140D9F560* pArg1, Object_140F29C00_1* 
     }
     if (nLocal3 == 1)
     {
-        if (Byte(((Object_140F29C00_2 *)pLocal1->p08)->n106) != Byte(1))
+        if (Byte(((D2GameStrc *)pLocal1->p08)->gameVersion) != Byte(1))
         {
             if (nLocal8 == 0)
             {

@@ -19,7 +19,7 @@ struct D2SkillBoltStrc;
 struct D2StaticFieldStrc;
 struct D2UnitLevelSettingsStrc;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct MissileParams;
 struct TStats;
 struct Object_140BF7980;
@@ -28,7 +28,7 @@ struct D2SkillStrc;
 struct Object_140E1E600_2;
 struct Object_140C28460;
 struct D2SummonStrc;
-struct Room;
+struct ROOM;
 struct StatList;
 struct Unit;
 
@@ -64,13 +64,6 @@ struct D2UnitLevelSettingsStrc
     unsigned char nDataSet = 0;             // 0x01
     int nField04 = 0;                       // 0x04
     GameType nField08 = GameType::Local;    // 0x08
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
 };
 struct Object_140E1E4D0
 {
@@ -149,7 +142,7 @@ void sub_0000000140E1DE80(D2GameStrc* pArg1, UNIT* pArg2)
     if (nMissile < 0 || nMissile >= DataTablesGetNumMissileStats(pArg1->gameVersion))
         return;
     ROOM* pLocal8 = UnitGetRoom(pArg2);
-    if (DungeonTestRoomTown((Room*)pLocal8))
+    if (DungeonTestRoomTown(pLocal8))
         return;
     int nLocal9 = UnitGetGameX(pArg2);
     int nLocal10 = UnitGetGameY(pArg2);
@@ -206,9 +199,9 @@ int SKILLS_SrvSt12_Telekinesis_DragonFlight(D2GameStrc* pArg1, UNIT* pArg2, int 
     case 1:
         if (!sub_0000000140C9D9E0(pArg1, pArg2, pLocal1))
             return 0;
-        if (DungeonTestRoomTown((Room*)UnitGetRoom(pLocal1)))
+        if (DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal1)))
             return 0;
-        if (DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)))
+        if (DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)))
             return 0;
     }
     D2SkillStrc* pLocal9 = UNITS_GetUsedSkill(pArg2);
@@ -245,7 +238,7 @@ int SKILLS_SrvSt14_Hydra(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     pLocal1 = COLLISION_GetRoomBySubTileCoordinates(pLocal1, nLocal2, nLocal3);
     if (!pLocal1)
         return 0;
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown(pLocal1))
         return 0;
     return 1;
 }
@@ -393,9 +386,9 @@ int sub_0000000140E1F070(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     {
         if (!sub_0000000140C9D9E0(ptGame, hUnit, hTarget))
             return 0;
-        if (DungeonTestRoomTown((Room*)UnitGetRoom(hTarget)))
+        if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hTarget)))
             return 0;
-        if (DungeonTestRoomTown((Room*)UnitGetRoom(hUnit)))
+        if (DungeonTestRoomTown((ROOM*)UnitGetRoom(hUnit)))
             return 0;
         int bKnockback = 0;
         if (sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100) < sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->calc[0]), nSkillId, nSkillLevel))
@@ -520,7 +513,7 @@ int SKILLS_SrvDo024_FireWall(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg
         return 0;
     ROOM* pLocal6 = UnitGetRoom(pArg2);
     pLocal6 = COLLISION_GetRoomBySubTileCoordinates(pLocal6, nLocal5, nLocal4);
-    if (DungeonTestRoomTown((Room*)pLocal6))
+    if (DungeonTestRoomTown(pLocal6))
         return 0;
     int nLocal7 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[0]), nArg3, nArg4);
     if (nLocal7 > 0)
@@ -788,7 +781,7 @@ int SKILLS_SrvDo144_Hydra(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     if (!D2GAME_GetXAndYFromTargetUnit(pArg1, pArg2, &nLocal6, &nLocal5))
         return 0;
     pLocal4 = COLLISION_GetRoomBySubTileCoordinates(pLocal4, nLocal6, nLocal5);
-    if (!pLocal4 || DungeonTestRoomTown((Room*)pLocal4))
+    if (!pLocal4 || DungeonTestRoomTown(pLocal4))
         return 0;
     if (UnitGetType(pArg2) == 1 && MonsterIsHireable(pArg2))
     {
@@ -1038,7 +1031,7 @@ int sub_0000000140E21C20(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hAtt
 }
 
 // 0x0000000140E22370
-int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
+int sub_0000000140E22370(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 {
     D2SkillsTxt* pLocal1 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nArg3);
     if (!pLocal1)
@@ -1050,12 +1043,12 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     {
         int nLocal2 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[1]), nArg3, nArg4);
         nLocal2 = nLocal2 < 1 ? 1 : nLocal2;
-        pSkill->n28 = pArg1->n170 + nLocal2;
+        pSkill->n28 = pArg1->nFrame + nLocal2;
     }
     TStats* pLocal3 = STATLIST_GetStatListFromUnitAndState(pArg2, 12);
     if (!pLocal3)
     {
-        int nLocal4 = pArg1->n170 + 20;
+        int nLocal4 = pArg1->nFrame + 20;
         int nLocal5 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillSor.cpp", 163);
         int nLocal6 = UnitGetType(pArg2);
         pLocal3 = (TStats*)sub_0000000140914660(2, nLocal4, nLocal6, nLocal5);
@@ -1070,10 +1063,10 @@ int sub_0000000140E22370(Game* pArg1, UNIT* pArg2, int nArg3, int nArg4)
     }
     else
     {
-        int nLocal7 = pArg1->n170 + 7;
+        int nLocal7 = pArg1->nFrame + 7;
         sub_00000001409164B0(pLocal3, nLocal7);
         EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal7, 0, 0, 0);
-        D2GAME_SKILLS_RewindSkillEx((D2GameStrc*)pArg1, pArg2, 8);
+        D2GAME_SKILLS_RewindSkillEx(pArg1, pArg2, 8);
     }
     return 1;
 }
@@ -1116,7 +1109,7 @@ int sub_0000000140E22670(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, i
         if (pArg1->nFrame < pLocal5->n28 && StatsGetState(pArg2, 12))
         {
             EVENT_DeleteEvent(pArg1, pArg2, 1, 0);
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 2, 4, 0, 0);
+            EVENT_SetEvent(pArg1, (Unit*)pArg2, 0, pArg1->nFrame + 2, 4, 0, 0);
         }
         else
             sub_0000000140E22A40(pArg1, pArg2);
@@ -1146,7 +1139,7 @@ static void sub_0000000140E22A40(D2GameStrc* pArg1, UNIT* pArg2)
     D2MonStatsExTxt* pLocal4 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal3, nLocal2));
     if (pLocal4)
         nLocal1 = pLocal4->InfernoLen;
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 1, pArg1->nFrame + nLocal1, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pArg2, 1, pArg1->nFrame + nLocal1, 0, 0, 0);
 }
 
 // 0x0000000140E22B20
@@ -1225,7 +1218,7 @@ static void* SKILLS_CreateThunderStormBolt(void* pArg1, UNIT* pArg2, UNIT* pArg3
 {
     if (!pArg2 || !pArg3)
         return nullptr;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(pArg2)) || DungeonTestRoomTown((Room*)UnitGetRoom(pArg3)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg2)) || DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg3)))
         return nullptr;
     int nLocal1 = UnitGetGameY(pArg3);
     int nLocal2 = UnitGetGameX(pArg3);

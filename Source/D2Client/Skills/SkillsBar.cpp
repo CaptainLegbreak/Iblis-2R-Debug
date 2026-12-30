@@ -18,7 +18,7 @@ struct Object_1407210D0;
 struct Object_140730010_2;
 struct Object_140730C20_1;
 struct Object_1407317A0;
-struct Room;
+struct ROOM;
 struct UNIT;
 
 
@@ -811,7 +811,7 @@ static int SKILLSBAR_CanTargetRoom(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
     pLocal3 = COLLISION_GetRoomBySubTileCoordinates(pLocal3, nArg3, nArg4);
     if (!pLocal3)
         return 0;
-    if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((Room*)pLocal3))
+    if (!(((unsigned char*)&pLocal2->flags)[1] & gdwBitMasks[0]) && DungeonTestRoomTown((ROOM*)pLocal3))
         return 0;
     return 1;
 }
@@ -913,7 +913,7 @@ static void SKILLSBAR_LeapBounceFromTarget(UNIT* pArg1, D2SkillStrc* pArg2, int 
     PATH_SetStepNum(hPath, (unsigned char)true);
     PATH_SetPathTarget(hPath, nullptr);
     ROOM* pLocal2 = COLLISION_GetRoomBySubTileCoordinates(UnitGetRoom(pArg1), nArg3, nArg4);
-    if (pLocal2 && DungeonTestRoomTown((Room*)pLocal2))
+    if (pLocal2 && DungeonTestRoomTown((ROOM*)pLocal2))
         return;
     PATH_SetTargetPos(hPath, nArg3, nArg4);
     PATH_SetType(hPath, 11);

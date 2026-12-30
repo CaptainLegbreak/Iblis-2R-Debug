@@ -1,4 +1,4 @@
-// Source/D2Game/Game/Level.cpp
+// Source/D2Game/D2GameStrc/Level.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 49 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -42,7 +42,6 @@ struct Object_140C900A0_3;
 struct Object_140C900A0_4;
 struct Object_140C900A0_5;
 struct Object_140C900A0_6;
-struct Object_140C903A0;
 struct Object_140C90480;
 struct Object_140C90480_1;
 struct Object_140A37C60;
@@ -175,11 +174,6 @@ struct Object_140C900A0_6
     char _unk0x00[0x698];
     int n698;                           // 0x698
     char _unk0x69C[0x4];
-};
-struct Object_140C903A0
-{
-    char _unk0x00[0x7738];
-    unsigned char n7738;                    // 0x7738
 };
 struct Object_140C90480_1
 {
@@ -397,7 +391,7 @@ bool GameLevelIsDesecrated(D2GameStrc* pArg1, int nArg2)
     D2MonsterRegionStrc* pLocal1 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
     if (!pLocal1)
         return false;
-    Object_140C92890* pLocal2 = (Object_140C92890*)(&pArg1->n5830);
+    Object_140C92890* pLocal2 = (Object_140C92890*)(&pArg1->desecratedZonesData);
     int nLocal3;
     int nLocal4 = *(int*)sub_0000000140C92F70(&nLocal3, &nArg2);
     int nLocal5 = nLocal4;
@@ -440,7 +434,7 @@ bool sub_0000000140C8F930(D2GameStrc* pArg1, E8 desecrationType, void* pArg3, in
     tLocal2.n04 = nArg5;
     *(Object_140A18BF0*)(&tLocal2.n08) = *(Object_140A18BF0*)pArg3;
     tLocal2.n8C = (unsigned char)desecrationType;
-    Object_140C92890* pLocal3 = (Object_140C92890*)(&pArg1->n5830);
+    Object_140C92890* pLocal3 = (Object_140C92890*)(&pArg1->desecratedZonesData);
     void* pLocal4 = pLocal3;
     int nLocal6;
     int nLocal5 = ((Object_140C8F930_4*)sub_0000000140C92FA0(&nLocal6, &nArg4))->n00;
@@ -524,7 +518,7 @@ bool sub_0000000140C8F930(D2GameStrc* pArg1, E8 desecrationType, void* pArg3, in
 // 0x0000000140C8FED0
 bool sub_0000000140C8FED0(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->n5830;
+    void* pLocal1 = &pArg1->desecratedZonesData;
     if (sub_0000000140C820E0(pLocal1) <= nullptr)
         return false;
     D2MonsterRegionStrc* pLocal2 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
@@ -564,17 +558,17 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, Object_140C900A0_3* pArg2, E8 desec
     }
     if (sub_0000000140C90050(pArg1))
     {
-        sub_0000000140C903A0((Object_140C903A0*)pArg1);
+        sub_0000000140C903A0(pArg1);
         Object_140C900A0_1 tLocal4;
-        if (!sub_0000000140BC4500(&pArg1->p1A5D8))
+        if (!sub_0000000140BC4500(&pArg1->desecratedZonesData.t14DA8))
         {
             void* pLocal1 = sub_0000000140BA5230(pArg1);
             int nLocal2 = pArg1->bDifficultyLevel;
             unsigned char nLocal3 = pArg1->gameVersion;
-            sub_0000000140BA3300(&pArg1->p1A5D8, sub_0000000140A0D740(&tLocal4, nLocal3, nLocal2, pLocal1));
+            sub_0000000140BA3300(&pArg1->desecratedZonesData.t14DA8, sub_0000000140A0D740(&tLocal4, nLocal3, nLocal2, pLocal1));
             sub_0000000140386F30(&tLocal4);
         }
-        int nLocal5 = sub_0000000140BC4500(&pArg1->p1A5D8) ? ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->p1A5D8))->n00 : 0;
+        int nLocal5 = sub_0000000140BC4500(&pArg1->desecratedZonesData.t14DA8) ? ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->desecratedZonesData.t14DA8))->n00 : 0;
         void* pLocal6 = &pArg2->n88;
         Object_140C900A0_4* pLocal7 = (Object_140C900A0_4*)sub_0000000140A24650(pLocal6);
         void* pLocal8 = sub_0000000140A24C30(pLocal6);
@@ -604,9 +598,9 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, Object_140C900A0_3* pArg2, E8 desec
 }
 
 // 0x0000000140C903A0
-void sub_0000000140C903A0(Object_140C903A0* pArg1)
+void sub_0000000140C903A0(D2GameStrc* pArg1)
 {
-    void* pLocal1 = &pArg1->n7738;
+    void* pLocal1 = &pArg1->desecratedZonesData.t1F08;
     for (int nLocal2 = (int)(long long)sub_0000000140C94550(pLocal1) - 1; nLocal2 >= 0; --nLocal2)
     {
         Object_140C90480* pLocal3 = (Object_140C90480*)sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2);
@@ -616,21 +610,21 @@ void sub_0000000140C903A0(Object_140C903A0* pArg1)
 }
 
 // 0x0000000140C90480
-void sub_0000000140C90480(Object_140C903A0* pArg1, unsigned char nArg2)
+void sub_0000000140C90480(D2GameStrc* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = &((D2GameStrc*)pArg1)->n7738;
+    void* pLocal1 = &(pArg1)->desecratedZonesData.t1F08;
     for (int nLocal2 = (int)(long long)sub_0000000140C94550(pLocal1) - 1; nLocal2 >= 0; --nLocal2)
     {
         if (Byte(nArg2) == Byte(0) || Byte(((Object_140C90480*)sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2))->n8C) == Byte(nArg2))
             sub_0000000140C942D0((Object_140C942D0_2*)pLocal1, (Object_140C90480*)(sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2)));
     }
-    void* pLocal3 = &((D2GameStrc*)pArg1)->n5830;
+    void* pLocal3 = &(pArg1)->desecratedZonesData;
     for (int nLocal4 = (int)(long long)sub_0000000140C820E0(pLocal3) - 1; nLocal4 >= 0; --nLocal4)
     {
         if (Byte(nArg2) == Byte(0) || Byte(((Object_140C90480_1*)sub_0000000140C933D0(pLocal3, (void*)(long long)nLocal4))->n8C) == Byte(nArg2))
-            sub_0000000140C8FED0((D2GameStrc*)((D2GameStrc*)pArg1), *(int*)sub_0000000140C933D0(pLocal3, (void*)(long long)nLocal4));
+            sub_0000000140C8FED0((D2GameStrc*)(pArg1), *(int*)sub_0000000140C933D0(pLocal3, (void*)(long long)nLocal4));
     }
-    sub_0000000140C903A0((Object_140C903A0*)((D2GameStrc*)pArg1));
+    sub_0000000140C903A0((D2GameStrc*)(pArg1));
 }
 
 // 0x0000000140C905A0

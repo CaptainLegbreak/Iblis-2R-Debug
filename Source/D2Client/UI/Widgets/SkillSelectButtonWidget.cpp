@@ -53,14 +53,14 @@ struct Object_140744860_1;
 struct Object_140744860_Arg2;
 struct Object_1408C77A0_3;
 struct Object_1409D5AE0;
-struct Object_140A6CA10;
+struct D2InventoryStrc;
 struct Object_1415B7850;
 struct Object_1415DAAE0;
 struct Object_1415E6640;
 struct Object_1415E6640_in43FF0;
 struct Object_143EF3760;
 struct PropertyStore;
-struct Room;
+struct ROOM;
 struct S;
 struct SharedRef_1407E4300;
 struct TargetingController;
@@ -786,7 +786,7 @@ bool sub_0000000140740770(SkillSelectButtonWidget* pArg1, void* pArg2, unsigned 
     if ((*(int*)&pArg1->m_side) && !(((unsigned char*)&pLocal5->flags)[1] & ((int*)gdwBitMasks)[0]))
     {
         void* pLocal10 = UnitGetRoom((UNIT*)pLocal1);
-        if (pLocal10 && DungeonTestRoomTown((Room*)pLocal10))
+        if (pLocal10 && DungeonTestRoomTown((ROOM*)pLocal10))
         {
             tLocal9 = *(Object_140740770_1*)(&pArg1->m_inTownTint.r);
             pArg1->nC14 = 1;
@@ -935,7 +935,7 @@ void sub_0000000140741020(SkillSelectButtonWidget* pArg1, int nArg2)
     {
         UNIT* pLocal9 = UnitGetControl(UnitGetControlIndex());
         ROOM* pLocal10 = UnitGetRoom(pLocal9);
-        bLocal8 = (pArg1)->nC10 == 0 || pLocal10 && DungeonTestRoomTown((Room*)pLocal10);
+        bLocal8 = (pArg1)->nC10 == 0 || pLocal10 && DungeonTestRoomTown((ROOM*)pLocal10);
     }
     TargetingController* pLocal11 = (TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0());
     Object_140741020 tLocal12;
@@ -1008,7 +1008,7 @@ void sub_00000001407416D0(SkillSelectButtonWidget* pThis, void* pArg2, D2SkillSt
         void* pLocal5 = UnitGetInventoryEx((UNIT*)pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillSelectButtonWidget.cpp", 85);
         if (pLocal5)
         {
-            void* pLocal6 = INVENTORY_GetLeftHandWeapon((Object_140A6CA10*)pLocal5);
+            void* pLocal6 = INVENTORY_GetLeftHandWeapon((D2InventoryStrc*)pLocal5);
             void* pLocal7 = sub_0000000140A6C8B0(pLocal5, 5);
             if (pLocal6 == pLocal7)
             {

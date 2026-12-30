@@ -21,12 +21,11 @@ struct D2CrushingBlowStrc;
 struct D2DynamicPathStrc;
 struct D2SpellStatCheck;
 struct UNIT;
-struct Game;
+struct D2GameStrc;
 struct TStats;
 struct Object_140ADBD30;
 struct Object_140C92980;
 struct Object_140923CC0;
-struct D2GameStrc;
 struct Object_140E67040;
 struct Object_140E67040_1;
 struct Object_140E67560;
@@ -69,13 +68,6 @@ struct D2SpellStatCheck
     const D2ItemsTxt*& ptItemsTxt;          // 0x08
     UNIT*& hUnit;                           // 0x10
     UNIT*& hItem;                           // 0x18
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
 };
 struct Object_140E6B660_1
 {
@@ -185,7 +177,7 @@ bool sub_0000000140E69280(void* pArg1, void* pArg2, void* pArg3);
 bool sub_0000000140E692B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 bool sub_0000000140E69B70(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 bool sub_0000000140E6A2E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
-static bool sub_0000000140E6AA60(Game* game, UNIT* pArg2, UNIT* pArg3);
+static bool sub_0000000140E6AA60(D2GameStrc* game, UNIT* pArg2, UNIT* pArg3);
 static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 bool sub_0000000140E6B0C0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 bool sub_0000000140E6B220(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
@@ -223,7 +215,7 @@ void SKILLITEM_ActivateAura(D2GameStrc* pArg1, UNIT* hUnit, int nArg3, int nArg4
         return;
     EVENT_DeleteEvent(pArg1, hUnit, 9, nArg3);
     int nLocal2 = sub_0000000140BF8520(pArg1, hUnit, (const D2SkillsTxt*)pLocal1, nArg4, nArg5);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)hUnit, 9, nLocal2, nArg3, nArg4, nArg6);
+    EVENT_SetEvent(pArg1, (Unit*)hUnit, 9, nLocal2, nArg3, nArg4, nArg6);
     if (((unsigned char*)&pLocal1->flags)[1] & gdwBitMasks[7])
     {
         int nLocal3 = GetUnitCastId(hUnit);
@@ -1063,7 +1055,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
             if (UnitGetType(pArg2))
             {
                 EVENT_DeleteEvent(pArg1, pArg2, 3, 0);
-                EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
+                EVENT_SetEvent(pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
             }
             sub_0000000140915950(pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal6, 1);
@@ -1072,7 +1064,7 @@ bool sub_0000000140E692B0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         int nLocal23 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, nLocal11, 0);
         int nLocal24 = nLocal7 * nLocal23 + nDelta;
         if (ii == 0)
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal20, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal20, 0, 0, 0);
         int nLocal25 = nLocal7 + nLocal4;
         if (nLocal25 > 0)
             StatListSetStat(pArg1->gameVersion, pLocal6, nLocal11, nLocal24 / nLocal25, 0);
@@ -1177,7 +1169,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
             if (UnitGetType(pArg2))
             {
                 EVENT_DeleteEvent(pArg1, pArg2, 3, 0);
-                EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
+                EVENT_SetEvent(pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
             }
             sub_0000000140915950(pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal6, 1);
@@ -1186,7 +1178,7 @@ bool sub_0000000140E69B70(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         int nLocal19 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, nLocal11, 0);
         int nLocal20 = nLocal7 * nLocal19 + nDelta;
         if (ii == 0)
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal16, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal16, 0, 0, 0);
         int nLocal21 = nLocal7 + nLocal4;
         if (nLocal21 > 0)
             StatListSetStat(pArg1->gameVersion, pLocal6, nLocal11, nLocal20 / nLocal21, 0);
@@ -1286,7 +1278,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
             if (UnitGetType(pArg2))
             {
                 EVENT_DeleteEvent(pArg1, pArg2, 3, 0);
-                EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
+                EVENT_SetEvent(pArg1, (Unit*)pArg2, 3, pArg1->nFrame + 1, 0, 0, 0);
             }
             sub_0000000140915950(pLocal6, (void*)SKILLS_RemoveStateAndRefreshPassives);
             sub_0000000140911120(pArg2, (D2StatListExStrc*)pLocal6, 1);
@@ -1295,7 +1287,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
         int nLocal20 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal6, nLocal11, 0);
         int nLocal21 = nLocal7 * nLocal20 + nLocal15;
         if (ii == 0)
-            EVENT_SetEvent((Game*)pArg1, (Unit*)pArg2, 12, nLocal17, 0, 0, 0);
+            EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal17, 0, 0, 0);
         int nLocal22 = nLocal7 + nLocal4;
         if (nLocal22 > 0)
             StatListSetStat(pArg1->gameVersion, pLocal6, nLocal11, nLocal21 / nLocal22, 0);
@@ -1311,7 +1303,7 @@ bool sub_0000000140E6A2E0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 }
 
 // 0x0000000140E6AA60
-static bool sub_0000000140E6AA60(Game* game, UNIT* pArg2, UNIT* pArg3)
+static bool sub_0000000140E6AA60(D2GameStrc* game, UNIT* pArg2, UNIT* pArg3)
 {
     int nLocal1 = UnitGetClassEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 541);
     unsigned char nLocal2 = game->gameVersion;
@@ -1330,7 +1322,7 @@ static bool sub_0000000140E6AA60(Game* game, UNIT* pArg2, UNIT* pArg3)
     int nLocal3 = 0;
     TStats* pLocal4 = STATLIST_GetStatListFromUnitAndState(pArg2, spellState);
     if (pLocal4)
-        nLocal3 = sub_0000000140916490(pLocal4) - game->n170;
+        nLocal3 = sub_0000000140916490(pLocal4) - game->nFrame;
     else
     {
         int nLocal5 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp", 555);
@@ -1347,8 +1339,8 @@ static bool sub_0000000140E6AA60(Game* game, UNIT* pArg2, UNIT* pArg3)
             return false;
     }
     sub_0000000140BF7DC0(pArg2, spellState, 0);
-    sub_00000001409164B0(pLocal4, game->n170 + nLocal3 + frameLength);
-    EVENT_SetEvent(game, (Unit*)pArg2, 12, game->n170 + nLocal3 + frameLength, 0, 0, 0);
+    sub_00000001409164B0(pLocal4, game->nFrame + nLocal3 + frameLength);
+    EVENT_SetEvent(game, (Unit*)pArg2, 12, game->nFrame + nLocal3 + frameLength, 0, 0, 0);
     Object_140E6AA60* pLocal7 = (Object_140E6AA60*)((unsigned char*)&itemStats->stat);
     Object_140E6AA60* pLocal8 = pLocal7;
     for (Object_140E6AA60* pLocal9 = pLocal7 + 3; pLocal8 != pLocal9; ++pLocal8)
@@ -1379,8 +1371,8 @@ static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     sub_0000000140E6FCC0(pArg2);
     sub_0000000140E6FDC0(pArg3);
-    sub_0000000140E71000(pArg3, sub_0000000140C820E0(&pArg1->n5830));
-    void* pLocal1 = &pArg1->n5830;
+    sub_0000000140E71000(pArg3, sub_0000000140C820E0(&pArg1->desecratedZonesData));
+    void* pLocal1 = &pArg1->desecratedZonesData;
     Object_140949200* pLocal2 = (Object_140949200*)sub_0000000140C94130(pLocal1);
     for (Object_140949200* pLocal3 = (Object_140949200*)sub_0000000140C94170(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
@@ -1390,7 +1382,7 @@ static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         Object_140E6AF40_3 tLocal6;
         sub_0000000140E702C0(pArg3, &tLocal6, &pLocal4->n00);
     }
-    Object_140C92980* pLocal7 = (Object_140C92980*)(&pArg1->n7738);
+    Object_140C92980* pLocal7 = (Object_140C92980*)(&pArg1->desecratedZonesData.t1F08);
     Object_140C941A0* pLocal8 = (Object_140C941A0*)sub_0000000140C94150(pLocal7);
     for (Object_140C941A0* pLocal9 = (Object_140C941A0*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
@@ -1553,7 +1545,7 @@ bool sub_0000000140E6B660(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
             nLocal3 = 1;
         }
     }
-    return sub_0000000140E6AA60((Game*)pArg1, pArg2, pArg3) || nLocal3;
+    return sub_0000000140E6AA60(pArg1, pArg2, pArg3) || nLocal3;
 }
 
 // 0x0000000140E6B8A0
@@ -1714,12 +1706,12 @@ int SKILLITEM_TimerCallback_ReanimateMonster(D2GameStrc* pArg1, int nArg2, UNIT*
     sub_0000000140CC45A0(pArg1, pLocal11, nLocal13, nLocal12, 0, 0);
     AIUTIL_SetOwnerGUIDAndType(pLocal11, pLocal1);
     EVENT_DeleteEvent(pArg1, pLocal11, 2, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 2, pArg1->nFrame + 25, 0, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pLocal11, 2, pArg1->nFrame + 25, 0, 0, 0);
     SUNIT_SetAlignment(pLocal11, 2, 0);
     sub_00000001409F3A00(pLocal11, 0x80000000, 1);
     SKILLS_GetPassiveState(pLocal11, 96, 1);
     D2GAME_BOSSES_AssignUMod(pArg1, pLocal11, 21, 0);
-    EVENT_SetEvent((Game*)pArg1, (Unit*)pLocal11, 7, pArg1->nFrame + 0x5DC, 21, 0, 0);
+    EVENT_SetEvent(pArg1, (Unit*)pLocal11, 7, pArg1->nFrame + 0x5DC, 21, 0, 0);
     sub_0000000140E7F4E0(pArg1, pLocal11, 0, UnitGetTargetListNo(pLocal1));
     sub_00000001409E82A0(pLocal11);
     if (pLocal6->bResurrectMode == 14)

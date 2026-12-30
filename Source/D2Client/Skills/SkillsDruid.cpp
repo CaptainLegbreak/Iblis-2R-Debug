@@ -12,13 +12,12 @@
 
 struct DrlgRoom;
 struct Level;
-struct Room;
+struct ROOM;
 struct Unit;
 
 
 struct DrlgRoom{char gap[0x90];Level*level;};
 struct Level{char gap[0x1F8];int id;};
-struct Room{char gap[0x18];DrlgRoom*drlg;};
 struct Unit
 {
     char _unk0x00[0x1BD];
@@ -91,7 +90,7 @@ int sub_000000014089C4F0(UNIT* pArg1, int nArg2, int nArg3)
 }
 
 // 0x000000014089C640
-int sub_000000014089C640(Unit*u,int id,int level){auto v=UnitGetGameVersion((const UNIT*)u);auto row=((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(v,id));if(!row)return 0;auto room=((Room*)UnitGetRoom((UNIT*)u));int town=!room||DungeonTestRoomTown(room);if(row->prgsound>0){auto handle=((void*)sub_00000001404AFE40(reinterpret_cast<UNIT*>(u), row->prgsound));if(town){if(handle)sub_0000000140601B50(handle, reinterpret_cast<UNIT*>(u), 1);}else if(!handle)((void(*)(int, void*, void*, void*, bool))SOUNDINST_PlaySound)(row->prgsound,u,nullptr,nullptr,false);}if(town)return 0;int passes=sub_0000000140AE7590(v,reinterpret_cast<UNIT*>(u),(unsigned int)(row->cltcalc[0]),id,level);for(int i=0;i<passes;++i){sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);}return 1;}
+int sub_000000014089C640(Unit*u,int id,int level){auto v=UnitGetGameVersion((const UNIT*)u);auto row=((D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(v,id));if(!row)return 0;auto room=((ROOM*)UnitGetRoom((UNIT*)u));int town=!room||DungeonTestRoomTown(room);if(row->prgsound>0){auto handle=((void*)sub_00000001404AFE40(reinterpret_cast<UNIT*>(u), row->prgsound));if(town){if(handle)sub_0000000140601B50(handle, reinterpret_cast<UNIT*>(u), 1);}else if(!handle)((void(*)(int, void*, void*, void*, bool))SOUNDINST_PlaySound)(row->prgsound,u,nullptr,nullptr,false);}if(town)return 0;int passes=sub_0000000140AE7590(v,reinterpret_cast<UNIT*>(u),(unsigned int)(row->cltcalc[0]),id,level);for(int i=0;i<passes;++i){sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);sub_000000014089D040((UNIT*)u,row,id,level);}return 1;}
 
 // 0x000000014089C810
 int sub_000000014089C810(UNIT* pArg1, int nArg2, int nArg3)

@@ -28,16 +28,15 @@ struct D2TombEqualStrc;
 struct D2TombHashStrc;
 struct D2TombMapStrc;
 struct D2TombStrc;
-struct Game;
+struct D2GameStrc;
 struct Group_140D8FD50_9;
 struct Group_140D902B0_9;
 struct Group_140D92010_1;
 struct Group_140D94A60_8;
-struct Object_14090B9F0;
+struct ROOM;
 struct UNIT;
 struct Object_140D95230;
 struct Object_140D8EE70_4;
-struct D2GameStrc;
 struct Object_140D8F5E0_2;
 struct Object_140A37C60;
 struct Object_140D8FD50_1;
@@ -91,7 +90,6 @@ struct Object_140D97840;
 struct Object_140D97840_1;
 struct Object_140D98B20;
 struct Object_140D98B20_1;
-struct Room;
 struct Unit;
 struct UnitEvent;
 
@@ -159,17 +157,6 @@ struct D2TombMapStrc
     D2TombMapStrc(std::initializer_list<D2TombEntryStrc> tEntries, unsigned long long nBuckets = 8, const D2TombHashStrc& tHash = D2TombHashStrc(), const D2TombEqualStrc& tEqual = D2TombEqualStrc(), const D2TombAllocatorStrc& tAllocator = D2TombAllocatorStrc());   // 0x0000000140D97760
     ~D2TombMapStrc();   // 0x0000000140D97820
     const D2TombStrc& At(const int& nId) const;   // 0x0000000140D97840
-};
-struct Game
-{
-    char _unk0x00[0x106];
-    unsigned char gameVersion;              // 0x106
-    char _unk0x107[0x69];
-    int n170;                               // 0x170
-    char _unk0x174[0x1A4A8];
-    int an1A61C[1];                         // 0x1A61C
-    char _unk0x1A620[0x8];
-    int an1A628[1];                         // 0x1A628
 };
 struct Group_140D8FD50_9
 {
@@ -271,13 +258,13 @@ struct Object_140D913E0_4
 };
 struct Object_140D919D0
 {
-    Game* p00;                              // 0x00
+    D2GameStrc* p00;                              // 0x00
     UNIT* p08;                              // 0x08
     void* p10;                              // 0x10
 };
 struct Object_140D91A80
 {
-    Game* p00;                              // 0x00
+    D2GameStrc* p00;                              // 0x00
     Unit* p08;                              // 0x08
     ROOM* p10;                              // 0x10
 };
@@ -303,7 +290,7 @@ struct Object_140D91D60
 };
 struct Object_140D91E10
 {
-    Game* p00;                              // 0x00
+    D2GameStrc* p00;                              // 0x00
     UNIT* p08;                              // 0x08
     char _unk0x10[0x10];
     Object_140D91E10_1* p20;                // 0x20
@@ -581,7 +568,7 @@ int sub_0000000140D94DE0(void* p1, void* p2, void* p3);
 int sub_0000000140D94E20(void* pArg1, void* pArg2, void* pArg3);
 static void OBJECTS_SpawnArmorStandOrWeaponRack(D2GameStrc* pArg1, void* hRoom, D2RoomCoordsStrc* pArg3, int nArg4);
 static int OBJECTS_PopulateRoomTheme(D2GameStrc* pArg1, void* pArg2, Object_140D95230* pArg3, int nArg4);
-static int OBJECTS_CanPopulateRoom(D2GameStrc* ptGame, Room* pArg2, D2LevelsTxt* pArg3);
+static int OBJECTS_CanPopulateRoom(D2GameStrc* ptGame, ROOM* pArg2, D2LevelsTxt* pArg3);
 void* sub_0000000140D97020(Object_140D97020* pArg1, Object_140D97020_1* pArg2, void* pArg3);
 void sub_0000000140D97480(void* pArg1, Object_140D97480* pArg2, void* pArg3);
 void* sub_0000000140D97710(Object_140D97710* pArg1, unsigned char nArg2, Object_140D97710_1* pArg3);
@@ -601,7 +588,7 @@ void sub_0000000140D8EE70(D2GameStrc* pArg1, void* pArg2)
     {
         sub_0000000140D95620(pArg1, pArg2);
     }
-    if (!OBJECTS_CanPopulateRoom(pArg1, (Room*)pArg2, ptLevelData))
+    if (!OBJECTS_CanPopulateRoom(pArg1, (ROOM*)pArg2, ptLevelData))
     {
         return;
     }
@@ -872,7 +859,7 @@ void* sub_0000000140D8FB00(D2GameStrc* ptGame, void* pArg2, unsigned char bDensi
     int nLocal4 = pLocal3->SizeX;
     int nLocal5 = pLocal3->SizeY;
     Object_140A37C60 tLocal6;
-    DUNGEON_GetRoomCoordinates((ROOM*)((Object_14090B9F0*)pArg2), (D2RoomCoordsStrc*)(&tLocal6));
+    DUNGEON_GetRoomCoordinates((ROOM*)((ROOM*)pArg2), (D2RoomCoordsStrc*)(&tLocal6));
     unsigned int nLocal7 = sub_0000000140491090((D2SeedStrc*)sub_000000014090DF90((ROOM*)pArg2), 100);
     if (nLocal7 > (unsigned int)nArg5)
     {
@@ -911,7 +898,7 @@ void* sub_0000000140D8FD50(D2GameStrc* ptGame, void* hRoom, unsigned char bDensi
     {
         return 0;
     }
-    DUNGEON_GetRoomCoordinates((ROOM*)((Object_14090B9F0*)hRoom), (D2RoomCoordsStrc*)(&tLocal5.n10));
+    DUNGEON_GetRoomCoordinates((ROOM*)((ROOM*)hRoom), (D2RoomCoordsStrc*)(&tLocal5.n10));
     int nLocal6 = (tLocal5.n18 * tLocal5.n1C >> 7) * bDensity >> 8;
     int nLocal7 = nLocal6 << 1;
     void* pLocal1 = 0;
@@ -1001,7 +988,7 @@ void* sub_0000000140D902B0(D2GameStrc* pArg1, void* hRoom, unsigned char bDensit
         return 0;
     }
     int nLocal5 = 0;
-    DUNGEON_GetRoomCoordinates((ROOM*)((Object_14090B9F0*)hRoom), (D2RoomCoordsStrc*)(&tLocal4.n18));
+    DUNGEON_GetRoomCoordinates((ROOM*)((ROOM*)hRoom), (D2RoomCoordsStrc*)(&tLocal4.n18));
     int nLocal6 = (tLocal4.n20 * tLocal4.n24 >> 7) * bDensity >> 8;
     int nLocal7 = nLocal6 << 1;
     void* pLocal1 = 0;
@@ -1293,7 +1280,7 @@ void* sub_0000000140D913E0(D2GameStrc* ptGame, void* hRoom, unsigned char nArg3,
     tLocal4.p10 = (D2ObjectsTxt*)sub_0000000140A82780(ptGame->gameVersion, nArg4);
     int nLocal5 = tLocal4.p10->SizeX;
     int nLocal6 = tLocal4.p10->SizeY;
-    DUNGEON_GetRoomCoordinates((ROOM*)((Object_14090B9F0*)hRoom), (D2RoomCoordsStrc*)(&tLocal4.n18));
+    DUNGEON_GetRoomCoordinates((ROOM*)((ROOM*)hRoom), (D2RoomCoordsStrc*)(&tLocal4.n18));
     int nLocal7 = 8;
     void* pLocal1 = 0;
     while (nLocal7 > 0)
@@ -1373,7 +1360,7 @@ void* sub_0000000140D91800(D2GameStrc* ptGame, void* pArg2, unsigned char bDensi
 // 0x0000000140D919D0
 void sub_0000000140D919D0(Object_140D919D0* pArg1)
 {
-    EVENT_SetEvent((D2GameStrc*)(pArg1->p00), pArg1->p08, 8, pArg1->p00->n170 + (int)sub_0000000140491090((D2SeedStrc*)(OBJRGN_GetObjectControlFromGame((D2GameStrc*)pArg1->p00, (ROOM*)(pArg1->p10))), 250) + 25, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1->p00), pArg1->p08, 8, pArg1->p00->nFrame + (int)sub_0000000140491090((D2SeedStrc*)(OBJRGN_GetObjectControlFromGame((D2GameStrc*)pArg1->p00, (ROOM*)(pArg1->p10))), 250) + 25, 0, 0, 0);
 }
 
 // 0x0000000140D91A80
@@ -1381,11 +1368,11 @@ void OBJECTS_InitFunction10_Unused(Object_140D91A80* pArg1)
 {
     if (RoomGetLevelID(pArg1->p10) == 1)
     {
-        EVENT_SetEvent((D2GameStrc*)(pArg1->p00), (UNIT*)(pArg1->p08), 8, pArg1->p00->n170 + 60, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)(pArg1->p00), (UNIT*)(pArg1->p08), 8, pArg1->p00->nFrame + 60, 0, 0, 0);
         return;
     }
     UNITS_ChangeAnimMode((UNIT*)pArg1->p08, 2);
-    EVENT_SetEvent((D2GameStrc*)(pArg1->p00), (UNIT*)(pArg1->p08), 0, pArg1->p00->n170 + 25, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1->p00), (UNIT*)(pArg1->p08), 0, pArg1->p00->nFrame + 25, 0, 0, 0);
 }
 
 // 0x0000000140D91B50
@@ -1462,7 +1449,7 @@ void sub_0000000140D91E10(Object_140D91E10* pArg1)
 {
     if (pArg1->p20->anFE[2] && !UnitGetMode((UNIT const*)pArg1->p08) && !pArg1->p20->anFE[0])
         UNITS_ChangeAnimMode(pArg1->p08, 2);
-    EVENT_SetEvent((D2GameStrc*)(pArg1->p00), (UNIT*)((Unit*)pArg1->p08), 0, pArg1->p00->n170 + 25, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1->p00), (UNIT*)((Unit*)pArg1->p08), 0, pArg1->p00->nFrame + 25, 0, 0, 0);
 }
 
 // 0x0000000140D91ED0
@@ -1553,7 +1540,7 @@ void OBJECTS_InitFunction12_PermanentPortal(D2ObjectInitStrc* pObjectParam)
     {
         UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
         UNITS_BlockCollisionPath(pObjectParam->hObject, pObjectParam->hRoom, pObjectParam->nX, pObjectParam->nY);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     }
     int nMatchingLevel = sub_000000014090C150((*(D2ActListStrc*)&pObjectParam->ptGame->tActs)[1]);
     switch (nLevelId)
@@ -1598,21 +1585,21 @@ void OBJECTS_InitFunction12_PermanentPortal(D2ObjectInitStrc* pObjectParam)
         if (sub_00000001409F4EF0(pObjectParam->hObject) != 125)
         {
             UnitSetObjectInteractType(pObjectParam->hObject, 125);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 11, pObjectParam->ptGame->nFrame + 1, 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 11, pObjectParam->ptGame->nFrame + 1, 0, 0, 0);
         }
         break;
     case 112:
         if (sub_00000001409F4EF0(pObjectParam->hObject) != 126)
         {
             UnitSetObjectInteractType(pObjectParam->hObject, 126);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 11, pObjectParam->ptGame->nFrame + 1, 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 11, pObjectParam->ptGame->nFrame + 1, 0, 0, 0);
         }
         break;
     case 117:
         if (sub_00000001409F4EF0(pObjectParam->hObject) != 127)
         {
             UnitSetObjectInteractType(pObjectParam->hObject, 127);
-            EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 11, pObjectParam->ptGame->nFrame + 1, 0, 0, 0);
+            EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 11, pObjectParam->ptGame->nFrame + 1, 0, 0, 0);
         }
         break;
     default:
@@ -1634,7 +1621,7 @@ void OBJECTS_InitFunction_TownPortal(D2ObjectInitStrc* pObjectParam)
     if (UnitGetMode(pObjectParam->hObject) == 1)
     {
         UNITS_BlockCollisionPath(pObjectParam->hObject, pObjectParam->hRoom, pObjectParam->nX, pObjectParam->nY);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     }
 }
 
@@ -1664,7 +1651,7 @@ void OBJECTS_InitFunction51_TrappedSoul(Object_140D929A0* pArg1)
 {
     if (UnitGetMode((UNIT const*)pArg1->p08) == 2 || UnitGetMode((UNIT const*)pArg1->p08) == 1)
     {
-        EVENT_SetEvent((D2GameStrc*)((Game*)pArg1->p00), (UNIT*)((Unit*)pArg1->p08), 9, pArg1->p00->nFrame + 35, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pArg1->p00), (UNIT*)((Unit*)pArg1->p08), 9, pArg1->p00->nFrame + 35, 0, 0, 0);
     }
 }
 
@@ -1753,8 +1740,8 @@ void OBJECTS_InitFunction_OpenAndCheck(D2ObjectInitStrc* pObjectParam)
     if (UnitGetMode(pObjectParam->hObject) == 0)
     {
         UNITS_ChangeAnimMode(pObjectParam->hObject, 1);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 7, pObjectParam->ptGame->nFrame + 27, 0, 0, 0);
-        EVENT_SetEvent((D2GameStrc*)((Game*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 7, pObjectParam->ptGame->nFrame + 27, 0, 0, 0);
+        EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     }
 }
 
@@ -2285,7 +2272,7 @@ static int OBJECTS_PopulateRoomTheme(D2GameStrc* pArg1, void* pArg2, Object_140D
 }
 
 // 0x0000000140D95480
-static int OBJECTS_CanPopulateRoom(D2GameStrc* ptGame, Room* pArg2, D2LevelsTxt* pArg3)
+static int OBJECTS_CanPopulateRoom(D2GameStrc* ptGame, ROOM* pArg2, D2LevelsTxt* pArg3)
 {
     if (sub_000000014090C7A0(pArg2))
         return 0;

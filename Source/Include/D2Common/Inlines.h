@@ -85,7 +85,7 @@ struct Object_140ADF5A0;
 struct Object_1419D8A20;
 struct Object_1419D8AB0;
 struct Registry_1409A3300;
-struct Room;
+struct ROOM;
 struct D2Record1412C6E60Strc
 {
     unsigned char pad0x00[0x8];         // 0x00
@@ -455,7 +455,7 @@ void* sub_0000000140548660(void*, void*, int);   // 0x0000000140548660
 void* sub_00000001405780A0(void*);   // 0x00000001405780A0
 void* sub_000000014057F580(void*);   // 0x000000014057F580
 void* sub_00000001406BAB00(void*);   // 0x00000001406BAB00
-int DungeonTestRoomTown(Room*);   // 0x000000014090D300
+int DungeonTestRoomTown(ROOM*);   // 0x000000014090D300
 unsigned int UnitGetMode(UNIT const*);   // 0x00000001409F3EF0
 ROOM* UnitGetRoom(UNIT*);   // 0x00000001409F7870
 unsigned char ItemGetBodyLoc(UNIT*);   // 0x0000000140A3F330
@@ -569,7 +569,7 @@ inline int UnitIsInTown(UNIT* pArg1)
     ROOM* pLocal1 = UnitGetRoom(pArg1);
     if (!pLocal1)
         return 1;
-    if (DungeonTestRoomTown((Room*)pLocal1))
+    if (DungeonTestRoomTown((ROOM*)pLocal1))
         return 1;
     return 0;
 }

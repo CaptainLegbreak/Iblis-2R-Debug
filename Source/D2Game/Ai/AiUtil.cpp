@@ -16,10 +16,8 @@
 struct D2AiFindStrc;
 struct D2AiSearchStrc;
 struct D2DynamicPathStrc;
-struct Game;
-struct Object_14090BA80;
-struct Object_14090BDD0;
-struct Object_140E80040;
+struct D2GameStrc;
+struct ROOM;
 struct Object_140E8E9D0;
 struct Object_140C28460;
 struct Object_140E8F560;
@@ -51,12 +49,11 @@ struct Object_140E93AB0_2;
 struct Object_140E93AB0_3;
 struct Object_140E93C60_2;
 struct Object_140E94460;
-struct Room;
 struct Unit;
 
 typedef struct D2SeedStrc D2SeedStrc;
 typedef struct ROOM ROOM;
-typedef struct Room Room;
+typedef struct ROOM ROOM;
 typedef struct UNIT UNIT;
 enum
 {
@@ -320,7 +317,7 @@ void sub_0000000140E8EBD0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4
     D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pArg3);
     sub_0000000140CC00A0(pArg1, pArg3, pLocal2, 11);
     EVENT_DeleteEvent(pArg1, pArg3, 2, 0);
-    EVENT_SetEvent((D2GameStrc*)((Game*)pArg1), (UNIT*)((Unit*)pArg3), 2, pArg1->nFrame + 1, 0, 0, 0);
+    EVENT_SetEvent((D2GameStrc*)(pArg1), (UNIT*)((Unit*)pArg3), 2, pArg1->nFrame + 1, 0, 0, 0);
 }
 
 // 0x0000000140E8ED50
@@ -517,7 +514,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140CC81
     int nLocal4 = AIUTIL_CheckAiControlFlag((D2AiControlStrc*)pArg3, 64);
     if (!nLocal4)
     {
-        if (sub_000000014090BDD0((Object_14090BDD0*)pLocal1))
+        if (sub_000000014090BDD0((ROOM*)pLocal1))
         {
             nLocal4 = 0;
         }
@@ -547,7 +544,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140CC81
     {
         if (!StatsGetAlignment((UNIT*)pArg2))
         {
-            Object_140EB4F80* pLocal9 = (Object_140EB4F80*)sub_0000000140E80040((D2GameStrc*)((Object_140E80040*)pArg1));
+            Object_140EB4F80* pLocal9 = (Object_140EB4F80*)sub_0000000140E80040((D2GameStrc*)((D2GameStrc*)pArg1));
             Object_140E8F560_3* pLocal10 = (Object_140E8F560_3*)pLocal9->p00;
             pLocal5 = 0;
             nLocal7 = 35;
@@ -568,7 +565,7 @@ void* sub_0000000140E8F560(void* pArg1, void* pArg2, void* pArg3, Object_140CC81
 #line 1353 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiUtil.cpp"
                     BC_ASSERT_TEXT(!UnitGetType((UNIT*)pLocal10->hUnit), "UnitGetType(ptTargetNode->hUnit) == UNIT_PLAYER");
                     void* pLocal16 = pLocal10->hUnit;
-                    if (nLocal12 == UnitGetAct((UNIT*)pLocal16) && UnitGetRoom((UNIT*)pLocal16) && !DungeonTestRoomTown((Room*)UnitGetRoom((UNIT*)pLocal16)))
+                    if (nLocal12 == UnitGetAct((UNIT*)pLocal16) && UnitGetRoom((UNIT*)pLocal16) && !DungeonTestRoomTown((ROOM*)UnitGetRoom((UNIT*)pLocal16)))
                     {
                         unsigned int nLocal17 = sub_0000000140E904D0((UNIT*)pLocal16, nLocal13, nLocal14);
                         if (nLocal17 < nLocal8)
@@ -934,7 +931,7 @@ static int AIUTIL_CanSelectHostileTarget(void* pArg1, UNIT* pArg2, UNIT* pArg3)
         return 0;
     if (UnitIsDead(pArg2))
         return 0;
-    if (DungeonTestRoomTown((Room*)UnitGetRoom(pArg3)))
+    if (DungeonTestRoomTown((ROOM*)UnitGetRoom(pArg3)))
         return 0;
     if (!sub_00000001409F4750(pArg3))
         return 0;
@@ -1436,11 +1433,11 @@ static void* AIUTIL_FindTargetInAdjacentActiveRooms(void* pArg1, void* pArg2, vo
     }
     int nLocal3;
     void* pLocal2;
-    RoomGetClientRooms((ROOM*)((Object_14090BA80*)pLocal1), (ROOM***)(&pLocal2), &nLocal3);
+    RoomGetClientRooms((ROOM*)((ROOM*)pLocal1), (ROOM***)(&pLocal2), &nLocal3);
     unsigned int nLocal4 = 0;
     for (; nLocal4 < (unsigned int)nLocal3; ++nLocal4)
     {
-        if (DungeonTestRoomTown((Room*)((long long*)pLocal2)[nLocal4]))
+        if (DungeonTestRoomTown((ROOM*)((long long*)pLocal2)[nLocal4]))
         {
             continue;
         }

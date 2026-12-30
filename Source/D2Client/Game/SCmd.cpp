@@ -1,4 +1,4 @@
-// Source/D2Client/Game/SCmd.cpp
+// Source/D2Client/D2GameStrc/SCmd.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 227 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -276,7 +276,6 @@ struct Object_140509A00_2;
 struct Object_140509EB0;
 struct Object_14050A330;
 struct Object_1406A7C30;
-struct Object_140A70680;
 struct Object_140AE7010;
 struct Object_1419F3AF0;
 struct PathTrail;
@@ -284,7 +283,7 @@ struct PropertyStore;
 struct Reported;
 struct Request_1404F7280;
 struct Result_14041C7D0;
-struct Room;
+struct ROOM;
 struct String_140753620;
 struct Temp;
 struct Vector_1405054B0;
@@ -3608,7 +3607,7 @@ void Handle_SCMD_WARP_XY(void* pArg1)
         if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState == 2 && (unsigned int)sub_000000014036AD40() >= (*(unsigned int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70))
         {
             void* pLocal8 = sub_000000014039A910(nLocal3, nLocal4);
-            if (pLocal8 && DungeonTestRoomTown((Room*)pLocal8))
+            if (pLocal8 && DungeonTestRoomTown((ROOM*)pLocal8))
             {
                 sub_000000014036A740();
             }
@@ -5307,7 +5306,7 @@ void Handle_SCMD_UNITLINKSHAREDSTASH(void* pArg1)
         nLocal4 = pLocal1->eType;
     }
 #line 4457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-    if (!BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((Object_140A70680*)UnitGetInventoryEx((UNIT*)proxy, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169)) == UnitGetIdEx((UNIT*)proxy, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169), "INVENTORYGetLinkUnitId(UnitGetInventory(proxy)) == UnitGetId(proxy)"))
+    if (!BC_VERIFY_TEXT(INVENTORYGetLinkUnitId((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)proxy, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169)) == UnitGetIdEx((UNIT*)proxy, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1169), "INVENTORYGetLinkUnitId(UnitGetInventory(proxy)) == UnitGetId(proxy)"))
     {
         return;
     }
