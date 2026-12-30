@@ -2327,9 +2327,9 @@ struct List_1403963A0
 static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
 {
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    Object_140928A60_1* pLocal2 = (Object_140928A60_1*)(&dataTable->p26B8);
-    Object_140928A60_2* pLocal3 = (Object_140928A60_2*)(&dataTable->p26D8);
-    Object_140928A60_4* pLocal4 = (Object_140928A60_4*)(&dataTable->p26F8);
+    Object_140928A60_1* pLocal2 = (Object_140928A60_1*)(&dataTable->tblDesc26B8.p00);
+    Object_140928A60_2* pLocal3 = (Object_140928A60_2*)(&dataTable->tblDesc26B8.p20);
+    Object_140928A60_4* pLocal4 = (Object_140928A60_4*)(&dataTable->tblDesc26B8.p40);
     BinField aLocal15[] = 
     {
         {"skilldesc", 17, 0, 0, &dataTable->p11A8},
@@ -2744,8 +2744,8 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
         {"cltstopfunc", 3, 0, 744, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    void* pLocal5 = &dataTable->tbl26C0;
-    void* pLocal6 = &dataTable->tbl26E0;
+    void* pLocal5 = &dataTable->tblDesc26B8.tbl08;
+    void* pLocal6 = &dataTable->tblDesc26B8.tbl28;
     pLocal2->p00 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 0x4B0);
     FOG_AddLinkCode((Object_1419D8AB0*)pLocal2->p00, 0x656E6F6E);
     FOG_AddLinkCode((Object_1419D8AB0*)pLocal2->p00, 0x20683268);
@@ -2780,7 +2780,7 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     dataTable->skillDescTbl = DATATBLS_Load<D2SkillDescTxtRow>(nArg1, "skilldesc", aLocal15);
 #line 1228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
     BC_VERIFY_TEXT(((void*)(dataTable)->skillDescTbl.size()) < (void*)0x7FFF, "dataTable->skillDescTbl.size() < 32767", "SkillDesc table exceeded maximum number of entries.");
-    sub_00000001419DA690((Object_1419DDE00*)(&dataTable->n2700), (void*)"Skills", (Object_1419DA690*)aLocal12);
+    sub_00000001419DA690((Object_1419DDE00*)(&dataTable->columns), (void*)"Skills", (Object_1419DA690*)aLocal12);
     sub_0000000140924FF0(nArg1, (void*)"skillscode", &dataTable->tbl0138);
     sub_0000000140924FF0(nArg1, (void*)"skilldesccode", &dataTable->tbl0150);
     int nLocal16 = 0;
@@ -2880,12 +2880,12 @@ static void sub_000000014092FA60(unsigned char nArg1)
     pLocal1->skillDescTbl.clear();
     pLocal1->skillDescTbl.shrink_to_fit();
     sub_00000001419D8B70(pLocal1->p11A8);
-    sub_00000001419D8B70(pLocal1->p26B8);
-    sub_00000001419D8B70(pLocal1->p26D8);
-    pLocal1->tbl26C0.clear();
-    sub_00000001419D8B70(pLocal1->p26F8);
-    pLocal1->tbl26E0.clear();
-    sub_00000001419DA840(&pLocal1->n2700, (void*)"Skills");
+    sub_00000001419D8B70(pLocal1->tblDesc26B8.p00);
+    sub_00000001419D8B70(pLocal1->tblDesc26B8.p20);
+    pLocal1->tblDesc26B8.tbl08.clear();
+    sub_00000001419D8B70(pLocal1->tblDesc26B8.p40);
+    pLocal1->tblDesc26B8.tbl28.clear();
+    sub_00000001419DA840(&pLocal1->columns, (void*)"Skills");
 }
 
 // 0x000000014092FC30
@@ -3422,9 +3422,7 @@ void* sub_0000000140937150(Object_140937150* pArg1)
 {
     sub_0000000140345250(pArg1);
     pArg1->p00 = g_0000000145CC58F8;
-    void* pLocal1 = operator new(10016, &pArg1->n10);
-    __stosb((unsigned char*)pLocal1, 0, 10016);
-    sub_0000000140946610((Object_140946610*)pLocal1);
+    new (&pArg1->n10) D2DataTablesStrc();
     return pArg1;
 }
 
@@ -4586,142 +4584,10 @@ static void* sub_00000001409436D0(Object_1409436D0* pArg1, Object_1409436D0* pAr
     return pArg1;
 }
 
-// 0x00000001409447D0
-void* sub_00000001409447D0(Object_1409447D0* pArg1)
-{
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n00, 144, 3, (void(*)(void*))sub_0000000140944FB0);
-    return pArg1;
-}
-
 // 0x0000000140944810
 void* sub_0000000140944810(Object_140944810* pArg1)
 {
     ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n00, 16, 4, (void(*)(void*))sub_0000000140945320);
-    return pArg1;
-}
-
-// 0x0000000140946610
-void* sub_0000000140946610(Object_140946610* pArg1)
-{
-    sub_0000000140945710(&pArg1->n00);
-    sub_0000000140945680(&pArg1->n20);
-    sub_0000000140945680(&pArg1->n40);
-    sub_0000000140945680(&pArg1->n60);
-    sub_0000000140945680(&pArg1->n80);
-    sub_0000000140945680(&pArg1->nA0);
-    sub_0000000140945680(&pArg1->nC0);
-    sub_0000000140945680(&pArg1->nE0);
-    sub_0000000140945530(&pArg1->n100);
-    sub_0000000140945680(&pArg1->n118);
-    sub_0000000140385710(&pArg1->n138);
-    sub_0000000140385710(&pArg1->n150);
-    sub_0000000140945680(&pArg1->n168);
-    sub_0000000140385710(&pArg1->n188);
-    sub_00000001409455F0(&pArg1->n1A0);
-    sub_00000001409455F0(&pArg1->n1C0);
-    sub_0000000140945680(&pArg1->n1E0);
-    sub_00000001409455F0(&pArg1->n200);
-    sub_0000000140385710(&pArg1->n228);
-    sub_0000000140946130(&pArg1->n240);
-    sub_0000000140946160(&pArg1->n258);
-    sub_0000000140945E90(&pArg1->n290);
-    sub_0000000140945410(&pArg1->n2B0);
-    sub_000000014041C2F0(&pArg1->n420);
-    sub_000000014041C2F0(&pArg1->n438);
-    sub_000000014041C2F0(&pArg1->n450);
-    sub_000000014041C2F0(&pArg1->n468);
-    sub_000000014041C2F0(&pArg1->n480);
-    sub_000000014041C2F0(&pArg1->n498);
-    sub_000000014041C2F0(&pArg1->n4B0);
-    sub_000000014041C2F0(&pArg1->n4C8);
-    sub_0000000140946460(&pArg1->n4E0);
-    sub_0000000140946430(&pArg1->n500);
-    sub_0000000140945920(&pArg1->n520);
-    sub_0000000140946340(&pArg1->nD38);
-    sub_0000000140945680(&pArg1->nD50);
-    sub_00000001409464F0(&pArg1->nD78);
-    sub_0000000140385710(&pArg1->nD90);
-    sub_00000001409447D0((Object_1409447D0*)(&pArg1->nDA8));
-    sub_0000000140945A40(&pArg1->nF58);
-    sub_00000001409462B0(&pArg1->nF78);
-    sub_0000000140946250(&pArg1->nF98);
-    sub_00000001409455F0(&pArg1->nFB8);
-    sub_00000001409461C0(&pArg1->nFD8);
-    sub_0000000140944F80(&pArg1->nFF0);
-    sub_0000000140944F50(&pArg1->n1030);
-    sub_0000000140946550(&pArg1->n1060);
-    sub_0000000140946580(&pArg1->n1078);
-    sub_00000001409459E0(&pArg1->n1120);
-    sub_0000000140945A70(&pArg1->n1140);
-    sub_00000001409461F0(&pArg1->n1158);
-    sub_0000000140946220(&pArg1->n1178);
-    sub_0000000140945E00(&pArg1->n1190);
-    sub_0000000140945D70(&pArg1->n11B0);
-    sub_00000001403857A0(&pArg1->n11D0);
-    sub_000000014041C2F0(&pArg1->n11F0);
-    sub_000000014041C2F0(&pArg1->n1208);
-    sub_0000000140945B60(&pArg1->n1228);
-    sub_0000000140945C80(&pArg1->n1240);
-    sub_0000000140946490(&pArg1->n1258);
-    sub_000000014041C2F0(&pArg1->n1278);
-    sub_0000000140946190(&pArg1->n1290);
-    sub_0000000140945A10(&pArg1->n12A8);
-    sub_0000000140385710(&pArg1->n12C0);
-    sub_0000000140945BF0(&pArg1->n12D8);
-    pArg1->n12F8 = 0;
-    sub_0000000140945950(&pArg1->n1300);
-    sub_0000000140945CB0(&pArg1->n1320);
-    sub_00000001409460A0(&pArg1->n1348);
-    sub_0000000140945410(&pArg1->n1368);
-    sub_0000000140946400(&pArg1->n1388);
-    sub_00000001409463D0(&pArg1->n13A8);
-    sub_0000000140946520(&pArg1->n13C8);
-    sub_0000000140946280(&pArg1->n13E8);
-    sub_0000000140946310(&pArg1->n1408);
-    sub_0000000140945410(&pArg1->n1420);
-    sub_00000001409462E0(&pArg1->n1448);
-    sub_0000000140945980(&pArg1->n1460);
-    sub_00000001409459B0(&pArg1->n1480);
-    sub_00000001409457D0(&pArg1->n14A0);
-    sub_0000000140945860(&pArg1->n14B8);
-    sub_00000001409458F0(&pArg1->n14E0);
-    sub_00000001409457A0(&pArg1->n14F8);
-    sub_0000000140945F20(&pArg1->n1510);
-    sub_0000000140945B30(&pArg1->n1528);
-    sub_0000000140945B00(&pArg1->n1540);
-    sub_0000000140945EC0(&pArg1->n1558);
-    sub_0000000140945560(&pArg1->n1570);
-    sub_0000000140946010(&pArg1->n1588);
-    ((sub_00000001409472C0_Object*)(&pArg1->n15A0))->sub_00000001409472C0_Object::sub_00000001409472C0_Object();
-    sub_0000000140947330(&pArg1->n15E8);
-    sub_0000000140947360(&pArg1->n1618);
-    sub_0000000140947230(&pArg1->n1640);
-    sub_0000000140947200(&pArg1->n1658);
-    sub_00000001409471D0(&pArg1->n1670);
-    sub_0000000140947300(&pArg1->n1688);
-    sub_0000000140947290(&pArg1->n16A0);
-    sub_0000000140947260(&pArg1->n16B8);
-    sub_0000000140947390(&pArg1->n1860);
-    sub_0000000140945800(&pArg1->n1878);
-    sub_00000001409465B0(&pArg1->n1890);
-    sub_00000001403858C0(&pArg1->n18A8);
-    sub_0000000140945830(&pArg1->n18C0);
-    sub_0000000140945FE0(&pArg1->n18D8);
-    sub_00000001406C28B0(&pArg1->n18F0);
-    sub_0000000140945FB0(&pArg1->n1908);
-    sub_0000000140945440(&pArg1->n1920);
-    sub_0000000140945440(&pArg1->n1938);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorConstructorIterator)(&pArg1->n1950, 24, 3, (void(*)(void*))sub_0000000140945AA0);
-    sub_0000000140945AD0(&pArg1->n1998);
-    sub_0000000140945CE0(&pArg1->n19B0);
-    sub_00000001409473C0(&pArg1->n19C8);
-    sub_00000001409473C0(&pArg1->n19F0);
-    sub_00000001409473C0(&pArg1->n1A18);
-    sub_00000001409464C0(&pArg1->n1A40);
-    sub_00000001409464C0(&pArg1->n1A58);
-    sub_0000000140944FE0(&pArg1->n1A70);
-    sub_0000000140947180((Object_140947180*)(&pArg1->n26B8));
-    sub_0000000140945360(&pArg1->n2700);
     return pArg1;
 }
 
@@ -4732,147 +4598,10 @@ void* sub_0000000140947140(void* pArg1, void* pArg2, void* pArg3)
     return pArg1;
 }
 
-// 0x0000000140947180
-void* sub_0000000140947180(Object_140947180* pArg1)
-{
-    sub_00000001409455F0(&pArg1->n08);
-    sub_00000001409455F0(&pArg1->n28);
-    return pArg1;
-}
-
-// 0x0000000140947590
-void sub_0000000140947590(Object_140947590* pArg1)
-{
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n00, 144, 3, (void(*)(void*))sub_00000001409479A0);
-}
-
 // 0x00000001409475D0
 void sub_00000001409475D0(Object_1409475D0* pArg1)
 {
     ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n00, 16, 4, (void(*)(void*))sub_0000000140947A70);
-}
-
-// 0x0000000140948430
-void sub_0000000140948430(Object_14093F4F0* pArg1)
-{
-    sub_0000000140947AB0(&pArg1->n2700);
-    sub_0000000140948FA0(&pArg1->n26B8);
-    sub_00000001409479C0(&pArg1->n1A70);
-    sub_0000000140948330(&pArg1->n1A58);
-    sub_0000000140948330(&pArg1->n1A40);
-    sub_00000001409491D0(&pArg1->n1A18);
-    sub_00000001409491D0(&pArg1->n19F0);
-    sub_00000001409491D0(&pArg1->n19C8);
-    sub_0000000140947ED0(&pArg1->n19B0);
-    sub_0000000140947DF0(&pArg1->n1998);
-    ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n1950, 24, 3, (void(*)(void*))sub_0000000140947DD0);
-    sub_0000000140947AF0(&pArg1->n1938);
-    sub_0000000140947AF0(&pArg1->n1920);
-    sub_0000000140947FF0(&pArg1->n1908);
-    sub_00000001406C2900(&pArg1->n18F0);
-    sub_0000000140948010(&pArg1->n18D8);
-    sub_0000000140947C50(&pArg1->n18C0);
-    sub_0000000140387490(&pArg1->n18A8);
-    sub_00000001409483D0(&pArg1->n1890);
-    sub_0000000140947C30(&pArg1->n1878);
-    sub_00000001409491A0(&pArg1->n1860);
-    sub_0000000140949070(&pArg1->n16B8);
-    sub_00000001409490A0(&pArg1->n16A0);
-    sub_0000000140949110(&pArg1->n1688);
-    sub_0000000140948FE0(&pArg1->n1670);
-    sub_0000000140949010(&pArg1->n1658);
-    sub_0000000140949040(&pArg1->n1640);
-    sub_0000000140949170(&pArg1->n1618);
-    sub_0000000140949140(&pArg1->n15E8);
-    sub_00000001409490D0(&pArg1->n15A0);
-    sub_0000000140948030(&pArg1->n1588);
-    sub_0000000140947B70(&pArg1->n1570);
-    sub_0000000140947F50(&pArg1->n1558);
-    sub_0000000140947E10(&pArg1->n1540);
-    sub_0000000140947E30(&pArg1->n1528);
-    sub_0000000140947F90(&pArg1->n1510);
-    sub_0000000140947BF0(&pArg1->n14F8);
-    sub_0000000140947CB0(&pArg1->n14E0);
-    sub_0000000140947C70(&pArg1->n14B8);
-    sub_0000000140947C10(&pArg1->n14A0);
-    sub_0000000140947D30(&pArg1->n1480);
-    sub_0000000140947D10(&pArg1->n1460);
-    sub_0000000140948210(&pArg1->n1448);
-    FreeBuffer_140077640((Buffer_140077640*)(&pArg1->n1420));
-    sub_0000000140948230(&pArg1->n1408);
-    sub_00000001409481D0(&pArg1->n13E8);
-    sub_000000014086BBC0(&pArg1->n13C8);
-    sub_00000001409482B0(&pArg1->n13A8);
-    sub_000000014086BBA0(&pArg1->n1388);
-    FreeBuffer_140077640((Buffer_140077640*)(&pArg1->n1368));
-    sub_0000000140948090(&pArg1->n1348);
-    sub_0000000140947EB0(&pArg1->n1320);
-    sub_0000000140947CF0(&pArg1->n1300);
-    sub_0000000140947E70(&pArg1->n12D8);
-    sub_00000001403871B0(&pArg1->n12C0);
-    sub_0000000140947D70(&pArg1->n12A8);
-    sub_0000000140948130(&pArg1->n1290);
-    sub_000000014041C640(&pArg1->n1278);
-    sub_0000000140948310(&pArg1->n1258);
-    sub_0000000140947E90(&pArg1->n1240);
-    sub_0000000140947E50(&pArg1->n1228);
-    sub_000000014041C640(&pArg1->n1208);
-    sub_000000014041C640(&pArg1->n11F0);
-    sub_00000001403871D0(&pArg1->n11D0);
-    sub_0000000140947EF0(&pArg1->n11B0);
-    sub_0000000140947F10(&pArg1->n1190);
-    sub_0000000140948190(&pArg1->n1178);
-    sub_0000000140948170(&pArg1->n1158);
-    sub_0000000140947DB0(&pArg1->n1140);
-    sub_0000000140947D50(&pArg1->n1120);
-    sub_00000001409483B0(&pArg1->n1078);
-    sub_0000000140948390(&pArg1->n1060);
-    sub_0000000140947960(&pArg1->n1030);
-    sub_0000000140947980(&pArg1->nFF0);
-    sub_0000000140948150(&pArg1->nFD8);
-    sub_0000000140947B90(&pArg1->nFB8);
-    sub_00000001409481B0(&pArg1->nF98);
-    sub_00000001409481F0(&pArg1->nF78);
-    sub_0000000140947D90(&pArg1->nF58);
-    sub_0000000140947590((Object_140947590*)(&pArg1->nDA8));
-    sub_00000001403871B0(&pArg1->nD90);
-    sub_0000000140948350(&pArg1->nD78);
-    sub_0000000140947BB0(&pArg1->nD50);
-    sub_0000000140948250(&pArg1->nD38);
-    sub_0000000140947CD0(&pArg1->n520);
-    sub_00000001409482D0(&pArg1->n500);
-    sub_00000001409482F0(&pArg1->n4E0);
-    sub_000000014041C640(&pArg1->n4C8);
-    sub_000000014041C640(&pArg1->n4B0);
-    sub_000000014041C640(&pArg1->n498);
-    sub_000000014041C640(&pArg1->n480);
-    sub_000000014041C640(&pArg1->n468);
-    sub_000000014041C640(&pArg1->n450);
-    sub_000000014041C640(&pArg1->n438);
-    sub_000000014041C640(&pArg1->n420);
-    FreeBuffer_140077640((Buffer_140077640*)(&pArg1->n2B0));
-    sub_0000000140947F30(&pArg1->n290);
-    sub_0000000140948110(&pArg1->n258);
-    sub_00000001409480F0(&pArg1->n240);
-    sub_00000001403871B0(&pArg1->n228);
-    sub_0000000140947B90(&pArg1->n200);
-    sub_0000000140947BB0(&pArg1->n1E0);
-    sub_0000000140947B90(&pArg1->n1C0);
-    sub_0000000140947B90(&pArg1->n1A0);
-    sub_00000001403871B0(&pArg1->n188);
-    sub_0000000140947BB0(&pArg1->n168);
-    sub_00000001403871B0(&pArg1->n150);
-    sub_00000001403871B0(&pArg1->n138);
-    sub_0000000140947BB0(&pArg1->n118);
-    sub_0000000140947B50(&pArg1->n100);
-    sub_0000000140947BB0(&pArg1->nE0);
-    sub_0000000140947BB0(&pArg1->nC0);
-    sub_0000000140947BB0(&pArg1->nA0);
-    sub_0000000140947BB0(&pArg1->n80);
-    sub_0000000140947BB0(&pArg1->n60);
-    sub_0000000140947BB0(&pArg1->n40);
-    sub_0000000140947BB0(&pArg1->n20);
-    sub_0000000140947BD0(&pArg1->n00);
 }
 
 // 0x0000000140948F40
@@ -5104,18 +4833,6 @@ void* sub_000000014094C560(void* pObject, unsigned int nFlags)
     return pObject;
 }
 
-// 0x000000014094C650
-void* sub_000000014094C650(void* pObject, unsigned int nFlags)
-{
-    sub_0000000140948430((Object_14093F4F0*)pObject);
-    if (nFlags & 1)
-    {
-        sub_00000001437D55F0(pObject, 0x2720);
-    }
-
-    return pObject;
-}
-
 // 0x000000014094C6F0
 void* sub_000000014094C6F0(void* pObject, unsigned int nFlags)
 {
@@ -5128,4 +4845,16 @@ void* sub_000000014094C6F0(void* pObject, unsigned int nFlags)
     return pObject;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x00000001409472C0, 0x0000000140949B30, 0x0000000140949B90, 0x0000000140949BF0, 0x0000000140949CD0, 0x0000000140949D40, 0x0000000140949DB0
+// The record's shared pointer lets go of it: the last owner is gone.
+// 0x00000001409589B0
+void sub_00000001409589B0(Object_140937150* pArg1)
+{
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)&pArg1->n10;
+    pLocal1->~D2DataTablesStrc();
+    if (0)
+    {
+        sub_000000014093D840(&pLocal1);
+    }
+}
+
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140946610, 0x0000000140948430, 0x000000014094C650, 0x00000001409447D0, 0x0000000140947180, 0x0000000140947590, 0x00000001409472C0, 0x0000000140949B30, 0x0000000140949B90, 0x0000000140949BF0, 0x0000000140949CD0, 0x0000000140949D40, 0x0000000140949DB0

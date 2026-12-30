@@ -627,6 +627,8 @@ void* sub_000000014093C370(void* pArg1, unsigned char nArg2, void* pArg3, void* 
 void* sub_000000014093C620(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x000000014093C620
 void* sub_000000014093C8D0(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x000000014093C8D0
 void* sub_000000014093CB80(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x000000014093CB80
+void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F0
+void sub_000000014093D840(void*);   // 0x000000014093D840
 void* sub_000000014093D960(Object_14093D960* pArg1, Object_14093D960* pArg2);   // 0x000000014093D960
 void sub_000000014093DA50(Object_14093DA50* pArg1, void* pArg2);   // 0x000000014093DA50
 void sub_000000014093DAC0(Object_14093DAC0* pArg1, void* pArg2);   // 0x000000014093DAC0

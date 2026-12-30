@@ -513,3 +513,14 @@
 - The checker's `instance:` lines don't cover `operator=` and destructors, so those stand as explicit specializations with their address.
 - Loops through a cast: 172, from 199. The rest are lists outside this record.
 - Open: whether 0x2B0, 0x1368 and 0x1420 hold ints or an enum; the block at 0xDA8; the lookups (`p1498` and the like) between the tables.
+
+**2026-12-29: the data tables record's constructor and destructor are the compiler's** (owner's yes in chat, 23:49 Pacific)
+
+- `D2DataTablesStrc` is made with `new (...) D2DataTablesStrc()` and let go with `->~D2DataTablesStrc()`. The compiler writes the constructor (0x140946610, 2,282 bytes), the destructor (0x140948430, 2,262 bytes) and the deleting destructor (0x14094C650) for it; they and three smaller ones went from DataTbls.cpp, and 0x1409589B0, the shared pointer's last release, came in. The real files hold 17,388.
+- That settles the record's layout: every list is built and freed by the function of its own type, in order, and the whole is 0x2720 bytes. Every element type given the step before held; the three lists at 0x19C8 turn out to hold what 0x1A40's do.
+- Four are lists with room for five elements inside, one per act: 0xFF0, 0x1030, 0x1A70, and the three times five lists at 0xDA8. `blz::fixed_vector` is our name for the class, after Fog's `fixed_vector.h`.
+- Fourteen parts are records of their own, because they have a constructor of their own: runes, magic and rare item mods, items, quality items, low quality items, gems, books, item ratios, gamble, three at 0x19C8 and one at 0x26B8. Asserts name two of them (`runeWordsTblDesc`, `magicItemModsDataTblDesc`); the rest are named after those.
+- `gambleTblDesc` is the list made from gamble.txt, with the first entry of each item level (`anFirstOfLevel`, our name).
+- `n12F8` starts at 0 in the class itself.
+- Tried on purpose: a wrong row type, a wrong first value and a wrong destructor each make the check fail.
+- Open: `columns` at 0x2700 (the columns of Skills, MonStats and Missiles by name) is only known from outside; the shared pointer around the record is still by hand.

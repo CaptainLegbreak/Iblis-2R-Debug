@@ -1938,7 +1938,7 @@ void* sub_0000000140A8E830(unsigned char nArg1, int nDifficulty, int nAct, int n
 #line 1631 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
     BC_ASSERT_TEXT(nIndex >= 0 && nIndex < 3, "nIndex >= 0 && nIndex < OBJECT_TREASURE_LEVEL_MAX");
     nIndex = (nIndex > 0 ? nIndex : 0) < 2 ? (nIndex > 0 ? nIndex : 0) : 2;
-    void* pLocal3 = &pLocal2->nDA8;
+    void* pLocal3 = &pLocal2->actLists;
     void* pLocal4 = &((Array_140ABC370*)pLocal3)->operator[]((long long)nDifficulty);
     void* pLocal1 = sub_0000000140ABC450(pLocal4, (void*)(long long)nAct);
     return ((Object_140A8E830*)&((D2Array_140ABC310*)pLocal1)->operator[]((long long)nIndex))->p00;
@@ -2656,7 +2656,7 @@ void sub_0000000140A90740(unsigned char nArg1)
     BC_ASSERT(dataTable->monsterStats.size() < 32767);
     sub_0000000140A8FF50(nArg1);
     sub_0000000140A8FAD0(nArg1, (unsigned long long)((void*)(dataTable)->monsterStats.size()));
-    sub_00000001419DA690((Object_1419DDE00*)(&dataTable->n2700), (void*)"MonStats", (Object_1419DA690*)aLocal3);
+    sub_00000001419DA690((Object_1419DDE00*)(&dataTable->columns), (void*)"MonStats", (Object_1419DA690*)aLocal3);
 }
 
 // 0x0000000140A94BD0
@@ -3230,7 +3230,7 @@ static void sub_0000000140A96E70(unsigned char nArg1)
     int nLocal2 = 0;
     for (; nLocal2 < 3; ++nLocal2)
     {
-        void* pLocal3 = &pLocal1->nDA8;
+        void* pLocal3 = &pLocal1->actLists;
         void* pLocal4 = &((Array_140ABC370*)pLocal3)->operator[]((long long)nLocal2);
         void* pLocal5 = (void*)(long long)(int)DataTablesGetNumActs(nArg1);
         sub_0000000140ACE8D0(pLocal4, pLocal5);
@@ -3243,7 +3243,7 @@ static void sub_0000000140A96E70(unsigned char nArg1)
                 Object_140A96E70_1 tLocal8;
                 SStrPrintf((char*)(&tLocal8), 256, "Act %d%s Chest %s", nLocal6 + 1, (void*)((long long*)g_00000001499A9E50)[nLocal2], (void*)((long long*)g_00000001499A9E70)[nLocal7]);
                 void* pLocal9 = sub_0000000140A8E7B0(nArg1, &tLocal8);
-                void* pLocal10 = &pLocal1->nDA8;
+                void* pLocal10 = &pLocal1->actLists;
                 void* pLocal11 = &((Array_140ABC370*)pLocal10)->operator[]((long long)nLocal2);
                 void* pLocal12 = sub_0000000140ABC450(pLocal11, (void*)(long long)nLocal6);
                 ((Object_140A96E70_2*)&((D2Array_140ABC310*)pLocal12)->operator[]((long long)nLocal7))->p00 = pLocal9;

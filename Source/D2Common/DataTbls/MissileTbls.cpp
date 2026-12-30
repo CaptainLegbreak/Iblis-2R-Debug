@@ -224,7 +224,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((unsigned long long)((void*)nLocal6)), 427, 1, 0, 8);
     }
     sub_0000000140924FF0(nArg1, (void*)"misscode", &pLocal1->tbl0188);
-    return sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->n2700), (void*)"Missiles", (Object_1419DA690*)aLocal4);
+    return sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->columns), (void*)"Missiles", (Object_1419DA690*)aLocal4);
 }
 
 // 0x0000000140B045E0
@@ -237,7 +237,7 @@ void sub_0000000140B045E0(unsigned char nArg1)
     pLocal1->missileStats.shrink_to_fit();
     if (pLocal1->hMissileStatsIdx)
         sub_00000001419D8B70(pLocal1->hMissileStatsIdx);
-    sub_00000001419DA840(&pLocal1->n2700, (void*)"Missiles");
+    sub_00000001419DA840(&pLocal1->columns, (void*)"Missiles");
 }
 
 // 0x0000000140B04690
