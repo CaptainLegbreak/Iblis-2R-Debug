@@ -2907,7 +2907,7 @@ void MONSTERUNIQUE_CastCorpseExplode2(D2GameStrc* ptGame, UNIT* hUnit, int nUMod
 {
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
-    const D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
+    D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
     int nSkillId = sub_00000001419D9380((Object_1419D8AB0*)ptDataTables->pSkillLink, (char*)"FireGolem", 0);
     const D2SkillsTxt* ptSkill = nSkillId <= 0 ? nullptr : SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     int nMissileId = 117;

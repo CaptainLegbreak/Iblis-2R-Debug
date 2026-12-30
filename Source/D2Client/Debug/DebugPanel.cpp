@@ -3473,7 +3473,7 @@ void sub_000000014065F9E0(unsigned char nArg1)
     }
     else
     {
-        (*(Object_1404EACA0_4*)((Registry_1409A3300*)aLocal4) << *(Right_14065F9E0_14060AA00*)((void*)"_____"));
+        (*(Object_1404EACA0_4*)((Registry_1409A3300*)aLocal4) << *(Right_14065F9E0_14060AA00*)"_____");
     }
     D2StringStrc tLocal5;
     sub_000000014376CC50(&tLocal5, (void*)"Spawn a %s %s with affixes:", g_0000000149E89058, aLocal4);
@@ -4343,8 +4343,8 @@ float sub_0000000140662F20(unsigned char nArg1)
         sub_000000014294E2D0((void*)"(Disable monsters here, then start the encounter normally)");
         sub_000000014294DFB0();
         D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-        void* pLocal6 = (unsigned char*)&pLocal5->monsterStats;
-        bool bLocal7 = sub_00000001403A9670(pLocal6) > (void*)745 && sub_00000001403A9670(pLocal6) > (void*)746 && sub_00000001403A9670(pLocal6) > (void*)747;
+        auto* pLocal6 = &pLocal5->monsterStats;
+        bool bLocal7 = pLocal6->size() > 745 && pLocal6->size() > 746 && pLocal6->size() > 747;
         if (bLocal7)
         {
             sub_00000001429968F0(0.0f);
@@ -7218,7 +7218,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
             Object_1406716E0_1 tLocal27;
             tLocal27 = tLocal26;
             void* pLocal28 = pLocal13->uniqueItemsTbl.end();
-            void* pLocal29 = ((void*)((D2DataTablesStrc*)pLocal13)->uniqueItemsTbl.data());
+            void* pLocal29 = ((void*)pLocal13->uniqueItemsTbl.data());
             Object_1406716E0_1 tLocal30;
             tLocal30 = tLocal27;
             Object_1406716E0_1 tLocal31;
@@ -7230,7 +7230,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
             Object_1406716E0_1 tLocal33;
             tLocal33 = tLocal32;
             void* pLocal34 = pLocal13->setItemsTbl.end();
-            void* pLocal35 = ((void*)((D2DataTablesStrc*)pLocal13)->setItemsTbl.data());
+            void* pLocal35 = ((void*)pLocal13->setItemsTbl.data());
             Object_1406716E0_1 tLocal36;
             tLocal36 = tLocal33;
             Object_1406716E0_1 tLocal37;
@@ -7303,7 +7303,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
                     Object_1406716E0_1 tLocal61;
                     tLocal61 = tLocal60;
                     void* pLocal62 = pLocal46->uniqueItemsTbl.end();
-                    void* pLocal63 = ((void*)((D2DataTablesStrc*)pLocal46)->uniqueItemsTbl.data());
+                    void* pLocal63 = ((void*)pLocal46->uniqueItemsTbl.data());
                     Object_1406716E0_1 tLocal64;
                     tLocal64 = tLocal61;
                     Object_1406716E0_1 tLocal65;
@@ -7315,7 +7315,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
                     Object_1406716E0_1 tLocal67;
                     tLocal67 = tLocal66;
                     void* pLocal68 = pLocal46->setItemsTbl.end();
-                    void* pLocal69 = ((void*)((D2DataTablesStrc*)pLocal46)->setItemsTbl.data());
+                    void* pLocal69 = ((void*)pLocal46->setItemsTbl.data());
                     Object_1406716E0_1 tLocal70;
                     tLocal70 = tLocal67;
                     Object_1406716E0_1 tLocal71;
@@ -7460,10 +7460,10 @@ void sub_0000000140680100(Object_140680100* pArg1, void* pArg2)
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)dataTable->itemTypes.size()) || (_wassert((void*)((wchar_t const*)L"nIndex >= 0 && size_t(nIndex) < dataTable->itemTypes.size()"), (void*)((wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"), 0x717), 0));
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)dataTable->itemTypes.size()))
+    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < dataTable->itemTypes.size() || (_wassert((void*)((wchar_t const*)L"nIndex >= 0 && size_t(nIndex) < dataTable->itemTypes.size()"), (void*)((wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"), 0x717), 0));
+    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= dataTable->itemTypes.size())
         return nullptr;
-    return (D2ItemTypesTxt*)((void*)&dataTable->itemTypes[nArg2]);
+    return (D2ItemTypesTxt*)&dataTable->itemTypes[nArg2];
 }
 
 // 0x00000001406803E0

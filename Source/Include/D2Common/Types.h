@@ -46,15 +46,6 @@ struct Object_14093AD90_3;
 struct Object_14093B600;
 struct Object_14093C620;
 struct Object_14093F4F0;
-struct Object_140940300;
-struct Object_140940460;
-struct Object_1409404E0;
-struct Object_140940560;
-struct Object_1409405E0;
-struct Object_140940660;
-struct Object_1409406E0;
-struct Object_140940760;
-struct Object_1409407E0;
 struct Object_1409427F0;
 struct Object_140942A60;
 struct Object_140942B60;
@@ -62,16 +53,6 @@ struct Object_140949200;
 struct Object_140956B70;
 struct Object_140958C00;
 struct Object_1409624A0_7;
-struct Object_140981800;
-struct Object_140981970;
-struct Object_1409819F0;
-struct Object_140981BF0;
-struct Object_140981C70;
-struct Object_140981D70;
-struct Object_140981F70;
-struct Object_140981FF0;
-struct Object_1409820F0;
-struct Object_140982170;
 struct Object_14098A050;
 struct Object_14098DE70;
 struct Object_1409A3C10;
@@ -95,15 +76,7 @@ struct Object_1409BED90;
 struct Object_1409BEDC0;
 struct Object_1409BEDF0;
 struct Object_1409BEE50;
-struct Object_1409BF590;
-struct Object_1409BF610;
-struct Object_1409BF710;
-struct Object_1409BF790;
-struct Object_1409BF810;
-struct Object_1409BF890;
-struct Object_1409BF910;
 struct Object_1409BF990;
-struct Object_1409BFA10;
 struct Object_1409C0EB0;
 struct Object_1409C1030;
 struct Object_1409C1130;
@@ -186,24 +159,14 @@ struct Object_140A80770;
 struct Object_140A811B0;
 struct Object_140A87580;
 struct Object_140A882E0;
-struct Object_140A88570;
 struct Object_140A8D180;
 struct Object_140A8D6D0_3;
-struct Object_140A94F10;
-struct Object_140A95050;
+struct D2TreasureClass;
+struct D2TreasureClassEntry;
 struct Object_140A958E0;
 struct Object_140AA0660_3;
 struct Object_140AB2F50;
-struct Object_140AB3050;
-struct Object_140AB30D0;
-struct Object_140AB32F0;
-struct Object_140AB3460;
-struct Object_140AB3560;
-struct Object_140AB35E0;
-struct Object_140AB3660;
-struct Object_140AB37E0;
 struct Object_140AB3860;
-struct Object_140AB3A80;
 struct Object_140ABA9D0;
 struct Object_140AC87D0_1;
 struct Object_140AD46A0;
@@ -222,11 +185,9 @@ struct Object_140B00ED0;
 struct Object_140B080F0;
 struct Object_140B0EB90;
 struct Object_140B0F090;
-struct Object_140B0F150;
 struct Object_140B0F360;
 struct Object_140B12840;
 struct Object_140B12D40;
-struct Object_140B12E00;
 struct Object_140B13010;
 struct Object_140B14530;
 struct Object_140B14680;
@@ -247,7 +208,6 @@ struct Object_140B27A90;
 struct Object_140B29820_1;
 struct Object_140B2CFF0;
 struct Object_140B2D4F0;
-struct Object_140B2D5B0;
 struct Object_140B2EC70;
 struct Object_140B303F0;
 struct Object_140B30870;
@@ -777,17 +737,6 @@ struct Object_14098A050
     char _unk0x39[0x27];
 };
 
-struct Object_140A95050
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    unsigned short n08;                     // 0x08
-    unsigned short n0A;                     // 0x0A
-    unsigned char bFlags;                   // 0x0C
-    unsigned char n0D;                      // 0x0D
-    unsigned short a0E[1];                  // 0x0E
-    char _unk0x10[0xC];
-};
 
 struct Object_140B582A0
 {
@@ -796,45 +745,6 @@ struct Object_140B582A0
     long long n10;                          // 0x10
 };
 
-struct Object_1409406E0
-{
-    char _unk0x00[0x2EC];
-    unsigned char n2EC;                     // 0x2EC
-};
-
-struct Object_140A94F10
-{
-    unsigned short n00;                     // 0x00
-    unsigned short n02;                     // 0x02
-    unsigned short n04;                     // 0x04
-    unsigned short n06;                     // 0x06
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    unsigned char n24;                      // 0x24
-    unsigned char n25;                      // 0x25
-    unsigned short a26[9];                  // 0x26
-    unsigned char entries;                  // 0x38
-    char _unk0x39[0x17];
-    unsigned char n50;                      // 0x50
-    char _unk0x51[0xFF];
-};
-
-struct Object_1409BF710
-{
-    char _unk0x00[0x1AC];
-    unsigned char n1AC;                     // 0x1AC
-};
-
-struct Object_140AB30D0
-{
-    char _unk0x00[0x78];
-    unsigned char n78;                      // 0x78
-};
 
 struct Object_1409C3C30
 {
@@ -845,30 +755,6 @@ struct Object_1409C3C30
     int n10;                                // 0x10
     void* p18;                              // 0x18
     void* p20;                              // 0x20
-};
-
-struct Object_140AB32F0
-{
-    char _unk0x00[0x10E];
-    unsigned char n10E;                     // 0x10E
-};
-
-struct Object_140AB35E0
-{
-    char _unk0x00[0x138];
-    unsigned char n138;                     // 0x138
-};
-
-struct Object_1409BF590
-{
-    char _unk0x00[0x9C];
-    unsigned char n9C;                      // 0x9C
-};
-
-struct Object_140AB3560
-{
-    char _unk0x00[0x128];
-    unsigned char n128;                     // 0x128
 };
 
 struct Object_140AB3860
@@ -901,18 +787,6 @@ struct Object_140B12840
     long long n10;                          // 0x10
 };
 
-struct Object_140981D70
-{
-    char _unk0x00[0x30];
-    unsigned char n30;                      // 0x30
-};
-
-struct Object_140940760
-{
-    char _unk0x00[0x12C];
-    unsigned char n12C;                     // 0x12C
-};
-
 struct Object_140B52FB0
 {
     char _unk0x00[0x8];
@@ -921,12 +795,6 @@ struct Object_140B52FB0
     unsigned char a10[1];                   // 0x10
     char _unk0x11[0x8F];
     unsigned char nA0;                      // 0xA0
-};
-
-struct Object_140AB3460
-{
-    char _unk0x00[0x6];
-    unsigned char n06;                      // 0x06
 };
 
 struct Object_1409BBEC0
@@ -941,12 +809,6 @@ struct Object_140B2CFF0
     Object_140B2D4F0* p00;                  // 0x00
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
-};
-
-struct Object_140981FF0
-{
-    char _unk0x00[0x160];
-    unsigned char n160;                     // 0x160
 };
 
 struct Object_1409FF7D0
@@ -971,39 +833,9 @@ struct Object_1409BC170
     long long n10;                          // 0x10
 };
 
-struct Object_1409407E0
-{
-    char _unk0x00[0x44];
-    unsigned char n44;                      // 0x44
-};
-
-struct Object_1409BF910
-{
-    char _unk0x00[0x2F0];
-    unsigned char n2F0;                     // 0x2F0
-};
-
 struct Object_1409C1030
 {
     char _unk0x00[0x18C];
-};
-
-struct Object_1409BF790
-{
-    char _unk0x00[0x18C];
-    unsigned char n18C;                     // 0x18C
-};
-
-struct Object_140AB37E0
-{
-    char _unk0x00[0x4C];
-    unsigned char n4C;                      // 0x4C
-};
-
-struct Object_140AB3A80
-{
-    char _unk0x00[0x3C];
-    unsigned char n3C;                      // 0x3C
 };
 
 struct Object_140942A60
@@ -1018,46 +850,10 @@ struct Object_140B13010
     void* _unk0x00[36];
 };
 
-struct Object_140B12E00
-{
-    char _unk0x00[0x120];
-    unsigned char n120;                     // 0x120
-};
-
-struct Object_1409820F0
-{
-    char _unk0x00[0x144];
-    unsigned char n144;                     // 0x144
-};
-
-struct Object_140AB3660
-{
-    char _unk0x00[0x94];
-    unsigned char n94;                      // 0x94
-};
-
-struct Object_140981C70
-{
-    char _unk0x00[0x22];
-    unsigned char n22;                      // 0x22
-};
-
 struct Object_140AB2F50
 {
     char _unk0x00[0x150];
     unsigned char n150;                     // 0x150
-};
-
-struct Object_140981970
-{
-    char _unk0x00[0xC0];
-    unsigned char nC0;                      // 0xC0
-};
-
-struct Object_1409404E0
-{
-    char _unk0x00[0x84];
-    unsigned char n84;                      // 0x84
 };
 
 struct Object_140942B60
@@ -1066,12 +862,6 @@ struct Object_140942B60
     char _unk0x80[0x4];
     unsigned char n84;                      // 0x84
     char _unk0x85[0xB];
-};
-
-struct Object_140940560
-{
-    char _unk0x00[0x24];
-    unsigned char n24;                      // 0x24
 };
 
 struct Object_140A8D6D0_3
@@ -1086,29 +876,11 @@ struct Object_1409427F0
     unsigned char n8C;                      // 0x8C
 };
 
-struct Object_140A88570
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                     // 0x168
-};
-
 struct Object_140A87580
 {
     Object_140A882E0* p00;                  // 0x00
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
-};
-
-struct Object_1409405E0
-{
-    char _unk0x00[0xC8];
-    unsigned char nC8;                      // 0xC8
-};
-
-struct Object_140982170
-{
-    char _unk0x00[0x15C];
-    unsigned char n15C;                     // 0x15C
 };
 
 struct Object_1409C11B0
@@ -1127,12 +899,6 @@ struct Object_140B47900_1
     void* _unk0x00[78];
 };
 
-struct Object_140B2D5B0
-{
-    char _unk0x00[0xE0];
-    unsigned char nE0;                      // 0xE0
-};
-
 struct Object_1409C71A0
 {
     void* _unk0x00[3];
@@ -1145,33 +911,9 @@ struct Object_1409BB960
     long long n10;                          // 0x10
 };
 
-struct Object_140940660
-{
-    char _unk0x00[0xD0];
-    unsigned char nD0;                      // 0xD0
-};
-
-struct Object_140981BF0
-{
-    char _unk0x00[0xE8];
-    unsigned char nE8;                      // 0xE8
-};
-
-struct Object_1409BFA10
-{
-    char _unk0x00[0x60];
-    unsigned char n60;                      // 0x60
-};
-
 struct Object_1409A9540_1
 {
     long long _unk0x00[512];
-};
-
-struct Object_140AB3050
-{
-    char _unk0x00[0x1FC];
-    unsigned char n1FC;                     // 0x1FC
 };
 
 struct Object_1409CE3D0
@@ -1179,18 +921,6 @@ struct Object_1409CE3D0
     Object_1409BEE50* p00;                  // 0x00
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
-};
-
-struct Object_1409819F0
-{
-    char _unk0x00[0x2C];
-    unsigned char n2C;                      // 0x2C
-};
-
-struct Object_140940300
-{
-    char _unk0x00[0x8C];
-    unsigned char n8C;                      // 0x8C
 };
 
 struct Object_140B0EB90
@@ -1205,56 +935,14 @@ struct Object_1409C1130
     void* _unk0x00[32];
 };
 
-struct Object_1409BF890
-{
-    char _unk0x00[0x100];
-    unsigned char n100;                     // 0x100
-};
-
-struct Object_1409BF810
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
-};
-
-struct Object_140940460
-{
-    char _unk0x00[0x34];
-    unsigned char n34;                      // 0x34
-};
-
-struct Object_140981F70
-{
-    char _unk0x00[0x1CC];
-    unsigned char n1CC;                     // 0x1CC
-};
-
-struct Object_140981800
-{
-    char _unk0x00[0xC];
-    unsigned char n0C;                      // 0x0C
-};
-
 struct Object_140B0F360
 {
     void* _unk0x00[30];
 };
 
-struct Object_140B0F150
-{
-    char _unk0x00[0xF0];
-    unsigned char nF0;                      // 0xF0
-};
-
 struct Object_1409C0EB0
 {
     char _unk0x00[0x781];
-};
-
-struct Object_1409BF610
-{
-    char _unk0x00[0x781];
-    unsigned char n781;                     // 0x781
 };
 
 struct Object_140B24000

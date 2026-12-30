@@ -806,16 +806,6 @@ void sub_0000000140BA08D0(int (&anValues)[60], const int& nValue);   // 0x000000
 // iblis: differs the records it takes are written out in this unit
 int sub_0000000140D99310(D2GameStrc*);   // 0x0000000140D99310
 // iblis: differs the records it takes are written out in this unit
-namespace bc {
-struct IAllocator
-{
-    virtual ~IAllocator();
-    virtual void* Alloc(unsigned long long nSize, unsigned long long nAlign);
-};
-IAllocator* AllocatorInstance();   // 0x00000001436E8960
-// iblis: differs the records it takes are written out in this unit
-}
-
 unsigned long long sub_0000000140366AB0(char (&)[128], const char*);   // 0x0000000140366AB0
 // iblis: differs the caller's types
 int bcCountOf(char (&)[128]);   // 0x00000001403D2000
@@ -1975,7 +1965,7 @@ void GAME_GameTick(D2GameStrc* ptGame)
     else if (ptGame->nCrashTest == 3)
         assert(0);
     else if (ptGame->nCrashTest == 4)
-        void* pMemory = ((bc::IAllocator*)FOG_GetAllocator())->Alloc(0x70000000, 16);
+        void* pMemory = bc::AllocatorInstance().Alloc(0x70000000, 16);
     (*(D2EventClockPtr*)&ptGame->eventTable)->Update();
     sub_00000001409A2380((void**)&ptGame->tJustHits, ptGame->nFrame);
     GAME_ProcessTelemetryEvents(ptGame);

@@ -9,4 +9,21 @@ template <class T>
 constexpr typename _remove_reference<T>::type&& move(T&& x) noexcept { return static_cast<typename _remove_reference<T>::type&&>(x); }
 template <class T>
 constexpr T&& forward(typename _remove_reference<T>::type& x) noexcept { return static_cast<T&&>(x); }
+
+template <class T1, class T2>
+struct pair
+{
+    pair() : first(), second() {}
+    pair(const pair& x) = default;
+    pair& operator=(const pair& x) = default;
+    pair& operator=(pair&& x)
+    {
+        first = blz::forward<T1>(x.first);
+        second = blz::forward<T2>(x.second);
+        return *this;
+    }
+
+    T1 first;
+    T2 second;
+};
 }

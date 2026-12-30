@@ -351,5 +351,3 @@ int sub_0000000140AE5010(unsigned long long nArg1, int nArg2)
     }
     return nArg2;
 }
-
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140AE3E00

@@ -875,7 +875,7 @@ int SKILLITEM_EventFunc30_SkillOnDeathLevelup(D2GameStrc* ptGame, int nEvent, UN
     int nChance = sub_0000000140912590(hUnit, (nParam1 >> 16) & 0xFFFF, (unsigned short)(nParam1 & 0xFFFF));
     if (nChance <= 0)
         return 0;
-    const D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
+    D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
     int nLayer = (unsigned short)(nParam1 & 0xFFFF);
     int nSkillId = nLayer >> ptDataTables->nShiftedStuff;
     int nSkillLevel = nLayer & ptDataTables->nStuff;

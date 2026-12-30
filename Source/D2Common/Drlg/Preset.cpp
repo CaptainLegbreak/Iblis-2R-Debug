@@ -132,9 +132,6 @@ struct Object_140B3F080_1;
 struct Object_140B3F080_2;
 struct Object_140906EB0;
 struct Object_140B3F1B0_2;
-struct Object_140B3F3D0_1;
-struct Object_140B3F3D0_2;
-struct Object_140B3F3D0_4;
 struct D2DataTablesStrc;
 struct Object_140B3F820;
 struct Object_140B3F930;
@@ -194,8 +191,6 @@ struct Object_140B48F00;
 struct Object_140B49230;
 struct Object_1403B12F0;
 struct Object_140B4C0E0;
-struct Object_140B4C4C0;
-struct Object_140B4CBB0_1;
 struct Object_140B644C0;
 struct Object_140B81D10;
 struct Object_141321170_1404270D0;
@@ -358,12 +353,14 @@ struct Object_140B41A60_1
 {
     long long _unk0x00[128];
 };
-struct Object_140B3F3D0_2
+struct ObjPresetRow                         // a row of objpreset.txt
 {
-    unsigned int n00;                       // 0x00
-    unsigned int n04;                       // 0x04
-    int n08;                                // 0x08
+    unsigned int Index;                     // 0x00
+    unsigned int Act;                       // 0x04
+    int ObjectClass;                        // 0x08
 };
+blz::vector<ObjPresetRow> sub_0000000140B462E0(unsigned char, const char*, BinField*);   // 0x0000000140B462E0
+// iblis: differs it hands back a vector of its rows, by value
 struct Object_140B432A0_3
 {
     int n00;                                // 0x00
@@ -806,17 +803,6 @@ struct Object_140B3F080_2
     char _unk0x00[0x20];
     Fn_140B3F080 p20;                       // 0x20
 };
-struct Object_140B3F3D0_1
-{
-    void* _unk0x00[2];
-    unsigned short _unk0x10;
-    Object_140B3F3D0_2* begin();   // 0x0000000140B4C760
-    Object_140B3F3D0_2* end();   // 0x0000000140B4C990
-};
-struct Object_140B3F3D0_4
-{
-    int n00;                            // 0x00
-};
 struct Object_140B3F820
 {
     void* _unk0x00[6];
@@ -1086,16 +1072,6 @@ struct Object_140B4C0E0
     long long n10;                          // 0x10
     unsigned char n18;                      // 0x18
 };
-struct Object_140B4C4C0
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_140B4CBB0_1
-{
-    void sub_0000000140B4D910(void*);   // 0x0000000140B4D910
-    void* _unk0x00[1];
-};
 struct Object_141321170_1404270D0
 {
     ~Object_141321170_1404270D0();   // 0x00000001404270D0
@@ -1121,12 +1097,6 @@ extern char g_0000000149E92C10[];   // 0x0000000149E92C10
 extern char g_0000000149E92C90[];   // 0x0000000149E92C90
 extern char g_00000001499B9270[];   // 0x00000001499B9270
 extern unsigned char g_0000000145CF65E7;   // 0x0000000145CF65E7
-
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
 
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
@@ -2052,57 +2022,51 @@ void sub_0000000140B3F3D0(unsigned char nArg1)
         {"ObjectClass", 21, 0, 8, &pLocal1->p288},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_140B3F3D0_1 tLocal2;
-    sub_0000000140B462E0(&tLocal2, nArg1, (void*)"objpreset", aLocal3);
-    for (Object_140B3F3D0_2& tLocal7 : tLocal2)
+    blz::vector<ObjPresetRow> rows = sub_0000000140B462E0(nArg1, "objpreset", aLocal3);
+    for (ObjPresetRow& row : rows)
     {
-        --tLocal7.n04;
-        if ((void*)(unsigned long long)tLocal7.n04 >= ((void*)pLocal1->tbl1A70.size()))
+        --row.Act;
+        if (row.Act >= pLocal1->objPresets.size())
         {
-            void* pLocal8 = (unsigned char*)&pLocal1->tbl1A70;
-            ((Object_140B4CBB0_1*)pLocal8)->sub_0000000140B4D910((void*)(unsigned long long)(tLocal7.n04 + 1));
+            pLocal1->objPresets.resize(row.Act + 1);
         }
-        void* pLocal9 = (unsigned char*)&pLocal1->tbl1A70;
-        void* pLocal10 = &((Vector_140B492A0*)pLocal9)->operator[]((unsigned long long)tLocal7.n04);
-        if ((void*)(unsigned long long)tLocal7.n00 >= sub_0000000140B4DBB0(pLocal10))
+        blz::embedded_vector<int, 150>& act = pLocal1->objPresets[row.Act];
+        if (row.Index >= act.size())
         {
-            int nLocal11 = 0;
-            sub_0000000140B4DA40(pLocal10, (void*)(unsigned long long)(tLocal7.n00 + 1), &nLocal11);
+            act.resize(row.Index + 1, 0);
         }
-        int nLocal12 = tLocal7.n08;
-        ((Object_140B3F3D0_4*)sub_0000000140B49310(pLocal10, (void*)(unsigned long long)tLocal7.n00))->n00 = nLocal12;
+        act[row.Index] = row.ObjectClass;
     }
-    sub_0000000140B49080(&tLocal2);
 }
 
 // 0x0000000140B3F690
 int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->tbl1A70.size()))
+    if (nArg2 < 0 || (unsigned long long)nArg2 >= pLocal1->objPresets.size())
         return -1;
-    void* pLocal3 = ((void*)&pLocal1->tbl1A70[nArg2]);
-    if (nArg3 < 0 || (unsigned long long)(long long)nArg3 >= (unsigned long long)sub_0000000140B4DBB0(pLocal3))
+    blz::embedded_vector<int, 150>& act = pLocal1->objPresets[nArg2];
+    if (nArg3 < 0 || (unsigned long long)nArg3 >= act.size())
         return -1;
-    return *(int*)sub_0000000140B49310(pLocal3, (void*)(long long)nArg3);
+    return act[nArg3];
 }
 
 // 0x0000000140B3F760
 void sub_0000000140B3F760(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pLocal1->tbl1A70.clear();
+    pLocal1->objPresets.clear();
 }
 
 // 0x0000000140B3F7A0
-int sub_0000000140B3F7A0(unsigned char nArg1, int nArg2)
+blz::embedded_vector<int, 150>* sub_0000000140B3F7A0(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (nArg2 < 0 || (void*)(long long)nArg2 >= ((void*)(pLocal1)->tbl1A70.size()))
+    if (nArg2 < 0 || (unsigned long long)nArg2 >= pLocal1->objPresets.size())
     {
-        return 0;
+        return nullptr;
     }
-    return (int)(long long)((void*)&(pLocal1)->tbl1A70[nArg2]);
+    return &pLocal1->objPresets[nArg2];
 }
 
 // 0x0000000140B3F820
@@ -2128,8 +2092,8 @@ static void sub_0000000140B3F8C0(void** pArg1, int nArg2)
 // 0x0000000140B3F930
 void* sub_0000000140B3F930(unsigned int* pArg1, int nArg2)
 {
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    void** pLocal2 = (void**)pLocal1->pVtbl->p08(pLocal1, (void*)((unsigned long long)(unsigned int)nArg2 << 3), 16);
+    bcMemoryAllocator* pLocal1 = &bc::AllocatorInstance();
+    void** pLocal2 = (void**)pLocal1->Alloc((unsigned long long)(unsigned int)nArg2 * 8, 16);
     unsigned int* pLocal3 = pArg1;
     for (unsigned int nLocal4 = 0; nLocal4 < nArg2; ++nLocal4)
     {
@@ -3410,14 +3374,4 @@ void sub_0000000140B4C0E0(Object_140B4C0E0* pArg1)
     pArg1->n10 |= (long long)0x8000000000000000;
 }
 
-// 0x0000000140B4C4C0
-void sub_0000000140B4C4C0(Object_140B4C4C0* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_0000000140B47900((Object_140B47900_1*)(pArg1->p00), (Object_140B47900_1*)((Object_140B47900_1*)pArg1->p00 + (pArg1->n08)), (Object_140B47900*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014093F5D0(pArg1->p00, (Object_140B47900_1*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_00000001409509D0(pArg1);
-}
-
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B47EF0, 0x0000000140B491D0, 0x0000000140B492A0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B491D0

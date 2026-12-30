@@ -153,11 +153,6 @@ struct S
     char _unk0xB89[0x27];
     char nBB0;                              // 0xBB0
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x000000014158EFD0
-};
 struct sub_00000001415F2B80_Object
 {
     char _unk0x00[0x168];
@@ -367,8 +362,7 @@ void sub_0000000140366F80(LoadScreenPanel* pThis)
 // 0x0000000140367000
 void sub_0000000140367000(void* pArg1)
 {
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    pLocal1->pVtbl->p08(pLocal1, pArg1, 4);
+    ((bcMemoryAllocator*)sub_000000014158EFD0())->Alloc((unsigned long long)pArg1, 4);
 }
 
 // 0x0000000140367050

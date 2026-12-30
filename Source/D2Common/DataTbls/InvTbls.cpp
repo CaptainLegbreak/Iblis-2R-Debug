@@ -22,14 +22,8 @@ struct Object_140B0EB90_1;
 struct Object_140B0EB90_3;
 struct Object_140B0EEC0;
 struct Object_140B0F090;
-struct Object_140B0F0C0;
-struct Object_140B0F150;
 struct Object_140B0F360;
-struct Object_140B0F920;
 struct Object_140B0FA50;
-struct Object_140B100B0;
-struct Object_140B10150;
-struct Object_140B10150_1;
 struct Object_140B10270;
 struct Object_140B10270_1;
 struct Object_140B102A0;
@@ -72,31 +66,9 @@ struct Object_140B0F090
 {
     char _unk0x00[0xF0];
 };
-struct Object_140B0F0C0
-{
-    char _unk0x00[0xF0];
-};
-struct Object_140B0F920
-{
-    char _unk0x00[0xF0];
-};
 struct Object_140B0FA50
 {
     char _unk0x00[0xF0];
-};
-struct Object_140B100B0
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_140B10150
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140B10150_1
-{
-    Object_140B10150* p00;              // 0x00
 };
 struct Object_140B10270
 {
@@ -200,7 +172,7 @@ void sub_0000000140B0CF10(unsigned char nArg1)
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     dataTable->inventoryInitStats = DATATBLS_Load<D2InventoryTxtRow>(nArg1, "inventory", aLocal3);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\InvTbls.cpp"
-    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)dataTable)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
+    BC_ASSERT_TEXT(dataTable->inventoryInitStats.size() == 30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
 }
 
 // 0x0000000140B0E130
@@ -209,13 +181,6 @@ void sub_0000000140B0E130(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->inventoryInitStats.clear();
     pLocal1->inventoryInitStats.shrink_to_fit();
-}
-
-// 0x0000000140B0E900
-long long sub_0000000140B0E900(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_0000000140B101B0(pArg1);
-    return (long long)((char*)pLocal1 - (char*)sub_0000000140B101B0(pArg2)) / 240;
 }
 
 // 0x0000000140B0EB90
@@ -267,26 +232,6 @@ void sub_0000000140B0F090(Object_140B0F090* pArg1, Object_140B0F090* pArg2, unsi
     *pArg1 = *pArg2;
 }
 
-// 0x0000000140B0F0C0
-void* sub_0000000140B0F0C0(void* pArg1, void* pArg2, Object_140B0F0C0* pArg3, unsigned char nArg4)
-{
-    for (; sub_0000000140B0E890(&pArg1, &pArg2); ++pArg3, sub_0000000140B0F920((Object_140B0F920**)(&pArg1)))
-    {
-        *pArg3 = *(Object_140B0F0C0*)sub_0000000140B0F8F0(&pArg1);
-    }
-    return pArg3;
-}
-
-// 0x0000000140B0F150
-void* sub_0000000140B0F150(Object_140B0F150* pArg1, void* pArg2, Object_140B0F150* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140B0F150*)(&pArg3->nF0), pArg1 = (Object_140B0F150*)(&pArg1->nF0))
-    {
-        *(Object_140B0F360*)pArg3 = *(Object_140B0F360*)pArg1;
-    }
-    return pArg3;
-}
-
 // 0x0000000140B0F360
 void* sub_0000000140B0F360(Object_140B0F360* pArg1, Object_140B0F360* pArg2, Object_140B0F360* pArg3)
 {
@@ -308,63 +253,11 @@ void* sub_0000000140B0F3E0(void** pArg1, Object_140B0FA50* pArg2, Object_140B0FA
     return pArg1;
 }
 
-// 0x0000000140B0F920
-void* sub_0000000140B0F920(Object_140B0F920** pArg1)
-{
-    ++*pArg1;
-    return pArg1;
-}
-
 // 0x0000000140B0FA50
 void* sub_0000000140B0FA50(void* pArg1, Object_140B0FA50* pArg2, Object_140B0FA50* pArg3)
 {
     *pArg2 = *pArg3;
     return pArg2;
-}
-
-// 0x0000000140B0FD90
-void sub_0000000140B0FD90(Array_140B0FD90* pThis, Array_140B0FD90* pOther)
-{
-    if (sub_0000000140B0E8F0(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;                     // an empty object, passed on by value
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_0000000140B0F6C0(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_0000000140B0F6C0(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_0000000140B0EF30(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_0000000140B10060(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x0000000140B100B0
-void sub_0000000140B100B0(Object_140B100B0* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_0000000140B0F150((Object_140B0F150*)(pArg1->p00), (Object_140B0F360*)pArg1->p00 + (pArg1->n08), (Object_140B0F150*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014093F1D0(pArg1->p00, (Object_140B0F360*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_000000014094FE90(pArg1);
-}
-
-// 0x0000000140B10150
-void sub_0000000140B10150(void* pArg1, void* pArg2)
-{
-    Object_140B10150_1* pLocal1 = (Object_140B10150_1*)FOG_GetAllocator();
-    ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0xF0), 16);
 }
 
 // 0x0000000140B10270
@@ -417,4 +310,4 @@ void sub_0000000140B103C0(Object_140B0EB90* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B0F870, 0x0000000140B101F0, 0x0000000140B105F0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B0F870, 0x0000000140B105F0

@@ -86,7 +86,6 @@ struct Object_140B48F00;
 struct Object_140B49230;
 struct Object_1403B12F0;
 struct Object_140B4C0E0;
-struct Object_140B4C4C0;
 struct Object_140B4DC90;
 struct Object_140B4E100_2;
 struct Object_140B50650;
@@ -413,7 +412,7 @@ void sub_0000000140B3F360(unsigned char nArg1);   // 0x0000000140B3F360
 void sub_0000000140B3F3D0(unsigned char nArg1);   // 0x0000000140B3F3D0
 int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3);   // 0x0000000140B3F690
 void sub_0000000140B3F760(unsigned char nArg1);   // 0x0000000140B3F760
-int sub_0000000140B3F7A0(unsigned char nArg1, int nArg2);   // 0x0000000140B3F7A0
+blz::embedded_vector<int, 150>* sub_0000000140B3F7A0(unsigned char nArg1, int nArg2);   // 0x0000000140B3F7A0
 void* sub_0000000140B3F820();   // 0x0000000140B3F820
 void* sub_0000000140B3F930(unsigned int* pArg1, int nArg2);   // 0x0000000140B3F930
 void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* pArg3);   // 0x0000000140B3FCE0
@@ -442,7 +441,6 @@ void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int nArg2);   // 0x
 void* sub_0000000140B4B440(Object_140B49230* pArg1, void* pArg2);   // 0x0000000140B4B440
 void* sub_0000000140B4B750(Object_1403B12F0* pArg1);   // 0x0000000140B4B750
 void sub_0000000140B4C0E0(Object_140B4C0E0* pArg1);   // 0x0000000140B4C0E0
-void sub_0000000140B4C4C0(Object_140B4C4C0* pArg1, void* pArg2);   // 0x0000000140B4C4C0
 
 // RoomTile.cpp
 void sub_0000000140B6EA90(DRLG_ROOM* pArg1, int nArg2);   // 0x0000000140B6EA90
@@ -585,7 +583,6 @@ void sub_0000000140B3BD10(void*, void*);   // 0x0000000140B3BD10
 void sub_0000000140B3F870(void*);   // 0x0000000140B3F870
 FileRequest sub_0000000140B45650(void*);   // 0x0000000140B45650
 void sub_0000000140B459F0(void*, void*);   // 0x0000000140B459F0
-void sub_0000000140B462E0(void*, unsigned char, void*, void*);   // 0x0000000140B462E0
 void sub_0000000140B465D0(void*, void*);   // 0x0000000140B465D0
 void sub_0000000140B46660(void*, void*);   // 0x0000000140B46660
 void sub_0000000140B466F0(void*, void*);   // 0x0000000140B466F0

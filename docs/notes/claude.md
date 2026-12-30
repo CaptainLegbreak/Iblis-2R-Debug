@@ -579,3 +579,15 @@
 - A stand-in type `X_in<address>` is one whose size or members differ from the type of that name in the file or its headers.
 - Checked: all 17,450; the headers, 167 of 167. Tried on purpose: a wrong letter in a widget's name, `>=` for `>` in an assert, another stat number. All three fail.
 - Open: 463 functions still have only a single source next to their file: 71 templates, 118 operators, 66 constructors and destructors, 85 deleting destructors that the compiler makes, and the rest members and helpers of headers. They come with the library's own templates (vector, optional, pair, string), not one by one.
+
+**2026-12-30: Blizzard's vector as a real template, and the data tables use it** (owner's "yes", 08:04 Pacific)
+
+- `Source/Include/blz/vector.h` holds the bodies of `blz::vector<T>` and `blz::embedded_vector<T, N>`, with `memory.h`, `iterator.h` and `type_traits.h` beside it and `bc/allocator.h` for the allocator. Names and parameters are those of the blz package in Warcraft III's Debug symbols (3.12.4); the code and the assert lines are this program's (3.11.4). An instance the compiler makes is compared with the original wherever it is called, so it needs no address in the source.
+- All of `D2Common/DataTbls`, `Drlg/Preset.cpp` and `Ai/AiPet.cpp`'s pet parameters use it. Loaders are loops with `push_back`, `resize`, `operator[]`.
+- **The real files hold 17,235 functions, 215 fewer**: those were copies of template code or constructors by hand, and the compiler makes them now. The functions with only a single source next to their file are 418, from 463, for the same reason.
+- `operator[]` has two lines, 459 plain and 468 const, and the tables are read through 459: `DataTablesGetInstance` hands out a pointer that is not const.
+- Tables that are lists of plain numbers have their number type now. `objpreset.txt` is `blz::embedded_vector<blz::embedded_vector<int, 150>, 5>`.
+- `blz::pair` is in `utility.h` as far as it is proven: its move assignment. The recent targets of a pet are `blz::embedded_vector<blz::pair<UNIT*, int>, 25>`.
+- A function that returns a vector by value needs `// iblis: differs`. Two number lists that only differ in the type (`unsigned int`, `unsigned long`) are two instances with two addresses.
+- Checked: all 17,235; the headers, 167 of 167. Tried on purpose: a wrong assert line, `<=` for `<` in `shrink_to_fit`, 24 for 25. All fail.
+- Open: about 120 other files still call the vector's functions by address (some 900 calls), because the thing that holds the vector is a stand-in type there, and some 50 template functions are written out in about 30 files. In the data tables 127 copies stay until the loader template that uses them is written; it needs `blz::function`.

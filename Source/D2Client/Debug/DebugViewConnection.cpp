@@ -468,11 +468,6 @@ struct SharedPtr_1412BFEC0
             pRep->Decref();
     }
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
 struct sub_0000000140345800_Object
 {
     char _unk0x00[0x10];
@@ -1301,9 +1296,7 @@ void* sub_00000001403465E0(Object_1403465E0* pArg1)
 {
     if (pArg1->n10 == 3 && pArg1->p00)
     {
-        IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-        void* pLocal3;
-        (*(Object_1403465E0_1**)&pLocal1->pVtbl)->p20(pLocal1, pLocal3 = pArg1->p00);
+        bc::AllocatorInstance().Free(pArg1->p00);
     }
     return sub_00000001403361E0(pArg1, (void*)24);
 }

@@ -19,14 +19,8 @@ struct Object_140B2CFF0_1;
 struct Object_140B2CFF0_3;
 struct Object_140B2D320;
 struct Object_140B2D4F0;
-struct Object_140B2D520;
-struct Object_140B2D520_1;
-struct Object_140B2D5B0;
 struct Object_140B2D7C0;
 struct Object_140B2DDA0;
-struct Object_140B2E3C0;
-struct Object_140B2E460;
-struct Object_140B2E460_1;
 struct Object_140B2E580;
 struct Object_140B2E580_1;
 struct Object_140B2E5B0;
@@ -72,32 +66,9 @@ struct Object_140B2D4F0
 {
     char _unk0x00[0xE0];
 };
-struct Object_140B2D520
-{
-    char _unk0x00[0xE0];
-    unsigned char nE0;                  // 0xE0
-};
-struct Object_140B2D520_1
-{
-    void* _unk0x00[28];
-};
 struct Object_140B2DDA0
 {
     char _unk0x00[0xE0];
-};
-struct Object_140B2E3C0
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_140B2E460
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140B2E460_1
-{
-    Object_140B2E460* p00;              // 0x00
 };
 struct Object_140B2E580
 {
@@ -187,7 +158,7 @@ int sub_0000000140B2C5D0_GetItemTypeThrowable(unsigned char nDataFlag, int nItem
 // 0x0000000140B2C620
 int sub_0000000140B2C620(unsigned char nArg1, int nArg2)
 {
-    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nArg1, nArg2));
+    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)sub_00000001403A86A0(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -198,7 +169,7 @@ int sub_0000000140B2C620(unsigned char nArg1, int nArg2)
 // 0x0000000140B2C670
 int sub_0000000140B2C670(unsigned char nArg1, int nArg2)
 {
-    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nArg1, nArg2));
+    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)sub_00000001403A86A0(nArg1, nArg2);
     if (!pLocal1)
     {
         return 0;
@@ -221,7 +192,7 @@ int sub_0000000140B2C6C0_GetItemTypeThrowable(unsigned char nDataFlag, int nItem
 // 0x0000000140B2C710
 int sub_0000000140B2C710(unsigned char nArg1, int nArg2, int* pArg3, int* pArg4, unsigned char* pArg5, unsigned char* pArg6, unsigned char* pArg7)
 {
-    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)((void*)sub_00000001403A86A0(nArg1, nArg2));
+    D2OverlayTxt* pLocal1 = (D2OverlayTxt*)sub_00000001403A86A0(nArg1, nArg2);
     if (!pLocal1)
     {
         *pArg3 = 0;
@@ -288,26 +259,6 @@ void sub_0000000140B2D4F0(Object_140B2D4F0* pArg1, Object_140B2D4F0* pArg2, unsi
     *pArg1 = *pArg2;
 }
 
-// 0x0000000140B2D520
-void* sub_0000000140B2D520(void* pArg1, void* pArg2, Object_140B2D520* pArg3, unsigned char nArg4)
-{
-    for (; sub_0000000140B2CCF0(&pArg1, &pArg2); pArg3 = (Object_140B2D520*)(&pArg3->nE0), sub_0000000140B2DCD0(&pArg1))
-    {
-        *(Object_140B2D520_1*)pArg3 = *(Object_140B2D520_1*)sub_0000000140B2DCA0(&pArg1);
-    }
-    return pArg3;
-}
-
-// 0x0000000140B2D5B0
-void* sub_0000000140B2D5B0(Object_140B2D5B0* pArg1, void* pArg2, Object_140B2D5B0* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140B2D5B0*)(&pArg3->nE0), pArg1 = (Object_140B2D5B0*)(&pArg1->nE0))
-    {
-        *(Object_140B2D7C0*)pArg3 = *(Object_140B2D7C0*)pArg1;
-    }
-    return pArg3;
-}
-
 // 0x0000000140B2D7C0
 void* sub_0000000140B2D7C0(void* pArg1, void* pArg2, void* pArg3)
 {
@@ -334,51 +285,6 @@ void* sub_0000000140B2DDA0(void* pArg1, Object_140B2DDA0* pArg2, Object_140B2DDA
 {
     *pArg2 = *pArg3;
     return pArg2;
-}
-
-// 0x0000000140B2E0A0
-void sub_0000000140B2E0A0(Array_140B2E0A0* pThis, Array_140B2E0A0* pOther)
-{
-    if (sub_0000000140B2CD50(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;                     // an empty object, passed on by value
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_0000000140B2DAE0(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_0000000140B2DAE0(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_0000000140B2D390(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_0000000140B2E370(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x0000000140B2E3C0
-void sub_0000000140B2E3C0(Object_140B2E3C0* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_0000000140B2D5B0((Object_140B2D5B0*)(pArg1->p00), (Object_140B2D7C0*)pArg1->p00 + (pArg1->n08), (Object_140B2D5B0*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014093EFF0(pArg1->p00, (Object_140B2D7C0*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_000000014094F8F0(pArg1);
-}
-
-// 0x0000000140B2E460
-void sub_0000000140B2E460(void* pArg1, void* pArg2)
-{
-    Object_140B2E460_1* pLocal1 = (Object_140B2E460_1*)FOG_GetAllocator();
-    ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0xE0), 16);
 }
 
 // 0x0000000140B2E580
@@ -431,4 +337,4 @@ void sub_0000000140B2E6D0(Object_140B2CFF0* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B2E500, 0x0000000140B2E900
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B2E900

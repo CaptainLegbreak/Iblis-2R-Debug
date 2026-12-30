@@ -33,9 +33,6 @@ struct Object_140B56ED0;
 struct Object_140B582A0_1;
 struct Object_140B582A0_3;
 struct Object_140B587A0;
-struct Object_140B587D0;
-struct Object_140B587D0_1;
-struct Object_140B59030;
 struct Object_140B59060;
 struct Object_1419D8AB0;
 struct Vector_14040E610;
@@ -142,19 +139,6 @@ struct Object_140B587A0
 {
     char _unk0x00[0x158];
 };
-struct Object_140B587D0
-{
-    char _unk0x00[0x158];
-    unsigned char n158;                 // 0x158
-};
-struct Object_140B587D0_1
-{
-    void* _unk0x00[43];
-};
-struct Object_140B59030
-{
-    char _unk0x00[0x158];
-};
 struct Object_140B59060
 {
     char _unk0x00[0x158];
@@ -193,7 +177,7 @@ void sub_0000000140B53F90(unsigned char nArg1, int nIndex)
 int sub_0000000140B54030(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return sub_0000000140382210((unsigned long long)(((void*)(pLocal1)->cubeRecipes.size())));
+    return sub_0000000140382210((unsigned long long)(((void*)pLocal1->cubeRecipes.size())));
 }
 
 // 0x0000000140B54070
@@ -418,7 +402,7 @@ static int sub_0000000140B55C80(unsigned char nArg1, Object_140B55C80* pArg2, vo
         int nLocal12 = sub_00000001419D9380((Object_1419D8AB0*)pLocal4->p13A0, (char*)pLocal1, 0);
         if (nLocal12 >= 0)
         {
-            DataTablesGetItemStatsByCode(nArg1, ((Object_140B55C80_4*)((void*)&pLocal4->setItemsTbl[nLocal12]))->n28, (Object_14095E090_1*)(&tLocal9));
+            DataTablesGetItemStatsByCode(nArg1, ((Object_140B55C80_4*)&pLocal4->setItemsTbl[nLocal12])->n28, (Object_14095E090_1*)(&tLocal9));
             pArg2->n00 = (unsigned short)(pArg2->n00 | 65);
             pArg2->n06 = 5;
             pArg2->n04 = (unsigned short)(nLocal12 + 1);
@@ -693,13 +677,13 @@ static int sub_0000000140B56450(unsigned char nArg1, Object_140B56450* pArg2, vo
         if (nLocal14 >= 0)
         {
             Object_140A958E0 tLocal16;
-            DataTablesGetItemStatsByCode(nArg1, ((Object_140B56450_5*)((void*)&pLocal7->setItemsTbl[nLocal14]))->n28, (Object_14095E090_1*)(&tLocal16));
+            DataTablesGetItemStatsByCode(nArg1, ((Object_140B56450_5*)&pLocal7->setItemsTbl[nLocal14])->n28, (Object_14095E090_1*)(&tLocal16));
             pArg2->n0D = 252;
             pArg2->n04 = (unsigned short)(pArg2->n04 | 8);
             pArg2->n0A = 5;
             pArg2->n08 = (unsigned short)(nLocal14 + 1);
             pArg2->n06 = tLocal16.n00;
-            pArg2->n10 = ((Object_140B56450_5*)((void*)&pLocal7->setItemsTbl[nLocal14]))->n34;
+            pArg2->n10 = ((Object_140B56450_5*)&pLocal7->setItemsTbl[nLocal14])->n34;
         }
     }
     if (!nLocal3)
@@ -943,13 +927,6 @@ void sub_0000000140B56F60(unsigned char nArg1, char* pArg2, int* pArg3, int nArg
     DebugTrace((char const*)"Failed to parse '%s' line %d", pArg2, nArg6);
 }
 
-// 0x0000000140B58010
-long long sub_0000000140B58010(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_0000000140B598C0(pArg1);
-    return (long long)((char*)pLocal1 - (char*)sub_0000000140B598C0(pArg2)) / 344;
-}
-
 // 0x0000000140B582A0
 void* sub_0000000140B582A0(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
 {
@@ -989,16 +966,6 @@ void sub_0000000140B587A0(Object_140B587A0* pArg1, Object_140B587A0* pArg2, unsi
     *pArg1 = *pArg2;
 }
 
-// 0x0000000140B587D0
-void* sub_0000000140B587D0(void* pArg1, void* pArg2, Object_140B587D0* pArg3, unsigned char nArg4)
-{
-    for (; sub_0000000140B57FA0(&pArg1, &pArg2); pArg3 = (Object_140B587D0*)(&pArg3->n158), sub_0000000140B59030((Object_140B59030**)(&pArg1)))
-    {
-        *(Object_140B587D0_1*)pArg3 = *(Object_140B587D0_1*)sub_0000000140B59000(&pArg1);
-    }
-    return pArg3;
-}
-
 // 0x0000000140B58AF0
 void* sub_0000000140B58AF0(void** pArg1, Object_140B59060* pArg2, Object_140B59060* pArg3, void* pArg4, void* pArg5)
 {
@@ -1012,46 +979,11 @@ void* sub_0000000140B58AF0(void** pArg1, Object_140B59060* pArg2, Object_140B590
     return pArg1;
 }
 
-// 0x0000000140B59030
-void* sub_0000000140B59030(Object_140B59030** pArg1)
-{
-    ++*pArg1;
-    return pArg1;
-}
-
 // 0x0000000140B59060
 void* sub_0000000140B59060(void* pArg1, Object_140B59060* pArg2, Object_140B59060* pArg3)
 {
     *pArg2 = *pArg3;
     return pArg2;
-}
-
-// 0x0000000140B594A0
-void sub_0000000140B594A0(Array_140B594A0* pThis, Array_140B594A0* pOther)
-{
-    if (sub_0000000140B58000(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;                     // an empty object, passed on by value
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_0000000140B58DD0(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_0000000140B58DD0(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_0000000140B58640(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_0000000140B59770(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
 }
 
 // 0x0000000140B59AD0
@@ -1077,5 +1009,3 @@ void sub_0000000140B59AD0(Object_140B582A0* pArg1, void* pArg2)
     }
     ++pArg1->n08;
 }
-
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B58F80, 0x0000000140B59900

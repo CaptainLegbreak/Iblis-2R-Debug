@@ -54,7 +54,7 @@ struct D2ScreenPosStrc
     float fY;                               // 0x04
 };
 
-D2DataTablesStrc const* DataTablesGetInstance(unsigned char ver);   // 0x0000000140924590
+D2DataTablesStrc* DataTablesGetInstance(unsigned char ver);   // 0x0000000140924590
 int UnitGetType(UNIT* hUnit);   // 0x00000001409F3CD0
 int UnitGetClassEx(UNIT* hUnit, const char* szFile, int nLine);   // 0x00000001409F3E10
 unsigned char UnitGetGameVersion(const UNIT* hUnit);   // 0x00000001409F3830
@@ -182,7 +182,7 @@ inline unsigned short sub_000000014040F460(int a, int b, int d, const char* szFi
 // 0x00000001403A85A0
 inline const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char ver, int nClass)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 130 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nClass >= 0 && size_t(nClass) < dataTable->monsterStats.size());
     if (nClass < 0 || size_t(nClass) >= dataTable->monsterStats.size())
@@ -193,7 +193,7 @@ inline const D2MonStatsTxt* DATATBLS_GetMonStatsTxtRecord(unsigned char ver, int
 // 0x00000001403A82B0
 inline const D2MonStatsExTxt* sub_00000001403A82B0(unsigned char ver, int nIndex)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 154 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nIndex >= 0 && size_t(nIndex) < dataTable->monsterStatsEx.size());
     if (nIndex < 0 || size_t(nIndex) >= dataTable->monsterStatsEx.size())
@@ -204,7 +204,7 @@ inline const D2MonStatsExTxt* sub_00000001403A82B0(unsigned char ver, int nIndex
 // 0x00000001403A83B0
 inline const D2MonStatsExTxt* sub_00000001403A83B0(unsigned char ver, int nClass)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nClass >= 0 && size_t(nClass) < dataTable->monsterStats.size());
     if (nClass < 0 || size_t(nClass) >= dataTable->monsterStats.size())
@@ -216,7 +216,7 @@ inline const D2MonStatsExTxt* sub_00000001403A83B0(unsigned char ver, int nClass
 // 0x0000000140AC17C0
 inline const D2MonLvlTxt* sub_0000000140AC17C0(unsigned char ver, int nLvl)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 186 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nLvl >= 0 && size_t(nLvl) < dataTable->monLvlStats.size());
     if (nLvl < 0 || size_t(nLvl) >= dataTable->monLvlStats.size())
@@ -648,7 +648,7 @@ inline int sub_00000001403A8D60(unsigned char ver, int nClass, int nFlag)
 // 0x0000000140CBE030
 inline int sub_0000000140CBE030(unsigned char ver, int nIdx)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 950 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nIdx >= 0 && size_t(nIdx) < dataTable->superUniqueTbl.size());
     if (nIdx < 0 || size_t(nIdx) >= dataTable->superUniqueTbl.size())
@@ -683,7 +683,7 @@ inline short sub_00000001403A8E10(unsigned char ver, int nIdx)
 // 0x00000001403A81B0
 inline const D2MissilesTxt* DataTables_GetMissileTxt(unsigned char ver, int nClass)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 990 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nClass >= 0 && size_t(nClass) < dataTable->missileStats.size());
     if (nClass < 0 || size_t(nClass) >= dataTable->missileStats.size())
@@ -694,7 +694,7 @@ inline const D2MissilesTxt* DataTables_GetMissileTxt(unsigned char ver, int nCla
 // 0x000000014038E5C0
 inline const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char ver, int nSkill)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1012 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nSkill >= 0 && size_t(nSkill) < dataTable->skillDataTbl.size());
     if (nSkill < 0 || size_t(nSkill) >= dataTable->skillDataTbl.size())
@@ -705,7 +705,7 @@ inline const D2SkillsTxt* SKILLS_GetSkillsTxtRecord(unsigned char ver, int nSkil
 // 0x000000014070C560
 inline int DataTablesGetSkillMax(unsigned char ver, int nSkill)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1039 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nSkill >= 0 && size_t(nSkill) < dataTable->skillDataTbl.size());
     if (nSkill < 0 || size_t(nSkill) >= dataTable->skillDataTbl.size())
@@ -719,7 +719,7 @@ inline int DataTablesGetSkillMax(unsigned char ver, int nSkill)
 // 0x00000001403A86A0
 inline const D2OverlayTxt* sub_00000001403A86A0(unsigned char ver, int nOverlay)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nOverlay >= 0 && size_t(nOverlay) < dataTable->overlayStats.size());
     if (nOverlay < 0 || size_t(nOverlay) >= dataTable->overlayStats.size())
@@ -751,7 +751,7 @@ inline int sub_00000001409E6360(unsigned char ver, int nSkill, int nLevel, int M
 // 0x000000014070C680
 inline const D2StatesTxt* sub_000000014070C680(unsigned char ver, int nState)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1479 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nState >= 0 && size_t(nState) < dataTable->statesTbl.size());
     if (nState < 0 || size_t(nState) >= dataTable->statesTbl.size())
@@ -762,7 +762,7 @@ inline const D2StatesTxt* sub_000000014070C680(unsigned char ver, int nState)
 // 0x000000014038E4C0
 inline const D2CharStatsTxt* sub_000000014038E4C0(unsigned char ver, int nClass)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1586 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nClass >= 0 && size_t(nClass) < dataTable->plrDataTbl.size());
     if (nClass < 0 || size_t(nClass) >= dataTable->plrDataTbl.size())
@@ -773,7 +773,7 @@ inline const D2CharStatsTxt* sub_000000014038E4C0(unsigned char ver, int nClass)
 // 0x0000000140506D80
 inline const D2ItemStatCostTxt* DataTablesGetItemStatCost(unsigned char ver, int nStat)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1609 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nStat >= 0 && size_t(nStat) < dataTable->statsTbl.size());
     if (nStat < 0 || size_t(nStat) >= dataTable->statsTbl.size())
@@ -784,7 +784,7 @@ inline const D2ItemStatCostTxt* DataTablesGetItemStatCost(unsigned char ver, int
 // 0x0000000140512730
 inline const D2PetTypeTxt* sub_0000000140512730(unsigned char ver, int idx)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(idx >= 0 && size_t(idx) < dataTable->petTypeTbl.size());
     if (idx < 0 || size_t(idx) >= dataTable->petTypeTbl.size())
@@ -863,7 +863,7 @@ inline void sub_0000000140391BE0(UNIT* hUnit, D2ScreenPosStrc* pPos)
 // 0x00000001408B8550
 inline const D2SetsTxt* sub_00000001408B8550(unsigned char ver, int nIndex)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1838 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nIndex >= 0 && size_t(nIndex) < dataTable->setsTbl.size());
     if (nIndex < 0 || size_t(nIndex) >= dataTable->setsTbl.size())
@@ -874,7 +874,7 @@ inline const D2SetsTxt* sub_00000001408B8550(unsigned char ver, int nIndex)
 // 0x000000014040F000
 inline const D2SetItemsTxt* sub_000000014040F000(unsigned char ver, int nIndex)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1852 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nIndex >= 0 && size_t(nIndex) < dataTable->setItemsTbl.size());
     if (nIndex < 0 || size_t(nIndex) >= dataTable->setItemsTbl.size())
@@ -885,7 +885,7 @@ inline const D2SetItemsTxt* sub_000000014040F000(unsigned char ver, int nIndex)
 // 0x000000014040F100
 inline const D2UniqueItemsTxt* sub_000000014040F100(unsigned char ver, int nIndex)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nIndex >= 0 && size_t(nIndex) < dataTable->uniqueItemsTbl.size());
     if (nIndex < 0 || size_t(nIndex) >= dataTable->uniqueItemsTbl.size())
@@ -896,7 +896,7 @@ inline const D2UniqueItemsTxt* sub_000000014040F100(unsigned char ver, int nInde
 // 0x0000000140CBDAE0
 inline const D2UniqueMonsterTxt* sub_0000000140CBDAE0(unsigned char ver, int nIndex)
 {
-    const D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = DataTablesGetInstance(ver);
 #line 1926 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nIndex >= 0 && size_t(nIndex) < dataTable->uniqueMonsterTbl.size());
     if (size_t(nIndex) >= dataTable->uniqueMonsterTbl.size())

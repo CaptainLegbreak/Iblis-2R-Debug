@@ -4,6 +4,8 @@
 // Columns numbered in a row are an array, single members, or both, as the program's code reads them. "no column" marks what the game fills in itself.
 // Offsets are Debug's.
 
+#include "blz/vector.h"
+
 #define D2R_TABLE_ROWS
 
 struct D2CharStatsTxt                 // charstats.txt
@@ -333,8 +335,8 @@ struct D2ItemsTxt                 // weapons.txt
     unsigned short version;                 // 0xFE
     unsigned short autoPrefix;              // 0x100
     unsigned short missiletype;             // 0x102
-    int DropConditionCalc;                  // 0x104
-    int UsageConditionCalc;                 // 0x108
+    int DropConditionCalc = -1;             // 0x104
+    int UsageConditionCalc = -1;            // 0x108
     unsigned char rarity;                   // 0x10C
     unsigned char level;                    // 0x10D
     unsigned char ShowLevel;                // 0x10E
@@ -2122,11 +2124,6 @@ struct D2PropertyGroupsTxt           // PropertyGroups.txt
 };
 static_assert(sizeof(D2PropertyGroupsTxt) == 0xC8, "D2PropertyGroupsTxt");
 
-struct D2Table02B0                   // no column list found
-{
-    char _unk0x00[0x4];
-};
-
 #pragma pack(push, 1)
 struct D2SoundsTxt                   // sounds.txt
 {
@@ -2221,15 +2218,6 @@ struct D2NpcTxt                      // npc.txt
     int maxBuy[3];                          // 0x40  max buy to max buy (H)
 };
 static_assert(sizeof(D2NpcTxt) == 0x4C, "D2NpcTxt");
-
-struct D2Table0D78                    // a treasure class, made from TreasureClassEx.txt
-{
-    short n00;                              // 0x00
-    short n02;                              // 0x02
-    char _unk0x04[0x34];
-    unsigned char n38;                      // 0x38  the list of its entries
-    char _unk0x39[0x117];
-};
 
 struct D2MonsoundsTxt                // monsounds.txt
 {
@@ -2711,11 +2699,6 @@ struct D2InventoryTxt                // inventory.txt
 };
 static_assert(sizeof(D2InventoryTxt) == 0xF0, "D2InventoryTxt");
 
-struct D2Table15D0                   // no column list found
-{
-    char _unk0x00[0x2];
-};
-
 struct D2MagicAffixTxt               // MagicSuffix.txt
 {
     char name[32];                          // 0x00
@@ -2883,11 +2866,6 @@ struct D2ItemratioTxt                // itemratio.txt
 };
 static_assert(sizeof(D2ItemratioTxt) == 0x44, "D2ItemratioTxt");
 
-struct D2Table16B8                   // no column list found
-{
-    char _unk0x00[0x4];
-};
-
 struct D2LvlTypesTxt                 // LvlTypes.txt
 {
     char File1[60];                         // 0x00
@@ -2985,24 +2963,20 @@ struct D2LvlSubTxt                   // LvlSub.txt
 };
 static_assert(sizeof(D2LvlSubTxt) == 0x2F0, "D2LvlSubTxt");
 
-struct D2Table18F0                   // no column list found
-{
-    char _unk0x00[0x8];
-};
-
 struct D2Table1908                   // no column list found
 {
     char _unk0x00[0x100];
 };
 
-struct D2Table1920                    // points at a preset file (LvlSub)
+struct D2Table1998Entry
 {
-    void* p00;                              // 0x00
+    char _unk0x00[0xC];
 };
 
-struct D2Table1998                   // no column list found
+struct D2Table1998                   // no column list found; it holds two lists
 {
-    char _unk0x00[0x30];
+    blz::vector<D2Table1998Entry> list00;   // 0x00
+    blz::vector<unsigned int> list18;       // 0x18
 };
 
 struct D2Table1A40                   // no column list found
@@ -3010,7 +2984,3 @@ struct D2Table1A40                   // no column list found
     char _unk0x00[0x24];
 };
 
-struct D2Table1A70                   // no column list found
-{
-    char _unk0x00[0x270];
-};

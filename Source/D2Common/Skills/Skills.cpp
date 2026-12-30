@@ -2047,7 +2047,7 @@ int SkillsCheckRaisableCorpse(UNIT* pArg1, int nArg2)
         return 0;
     int nLocal1 = ((short)UnitGetClassEx(pArg1, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"), 0xEDB));
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1));
+    D2MonStatsTxt* pLocal3 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nLocal2, nLocal1);
     if (!pLocal3->Velocity)
         return 0;
     return 1;
@@ -3039,7 +3039,7 @@ int SKILLS_GetPlayerSkillCount(unsigned char ver, int nClass)
     if (nClass < 0 || nClass >= DataTablesGetNumPlayerClass(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return *(int*)((void*)&pLocal1->numSkillsByClass[nClass]);
+    return *(int*)&pLocal1->numSkillsByClass[nClass];
 }
 
 // 0x00000001409DA600
@@ -5245,7 +5245,7 @@ short sub_00000001409E5E20(unsigned char nArg1, int idx)
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(idx >= 0 && size_t(idx) < dataTable->passiveSkills.size());
-    if (idx < 0 || (unsigned long long)(long long)idx >= (unsigned long long)((void*)dataTable->passiveSkills.size()))
+    if (idx < 0 || (unsigned long long)(long long)idx >= dataTable->passiveSkills.size())
         return -1;
     return *(unsigned short*)((void*)&dataTable->passiveSkills[idx]);
 }

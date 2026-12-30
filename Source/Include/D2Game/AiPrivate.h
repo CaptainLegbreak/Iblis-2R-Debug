@@ -1,4 +1,5 @@
 #pragma once
+#include "blz/utility.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Ai share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -19,7 +20,6 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
-struct AiPetParams;
 struct Buffer_140077640;
 struct D2AiFunctionRecordStrc;
 struct D2AiParamStrc;
@@ -33,7 +33,6 @@ struct D2LinkCollideStrc;
 struct D2MapAIStrc;
 struct D2ModeChangeStrc;
 struct D2PlayerEntryStrc;
-struct D2RecentTargetStrc;
 struct D2SearchStrc;
 struct D2ShadowFindStrc;
 struct D2UnitFindArgStrc;
@@ -275,8 +274,6 @@ struct Object_140F0BFA0;
 struct Object_140F0BFA0_1;
 struct Object_140F0C040;
 struct Object_140F0C0B0;
-struct Object_140F0C300;
-struct Object_140F0C300_2;
 struct Object_140F0E250;
 struct Object_140F318B0_1;
 struct sub_0000000140EDD650_Record;
@@ -386,8 +383,6 @@ void* sub_0000000140F0BDD0(Object_140F0BDD0* pArg1);   // 0x0000000140F0BDD0
 void* sub_0000000140F0BFA0(Object_140F0BFA0* pArg1, Object_140F0BFA0_1* pArg2);   // 0x0000000140F0BFA0
 void* sub_0000000140F0C040(Object_140F0C040* pArg1, void* pArg2);   // 0x0000000140F0C040
 void* sub_0000000140F0C0B0(Object_140F0C0B0* pArg1, void* pArg2);   // 0x0000000140F0C0B0
-void* sub_0000000140F0C300(Object_140F0C300* pArg1, Object_140F0C300_2* pArg2);   // 0x0000000140F0C300
-AiPetParams* sub_0000000140F0C400(AiPetParams* pThis, AiPetParams* pOther);   // 0x0000000140F0C400
 void* sub_0000000140F0C680(void*, void*);   // 0x0000000140F0C680
 unsigned short sub_0000000140F0C8C0(unsigned short nArg1, unsigned short nArg2);   // 0x0000000140F0C8C0
 void sub_0000000140F0E250(Object_140F0E250* pArg1);   // 0x0000000140F0E250
@@ -1143,7 +1138,7 @@ int sub_0000000140F0AA30(int);   // 0x0000000140F0AA30
 int sub_0000000140F0AA40(int);   // 0x0000000140F0AA40
 int sub_0000000140F0AA50(int);   // 0x0000000140F0AA50
 void* sub_0000000140F0AC50(void*, void*, void*);   // 0x0000000140F0AC50
-D2RecentTargetStrc* sub_0000000140F0AD30(D2RecentTargetStrc*, D2RecentTargetStrc*, D2IsRecentTarget);   // 0x0000000140F0AD30
+blz::pair<UNIT*, int>* sub_0000000140F0AD30(blz::pair<UNIT*, int>*, blz::pair<UNIT*, int>*, D2IsRecentTarget);   // 0x0000000140F0AD30
 void* sub_0000000140F0ADA0(void*);   // 0x0000000140F0ADA0
 void* sub_0000000140F0AE90(void*);   // 0x0000000140F0AE90
 void* sub_0000000140F0AEB0(void*);   // 0x0000000140F0AEB0

@@ -22,13 +22,8 @@ struct Object_140B12840_1;
 struct Object_140B12840_3;
 struct Object_140B12B70;
 struct Object_140B12D40;
-struct Object_140B12D70;
-struct Object_140B12E00;
 struct Object_140B13010;
 struct Object_140B13660;
-struct Object_140B13D60;
-struct Object_140B13E00;
-struct Object_140B13E00_1;
 struct Object_140B13F20;
 struct Object_140B13F20_1;
 struct Object_140B13F50;
@@ -70,27 +65,9 @@ struct Object_140B12D40
 {
     char _unk0x00[0x120];
 };
-struct Object_140B12D70
-{
-    char _unk0x00[0x120];
-};
 struct Object_140B13660
 {
     char _unk0x00[0x120];
-};
-struct Object_140B13D60
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_140B13E00
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140B13E00_1
-{
-    Object_140B13E00* p00;              // 0x00
 };
 struct Object_140B13F20
 {
@@ -195,7 +172,7 @@ void sub_0000000140B10AE0(unsigned char nArg1)
     };
     dataTable->beltInitStats = DATATBLS_Load<D2BeltsTxtRow>(nArg1, "belts", aLocal3);
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\BeltTbls.cpp"
-    BC_ASSERT_TEXT((unsigned long long)((void*)((D2DataTablesStrc*)dataTable)->beltInitStats.size()) / 2 == 7, "dataTable->beltInitStats.size() / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS");
+    BC_ASSERT_TEXT(dataTable->beltInitStats.size() / 2 == 7, "dataTable->beltInitStats.size() / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS");
 }
 
 // 0x0000000140B11D80
@@ -255,26 +232,6 @@ void sub_0000000140B12D40(Object_140B12D40* pArg1, Object_140B12D40* pArg2, unsi
     *pArg1 = *pArg2;
 }
 
-// 0x0000000140B12D70
-void* sub_0000000140B12D70(void* pArg1, void* pArg2, Object_140B12D70* pArg3, unsigned char nArg4)
-{
-    for (; sub_0000000140B12540(&pArg1, &pArg2); ++pArg3, sub_0000000140B135D0(&pArg1))
-    {
-        *pArg3 = *(Object_140B12D70*)sub_0000000140B135A0(&pArg1);
-    }
-    return pArg3;
-}
-
-// 0x0000000140B12E00
-void* sub_0000000140B12E00(Object_140B12E00* pArg1, void* pArg2, Object_140B12E00* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140B12E00*)(&pArg3->n120), pArg1 = (Object_140B12E00*)(&pArg1->n120))
-    {
-        *(Object_140B13010*)pArg3 = *(Object_140B13010*)pArg1;
-    }
-    return pArg3;
-}
-
 // 0x0000000140B13010
 void* sub_0000000140B13010(Object_140B13010* pArg1, Object_140B13010* pArg2, Object_140B13010* pArg3)
 {
@@ -301,51 +258,6 @@ void* sub_0000000140B13660(void* pArg1, Object_140B13660* pArg2, Object_140B1366
 {
     *pArg2 = *pArg3;
     return pArg2;
-}
-
-// 0x0000000140B13A40
-void sub_0000000140B13A40(Array_140B13A40* pThis, Array_140B13A40* pOther)
-{
-    if (sub_0000000140B125A0(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;                     // an empty object, passed on by value
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_0000000140B13370(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_0000000140B13370(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_0000000140B12BE0(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_0000000140B13D10(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x0000000140B13D60
-void sub_0000000140B13D60(Object_140B13D60* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_0000000140B12E00((Object_140B12E00*)(pArg1->p00), (Object_140B13010*)pArg1->p00 + (pArg1->n08), (Object_140B12E00*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014093F0F0(pArg1->p00, (Object_140B13010*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_000000014094FBF0(pArg1);
-}
-
-// 0x0000000140B13E00
-void sub_0000000140B13E00(void* pArg1, void* pArg2)
-{
-    Object_140B13E00_1* pLocal1 = (Object_140B13E00_1*)FOG_GetAllocator();
-    ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 0x120), 16);
 }
 
 // 0x0000000140B13F20
@@ -398,4 +310,4 @@ void sub_0000000140B14070(Object_140B12840* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B13EA0, 0x0000000140B142A0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B142A0

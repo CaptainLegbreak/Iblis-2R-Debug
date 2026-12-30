@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 77 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "blz/vector.h"
 #include <initializer_list>
 #include <new>
 #include "bc/assert.h"
@@ -27,8 +28,6 @@ struct D2PetSearchStrc;
 struct D2PetSkillRatingStrc;
 struct D2PetSurroundingsStrc;
 struct D2PlayerInfoStrc;
-struct D2RecentTargetStrc;
-struct D2RecentTargetsStrc;
 struct D2TargetCellStrc;
 struct D2TargetFiltersStrc;
 struct D2TargetGridStrc;
@@ -103,10 +102,7 @@ struct Object_140F0BDD0;
 struct Object_140F0BFA0;
 struct Object_140F0BFA0_1;
 struct Object_140F0C040;
-struct Object_140F0C300;
 struct Object_140C726B0;
-struct Object_140F0C300_2;
-struct Object_140F0C300_3;
 struct Object_140F0C940;
 struct Object_140F0C940_1;
 struct Object_140F0CA60;
@@ -151,14 +147,6 @@ struct D2MatchesTarget
 
     D2MatchesTarget(UNIT*& hTarget);   // 0x0000000140F0B580
 };
-struct D2RecentTargetsStrc
-{
-    unsigned long long an00[53];            // 0x00
-
-    D2RecentTargetsStrc();                  // 0x0000000140F0B960
-    D2RecentTargetStrc* begin();            // 0x0000000140F0EBE0
-    D2RecentTargetStrc* end();              // 0x0000000140F0EF50
-};
 struct D2PetAiParamsStrc
 {
     int nMaxDistanceSq = 784;               // 0x00
@@ -189,10 +177,7 @@ struct D2PetAiParamsStrc
     int nOwnerLifePercent = 0;              // 0x68
     int n6C = 0;                            // 0x6C
     int nRange = 0;                         // 0x70
-    D2RecentTargetsStrc tRecentTargets;     // 0x78
-
-    D2PetAiParamsStrc& operator=(D2PetAiParamsStrc&& tOther);   // 0x0000000140F0C400
-    ~D2PetAiParamsStrc();                   // 0x0000000140F0C260
+    blz::embedded_vector<blz::pair<UNIT*, int>, 25> tRecentTargets; // 0x78
 };
 struct D2PetGoalStrc
 {
@@ -253,11 +238,6 @@ struct D2PlayerInfoStrc
     char _unk0x00[0x1C0];
     int nX;                                 // 0x1C0
     int nY;                                 // 0x1C4
-};
-struct D2RecentTargetStrc
-{
-    UNIT* hUnit;                            // 0x00
-    int nCount;                             // 0x08
 };
 struct D2TargetCellStrc
 {
@@ -741,21 +721,6 @@ struct Object_140F0C040
     unsigned char n4C;                  // 0x4C
     unsigned char n4D;                  // 0x4D
 };
-struct Object_140F0C300
-{
-    void* p00;                          // 0x00
-    int n08;                            // 0x08
-};
-struct Object_140F0C300_2
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
-};
-struct Object_140F0C300_3
-{
-    int n00;                            // 0x00
-};
 struct Object_140F0C940
 {
     int n00;                            // 0x00
@@ -894,103 +859,6 @@ template <class T> void sub_0000000140F06760(D2PetEntriesStrc*, T);   // 0x00000
 // iblis: differs the types here are placeholders, and the code is the same
 template <class T> D2PetGoalStrc* sub_0000000140F0ACC0(D2PetGoalStrc*, D2PetGoalStrc*, T);   // 0x0000000140F0ACC0
 // iblis: differs the classes the calls show
-struct IAllocator_415AEB00;
-struct AllocatorVtbl
-{
-    void* pSlot0;
-    void* (*Alloc)(IAllocator_415AEB00* pThis, unsigned long long nSize, unsigned long long nAlign);   // 0x08
-    void* pSlot2;
-    void* pSlot3;
-    void (*Free)(IAllocator_415AEB00* pThis, void* pMemory);   // 0x20
-};
-struct IAllocator_415AEB00
-{
-    AllocatorVtbl* pVtbl;                   // 0x00
-};
-namespace bc
-{
-IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-// iblis: differs the allocator's table is written out here
-}
-inline void Release(void* pMemory)
-{
-    IAllocator_415AEB00* pAllocator = bc::AllocatorInstance();
-    pAllocator->pVtbl->Free(pAllocator, pMemory);
-}
-struct Element_14046C780
-{
-    long long nKey;                         // 0x00
-    int nValue;                             // 0x08
-    Element_14046C780(const Element_14046C780& tOther) : nKey(tOther.nKey), nValue(tOther.nValue) {}
-};
-struct MoveIterator_14046C780
-{
-    Element_14046C780* p;
-    MoveIterator_14046C780(Element_14046C780* pItem) : p(pItem) {}
-    Element_14046C780&& operator*() const { return (Element_14046C780&&)*p; }
-    MoveIterator_14046C780& operator++() { ++p; return *this; }
-    bool operator!=(const MoveIterator_14046C780& t) const { return p != t.p; }
-    long long operator-(const MoveIterator_14046C780& t) const { return p - t.p; }
-};
-inline void CopyRange(MoveIterator_14046C780 tBegin, MoveIterator_14046C780 tEnd, Element_14046C780* pDest)
-{
-    for (; tBegin != tEnd; ++pDest, ++tBegin)
-        new (pDest) Element_14046C780(*tBegin);
-}
-struct Array_14046C780
-{
-    Element_14046C780* pData;               // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity : 63;      // 0x10
-    unsigned long long bNotOwned : 1;
-    __forceinline void Assign(MoveIterator_14046C780 tBegin, MoveIterator_14046C780 tEnd)
-    {
-        const unsigned long long nCount = tEnd - tBegin;
-        if (nCount > nCapacity || !bNotOwned)
-        {
-            IAllocator_415AEB00* pAllocator = bc::AllocatorInstance();
-            auto pfnAlloc = pAllocator->pVtbl->Alloc;
-            pData = static_cast<Element_14046C780*>(pfnAlloc(pAllocator, nCount * sizeof(Element_14046C780), 16));
-            bNotOwned = 0;
-            nCapacity = nCount;
-        }
-        CopyRange(tBegin, tEnd, pData);
-        nSize = nCount;
-    }
-    Array_14046C780& operator=(Array_14046C780&& tOther);   // 0x0000000140F0C2C0
-};
-struct AiPetParams
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    short n14;                              // 0x14
-    int n18;                                // 0x18
-    unsigned char n1C;                      // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    unsigned char n28;                      // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    int n34;                                // 0x34
-    int n38;                                // 0x38
-    int n3C;                                // 0x3C
-    int n40;                                // 0x40
-    int n44;                                // 0x44
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    long long n50;                          // 0x50
-    int n58;                                // 0x58
-    int n5C;                                // 0x5C
-    int n60;                                // 0x60
-    int n64;                                // 0x64
-    int n68;                                // 0x68
-    int n6C;                                // 0x6C
-    int n70;                                // 0x70
-    Array_14046C780 tPets;                  // 0x78
-};
 
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void PARTY_IteratePartyMembersInSameLevel(D2GameStrc*, UNIT*, void (*)(void*, void*, void*), void*);   // 0x0000000140D87110
@@ -2110,9 +1978,9 @@ static int AIPET_SearchCallback(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, 
                     bool bTooOften = false;
                     if (ptParams->n10 > 0)
                     {
-                        D2RecentTargetStrc* ptRecent = sub_0000000140F0AD30(ptParams->tRecentTargets.begin(), ptParams->tRecentTargets.end(), D2IsRecentTarget(hTarget));
+                        blz::pair<UNIT*, int>* ptRecent = sub_0000000140F0AD30(ptParams->tRecentTargets.begin(), ptParams->tRecentTargets.end(), D2IsRecentTarget(hTarget));
                         if (ptRecent != ptParams->tRecentTargets.end())
-                            bTooOften = ptRecent->nCount > ptParams->n10;
+                            bTooOften = ptRecent->second > ptParams->n10;
                     }
                     if (!bTooOften)
                         ptSearch->hShootTarget = hTarget;
@@ -3382,48 +3250,6 @@ void* sub_0000000140F0C0B0(Object_140F0C0B0* pArg1, void* pArg2)
     return pArg1;
 }
 
-// 0x0000000140F0C300
-void* sub_0000000140F0C300(Object_140F0C300* pArg1, Object_140F0C300_2* pArg2)
-{
-    pArg1->p00 = ((Object_140C726B0*)sub_000000014048C8B0(&pArg2->n00))->p00;
-    pArg1->n08 = ((Object_140F0C300_3*)sub_0000000140441E50(&pArg2->n08))->n00;
-    return pArg1;
-}
-
-// 0x0000000140F0C400
-AiPetParams* sub_0000000140F0C400(AiPetParams* pThis, AiPetParams* pOther)
-{
-    pThis->n00 = pOther->n00;
-    pThis->n04 = pOther->n04;
-    pThis->n08 = pOther->n08;
-    pThis->n0C = pOther->n0C;
-    pThis->n10 = pOther->n10;
-    pThis->n14 = pOther->n14;
-    pThis->n18 = pOther->n18;
-    pThis->n1C = pOther->n1C;
-    pThis->n20 = pOther->n20;
-    pThis->n24 = pOther->n24;
-    pThis->n28 = pOther->n28;
-    pThis->n2C = pOther->n2C;
-    pThis->n30 = pOther->n30;
-    pThis->n34 = pOther->n34;
-    pThis->n38 = pOther->n38;
-    pThis->n3C = pOther->n3C;
-    pThis->n40 = pOther->n40;
-    pThis->n44 = pOther->n44;
-    pThis->n48 = pOther->n48;
-    pThis->n4C = pOther->n4C;
-    pThis->n50 = pOther->n50;
-    pThis->n58 = pOther->n58;
-    pThis->n5C = pOther->n5C;
-    pThis->n60 = pOther->n60;
-    pThis->n64 = pOther->n64;
-    pThis->n68 = pOther->n68;
-    pThis->n6C = pOther->n6C;
-    pThis->n70 = pOther->n70;
-    pThis->tPets = static_cast<Array_14046C780&&>(pOther->tPets);
-    return pThis;
-}
 
 // 0x0000000140F0C8C0
 unsigned short sub_0000000140F0C8C0(unsigned short nArg1, unsigned short nArg2)
@@ -3552,4 +3378,4 @@ void* sub_0000000140F0EFB0(Object_140F01AC0* pArg1)
     return &((Object_140F0EFB0 *)pArg1->p00)[(long long)(*(void **)&pArg1->n08)];
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140F0C260, 0x0000000140F0C680
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140F0C680

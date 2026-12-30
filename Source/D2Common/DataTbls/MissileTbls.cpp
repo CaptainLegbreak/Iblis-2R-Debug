@@ -219,7 +219,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
     Object_140B02020_2 tLocal5 = {};
     sub_0000000140B058C0(pLocal2, &pLocal1->missileStats, pLocal1->hMissileStatsIdx, tLocal5.n00);
     unsigned long long nLocal6 = 0;
-    for (; (void*)nLocal6 < ((void*)(pLocal1)->missileStats.size()); ++nLocal6)
+    for (; nLocal6 < pLocal1->missileStats.size(); ++nLocal6)
     {
         sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((unsigned long long)((void*)nLocal6)), 427, 1, 0, 8);
     }

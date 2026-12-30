@@ -62,12 +62,6 @@ struct Object_14063BCE0
     char _unk0x04[0x4];
     Object_14063BCE0* p08;                  // 0x08
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 
 static void* sub_000000014063BB70(int nArg1, int nArg2);
 
@@ -75,8 +69,7 @@ static void* sub_000000014063BB70(int nArg1, int nArg2);
 // 0x000000014063BA20
 void* sub_000000014063BA20()
 {
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    void* ptInfo = ((Fn_14063BA20)(*(Object_14063BA20**)&pLocal1->pVtbl)->p08)(pLocal1, 8, 16);
+    void* ptInfo = bc::AllocatorInstance().Alloc(8, 16);
 #line 42 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlayerList.cpp"
     BC_ASSERT(ptInfo);
     memset(ptInfo, 0, 8);

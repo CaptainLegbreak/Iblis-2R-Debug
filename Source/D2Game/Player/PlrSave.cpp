@@ -632,10 +632,6 @@ extern int g_00000001499C3694;   // 0x00000001499C3694
 extern int g_00000001499C3350;   // 0x00000001499C3350
 extern char g_0000000145D13980[];   // 0x0000000145D13980
 
-namespace bc { 
-Allocator_1436E8960* AllocatorInstance();   // 0x00000001436E8960
-}
-
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 int PLRSAVE_CreateAndPlaceLegacyPlayerItem(D2GameStrc* pArg1, void* pArg2, Object_140BD0A40* pArg3, Object_140BCFF30_8* pArg4, Object_140BCFF30* pArg5);   // 0x0000000140BCFF30
 // iblis: differs the caller's types
@@ -4557,8 +4553,7 @@ int sub_0000000140BD6700(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned i
         }
         if (pLocal56)
         {
-            void* pLocal63 = bc::AllocatorInstance();
-            ((Interface_140BD6700*)pLocal63)->vf4(pLocal56);
+            bc::AllocatorInstance().Free(pLocal56);
         }
         if (!nLocal61)
         {

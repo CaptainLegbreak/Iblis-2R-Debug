@@ -25,13 +25,7 @@ struct Object_140A87580_1;
 struct Object_140A87580_3;
 struct Object_140A87DB0;
 struct Object_140A882E0;
-struct Object_140A883D0;
-struct Object_140A88570;
-struct Object_140A89C20;
 struct Object_140A89E60;
-struct Object_140A8B480;
-struct Object_140A8B480_1;
-struct Object_140A8B7A0_1;
 struct Object_140A8B8E0;
 struct Object_140A8B8E0_1;
 
@@ -87,31 +81,9 @@ struct Object_140A882E0
 {
     char _unk0x00[0x168];
 };
-struct Object_140A883D0
-{
-    char _unk0x00[0x168];
-};
-struct Object_140A89C20
-{
-    char _unk0x00[0x168];
-};
 struct Object_140A89E60
 {
     char _unk0x00[0x168];
-};
-struct Object_140A8B480
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_140A8B480_1
-{
-    Object_140A8B480* p00;              // 0x00
-};
-struct Object_140A8B7A0_1
-{
-    Object_140A8B7A0* p00;                  // 0x00
-    void* p08;                              // 0x08
 };
 struct Object_140A8B8E0
 {
@@ -139,7 +111,7 @@ void* sub_0000000140A82780(unsigned char nArg1, unsigned int nIndex)
 int sub_0000000140A82820(unsigned char nArg1, unsigned int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg2 >= ((void*)(pLocal1)->objGroupTbl.size()))
+    if ((unsigned long long)nArg2 >= pLocal1->objGroupTbl.size())
     {
         return 0;
     }
@@ -150,7 +122,7 @@ int sub_0000000140A82820(unsigned char nArg1, unsigned int nArg2)
 int DataTablesGetNumObjects(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return ((int)(pLocal1)->objectData.size());
+    return ((int)pLocal1->objectData.size());
 }
 
 // 0x0000000140A828D0
@@ -166,7 +138,7 @@ void* sub_0000000140A828D0(unsigned char nArg1, unsigned int nIndex)
 int sub_0000000140A82970(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return ((int(*)(void*))sub_00000001403D26B0)(((void*)(pLocal1)->shrineDataTable.size()));
+    return ((int(*)(unsigned long long))sub_00000001403D26B0)(pLocal1->shrineDataTable.size());
 }
 
 struct List_140A8B5C0
@@ -420,13 +392,6 @@ void sub_0000000140A857B0(unsigned char nArg1)
     pLocal1->shrineDataTable.shrink_to_fit();
 }
 
-// 0x0000000140A86C60
-long long sub_0000000140A86C60(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_0000000140A8B560(pArg1);
-    return (long long)((char*)pLocal1 - (char*)sub_0000000140A8B560(pArg2)) / 0x168;
-}
-
 // 0x0000000140A87580
 void* sub_0000000140A87580(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
 {
@@ -476,26 +441,6 @@ void sub_0000000140A882E0(Object_140A882E0* pArg1, Object_140A882E0* pArg2, unsi
     *pArg1 = *pArg2;
 }
 
-// 0x0000000140A883D0
-void* sub_0000000140A883D0(void* pArg1, void* pArg2, Object_140A883D0* pArg3, unsigned char nArg4)
-{
-    for (; sub_0000000140A86B10(&pArg1, &pArg2); ++pArg3, sub_0000000140A89C20((Object_140A89C20**)(&pArg1)))
-    {
-        *pArg3 = *(Object_140A883D0*)sub_0000000140A89B80(&pArg1);
-    }
-    return pArg3;
-}
-
-// 0x0000000140A88570
-void* sub_0000000140A88570(Object_140A88570* pArg1, void* pArg2, Object_140A88570* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140A88570*)(&pArg3->n168), pArg1 = (Object_140A88570*)(&pArg1->n168))
-    {
-        *(Object_140A88BA0*)pArg3 = *(Object_140A88BA0*)pArg1;
-    }
-    return pArg3;
-}
-
 // 0x0000000140A88BA0
 void* sub_0000000140A88BA0(void* pArg1, void* pArg2, void* pArg3)
 {
@@ -517,69 +462,11 @@ void* sub_0000000140A88D80(void** pArg1, Object_140A89E60* pArg2, Object_140A89E
     return pArg1;
 }
 
-// 0x0000000140A89C20
-void* sub_0000000140A89C20(Object_140A89C20** pArg1)
-{
-    ++*pArg1;
-    return pArg1;
-}
-
 // 0x0000000140A89E60
 void* sub_0000000140A89E60(void* pArg1, Object_140A89E60* pArg2, Object_140A89E60* pArg3)
 {
     *pArg2 = *pArg3;
     return pArg2;
-}
-
-// 0x0000000140A8AAE0
-void sub_0000000140A8AAE0(Array_140A8AAE0* pThis, Array_140A8AAE0* pOther)
-{
-    if (sub_0000000140A86BE0(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_0000000140A89500(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_0000000140A89500(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_0000000140A87FC0(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_0000000140A8B1C0(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x0000000140A8B2F0
-void sub_0000000140A8B2F0(Array_140A8B2F0* pArray, void* pTo)
-{
-    unsigned char uTag0;
-    unsigned char uTag1;
-    sub_0000000140A88570((Object_140A88570*)(pArray->pData), &pArray->pData[pArray->nSize], (Object_140A88570*)pTo, uTag0);
-    sub_000000014093EFD0(pArray->pData, &pArray->pData[pArray->nSize], uTag1);
-    sub_000000014094F890(pArray);
-}
-
-// 0x0000000140A8B480
-void sub_0000000140A8B480(void* pArg1, void* pArg2)
-{
-    Object_140A8B480_1* pLocal1 = (Object_140A8B480_1*)((IAllocator_415AEB00*)FOG_GetAllocator());
-    ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 360), 16);
-}
-
-// 0x0000000140A8B7A0
-void* sub_0000000140A8B7A0(Object_140A8B7A0_1* pArg1)
-{
-    return &pArg1->p00[(long long)pArg1->p08];
 }
 
 // 0x0000000140A8B8E0
@@ -626,4 +513,4 @@ void sub_0000000140A8BCA0(Object_140A87580* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140A89A50, 0x0000000140A89AC0, 0x0000000140A8B660, 0x0000000140A8C2E0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140A8C2E0

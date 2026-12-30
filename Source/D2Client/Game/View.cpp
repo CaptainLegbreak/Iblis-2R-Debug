@@ -13,7 +13,6 @@ struct IAllocator_415AEB00;
 struct Interface_14048DB20;
 struct Object_14048D930;
 struct Object_14048DB20;
-struct Object_14048DCC0;
 struct Object_14048DD40;
 struct Object_14048DD40_1;
 struct Object_14048E100;
@@ -51,11 +50,6 @@ struct Object_14048DB20
     int n04;                                // 0x04
     int n08;                                // 0x08
     int n0C;                                // 0x0C
-};
-struct Object_14048DCC0
-{
-    char _unk0x00[0x20];
-    Fn_14048DCC0 p20;                       // 0x20
 };
 struct Object_14048DD40
 {
@@ -101,12 +95,6 @@ struct Object_140716760
     char _unk0x14[0x34];
     int n48;                                // 0x48
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 extern char g_0000000149D59E28[];   // 0x0000000149D59E28
 extern char g_0000000149D59E80[];   // 0x0000000149D59E80
 extern char g_0000000149D59E88[];   // 0x0000000149D59E88
@@ -237,8 +225,7 @@ void sub_000000014048DCC0(void* pArg1)
     (void)(pArg1 || (_wassert((const wchar_t*)L"hView", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp", 279), 0));
     void* pLocal1 = pArg1;
     sub_0000000140711AB0(pLocal1);
-    IAllocator_415AEB00* pLocal2 = bc::AllocatorInstance();
-    (*(Object_14048DCC0**)&pLocal2->pVtbl)->p20(pLocal2, pArg1);
+    bc::AllocatorInstance().Free(pArg1);
 }
 
 // 0x000000014048DD40

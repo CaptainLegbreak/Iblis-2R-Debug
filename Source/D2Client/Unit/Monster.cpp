@@ -33,7 +33,6 @@ struct Object_140614180;
 struct Object_1406141C0;
 struct Object_140614200;
 struct Object_1406142F0;
-struct Object_1406142F0_1;
 struct Object_140614380;
 struct Object_140614990;
 struct Object_140614B80;
@@ -133,11 +132,6 @@ struct Object_1406142F0
     char _unk0x00[0x40];
     void* p40;                              // 0x40
 };
-struct Object_1406142F0_1
-{
-    char _unk0x00[0x20];
-    Fn_1406142F0 p20;                       // 0x20
-};
 struct Object_140614380
 {
     char _unk0x00[0x58];
@@ -215,12 +209,6 @@ struct Object_140618F90
     char _unk0x00[0x60];
     int n60;                                // 0x60
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 extern char g_0000000145C54540[];   // 0x0000000145C54540
 extern int g_0000000145C54518[];   // 0x0000000145C54518
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -1718,9 +1706,7 @@ void sub_00000001406142F0(void* pArg1)
         return;
     if (pLocal1->p40)
     {
-        IAllocator_415AEB00* pLocal2 = bc::AllocatorInstance();
-        void* pLocal4;
-        (*(Object_1406142F0_1**)&pLocal2->pVtbl)->p20(pLocal2, pLocal4 = pLocal1->p40);
+        bc::AllocatorInstance().Free(pLocal1->p40);
         pLocal1->p40 = nullptr;
     }
 }

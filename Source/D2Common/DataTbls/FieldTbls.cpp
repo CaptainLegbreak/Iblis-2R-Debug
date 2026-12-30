@@ -106,12 +106,6 @@ extern int g_0000000149E92D9C;   // 0x0000000149E92D9C
 extern int g_0000000149E92DA0;   // 0x0000000149E92DA0
 extern int g_0000000149E92DA8[];   // 0x0000000149E92DA8
 
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 
 extern "C" unsigned char* gpFieldData;
 extern "C" int gnFieldCenterX;
@@ -186,8 +180,7 @@ void sub_0000000140B527B0(void* pArg1)
     void* tField = pArg1;
 #line 139 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\FieldTbls.cpp"
     BC_ASSERT(tField);
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    pLocal1->pVtbl->p20(pLocal1, tField);
+    bc::AllocatorInstance().Free(tField);
 }
 
 // 0x0000000140B52830

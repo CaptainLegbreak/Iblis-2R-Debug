@@ -444,12 +444,6 @@ struct Object_1409058D0_1
 extern char g_0000000145CB8988[];   // 0x0000000145CB8988
 extern char g_0000000145CB8960[];   // 0x0000000145CB8960
 
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 
 // 0x00000001408FFC30
 int sub_00000001408FFC30(void* pArg1, void* pArg2, void* name, void* pArg4)
@@ -885,9 +879,7 @@ void sub_0000000140901F50(ListNode* pNode)
 // 0x0000000140902070
 void sub_0000000140902070(Object_140902070_1* pArg1)
 {
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    void* pLocal3;
-    ((Fn_140902070)(*(Object_140902070**)&pLocal1->pVtbl)->p20)(pLocal1, pLocal3 = pArg1->p30);
+    bc::AllocatorInstance().Free(pArg1->p30);
     sub_0000000140901D70(pArg1);
 }
 
@@ -896,9 +888,7 @@ void* sub_0000000140902100(void** pArg1, void* pArg2)
 {
     if (*pArg1 != pArg2)
     {
-        IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-        void* pLocal3;
-        ((Fn_140902100)(*(Object_140902070**)&pLocal1->pVtbl)->p20)(pLocal1, pLocal3 = *pArg1);
+        bc::AllocatorInstance().Free(*pArg1);
         *pArg1 = sub_00000001437DC6F0(pArg2);
     }
     return pArg1;

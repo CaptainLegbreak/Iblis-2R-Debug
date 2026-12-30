@@ -392,11 +392,6 @@ struct Vector_1405FC7D0
     float x;                                // 0x00
     float y;                                // 0x04
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
 struct sub_0000000149E89E30_Static
 {
     ~sub_0000000149E89E30_Static();   // 0x00000001403A6F00
@@ -1712,8 +1707,7 @@ void TEXT_FreeTextBox(void** pArg1)
         return;
     (void)(pArg1 || (_wassert((const wchar_t*)L"pParsedText", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\text.cpp", 0x556), 0));
     TEXT_FreeTextLines(*pArg1);
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    ((Fn_1405FB9C0)(*(Object_1405F9E90**)&pLocal1->pVtbl)->p20)(pLocal1, pArg1);
+    bc::AllocatorInstance().Free(pArg1);
 }
 
 // 0x00000001405FBA40

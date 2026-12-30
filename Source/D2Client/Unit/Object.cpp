@@ -262,12 +262,6 @@ struct Object_14065A090
     Object_1406575D0* p00;                // 0x00
     void* _unk0x08[1];
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 extern Fn_1406577F0 g_0000000149971910[];   // 0x0000000149971910
 // iblis: differs this file reads it as another type
@@ -446,9 +440,7 @@ void OBJECT_ReleaseObjectUnit(UNIT* pArg1)
         UNITROOM_RemoveUnitFromRoom((UNIT*)pArg1);
         sub_000000014039F370((UNIT*)pArg1);
     }
-    IAllocator_415AEB00* pLocal1 = bc::AllocatorInstance();
-    void* pLocal3;
-    pLocal1->pVtbl->p20(pLocal1, pLocal3 = (*(void **)&pArg1->uTypeData));
+    bc::AllocatorInstance().Free((*(void **)&pArg1->uTypeData));
 }
 
 // 0x0000000140657450

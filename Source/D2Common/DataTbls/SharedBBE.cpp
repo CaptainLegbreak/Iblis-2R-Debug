@@ -417,7 +417,7 @@ bool sub_0000000140AE7FC0(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
 // 0x0000000140AE80B0
 int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, unsigned int nArg6, void* pArg7, int nArg8)
 {
-    if ((void*)(unsigned long long)nArg6 >= size(pArg7))
+    if ((void*)(unsigned long long)nArg6 >= sub_000000014039A0F0(pArg7))
     {
         return 0;
     }
@@ -427,7 +427,7 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     {
             Object_140AE80B0 tLocal1;
         sub_0000000140AEC770((Object_140AE80B0*)(&tLocal1), pArg2, nArg4, nArg5);
-        int nLocal2 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
+        int nLocal2 = sub_0000000140382210((unsigned long long)((char*)sub_000000014039A0F0(pArg7) - (unsigned long long)nArg6));
         void* pLocal3 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal3, nLocal2, (void*)sub_0000000140AE9B10, &tLocal1);
     }
@@ -435,7 +435,7 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     {
             Object_140AE7410_1 tLocal4;
         sub_0000000140AEC530((Object_140AEC530*)(&tLocal4), pArg2, pArg3, nArg4, nArg5);
-        int nLocal5 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
+        int nLocal5 = sub_0000000140382210((unsigned long long)((char*)sub_000000014039A0F0(pArg7) - (unsigned long long)nArg6));
         void* pLocal6 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal6, nLocal5, (void*)sub_0000000140AE9D10, &tLocal4);
     }
@@ -443,7 +443,7 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     {
             Object_140AE80B0 tLocal7;
         sub_0000000140AEC430((Object_140AEC430*)(&tLocal7), pArg2, pArg3);
-        int nLocal8 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
+        int nLocal8 = sub_0000000140382210((unsigned long long)((char*)sub_000000014039A0F0(pArg7) - (unsigned long long)nArg6));
         void* pLocal9 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal9, nLocal8, (void*)sub_0000000140AE9E80, &tLocal7);
     }
@@ -451,7 +451,7 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     {
             Object_140AE80B0_3 tLocal10;
         sub_0000000140AEC670((Object_140AE80B0*)(&tLocal10), pArg2, pArg3);
-        int nLocal11 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
+        int nLocal11 = sub_0000000140382210((unsigned long long)((char*)sub_000000014039A0F0(pArg7) - (unsigned long long)nArg6));
         void* pLocal12 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal12, nLocal11, (void*)sub_0000000140AE9F40, &tLocal10);
     }
@@ -459,7 +459,7 @@ int sub_0000000140AE80B0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg
     {
             Object_140AE80B0_3 tLocal13;
         sub_0000000140AEC890((Object_140AE80B0*)(&tLocal13), pArg2);
-        int nLocal14 = sub_0000000140382210((unsigned long long)((char*)size(pArg7) - (unsigned long long)nArg6));
+        int nLocal14 = sub_0000000140382210((unsigned long long)((char*)sub_000000014039A0F0(pArg7) - (unsigned long long)nArg6));
         void* pLocal15 = sub_0000000140AEC9F0(pArg7, (void*)(unsigned long long)nArg6);
         return sub_0000000140AE9960(nArg1, pLocal15, nLocal14, (void*)sub_0000000140AEA000, &tLocal13);
     }
@@ -897,7 +897,7 @@ static bool sub_0000000140AE9840(unsigned char nArg1, void* pArg2, void* pArg3, 
         *(int*)((char*)pArg3 + (long long)nArg4) = -1;
         return false;
     }
-    *(int*)((char*)pArg3 + (long long)nArg4) = sub_00000001409251D0(pArg9, (long long)(&tLocal2), nLocal1);
+    *(int*)((char*)pArg3 + (long long)nArg4) = sub_00000001409251D0((blz::vector<char>*)pArg9, (const char*)&tLocal2, nLocal1);
     return true;
 }
 

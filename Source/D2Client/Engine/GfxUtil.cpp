@@ -135,12 +135,6 @@ struct Reported
     char n00[4];                            // 0x00
     char n04;                               // 0x04
 };
-class bc
-{
-public:
-    static IAllocator_415AEB00* AllocatorInstance();   // 0x00000001436E8960
-};
-
 extern int g_0000000149E81230[];   // 0x0000000149E81230
 extern int g_0000000149E81270[];   // 0x0000000149E81270
 extern int g_0000000149E812C0[];   // 0x0000000149E812C0
@@ -244,8 +238,7 @@ void sub_00000001405F3460(Object_1405F3460** pArg1, unsigned int* pArg2)
     while (pLocal1)
     {
         Object_1405F3460* pLocal2 = pLocal1->p10;
-        IAllocator_415AEB00* pLocal3 = bc::AllocatorInstance();
-        pLocal3->pVtbl->p20(pLocal3, pLocal1);
+        bc::AllocatorInstance().Free(pLocal1);
         *pArg2 = (unsigned int)((unsigned long long)*pArg2 - 24);
         pLocal1 = pLocal2;
     }
