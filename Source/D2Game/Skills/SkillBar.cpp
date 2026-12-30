@@ -941,9 +941,9 @@ int sub_0000000140E416B0(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, D
     if (!pLocal4)
         return 0;
     UNITS_StoreOwner(pLocal4, pArg2);
-    void* pLocal5 = &pArg1->colossalData.t58;
+    D2ColossalGuids& tMinionGUIDs = pArg1->colossalData.tMinionGUIDs;
     int nLocal6 = UnitGetIdEx(pLocal4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillBar.cpp", 0x572);
-    sub_0000000140CC7990(pLocal5, &nLocal6);
+    sub_0000000140CC7990(&tMinionGUIDs, &nLocal6);
     if ((*(Fn_140E416B0*)&pArg4->pfnDone))
         (*(Fn_140E416B0*)&pArg4->pfnDone)(pArg1, pLocal4);
     return 1;

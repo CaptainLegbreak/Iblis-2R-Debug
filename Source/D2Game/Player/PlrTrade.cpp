@@ -42,16 +42,11 @@ struct D2RecipeStrc;
 struct D2TradeBufferStrc;
 struct D2TradeCommandStrc;
 struct D2TradeDoneStrc;
-struct D2TradeItemStrc;
-struct D2TradeItemsStrc;
 struct D2TradeListItemStrc;
 struct D2TradeListStrc;
 struct D2TradeMoveStrc;
 struct D2TradeOtherStrc;
-struct D2TradePlaceStrc;
-struct D2TradePlacesStrc;
 struct D2TradeRequestStrc;
-struct D2TradeStateStrc;
 struct D2UndoA;
 struct D2UndoB;
 struct D2UndoBuffer;
@@ -73,7 +68,6 @@ struct Object_140DC2BB0;
 struct Object_140DC4030;
 struct Object_140DB14A0_5;
 struct Object_140DB14A0_6;
-struct Object_140DB83F0;
 struct Object_140DB14A0_9;
 struct Object_140BB1810;
 struct Object_140DB5380;
@@ -414,22 +408,6 @@ struct D2TradeDoneStrc
     int nOtherId;                           // 0x02
 };
 #pragma pack(pop)
-struct D2TradeItemStrc
-{
-    int nItemId;                            // 0x00
-    int nKind;                              // 0x04
-    int nPage;                              // 0x08
-    unsigned short nX;                      // 0x0C
-    unsigned short nY;                      // 0x0E
-    int n10;                                // 0x10
-};
-struct D2TradeItemsStrc
-{
-    void* ap00[3];                          // 0x00
-
-    void clear();   // 0x0000000140C8E930
-    void push_back(D2TradeItemStrc&& tItem);   // 0x0000000140DC1B40
-};
 #pragma pack(push, 1)
 struct D2TradeListItemStrc
 {
@@ -475,40 +453,9 @@ struct D2TradeOtherStrc
     unsigned char nY;                       // 0x08
 };
 #pragma pack(pop)
-struct D2TradePlaceStrc
-{
-    int nItemId;                            // 0x00
-    unsigned char nKind;                    // 0x04
-    unsigned char nBodyLoc;                 // 0x05
-    unsigned char nPage;                    // 0x06
-    unsigned short nX;                      // 0x08
-    unsigned short nY;                      // 0x0A
-};
-struct D2TradePlacesStrc
-{
-    void* ap00[3];                          // 0x00
-
-    void clear();   // 0x0000000140C8E990
-    void push_back(D2TradePlaceStrc&& tPlace);   // 0x0000000140DC1C30
-};
 struct D2TradeRequestStrc
 {
     int nId;                                // 0x00
-};
-struct D2TradeStateStrc
-{
-    int nOtherId;                           // 0x00
-    int nTradeId;                           // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int nAgreedId;                          // 0x10
-    int nKind;                              // 0x14
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x17];
-    unsigned char n30;                      // 0x30
-    char _unk0x31[0x17];
-    D2TradeItemsStrc tItems;                // 0x48
-    D2TradePlacesStrc tPlaces;              // 0x60
 };
 struct Object_140DB70E0_6
 {
@@ -566,17 +513,6 @@ struct Object_140DC2BB0
 struct Object_140DB8C70_10
 {
     long long _unk0x00[6];
-};
-struct Object_140DB83F0
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x10];
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x2F];
-    unsigned char n48;                      // 0x48
-    char _unk0x49[0x17];
-    unsigned char n60;                      // 0x60
 };
 struct Object_140DB14A0_5
 {
@@ -646,7 +582,7 @@ struct Object_140DB14A0_2
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
-    Object_140DB83F0* p10;                  // 0x10
+    D2ClientTradeStrc* p10;                  // 0x10
 };
 struct Object_140DB70E0_3
 {
@@ -1199,7 +1135,7 @@ static int PLRTRADE_CountCubeItems(void* pArg1);
 int sub_0000000140DB6D80(void* pArg1, void* pArg2, void* pArg3);
 int sub_0000000140DB6E10(D2GameStrc* game, UNIT* unit, QuestArgs* args);
 static bool sub_0000000140DB6E60(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3, int nArg4, Object_140DB6E60** pArg5, SCLIENT** pArg6, UNIT** pArg7);
-static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2TradeStateStrc** pArg3, SCLIENT** pArg4, UNIT** pArg5);
+static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2ClientTradeStrc** pArg3, SCLIENT** pArg4, UNIT** pArg5);
 static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);
 static bool sub_0000000140DB78F0_CanTrade(UNIT* hPlayer, UNIT* hOther);
 static void sub_0000000140DB7A60(D2GameStrc* pArg1, UNIT* pArg2);
@@ -1207,16 +1143,16 @@ static void sub_0000000140DB7C20(D2GameStrc* pArg1, UNIT* pArg2);
 static void sub_0000000140DB7C70(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);
 static void sub_0000000140DB7CE0(void* pArg1, void* pArg2, int nArg3);
 static int sub_0000000140DB7D40_AnswerTrade(D2GameStrc* ptGame, UNIT* hPlayer, SCLIENT* ptClient, D2TradeRequestStrc* ptRequest, bool bAccept);
-static int sub_0000000140DB7F70(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2TradeStateStrc* pArg4);
-static int sub_0000000140DB8000(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2TradeStateStrc* pArg4);
-static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3, D2TradeStateStrc* pArg4, UNIT* pArg5, D2TradeStateStrc* pArg6);
-static bool sub_0000000140DB83F0(void* pArg1, Object_140DB83F0* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);
-static bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2TradeStateStrc* pArg4, void*, void* pArg6, D2TradeStateStrc* pArg7);
+static int sub_0000000140DB7F70(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2ClientTradeStrc* pArg4);
+static int sub_0000000140DB8000(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2ClientTradeStrc* pArg4);
+static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3, D2ClientTradeStrc* pArg4, UNIT* pArg5, D2ClientTradeStrc* pArg6);
+static bool sub_0000000140DB83F0(void* pArg1, D2ClientTradeStrc* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);
+static bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2ClientTradeStrc* pArg4, void*, void* pArg6, D2ClientTradeStrc* pArg7);
 static bool sub_0000000140DB9B00(void* pArg1, void* pArg2, void* pArg3);
-static bool sub_0000000140DB9B70(Object_140DB83F0* pArg1, Object_140DB83F0* pArg2);
-static int sub_0000000140DBA260(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2TradeStateStrc* pArg4, UNIT* pArg5, SCLIENT* pArg6, D2TradeStateStrc* pArg7);
+static bool sub_0000000140DB9B70(D2ClientTradeStrc* pArg1, D2ClientTradeStrc* pArg2);
+static int sub_0000000140DBA260(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2ClientTradeStrc* pArg4, UNIT* pArg5, SCLIENT* pArg6, D2ClientTradeStrc* pArg7);
 static bool sub_0000000140DBA3C0_UnpackTrade(D2GameStrc* ptGame, const D2PackedTradeStrc* ptPacked, D2TradeCommandStrc** pptTrade, D2TradeBufferStrc& tBuffer);
-static unsigned char sub_0000000140DBAA90(void* pArg1, void* pArg2, void* pArg3, D2TradeStateStrc* pArg4);
+static unsigned char sub_0000000140DBAA90(void* pArg1, void* pArg2, void* pArg3, D2ClientTradeStrc* pArg4);
 static bool sub_0000000140DBAB70(UNIT* pArg1, UNIT* pArg2);
 static int sub_0000000140DBAD90(UNIT* pArg1, int nArg2);
 static int sub_0000000140DBAEC0(int nArg1);
@@ -1264,8 +1200,8 @@ extern "C" void* memset(void*, int, unsigned long long);
 // 0x0000000140DB1370
 void sub_0000000140DB1370(void* pArg1, void* pArg2, void* pArg3)
 {
-    D2TradeStateStrc* pLocal1;
-    ClientGetTradeState((SCLIENT*)pArg2, (D2TradeStateStrc**)((void**)(&pLocal1)));
+    D2ClientTradeStrc* pLocal1;
+    ClientGetTradeState((SCLIENT*)pArg2, (D2ClientTradeStrc**)((void**)(&pLocal1)));
     if (!pLocal1->nOtherId)
     {
         return;
@@ -1309,8 +1245,8 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         return nLocal1;
     }
     unsigned char nLocal16 = pLocal15->n0D;
-    D2TradeStateStrc* pLocal17 = 0;
-    ClientGetTradeState((SCLIENT*)hClient, (D2TradeStateStrc**)((void**)(&pLocal17)));
+    D2ClientTradeStrc* pLocal17 = 0;
+    ClientGetTradeState((SCLIENT*)hClient, (D2ClientTradeStrc**)((void**)(&pLocal17)));
     Object_140DB14A0_2 tLocal19 = {};
     void* pLocal18 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 0, pLocal15->n09);
     if (pLocal18 && !StatsGetState((UNIT*)pLocal18, 186) && !StatsGetState((UNIT*)pLocal18, 7) && pLocal18 != pArg2)
@@ -1319,7 +1255,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         if (tLocal19.p00)
         {
             tLocal19.p08 = pLocal18;
-            ClientGetTradeState((SCLIENT*)tLocal19.p00, (D2TradeStateStrc**)((void**)(&tLocal19.p10)));
+            ClientGetTradeState((SCLIENT*)tLocal19.p00, (D2ClientTradeStrc**)((void**)(&tLocal19.p10)));
         }
     }
     Object_140DC2BB0 tLocal20;
@@ -1354,14 +1290,14 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     if (sub_0000000140DC3CC0((Object_140DB14A0_5*)(&tLocal23)) && sub_0000000140DC4030((Object_140DC4030*)(&tLocal22)))
     {
         ++pLocal17->nTradeId;
-        ++tLocal19.p10->n04;
+        ++tLocal19.p10->nTradeId;
         pLocal17->n0C = pLocal15->n05;
-        sub_0000000140DC2720(&pLocal17->n18, &pLocal17->n30);
-        sub_0000000140C8E9F0(&pLocal17->n18);
+        sub_0000000140DC2720(&pLocal17->tOffer, &pLocal17->tLastOffer);
+        pLocal17->tOffer.clear();
         int nLocal26 = 0;
         for (; nLocal26 < nLocal16; ++nLocal26)
         {
-            void* pLocal27 = &pLocal17->n18;
+            void* pLocal27 = &pLocal17->tOffer;
             tLocal28.n00 = *(int*)((char*)pLocal15 + (long long)nLocal26 * 16 + 14);
             tLocal28.n04 = *(int*)((char*)pLocal15 + (long long)nLocal26 * 16 + 22);
             tLocal28.n08 = *(int*)((char*)pLocal15 + (long long)nLocal26 * 16 + 18);
@@ -1375,7 +1311,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
             sub_0000000140DC3340(&tLocal13);
             return nLocal3;
         }
-        if (!sub_0000000140DB8080((D2GameStrc*)pArg1, (SCLIENT*)hClient, (UNIT*)pArg2, pLocal17, (UNIT*)tLocal19.p08, (D2TradeStateStrc*)tLocal19.p10) || !sub_0000000140DB8080((D2GameStrc*)pArg1, (SCLIENT*)(tLocal19.p00), (UNIT*)tLocal19.p08, (D2TradeStateStrc*)tLocal19.p10, (UNIT*)pArg2, pLocal17))
+        if (!sub_0000000140DB8080((D2GameStrc*)pArg1, (SCLIENT*)hClient, (UNIT*)pArg2, pLocal17, (UNIT*)tLocal19.p08, (D2ClientTradeStrc*)tLocal19.p10) || !sub_0000000140DB8080((D2GameStrc*)pArg1, (SCLIENT*)(tLocal19.p00), (UNIT*)tLocal19.p08, (D2ClientTradeStrc*)tLocal19.p10, (UNIT*)pArg2, pLocal17))
         {
             int nLocal4 = sub_0000000140DB7D40_AnswerTrade((D2GameStrc*)pArg1, (UNIT*)pArg2, (SCLIENT*)hClient, (D2TradeRequestStrc*)pLocal17, 0);
             sub_0000000140DC3340(&tLocal13);
@@ -1399,12 +1335,12 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
     pLocal17->nTradeId = 1;
     pLocal17->nAgreedId = 0;
     pLocal17->n0C = pLocal15->n05;
-    sub_0000000140C8E9F0(&pLocal17->n30);
-    sub_0000000140C8E9F0(&pLocal17->n18);
+    pLocal17->tLastOffer.clear();
+    pLocal17->tOffer.clear();
     int nLocal30 = 0;
     for (; nLocal30 < nLocal16; ++nLocal30)
     {
-        void* pLocal31 = &pLocal17->n18;
+        void* pLocal31 = &pLocal17->tOffer;
         tLocal28.n10 = *(int*)((char*)pLocal15 + (long long)nLocal30 * 16 + 14);
         tLocal28.n14 = *(int*)((char*)pLocal15 + (long long)nLocal30 * 16 + 22);
         tLocal28.n18 = *(int*)((char*)pLocal15 + (long long)nLocal30 * 16 + 18);
@@ -1418,7 +1354,7 @@ int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4)
         sub_0000000140DC3340(&tLocal13);
         return nLocal7;
     }
-    if (!sub_0000000140DB8080((D2GameStrc*)pArg1, (SCLIENT*)(tLocal19.p00), (UNIT*)tLocal19.p08, (D2TradeStateStrc*)tLocal19.p10, (UNIT*)pArg2, pLocal17))
+    if (!sub_0000000140DB8080((D2GameStrc*)pArg1, (SCLIENT*)(tLocal19.p00), (UNIT*)tLocal19.p08, (D2ClientTradeStrc*)tLocal19.p10, (UNIT*)pArg2, pLocal17))
     {
         int nLocal8 = sub_0000000140DB7D40_AnswerTrade((D2GameStrc*)pArg1, (UNIT*)pArg2, (SCLIENT*)hClient, (D2TradeRequestStrc*)pLocal17, 0);
         sub_0000000140DC3340(&tLocal13);
@@ -1442,7 +1378,7 @@ int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const vo
     D2TradeCommandStrc* ptTrade = nullptr;
     if (!sub_0000000140DBA3C0_UnpackTrade(ptGame, ptPacked, &ptTrade, tBuffer))
         return 2;
-    D2TradeStateStrc* ptState = nullptr;
+    D2ClientTradeStrc* ptState = nullptr;
     ClientGetTradeState(hClient, &ptState);
     if (ptTrade->n0B && (ptTrade->n01 == ptState->nOtherId || ptState->nOtherId == 0))
     {
@@ -1463,7 +1399,7 @@ int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const vo
         else
             ptState->nAgreedId = 0;
         SCLIENT* ptOtherClient = nullptr;
-        D2TradeStateStrc* ptOtherState = nullptr;
+        D2ClientTradeStrc* ptOtherState = nullptr;
         UNIT* hOther = nullptr;
         if (!sub_0000000140DB7030(ptGame, (Object_140DB7030*)ptState, &ptOtherState, &ptOtherClient, &hOther))
             return sub_0000000140DB7D40_AnswerTrade(ptGame, hPlayer, hClient, (D2TradeRequestStrc*)ptState, false);
@@ -1479,7 +1415,7 @@ int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const vo
         switch (nResult)
         {
         case 0:
-            if (!((bool(*)(D2GameStrc*, SCLIENT*, UNIT*, D2TradeStateStrc*, UNIT*, D2TradeStateStrc*))sub_0000000140DB8080)(ptGame, hClient, hPlayer, ptState, hOther, ptOtherState) || !((bool(*)(D2GameStrc*, SCLIENT*, UNIT*, D2TradeStateStrc*, UNIT*, D2TradeStateStrc*))sub_0000000140DB8080)(ptGame, ptOtherClient, hOther, ptOtherState, hPlayer, ptState))
+            if (!((bool(*)(D2GameStrc*, SCLIENT*, UNIT*, D2ClientTradeStrc*, UNIT*, D2ClientTradeStrc*))sub_0000000140DB8080)(ptGame, hClient, hPlayer, ptState, hOther, ptOtherState) || !((bool(*)(D2GameStrc*, SCLIENT*, UNIT*, D2ClientTradeStrc*, UNIT*, D2ClientTradeStrc*))sub_0000000140DB8080)(ptGame, ptOtherClient, hOther, ptOtherState, hPlayer, ptState))
                 return sub_0000000140DB7D40_AnswerTrade(ptGame, hPlayer, hClient, (D2TradeRequestStrc*)ptState, true);
             return 0;
         case 1:
@@ -2888,7 +2824,7 @@ static bool sub_0000000140DB6E60(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3,
         if (pLocal2 == pArg2)
             continue;
         Object_140DB6E60* pState = nullptr;
-        ClientGetTradeState((SCLIENT*)(pLocal2), (D2TradeStateStrc**)((void**)(&pState)));
+        ClientGetTradeState((SCLIENT*)(pLocal2), (D2ClientTradeStrc**)((void**)(&pState)));
 #line 1544 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
         BC_ASSERT(pState);
         if (pState->n08 != nLocal1 || pState->n00 != nArg4)
@@ -2910,7 +2846,7 @@ static bool sub_0000000140DB6E60(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3,
 }
 
 // 0x0000000140DB7030
-static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2TradeStateStrc** pArg3, SCLIENT** pArg4, UNIT** pArg5)
+static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2ClientTradeStrc** pArg3, SCLIENT** pArg4, UNIT** pArg5)
 {
     if (pArg2->n00 == 0 || pArg2->n08 == -1)
         return false;
@@ -2922,7 +2858,7 @@ static bool sub_0000000140DB7030(D2GameStrc* pArg1, Object_140DB7030* pArg2, D2T
         return false;
     *pArg5 = pLocal1;
     *pArg4 = pLocal2;
-    ClientGetTradeState((SCLIENT*)(pLocal2), (D2TradeStateStrc**)((void**)pArg3));
+    ClientGetTradeState((SCLIENT*)(pLocal2), (D2ClientTradeStrc**)((void**)pArg3));
     return true;
 }
 
@@ -3145,7 +3081,7 @@ static int sub_0000000140DB7D40_AnswerTrade(D2GameStrc* ptGame, UNIT* hPlayer, S
     SCLIENT* ptOther = nullptr;
     D2TradeRequestStrc* ptOtherRequest = nullptr;
     UNIT* hOther = nullptr;
-    bool bFound = sub_0000000140DB7030(ptGame, (Object_140DB7030*)ptRequest, (D2TradeStateStrc**)(&ptOtherRequest), &ptOther, &hOther);
+    bool bFound = sub_0000000140DB7030(ptGame, (Object_140DB7030*)ptRequest, (D2ClientTradeStrc**)(&ptOtherRequest), &ptOther, &hOther);
     if (!bFound)
         bFound = sub_0000000140DB6E60(ptGame, ptClient, hPlayer, ptRequest->nId, (Object_140DB6E60**)(&ptOtherRequest), &ptOther, &hOther);
     if (bFound)
@@ -3171,7 +3107,7 @@ static int sub_0000000140DB7D40_AnswerTrade(D2GameStrc* ptGame, UNIT* hPlayer, S
 }
 
 // 0x0000000140DB7F70
-static int sub_0000000140DB7F70(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2TradeStateStrc* pArg4)
+static int sub_0000000140DB7F70(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2ClientTradeStrc* pArg4)
 {
     sub_0000000140DB7D40_AnswerTrade(pArg1, pArg2, pArg3, (D2TradeRequestStrc*)pArg4, 0);
     pArg4->nKind = 1;
@@ -3185,7 +3121,7 @@ static int sub_0000000140DB7F70(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, 
 }
 
 // 0x0000000140DB8000
-static int sub_0000000140DB8000(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2TradeStateStrc* pArg4)
+static int sub_0000000140DB8000(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2ClientTradeStrc* pArg4)
 {
     if (pArg4->nOtherId != 0)
         return 1;
@@ -3200,7 +3136,7 @@ static int sub_0000000140DB8000(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, 
 }
 
 // 0x0000000140DB8080
-static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3, D2TradeStateStrc* pArg4, UNIT* pArg5, D2TradeStateStrc* pArg6)
+static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3, D2ClientTradeStrc* pArg4, UNIT* pArg5, D2ClientTradeStrc* pArg6)
 {
     int nLocal1 = pArg4->nOtherId;
     int nLocal2 = pArg4->nTradeId;
@@ -3211,10 +3147,10 @@ static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNI
     }
     Object_140DB70E0 tLocal3;
     Object_140DB70E0* pLocal4 = &tLocal3;
-    void* pLocal5 = sub_0000000140DC3280(pLocal4, &pArg6->n30);
+    void* pLocal5 = sub_0000000140DC3280(pLocal4, &pArg6->tLastOffer);
     Object_140DB70E0 tLocal6;
     Object_140DB70E0* pLocal7 = &tLocal6;
-    void* pLocal8 = sub_0000000140DC3280(pLocal7, &pArg6->n18);
+    void* pLocal8 = sub_0000000140DC3280(pLocal7, &pArg6->tOffer);
     Object_140DB8080_4 tLocal9;
     sub_0000000140DB70E0(&tLocal9, pArg1, pArg2, pArg3, pLocal8, pLocal5);
     if (!sub_00000001406011D0(&tLocal9))
@@ -3225,12 +3161,12 @@ static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNI
     }
     if (*(void**)sub_0000000140601460(&tLocal9))
     {
-        sub_0000000140C8E9F0(&pArg6->n30);
+        sub_0000000140C8E9F0(&pArg6->tLastOffer);
         void* pLocal11;
-        void* pLocal12 = *(void**)sub_0000000140DC2F60(&pLocal11, &pArg6->n30);
+        void* pLocal12 = *(void**)sub_0000000140DC2F60(&pLocal11, &pArg6->tLastOffer);
         void* pLocal13 = pLocal12;
-        void* pLocal14 = sub_0000000140DC5230(&pArg6->n18);
-        void* pLocal15 = sub_0000000140DC5190(&pArg6->n18);
+        void* pLocal14 = sub_0000000140DC5230(&pArg6->tOffer);
+        void* pLocal15 = sub_0000000140DC5190(&pArg6->tOffer);
         void* pLocal16;
         sub_0000000140DC19C0((Object_140DC19C0_1*)(&pLocal16), (Object_140DC19C0*)pLocal15, pLocal14, pLocal13);
     }
@@ -3255,9 +3191,9 @@ static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNI
 }
 
 // 0x0000000140DB83F0
-static bool sub_0000000140DB83F0(void* pArg1, Object_140DB83F0* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
+static bool sub_0000000140DB83F0(void* pArg1, D2ClientTradeStrc* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
 {
-    void* pLocal1 = &pArg2->n60;
+    void* pLocal1 = &pArg2->tPlaces;
     Object_140DB83F0_1* pLocal2 = (Object_140DB83F0_1*)sub_0000000140DC5170(pLocal1);
     void* pLocal3 = sub_0000000140DC5210(pLocal1);
     for (; pLocal2 != pLocal3; pLocal2 = (Object_140DB83F0_1*)(&pLocal2->n0C))
@@ -3310,7 +3246,7 @@ static bool sub_0000000140DB83F0(void* pArg1, Object_140DB83F0* pArg2, void* pAr
         tLocal12.n00 = pLocal4->n00;
         sub_0000000140DAA4F0(pArg6, &tLocal12);
     }
-    void* pLocal13 = &pArg2->n18;
+    void* pLocal13 = &pArg2->tOffer;
     Object_140DB83F0_10* pLocal14 = (Object_140DB83F0_10*)sub_0000000140DC51B0(pLocal13);
     void* pLocal15 = sub_0000000140DC5250(pLocal13);
     for (; pLocal14 != pLocal15; pLocal14 = (Object_140DB83F0_10*)(&pLocal14->n10))
@@ -3331,7 +3267,7 @@ static bool sub_0000000140DB83F0(void* pArg1, Object_140DB83F0* pArg2, void* pAr
         tLocal19.n00 = pLocal16->n00;
         sub_0000000140DAA4F0(pArg4, &tLocal19);
     }
-    void* pLocal20 = &pArg2->n48;
+    void* pLocal20 = &pArg2->tItems;
     Object_140DB83F0_14* pLocal21 = (Object_140DB83F0_14*)sub_0000000140DC5150(pLocal20);
     void* pLocal22 = sub_0000000140DC51F0(pLocal20);
     for (; pLocal21 != pLocal22; pLocal21 = pLocal21 + 1)
@@ -3396,7 +3332,7 @@ bool sub_0000000140DB8910(UNIT* pArg1, int* pArg2)
 }
 
 // 0x0000000140DB8C70
-static bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2TradeStateStrc* pArg4, void*, void* pArg6, D2TradeStateStrc* pArg7)
+static bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2ClientTradeStrc* pArg4, void*, void* pArg6, D2ClientTradeStrc* pArg7)
 {
     Object_140DB8C70 tLocal1;
     sub_0000000140DC3250(&tLocal1);
@@ -3414,7 +3350,7 @@ static bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2TradeS
     sub_0000000140DC3220(&tLocal7);
     Object_140DB8C70_4 tLocal8;
     sub_0000000140DC3220(&tLocal8);
-    if (!sub_0000000140DB83F0(pArg1, (Object_140DB83F0*)pArg4, &tLocal1, &tLocal5, &tLocal3, &tLocal7))
+    if (!sub_0000000140DB83F0(pArg1, pArg4, &tLocal1, &tLocal5, &tLocal3, &tLocal7))
     {
         unsigned char nLocal9 = 0;
         sub_0000000140DC3500(&tLocal8);
@@ -3427,7 +3363,7 @@ static bool sub_0000000140DB8C70(void* pArg1, void* pArg2, void* pArg3, D2TradeS
         sub_0000000140DC3520(&tLocal1);
         return *(bool*)&nLocal9;
     }
-    if (!sub_0000000140DB83F0(pArg1, (Object_140DB83F0*)pArg7, &tLocal2, &tLocal6, &tLocal4, &tLocal8))
+    if (!sub_0000000140DB83F0(pArg1, pArg7, &tLocal2, &tLocal6, &tLocal4, &tLocal8))
     {
         unsigned char nLocal10 = 0;
         sub_0000000140DC3500(&tLocal8);
@@ -3670,7 +3606,7 @@ static bool sub_0000000140DB9B00(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140DB9B70
-static bool sub_0000000140DB9B70(Object_140DB83F0* pArg1, Object_140DB83F0* pArg2)
+static bool sub_0000000140DB9B70(D2ClientTradeStrc* pArg1, D2ClientTradeStrc* pArg2)
 {
     Object_140DB9B70 tLocal2 = {};
     Object_140DB9B70* pLocal1 = (Object_140DB9B70*)(&tLocal2);
@@ -3683,8 +3619,8 @@ static bool sub_0000000140DB9B70(Object_140DB83F0* pArg1, Object_140DB83F0* pArg
     void* pLocal7 = ((Object_140DB9B70_3*)sub_0000000140DC0720(&pLocal8, &tLocal3))->p00;
     void* pLocal9 = pLocal7;
     void* pLocal10 = pLocal9;
-    void* pLocal11 = sub_0000000140DC1E10(&pArg1->n48);
-    void* pLocal12 = sub_0000000140DC1980(&pArg1->n48);
+    void* pLocal11 = sub_0000000140DC1E10(&pArg1->tItems);
+    void* pLocal12 = sub_0000000140DC1980(&pArg1->tItems);
     void* pLocal13;
     ((void*(*)(Object_140DC1A50_2*, Object_140DBDD90*, void*, void*, unsigned char))sub_0000000140DC1A50)((Object_140DC1A50_2*)(&pLocal13), (Object_140DBDD90*)pLocal12, pLocal11, pLocal10, nLocal6);
     Object_140DB9B70_1 tLocal14;
@@ -3696,18 +3632,18 @@ static bool sub_0000000140DB9B70(Object_140DB83F0* pArg1, Object_140DB83F0* pArg
     void* pLocal18 = ((Object_140DB9B70_3*)sub_0000000140DC0720(&pLocal19, &tLocal14))->p00;
     void* pLocal20 = pLocal18;
     void* pLocal21 = pLocal20;
-    void* pLocal22 = sub_0000000140DC1E10(&pArg2->n48);
-    void* pLocal23 = sub_0000000140DC1980(&pArg2->n48);
+    void* pLocal22 = sub_0000000140DC1E10(&pArg2->tItems);
+    void* pLocal23 = sub_0000000140DC1980(&pArg2->tItems);
     void* pLocal24;
     ((void*(*)(Object_140DC1A50_2*, Object_140DBDD90*, void*, void*, unsigned char))sub_0000000140DC1A50)((Object_140DC1A50_2*)(&pLocal24), (Object_140DBDD90*)pLocal23, pLocal22, pLocal21, nLocal17);
-    if (sub_0000000140DC58D0(&tLocal3) != sub_0000000140DC58F0(&pArg2->n18))
+    if (sub_0000000140DC58D0(&tLocal3) != sub_0000000140DC58F0(&pArg2->tOffer))
     {
         unsigned char nLocal25 = 0;
         ((Buffer_140C8B920*)(&tLocal14))->Buffer_140C8B920::~Buffer_140C8B920();
         ((Buffer_140C8B920*)(&tLocal3))->Buffer_140C8B920::~Buffer_140C8B920();
         return *(bool*)&nLocal25;
     }
-    if (sub_0000000140DC58D0(&tLocal14) != sub_0000000140DC58F0(&pArg1->n18))
+    if (sub_0000000140DC58D0(&tLocal14) != sub_0000000140DC58F0(&pArg1->tOffer))
     {
         unsigned char nLocal26 = 0;
         ((Buffer_140C8B920*)(&tLocal14))->Buffer_140C8B920::~Buffer_140C8B920();
@@ -3715,9 +3651,9 @@ static bool sub_0000000140DB9B70(Object_140DB83F0* pArg1, Object_140DB83F0* pArg
         return *(bool*)&nLocal26;
     }
     Object_140DB70E0 tLocal27;
-    sub_0000000140DC3280(&tLocal27, &pArg2->n18);
+    sub_0000000140DC3280(&tLocal27, &pArg2->tOffer);
     Object_140DB70E0 tLocal28;
-    sub_0000000140DC3280(&tLocal28, &pArg1->n18);
+    sub_0000000140DC3280(&tLocal28, &pArg1->tOffer);
     Object_140DB9B70_9 tLocal30 = {};
     Object_140DB9B70_9* pLocal29 = (Object_140DB9B70_9*)(&tLocal30);
     unsigned char nLocal31 = pLocal29->n00;
@@ -3793,14 +3729,14 @@ static bool sub_0000000140DB9B70(Object_140DB83F0* pArg1, Object_140DB83F0* pArg
 }
 
 // 0x0000000140DBA260
-static int sub_0000000140DBA260(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2TradeStateStrc* pArg4, UNIT* pArg5, SCLIENT* pArg6, D2TradeStateStrc* pArg7)
+static int sub_0000000140DBA260(D2GameStrc* pArg1, UNIT* pArg2, SCLIENT* pArg3, D2ClientTradeStrc* pArg4, UNIT* pArg5, SCLIENT* pArg6, D2ClientTradeStrc* pArg7)
 {
     bool bLocal1 = (*(unsigned int*)&pArg4->nOtherId) > 0 && (*(unsigned int*)&pArg4->nOtherId) == (*(unsigned int*)&pArg7->nOtherId) && (*(unsigned int*)&pArg4->nAgreedId) > 0 && (*(unsigned int*)&pArg4->nAgreedId) == pArg4->nTradeId && (*(unsigned int*)&pArg4->nAgreedId) == (*(unsigned int*)&pArg7->nAgreedId) && pArg7->nTradeId == pArg4->nTradeId;
     if (!bLocal1)
         return 0;
-    if (!sub_0000000140DB9B70((Object_140DB83F0*)pArg4, (Object_140DB83F0*)pArg7))
+    if (!sub_0000000140DB9B70(pArg4, pArg7))
         return 1;
-    if (!sub_0000000140DB9B00(pArg1, &pArg4->n18, &pArg7->n18))
+    if (!sub_0000000140DB9B00(pArg1, &pArg4->tOffer, &pArg7->tOffer))
         return 1;
     if (!sub_0000000140DB8C70(pArg1, pArg3, pArg2, pArg4, pArg6, pArg5, pArg7))
         return 1;
@@ -3927,15 +3863,15 @@ static bool sub_0000000140DBA3C0_UnpackTrade(D2GameStrc* ptGame, const D2PackedT
 }
 
 // 0x0000000140DBAA90
-static unsigned char sub_0000000140DBAA90(void* pArg1, void* pArg2, void* pArg3, D2TradeStateStrc* pArg4)
+static unsigned char sub_0000000140DBAA90(void* pArg1, void* pArg2, void* pArg3, D2ClientTradeStrc* pArg4)
 {
     Object_140DBAA90 tLocal1;
     Object_140DBAA90_1 tLocal2;
     tLocal2 = *(Object_140DBAA90_1*)sub_0000000140DC2B70(&tLocal1, &pArg1, &pArg2);
     Object_140DBAA90_1 tLocal3;
     tLocal3 = tLocal2;
-    void* pLocal4 = sub_0000000140DC5230(&pArg4->n18);
-    void* pLocal5 = sub_0000000140DC5190(&pArg4->n18);
+    void* pLocal4 = sub_0000000140DC5230(&pArg4->tOffer);
+    void* pLocal5 = sub_0000000140DC5190(&pArg4->tOffer);
     Object_140DBAA90_1 tLocal6;
     tLocal6 = tLocal3;
     if (sub_0000000140DC06B0(pLocal5, pLocal4, &tLocal6))

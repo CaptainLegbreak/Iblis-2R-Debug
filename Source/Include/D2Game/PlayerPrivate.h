@@ -62,7 +62,7 @@ struct D2TaskQueueStrc;
 struct D2TextMessageStrc;
 struct D2TimeSpecStrc;
 struct D2TimeStrc;
-struct D2TradeStateStrc;
+struct D2ClientTradeStrc;
 struct D2UniqueItemsTxt;
 struct D2VersionError;
 struct D2WearError;
@@ -1477,7 +1477,7 @@ SCLIENT* CLIENTS_GetNext(SCLIENT*);   // 0x0000000140C83BD0
 int ClientGetState(void*);   // 0x0000000140C83BF0
 void ClientGetCharacterId(SCLIENT*, unsigned long long*);   // 0x0000000140C83E40
 void ClientGetAccountId(SCLIENT*, void**);   // 0x0000000140C83E80
-void ClientGetTradeState(SCLIENT*, D2TradeStateStrc**);   // 0x0000000140C83F60
+void ClientGetTradeState(SCLIENT*, D2ClientTradeStrc**);   // 0x0000000140C83F60
 void* sub_0000000140C83FA0(SCLIENT*);   // 0x0000000140C83FA0
 void sub_0000000140C83FD0(void*, void*, unsigned short, unsigned short, int, int);   // 0x0000000140C83FD0
 void CLIENTS_SetPlayerUnitAlive(void*);   // 0x0000000140C840B0

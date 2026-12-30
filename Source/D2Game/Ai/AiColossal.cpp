@@ -36,7 +36,6 @@ struct Object_140E989D0_2;
 struct D2MonStatsTxt;
 struct Object_140E992B0;
 struct Object_140E992B0_1;
-struct Object_140E992B0_3;
 struct Object_140E99490;
 struct Object_140E99490_1;
 struct Object_140E99930;
@@ -170,11 +169,6 @@ struct Object_140E992B0_1
 {
     char _unk0x00[0x1C4];
     unsigned short a1C4[1];
-};
-struct Object_140E992B0_3
-{
-    char _unk0x00[0x1A640];
-    unsigned char n1A640;               // 0x1A640
 };
 struct Object_140E99490
 {
@@ -368,9 +362,9 @@ void sub_0000000140E96DC0(D2GameStrc* pArg1)
         pLocal1->an18[nLocal2] = 0;
         pLocal1->an48[nLocal2] = 0;
     }
-    void* pLocal4 = &pArg1->colossalData.t58;
-    int* pLocal5 = (int*)sub_0000000140CC7920(pLocal4);
-    for (int* pLocal6 = (int*)sub_0000000140CC7960(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+    D2ColossalGuids& tMinionGUIDs = pArg1->colossalData.tMinionGUIDs;
+    int* pLocal5 = (int*)sub_0000000140CC7920(&tMinionGUIDs);
+    for (int* pLocal6 = (int*)sub_0000000140CC7960(&tMinionGUIDs); pLocal5 != pLocal6; ++pLocal5)
     {
         int* pLocal7 = pLocal5;
         if (!sub_0000000140E9A100(pArg1, *pLocal7))
@@ -397,11 +391,11 @@ void sub_0000000140E96FF0(D2GameStrc* pArg1, UNIT* pArg2)
         int nLocal2 = pArg1->nFrame;
         pArg1->colossalData.anB4[((Object_140E96FF0_2*)sub_00000001406A3800(&tLocal1))->n00] = nLocal2;
     }
-    if (sub_000000014068C050(&pArg1->colossalData.t30) == (void*)1)
+    if (pArg1->colossalData.tDeadGUIDs.size() == 1)
     {
-        void* pLocal3 = &pArg1->colossalData.t58;
-        Object_140E96FF0_3* pLocal4 = (Object_140E96FF0_3*)sub_0000000140CC7920(pLocal3);
-        void* pLocal5 = sub_0000000140CC7960(pLocal3);
+        D2ColossalGuids& tMinionGUIDs = pArg1->colossalData.tMinionGUIDs;
+        Object_140E96FF0_3* pLocal4 = (Object_140E96FF0_3*)sub_0000000140CC7920(&tMinionGUIDs);
+        void* pLocal5 = sub_0000000140CC7960(&tMinionGUIDs);
         for (; pLocal4 != pLocal5; pLocal4 = pLocal4 + 1)
         {
             Object_140E96FF0_3* pLocal6 = pLocal4;
@@ -412,33 +406,33 @@ void sub_0000000140E96FF0(D2GameStrc* pArg1, UNIT* pArg2)
             }
             SUNITDMG_KillMonster(pArg1, (UNIT*)pLocal7, 0, 1);
         }
-        sub_0000000140956BD0(&pArg1->colossalData.t58);
+        pArg1->colossalData.tMinionGUIDs.clear();
     }
     else
     {
         sub_0000000140E9A290(pArg1, pArg2);
     }
-    void* pLocal8 = &pArg1->colossalData.t30;
-    void* pLocal9 = sub_0000000140CC7960(&pArg1->colossalData.t30);
+    D2ColossalGuids& tDeadGUIDs = pArg1->colossalData.tDeadGUIDs;
+    void* pLocal9 = sub_0000000140CC7960(&pArg1->colossalData.tDeadGUIDs);
     Object_140E96FF0_5 tLocal10;
     tLocal10.n00 = UnitGetIdEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp", 490);
-    void* pLocal11 = sub_0000000140CC7960(&pArg1->colossalData.t30);
-    void* pLocal12 = sub_0000000140CC7920(&pArg1->colossalData.t30);
+    void* pLocal11 = sub_0000000140CC7960(&pArg1->colossalData.tDeadGUIDs);
+    void* pLocal12 = sub_0000000140CC7920(&pArg1->colossalData.tDeadGUIDs);
     void* pLocal13 = sub_0000000140E9BC30(pLocal12, pLocal11, &tLocal10);
-    sub_0000000140958E90(pLocal8, pLocal13, pLocal9);
-    if (sub_000000014068C050(&pArg1->colossalData.t30) == (void*)1)
+    sub_0000000140958E90(&tDeadGUIDs, pLocal13, pLocal9);
+    if (pArg1->colossalData.tDeadGUIDs.size() == 1)
     {
         (*(unsigned char*)&pArg1->colossalData.bColossalFight) = 1;
     }
     if ((*(unsigned char*)&pArg1->colossalData.bColossalFight))
     {
-        void* pLocal14 = SUNIT_GetServerUnit(pArg1, 1, ((Object_140E96FF0_6*)sub_0000000140E9CD40(&pArg1->colossalData.t30))->n00);
+        void* pLocal14 = SUNIT_GetServerUnit(pArg1, 1, ((Object_140E96FF0_6*)sub_0000000140E9CD40(&pArg1->colossalData.tDeadGUIDs))->n00);
         if (pLocal14)
         {
             sub_00000001409F4550(pLocal14, 0);
         }
     }
-    if (sub_0000000140E9CB30((Object_140E9CB30*)(&pArg1->colossalData.t30)))
+    if (sub_0000000140E9CB30((Object_140E9CB30*)&pArg1->colossalData.tDeadGUIDs))
     {
         Object_140E96FF0_9* pLocal15 = (Object_140E96FF0_9*)(*(Object_140E96FF0_7**)&pArg2->uTypeData)->p00;
         short nLocal16 = (short)pLocal15->a1C4[6];
@@ -819,7 +813,7 @@ void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3)
 }
 
 // 0x0000000140E992B0
-void sub_0000000140E992B0(Object_140E992B0_3* pArg1, void* pArg2, Object_140E992B0* pArg3)
+void sub_0000000140E992B0(D2GameStrc* pArg1, void* pArg2, Object_140E992B0* pArg3)
 {
     int nLocal1 = UnitGetIdEx((UNIT*)pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiColossal.cpp", 536);
     if (UnitIsDead((UNIT*)pArg2))
@@ -835,16 +829,16 @@ void sub_0000000140E992B0(Object_140E992B0_3* pArg1, void* pArg2, Object_140E992
     {
         hSummonSkill->pfnDone = (void*)((void(*)(Object_140E9A6F0*, void*))sub_0000000140E9A6F0);
     }
-    bool nLocal5 = sub_0000000140E9BB70(sub_0000000140CC7920(&pArg1->n1A640), sub_0000000140CC7960(&pArg1->n1A640), &nLocal1) == sub_0000000140CC7960(&pArg1->n1A640);
+    bool nLocal5 = sub_0000000140E9BB70(sub_0000000140CC7920(&pArg1->colossalData.tDeadGUIDs), sub_0000000140CC7960(&pArg1->colossalData.tDeadGUIDs), &nLocal1) == sub_0000000140CC7960(&pArg1->colossalData.tDeadGUIDs);
     if (nLocal5)
     {
-        void* pLocal6 = &pArg1->n1A640;
+        void* pLocal6 = &pArg1->colossalData.tDeadGUIDs;
         sub_0000000140E9CE20((Object_140E9CE20*)pLocal6, &nLocal1);
         sub_00000001409F4550(pArg2, 1);
         sub_0000000140E9DDD0(pArg1, (UNIT*)pArg2);
         return;
     }
-    if (sub_000000014068C050(&pArg1->n1A640) == (void*)1)
+    if (sub_000000014068C050(&pArg1->colossalData.tDeadGUIDs) == (void*)1)
     {
         sub_00000001409F4550(pArg2, 0);
         return;
@@ -1430,7 +1424,7 @@ int AICOLOSSAL_GetPercentAtLeastOne(int nValue, int nPercent)
 // 0x0000000140E9D560
 int sub_0000000140E9D560(D2GameStrc* pArg1)
 {
-    return ((int(*)(void*))sub_00000001403D26B0)((void*)(3 - (long long)sub_000000014068C050(&pArg1->colossalData.t30)));
+    return ((int(*)(void*))sub_00000001403D26B0)((void*)(3 - pArg1->colossalData.tDeadGUIDs.size()));
 }
 
 // 0x0000000140E9D5B0
@@ -1552,7 +1546,7 @@ void* GAME_ProcessColossalAI(void* pArg1, D2GameStrc* pArg2, void* pArg3)
 int sub_0000000140E9DC40(D2GameStrc* pArg1, UNIT* pArg2)
 {
     short nLocal1 = (*(short*)&pArg2->nClass);
-    void* pLocal2 = &pArg1->colossalData.t78;
+    void* pLocal2 = &pArg1->colossalData.tClassStacks;
     Object_140E9DC40_2 tLocal3;
     sub_0000000140E9CBE0((Object_140E9C8A0*)pLocal2, &tLocal3, &nLocal1);
     Object_140E9DC40_2 tLocal4;
@@ -1571,7 +1565,7 @@ void sub_0000000140E9DD50(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
     if (nArg3 <= 0)
         return;
     short nLocal1 = (*(short*)&pArg2->nClass);
-    void* pLocal2 = &pArg1->colossalData.t78;
+    void* pLocal2 = &pArg1->colossalData.tClassStacks;
     int* pLocal3 = (int*)sub_0000000140E9BFB0(pLocal2, &nLocal1);
     *pLocal3 += nArg3;
 }

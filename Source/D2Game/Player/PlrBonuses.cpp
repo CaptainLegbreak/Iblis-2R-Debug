@@ -177,17 +177,17 @@ void GameApplyClientBonuses(D2GameStrc* game, SCLIENT* hClient, UNIT* hPlayer)
     void* pLocal6;
     void* pLocal7 = *(void**)sub_0000000140E95930(&pLocal6, &nLocal5);
     void* pLocal8 = pLocal7;
-    void* pLocal9 = sub_0000000140E96830(&hClient->t150);
-    void* pLocal10 = sub_0000000140E96620(&hClient->t150);
+    void* pLocal9 = sub_0000000140E96830(&hClient->tBonuses);
+    void* pLocal10 = sub_0000000140E96620(&hClient->tBonuses);
     if (sub_0000000140E95820((Object_140E95240*)pLocal10, pLocal9, pLocal8))
         return;
     Object_140E94870_1 tLocal11;
     sub_0000000140E95B30(&tLocal11);
     Object_140E95DA0 tLocal12;
     sub_0000000140E95890(&tLocal12, &tLocal11, &game, &hPlayer);
-    void* pLocal13 = &hClient->t150;
-    Object_140E95240* pLocal14 = (Object_140E95240*)sub_0000000140E96620(pLocal13);
-    for (Object_140E95240* pLocal15 = (Object_140E95240*)sub_0000000140E96830(pLocal13); pLocal14 != pLocal15; ++pLocal14)
+    D2ClientBonuses& tBonuses = hClient->tBonuses;
+    Object_140E95240* pLocal14 = (Object_140E95240*)sub_0000000140E96620(&tBonuses);
+    for (Object_140E95240* pLocal15 = (Object_140E95240*)sub_0000000140E96830(&tBonuses); pLocal14 != pLocal15; ++pLocal14)
     {
         Object_140E95240* pLocal16 = pLocal14;
         if (nLocal5 > pLocal16->n28)

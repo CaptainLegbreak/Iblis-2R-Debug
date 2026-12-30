@@ -19,7 +19,6 @@
 #define GAME_MODE(ptGame) ((ptGame)->nGameType == GameType::Local && (ptGame)->bIsLadderGame ? 1 : 2)
 #define TEST_MODE(anFlags, nMode) (((anFlags)[(nMode) >> 3] & gdwBitMasks[(nMode) & 7]) ? true : false)
 
-struct Class_140BA3D00;
 struct D2Array_140C73160;
 struct D2Array_140C731C0;
 struct D2BoolByte;
@@ -30,8 +29,6 @@ struct D2FoundMoverStrc;
 struct D2FoundPlaceStrc;
 struct D2GuidStrc;
 struct D2InventoryStrc;
-struct D2ItemAuraListStrc;
-struct D2ItemAuraStrc;
 struct D2ItemMoverStrc;
 struct D2ItemSpotStrc;
 struct D2MovedItemsStrc;
@@ -184,11 +181,6 @@ enum
     UNIT_STATE_ADVANCEDSTASH = 209,
 };
 
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
 struct D2Array_140C73160
 {
     void*& operator[](unsigned long long);   // 0x0000000140C73160
@@ -233,23 +225,6 @@ struct D2FoundPlaceStrc
 struct D2GuidStrc
 {
     unsigned char an00[16];                 // 0x00
-};
-struct D2ItemAuraListStrc
-{
-    D2ItemAuraStrc* First();   // 0x0000000140C74C10
-    D2ItemAuraStrc* End();   // 0x0000000140C74CE0
-    void Remove(D2ItemAuraStrc* ptAura);   // 0x0000000140C74D00
-    void Add(const D2ItemAuraStrc& tAura);   // 0x0000000140C74DF0
-};
-struct D2ItemAuraStrc
-{
-    int nItemGUID;                          // 0x00
-    int nState;                             // 0x04
-    int nTimer;                             // 0x08
-    int nSkill;                             // 0x0C
-    int nCastId;                            // 0x10
-
-    D2ItemAuraStrc();                       // 0x0000000140C73090
 };
 struct D2ItemMoverStrc
 {
@@ -1197,20 +1172,20 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
             nAuraState = ptSkillsTxt->wAuraState;
         if (nNewValue)
         {
-            D2ItemAuraStrc* ptAura = (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).End();
+            D2ItemAuraStrc* ptAura = ptGame->savedActiveItemAuras.End();
             if (UnitTestFlagEx(hUnit, (unsigned int)0x80000000))
             {
                 D2SameAuraStrc tKey(nItemGUID, nAuraState, nAuraSkill);
-                ptAura = ((D2ItemAuraStrc*(*)(D2ItemAuraStrc*, D2ItemAuraStrc*, D2SameAuraStrc))sub_0000000140C72700)((*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).First(), (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).End(), tKey);
+                ptAura = ((D2ItemAuraStrc*(*)(D2ItemAuraStrc*, D2ItemAuraStrc*, D2SameAuraStrc))sub_0000000140C72700)(ptGame->savedActiveItemAuras.First(), ptGame->savedActiveItemAuras.End(), tKey);
             }
-            if (ptAura != (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).End())
+            if (ptAura != ptGame->savedActiveItemAuras.End())
             {
                 int nCastId = ptAura->nCastId;
                 SKILLITEM_ActivateAura(ptGame, hUnit, nItemGUID, nAuraSkill, nAuraLevel, nCastId);
                 EVENT_DeleteEvent(ptGame, hUnit, 9, nItemGUID);
                 int nTimer = ptAura->nTimer;
                 EVENT_SetEvent(ptGame, hUnit, 9, nTimer, nItemGUID, nAuraSkill, nCastId);
-                (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).Remove(ptAura);
+                ptGame->savedActiveItemAuras.Remove(ptAura);
             }
             else
             {
@@ -1233,7 +1208,7 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
                 tAura.nCastId = GameGetNextCastId(ptGame);
             }
             tAura.nSkill = nAuraSkill;
-            (*(D2ItemAuraListStrc*)&ptGame->savedActiveItemAuras).Add(tAura);
+            ptGame->savedActiveItemAuras.Add(tAura);
         }
         else
         {
@@ -1592,8 +1567,8 @@ bool sub_0000000140C63960(D2GameStrc* pArg1, void* pArg2)
     if (!pLocal9)
     {
         int nLocal10 = DUNGEON_GetTownLevelIdFromActNo(pArg1->gameVersion, nLocal8);
-        void* pLocal11 = &pArg1->tActs;
-        void* pLocal12 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal11)->operator[]((void*)(unsigned long long)(unsigned int)nLocal8))->tSeed);
+        D2GameActs& tActs = pArg1->tActs;
+        void* pLocal12 = tActs[(unsigned int)nLocal8];
         unsigned char nLocal13 = pArg1->gameVersion;
         pLocal9 = sub_000000014090BF60(nLocal13, pLocal12, nLocal10, 11, &tLocal4, &tLocal4.nY, 3);
     }
@@ -4066,7 +4041,7 @@ void GAME_ProcessItemMode(D2GameStrc* ptGame, UNIT* pArg2, int nArg3)
     ITEMMODE_SaveEquipmentRefreshState(pArg2, &tLocal1);
     UNIT* pLocal2 = (UNIT*)((void*(*)(D2InventoryStrc*))INVENTORY_GetLeftHandWeapon)((D2InventoryStrc*)((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x67D));
 #line 1664 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp"
-    BC_ASSERT_TEXT(sub_0000000140C74CA0(&ptGame->savedActiveItemAuras), "ptGame->savedActiveItemAuras.empty()");
+    BC_ASSERT(ptGame->savedActiveItemAuras.empty());
     D2InventoryStrc* pLocal3 = ((D2InventoryStrc*(*)(UNIT*, const char*, int))UNITS_GetInventory)(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Items\\ItemMode.cpp", 0x682);
     if (!pLocal3)
         return;

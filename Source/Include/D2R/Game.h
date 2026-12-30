@@ -10,39 +10,101 @@ struct SCLIENT;
 struct D2MonsterRegionStrc;
 struct D2ObjectControlStrc;
 struct D2QuestInfoStrc;
+struct D2DrlgActStrc;
+struct D2InventoryStrc;
+struct D2InactiveNodeStrc;
+struct D2DesecratedZoneStrc;
+struct D2DesecratedLevelStrc;
 
 // The containers a game and a client hold: Blizzard's vector (the elements, their number, the capacity) and map. Every instantiation has a constructor of
-// its own, so each is its own type here, numbered by where it stands. What they hold is mostly not known yet.
+// its own, so each is its own type here, and the functions that fill them say what they hold.
 struct D2GameActs
 {
-    void* ap00[3];                          // 0x00
+    D2DrlgActStrc** pData;                  // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
     D2GameActs();   // 0x0000000140BA2820
+    D2DrlgActStrc*& operator[](unsigned long long nAct);   // 0x0000000140BA3D00
 };
-struct D2GameVector1B8
+// For each act the places units went to sleep, with the monsters and the other units of each (SUnitInactive.cpp).
+struct D2GameInactiveUnits
+{
+    D2InactiveNodeStrc** pData;             // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2GameInactiveUnits();   // 0x0000000140BA2850
+    D2InactiveNodeStrc*& operator[](unsigned long long nAct);   // 0x0000000140D86240
+};
+// What a townsman sells and who can be hired from him.
+struct D2MercenaryStrc
+{
+    unsigned short nName;                   // 0x00
+    int nSeed;                              // 0x04
+    int bHired;                             // 0x08
+    int bAvailable;                         // 0x0C
+};
+struct D2MercenaryListStrc
 {
     void* ap00[3];                          // 0x00
-    D2GameVector1B8();   // 0x0000000140BA2850
+    bool empty();                           // 0x0000000140E01080
+    D2MercenaryStrc* data();                // 0x0000000140E00F20
+    unsigned long long size();              // 0x0000000140E01660
+    D2MercenaryStrc& operator[](unsigned long long nIndex);// 0x0000000140DFF3C0
 };
-struct D2GameVector3840
+struct D2NpcRecordStrc
 {
-    void* ap00[3];                          // 0x00  elements, number, capacity
-    char aInline[0x1E00];                   // 0x18  room for the elements inside the object
-    D2GameVector3840();   // 0x0000000140BA2D20
+    short nClassId;                         // 0x00
+    int nUnitId;                            // 0x04
+    D2InventoryStrc* pInventory;            // 0x08  what it sells
+    void* pfnFreeInventory;                 // 0x10
+    D2MercenaryListStrc tMercenaries;       // 0x18
+    int n30;                                // 0x30
+    unsigned char n34;                      // 0x34
+    unsigned char n35;                      // 0x35
+    long long nTime;                        // 0x38  when it was last renewed; 0x140D7F0C0 does it again after 240,000 ms
+    void* ap40[3];                          // 0x40  this and the next are filled from the table of what townsmen sell (0x140D7EA20)
+    void* ap58[3];                          // 0x58
+    void* p70;                              // 0x70
+};
+struct D2NpcRecords
+{
+    D2NpcRecordStrc* pData;                 // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aInline[64 * sizeof(D2NpcRecordStrc)];// 0x18  64 of them
+};
+// SUnitProxy.cpp's own part of a game: what each townsman sells, then its seed. The constructor and the function that hands out the seed (0x140D7E850) take
+// both as one.
+struct D2NpcControlStrc
+{
+    D2NpcRecords tRecords;                  // 0x00
+    D2SeedStrc tSeed;                       // 0x1E18 
+    D2NpcControlStrc();                     // 0x0000000140BA2D20
 };
 struct D2GameEvents
 {
     void* ap00[3];                          // 0x00
     D2GameEvents();   // 0x0000000140BA2080
 };
-struct D2GamePartA
+struct D2DesecratedZones
 {
-    char ab0000[0x1F08];                    // 0x0000
-    D2GamePartA();   // 0x0000000140BA1F80
+    D2DesecratedZoneStrc* pData;            // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aInline[55 * 0x90];                // 0x18  55 of them
+    D2DesecratedZones();   // 0x0000000140BA1F80
+    unsigned long long size() const;   // 0x0000000140C820E0
+    D2DesecratedZoneStrc& operator[](unsigned long long nIndex);   // 0x0000000140C933D0
 };
-struct D2GamePartB
+struct D2DesecratedLevels
 {
-    char ab0000[0x12E98];                   // 0x0000
-    D2GamePartB();   // 0x0000000140BA1FB0
+    D2DesecratedLevelStrc* pData;           // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aInline[40 * 0x790];               // 0x18  40 of them
+    D2DesecratedLevels();   // 0x0000000140BA1FB0
+    unsigned long long size() const;   // 0x0000000140C94550
+    D2DesecratedLevelStrc& operator[](unsigned long long nIndex);   // 0x0000000140C93440
 };
 struct D2NoValue
 {
@@ -58,8 +120,8 @@ struct D2GameOptional
 // The terror zones' part of a game. Its start and size are the game's constructor's; the name is Blizzard's (game->desecratedZonesData.heraldTier).
 struct D2DesecratedZonesDataStrc
 {
-    D2GamePartA t00;                        // 0x00000
-    D2GamePartB t1F08;                      // 0x01F08
+    D2DesecratedZones tZones;                  // 0x00000
+    D2DesecratedLevels tLevels;                      // 0x01F08
     int n14DA0 = 0;                         // 0x14DA0
     int heraldTier = 1;                     // 0x14DA4
     D2GameOptional t14DA8 = g_0000000145D01E7E;// 0x14DA8
@@ -67,10 +129,14 @@ struct D2DesecratedZonesDataStrc
     ~D2DesecratedZonesDataStrc();   // 0x00000001403876A0
 };
 static_assert(sizeof(D2DesecratedZonesDataStrc) == 0x14DB0, "the game's constructor");
-struct D2ColossalVector
+struct D2ColossalGuids
 {
-    void* ap00[3];                          // 0x00
-    D2ColossalVector();   // 0x0000000140945410
+    int* pData;                             // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2ColossalGuids();   // 0x0000000140945410
+    void clear();   // 0x0000000140956BD0
+    unsigned long long size() const;   // 0x000000014068C050
 };
 struct D2ColossalMap
 {
@@ -86,11 +152,11 @@ struct D2ColossalDataStrc
     int anObjectModes[3] = {};              // 0x18
     int nMainObjectMode = 0;                // 0x24
     int nMainObjectGUID = 0;                // 0x28
-    D2ColossalVector t30;                   // 0x30
+    D2ColossalGuids tDeadGUIDs;                   // 0x30
     int monsterHealedOnEscalationState[3] = {};// 0x48
-    D2ColossalVector t58;                   // 0x58
+    D2ColossalGuids tMinionGUIDs;                   // 0x58
     bool bColossalFight = false;            // 0x70
-    D2ColossalMap t78;                      // 0x78
+    D2ColossalMap tClassStacks;             // 0x78
     int nStartFrame = 0;                    // 0x98
     int an9C[3] = {};                       // 0x9C
     int anA8[3] = {};                       // 0xA8
@@ -107,11 +173,27 @@ struct D2PlatformSessionStrc
     int nPlatform;                          // 0x00
     char szPlatformSession[128];            // 0x04
 };
+struct D2ItemAuraStrc
+{
+    int nItemGUID;                          // 0x00
+    int nState;                             // 0x04
+    int nTimer;                             // 0x08
+    int nSkill;                             // 0x0C
+    int nCastId;                            // 0x10
+    D2ItemAuraStrc();                       // 0x0000000140C73090
+};
 struct D2GameItemAuras
 {
-    void* ap00[3];                          // 0x00  elements, number, capacity
-    char aInline[0x140];                    // 0x18  room for the elements inside the object
-    D2GameItemAuras();   // 0x0000000140BA1FE0
+    D2ItemAuraStrc* pData;                  // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    char aInline[16 * sizeof(D2ItemAuraStrc)];// 0x18  16 of them
+    D2GameItemAuras();                      // 0x0000000140BA1FE0
+    D2ItemAuraStrc* First();                // 0x0000000140C74C10
+    D2ItemAuraStrc* End();                  // 0x0000000140C74CE0
+    void Remove(D2ItemAuraStrc* ptAura);    // 0x0000000140C74D00
+    void Add(const D2ItemAuraStrc& tAura);  // 0x0000000140C74DF0
+    bool empty() const;                     // 0x0000000140C74CA0
 };
 struct D2GameCallback
 {
@@ -120,18 +202,37 @@ struct D2GameCallback
     ~D2GameCallback();   // 0x00000001403873B0
     D2GameCallback& operator=(D2GameCallback&& tOther);   // 0x0000000140BA3770
 };
-struct D2GameListA
+struct D2ItemGuidStrc                       // what an item carries at 0x24 of its data to tell a copy
 {
-    void* ap00[3];                          // 0x00
-    D2GameListA();   // 0x0000000140BA28E0
-    void clear();   // 0x0000000140BA72B0
-    void reserve(unsigned long long nCount);   // 0x0000000140BA9E20
+    unsigned char ab00[16];                 // 0x00
 };
-struct D2GameListB
+struct D2GameItemGuids
 {
-    void* ap00[3];                          // 0x00
-    D2GameListB();   // 0x0000000140385830
-    void reserve(unsigned long long nCount);   // 0x00000001403995F0
+    D2ItemGuidStrc* pData;                  // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2GameItemGuids();                      // 0x0000000140BA28E0
+    void clear();                           // 0x0000000140BA72B0
+    void reserve(unsigned long long nCount);// 0x0000000140BA9E20
+};
+// Which cast hit which unit and until when it can't again ("JustHitWouldTrack", UnitUtil.cpp).
+struct D2JustHitStrc
+{
+    int nCastId;                            // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    int nExpireFrame;                       // 0x0C
+    int n10;                                // 0x10
+    int n14;                                // 0x14
+    int n18;                                // 0x18
+};
+struct D2GameJustHits
+{
+    D2JustHitStrc* pData;                   // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2GameJustHits();                       // 0x0000000140385830
+    void reserve(unsigned long long nCount);// 0x00000001403995F0
 };
 struct D2EventTablePtr
 {
@@ -141,15 +242,17 @@ struct D2EventTablePtr
     D2EventTablePtr& operator=(D2EventTablePtr&& tOther);   // 0x0000000140BA3390
     bool IsSet() const;   // 0x0000000140BA3DA0
 };
-struct D2GameMap1AAB8
+// GameHirelingCache_Insert, _Find and _Erase: by a unit's number.
+struct D2GameHirelingCache
 {
     void* ap00[4];                          // 0x00
-    D2GameMap1AAB8();   // 0x0000000140BA2750
+    D2GameHirelingCache();   // 0x0000000140BA2750
 };
-struct D2GameMap1AAD8
+// How often a1q4.cpp has let a portal be made in town, by its key.
+struct D2GamePortalCounts
 {
     void* ap00[4];                          // 0x00
-    D2GameMap1AAD8();   // 0x0000000140BA2700
+    D2GamePortalCounts();   // 0x0000000140BA2700
 };
 struct D2GameStrc
 {
@@ -192,7 +295,7 @@ struct D2GameStrc
     D2GameActs tActs;                       // 0x190
     D2SeedStrc rngSeed;                     // 0x1A8  community
     char _unk0x1B4[0x4];
-    D2GameVector1B8 t1B8;                   // 0x1B8
+    D2GameInactiveUnits tInactiveUnits;     // 0x1B8
     int n1D0;                               // 0x1D0
     D2MonsterRegionStrc* aptMonsterRegions[1024];// 0x1D8  up to the next member
     D2ObjectControlStrc* pObjectControl;    // 0x21D8
@@ -206,9 +309,7 @@ struct D2GameStrc
     UNIT* pTileList;                        // 0x3638
     unsigned int anUniques[32];             // 0x3640
     char _unk0x36C0[0x180];
-    D2GameVector3840 t3840;                 // 0x3840
-    D2SeedStrc monRegSeed;                  // 0x5658
-    char _unk0x5664[0x4];
+    D2NpcControlStrc tNpcControl;           // 0x3840
     int dwGameFlags;                        // 0x5668
     void* hParty;                           // 0x5670
     unsigned char abSuperUniques[64];       // 0x5678
@@ -238,12 +339,12 @@ struct D2GameStrc
     D2PlatformSessionStrc platformSessions[4];// 0x1A6EC
     D2GameItemAuras savedActiveItemAuras;   // 0x1A900
     D2GameCallback pfnCallback;             // 0x1AA58
-    D2GameListA pendingActions;             // 0x1AA78
-    D2GameListB tListB;                     // 0x1AA90
+    D2GameItemGuids tLoadedItemGuids;       // 0x1AA78
+    D2GameJustHits tJustHits;               // 0x1AA90
     void* debugDataPtr;                     // 0x1AAA8
     D2EventTablePtr eventTable;             // 0x1AAB0
-    D2GameMap1AAB8 t1AAB8;                  // 0x1AAB8
-    D2GameMap1AAD8 t1AAD8;                  // 0x1AAD8
+    D2GameHirelingCache tHirelingCache;                  // 0x1AAB8
+    D2GamePortalCounts tTownPortalCounts;                  // 0x1AAD8
 };
 static_assert(sizeof(D2GameStrc) == 0x1AAF8, "the map a game is made in clears so much (0x140BA22F0)");
 
@@ -255,45 +356,106 @@ struct D2ClientString
     char aBuffer[16];                       // 0x18
     D2ClientString();   // 0x0000000140339830
 };
+// What a save section or a trade packet is kept in.
+struct D2ClientBytes
+{
+    unsigned char* pData;                   // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2ClientBytes();                        // 0x0000000140385710
+    void clear();                           // 0x00000001404863D0
+};
+struct D2ClientValueStrc
+{
+    int n00;                                // 0x00
+    D2ClientString t08;                     // 0x08
+    D2ClientString t30;                     // 0x30
+};
+struct D2AccountBonusStrc                   // PlrBonuses.cpp: more experience, magic find or gold until some time
+{
+    D2ClientString tName;                   // 0x00
+    unsigned long long nUntil;              // 0x28
+};
+struct D2TradeOfferStrc                     // one item as the other side is shown it
+{
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    unsigned short n0C;                     // 0x0C
+    unsigned short n0E;                     // 0x0E
+};
+struct D2TradeItemStrc
+{
+    int nItemId;                            // 0x00
+    int nKind;                              // 0x04
+    int nPage;                              // 0x08
+    unsigned short nX;                      // 0x0C
+    unsigned short nY;                      // 0x0E
+    int n10;                                // 0x10
+};
+struct D2TradePlaceStrc
+{
+    int nItemId;                            // 0x00
+    unsigned char nKind;                    // 0x04
+    unsigned char nBodyLoc;                 // 0x05
+    unsigned char nPage;                    // 0x06
+    unsigned short nX;                      // 0x08
+    unsigned short nY;                      // 0x0A
+};
 struct D2ClientVectorC0
 {
-    void* ap00[3];                          // 0x00
+    D2ClientValueStrc* pData;               // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
     D2ClientVectorC0();   // 0x0000000140C8B3A0
 };
-struct D2ClientVector150
+struct D2ClientBonuses
 {
-    void* ap00[3];                          // 0x00
-    D2ClientVector150();   // 0x0000000140C8B370
+    D2AccountBonusStrc* pData;              // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2ClientBonuses();   // 0x0000000140C8B370
 };
-struct D2ClientVector280
+struct D2ClientSaveSections
 {
-    void* ap00[3];                          // 0x00
-    D2ClientVector280();   // 0x0000000140C8B460
+    D2ClientBytes* pData;                   // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2ClientSaveSections();   // 0x0000000140C8B460
+    unsigned long long size() const;   // 0x0000000140C8EF90
+    bool empty() const;   // 0x0000000140C8ED30
 };
-struct D2ClientTradeVectorA
+struct D2TradeOffers
 {
-    void* ap00[3];                          // 0x00
-    D2ClientTradeVectorA();   // 0x0000000140C8B430
+    D2TradeOfferStrc* pData;                // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2TradeOffers();   // 0x0000000140C8B430
+    void clear();   // 0x0000000140C8E9F0
 };
-struct D2ClientTradeVectorB
+struct D2TradeItems
 {
-    void* ap00[3];                          // 0x00
-    D2ClientTradeVectorB();   // 0x0000000140C8B3D0
+    D2TradeItemStrc* pData;                 // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2TradeItems();   // 0x0000000140C8B3D0
+    void clear();   // 0x0000000140C8E930
+    void push_back(D2TradeItemStrc&& tItem);   // 0x0000000140DC1B40
 };
-struct D2ClientTradeVectorC
+struct D2TradePlaces
 {
-    void* ap00[3];                          // 0x00
-    D2ClientTradeVectorC();   // 0x0000000140C8B400
-};
-struct D2ClientVector
-{
-    void* ap00[3];                          // 0x00
-    D2ClientVector();   // 0x0000000140385710
+    D2TradePlaceStrc* pData;                // 0x00
+    unsigned long long nSize;               // 0x08
+    unsigned long long nCapacity;           // 0x10
+    D2TradePlaces();   // 0x0000000140C8B400
+    void clear();   // 0x0000000140C8E990
+    void push_back(D2TradePlaceStrc&& tPlace);   // 0x0000000140DC1C30
 };
 struct D2ClientExpStrc
 {
-    void* ap00[2];                          // 0x00
-    D2ClientExpStrc();   // 0x0000000140C8B670
+    unsigned long long nTime;               // 0x00
+    int nExp;                               // 0x08
+    D2ClientExpStrc();                      // 0x0000000140C8B670
 };
 struct D2ClientMap
 {
@@ -311,16 +473,16 @@ struct D2ClientRecordB8
 // What ClientInitTradeState sets.
 struct D2ClientTradeStrc
 {
-    int n00;                                // 0x00
-    int n04;                                // 0x04
+    int nOtherId;                           // 0x00
+    int nTradeId;                           // 0x04
     int n08;                                // 0x08
-    char _unk0x0C[0x4];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    D2ClientTradeVectorA t18;               // 0x18
-    D2ClientTradeVectorA t30;               // 0x30
-    D2ClientTradeVectorB t48;               // 0x48
-    D2ClientTradeVectorC t60;               // 0x60
+    int n0C;                                // 0x0C
+    int nAgreedId;                          // 0x10
+    int nKind;                              // 0x14
+    D2TradeOffers tOffer;                   // 0x18
+    D2TradeOffers tLastOffer;               // 0x30
+    D2TradeItems tItems;                    // 0x48
+    D2TradePlaces tPlaces;                  // 0x60
 };
 struct SCLIENT
 {
@@ -342,14 +504,14 @@ struct SCLIENT
     char _unk0x8C[0x4];
     D2ClientString t90;                     // 0x90
     D2ClientRecordB8 tB8;                   // 0xB8
-    D2ClientVector150 t150;                 // 0x150
+    D2ClientBonuses tBonuses;               // 0x150
     char _unk0x168[0x4];
     unsigned char n16C;                     // 0x16C
     char _unk0x16D[0xFF];
     int n26C;                               // 0x26C
     int n270;                               // 0x270
     UNIT* p278;                             // 0x278
-    D2ClientVector280 t280;                 // 0x280
+    D2ClientSaveSections tSaveSections;     // 0x280
     char _unk0x298[0x8];
     int n2A0;                               // 0x2A0
     int n2A4;                               // 0x2A4
@@ -395,8 +557,8 @@ struct SCLIENT
     unsigned char nVersion;                 // 0x6B0
     char _unk0x6B1[0x7];
     D2ClientTradeStrc tTrade;               // 0x6B8
-    D2ClientVector t730;                    // 0x730
-    D2ClientVector t748;                    // 0x748
+    D2ClientBytes t730;                    // 0x730
+    D2ClientBytes tTradeBuffer;             // 0x748
     char _unk0x760[0x4];
     unsigned char n764;                     // 0x764
     char _unk0x765[0x207];
@@ -404,7 +566,7 @@ struct SCLIENT
     int n970;                               // 0x970
     unsigned char n974;                     // 0x974
     int n978;                               // 0x978
-    D2ClientVector t980;                    // 0x980
+    D2ClientBytes tShareData;               // 0x980
     char _unk0x998[0x4];
     int an99C[10] = {};                     // 0x99C
     int n9C4 = 0;                           // 0x9C4

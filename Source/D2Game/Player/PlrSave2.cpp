@@ -20,7 +20,6 @@
 
 struct Buffer;
 struct D2ChronicleStrc;
-struct D2ExpStrc;
 struct D2GuardRead;
 struct D2InventoryStrc;
 struct D2MonsterCreateStrc;
@@ -207,11 +206,6 @@ struct D2ChronicleStrc
     void* p00;                              // 0x00
 
     bool SerializeToStream(unsigned char** ppData, unsigned char* pLast) const;   // 0x0000000140B2FAB0
-};
-struct D2ExpStrc
-{
-    unsigned long long nTime;               // 0x00
-    int nExp;                               // 0x08
 };
 struct D2UndoRead
 {
@@ -1927,8 +1921,8 @@ int PLRSAVE2_WriteSaveHeader(D2GameStrc* ptGame, UNIT* hPlayer, void* pItems, un
     tHeader.nEmblem = nEmblem;
     for (unsigned long long i = 0; i < 6; i++)
     {
-        tHeader.anExps[i] = ((D2ExpStrc*)&ptClient->atExp)[i].nExp;
-        tHeader.anExpTimes[i] = ((D2ExpStrc*)&ptClient->atExp)[i].nTime;
+        tHeader.anExps[i] = ptClient->atExp[i].nExp;
+        tHeader.anExpTimes[i] = ptClient->atExp[i].nTime;
     }
     if (ptGame->bIsLadderGame)
     {
@@ -1961,8 +1955,8 @@ int PLRSAVE2_WriteSaveHeader(D2GameStrc* ptGame, UNIT* hPlayer, void* pItems, un
         }
         for (unsigned long long i = 0; i < 6; i++)
         {
-            ((D2ExpStrc*)&ptClient->atExp)[i].nExp = tHeader.anExps[i];
-            ((D2ExpStrc*)&ptClient->atExp)[i].nTime = tHeader.anExpTimes[i];
+            ptClient->atExp[i].nExp = tHeader.anExps[i];
+            ptClient->atExp[i].nTime = tHeader.anExpTimes[i];
         }
     }
     memcpy(pWrite, &tHeader, sizeof(tHeader));
@@ -2822,7 +2816,7 @@ static void* sub_0000000140DCC7F0(void* pArg1, unsigned char nArg2, void* pArg3)
 // 0x0000000140DCC840
 void sub_0000000140DCC840(D2GameStrc* pArg1, void* pArg2)
 {
-    sub_0000000140E01900(&pArg1->pendingActions, (UNIT*)pArg2);
+    sub_0000000140E01900(&pArg1->tLoadedItemGuids, (UNIT*)pArg2);
     Object_140A40AB0 tLocal2;
     unsigned char result = (unsigned char)sub_00000001437A9AF0(&tLocal2);
 #line 2443 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrSave2.cpp"
@@ -3007,8 +3001,8 @@ int GameInitClientFromSaveData(D2GameStrc* ptGame, SCLIENT* ptClient, unsigned c
     ClientSetGuildColorAndEmblem(ptClient, tHeader.nEmblem, 0, 0);
     for (unsigned long long i = 0; i < 2; i++)
     {
-        ((D2ExpStrc*)&ptClient->atExp)[i].nExp = tHeader.anExps[i];
-        ((D2ExpStrc*)&ptClient->atExp)[i].nTime = tHeader.anExpTimes[i];
+        ptClient->atExp[i].nExp = tHeader.anExps[i];
+        ptClient->atExp[i].nTime = tHeader.anExpTimes[i];
     }
     if (!bNew)
     {

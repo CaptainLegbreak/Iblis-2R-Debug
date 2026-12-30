@@ -305,8 +305,8 @@ static bool ACT4Q1_SpawnIzualGhost(D2GameStrc* pArg1, D2QuestDataStrc* pArg2)
         pLocal1->n10 = 0;
         int nLocal2 = pLocal1->n08;
         int nLocal3 = pLocal1->n04;
-        void* pLocal4 = &pArg1->tActs;
-        void* pLocal5 = *(void**)sub_0000000140BA3D00(pLocal4, (void*)3);
+        D2GameActs& tActs = pArg1->tActs;
+        void* pLocal5 = tActs[3];
         void* pLocal6 = sub_000000014090BC00(pLocal5, nLocal3, nLocal2);
         if (pLocal6)
         {

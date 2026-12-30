@@ -16,7 +16,6 @@
 #include "D2Common/Types.h"
 
 
-struct Class_140BA3D00;
 struct D2DynamicPathStrc;
 struct D2InactiveItemStrc;
 struct D2InactiveListStrc;
@@ -31,8 +30,7 @@ struct IAllocator;
 struct ROOM;
 struct Object_14090BC00;
 struct Object_140B3BC30;
-struct Object_140D80980_1;
-struct Object_140D82BF0;
+struct D2InactiveNodeStrc;
 struct Object_140D80B00;
 struct Object_140D80980_5;
 struct Object_140B3DA00_7;
@@ -58,11 +56,6 @@ struct D2ObjectsTxt;
 struct Unit;
 
 
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
 #pragma pack(push, 1)
 struct D2InactiveItemStrc
 {
@@ -118,10 +111,6 @@ struct D2StateListStrc
     short* begin();   // 0x000000014070C780
     short* end();   // 0x0000000140420460
 };
-struct Object_140D80980_1
-{
-    void* p00;                          // 0x00
-};
 struct Object_140D80B00
 {
     int n00;                                // 0x00
@@ -139,14 +128,14 @@ struct Object_140D80B00
     unsigned int n2C;                       // 0x2C
     Object_140D80B00* p30;                  // 0x30
 };
-struct Object_140D82BF0
+struct D2InactiveNodeStrc
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
     void* p08;                              // 0x08
     D2InactiveMonsterStrc* p10;             // 0x10
     Object_140D80B00* p18;                  // 0x18
-    Object_140D82BF0* p20;                  // 0x20
+    D2InactiveNodeStrc* p20;                  // 0x20
 };
 struct Object_140D84790_2
 {
@@ -258,7 +247,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 static void SUNITINACTIVE_RestoreInactiveMonsters(D2GameStrc* ptGame, ROOM* hRoom);
 static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, UNIT* ptUnit);
-static void sub_0000000140D82BF0(void* pArg1, Object_140D82BF0* pArg2);
+static void sub_0000000140D82BF0(void* pArg1, D2InactiveNodeStrc* pArg2);
 static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2);
 static void SUNITINACTIVE_DeleteInactiveMonsterNode(D2GameStrc* pArg1, unsigned short nArg2, unsigned char nArg3);
 static void sub_0000000140D83140(D2GameStrc* pArg1, Object_140D83140* pArg2);
@@ -266,7 +255,7 @@ static void sub_0000000140D83190(D2GameStrc* pArg1, ROOM* pArg2, void** pArg3, v
 static int sub_0000000140D83370(D2GameStrc* pArg1, D2InactiveItemStrc* pArg2);
 static UNIT* SUNITINACTIVE_RestoreItem(D2GameStrc* ptGame, UNIT* hUnit, D2InactiveItemStrc* ptInactive);
 static void sub_0000000140D83700(void* pArg1, void* pArg2, D2InactiveItemStrc* pArg3);
-static void sub_0000000140D83780(void* pArg1, void* pArg2, Object_140D82BF0* pArg3, Object_140D83780_2* pArg4);
+static void sub_0000000140D83780(void* pArg1, void* pArg2, D2InactiveNodeStrc* pArg3, Object_140D83780_2* pArg4);
 static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2);
 static int sub_0000000140D83DC0(D2GameStrc* pArg1, ROOM* pArg2, unsigned int nArg3, unsigned int nArg4);
 static bool sub_0000000140D83E80(UNIT* pArg1, UNIT* pArg2, unsigned char* pArg3);
@@ -351,13 +340,13 @@ void GameFree_InactiveUnitLists(D2GameStrc* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg1->t1B8;
-        Object_140D82BF0* pLocal3 = (Object_140D82BF0*)((Object_140D80980_1*)sub_0000000140D86240(pLocal2, (void*)(long long)nLocal1))->p00;
-        Object_140D82BF0* pLocal4 = 0;
+        D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+        D2InactiveNodeStrc* pLocal3 = tInactiveUnits[nLocal1];
+        D2InactiveNodeStrc* pLocal4 = 0;
         while (pLocal3)
         {
             pLocal4 = pLocal3;
-            pLocal3 = (Object_140D82BF0*)pLocal3->p20;
+            pLocal3 = (D2InactiveNodeStrc*)pLocal3->p20;
             Object_140D80B00* pLocal5 = (Object_140D80B00*)pLocal4->p18;
             void* pLocal6 = 0;
             while (pLocal5)
@@ -518,8 +507,8 @@ void SUNITINACTIVE_DeleteSingleListNode(D2GameStrc* pArg1, unsigned short nArg2,
         SUNITINACTIVE_DeleteInactiveMonsterNode(pArg1, nArg3, nArg4);
         return;
     }
-    void* pLocal1 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal2 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal1, (void*)(unsigned long long)(unsigned int)nArg4);
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal2 = tInactiveUnits[(unsigned int)nArg4];
     while (pLocal2)
     {
         Object_140D80B00* pLocal3 = pLocal2->p18;
@@ -548,8 +537,8 @@ void sub_0000000140D812D0(D2GameStrc* pArg1, unsigned short wType, int nArg3, un
 {
 #line 838 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitInactive.cpp"
     BC_ASSERT(wType == UNIT_MONSTER);
-    void* pLocal1 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal2 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal1, (void*)(unsigned long long)(unsigned int)nArg4);
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal2 = tInactiveUnits[(unsigned int)nArg4];
     while (pLocal2)
     {
         D2InactiveMonsterStrc* pLocal3 = pLocal2->p10;
@@ -588,8 +577,8 @@ int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nGameX, int nG
     int nLocal4 = DrlgGetActNum(nLocal3, nLocal2);
     if (!pLocal1)
     {
-        void* pLocal5 = &ptGame->tActs;
-        pLocal1 = sub_000000014090BC00((Object_14090BC00*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal5)->operator[]((void*)(long long)nLocal4))->tSeed), nGameX, nGameY);
+        D2GameActs& tActs = ptGame->tActs;
+        pLocal1 = sub_000000014090BC00((Object_14090BC00*)tActs[nLocal4], nGameX, nGameY);
     }
     if (pLocal1)
     {
@@ -603,7 +592,7 @@ int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nGameX, int nG
             pLocal6 = sub_00000001409F4150((UNIT*)pLocal6);
         }
     }
-    Object_140D82BF0* pLocal7 = (Object_140D82BF0*)sub_0000000140D83FA0(ptGame, nLocal4, nGameX, nGameY, 0);
+    D2InactiveNodeStrc* pLocal7 = (D2InactiveNodeStrc*)sub_0000000140D83FA0(ptGame, nLocal4, nGameX, nGameY, 0);
     if (pLocal7)
     {
         Object_140D81420_3* pLocal8 = (Object_140D81420_3*)pLocal7->p10;
@@ -622,8 +611,8 @@ int sub_0000000140D81420(D2GameStrc* ptGame, void* hRoomNear, int nGameX, int nG
 // 0x0000000140D81690
 void sub_0000000140D81690(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal2 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal1, (void*)(long long)nArg2);
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal2 = tInactiveUnits[nArg2];
     while (pLocal2)
     {
         D2InactiveItemStrc* pLocal3 = nullptr;
@@ -916,7 +905,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, UNIT* ptUn
 }
 
 // 0x0000000140D82BF0
-static void sub_0000000140D82BF0(void* pArg1, Object_140D82BF0* pArg2)
+static void sub_0000000140D82BF0(void* pArg1, D2InactiveNodeStrc* pArg2)
 {
     Object_140D83140* pLocal1 = (Object_140D83140*)pArg2->p10;
     D2InactiveMonsterStrc* pLocal2 = 0;
@@ -1005,8 +994,8 @@ static void SUNITINACTIVE_CompressMonsterIfNeeded(D2GameStrc* pArg1, UNIT* pArg2
 // 0x0000000140D83020
 static void SUNITINACTIVE_DeleteInactiveMonsterNode(D2GameStrc* pArg1, unsigned short nArg2, unsigned char nArg3)
 {
-    void* pLocal1 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal2 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal1, (void*)(unsigned long long)(unsigned int)nArg3);
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal2 = tInactiveUnits[(unsigned int)nArg3];
     while (pLocal2)
     {
         D2InactiveMonsterStrc* pLocal3 = pLocal2->p10;
@@ -1051,9 +1040,9 @@ static void sub_0000000140D83190(D2GameStrc* pArg1, ROOM* pArg2, void** pArg3, v
     int nLocal3 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal2, nLocal1);
     Object_140D83190_1 tLocal4;
     DUNGEON_GetRoomCoordinates(pArg2, &tLocal4);
-    void* pLocal5 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal6 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal5, (void*)(long long)nLocal3);
-    Object_140D82BF0* pLocal7 = nullptr;
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal6 = tInactiveUnits[nLocal3];
+    D2InactiveNodeStrc* pLocal7 = nullptr;
     while (pLocal6)
     {
         if (tLocal4.n00 > pLocal6->n00)
@@ -1069,9 +1058,9 @@ static void sub_0000000140D83190(D2GameStrc* pArg1, ROOM* pArg2, void** pArg3, v
         pLocal7->p20 = pLocal6->p20;
     else
     {
-        Object_140D82BF0* pLocal8 = pLocal6->p20;
-        void* pLocal9 = &pArg1->t1B8;
-        *(Object_140D82BF0**)sub_0000000140D86240(pLocal9, (void*)(long long)nLocal3) = pLocal8;
+        D2InactiveNodeStrc* pLocal8 = pLocal6->p20;
+        D2GameInactiveUnits& tInactiveUnits2 = pArg1->tInactiveUnits;
+        tInactiveUnits2[nLocal3] = pLocal8;
     }
     *pArg3 = ((void *)pLocal6->p18);
     *pArg4 = pLocal6->p08;
@@ -1155,7 +1144,7 @@ static void sub_0000000140D83700(void* pArg1, void* pArg2, D2InactiveItemStrc* p
 }
 
 // 0x0000000140D83780
-static void sub_0000000140D83780(void* pArg1, void* pArg2, Object_140D82BF0* pArg3, Object_140D83780_2* pArg4)
+static void sub_0000000140D83780(void* pArg1, void* pArg2, D2InactiveNodeStrc* pArg3, Object_140D83780_2* pArg4)
 {
     Object_140D83780 tLocal1;
     tLocal1.n2C = ItemGetOwnerGUID((UNIT*)pArg2);
@@ -1193,9 +1182,9 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal4 = ((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal3);
     Object_140D83910_1 tLocal5;
     DUNGEON_GetRoomCoordinates(pLocal2, &tLocal5);
-    void* pLocal6 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal7 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal6, (void*)(long long)nLocal4);
-    Object_140D82BF0* pLocal8 = nullptr;
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal7 = tInactiveUnits[nLocal4];
+    D2InactiveNodeStrc* pLocal8 = nullptr;
     while (pLocal7)
     {
         if (tLocal5.n00 == pLocal7->n00 && tLocal5.n04 == pLocal7->n04)
@@ -1207,7 +1196,7 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
     }
     if (!pLocal7 || tLocal5.n00 > pLocal7->n00)
     {
-        Object_140D82BF0* pLocal9 = (Object_140D82BF0*)sub_0000000140D86030(sub_0000000141A00380());
+        D2InactiveNodeStrc* pLocal9 = (D2InactiveNodeStrc*)sub_0000000140D86030(sub_0000000141A00380());
         pLocal9->n00 = tLocal5.n00;
         pLocal9->n04 = tLocal5.n04;
         pLocal9->p20 = pLocal7;
@@ -1215,8 +1204,8 @@ static void SUNITINACTIVE_CompressInactiveUnit(D2GameStrc* pArg1, UNIT* pArg2)
             pLocal8->p20 = pLocal9;
         else
         {
-            void* pLocal10 = &pArg1->t1B8;
-            *(Object_140D82BF0**)sub_0000000140D86240(pLocal10, (void*)(long long)nLocal4) = pLocal9;
+            D2GameInactiveUnits& tInactiveUnits2 = pArg1->tInactiveUnits;
+            tInactiveUnits2[nLocal4] = pLocal9;
         }
         pLocal7 = pLocal9;
     }
@@ -1308,9 +1297,9 @@ static bool sub_0000000140D83E80(UNIT* pArg1, UNIT* pArg2, unsigned char* pArg3)
 static void* sub_0000000140D83FA0(D2GameStrc* pArg1, int nArg2, int nArg3, int nArg4, int nArg5)
 {
     int nLocal1 = 0;
-    void* pLocal2 = &pArg1->t1B8;
-    Object_140D82BF0* pLocal3 = *(Object_140D82BF0**)sub_0000000140D86240(pLocal2, (void*)(long long)nArg2);
-    Object_140D82BF0* pLocal4 = nullptr;
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
+    D2InactiveNodeStrc* pLocal3 = tInactiveUnits[nArg2];
+    D2InactiveNodeStrc* pLocal4 = nullptr;
     while (pLocal3)
     {
         if (nArg3 == pLocal3->n00 && nArg4 == pLocal3->n04)
@@ -1331,7 +1320,7 @@ static void* sub_0000000140D83FA0(D2GameStrc* pArg1, int nArg2, int nArg3, int n
     }
     if (nLocal1 == 0)
     {
-        Object_140D82BF0* pLocal5 = (Object_140D82BF0*)sub_0000000140D86030(sub_0000000141A00380());
+        D2InactiveNodeStrc* pLocal5 = (D2InactiveNodeStrc*)sub_0000000140D86030(sub_0000000141A00380());
         pLocal5->n00 = nArg3;
         pLocal5->n04 = nArg4;
         pLocal5->p20 = pLocal3;
@@ -1339,8 +1328,8 @@ static void* sub_0000000140D83FA0(D2GameStrc* pArg1, int nArg2, int nArg3, int n
             pLocal4->p20 = pLocal5;
         else
         {
-            void* pLocal6 = &pArg1->t1B8;
-            *(Object_140D82BF0**)sub_0000000140D86240(pLocal6, (void*)(long long)nArg2) = pLocal5;
+            D2GameInactiveUnits& tInactiveUnits2 = pArg1->tInactiveUnits;
+            tInactiveUnits2[nArg2] = pLocal5;
         }
         pLocal3 = pLocal5;
     }

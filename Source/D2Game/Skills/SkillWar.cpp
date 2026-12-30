@@ -1901,7 +1901,7 @@ static int sub_0000000140DE4950(Object_140DE4950_1* pArg1, UNIT* pArg2)
     int nLocal4;
     int nLocal5;
     int nLocal6;
-    if (pLocal1->n184 <= 0 || (nLocal6 = pArg1->p00->nFrame, (nLocal5 = UnitGetType(pArg2), (nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0x5BA), (nLocal3 = GetUnitCastId(pArg1->p08), (pLocal2 = &pArg1->p00->tListB, sub_00000001409A1EA0(pLocal2, nLocal3, nLocal4, nLocal5, nLocal6)))))))
+    if (pLocal1->n184 <= 0 || (nLocal6 = pArg1->p00->nFrame, (nLocal5 = UnitGetType(pArg2), (nLocal4 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0x5BA), (nLocal3 = GetUnitCastId(pArg1->p08), (pLocal2 = &pArg1->p00->tJustHits, sub_00000001409A1EA0(pLocal2, nLocal3, nLocal4, nLocal5, nLocal6)))))))
     {
         Object_140C2DC50 tLocal7;
         Damage_14034DCB0((D2DamageStrc*)(&tLocal7), (const D2DamageStrc*)((Object_140BC19B0*)(&pLocal1->n00)));
@@ -1917,7 +1917,7 @@ static int sub_0000000140DE4950(Object_140DE4950_1* pArg1, UNIT* pArg2)
             int nLocal13 = UnitGetType(pArg2);
             int nLocal14 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillWar.cpp", 0x5C5);
             int nLocal15 = GetUnitCastId(pArg1->p08);
-            void* pLocal16 = &pArg1->p00->tListB;
+            void* pLocal16 = &pArg1->p00->tJustHits;
             sub_00000001409A20F0(pLocal16, nLocal15, nLocal14, nLocal13, nLocal12, nLocal11, nLocal10, nLocal9, nLocal8);
         }
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal7));

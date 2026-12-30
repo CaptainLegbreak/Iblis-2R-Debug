@@ -528,11 +528,11 @@ void sub_0000000140C821E0(SCLIENT* hClient, UNIT* hUnit, D2GameStrc* ptGame, ROO
     int nLocal4;
     if (!hRoom)
     {
-        void* pLocal5 = &ptGame->tActs;
-        int nLocal6 = sub_000000014090C590(*(void**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal1));
+        D2GameActs& tActs = ptGame->tActs;
+        int nLocal6 = sub_000000014090C590(tActs[bLocal1]);
         int nLocal7 = GetCachedSizeX(hUnit);
-        void* pLocal8 = &ptGame->tActs;
-        void* pLocal9 = *(void**)sub_0000000140BA3D00(pLocal8, (void*)(unsigned long long)bLocal1);
+        D2GameActs& tActs2 = ptGame->tActs;
+        void* pLocal9 = tActs2[bLocal1];
         unsigned char nLocal10 = ptGame->gameVersion;
         hRoom = sub_000000014090BF60(nLocal10, pLocal9, nLocal6, 0, &nLocal3, &nLocal4, nLocal7);
 #line 462 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
@@ -573,8 +573,8 @@ void sub_0000000140C821E0(SCLIENT* hClient, UNIT* hUnit, D2GameStrc* ptGame, ROO
             int nLocal19 = 0;
             int nLocal20 = 0;
             int nLocal21 = GetCachedSizeX(pLocal17);
-            void* pLocal22 = &ptGame->tActs;
-            void* pLocal23 = *(void**)sub_0000000140BA3D00(pLocal22, (void*)(unsigned long long)bLocal1);
+            D2GameActs& tActs3 = ptGame->tActs;
+            void* pLocal23 = tActs3[bLocal1];
             unsigned char nLocal24 = ptGame->gameVersion;
             ROOM* pLocal25 = sub_000000014090BF60(nLocal24, pLocal23, nLocal18, 0, &nLocal19, &nLocal20, nLocal21);
             D2CoordStrc tLocal26;
@@ -1124,7 +1124,7 @@ void ClientGetTradeState(SCLIENT* pArg1, void** pArg2)
 void* sub_0000000140C83FA0(SCLIENT* pArg1)
 {
     SCLIENT* pLocal1 = pArg1;
-    return &pLocal1->t748;
+    return &pLocal1->tTradeBuffer;
 }
 
 // 0x0000000140C83FD0
@@ -1157,12 +1157,12 @@ void* ClientGetSaveSectionData(void* pArg1, void* pArg2)
     SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2443 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    if (pArg2 >= sub_0000000140C8EF90(&ptClient->t280))
+    if ((unsigned long long)pArg2 >= ptClient->tSaveSections.size())
     {
         return 0;
     }
-    void* pLocal2 = &ptClient->t280;
-    return sub_0000000140486430(sub_0000000140C8C2A0(pLocal2, pArg2));
+    D2ClientSaveSections& tSaveSections = ptClient->tSaveSections;
+    return sub_0000000140486430(sub_0000000140C8C2A0(&tSaveSections, pArg2));
 }
 
 // 0x0000000140C84260
@@ -1171,8 +1171,8 @@ void ClientClearSaveData(void* pArg1)
     SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2467 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    sub_0000000140C8EA50(&ptClient->t280);
-    sub_0000000140C8EE50(&ptClient->t280);
+    sub_0000000140C8EA50(&ptClient->tSaveSections);
+    sub_0000000140C8EE50(&ptClient->tSaveSections);
     ptClient->dwFlags &= 0xFFFFFFEF;
 }
 
@@ -1191,7 +1191,7 @@ bool ClientSetSaveData(int nArg1, long long nArg2, long long nArg3, unsigned cha
     SCLIENT* pLocal1 = (SCLIENT*)ClientOpenFromId(nArg1);
     if (!pLocal1)
         return false;
-    Object_140C8AD80* pLocal2 = (Object_140C8AD80*)(&pLocal1->t280);
+    Object_140C8AD80* pLocal2 = (Object_140C8AD80*)&pLocal1->tSaveSections;
     if (nArg4)
         sub_0000000140C8AD80(pLocal2);
     if (sub_0000000140C8ED30(pLocal2))
@@ -1213,7 +1213,7 @@ int ClientHasSaveData(void* pArg1)
     SCLIENT* ptClient = (SCLIENT*)pArg1;
 #line 2491 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(ptClient);
-    if (ptClient->dwFlags & 16 && !sub_0000000140C8ED30(&ptClient->t280))
+    if (ptClient->dwFlags & 16 && !ptClient->tSaveSections.empty())
     {
         return 1;
     }
@@ -1416,7 +1416,7 @@ void* GameCreateClient(D2GameStrc* pArg1, int nArg2, Object_140C84CA0_2* pArg3)
     pLocal1->n88 = pArg3->n30;
     Erase(&pLocal1->t90, &pArg3->n38);
     sub_0000000140C8C1E0((Object_140C8C1E0*)(&pLocal1->tB8.n00), (Object_140C8C1E0_1*)(sub_0000000140C8AF70(&pArg3->n60)));
-    sub_0000000140C8BBE0(&pLocal1->t150, sub_0000000140C8AF80(&pArg3->nF8));
+    sub_0000000140C8BBE0(&pLocal1->tBonuses, sub_0000000140C8AF80(&pArg3->nF8));
     void* pLocal2 = (void*)sub_0000000143794CB0();
     (*(void **)&pLocal1->p5A0) = pLocal2;
     ClientInitTradeState(pLocal1);
@@ -1456,17 +1456,17 @@ int ClientAddPlayerToGame(SCLIENT* pArg1, D2GameStrc* ptGame)
     BC_ASSERT(ptClient);
     ptClient->dwFlags |= 1;
     int nLocal4 = sub_0000000140D9B350(ptGame);
-    sub_0000000140BA72B0(&ptGame->pendingActions);
+    ptGame->tLoadedItemGuids.clear();
     int nLocal1 = sub_0000000140BCAED0(ptGame, pArg1, ClientGetPlayerName(pArg1), &pLocal2);
     ClientClearSaveData(pArg1);
     if (nLocal1)
     {
-        sub_0000000140BA72B0(&ptGame->pendingActions);
+        ptGame->tLoadedItemGuids.clear();
         LOGMANAGER_LogWritePrefixedLine((char const*)g_0000000145D2A923, "[PLAYER LOAD]  ClientAddPlayerToGame()  Error Loading:%s  Error:%d=%s", ClientGetPlayerName(pArg1), nLocal1, GetSysErrorEnumName(nLocal1));
         ClientSetPlayerUnit(pArg1, 0);
         return nLocal1;
     }
-    sub_0000000140BA72B0(&ptGame->pendingActions);
+    ptGame->tLoadedItemGuids.clear();
     void* pLocal7 = pLocal2;
     void* pLocal8 = UnitGetClient((UNIT*)pLocal2);
     for (; pLocal8; pLocal8 = CLIENTS_GetNext((SCLIENT*)pLocal8))
@@ -1697,15 +1697,15 @@ int sub_0000000140C85800_AddPlayerToGame(SCLIENT* hClient, D2GameStrc* ptGame, v
 // 0x0000000140C86070
 void ClientInitTradeState(SCLIENT* pArg1)
 {
-    pArg1->tTrade.n00 = 0;
-    pArg1->tTrade.n04 = 0;
+    pArg1->tTrade.nOtherId = 0;
+    pArg1->tTrade.nTradeId = 0;
     pArg1->tTrade.n08 = -1;
-    pArg1->tTrade.n10 = 0;
-    pArg1->tTrade.n14 = 0;
-    sub_0000000140C8E9F0(&pArg1->tTrade.t18);
-    sub_0000000140C8E9F0(&pArg1->tTrade.t30);
-    sub_0000000140C8E930(&pArg1->tTrade.t48);
-    sub_0000000140C8E990(&pArg1->tTrade.t60);
+    pArg1->tTrade.nAgreedId = 0;
+    pArg1->tTrade.nKind = 0;
+    pArg1->tTrade.tOffer.clear();
+    pArg1->tTrade.tLastOffer.clear();
+    pArg1->tTrade.tItems.clear();
+    pArg1->tTrade.tPlaces.clear();
 }
 
 // 0x0000000140C86120
@@ -2071,12 +2071,12 @@ void* ClientSetShareData(SCLIENT* hClient, long long nArg2, unsigned char nArg3)
 #line 2920 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Clients.cpp"
     BC_ASSERT(hClient);
     SCLIENT* pLocal1 = hClient;
-    sub_00000001404863D0(&pLocal1->t980);
-    void* pLocal2 = &pLocal1->t980;
+    pLocal1->tShareData.clear();
+    void* pLocal2 = &pLocal1->tShareData;
     sub_00000001403990B0(pLocal2, (void*)(unsigned long long)(unsigned int)nArg3);
     Object_140C871D0_1 tLocal3;
     void* pLocal4;
-    return sub_0000000140C8ACF0(&tLocal3, (void*)nArg2, (void*)(nArg2 + (unsigned long long)(unsigned int)nArg3), *(void**)sub_0000000140502C40(&pLocal4, &pLocal1->t980));
+    return sub_0000000140C8ACF0(&tLocal3, (void*)nArg2, (void*)(nArg2 + (unsigned long long)(unsigned int)nArg3), *(void**)sub_0000000140502C40(&pLocal4, &pLocal1->tShareData));
 }
 
 // 0x0000000140C872A0

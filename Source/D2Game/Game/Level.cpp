@@ -14,7 +14,6 @@
 #include "D2Common/Types.h"
 
 
-struct Class_140BA3D00;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2SubstTxt;
@@ -42,7 +41,7 @@ struct Object_140C900A0_3;
 struct Object_140C900A0_4;
 struct Object_140C900A0_5;
 struct Object_140C900A0_6;
-struct Object_140C90480;
+struct D2DesecratedLevelStrc;
 struct Object_140C90480_1;
 struct Object_140A37C60;
 struct Object_140C90D20;
@@ -67,11 +66,6 @@ struct Object_140D9DFB0_1;
 
 enum class Byte : unsigned char {};
 
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
 struct D2SubstTxt
 {
     char _unk0x00[0x90];
@@ -260,8 +254,8 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     unsigned char bNewAct = DrlgGetActNum((unsigned char)(*(E8*)&pArg1->gameVersion), nArg3);
 #line 429 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT(bNewAct != ptClient->bAct);
-    void* pLocal3 = &pArg1->tActs;
-    if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(unsigned long long)(unsigned int)bNewAct))->tSeed))
+    D2GameActs& tActs = pArg1->tActs;
+    if (!tActs[(unsigned int)bNewAct])
     {
         sub_0000000140C916C0(pArg1, bNewAct);
     }
@@ -275,8 +269,8 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     }
     SKILLS_RemoveTransformStatesFromShapeshiftedUnit((UNIT*)hUnit);
     int nLocal5 = GetCachedSizeX((UNIT*)hUnit);
-    void* pLocal6 = &pArg1->tActs;
-    void* pLocal7 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal6)->operator[]((void*)(unsigned long long)(unsigned int)bNewAct))->tSeed);
+    D2GameActs& tActs2 = pArg1->tActs;
+    void* pLocal7 = tActs2[(unsigned int)bNewAct];
     unsigned char nLocal8 = (unsigned char)(*(E8*)&pArg1->gameVersion);
     int nLocal10;
     int nLocal11;
@@ -309,11 +303,11 @@ void LEVEL_ChangeAct(D2GameStrc* pArg1, void* pArg2, int nArg3, int nArg4)
     ClientSetAct(pArg2, bNewAct);
 #line 489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT(hUnit);
-    void* pLocal17 = &pArg1->tActs;
-    UNITS_SetDrlgAct((UNIT*)hUnit, bNewAct, (D2DrlgActStrc*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal17)->operator[]((void*)(unsigned long long)(unsigned int)bNewAct))->tSeed));
+    D2GameActs& tActs3 = pArg1->tActs;
+    UNITS_SetDrlgAct((UNIT*)hUnit, bNewAct, (D2DrlgActStrc*)tActs3[(unsigned int)bNewAct]);
     sub_0000000140C910D0(pArg1, pArg2);
-    void* pLocal18 = &pArg1->tActs;
-    sub_0000000140C91190((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal18)->operator[]((void*)(unsigned long long)(unsigned int)bNewAct))->tSeed), (SCLIENT*)pArg2);
+    D2GameActs& tActs4 = pArg1->tActs;
+    sub_0000000140C91190(tActs4[(unsigned int)bNewAct], (SCLIENT*)pArg2);
     ClientSetRoom(pArg2, pLocal9);
     sub_00000001409F5BD0((UNIT*)hUnit, 1);
     SUNIT_SynchronizeRoomClients(pArg1, (UNIT*)hUnit, 0);
@@ -349,7 +343,7 @@ void LEVEL_WarpUnit(D2GameStrc* ptGame, void* pArg2, int nArg3, int nArg4)
     }
     int nLocal7;
     int nLocal6;
-    void* pLocal5 = sub_000000014090BF60(ptGame->gameVersion, (*(void **)&((DRLG*)((Class_140BA3D00*)(&ptGame->tActs))->operator[]((void*)(unsigned long long)(unsigned int)nLocal1))->tSeed), nArg3, nArg4, &nLocal6, &nLocal7, GetCachedSizeX((UNIT*)pArg2));
+    void* pLocal5 = sub_000000014090BF60(ptGame->gameVersion, ptGame->tActs[(unsigned int)nLocal1], nArg3, nArg4, &nLocal6, &nLocal7, GetCachedSizeX((UNIT*)pArg2));
     if (!pLocal5)
     {
         return;
@@ -365,7 +359,7 @@ int sub_0000000140C8F6E0(Object_140C8F6E0* ptGame, unsigned char bAct)
 #line 607 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
     void* pLocal2 = &ptGame->n190;
-    void* pLocal3 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)bAct))->tSeed));
+    void* pLocal3 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)(*(D2GameActs*)pLocal2)[(unsigned int)bAct]);
     int nLocal1 = 0;
     while (pLocal3)
     {
@@ -378,8 +372,8 @@ int sub_0000000140C8F6E0(Object_140C8F6E0* ptGame, unsigned char bAct)
 // 0x0000000140C8F7D0
 void sub_0000000140C8F7D0(D2GameStrc* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = &pArg1->tActs;
-    if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal1)->operator[]((void*)(unsigned long long)(unsigned int)nArg2))->tSeed))
+    D2GameActs& tActs = pArg1->tActs;
+    if (!tActs[(unsigned int)nArg2])
     {
         sub_0000000140C916C0(pArg1, nArg2);
     }
@@ -600,23 +594,23 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, Object_140C900A0_3* pArg2, E8 desec
 // 0x0000000140C903A0
 void sub_0000000140C903A0(D2GameStrc* pArg1)
 {
-    void* pLocal1 = &pArg1->desecratedZonesData.t1F08;
-    for (int nLocal2 = (int)(long long)sub_0000000140C94550(pLocal1) - 1; nLocal2 >= 0; --nLocal2)
+    D2DesecratedLevels& tLevels = pArg1->desecratedZonesData.tLevels;
+    for (int nLocal2 = (int)tLevels.size() - 1; nLocal2 >= 0; --nLocal2)
     {
-        Object_140C90480* pLocal3 = (Object_140C90480*)sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2);
+        D2DesecratedLevelStrc* pLocal3 = &tLevels[nLocal2];
         if (((bool(*)(void*, unsigned char, void*, int, int, void*))sub_0000000140C8F930)(pArg1, pLocal3->n8C, &pLocal3->n08, pLocal3->n00, pLocal3->n04, &pLocal3->n90))
-            sub_0000000140C942D0((Object_140C942D0_2*)pLocal1, (Object_140C90480*)(sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2)));
+            sub_0000000140C942D0((Object_140C942D0_2*)&tLevels, &tLevels[nLocal2]);
     }
 }
 
 // 0x0000000140C90480
 void sub_0000000140C90480(D2GameStrc* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = &(pArg1)->desecratedZonesData.t1F08;
+    void* pLocal1 = &(pArg1)->desecratedZonesData.tLevels;
     for (int nLocal2 = (int)(long long)sub_0000000140C94550(pLocal1) - 1; nLocal2 >= 0; --nLocal2)
     {
-        if (Byte(nArg2) == Byte(0) || Byte(((Object_140C90480*)sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2))->n8C) == Byte(nArg2))
-            sub_0000000140C942D0((Object_140C942D0_2*)pLocal1, (Object_140C90480*)(sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2)));
+        if (Byte(nArg2) == Byte(0) || Byte(((D2DesecratedLevelStrc*)sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2))->n8C) == Byte(nArg2))
+            sub_0000000140C942D0((Object_140C942D0_2*)pLocal1, (D2DesecratedLevelStrc*)(sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2)));
     }
     void* pLocal3 = &(pArg1)->desecratedZonesData;
     for (int nLocal4 = (int)(long long)sub_0000000140C820E0(pLocal3) - 1; nLocal4 >= 0; --nLocal4)
@@ -715,8 +709,8 @@ void sub_0000000140C90930(void* pArg1, ROOM* hRoom, void* pArg3)
 // 0x0000000140C90A60
 void sub_0000000140C90A60(D2GameStrc* pArg1, ROOM* hRoom, void* pArg3)
 {
-    void* pLocal1 = &pArg1->tActs;
-    if (!sub_000000014090E0D0(*(void**)sub_0000000140BA3D00(pLocal1, (void*)(unsigned long long)ClientGetAct((SCLIENT*)pArg3))))
+    D2GameActs& tActs = pArg1->tActs;
+    if (!sub_000000014090E0D0(*(void**)sub_0000000140BA3D00(&tActs, (void*)(unsigned long long)ClientGetAct((SCLIENT*)pArg3))))
         return;
 #line 92 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT(hRoom);
@@ -788,8 +782,8 @@ void sub_0000000140C90E70(D2GameStrc* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg1->tActs;
-        void* pLocal3 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed);
+        D2GameActs& tActs = pArg1->tActs;
+        void* pLocal3 = tActs[nLocal1];
         if (!pLocal3)
         {
             continue;
@@ -816,18 +810,18 @@ void LEVEL_UpdateQueuedUnitsInAllActs(D2GameStrc* ptGame)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &ptGame->tActs;
-        if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed))
+        D2GameActs& tActs = ptGame->tActs;
+        if (!tActs[nLocal1])
         {
             continue;
         }
-        void* pLocal3 = &ptGame->tActs;
-        if (!sub_000000014090E0D0((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nLocal1))->tSeed)))
+        D2GameActs& tActs2 = ptGame->tActs;
+        if (!sub_000000014090E0D0(tActs2[nLocal1]))
         {
             continue;
         }
-        void* pLocal4 = &ptGame->tActs;
-        void* pLocal5 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal4)->operator[]((void*)(long long)nLocal1))->tSeed));
+        D2GameActs& tActs3 = ptGame->tActs;
+        void* pLocal5 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)tActs3[nLocal1]);
         while (pLocal5)
         {
             void* pLocal6 = sub_000000014090E080(pLocal5);
@@ -839,8 +833,8 @@ void LEVEL_UpdateQueuedUnitsInAllActs(D2GameStrc* ptGame)
             sub_0000000140A81D50(pLocal5);
             pLocal5 = sub_000000014090DF40(pLocal5);
         }
-        void* pLocal7 = &ptGame->tActs;
-        sub_000000014090E120((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal7)->operator[]((void*)(long long)nLocal1))->tSeed), 0);
+        D2GameActs& tActs4 = ptGame->tActs;
+        sub_000000014090E120(tActs4[nLocal1], 0);
     }
 }
 
@@ -850,8 +844,8 @@ void sub_0000000140C910D0(D2GameStrc* ptGame, void* pArg2)
 #line 366 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT(ptGame);
     unsigned char nLocal1 = (unsigned char)ClientGetAct((SCLIENT*)pArg2);
-    void* pLocal2 = &ptGame->tActs;
-    int nLocal3 = sub_000000014090C590((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nLocal1))->tSeed));
+    D2GameActs& tActs = ptGame->tActs;
+    int nLocal3 = sub_000000014090C590(tActs[(unsigned int)nLocal1]);
     ((void(*)(void*, unsigned char, unsigned char, int, int, int))sub_0000000140C75210)(pArg2, 3, nLocal1, ptGame->dwSeed, ptGame->dwSeedInit, nLocal3);
 }
 
@@ -997,11 +991,11 @@ static void sub_0000000140C916C0(D2GameStrc* pArg1, unsigned char nArg2)
 #line 400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT_TEXT(eLevelId < DataTablesGetNumLevels(pArg1->gameVersion), "eLevelId < DataTablesGetNumLevels(ptGame->gameVersion)");
     void* pLocal2 = D2DRLG_InitAct(pArg1->gameVersion, nArg2, pArg1->dwSeed, 0, pArg1, pArg1->bDifficultyLevel, eLevelId, nullptr, nullptr);
-    void* pLocal3 = &pArg1->tActs;
-    *(void**)sub_0000000140BA3D00(pLocal3, (void*)(unsigned long long)(unsigned int)nArg2) = pLocal2;
+    D2GameActs& tActs = pArg1->tActs;
+    tActs[(unsigned int)nArg2] = (D2DrlgActStrc*)pLocal2;
     sub_0000000140E9FBE0(pArg1, nArg2);
-    void* pLocal4 = &pArg1->tActs;
-    void* pLocal5 = *(void**)sub_0000000140BA3D00(pLocal4, (void*)(unsigned long long)(unsigned int)nArg2);
+    D2GameActs& tActs2 = pArg1->tActs;
+    void* pLocal5 = tActs2[(unsigned int)nArg2];
     bool bLocal6 = sub_0000000140A0AA70(pLocal5);
     if (nArg2 == 1 && !bLocal6)
         sub_0000000140A0A420(pArg1->gameVersion, pLocal5, nullptr, 2, 0.5f, 0);
@@ -1157,9 +1151,9 @@ void* sub_0000000140C941A0(Object_140C92980* pArg1)
 }
 
 // 0x0000000140C942D0
-void* sub_0000000140C942D0(Object_140C942D0_2* pArg1, Object_140C90480* pArg2)
+void* sub_0000000140C942D0(Object_140C942D0_2* pArg1, D2DesecratedLevelStrc* pArg2)
 {
-    Object_140C90480* pLocal1 = pArg2;
+    D2DesecratedLevelStrc* pLocal1 = pArg2;
     void* pLocal2 = sub_0000000140C92BB0(&pLocal1->n790, &pArg1->p00[pArg1->n08], pLocal1);
     unsigned char nLocal3;
     sub_000000014037F7A0(pLocal2, &pArg1->p00[pArg1->n08], nLocal3);

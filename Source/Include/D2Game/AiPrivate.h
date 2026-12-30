@@ -77,7 +77,6 @@ struct Object_140E91D10;
 struct Object_140E93C60;
 struct Object_140E94460;
 struct Object_140E992B0;
-struct Object_140E992B0_3;
 struct Object_140E99490_1;
 struct Object_140E99930_1;
 struct Object_140E99B50_1;
@@ -298,7 +297,7 @@ void sub_0000000140E96FF0(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140E96F
 void AICOLOSSAL_Think_Leaper(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick);   // 0x0000000140E973A0
 void AICOLOSSAL_Think_Caster(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick);   // 0x0000000140E97DF0
 void sub_0000000140E989D0(D2GameStrc* pArg1, void* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140E989D0
-void sub_0000000140E992B0(Object_140E992B0_3* pArg1, void* pArg2, Object_140E992B0* pArg3);   // 0x0000000140E992B0
+void sub_0000000140E992B0(D2GameStrc* pArg1, void* pArg2, Object_140E992B0* pArg3);   // 0x0000000140E992B0
 void sub_0000000140E99490(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99490_1* pArg3);   // 0x0000000140E99490
 void sub_0000000140E99930(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99930_1* pArg3);   // 0x0000000140E99930
 void sub_0000000140E99B50(D2GameStrc* pArg1, UNIT* pArg2, Object_140E99B50_1* pArg3);   // 0x0000000140E99B50

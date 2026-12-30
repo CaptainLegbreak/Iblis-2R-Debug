@@ -7901,18 +7901,18 @@ void* sub_0000000140387770(Object_140387770* pArg1)
 // 0x0000000140387810
 void sub_0000000140387810(D2GameStrc* pArg1)
 {
-    sub_0000000140387110(&pArg1->t1AAD8);
-    sub_0000000140387130(&pArg1->t1AAB8);
+    sub_0000000140387110(&pArg1->tTownPortalCounts);
+    sub_0000000140387130(&pArg1->tHirelingCache);
     sub_00000001403870B0(&pArg1->eventTable);
-    sub_0000000140387390(&pArg1->tListB);
-    sub_0000000140387350(&pArg1->pendingActions);
+    sub_0000000140387390(&pArg1->tJustHits);
+    sub_0000000140387350(&pArg1->tLoadedItemGuids);
     sub_00000001403873B0(&pArg1->pfnCallback);
     sub_0000000140386C00(&pArg1->savedActiveItemAuras);
     sub_0000000140387530((Object_140077640*)(&pArg1->colossalData.anObjectGUIDs));
     sub_00000001403876A0((Object_1403876A0*)(&pArg1->desecratedZonesData));
     sub_0000000140386E80(&pArg1->tEvents);
-    sub_0000000140387740(&pArg1->t3840);
-    sub_0000000140387230(&pArg1->t1B8);
+    sub_0000000140387740(&pArg1->tNpcControl.tRecords);
+    sub_0000000140387230(&pArg1->tInactiveUnits);
     sub_0000000140387210(&pArg1->tActs);
 }
 

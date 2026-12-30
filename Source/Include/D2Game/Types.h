@@ -77,7 +77,7 @@ struct Object_140C84CA0_2;
 struct Object_140C8AA30_1;
 struct Object_140C8AD80;
 struct Object_140C8E900;
-struct Object_140C90480;
+struct D2DesecratedLevelStrc;
 struct Object_140C91190;
 struct Object_140C926F0;
 struct Object_140C92890;
@@ -112,7 +112,6 @@ struct Object_140CFC0C0_1;
 struct Object_140CFD370;
 struct Object_140CFDB70;
 struct Object_140D770D0;
-struct Object_140D7F750;
 struct Object_140D83140;
 struct Object_140D91B50_3;
 struct Object_140D95230;
@@ -142,7 +141,6 @@ struct Object_140DD64F0;
 struct Object_140DD7310;
 struct Object_140DDE210_2;
 struct Object_140DF2480_4;
-struct Object_140DF9660;
 struct Object_140DFE820;
 struct Object_140E03160;
 struct Object_140E041B0_3;
@@ -1428,7 +1426,7 @@ struct Object_140C926F0
     unsigned char n90;                      // 0x90
 };
 
-struct Object_140C90480
+struct D2DesecratedLevelStrc
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
@@ -1598,18 +1596,6 @@ struct Object_140C22720
     Object_140C22720* p198;                 // 0x198
 };
 
-struct Object_140DF9660
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0xF];
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x1F];
-    void* p38;                              // 0x38
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0x17];
-    unsigned char n58;                      // 0x58
-};
 
 struct Object_140CA1C60
 {
@@ -1827,14 +1813,3 @@ struct Object_140DA8F70
     char _unk0x171[0xF];
 };
 
-struct Object_140D7F750
-{
-    unsigned short n00;                     // 0x00
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x37];
-    unsigned char n40;                      // 0x40
-    char _unk0x41[0x17];
-    unsigned char n58;                      // 0x58
-    char _unk0x59[0x1F];
-};

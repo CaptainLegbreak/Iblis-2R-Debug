@@ -68,7 +68,6 @@ struct Object_140CBBAB0;
 struct Object_140CBC490;
 struct Object_140D8B4A0;
 struct Object_140D8CB70;
-struct Object_140DF9660;
 struct Object_140E03160;
 struct Object_140E03990;
 struct Object_140E041B0_3;
@@ -681,7 +680,7 @@ void D2GAME_MERCS_SendStat(UNIT*, unsigned short, int);   // 0x0000000140DEE160
 void sub_0000000140DEE380(void*, unsigned short, unsigned char, unsigned char);   // 0x0000000140DEE380
 void SUNITMSG_SendQueuedMessages(void*, void*);   // 0x0000000140DEE4A0
 void sub_0000000140DEEDD0(void*, unsigned char);   // 0x0000000140DEEDD0
-void sub_0000000140DF8F60(UNIT*, Object_140DF9660*);   // 0x0000000140DF8F60
+void sub_0000000140DF8F60(UNIT*, D2NpcRecordStrc*);   // 0x0000000140DF8F60
 int MONSTER_GetMonPropTxtRecord(unsigned char, int);   // 0x0000000140E067E0
 void sub_0000000140E1DE80(D2GameStrc*, UNIT*);   // 0x0000000140E1DE80
 void SKILLS_EquipMonsterFromTable(D2GameStrc*, UNIT*, UNIT*, int, int, int, int);   // 0x0000000140E47680

@@ -1792,8 +1792,8 @@ void sub_0000000140C099D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, ROOM* pAr
 // 0x0000000140C09B00
 void sub_0000000140C09B00(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->tActs;
-    void* pLocal2 = *(void**)sub_0000000140BA3D00(pLocal1, (void*)(long long)nArg2);
+    D2GameActs& tActs = pArg1->tActs;
+    void* pLocal2 = tActs[nArg2];
     if (!pLocal2)
         return;
     int nLocal3 = pArg1->nFrame;

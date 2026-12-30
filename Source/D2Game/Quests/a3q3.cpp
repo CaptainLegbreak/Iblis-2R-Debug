@@ -907,8 +907,8 @@ bool sub_0000000140F397B0(D2GameStrc* pArg1, Object_140F397B0* pArg2)
     {
         int nLocal3 = pLocal1->n0C;
         int nLocal4 = pLocal1->n08;
-        void* pLocal5 = &pArg1->tActs;
-        void* pLocal6 = *(void**)sub_0000000140BA3D00(pLocal5, (void*)2);
+        D2GameActs& tActs = pArg1->tActs;
+        void* pLocal6 = tActs[2];
         ROOM* pLocal7 = (ROOM*)sub_000000014090BC00(pLocal6, nLocal4, nLocal3);
         if (pLocal7)
         {

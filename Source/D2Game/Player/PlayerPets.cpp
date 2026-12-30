@@ -16,7 +16,6 @@
 
 
 struct Class_140597370;
-struct Class_140BA3D00;
 struct D2DataTables;
 struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
@@ -114,11 +113,6 @@ typedef void (*Fn_140D7AC50)(void*, void*, void*, void*);
 struct Class_140597370
 {
     void* operator[](void*);   // 0x0000000140597370
-    void* _unk0x00[1];
-};
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
 };
 struct D2DataTables
@@ -1985,7 +1979,7 @@ static void PLAYERPETS_RelocatePet(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
         SUNIT_SynchronizeRoomClients(pArg1, (UNIT*)pArg2, (ROOM*)pLocal1);
     }
     unsigned char nLocal3 = DrlgGetActNum(pArg1->gameVersion, RoomGetLevelID((ROOM*)(UnitGetRoom((UNIT*)pArg2))));
-    UNITS_SetDrlgAct((UNIT*)pArg2, nLocal3, (D2DrlgActStrc*)(*(void **)&((DRLG*)((Class_140BA3D00*)(&pArg1->tActs))->operator[]((void*)(unsigned long long)(unsigned int)nLocal3))->tSeed));
+    UNITS_SetDrlgAct((UNIT*)pArg2, nLocal3, (D2DrlgActStrc*)pArg1->tActs[(unsigned int)nLocal3]);
     sub_00000001409F5BD0((UNIT*)pArg2, 1);
     sub_0000000140A81DE0((UNIT*)pArg2);
     unsigned char nLocal4 = 1;

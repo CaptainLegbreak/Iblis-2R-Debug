@@ -456,3 +456,14 @@
 - `D2R/Inventory.h` is new: the inventory, its pages, the corpse list (INVENTORY_CreateCorpseForPlayer) and the shared stash's tabs. Its other names are 1.10's for members used the same way.
 - 160-odd private views joined these records. Left: two of `DRLG_ROOM` that are used by value, and the copies of `DRLG` and `DRLG_ROOM` (0x1409AAA20, 0x1409AAD00), which the compiler wrote for Blizzard and we still write by hand.
 - `ROOM` has its constructor (0x14090FFC0) by hand too: its container `hClients` has to keep the second name `n68` for five sources in queue/, and a member with a constructor can't share its place.
+
+**2026-12-29: what the containers in a game and a client hold** (owner's yes in chat, 16:40 Pacific)
+
+- Element sizes are from the destructors and the functions that add; inline capacities from the constructors, and they fill the records exactly: 55 zones of 0x90, 40 levels of 0x790, 64 townsmen of 0x78, 16 item auras of 0x14.
+- The game: `tActs` (D2DrlgActStrc*), `tInactiveUnits` (an act's places with sleeping units), `tNpcControl` (0x3840, the townsmen and the seed after them: one record, so `monRegSeed` of the step before was not a monster region's), `savedActiveItemAuras`,
+  `tJustHits` (was tListB; the log calls it JustHitWouldTrack), `tHirelingCache`, `tTownPortalCounts`, the colossals' `tDeadGUIDs`, `tMinionGUIDs` and `tClassStacks`.
+- `pendingActions`, the community's name taken over in the step before, was wrong. The list holds the 16-byte id of every item loaded for a player, to find copies (0x140BD6380_IsDuplicateItem): `tLoadedItemGuids`.
+- The client: `tBonuses` (experience, magic find or gold until some time), `tSaveSections`, `tTradeBuffer`, `tShareData`, and the trade with its items and places. `D2ClientTradeStrc` took in PlrTrade.cpp's own version of it.
+- Where a function indexed, counted or cleared one of them through a cast, it now reads `tActs[nAct]`, `.size()`, `.clear()`. The names are ours unless an assert says them.
+- Not known: `t9C8` and `t730` of a client, which nothing but the constructor and destructor touches; what `t08` in `tB8` is for; the members of a terror zone's two records; the value type of `tHirelingCache` beyond its 20 bytes.
+- `tEvents` is a list with a Post() for each kind of call, so each file keeps its own small version of it, and of the clock in `eventTable`.

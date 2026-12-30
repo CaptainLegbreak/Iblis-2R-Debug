@@ -17,7 +17,6 @@
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_ATLEAST(a, b) ((a) < (b) ? (b) : (a))
 
-struct Class_140BA3D00;
 struct D2DynamicPathStrc;
 struct D2HoverTextStrc;
 struct D2InventoryStrc;
@@ -34,7 +33,6 @@ struct UNIT;
 struct Object_140C16DB0;
 struct D2MonsterModeEvent;
 struct Object_140CAA350;
-struct Object_140DF9660;
 struct Object_140E03160;
 struct Object_140E03160_1;
 struct Object_140E03880_1;
@@ -63,11 +61,6 @@ enum
     HITPOINT_SHIFT = 8,
 };
 
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
 struct D2PropertyStrc
 {
     short tId;                              // 0x00
@@ -617,13 +610,13 @@ void MONSTER_GetPlayerCountBonus(D2GameStrc* pArg1, Object_140E041B0_3* ptDiff, 
 void MONSTER_ResetMonsterModesInLevel(D2GameStrc* pArg1, short nArg2, short nArg3, int nArg4)
 {
     unsigned char nLocal1 = DrlgGetActNum(pArg1->gameVersion, nArg4);
-    void* pLocal2 = &pArg1->tActs;
-    if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)nLocal1))->tSeed))
+    D2GameActs& tActs = pArg1->tActs;
+    if (!tActs[(unsigned int)nLocal1])
     {
         return;
     }
-    void* pLocal3 = &pArg1->tActs;
-    void* pLocal4 = DUNGEON_GetRoomFromAct((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(unsigned long long)(unsigned int)nLocal1))->tSeed));
+    D2GameActs& tActs2 = pArg1->tActs;
+    void* pLocal4 = DUNGEON_GetRoomFromAct(tActs2[(unsigned int)nLocal1]);
     for (; pLocal4; pLocal4 = sub_000000014090DF40(pLocal4))
     {
         if (nArg4 && RoomGetLevelID((ROOM*)((ROOM*)pLocal4)) != nArg4)
@@ -775,7 +768,7 @@ static void MONSTER_InitializeStats(D2GameStrc* ptGame, UNIT* hUnit, D2MonsterLe
         if (ptStats->pdwFlags[1] & gdwBitMasks[1])
         {
             int nRecord;
-            sub_0000000140DF8F60(hUnit, (Object_140DF9660*)SUNITPROXY_GetNpcRecordFromClassId(ptGame, sub_00000001403A8E10(ptGame->gameVersion, nClassId), &nRecord));
+            sub_0000000140DF8F60(hUnit, (D2NpcRecordStrc*)SUNITPROXY_GetNpcRecordFromClassId(ptGame, sub_00000001403A8E10(ptGame->gameVersion, nClassId), &nRecord));
         }
         else
         {

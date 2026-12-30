@@ -909,8 +909,8 @@ static void ACT4Q2_KillAllMonstersInCS(D2GameStrc* pArg1, Object_140F2AF50* pArg
         return;
     pArg2->n13 = 1;
     QUESTS_TriggerFX(pArg1, 12);
-    void* pLocal1 = &pArg1->tActs;
-    for (ROOM* pLocal2 = (ROOM*)DUNGEON_GetRoomFromAct(*(void**)sub_0000000140BA3D00(pLocal1, (void*)3)); pLocal2; pLocal2 = (ROOM*)sub_000000014090DF40(pLocal2))
+    D2GameActs& tActs = pArg1->tActs;
+    for (ROOM* pLocal2 = (ROOM*)DUNGEON_GetRoomFromAct(tActs[3]); pLocal2; pLocal2 = (ROOM*)sub_000000014090DF40(pLocal2))
     {
         if (RoomGetLevelID(pLocal2) != 108)
             continue;

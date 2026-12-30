@@ -1009,7 +1009,7 @@ int Game_TrySpawnInTown_Limited(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int n
     if (pLocal1 && DungeonTestRoomTown(pLocal1))
     {
         void* pLocal2;
-        if (nArg5 > 0 && nArg5 <= *(int*)(pLocal2 = &pArg1->t1AAD8, sub_0000000140F235A0(pLocal2, &nArg3)))
+        if (nArg5 > 0 && nArg5 <= *(int*)(pLocal2 = &pArg1->tTownPortalCounts, sub_0000000140F235A0(pLocal2, &nArg3)))
             return 0;
         void* pLocal3 = nullptr;
         Object_1409F7650_1 tLocal4;
@@ -1023,7 +1023,7 @@ int Game_TrySpawnInTown_Limited(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int n
                 bool bLocal6 = sub_000000014074B420(nArg4);
                 void* pLocal7 = pLocal5;
                 UnitSetObjectInteractType((UNIT*)pLocal7, bLocal6);
-                void* pLocal8 = &pArg1->t1AAD8;
+                void* pLocal8 = &pArg1->tTownPortalCounts;
                 int* pLocal9 = (int*)sub_0000000140F235A0(pLocal8, &nArg3);
                 ++*pLocal9;
             }

@@ -350,9 +350,9 @@ void ACT1Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140F15410_1*
         if (!((int(*)(void*, int))QUESTS_QuickCheckPlayerGUID)(&pLocal2->n00, nLocal4))
             ((void(*)(void*, int))QUESTS_AddPlayerGUID)(&pLocal2->n00, nLocal4);
     }
-    void* pLocal5 = &pArg2->p00->tActs;
+    D2GameActs& tActs = pArg2->p00->tActs;
     void* pLocal6 = (void*)(unsigned long long)((bool(*)(unsigned char, int))DrlgGetActNum)(pArg2->p00->gameVersion, nLocal3);
-    void* pLocal7 = *(void**)sub_0000000140BA3D00(pLocal5, pLocal6);
+    void* pLocal7 = tActs[(unsigned long long)pLocal6];
     unsigned char nLocal8 = pArg2->p00->gameVersion;
     int nLocal9 = DUNGEON_GetNumberOfPopulatedRoomsInLevel(nLocal8, pLocal7, nLocal3);
     if (nLocal9 <= ptRegionStats->n04 && ptRegionStats->n2D0 == ptRegionStats->n2CC)

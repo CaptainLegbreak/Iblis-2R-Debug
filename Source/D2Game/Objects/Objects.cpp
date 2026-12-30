@@ -17,7 +17,6 @@
 #include "D2Common/Types.h"
 
 
-struct D2ActListStrc;
 struct D2HoverTextStrc;
 struct D2ObjOperateFnStrc;
 struct D2ObjectInitStrc;
@@ -97,10 +96,6 @@ struct UnitEvent;
 typedef bool (*Fn_140D94200)(void*, int, int, int);
 typedef bool (*Fn_140D944D0)(void*, int, int, int);
 typedef int (*Fn_140D95230)(void*, void*, void*);
-struct D2ActListStrc
-{
-    void*& operator[](unsigned long long nAct);   // 0x0000000140BA3D00
-};
 struct D2ObjOperateFnStrc
 {
     D2GameStrc* pGame;                      // 0x00
@@ -1542,7 +1537,7 @@ void OBJECTS_InitFunction12_PermanentPortal(D2ObjectInitStrc* pObjectParam)
         UNITS_BlockCollisionPath(pObjectParam->hObject, pObjectParam->hRoom, pObjectParam->nX, pObjectParam->nY);
         EVENT_SetEvent((D2GameStrc*)((D2GameStrc*)pObjectParam->ptGame), (UNIT*)((Unit*)pObjectParam->hObject), 1, 1 + pObjectParam->ptGame->nFrame + (pObjectParam->ptObjectsTxt->FrameCnt[1] >> 8), 0, 0, 0);
     }
-    int nMatchingLevel = sub_000000014090C150((*(D2ActListStrc*)&pObjectParam->ptGame->tActs)[1]);
+    int nMatchingLevel = sub_000000014090C150(pObjectParam->ptGame->tActs[1]);
     switch (nLevelId)
     {
     case 1:
@@ -2290,8 +2285,8 @@ static int OBJECTS_CanPopulateRoom(D2GameStrc* ptGame, ROOM* pArg2, D2LevelsTxt*
         return 0;
     if (pLocal1->n08 == 0x7FFFFFFF)
     {
-        void* pLocal2 = &ptGame->tActs;
-        void* pLocal3 = *(void**)sub_0000000140BA3D00(pLocal2, (void*)(unsigned long long)(unsigned int)pLocal1->n00);
+        D2GameActs& tActs = ptGame->tActs;
+        void* pLocal3 = *(void**)sub_0000000140BA3D00(&tActs, (void*)(unsigned long long)(unsigned int)pLocal1->n00);
         unsigned char nLocal4 = ptGame->gameVersion;
         pLocal1->n08 = DUNGEON_GetNumberOfPopulatedRoomsInLevel(nLocal4, pLocal3, eLevelId);
     }

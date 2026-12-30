@@ -16,10 +16,8 @@
 #include "D2Common/Types.h"
 
 
-struct Class_140BA3D00;
 struct D2ActLevelsStrc;
 struct D2ActLevelsTableStrc;
-struct D2ActListStrc;
 struct D2ChestDone;
 struct D2ChestGuard;
 struct D2HoverTextStrc;
@@ -121,20 +119,11 @@ typedef void (*D2EventFunction)(D2GameStrc* ptGame, UNIT* hUnit, int nEvent, int
 typedef void (*D2TrapFunction)(D2GameStrc* ptGame, UNIT* hObject);
 typedef int (*Fn_140E81360)(void*);
 typedef void (*Fn_140E83150)(void*, void*);
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
 struct D2ActLevelsStrc
 {
     char _unk0x00[0xC];
     int nFirstLevel;                        // 0x0C
     int nLastLevel;                         // 0x10
-};
-struct D2ActListStrc
-{
-    void*& operator[](unsigned long long nAct);   // 0x0000000140BA3D00
 };
 struct D2ChestDone
 {
@@ -1118,7 +1107,7 @@ void OBJMODE_ObjectTimer_Light(D2GameStrc* ptGame, UNIT* hObject)
         return;
     }
     unsigned short nAct = 0;
-    int nTimeOfDay = sub_0000000140A0A6C0((*(D2ActListStrc*)&ptGame->tActs)[nAct], nullptr);
+    int nTimeOfDay = sub_0000000140A0A6C0(ptGame->tActs[nAct], nullptr);
     switch (nTimeOfDay)
     {
     case 0:
@@ -2205,9 +2194,9 @@ int sub_0000000140E870F0(Object_140E870F0* pArg1)
     BC_ASSERT_TEXT(DrlgGetActNum(pArg1->ptGame->gameVersion, 73) < (int)(long long)DataTablesGetNumActs(pArg1->ptGame->gameVersion), "DrlgGetActNum(pObjectParam->ptGame->gameVersion, LEVEL_ID_ACT2_DURIELS_LAIR) < DataTablesGetNumActs(pObjectParam->ptGame->gameVersion)");
     D2CoordStrc tLocal7 = {};
     int nLocal1 = GetCachedSizeX((UNIT*)pArg1->hPlayer);
-    void* pLocal2 = &pArg1->ptGame->tActs;
+    D2GameActs& tActs = pArg1->ptGame->tActs;
     void* pLocal3 = (void*)(unsigned long long)(unsigned int)DrlgGetActNum(pArg1->ptGame->gameVersion, 73);
-    void* pLocal4 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[](pLocal3))->tSeed);
+    void* pLocal4 = tActs[(unsigned long long)pLocal3];
     unsigned char nLocal5 = pArg1->ptGame->gameVersion;
     void* targetRoom = sub_000000014090BF60(nLocal5, pLocal4, 73, 0, (D2CoordStrc*)(&tLocal7), (Object_14090BF60_2*)(&tLocal7.nY), nLocal1);
 #line 3066 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Objects\\ObjMode.cpp"

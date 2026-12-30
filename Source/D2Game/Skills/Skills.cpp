@@ -2068,7 +2068,7 @@ void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pA
     int nLocal2 = UnitGetType(pArg3);
     int nLocal3 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 638);
     int nLocal4 = pArg2->n00;
-    if (sub_00000001409A1EA0(&pArg1->tListB, nLocal4, nLocal3, nLocal2, nLocal1))
+    if (sub_00000001409A1EA0(&pArg1->tJustHits, nLocal4, nLocal3, nLocal2, nLocal1))
     {
         sub_0000000140C040C0(pArg4);
         int nLocal5 = pArg2->n10;
@@ -2087,7 +2087,7 @@ void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pA
         int nLocal10 = UnitGetType(pArg3);
         int nLocal11 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 643);
         int nLocal12 = pArg2->n00;
-        sub_00000001409A20F0(&pArg1->tListB, nLocal12, nLocal11, nLocal10, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5);
+        sub_00000001409A20F0(&pArg1->tJustHits, nLocal12, nLocal11, nLocal10, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5);
     }
 }
 
@@ -3622,7 +3622,7 @@ static int SKILLS_CheckAuraTarget(UNIT* pArg1, UNIT* pArg2, D2AreaPlaceStrc* pAr
         int nLocal15 = UnitGetType(pArg2);
         int nLocal16 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\Skills.cpp", 240);
         int nLocal17 = GetUnitCastId(pArg1);
-        if (!sub_00000001409A1EA0(&ptGame->tListB, nLocal17, nLocal16, nLocal15, nLocal14))
+        if (!sub_00000001409A1EA0(&ptGame->tJustHits, nLocal17, nLocal16, nLocal15, nLocal14))
             return 0;
     }
     if (nArg4 & 0x200)

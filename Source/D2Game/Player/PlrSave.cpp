@@ -3573,7 +3573,7 @@ int sub_0000000140BD61D0(unsigned char nArg1, int nArg2, Object_140BD61D0* pArg3
 // 0x0000000140BD6380
 int sub_0000000140BD6380_IsDuplicateItem(D2GameStrc* ptGame, UNIT* hUnit, const unsigned char* pGuid, UNIT* hItem)
 {
-    if (!sub_0000000140E016F0(((char*)&ptGame->pendingActions), hItem))
+    if (!sub_0000000140E016F0(((char*)&ptGame->tLoadedItemGuids), hItem))
     {
         const char* szPlayer = "unknown(Merc?)";
         unsigned long long nCharacterId = 0;

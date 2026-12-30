@@ -1188,7 +1188,7 @@ int MISSMODE_SrvDmgHitHandler(D2GameStrc* pArg1, void* pArg2, void* pArg3, int n
             int nLocal12 = UnitGetType((UNIT*)pArg3);
             int nLocal13 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F42);
             int nLocal14 = GetUnitCastId((UNIT*)pArg2);
-            void* pLocal15 = &pArg1->tListB;
+            void* pLocal15 = &pArg1->tJustHits;
             if (!((int(*)(void*, int, int, int, int))sub_00000001409A1EA0)(pLocal15, nLocal14, nLocal13, nLocal12, nLocal11))
             {
                 return 1;
@@ -1640,7 +1640,7 @@ static int sub_0000000140C317D0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3, UNI
     int nLocal2;
     int nLocal3;
     int nLocal4;
-    if (pArg5->n1B0 && !(nLocal4 = pArg1->nFrame, (nLocal3 = UnitGetType(pArg4), (nLocal2 = UnitGetIdEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 244), (nLocal1 = GetUnitCastId(pArg2), sub_00000001409A1EA0(&pArg1->tListB, nLocal1, nLocal2, nLocal3, nLocal4))))))
+    if (pArg5->n1B0 && !(nLocal4 = pArg1->nFrame, (nLocal3 = UnitGetType(pArg4), (nLocal2 = UnitGetIdEx(pArg4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 244), (nLocal1 = GetUnitCastId(pArg2), sub_00000001409A1EA0(&pArg1->tJustHits, nLocal1, nLocal2, nLocal3, nLocal4))))))
         return 0;
     if (sub_0000000140AF0F10(pArg2, pArg4))
         return 0;
@@ -6635,7 +6635,7 @@ static void sub_0000000140C46240(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     int nLocal9 = UnitGetType(pArg3);
     int nLocal10 = UnitGetIdEx(pArg3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Missiles\\MissMode.cpp", 0x1F25);
     int nLocal11 = GetUnitCastId(pArg2);
-    sub_00000001409A20F0(&pArg1->tListB, nLocal11, nLocal10, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5, nLocal4);
+    sub_00000001409A20F0(&pArg1->tJustHits, nLocal11, nLocal10, nLocal9, nLocal8, nLocal7, nLocal6, nLocal5, nLocal4);
 }
 
 // 0x0000000140C46430

@@ -628,8 +628,8 @@ static int sub_0000000140D8CCB0(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, int n
         if (nLocal6 * nLocal6 + nLocal7 * nLocal7 < nLocal4)
             return 1;
     }
-    void* pLocal8 = &pArg1->tActs;
-    void* pLocal9 = *(void**)sub_0000000140BA3D00(pLocal8, (void*)(unsigned long long)((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal1));
+    D2GameActs& tActs = pArg1->tActs;
+    void* pLocal9 = *(void**)sub_0000000140BA3D00(&tActs, (void*)(unsigned long long)((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal1));
     unsigned char nLocal10 = pArg1->gameVersion;
     int nLocal11;
     int nLocal12;
@@ -885,8 +885,8 @@ static int sub_0000000140D8DDA0(D2GameStrc* pArg1, ROOM* pArg2)
         return 0;
     if (pLocal1->n00C < 0)
     {
-        void* pLocal3 = &pArg1->tActs;
-        void* pLocal4 = *(void**)sub_0000000140BA3D00(pLocal3, (void*)(unsigned long long)(unsigned int)pLocal1->nAct);
+        D2GameActs& tActs = pArg1->tActs;
+        void* pLocal4 = *(void**)sub_0000000140BA3D00(&tActs, (void*)(unsigned long long)(unsigned int)pLocal1->nAct);
         unsigned char nLocal5 = pArg1->gameVersion;
         pLocal1->n00C = DUNGEON_GetNumberOfPopulatedRoomsInLevel(nLocal5, pLocal4, nLocal2);
     }

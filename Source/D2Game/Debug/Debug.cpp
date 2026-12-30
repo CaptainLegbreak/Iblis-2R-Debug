@@ -13,7 +13,6 @@
 
 
 struct Buffer;
-struct Class_140BA3D00;
 struct D2DynamicPathStrc;
 struct Object_140336000;
 struct Object_14038C1A0;
@@ -70,11 +69,6 @@ struct Object_140BC9B00_2;
 struct TStats;
 
 
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
 struct Object_140336000
 {
     void* sub_0000000140691AC0(unsigned long long, long long, unsigned char);   // 0x0000000140691AC0
@@ -353,8 +347,8 @@ void* sub_0000000140BC4D30(int nArg1)
     D2GameStrc* ptGame = (D2GameStrc*)sub_0000000140B9AAF0();
 #line 106 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
     BC_ASSERT(ptGame);
-    void* pLocal3 = &ptGame->tActs;
-    void* pLocal1 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nArg1))->tSeed);
+    D2GameActs& tActs = ptGame->tActs;
+    void* pLocal1 = tActs[nArg1];
     return pLocal1;
 }
 
@@ -410,8 +404,8 @@ void* sub_0000000140BC4F70(unsigned char bAct, int nArg2, int nArg3)
     D2GameStrc* pLocal1 = (D2GameStrc*)sub_0000000140B9AAF0();
 #line 177 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\Debug.cpp"
     BC_ASSERT_TEXT(bAct < (int)(long long)DataTablesGetNumActs(pLocal1->gameVersion), "bAct < DataTablesGetNumActs(ptGame->gameVersion)");
-    void* pLocal2 = &pLocal1->tActs;
-    void* pLocal3 = sub_000000014090BC00((Object_14090BC00*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(unsigned long long)(unsigned int)bAct))->tSeed), nArg2, nArg3);
+    D2GameActs& tActs = pLocal1->tActs;
+    void* pLocal3 = sub_000000014090BC00((Object_14090BC00*)tActs[(unsigned int)bAct], nArg2, nArg3);
     return pLocal3;
 }
 

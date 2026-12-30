@@ -272,8 +272,8 @@ static unsigned char ACT2Q3_ApplyDarkness(D2QuestDataStrc* pArg1)
     if (!pArg1->fState)
         ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pArg1, 1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a2q3.cpp", 489);
     D2GameStrc* pLocal1 = pArg1->pGame;
-    void* pLocal2 = &pLocal1->tActs;
-    void* pLocal3 = *(void**)sub_0000000140BA3D00(pLocal2, (void*)1);
+    D2GameActs& tActs = pLocal1->tActs;
+    void* pLocal3 = tActs[1];
     if (pLocal3)
     {
         sub_0000000140A0A990(pLocal1->gameVersion, pLocal3);
@@ -574,13 +574,13 @@ void sub_0000000140EA8420(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2)
 // 0x0000000140EA8530
 static void* ACT2Q3_EndTaintedSun(D2GameStrc* pArg1, D2QuestDataStrc* pArg2)
 {
-    void* pLocal1 = &pArg1->tActs;
-    if (*(void**)sub_0000000140BA3D00(pLocal1, (void*)1))
+    D2GameActs& tActs = pArg1->tActs;
+    if (tActs[1])
     {
         Object_140EA8530* pLocal2 = (Object_140EA8530*)(&pArg2->tState);
         pLocal2->n02 = 0;
-        void* pLocal3 = &pArg1->tActs;
-        void* pLocal4 = *(void**)sub_0000000140BA3D00(pLocal3, (void*)1);
+        D2GameActs& tActs2 = pArg1->tActs;
+        void* pLocal4 = tActs2[1];
         unsigned char nLocal5 = pArg1->gameVersion;
         sub_0000000140A0AA00(nLocal5, pLocal4);
         return ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pArg1, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT2Q3_UnitIterate_SendPacket0x53ToClient);

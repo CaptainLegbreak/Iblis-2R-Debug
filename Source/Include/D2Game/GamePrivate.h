@@ -67,7 +67,6 @@ struct Object_140A3EBC0;
 struct Object_140B97F80_1;
 struct Object_140B98EB0;
 struct Object_140B99300;
-struct Object_140B99300_1;
 struct Object_140B9C9B0;
 struct Object_140937150;
 struct Object_140B9FE90;
@@ -137,7 +136,7 @@ struct Object_140C92770;
 struct Object_140C92770_1;
 struct Object_140C92980;
 struct Object_140C94090;
-struct Object_140C90480;
+struct D2DesecratedLevelStrc;
 struct Object_140C942D0_2;
 struct D2MonsterRegionStrc;
 struct Object_140D9DFB0_1;
@@ -347,7 +346,7 @@ int sub_0000000140B98EB0(unsigned short nArg1, int nArg2, Object_140B98EB0* pArg
 int sub_0000000140B99020(void* pArg1, void* pArg2, int nArg3);   // 0x0000000140B99020
 void sub_0000000140B990B0(int nValue);   // 0x0000000140B990B0
 void SrvSendActInit(D2GameStrc* pArg1, SCLIENT* pArg2);   // 0x0000000140B99150
-void GameHirelingCache_Insert(Object_140B99300_1* pArg1, int nArg2, Object_140B99300* pArg3);   // 0x0000000140B99300
+void GameHirelingCache_Insert(D2GameStrc* pArg1, int nArg2, Object_140B99300* pArg3);   // 0x0000000140B99300
 int GameHirelingCache_Find(D2GameStrc* pArg1, int nArg2);   // 0x0000000140B99370
 int GameHirelingCache_Erase(D2GameStrc* pArg1, int nArg2);   // 0x0000000140B993D0
 void sub_0000000140B99410(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140B99410
@@ -490,7 +489,7 @@ void* sub_0000000140C93370(Object_14093F4F0* pArg1, Object_14093F4F0* pArg2);   
 void* sub_0000000140C93440(void*, void*);   // 0x0000000140C93440
 void sub_0000000140C94090(Object_140C94090* pArg1, void* pArg2);   // 0x0000000140C94090
 void* sub_0000000140C941A0(Object_140C92980* pArg1);   // 0x0000000140C941A0
-void* sub_0000000140C942D0(Object_140C942D0_2* pArg1, Object_140C90480* pArg2);   // 0x0000000140C942D0
+void* sub_0000000140C942D0(Object_140C942D0_2* pArg1, D2DesecratedLevelStrc* pArg2);   // 0x0000000140C942D0
 void* sub_0000000140C943B0(void* pArg1);   // 0x0000000140C943B0
 
 // SCmd.cpp

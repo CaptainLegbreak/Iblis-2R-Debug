@@ -30,9 +30,6 @@ struct D2HireStatsStrc;
 struct D2HirelingDataStrc;
 struct D2InventoryGridInfoStrc;
 struct D2InventoryStrc;
-struct D2MercenaryListStrc;
-struct D2MercenaryStrc;
-struct D2NpcRecordStrc;
 struct D2NpcTxt;
 struct D2PetInfoStrc;
 struct D2SameKindStrc;
@@ -50,9 +47,7 @@ struct Object_140A7B800;
 struct Object_140D0A530;
 struct Object_140D76420;
 struct D2GameStrc;
-struct Object_140D7F0C0_7;
 struct Object_140DF2480_1;
-struct Object_140DF9660;
 struct Object_140DFB5C0;
 struct Object_140DF2480_4;
 struct Object_140DF2770_1;
@@ -75,7 +70,6 @@ struct Object_140DF7530_5;
 struct Object_140DF7530_6;
 struct Object_140DF7DA0_1;
 struct Object_140DF8450_3;
-struct Object_140D7F750;
 struct Object_140DF8F60_1;
 struct Object_140DF91D0;
 struct Object_140DF91D0_4;
@@ -217,34 +211,6 @@ struct D2InventoryGridInfoStrc
     unsigned char nWidth;                   // 0x00
     unsigned char nHeight;                  // 0x01
     char _unk0x02[0x16];
-};
-struct D2MercenaryListStrc
-{
-    void* ap00[3];                          // 0x00
-
-    bool empty();   // 0x0000000140E01080
-    D2MercenaryStrc* data();   // 0x0000000140E00F20
-    unsigned long long size();   // 0x0000000140E01660
-    D2MercenaryStrc& operator[](unsigned long long nIndex);   // 0x0000000140DFF3C0
-};
-struct D2MercenaryStrc
-{
-    unsigned short nName;                   // 0x00
-    int nSeed;                              // 0x04
-    int bHired;                             // 0x08
-    int bAvailable;                         // 0x0C
-};
-struct D2NpcRecordStrc
-{
-    short n00;                              // 0x00
-    int n04;                                // 0x04
-    char _unk0x08[0x10];
-    D2MercenaryListStrc tMercenaries;       // 0x18
-    int n30;                                // 0x30
-    unsigned char n34;                      // 0x34
-    unsigned char n35;                      // 0x35
-    Object_140D7F0C0_7* p38;                // 0x38
-    char _unk0x40[0x38];
 };
 struct D2NpcTxt
 {
@@ -518,17 +484,17 @@ void sub_0000000140DF2480(D2GameStrc* pArg1, SCLIENT* pArg2, UNIT* pArg3)
     }
     D2GAME_PACKETS_SendHeaderOnlyPacket(pArg2, 79);
     int nLocal7;
-    Object_140DF9660* pLocal6 = (Object_140DF9660*)sub_0000000140D7E880(ClientGetGame(pArg2), pArg3, &nLocal7);
+    D2NpcRecordStrc* pLocal6 = (D2NpcRecordStrc*)sub_0000000140D7E880(ClientGetGame(pArg2), pArg3, &nLocal7);
     if (!pLocal6)
     {
         return;
     }
     unsigned short nLocal8 = (unsigned short)UnitGetClassEx(pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 374);
-    if (sub_0000000140E01080(&pLocal6->n18))
+    if (sub_0000000140E01080(&pLocal6->tMercenaries))
     {
         sub_0000000140DF9660((D2GameStrc*)ClientGetGame(pArg2), nLocal8, pLocal6);
     }
-    void* pLocal9 = sub_0000000140E00F20(&pLocal6->n18);
+    void* pLocal9 = sub_0000000140E00F20(&pLocal6->tMercenaries);
     int nLocal11;
     int nLocal12;
     int LastOffset = sub_0000000140DF9530(pArg1, (short)nLocal8, &nLocal11, &nLocal12);
@@ -1124,7 +1090,7 @@ int SUNITNPC_HireMercenary(D2GameStrc* ptGame, UNIT* hPlayer, UNIT* hNpc, unsign
 #line 1447 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     sub_0000000140C79870(UnitGetClient(hPlayer), 42, 5, StatsGetCurrentStat(hPlayer, 14, 0), UnitGetIdEx(hHireling, __FILE__, __LINE__), 0);
 #line 1448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    sub_0000000140DFB5C0(ptGame, UnitGetClassEx(hNpc, __FILE__, __LINE__), (Object_140DF9660*)ptNpc);
+    sub_0000000140DFB5C0(ptGame, UnitGetClassEx(hNpc, __FILE__, __LINE__), ptNpc);
     return 0;
 }
 
@@ -1534,13 +1500,13 @@ void D2GAME_NPC_AssignMercenary(D2GameStrc* ptGame, UNIT* hPlayer, short nNpcId)
     if (!ptNpc)
         return;
     if (ptNpc->tMercenaries.empty())
-        sub_0000000140DF9660(ptGame, nNpcId, (Object_140DF9660*)ptNpc);
+        sub_0000000140DF9660(ptGame, nNpcId, ptNpc);
     D2MercenaryStrc* ptMercenaries = ptNpc->tMercenaries.data();
     if (ptNpc->tMercenaries.empty())
         return;
     if ((*(GameVersion*)&ptGame->gameVersion) != GameVersion::Classic && sub_0000000140D78200(ptGame, hPlayer, 7, 1))
     {
-        sub_0000000140DFB5C0(ptGame, nNpcId, (Object_140DF9660*)ptNpc);
+        sub_0000000140DFB5C0(ptGame, nNpcId, ptNpc);
         return;
     }
     else if ((*(GameVersion*)&ptGame->gameVersion) == GameVersion::Classic && sub_0000000140D78200(ptGame, hPlayer, 7, 0))
@@ -1600,7 +1566,7 @@ void D2GAME_NPC_AssignMercenary(D2GameStrc* ptGame, UNIT* hPlayer, short nNpcId)
             return;
         MONSTERAI_AssignHireling(ptGame, hPlayer, hHireling, 0xFFFF, &ptMercenaries[nMercenary], 0);
     }
-    sub_0000000140DFB5C0(ptGame, nNpcId, (Object_140DF9660*)ptNpc);
+    sub_0000000140DFB5C0(ptGame, nNpcId, ptNpc);
 }
 
 // 0x0000000140DF8450
@@ -1631,9 +1597,9 @@ void* D2GAME_MERCS_Create(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
         nArg3 = ptHireStats->n14C;
     short nLocal9 = (short)nArg6;
     void* pLocal10;
-    Object_140DF9660* pLocal11 = (Object_140DF9660*)SUNITPROXY_GetNpcRecordFromClassId(pArg1, nLocal7, &pLocal10);
-    Object_140DFB5C0* pLocal12 = (Object_140DFB5C0*)sub_0000000140E00F20(&pLocal11->n18);
-    if (!sub_0000000140E01080(&pLocal11->n18))
+    D2NpcRecordStrc* pLocal11 = (D2NpcRecordStrc*)SUNITPROXY_GetNpcRecordFromClassId(pArg1, nLocal7, &pLocal10);
+    Object_140DFB5C0* pLocal12 = (Object_140DFB5C0*)sub_0000000140E00F20(&pLocal11->tMercenaries);
+    if (!sub_0000000140E01080(&pLocal11->tMercenaries))
     {
         int nLocal13 = nArg3 - nLocal8;
         pLocal12 = &pLocal12[nLocal13];
@@ -1752,15 +1718,15 @@ void* sub_0000000140DF8C70(UNIT* pArg1, int nArg2, unsigned int nArg3)
 }
 
 // 0x0000000140DF8EE0
-void* sub_0000000140DF8EE0(Object_140D7F750* pArg1)
+void* sub_0000000140DF8EE0(D2NpcRecordStrc* pArg1)
 {
-    void* pLocal1 = &pArg1->n08;
+    void* pLocal1 = &pArg1->pInventory;
     sub_0000000140DFEA00(pLocal1, sub_0000000140A6A660(), (void*)sub_0000000140A6A6A0);
-    return sub_0000000140A09B00(&pArg1->n08);
+    return sub_0000000140A09B00(&pArg1->pInventory);
 }
 
 // 0x0000000140DF8F60
-void sub_0000000140DF8F60(UNIT* unit, Object_140DF9660* proxy)
+void sub_0000000140DF8F60(UNIT* unit, D2NpcRecordStrc* proxy)
 {
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     BC_ASSERT(unit);
@@ -1774,7 +1740,7 @@ void sub_0000000140DF8F60(UNIT* unit, Object_140DF9660* proxy)
     BC_ASSERT_TEXT(MonsterClassTestFlag(nLocal2, nLocal1, 9), "MonsterClassTestFlag(UnitGetGameVersion(unit), UnitGetClassEx(unit, \"D:\\\\jenkins\\\\workspace\\\\diablo2_pipeline\\\\Source\\\\D2Game\\\\src\\\\Unit\\\\SUnitNpc.cpp\", 52u), MONFLAG_INTERACT)");
     void* pLocal3 = sub_0000000140A04A10(&unit->tInventory);
     sub_00000001404AD310(pLocal3, 0);
-    sub_0000000140DFE250(sub_0000000140A04A20(&unit->tInventory), &((Object_140DF8F60_1*)(&proxy->n08))->n00);
+    sub_0000000140DFE250(sub_0000000140A04A20(&unit->tInventory), &((Object_140DF8F60_1*)(&proxy->pInventory))->n00);
 }
 
 // 0x0000000140DF90D0
@@ -1809,7 +1775,7 @@ void sub_0000000140DF91D0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     D2NpcRecordStrc* pLocal1 = (D2NpcRecordStrc*)sub_0000000140D7E880(pArg1, pArg3, &tLocal2);
     D2PlayerDataStrc* pLocal3 = (D2PlayerDataStrc*)UnitGetPlayerInfo((UNIT*)pArg2);
     pLocal1->n30 = 1;
-    pLocal1->n04 = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 607);
+    pLocal1->nUnitId = UnitGetIdEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 607);
     bool nLocal4 = (*(E8*)&pLocal3->n100) == (E8)3;
     int nLocal5 = UnitGetClassEx((UNIT*)pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp", 609);
     unsigned char nLocal6 = pArg1->gameVersion;
@@ -1889,9 +1855,9 @@ int sub_0000000140DF9530(D2GameStrc* pArg1, short nArg2, int* pArg3, int* pArg4)
 }
 
 // 0x0000000140DF9660
-void sub_0000000140DF9660(D2GameStrc* pArg1, unsigned short nArg2, Object_140DF9660* pArg3)
+void sub_0000000140DF9660(D2GameStrc* pArg1, unsigned short nArg2, D2NpcRecordStrc* pArg3)
 {
-    if (!sub_0000000140E01080(&pArg3->n18))
+    if (!sub_0000000140E01080(&pArg3->tMercenaries))
         return;
     D2SeedStrc* pLocal1 = (D2SeedStrc*)sub_0000000140D7E850(pArg1);
     int nLocal2;
@@ -1900,9 +1866,9 @@ void sub_0000000140DF9660(D2GameStrc* pArg1, unsigned short nArg2, Object_140DF9
 #line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     BC_ASSERT(LastOffset != -1);
     int nLocal5 = nLocal3;
-    void* pLocal6 = &pArg3->n18;
+    void* pLocal6 = &pArg3->tMercenaries;
     sub_0000000140E01510(pLocal6, (void*)69);
-    Object_140DFB5C0* pLocal7 = (Object_140DFB5C0*)sub_0000000140E00F20(&pArg3->n18);
+    Object_140DFB5C0* pLocal7 = (Object_140DFB5C0*)sub_0000000140E00F20(&pArg3->tMercenaries);
     while (nLocal5 <= nLocal2)
     {
         int nLocal8 = nLocal5 - nLocal3;
@@ -2112,8 +2078,8 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
 {
     void* pLocal1 = sub_0000000140D7E850(pArg1);
     int nLocal3;
-    Object_140DF9660* pNPCNode = (Object_140DF9660*)sub_0000000140D7E880(pArg1, pArg3, &nLocal3);
-    pNPCNode->p38 = sub_0000000143701610();
+    D2NpcRecordStrc* pNPCNode = (D2NpcRecordStrc*)sub_0000000140D7E880(pArg1, pArg3, &nLocal3);
+    pNPCNode->nTime = (long long)sub_0000000143701610();
     int nLocal4 = 0;
     int nLocal5 = 32;
     if (pNPCNode)
@@ -2121,9 +2087,9 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         int nLocal6 = StatsGetCurrentStat((UNIT*)pArg2, 12, 0);
         int nLocal7 = sub_0000000140DF2770(pArg1, (UNIT*)pArg3, nLocal6 + 5);
         int nLocal8 = 0;
-        for (; (void*)(long long)nLocal8 < sub_0000000140E01680(&pNPCNode->n40); ++nLocal8)
+        for (; (void*)(long long)nLocal8 < sub_0000000140E01680(&pNPCNode->ap40); ++nLocal8)
         {
-            void* pLocal9 = &pNPCNode->n40;
+            void* pLocal9 = &pNPCNode->ap40;
             unsigned int nLocal10 = ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal9, (void*)(long long)nLocal8))->n04;
             unsigned char nLocal11 = pArg1->gameVersion;
             int nLocal13;
@@ -2139,9 +2105,9 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             }
             else
             {
-                void* pLocal15 = &pNPCNode->n40;
+                void* pLocal15 = &pNPCNode->ap40;
                 int nLocal16 = ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal15, (void*)(long long)nLocal8))->n01 + 1;
-                void* pLocal17 = &pNPCNode->n40;
+                void* pLocal17 = &pNPCNode->ap40;
                 int nLocal18 = ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal17, (void*)(long long)nLocal8))->n00;
                 nLocal14 = sub_0000000140A3ED30(pLocal1, nLocal18, nLocal16);
             }
@@ -2153,9 +2119,9 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             int nLocal21;
             for (; nLocal19 < nLocal14; ++nLocal19)
             {
-                void* pLocal20 = &pNPCNode->n40;
+                void* pLocal20 = &pNPCNode->ap40;
                 nLocal21 = SUNITNPC_RollStoreItemQuality(pLocal1, ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal20, (void*)(long long)nLocal8))->n04, nLocal7);
-                void* pLocal22 = &pNPCNode->n40;
+                void* pLocal22 = &pNPCNode->ap40;
                 void* pLocal23 = D2GAME_NPC_GenerateStoreItem(pArg3, (unsigned int)(((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal22, (void*)(long long)nLocal8))->n04), pArg1, 0, nLocal21, nLocal7, nLocal6);
                 if (!pLocal23)
                 {
@@ -2166,14 +2132,14 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                     return;
                 }
             }
-            void* pLocal24 = &pNPCNode->n40;
+            void* pLocal24 = &pNPCNode->ap40;
             unsigned int nLocal25 = ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal24, (void*)(long long)nLocal8))->n04;
             unsigned char nLocal26 = pArg1->gameVersion;
             int nLocal27;
             pLocal12 = (D2ItemsTxt*)DataTablesGetItemStatsByCode(nLocal26, nLocal25, (Object_14095E090_1*)(&nLocal27));
             if (sub_0000000140A45A40(pArg1->gameVersion, nLocal27) == 1)
             {
-                void* pLocal28 = &pNPCNode->n40;
+                void* pLocal28 = &pNPCNode->ap40;
                 if (((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal28, (void*)(long long)nLocal8))->n08 <= nLocal7)
                 {
                     nLocal21 = 4;
@@ -2182,15 +2148,15 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                     {
                         nLocal29 = sub_0000000140A3ED30(pLocal1, 1, 3) + 1;
                     }
-                    void* pLocal30 = &pNPCNode->n40;
+                    void* pLocal30 = &pNPCNode->ap40;
                     int nLocal31 = ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal30, (void*)(long long)nLocal8))->n03 + nLocal29;
-                    void* pLocal32 = &pNPCNode->n40;
+                    void* pLocal32 = &pNPCNode->ap40;
                     int nLocal33 = ((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal32, (void*)(long long)nLocal8))->n02;
                     nLocal14 = sub_0000000140A3ED30(pLocal1, nLocal33, nLocal31);
                     nLocal19 = 0;
                     for (; nLocal19 < nLocal14; ++nLocal19)
                     {
-                        void* pLocal34 = &pNPCNode->n40;
+                        void* pLocal34 = &pNPCNode->ap40;
                         void* pLocal35 = D2GAME_NPC_GenerateStoreItem(pArg3, (unsigned int)(((Object_140AA0660_3*)sub_0000000140ABC6F0(pLocal34, (void*)(long long)nLocal8))->n04), pArg1, 0, nLocal21, nLocal7, nLocal6);
                         if (!pLocal35)
                         {
@@ -2201,13 +2167,13 @@ void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             }
         }
         nLocal8 = 0;
-        for (; (void*)(long long)nLocal8 < sub_000000014068C050(&pNPCNode->n58); ++nLocal8)
+        for (; (void*)(long long)nLocal8 < sub_000000014068C050(&pNPCNode->ap58); ++nLocal8)
         {
-            void* pLocal36 = &pNPCNode->n58;
+            void* pLocal36 = &pNPCNode->ap58;
             void* pLocal37 = D2GAME_NPC_GenerateStoreItem(pArg3, (unsigned int)(((Object_140B19D50_3*)sub_0000000140867EE0(pLocal36, (void*)(long long)nLocal8))->n00), pArg1, 0, 2, nLocal7, nLocal6);
             if (pLocal37)
             {
-                void* pLocal38 = &pNPCNode->n58;
+                void* pLocal38 = &pNPCNode->ap58;
                 unsigned int nLocal39 = ((Object_140B19D50_3*)sub_0000000140867EE0(pLocal38, (void*)(long long)nLocal8))->n00;
                 unsigned char nLocal40 = pArg1->gameVersion;
                 int nLocal42;
@@ -2472,9 +2438,9 @@ static int sub_0000000140DFB530(int nArg1, void* pArg2)
 }
 
 // 0x0000000140DFB5C0
-void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, Object_140DF9660* pArg3)
+void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, D2NpcRecordStrc* pArg3)
 {
-    Object_140DFB5C0* pLocal1 = (Object_140DFB5C0*)sub_0000000140E00F20(&pArg3->n18);
+    Object_140DFB5C0* pLocal1 = (Object_140DFB5C0*)sub_0000000140E00F20(&pArg3->tMercenaries);
     int nLocal2 = 0;
     int nLocal3;
     int nLocal4;
@@ -2488,7 +2454,7 @@ void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, Object_140DF9660* p
     }
     if (nLocal2 == 0)
     {
-        sub_0000000140E00EC0(&pArg3->n18);
+        sub_0000000140E00EC0(&pArg3->tMercenaries);
         sub_0000000140DF9660((D2GameStrc*)pArg1, nArg2, pArg3);
     }
 }

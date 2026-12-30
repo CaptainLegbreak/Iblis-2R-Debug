@@ -370,8 +370,8 @@ void sub_0000000140C98890(UNIT* pArg1, int nArg2, int nArg3, D2GameStrc* ptGame,
     int nLocal1 = RoomGetLevelID(hRoom);
     unsigned char nLocal2 = ptGame->gameVersion;
     bool bLocal3 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal2, nLocal1);
-    void* pLocal4 = &ptGame->tActs;
-    UNITS_SetDrlgAct(pArg1, bLocal3, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal4, (void*)(unsigned long long)bLocal3));
+    D2GameActs& tActs = ptGame->tActs;
+    UNITS_SetDrlgAct(pArg1, bLocal3, tActs[bLocal3]);
     D2ObjectsTxt* pLocal5;
     switch (ptUnit->eType)
     {
@@ -607,8 +607,8 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
     int nLocal14 = RoomGetLevelID(pLocal5);
     unsigned char nLocal15 = pArg1->gameVersion;
     bool bLocal16 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal15, nLocal14);
-    void* pLocal17 = &pArg1->tActs;
-    UNITS_SetDrlgAct(pLocal12, bLocal16, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal17, (void*)(unsigned long long)bLocal16));
+    D2GameActs& tActs = pArg1->tActs;
+    UNITS_SetDrlgAct(pLocal12, bLocal16, tActs[bLocal16]);
     pLocal12->uMisc.tServer.pQuestEventList = nullptr;
     if (nLocal1 != 0)
     {
@@ -1294,12 +1294,12 @@ UNIT* SUNIT_GetPortalOwner(D2GameStrc* pArg1, UNIT* pArg2)
     int nLocal2 = ((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal1);
     int nLocal3 = (*(Object_140C9B580**)&ptPortal->uTypeData)->n24;
     int nLocal4 = (*(Object_140C9B580**)&ptPortal->uTypeData)->n28;
-    void* pLocal5 = &pArg1->tActs;
-    void* pLocal6 = sub_000000014090BC00(*(void**)sub_0000000140BA3D00(pLocal5, (void*)(long long)nLocal2), nLocal3, nLocal4);
+    D2GameActs& tActs = pArg1->tActs;
+    void* pLocal6 = sub_000000014090BC00(tActs[nLocal2], nLocal3, nLocal4);
     if (!pLocal6)
     {
-        void* pLocal7 = &pArg1->tActs;
-        void* pLocal8 = *(void**)sub_0000000140BA3D00(pLocal7, (void*)(long long)nLocal2);
+        D2GameActs& tActs2 = pArg1->tActs;
+        void* pLocal8 = tActs2[nLocal2];
         unsigned char nLocal9 = pArg1->gameVersion;
         pLocal6 = sub_000000014090CB40(nLocal9, pLocal8, nLocal3, nLocal4);
         if (pLocal6)
@@ -1938,8 +1938,8 @@ void SUNIT_Restore(D2GameStrc* ptGame, UNIT* hUnit, ROOM* pArg3, int nArg4, int 
     int nLocal2 = RoomGetLevelID(pArg3);
     unsigned char nLocal3 = ptGame->gameVersion;
     bool bLocal4 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nLocal3, nLocal2);
-    void* pLocal5 = &ptGame->tActs;
-    UNITS_SetDrlgAct(hUnit, bLocal4, *(D2DrlgActStrc**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal4));
+    D2GameActs& tActs = ptGame->tActs;
+    UNITS_SetDrlgAct(hUnit, bLocal4, tActs[bLocal4]);
     UNITS_SetFlag(hUnit, 256, 0);
     D2ObjectsTxt* pLocal6;
     switch (pLocal1->eType)
@@ -2269,8 +2269,8 @@ void* sub_0000000140C9E3B0(D2GameStrc* pArg1, UNIT* pArg2)
     if (nLocal3 != 0)
     {
         bool bLocal4 = ((bool(*)(unsigned char, int))DrlgGetActNum)(pArg1->gameVersion, nLocal3);
-        void* pLocal5 = &pArg1->tActs;
-        void* pLocal6 = DUNGEON_GetRoomFromAct(*(void**)sub_0000000140BA3D00(pLocal5, (void*)(unsigned long long)bLocal4));
+        D2GameActs& tActs = pArg1->tActs;
+        void* pLocal6 = DUNGEON_GetRoomFromAct(tActs[bLocal4]);
         while (pLocal6)
         {
             if (pLocal6 == pLocal2)

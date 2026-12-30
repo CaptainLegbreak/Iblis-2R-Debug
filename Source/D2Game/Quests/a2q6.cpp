@@ -943,8 +943,8 @@ void ACT2Q6_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
     {
         if (pLocal4->n34 == 0)
         {
-            void* pLocal5 = &pArg2->ptGame->tActs;
-            pLocal4->n34 = sub_000000014090C150(*(Object_14090C150**)sub_0000000140BA3D00(pLocal5, (void*)1));
+            D2GameActs& tActs = pArg2->ptGame->tActs;
+            pLocal4->n34 = sub_000000014090C150(*(Object_14090C150**)sub_0000000140BA3D00(&tActs, (void*)1));
         }
         if (pLocal4->n34 == 0)
             return;

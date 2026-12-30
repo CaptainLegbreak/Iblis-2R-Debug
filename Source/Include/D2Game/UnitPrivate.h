@@ -83,13 +83,9 @@ struct Object_140D76420;
 struct Object_140D7F4E0;
 struct Object_140D7F4E0_1;
 struct Object_140D7F660;
-struct Object_140D7FAE0;
-struct Object_140D7FAE0_1;
 struct Object_140D83140;
 struct D2ObjectsTxt;
 struct Object_140DF1520;
-struct Object_140D7F750;
-struct Object_140DF9660;
 struct Object_140A803A0;
 struct Object_140DFE130_1;
 struct Object_140A044F0;
@@ -314,13 +310,13 @@ void sub_0000000140DF88A0(void* pArg1, void* pArg2);   // 0x0000000140DF88A0
 int D2GAME_NPC_IsItemInNpcInventory(void* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT* pArg4, int nArg5);   // 0x0000000140DF8910
 void* sub_0000000140DF8B40(UNIT* pArg1, short nArg2, unsigned int nArg3);   // 0x0000000140DF8B40
 void* sub_0000000140DF8C70(UNIT* pArg1, int nArg2, unsigned int nArg3);   // 0x0000000140DF8C70
-void* sub_0000000140DF8EE0(Object_140D7F750* pArg1);   // 0x0000000140DF8EE0
-void sub_0000000140DF8F60(UNIT* unit, Object_140DF9660* proxy);   // 0x0000000140DF8F60
+void* sub_0000000140DF8EE0(D2NpcRecordStrc* pArg1);   // 0x0000000140DF8EE0
+void sub_0000000140DF8F60(UNIT* unit, D2NpcRecordStrc* proxy);   // 0x0000000140DF8F60
 bool sub_0000000140DF90D0(UNIT* pArg1);   // 0x0000000140DF90D0
 void sub_0000000140DF91D0(D2GameStrc* pArg1, void* pArg2, void* pArg3);   // 0x0000000140DF91D0
 int sub_0000000140DF9430(void* pArg1);   // 0x0000000140DF9430
 int sub_0000000140DF9530(D2GameStrc* pArg1, short nArg2, int* pArg3, int* pArg4);   // 0x0000000140DF9530
-void sub_0000000140DF9660(D2GameStrc* pArg1, unsigned short nArg2, Object_140DF9660* pArg3);   // 0x0000000140DF9660
+void sub_0000000140DF9660(D2GameStrc* pArg1, unsigned short nArg2, D2NpcRecordStrc* pArg3);   // 0x0000000140DF9660
 void* D2GAME_NPC_GenerateStoreItem(void* hNPC, unsigned int nArg2, D2GameStrc* ptGame, int nArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140DF98E0
 int SUNITNPC_RollStoreItemQuality(void* pArg1, int nArg2, int nArg3);   // 0x0000000140DFA1F0
 void D2GAME_NPC_FillStoreInventory(D2GameStrc* pArg1, void* pArg2, void* pArg3);   // 0x0000000140DFA270
@@ -328,7 +324,7 @@ void sub_0000000140DFA940(void* pArg1, void* pArg2);   // 0x0000000140DFA940
 void sub_0000000140DFAAD0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, void* pArg4);   // 0x0000000140DFAAD0
 int SUNITNPC_SpendGold(D2GameStrc* pArg1, UNIT* pArg2, int nArg3);   // 0x0000000140DFAD30
 void SUNITNPC_DecreaseSkillQuantity(UNIT* pArg1, unsigned int nArg2, int nArg3);   // 0x0000000140DFADF0
-void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, Object_140DF9660* pArg3);   // 0x0000000140DFB5C0
+void sub_0000000140DFB5C0(void* pArg1, unsigned short nArg2, D2NpcRecordStrc* pArg3);   // 0x0000000140DFB5C0
 void sub_0000000140DFB6D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);   // 0x0000000140DFB6D0
 void sub_0000000140DFB910(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140DFB910
 void D2GAME_NPC_HealPlayer(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);   // 0x0000000140DFB9B0
@@ -355,7 +351,7 @@ void* SUNITPROXY_GetNpcRecordFromClassId(void* pArg1, short mc, void* pArg3);   
 void sub_0000000140D7E9C0(void* pArg1, D2NpcRecordStrc* pArg2, void* pArg3);   // 0x0000000140D7E9C0
 void* sub_0000000140D7F4E0(Object_140D7F4E0_1* pArg1, void* pArg2, Object_140D7F4E0* pArg3, unsigned char nArg4);   // 0x0000000140D7F4E0
 void* sub_0000000140D7F660(Object_140D7F660* pArg1, void* pArg2);   // 0x0000000140D7F660
-void* sub_0000000140D7FAE0(Object_140D7FAE0* pArg1, Object_140D7FAE0_1* pArg2);   // 0x0000000140D7FAE0
+void* sub_0000000140D7FAE0(D2NpcRecordStrc* pArg1, D2NpcRecordStrc* pArg2);   // 0x0000000140D7FAE0
 
 // outside the folder
 void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0

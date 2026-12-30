@@ -1382,7 +1382,7 @@ static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         Object_140E6AF40_3 tLocal6;
         sub_0000000140E702C0(pArg3, &tLocal6, &pLocal4->n00);
     }
-    Object_140C92980* pLocal7 = (Object_140C92980*)(&pArg1->desecratedZonesData.t1F08);
+    Object_140C92980* pLocal7 = (Object_140C92980*)&pArg1->desecratedZonesData.tLevels;
     Object_140C941A0* pLocal8 = (Object_140C941A0*)sub_0000000140C94150(pLocal7);
     for (Object_140C941A0* pLocal9 = (Object_140C941A0*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {

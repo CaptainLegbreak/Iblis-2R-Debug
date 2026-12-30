@@ -26,8 +26,6 @@
 struct Array_140BA5570;
 struct Array_140BA5750;
 struct Buffer;
-struct Class_140BA3D00;
-struct D2ActArray;
 struct D2EventClockPtr;
 struct D2EventClockStrc;
 struct D2GSPacketSrv5A;
@@ -61,7 +59,6 @@ struct Object_140B98640;
 struct Object_140B98640_1;
 struct SCLIENT;
 struct Object_140B99300;
-struct Object_140B99300_1;
 struct Object_140B997E0;
 struct Object_140B99BA0;
 struct Object_140B99BA0_1;
@@ -172,17 +169,6 @@ struct Array_140BA5750
 struct Buffer
 {
     char _unk0x00[0x28];
-};
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
-    void* _unk0x00[1];
-};
-struct D2ActArray
-{
-    void* apActs[5];                        // 0x00
-
-    void*& operator[](unsigned long long nAct);   // 0x0000000140BA3D00
 };
 struct D2EventClockPtr
 {
@@ -383,11 +369,6 @@ struct Object_140B99300
     int _unk0x10;
 };
 #pragma pack(pop)
-struct Object_140B99300_1
-{
-    char _unk0x00[0x1AAB8];
-    unsigned char n1AAB8;                   // 0x1AAB8
-};
 #pragma pack(push, 1)
 struct Object_140B997E0
 {
@@ -1218,9 +1199,9 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
     unsigned long long nNow = TIME_GetNanoseconds();
     (*(unsigned long long*)&game.lastCCmdTimer) = nNow;
     game.creationTimestamp = nNow;
-    game.pendingActions.clear();
-    game.pendingActions.reserve(64);
-    game.tListB.reserve(100);
+    game.tLoadedItemGuids.clear();
+    game.tLoadedItemGuids.reserve(64);
+    game.tJustHits.reserve(100);
     GAME_InitDebugData(&game);
     *pnGameId = (*(unsigned short*)&game.wGameID);
     return 1;
@@ -1695,30 +1676,30 @@ void GameIterateClients(D2GameStrc* pArg1, Fn_140B99210_1 pArg2, void* pArg3, Fn
 }
 
 // 0x0000000140B99300
-void GameHirelingCache_Insert(Object_140B99300_1* pArg1, int nArg2, Object_140B99300* pArg3)
+void GameHirelingCache_Insert(D2GameStrc* pArg1, int nArg2, Object_140B99300* pArg3)
 {
     Object_140B99300 tLocal1;
     tLocal1 = *pArg3;
-    void* pLocal2 = &pArg1->n1AAB8;
+    void* pLocal2 = &pArg1->tHirelingCache;
     *(Object_140B99300*)sub_0000000140BA3A40((Object_140BA3A40*)pLocal2, &nArg2) = tLocal1;
 }
 
 // 0x0000000140B99370
 int GameHirelingCache_Find(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->t1AAB8;
+    void* pLocal1 = &pArg1->tHirelingCache;
     if (!sub_0000000140BA7310(pLocal1, &nArg2))
     {
         return 0;
     }
-    void* pLocal2 = &pArg1->t1AAB8;
+    void* pLocal2 = &pArg1->tHirelingCache;
     return sub_0000000140BA7130((Object_140BA3A40*)pLocal2, &nArg2);
 }
 
 // 0x0000000140B993D0
 int GameHirelingCache_Erase(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->t1AAB8;
+    void* pLocal1 = &pArg1->tHirelingCache;
     return sub_0000000140BA7C50(pLocal1, &nArg2);
 }
 
@@ -2029,7 +2010,7 @@ void GAME_GameTick(D2GameStrc* ptGame)
     else if (ptGame->nCrashTest == 4)
         void* pMemory = ((bc::IAllocator*)FOG_GetAllocator())->Alloc(0x70000000, 16);
     (*(D2EventClockPtr*)&ptGame->eventTable)->Update();
-    sub_00000001409A2380((void**)&ptGame->tListB, ptGame->nFrame);
+    sub_00000001409A2380((void**)&ptGame->tJustHits, ptGame->nFrame);
     GAME_ProcessTelemetryEvents(ptGame);
     GAME_UpdateEnvironment((D2GameStrc*)(ptGame));
     sub_0000000140B9B7B0(ptGame);
@@ -2067,7 +2048,7 @@ void SrvFreeGame(void* pArg1, D2GameStrc* pArg2)
         SrvPrint(6, (void*)"[SERVER]  SrvFreeGame:           freeing game %d '%s'", (unsigned short)(*(unsigned short*)&pArg2->wGameID), (unsigned char*)&pArg2->szGameName);
     }
     sub_0000000140396610(&pArg2->tEvents);
-    sub_0000000140BA72B0(&pArg2->pendingActions);
+    pArg2->tLoadedItemGuids.clear();
     sub_0000000140B9B2D0(pArg1);
     MonsterRegion_FreeActRegions(pArg2->gameVersion, (void**)(&(*(Object_140B9A2A0_1(*)[2760])&pArg2->aptMonsterRegions)[0]));
     GameFree_ObjectControl(pArg2);
@@ -2081,15 +2062,15 @@ void SrvFreeGame(void* pArg1, D2GameStrc* pArg2)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg2->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg2->tActs;
-        if ((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed))
+        D2GameActs& tActs = pArg2->tActs;
+        if (tActs[nLocal1])
         {
-            void* pLocal3 = &pArg2->tActs;
-            void* pLocal4 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nLocal1))->tSeed);
+            D2GameActs& tActs2 = pArg2->tActs;
+            void* pLocal4 = tActs2[nLocal1];
             unsigned char nLocal5 = pArg2->gameVersion;
             D2DrlgActStrc_dtor(nLocal5, (Object_14090AF00*)pLocal4);
-            void* pLocal6 = &pArg2->tActs;
-            (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal6)->operator[]((void*)(long long)nLocal1))->tSeed) = 0;
+            D2GameActs& tActs3 = pArg2->tActs;
+            tActs3[nLocal1] = 0;
         }
     }
     GAME_FreeDebugData(pArg2);
@@ -2294,12 +2275,12 @@ void SrvSendGameInit(void* pArg1, D2GameStrc* pArg2)
 static void GAME_InitActs(D2GameStrc* pArg1)
 {
     int nLocal1 = (int)DataTablesGetNumActs(pArg1->gameVersion);
-    void* pLocal2 = &pArg1->tActs;
+    D2GameActs& tActs = pArg1->tActs;
     void* pLocal3 = nullptr;
-    sub_0000000140BA9F90(pLocal2, (void*)(long long)nLocal1, &pLocal3);
-    void* pLocal4 = &pArg1->t1B8;
+    sub_0000000140BA9F90(&tActs, (void*)(long long)nLocal1, &pLocal3);
+    D2GameInactiveUnits& tInactiveUnits = pArg1->tInactiveUnits;
     void* pLocal5 = nullptr;
-    sub_0000000140BAA0B0(pLocal4, (void*)(long long)nLocal1, &pLocal5);
+    sub_0000000140BAA0B0(&tInactiveUnits, (void*)(long long)nLocal1, &pLocal5);
     if (g_0000000149E9303C > nLocal1 - 1)
         g_0000000149E9303C = nLocal1 - 1;
 }
@@ -2524,19 +2505,19 @@ static void sub_0000000140B9B7B0(D2GameStrc* ptGame)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(ptGame->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &ptGame->tActs;
-        if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed))
+        D2GameActs& tActs = ptGame->tActs;
+        if (!tActs[nLocal1])
         {
             continue;
         }
         void* pLocal3 = 0;
         void* pLocal4;
-        while ((pLocal4 = &ptGame->tActs, sub_000000014090DE40((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal4)->operator[]((void*)(long long)nLocal1))->tSeed))))
+        while ((pLocal4 = &ptGame->tActs, sub_000000014090DE40((Object_14090C2A0*)(*(D2GameActs*)pLocal4)[nLocal1])))
         {
-            void* pLocal5 = &ptGame->tActs;
-            sub_000000014090DE70((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal5)->operator[]((void*)(long long)nLocal1))->tSeed), 0);
-            void* pLocal6 = &ptGame->tActs;
-            void* pLocal7 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal6)->operator[]((void*)(long long)nLocal1))->tSeed));
+            D2GameActs& tActs2 = ptGame->tActs;
+            sub_000000014090DE70((Object_14090C2A0*)tActs2[nLocal1], 0);
+            D2GameActs& tActs3 = ptGame->tActs;
+            void* pLocal7 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)tActs3[nLocal1]);
             pLocal3 != pLocal7 || (_wassert(L"firstPopulatedRoom != firstRoom", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", 0x7BC), 0);
             void* pLocal8 = pLocal7;
             while (pLocal8 && pLocal8 != pLocal3)
@@ -2555,23 +2536,23 @@ static void GAME_RemoveUntilableRooms(D2GameStrc* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg1->tActs;
-        if ((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed))
+        D2GameActs& tActs = pArg1->tActs;
+        if (tActs[nLocal1])
         {
-            void* pLocal3 = &pArg1->tActs;
-            void* pLocal4 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nLocal1))->tSeed));
+            D2GameActs& tActs2 = pArg1->tActs;
+            void* pLocal4 = DUNGEON_GetRoomFromAct((Object_14090C2A0*)tActs2[nLocal1]);
             while (pLocal4)
             {
                 void* pLocal5 = sub_000000014090DF40(pLocal4);
                 int nLocal6 = sub_000000014090D1D0((ROOM*)pLocal4);
                 if (nLocal6 > 10)
                 {
-                    void* pLocal7 = &pArg1->tActs;
-                    if (sub_000000014090CA40((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal7)->operator[]((void*)(long long)nLocal1))->tSeed), (ROOM*)pLocal4))
+                    D2GameActs& tActs3 = pArg1->tActs;
+                    if (sub_000000014090CA40((Object_14090C2A0*)tActs3[nLocal1], (ROOM*)pLocal4))
                     {
                         GAME_CompressRoomUnits(pArg1, pLocal4);
-                        void* pLocal8 = &pArg1->tActs;
-                        sub_000000014090C2A0((Object_14090C2A0*)(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal8)->operator[]((void*)(long long)nLocal1))->tSeed), (ROOM*)pLocal4);
+                        D2GameActs& tActs4 = pArg1->tActs;
+                        sub_000000014090C2A0((Object_14090C2A0*)tActs4[nLocal1], (ROOM*)pLocal4);
                     }
                 }
                 pLocal4 = pLocal5;
@@ -2586,11 +2567,11 @@ static void GAME_FreeInactiveRooms(D2GameStrc* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg1->tActs;
-        if ((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed))
+        D2GameActs& tActs = pArg1->tActs;
+        if (tActs[nLocal1])
         {
-            void* pLocal3 = &pArg1->tActs;
-            void* pLocal4 = (*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nLocal1))->tSeed);
+            D2GameActs& tActs2 = pArg1->tActs;
+            void* pLocal4 = tActs2[nLocal1];
             unsigned char nLocal5 = pArg1->gameVersion;
             DungeonRemovePastLevels(nLocal5, pLocal4);
         }
@@ -2671,7 +2652,7 @@ static void SrvJoinAct(D2GameStrc* ptGame)
                     SrvSendActInit(ptGame, ptClient);
                     sub_0000000140C821E0(ptClient, ClientGetControlUnit(ptClient, 1), ptGame, nullptr, 0, 0);
                     unsigned char nAct = ClientGetAct((SCLIENT*)(ptClient));
-                    sub_0000000140C91190((*(D2ActArray*)&ptGame->tActs)[nAct], ptClient);
+                    sub_0000000140C91190(ptGame->tActs[nAct], ptClient);
                     sub_0000000140C86B70(ptGame, ptCurrent);
                     ClientSetState(ptClient, 3);
                     SET_FLAG((*(unsigned int*)&ptGame->dwGameFlags), 17, 0);
@@ -2750,19 +2731,19 @@ void GAME_UpdateEnvironment(D2GameStrc* pArg1)
     int nLocal1 = 0;
     for (; nLocal1 < (int)(long long)DataTablesGetNumActs(pArg1->gameVersion); ++nLocal1)
     {
-        void* pLocal2 = &pArg1->tActs;
-        if (!(*(void **)&((DRLG*)((Class_140BA3D00*)pLocal2)->operator[]((void*)(long long)nLocal1))->tSeed))
+        D2GameActs& tActs = pArg1->tActs;
+        if (!tActs[nLocal1])
         {
             continue;
         }
-        void* pLocal3 = &pArg1->tActs;
-        if (sub_0000000140A09D70((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal3)->operator[]((void*)(long long)nLocal1))->tSeed), nLocal1))
+        D2GameActs& tActs2 = pArg1->tActs;
+        if (sub_0000000140A09D70(tActs2[nLocal1], nLocal1))
         {
-            void* pLocal4 = &pArg1->tActs;
+            D2GameActs& tActs3 = pArg1->tActs;
             int nLocal6;
             int nLocal5;
             Object_140C91190 tLocal7;
-            sub_0000000140A0A630((*(void **)&((DRLG*)((Class_140BA3D00*)pLocal4)->operator[]((void*)(long long)nLocal1))->tSeed), &nLocal5, &nLocal6, (int*)(&tLocal7));
+            sub_0000000140A0A630(tActs3[nLocal1], &nLocal5, &nLocal6, (int*)(&tLocal7));
             Object_140EA7EC0 tLocal8;
             tLocal8.n00 = 83;
             tLocal8.n01 = nLocal5;

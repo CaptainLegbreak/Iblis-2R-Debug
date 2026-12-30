@@ -578,7 +578,7 @@ static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
     }
     sub_0000000140B15870(pArg2, (void*)"Desecrate#ActiveLevelsCount", nLocal6, -1);
     nLocal6 = 0;
-    Object_140C92980* pLocal12 = (Object_140C92980*)(&pArg1->desecratedZonesData.t1F08);
+    Object_140C92980* pLocal12 = (Object_140C92980*)&pArg1->desecratedZonesData.tLevels;
     Object_140C941A0* pLocal13 = (Object_140C941A0*)sub_0000000140C94150(pLocal12);
     for (Object_140C941A0* pLocal14 = (Object_140C941A0*)sub_0000000140C941A0(pLocal12); pLocal13 != pLocal14; ++pLocal13)
     {

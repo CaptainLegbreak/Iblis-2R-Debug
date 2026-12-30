@@ -25,7 +25,6 @@
 
 struct Buffer;
 struct Class_14098BBE0;
-struct Class_140BA3D00;
 struct D2GameNameStrc;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
@@ -237,11 +236,6 @@ typedef int(*QUESTUNITITERATE)(D2GameStrc* pGame, UNIT* pUnit, void* pData);
 struct Class_14098BBE0
 {
     void* operator[](void*);   // 0x000000014098BBE0
-    void* _unk0x00[1];
-};
-struct Class_140BA3D00
-{
-    void* operator[](void*);   // 0x0000000140BA3D00
     void* _unk0x00[1];
 };
 struct D2GameNameStrc
@@ -3396,7 +3390,7 @@ int sub_0000000140BB0C50(D2GameStrc* pArg1, void* pArg2, Object_140BB0C50_2* pAr
         if (nLocal5 || nLocal6)
         {
             unsigned char nLocal8 = DrlgGetActNum((unsigned char)(*(E8*)&pArg1->gameVersion), nLocal4);
-            void* pLocal9 = sub_000000014090CB40((unsigned char)(*(E8*)&pArg1->gameVersion), (Object_14090CB40*)(*(void **)&((DRLG*)((Class_140BA3D00*)(&pArg1->tActs))->operator[]((void*)(unsigned long long)(unsigned int)nLocal8))->tSeed), nLocal5 / 5, nLocal6 / 5);
+            void* pLocal9 = sub_000000014090CB40((unsigned char)(*(E8*)&pArg1->gameVersion), (Object_14090CB40*)pArg1->tActs[(unsigned int)nLocal8], nLocal5 / 5, nLocal6 / 5);
             if (pLocal9)
             {
                 GAME_ActivateRoom(pArg1, pLocal9);
