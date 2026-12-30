@@ -815,5 +815,3 @@ void sub_0000000143F9B260(Object_143F9B260_1* pArg1, void* pArg2)
     tLocal1 = *(Object_143F9B260*)sub_0000000143F9B2D0(&pArg1->n08);
     sub_0000000143F9A7F0(&tLocal1, ((Object_143F9B260_3*)sub_0000000140352180(pArg2))->p00);
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

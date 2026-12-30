@@ -301,5 +301,3 @@ void sub_00000001405F0BF0(void* pArg1)
     unsigned char nLocal1;
     sub_00000001405EFFE0(pArg1, nLocal1);
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

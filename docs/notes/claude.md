@@ -567,5 +567,5 @@
 - An object of 16 bytes or more that stands on 16 in the frame though its neighbours stand on 8 is an argument passed by value. A temporary that a call fills in and that is then copied whole into such a place is `f(*(T*)g(&tmp, ...))`.
 - `tools/consistency.py` takes the function names in `refs/profiler/zones.csv` as the program's own: a caller may declare a function by that name although its old single source had another.
 - Tried on purpose: a wrong name for a twin, `unsigned int` for `unsigned long`, another value for the enum. All three fail.
-- `tools/history_test.py` fails because it looks for four functions nobody has solved, and there are none left; the tool it tests is all right as far as that goes.
+- `tools/history_test.py` fails because it looks for four functions nobody has solved, and there are none left. So it says nothing about the tool it tests.
 - Open: the last lines of the real files name 518 more functions of their object that have only a single source; some 210 are templates or operators, 195 have an assert or a zone, so those are written in the file itself.

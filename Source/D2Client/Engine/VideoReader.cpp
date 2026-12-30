@@ -309,5 +309,3 @@ int sub_0000000143EC7800(Holder* pHolder, unsigned long long* pSize, unsigned lo
     }
     return 0;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

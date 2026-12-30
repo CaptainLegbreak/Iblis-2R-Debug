@@ -344,5 +344,3 @@ float sub_0000000143F4D930(SDHeadsUpPanel* pThis)
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&pThis->m_background640.pData));
     return sub_00000001415B5CC0(pThis);
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

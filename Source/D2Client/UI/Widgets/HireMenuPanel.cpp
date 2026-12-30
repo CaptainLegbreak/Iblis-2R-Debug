@@ -543,5 +543,3 @@ void* sub_0000000143F8F7A0(HireMenuPanel* pThis, void* pArg2, void* pArg3)
     pThis->n170 = 0;
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

@@ -108,5 +108,3 @@ void* sub_0000000143F92AD0(ShowItemsPanel* pThis, void* pArg2, void* pArg3)
     __stosb((unsigned char*)(&pThis->p170), 0, 8);
     return pThis;
 }
-
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 
