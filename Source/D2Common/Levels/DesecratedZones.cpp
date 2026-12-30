@@ -59,7 +59,6 @@ struct Object_140A0E740_3;
 struct Object_140A0E740_4;
 struct Object_140A0E740_5;
 struct Object_140A1FBE0;
-struct Object_140A0E740_8;
 struct Object_140A0E740_9;
 struct Object_140A0EE00_2;
 struct Object_140A0EE00_3;
@@ -373,11 +372,6 @@ struct Object_140A0E740_4
 struct Object_140A0E740_5
 {
     void* p00;                          // 0x00
-};
-struct Object_140A0E740_8
-{
-    char _unk0x00[0x38];
-    unsigned char n38;                  // 0x38
 };
 struct Object_140A0E740_9
 {
@@ -1067,6 +1061,8 @@ struct Object_140A24CD0_1
 {
     Object_140A24CD0* p00;                  // 0x00
     void* p08;                              // 0x08
+    D2DesecrateConfigStrc* begin();   // 0x0000000140A246D0
+    D2DesecrateConfigStrc* end();   // 0x0000000140A24CD0
 };
 struct Object_140A25170
 {
@@ -1383,6 +1379,12 @@ int sub_0000000140A0D700(unsigned char nArg1, int nArg2)
     return pLocal1->maxHeraldTiers;
 }
 
+struct List_140A24630
+{
+    D2WeightedUniqueModStrc* begin();   // 0x0000000140A24630
+    D2WeightedUniqueModStrc* end();   // 0x0000000140A24C00
+};
+
 // 0x0000000140A0D740
 void* sub_0000000140A0D740(void* pArg1, unsigned char nArg2, int nArg3, void* pArg4)
 {
@@ -1403,31 +1405,25 @@ void* sub_0000000140A0D740(void* pArg1, unsigned char nArg2, int nArg3, void* pA
     sub_0000000140A19030(&tLocal4);
     sub_0000000140A25810(&tLocal4, sub_0000000140A260D0(pLocal2));
     int nLocal5 = 0;
-    void* pLocal6 = pLocal2;
-    D2WeightedUniqueModStrc* pLocal7 = (D2WeightedUniqueModStrc*)sub_0000000140A24630(pLocal6);
-    for (D2WeightedUniqueModStrc* pLocal8 = (D2WeightedUniqueModStrc*)sub_0000000140A24C00(pLocal6); pLocal7 != pLocal8; ++pLocal7)
+    for (D2WeightedUniqueModStrc& tLocal9 : *(List_140A24630*)pLocal2)
     {
-        D2WeightedUniqueModStrc* pLocal9 = pLocal7;
-        if (pLocal9->uniqueMod < 0 || pLocal9->uniqueMod >= DataTablesGetNumMonUniqueMods(nArg2))
+        if (tLocal9.uniqueMod < 0 || tLocal9.uniqueMod >= DataTablesGetNumMonUniqueMods(nArg2))
             continue;
-        if (pLocal9->chance <= 0)
+        if (tLocal9.chance <= 0)
             continue;
-        sub_0000000140A252B0(&tLocal4, pLocal9);
-        nLocal5 += pLocal9->chance;
+        sub_0000000140A252B0(&tLocal4, &tLocal9);
+        nLocal5 += tLocal9.chance;
     }
     int nLocal10 = sub_0000000140A20210(pArg4, nLocal5);
-    Object_140A16990* pLocal11 = &tLocal4;
-    D2WeightedUniqueModStrc* pLocal12 = (D2WeightedUniqueModStrc*)sub_0000000140A24610(pLocal11);
-    for (D2WeightedUniqueModStrc* pLocal13 = (D2WeightedUniqueModStrc*)sub_0000000140A24BD0(pLocal11); pLocal12 != pLocal13; ++pLocal12)
+    for (D2WeightedUniqueModStrc& tLocal14 : tLocal4)
     {
-        D2WeightedUniqueModStrc* pLocal14 = pLocal12;
-        if (nLocal10 < pLocal14->chance)
+        if (nLocal10 < tLocal14.chance)
         {
-            sub_0000000140A19790(pArg1, &pLocal14->uniqueMod);
+            sub_0000000140A19790(pArg1, &tLocal14.uniqueMod);
             sub_0000000140A1AFE0(&tLocal4);
             return pArg1;
         }
-        nLocal10 -= pLocal14->chance;
+        nLocal10 -= tLocal14.chance;
     }
     sub_0000000140A197F0(pArg1, g_0000000145CD68A6);
     sub_0000000140A1AFE0(&tLocal4);
@@ -1538,38 +1534,23 @@ void* sub_0000000140A0DEF0(unsigned char nArg1, int nArg2)
     D2DesecrateConfigStrc* pLocal2 = (D2DesecrateConfigStrc*)((void*(*)(void*, void*))sub_0000000140A0F100)(pLocal1, nullptr);
     if (!pLocal2)
         return nullptr;
-    void* pLocal3 = &pLocal2->manualZones;
-    D2ZoneGroupStrc* pLocal4 = (D2ZoneGroupStrc*)sub_0000000140A246B0(pLocal3);
-    for (D2ZoneGroupStrc* pLocal5 = (D2ZoneGroupStrc*)sub_0000000140A24CB0(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (D2ZoneGroupStrc& tLocal6 : pLocal2->manualZones)
     {
-        D2ZoneGroupStrc* pLocal6 = pLocal4;
-        void* pLocal7 = &pLocal6->zones;
-        D2DesecratedZoneStrc* pLocal8 = (D2DesecratedZoneStrc*)sub_0000000140A24690(pLocal7);
-        for (D2DesecratedZoneStrc* pLocal9 = (D2DesecratedZoneStrc*)sub_0000000140A24C80(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+        for (D2DesecratedZoneStrc& tLocal10 : tLocal6.zones)
         {
-            D2DesecratedZoneStrc* pLocal10 = pLocal8;
-            void* pLocal11 = &pLocal10->levels;
-            D2ZoneLevelStrc* pLocal12 = (D2ZoneLevelStrc*)sub_0000000140A24650(pLocal11);
-            for (D2ZoneLevelStrc* pLocal13 = (D2ZoneLevelStrc*)sub_0000000140A24C30(pLocal11); pLocal12 != pLocal13; ++pLocal12)
+            for (D2ZoneLevelStrc& tLocal14 : tLocal10.levels)
             {
-                D2ZoneLevelStrc* pLocal14 = pLocal12;
-                if (pLocal14->levelId == nArg2)
-                    return pLocal14;
+                if (tLocal14.levelId == nArg2)
+                    return (&tLocal14);
             }
         }
     }
-    void* pLocal15 = &pLocal2->zones;
-    D2DesecratedZoneStrc* pLocal16 = (D2DesecratedZoneStrc*)sub_0000000140A24690(pLocal15);
-    for (D2DesecratedZoneStrc* pLocal17 = (D2DesecratedZoneStrc*)sub_0000000140A24C80(pLocal15); pLocal16 != pLocal17; ++pLocal16)
+    for (D2DesecratedZoneStrc& tLocal18 : pLocal2->zones)
     {
-        D2DesecratedZoneStrc* pLocal18 = pLocal16;
-        void* pLocal19 = &pLocal18->levels;
-        D2ZoneLevelStrc* pLocal20 = (D2ZoneLevelStrc*)sub_0000000140A24650(pLocal19);
-        for (D2ZoneLevelStrc* pLocal21 = (D2ZoneLevelStrc*)sub_0000000140A24C30(pLocal19); pLocal20 != pLocal21; ++pLocal20)
+        for (D2ZoneLevelStrc& tLocal22 : tLocal18.levels)
         {
-            D2ZoneLevelStrc* pLocal22 = pLocal20;
-            if (pLocal22->levelId == nArg2)
-                return pLocal22;
+            if (tLocal22.levelId == nArg2)
+                return (&tLocal22);
         }
     }
     return nullptr;
@@ -1593,13 +1574,10 @@ void sub_0000000140A0E1F0(int nArg1, int nArg2)
 {
     if (sub_0000000140A1C220(g_0000000149E91848))
     {
-        Object_140A24CD0_1* pLocal1 = (Object_140A24CD0_1*)sub_0000000140A1C260(g_0000000149E91848);
-        D2DesecrateConfigStrc* pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A246D0(pLocal1);
-        for (D2DesecrateConfigStrc* pLocal3 = (D2DesecrateConfigStrc*)sub_0000000140A24CD0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+        for (D2DesecrateConfigStrc& tLocal4 : *((Object_140A24CD0_1*)sub_0000000140A1C260(g_0000000149E91848)))
         {
-            D2DesecrateConfigStrc* pLocal4 = pLocal2;
-            (*(int*)&pLocal4->zoneDurationMinutes) = nArg1;
-            (*(int*)&pLocal4->breakDurationMinutes) = nArg2;
+            (*(int*)&tLocal4.zoneDurationMinutes) = nArg1;
+            (*(int*)&tLocal4.breakDurationMinutes) = nArg2;
         }
         sub_0000000140A0E1A0();
     }
@@ -1610,33 +1588,30 @@ void sub_0000000140A0E290(int nArg1, int nArg2)
 {
     if (sub_0000000140A1C220(g_0000000149E91848))
     {
-        Object_140A24CD0_1* pLocal1 = (Object_140A24CD0_1*)sub_0000000140A1C260(g_0000000149E91848);
-        D2DesecrateConfigStrc* pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A246D0(pLocal1);
-        for (D2DesecrateConfigStrc* pLocal3 = (D2DesecrateConfigStrc*)sub_0000000140A24CD0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+        for (D2DesecrateConfigStrc& tLocal4 : *((Object_140A24CD0_1*)sub_0000000140A1C260(g_0000000149E91848)))
         {
-            D2DesecrateConfigStrc* pLocal4 = pLocal2;
             int nLocal5;
             int nLocal6 = *(int*)sub_0000000140A180F0(&nLocal5, &nArg1);
             int nLocal7 = nLocal6;
-            void* pLocal8 = sub_0000000140397860((Object_140397860*)(&pLocal4->warnings));
-            void* pLocal9 = sub_0000000140396400(&pLocal4->warnings);
+            void* pLocal8 = sub_0000000140397860((Object_140397860*)(&tLocal4.warnings));
+            void* pLocal9 = sub_0000000140396400(&tLocal4.warnings);
             D2DesecrateWarningStrc* pLocal10 = (D2DesecrateWarningStrc*)sub_0000000140A17380(pLocal9, pLocal8, nLocal7);
             if (nArg2 == 0)
             {
-                if ((void*)pLocal10 != (void*)sub_0000000140397860((Object_140397860*)(&pLocal4->warnings)))
+                if ((void*)pLocal10 != (void*)sub_0000000140397860((Object_140397860*)(&tLocal4.warnings)))
                 {
-                    void* pLocal11 = &pLocal4->warnings;
+                    void* pLocal11 = &tLocal4.warnings;
                     sub_0000000140A24DF0(pLocal11, pLocal10);
                 }
             }
-            else if ((void*)pLocal10 != (void*)sub_0000000140397860((Object_140397860*)(&pLocal4->warnings)))
+            else if ((void*)pLocal10 != (void*)sub_0000000140397860((Object_140397860*)(&tLocal4.warnings)))
             {
                 pLocal10->announceTimeMinutes = nArg1;
                 pLocal10->tier = nArg2;
             }
             else
             {
-                void* pLocal12 = &pLocal4->warnings;
+                void* pLocal12 = &tLocal4.warnings;
                 D2DesecrateWarningStrc tLocal13;
                 tLocal13.announceTimeMinutes = nArg1;
                 tLocal13.tier = nArg2;
@@ -1644,8 +1619,8 @@ void sub_0000000140A0E290(int nArg1, int nArg2)
                 Object_140A0E290_3 tLocal14 = {};
                 unsigned char nLocal15 = tLocal14.n00;
                 unsigned char nLocal16 = nLocal15;
-                void* pLocal17 = sub_0000000140397860((Object_140397860*)(&pLocal4->warnings));
-                void* pLocal18 = sub_0000000140396400(&pLocal4->warnings);
+                void* pLocal17 = sub_0000000140397860((Object_140397860*)(&tLocal4.warnings));
+                void* pLocal18 = sub_0000000140396400(&tLocal4.warnings);
                 sub_0000000140A17D10(pLocal18, pLocal17, nLocal16);
             }
         }
@@ -1776,12 +1751,8 @@ int sub_0000000140A0E740(D2DesecrateScheduleStrc* pArg1, D2DesecrateConfigStrc* 
         Object_140A1FBE0 tLocal28;
         ((Stream_140A18E40*)(&tLocal28))->Stream_140A18E40::Stream_140A18E40(16, 1);
         void* pLocal29 = &pArg2->zones;
-        void* pLocal30 = &((D2DesecratedZoneStrc*)&((Vector_140A1C190*)pLocal29)->operator[](nLocal15))->levels;
-        Object_140A0E740_8* pLocal31 = (Object_140A0E740_8*)sub_0000000140A24650(pLocal30);
-        void* pLocal32 = sub_0000000140A24C30(pLocal30);
-        for (; pLocal31 != pLocal32; pLocal31 = (Object_140A0E740_8*)(&pLocal31->n38))
+        for (D2ZoneLevelStrc& tLocal33 : *(&((D2DesecratedZoneStrc*)&((Vector_140A1C190*)pLocal29)->operator[](nLocal15))->levels))
         {
-            D2ZoneLevelStrc* pLocal33 = (D2ZoneLevelStrc*)pLocal31;
             Object_140A0E740_9 tLocal35;
             bool nLocal34 = !sub_00000001403975D0(sub_0000000140A26150((Object_140A1FBE0*)(&tLocal28), &tLocal35));
             FreeBuffer(*(Buffer*)(&tLocal35));
@@ -1789,7 +1760,7 @@ int sub_0000000140A0E740(D2DesecrateScheduleStrc* pArg1, D2DesecrateConfigStrc* 
             {
                 sub_00000001403BD1A0(&tLocal28, (void*)", ");
             }
-            sub_0000000140A1BFF0(&tLocal28, pLocal33->levelId);
+            sub_0000000140A1BFF0(&tLocal28, tLocal33.levelId);
         }
         Object_140A0E740_11 tLocal37;
         void* pLocal36 = c_str(sub_0000000140A26150((Object_140A1FBE0*)(&tLocal28), &tLocal37));
@@ -1912,18 +1883,15 @@ static void* sub_0000000140A0F390(long long nArg1)
     sub_0000000140A19870(&tLocal3);
     if (sub_0000000140A1C220(&tLocal1))
     {
-        Object_140A24CD0_1* pLocal4 = (Object_140A24CD0_1*)sub_0000000140A1C260(&tLocal1);
-        D2DesecrateConfigStrc* pLocal5 = (D2DesecrateConfigStrc*)sub_0000000140A246D0(pLocal4);
-        for (D2DesecrateConfigStrc* pLocal6 = (D2DesecrateConfigStrc*)sub_0000000140A24CD0(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+        for (D2DesecrateConfigStrc& tLocal7 : *((Object_140A24CD0_1*)sub_0000000140A1C260(&tLocal1)))
         {
-            D2DesecrateConfigStrc* pLocal7 = pLocal5;
-            long long nLocal8 = pLocal7->startTime;
+            long long nLocal8 = tLocal7.startTime;
             if (nArg1 >= nLocal8)
                 continue;
             if (sub_0000000140A1C200(&tLocal3) && *(long long*)sub_0000000140A1C400(&tLocal3) <= nLocal8)
                 continue;
             sub_0000000140A10550(&tLocal3, &nLocal8);
-            pLocal2 = pLocal7;
+            pLocal2 = &tLocal7;
         }
     }
     D2DesecrateConfigStrc* pLocal9 = pLocal2;
@@ -2134,6 +2102,12 @@ bool sub_0000000140A11A80(void* pArg1, void* pArg2)
     return false;
 }
 
+struct List_1403E40C0
+{
+    Object_140A11B60_2* begin();   // 0x00000001403E40C0
+    Object_140A11B60_2* end();   // 0x00000001403E4670
+};
+
 // 0x0000000140A11B60
 static void sub_0000000140A11B60(void* pArg1, void* member, void* pArg3)
 {
@@ -2147,12 +2121,9 @@ static void sub_0000000140A11B60(void* pArg1, void* member, void* pArg3)
         void* pLocal3 = &((Object_140A11B60*)sub_00000001403574B0(&pLocal1))->n10;
         void* pLocal4;
         sub_00000001403DBB70(pLocal3, &pLocal4);
-        void* pLocal5 = &pLocal4;
-        Object_140A11B60_2* pLocal6 = (Object_140A11B60_2*)sub_00000001403E40C0(pLocal5);
-        for (Object_140A11B60_2* pLocal7 = (Object_140A11B60_2*)sub_00000001403E4670(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+        for (Object_140A11B60_2& tLocal8 : *(List_1403E40C0*)&pLocal4)
         {
-            Object_140A11B60_2* pLocal8 = pLocal6;
-            sub_0000000140A1CCA0((Object_140A1CCA0_2*)pArg3, pLocal8);
+            sub_0000000140A1CCA0((Object_140A1CCA0_2*)pArg3, &tLocal8);
         }
         sub_00000001403D4C20(&pLocal4);
     }
@@ -2171,12 +2142,9 @@ void sub_0000000140A11CE0(void* pArg1, void* member, void* pArg3)
         void* pLocal3 = &((Object_140A11B60*)sub_00000001403574B0(&pLocal1))->n10;
         void* pLocal4;
         sub_00000001403DBB70(pLocal3, &pLocal4);
-        void* pLocal5 = &pLocal4;
-        Object_140A11B60_2* pLocal6 = (Object_140A11B60_2*)sub_00000001403E40C0(pLocal5);
-        for (Object_140A11B60_2* pLocal7 = (Object_140A11B60_2*)sub_00000001403E4670(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+        for (Object_140A11B60_2& tLocal8 : *(List_1403E40C0*)&pLocal4)
         {
-            Object_140A11B60_2* pLocal8 = pLocal6;
-            sub_0000000140A1CED0((Object_140A1CED0*)(&pArg3), pLocal8);
+            sub_0000000140A1CED0((Object_140A1CED0*)(&pArg3), &tLocal8);
         }
         sub_00000001403D4C20(&pLocal4);
     }

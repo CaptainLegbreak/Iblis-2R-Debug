@@ -427,15 +427,18 @@ void* sub_0000000140BC50B0()
     return sub_0000000140BC8B80(g_0000000149E9F2D0, &tLocal2);
 }
 
+struct List_140BC98F0
+{
+    Object_140BC5100* begin();   // 0x0000000140BC98F0
+    Object_140BC5100* end();   // 0x0000000140BC9A10
+};
+
 // 0x0000000140BC5100
 void sub_0000000140BC5100(void* pArg1)
 {
-    void* pLocal1 = g_0000000149E9F2D0;
-    Object_140BC5100* pLocal2 = (Object_140BC5100*)sub_0000000140BC98F0(pLocal1);
-    for (Object_140BC5100* pLocal3 = (Object_140BC5100*)sub_0000000140BC9A10(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140BC5100& tLocal4 : *(List_140BC98F0*)g_0000000149E9F2D0)
     {
-        Object_140BC5100* pLocal4 = pLocal2;
-        sub_0000000140BC9260(pArg1, pLocal4);
+        sub_0000000140BC9260(pArg1, &tLocal4);
     }
     sub_0000000140BC8A30(pArg1);
 }

@@ -653,17 +653,19 @@ int sub_00000001409D3240(void* pArg1)
     return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->a2C8[18]));
 }
 
+struct List_14070C780
+{
+    short* begin();   // 0x000000014070C780
+    short* end();   // 0x0000000140420460
+};
+
 // 0x00000001409D32C0
 int sub_00000001409D32C0(void* pArg1)
 {
     int nLocal1 = 0;
     Object_1409D32C0* pLocal2 = (Object_1409D32C0*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    void* pLocal3 = &pLocal2->n4C8;
-    Object_140A7B580* pLocal4 = (Object_140A7B580*)sub_000000014070C780(pLocal3);
-    void* pLocal5 = sub_0000000140420460((Object_140420460*)pLocal3);
-    for (; pLocal4 != pLocal5; pLocal4 = (Object_140A7B580*)(&pLocal4->n02))
+    for (short nLocal6 : *(List_14070C780*)&pLocal2->n4C8)
     {
-        short nLocal6 = (short)pLocal4->n00;
         if (sub_00000001409D1C80((UNIT*)pArg1, nLocal6))
         {
             D2StatesTxt* pLocal7 = (D2StatesTxt*)((void*)sub_000000014070C680(UnitGetGameVersion((UNIT const*)pArg1), nLocal6));

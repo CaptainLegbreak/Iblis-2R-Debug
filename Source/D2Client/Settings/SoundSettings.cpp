@@ -368,18 +368,27 @@ void* sub_0000000140583090(void* pArg1, void* pArg2, void* pArg3)
     return pArg1;
 }
 
+struct Iter_14058ADD0
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_140587CD0_2& operator*();   // 0x0000000140587BB0
+    Iter_14058ADD0& operator++();   // 0x0000000140587BD0
+    bool operator!=(const Iter_14058ADD0&);   // 0x0000000140587B20
+};
+struct List_14058ADD0
+{
+    Iter_14058ADD0 begin();   // 0x000000014058ADD0
+    Iter_14058ADD0 end();   // 0x000000014058B040
+};
+
 // 0x0000000140587CD0
 void sub_0000000140587CD0(void* pArg1, int nArg2)
 {
-    void* pLocal1 = sub_000000014057FEF0();
-    Object_140587CD0 tLocal2;
-    sub_000000014058ADD0(pLocal1, &tLocal2);
-    Object_140580A90_2 tLocal3;
-    sub_000000014058B040(pLocal1, &tLocal3);
-    for (; sub_0000000140587B20(&tLocal2, &tLocal3); sub_0000000140587BD0(&tLocal2))
+    for (Object_140587CD0_2& tLocal4 : *(List_14058ADD0*)sub_000000014057FEF0())
     {
-        Object_140587CD0_2* pLocal4 = (Object_140587CD0_2*)sub_0000000140587BB0(&tLocal2);
-        Owner_141302E10* pLocal5 = pLocal4->p28;
+        Owner_141302E10* pLocal5 = tLocal4.p28;
         void* pLocal6 = sub_000000014044E550(pLocal5);
         Buffer tLocal7;
         void* pLocal8 = sub_000000014376F6D0(&tLocal7, nArg2);
@@ -463,6 +472,12 @@ void sub_0000000140588440(void* pArg1, int nArg2)
     sub_000000014033AAB0(&tLocal1);
 }
 
+struct List_14058AEF0
+{
+    void** begin();   // 0x000000014058AEF0
+    void** end();   // 0x000000014058B0D0
+};
+
 // 0x00000001405886D0
 void sub_00000001405886D0(void* pArg1, int nArg2)
 {
@@ -470,11 +485,8 @@ void sub_00000001405886D0(void* pArg1, int nArg2)
     float fLocal2 = 0.0f;
     float fLocal3 = (float)nArg2 / 1e+02f;
     float fLocal4 = *(float*)sub_0000000140539080(&fLocal3, &fLocal2, &fLocal1);
-    void* pLocal5 = pArg1;
-    void** pLocal6 = (void**)sub_000000014058AEF0(pLocal5);
-    for (void** pLocal7 = (void**)sub_000000014058B0D0(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+    for (void* pLocal8 : *(List_14058AEF0*)pArg1)
     {
-        void* pLocal8 = *pLocal6;
         Object_140587E60 tLocal9;
         unsigned char nLocal10;
         sub_00000001403D3C30(&tLocal9, pLocal8, sub_0000000140335370(&nLocal10));

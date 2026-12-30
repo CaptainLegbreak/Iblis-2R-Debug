@@ -2142,6 +2142,12 @@ void sub_0000000140C76550(void* pArg1, int nArg2, short nArg3, short nArg4)
 {
 }
 
+struct List_140C82050
+{
+    D2DesecratedLevelStrc* begin();   // 0x0000000140C82050
+    D2DesecratedLevelStrc* end();   // 0x0000000140C82090
+};
+
 // 0x0000000140C76590
 void sub_0000000140C76590(SCLIENT* pArg1)
 {
@@ -2155,17 +2161,13 @@ void sub_0000000140C76590(SCLIENT* pArg1)
     *(unsigned short*)((void*)&((Fld_2*)&tLocal3)->f) = 1;
     *(unsigned char*)((void*)&((Fld_1*)&tLocal3)->f) = 0;
     unsigned int nLocal6 = 0;
-    void* pLocal7 = pLocal2;
-    D2DesecratedLevelStrc* pLocal8 = (D2DesecratedLevelStrc*)sub_0000000140C82050(pLocal7);
-    void* pLocal9 = sub_0000000140C82090((D2DesecratedZonesDataStrc*)pLocal7);
-    for (; pLocal8 != pLocal9; pLocal8 = pLocal8 + 1)
+    for (D2DesecratedLevelStrc& tLocal10 : *(List_140C82050*)pLocal2)
     {
-        D2DesecratedLevelStrc* pLocal10 = pLocal8;
-        tLocal3.a08[nLocal6].n00 = *(unsigned short*)((char*)pLocal10 + 0);
-        tLocal3.a08[nLocal6].n02 = (*(unsigned short*)&pLocal10->waypointLevelId);
-        tLocal3.a08[nLocal6].n04 = (unsigned short)sub_0000000140D8A3C0(pLocal1, pLocal10->levelId, pLocal1->bDifficultyLevel, (*(E8*)&pLocal1->gameVersion) != (E8)1);
-        tLocal3.a00[nLocal6].n06 = (unsigned char)sub_0000000140C80CA0(pLocal10->type);
-        tLocal3.a00[nLocal6].n07 = (unsigned char)((bool(*)(D2GameStrc*, int))sub_0000000140D8A7C0)(pLocal1, pLocal10->levelId);
+        tLocal3.a08[nLocal6].n00 = *(unsigned short*)((char*)(&tLocal10) + 0);
+        tLocal3.a08[nLocal6].n02 = (*(unsigned short*)&tLocal10.waypointLevelId);
+        tLocal3.a08[nLocal6].n04 = (unsigned short)sub_0000000140D8A3C0(pLocal1, tLocal10.levelId, pLocal1->bDifficultyLevel, (*(E8*)&pLocal1->gameVersion) != (E8)1);
+        tLocal3.a00[nLocal6].n06 = (unsigned char)sub_0000000140C80CA0(tLocal10.type);
+        tLocal3.a00[nLocal6].n07 = (unsigned char)((bool(*)(D2GameStrc*, int))sub_0000000140D8A7C0)(pLocal1, tLocal10.levelId);
         ++*(unsigned char*)((void*)&((Fld_1*)&tLocal3)->f);
         ++nLocal6;
         if (nLocal6 >= 63)

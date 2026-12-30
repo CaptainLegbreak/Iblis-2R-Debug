@@ -512,6 +512,8 @@ struct Object_140BC0770
     long long n08;                          // 0x08
     long long n10;                          // 0x10
     char _unk0x18[0xC78];
+    int* begin();   // 0x0000000140BC4160
+    int* end();   // 0x0000000140BC4450
 };
 
 struct Object_140BCFD40
@@ -951,12 +953,15 @@ struct Object_140E9C780
     float f18;                              // 0x18
 };
 
+struct Object_140F0EFB0;
 struct Object_140F01AC0
 {
     Object_140F01AC0_5* p00;                // 0x00
     long long n08;                          // 0x08
     long long n10;                          // 0x10
     char _unk0x18[0x328];
+    Object_140F0EFB0* begin();   // 0x0000000140F0EC40
+    Object_140F0EFB0* end();   // 0x0000000140F0EFB0
 };
 
 struct Object_140EDE870

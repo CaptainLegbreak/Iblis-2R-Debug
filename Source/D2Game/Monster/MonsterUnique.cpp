@@ -1614,6 +1614,12 @@ static void sub_0000000140CAB5A0(unsigned char nArg1, D2UniqueModBoostStrc* boos
     }
 }
 
+struct List_140CBEB00
+{
+    D2UniqueModBoostStrc* begin();   // 0x0000000140CBEB00
+    D2UniqueModBoostStrc* end();   // 0x0000000140CBEDD0
+};
+
 // 0x0000000140CAB6B0
 static void sub_0000000140CAB6B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
@@ -1628,12 +1634,9 @@ static void sub_0000000140CAB6B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             if (pLocal3)
             {
                 sub_0000000140CBFB40(pArg3, sub_0000000140CBFC60(pLocal3));
-                void* pLocal4 = pLocal3;
-                D2UniqueModBoostStrc* pLocal5 = (D2UniqueModBoostStrc*)sub_0000000140CBEB00(pLocal4);
-                for (D2UniqueModBoostStrc* pLocal6 = (D2UniqueModBoostStrc*)sub_0000000140CBEDD0(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+                for (D2UniqueModBoostStrc& tLocal7 : *(List_140CBEB00*)pLocal3)
                 {
-                    D2UniqueModBoostStrc* pLocal7 = pLocal5;
-                    sub_0000000140CAB5A0(pArg1->gameVersion, pLocal7, pArg3);
+                    sub_0000000140CAB5A0(pArg1->gameVersion, &tLocal7, pArg3);
                 }
             }
         }
@@ -3652,12 +3655,9 @@ static void sub_0000000140CB44F0(void* pArg1)
 static void sub_0000000140CB4550(unsigned char nArg1, D2HeraldTierStrc* pArg2, void* pArg3)
 {
     sub_0000000140CBFB40(pArg3, sub_0000000140CBFC60(&pArg2->uniqueModBoosts));
-    void* pLocal1 = &pArg2->uniqueModBoosts;
-    D2UniqueModBoostStrc* pLocal2 = (D2UniqueModBoostStrc*)sub_0000000140CBEB00(pLocal1);
-    for (D2UniqueModBoostStrc* pLocal3 = (D2UniqueModBoostStrc*)sub_0000000140CBEDD0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (D2UniqueModBoostStrc& tLocal4 : pArg2->uniqueModBoosts)
     {
-        D2UniqueModBoostStrc* pLocal4 = pLocal2;
-        sub_0000000140CAB5A0(nArg1, pLocal4, pArg3);
+        sub_0000000140CAB5A0(nArg1, &tLocal4, pArg3);
     }
 }
 

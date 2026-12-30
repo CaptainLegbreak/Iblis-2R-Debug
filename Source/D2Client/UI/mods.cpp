@@ -1410,6 +1410,12 @@ static void sub_00000001408E3220(void* pArg1, void* pArg2, void* pArg3, Object_1
     sub_00000001404B6510(pArg5);
 }
 
+struct List_14070C780
+{
+    short* begin();   // 0x000000014070C780
+    short* end();   // 0x0000000140420460
+};
+
 // 0x00000001408E3B40
 void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pArg4, void* pArg5, int nArg6, Object_1408E3B40_8* pArg7, void* pArg8, void* pArg9, unsigned char nArg10)
 {
@@ -1420,12 +1426,8 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
     void* pLocal4 = StrGetStringByKey(blz::string_view("KeyComma"));
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     bool nLocal6 = pArg8 && sub_00000001406011D0(pArg9);
-    void* pLocal7 = (unsigned char*)&pLocal5->tbl1278;
-    Object_14041B940* pLocal8 = (Object_14041B940*)sub_000000014070C780(pLocal7);
-    void* pLocal9 = sub_0000000140420460((Object_140420460*)pLocal7);
-    for (; pLocal8 != pLocal9; pLocal8 = pLocal8 + 1)
+    for (short nLocal10 : *(List_14070C780*)((unsigned char*)&pLocal5->tbl1278))
     {
-        short nLocal10 = (short)pLocal8->n00;
         if (nLocal10 < 0 || nLocal10 >= DataTablesGetNumStats(nArg1))
         {
             continue;

@@ -48,6 +48,8 @@ struct Object_143FC0030
     unsigned char n2898;                // 0x2898
     char _unk0x2899[0x117];
     unsigned char n29B0;                // 0x29B0
+    Object_143FC0030_7* begin();   // 0x0000000143FC30F0
+    Object_143FC0030_7* end();   // 0x0000000143FC31E0
 };
 struct Object_143FC0030_7
 {
@@ -210,13 +212,8 @@ void sub_0000000143FC0030(Object_143FC0030* pArg1)
         sub_0000000143FC3AA0(pLocal22, (void*)(long long)nLocal9);
         Object_1437ABD90 tLocal23;
         sub_0000000140FB0CC0(&tLocal23);
-        void* pLocal24 = pArg1;
-        Object_143FC0030_7* pLocal25 = (Object_143FC0030_7*)sub_0000000143FC30F0(pLocal24);
-        void* pLocal26 = sub_0000000143FC31E0(pLocal24);
-        for (; pLocal25 != pLocal26; pLocal25 = pLocal25 + 1)
+        for (Object_143FC0030_7 tLocal27 : *pArg1)
         {
-            Object_143FC0030_7 tLocal27;
-            tLocal27 = *(Object_143FC0030_7*)pLocal25;
             sub_0000000143FC11F0(&tLocal23, &tLocal27.n10);
         }
         sub_0000000140FAEBB0(&tLocal23, &nLocal10);

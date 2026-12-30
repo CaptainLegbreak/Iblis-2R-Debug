@@ -2224,6 +2224,12 @@ static int sub_0000000140DE63A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit)
     return 1;
 }
 
+struct List_140DECED0
+{
+    int* begin();   // 0x0000000140DECED0
+    int* end();   // 0x0000000140DECF40
+};
+
 // 0x0000000140DE64E0
 static int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2)
 {
@@ -2231,15 +2237,12 @@ static int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2)
         return 0;
     Object_140DE64E0* pLocal1 = pArg1->p18;
     unsigned char nLocal2 = 0;
-    void* pLocal3 = &pLocal1->n188;
-    int* pLocal4 = (int*)sub_0000000140DECED0(pLocal3);
-    for (int* pLocal5 = (int*)sub_0000000140DECF40(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (int& nLocal6 : *(List_140DECED0*)&pLocal1->n188)
     {
-        int* pLocal6 = pLocal4;
-        if (StatsGetState(pArg2, *pLocal6))
+        if (StatsGetState(pArg2, nLocal6))
         {
             nLocal2 = 1;
-            TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg2, *pLocal6);
+            TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal6);
             if (!pLocal7)
                 continue;
             int nLocal8 = STATLIST_GetStatValue(pArg1->p00->gameVersion, pLocal7, 350, 0);

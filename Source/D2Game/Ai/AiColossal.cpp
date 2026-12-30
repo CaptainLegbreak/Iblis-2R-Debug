@@ -362,13 +362,10 @@ void sub_0000000140E96DC0(D2GameStrc* pArg1)
         pLocal1->an18[nLocal2] = 0;
         pLocal1->an48[nLocal2] = 0;
     }
-    D2ColossalGuids& tMinionGUIDs = pArg1->colossalData.tMinionGUIDs;
-    int* pLocal5 = (int*)sub_0000000140CC7920(&tMinionGUIDs);
-    for (int* pLocal6 = (int*)sub_0000000140CC7960(&tMinionGUIDs); pLocal5 != pLocal6; ++pLocal5)
+    for (int& nLocal7 : pArg1->colossalData.tMinionGUIDs)
     {
-        int* pLocal7 = pLocal5;
-        if (!sub_0000000140E9A100(pArg1, *pLocal7))
-            sub_0000000140D812D0(pArg1, 1, *pLocal7, 4);
+        if (!sub_0000000140E9A100(pArg1, nLocal7))
+            sub_0000000140D812D0(pArg1, 1, nLocal7, 4);
     }
     sub_0000000140956BD0(&pLocal1->n58);
     sub_0000000140956BD0(&pLocal1->n30);

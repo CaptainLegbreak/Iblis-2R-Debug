@@ -4022,12 +4022,9 @@ void sub_0000000140C6DAC0(void* pArg1, void* pArg2)
 // 0x0000000140C6DC50
 static void sub_0000000140C6DC50(D2GameStrc* pArg1, void* pArg2)
 {
-    void* pLocal1 = &pArg1->savedActiveItemAuras;
-    D2ItemAuraStrc* pLocal2 = (D2ItemAuraStrc*)First(pLocal1);
-    for (D2ItemAuraStrc* pLocal3 = (D2ItemAuraStrc*)End(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (D2ItemAuraStrc& tLocal4 : pArg1->savedActiveItemAuras)
     {
-        D2ItemAuraStrc* pLocal4 = pLocal2;
-        SKILLITEM_DeactivateAura(pArg1, (UNIT*)pArg2, pLocal4->nItemGUID, pLocal4->nSkill);
+        SKILLITEM_DeactivateAura(pArg1, (UNIT*)pArg2, tLocal4.nItemGUID, tLocal4.nSkill);
     }
     sub_0000000140C74C30(&pArg1->savedActiveItemAuras);
 }

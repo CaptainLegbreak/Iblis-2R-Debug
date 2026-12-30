@@ -3660,6 +3660,12 @@ int ITEMS_Is1Or2Handed(UNIT* hUnit, UNIT* hItem, unsigned char nArg3)
     return ITEMS_CheckWeaponIfTwoHanded(hItem) ? 2 : 1;
 }
 
+struct List_14070C780
+{
+    short* begin();   // 0x000000014070C780
+    short* end();   // 0x0000000140420460
+};
+
 // 0x0000000140A49020
 void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nArg4)
 {
@@ -3668,12 +3674,8 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
         if (pArg1)
         {
             Object_140A49020* pLocal1 = (Object_140A49020*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-            void* pLocal2 = &pLocal1->n4B0;
-            Object_140A7B580* pLocal3 = (Object_140A7B580*)sub_000000014070C780(pLocal2);
-            void* pLocal4 = sub_0000000140420460((Object_140420460*)pLocal2);
-            for (; pLocal3 != pLocal4; pLocal3 = (Object_140A7B580*)(&pLocal3->n02))
+            for (short nLocal5 : *(List_14070C780*)&pLocal1->n4B0)
             {
-                short nLocal5 = (short)pLocal3->n00;
                 if (!StatsGetState(pArg1, nLocal5))
                 {
                     continue;

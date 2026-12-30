@@ -290,6 +290,8 @@ struct Object_14069BFF0_7
 struct Object_14069C370_1
 {
     void* _unk0x00[10];
+    Object_14069C370_2* begin();   // 0x000000014069EAD0
+    Object_14069C370_2* end();   // 0x000000014069EB40
 };
 struct Object_14069C370_3
 {
@@ -931,12 +933,8 @@ unsigned char sub_000000014069C370(HireablesPanel* pThis, int nArg2)
     tGroup6.nLocal7 = nArg2;
     tGroup6.pLocal8 = &tLocal5;
     sub_00000001405117D0((UNIT*)pLocal2, (void(*)(void*,void*,void*))sub_000000014069C780, &tGroup6.pLocal6, nArg2, 0);
-    void* pLocal9 = &tLocal5;
-    Object_14069C370_2* pLocal10 = (Object_14069C370_2*)sub_000000014069EAD0(pLocal9);
-    void* pLocal11 = sub_000000014069EB40(pLocal9);
-    for (; pLocal10 != pLocal11; pLocal10 = pLocal10 + 1)
+    for (Object_14069C370_2& tLocal12 : tLocal5)
     {
-        Object_14069C370_2* pLocal12 = (Object_14069C370_2*)pLocal10;
         if (pThis->n1D0 >= pThis->n16C)
         {
             break;
@@ -944,7 +942,7 @@ unsigned char sub_000000014069C370(HireablesPanel* pThis, int nArg2)
         void* pLocal13 = sub_000000014069D6A0(pThis, pThis->n1D0);
         ((Interface_14069C370*)pLocal13)->vf10(1);
         ((Interface_14069C370*)pLocal13)->vf9(1);
-        sub_00000001415B7810((Widget*)pLocal13, (Object_14069BC70_1*)pThis->p1E0 + pLocal12->n04);
+        sub_00000001415B7810((Widget*)pLocal13, (Object_14069BC70_1*)pThis->p1E0 + tLocal12.n04);
         sub_000000014069E5A0((AbstractImageWidget*)pLocal13, pThis->m_baseTransparency);
         void* pLocal14 = sub_00000001406994F0(pLocal13, (void*)"Name");
         Object_14040DB70 tLocal15;
@@ -954,7 +952,7 @@ unsigned char sub_000000014069C370(HireablesPanel* pThis, int nArg2)
         D2StringViewStrc tLocal16;
         sub_0000000140384160((Object_140384160*)(&tLocal16), g_0000000145C6DB2D);
         sub_00000001415D8460((TextBoxWidget*)pLocal14, &tLocal16);
-        unsigned short nLocal17 = sub_000000014069B290(pThis, nArg2, pLocal12->n08);
+        unsigned short nLocal17 = sub_000000014069B290(pThis, nArg2, tLocal12.n08);
         if (nLocal17 && nLocal17 != 0x1506)
         {
             D2StringViewStrc tLocal18;
@@ -964,7 +962,7 @@ unsigned char sub_000000014069C370(HireablesPanel* pThis, int nArg2)
         void* pLocal19 = sub_00000001406994F0(pLocal13, (void*)"Counter");
         ((Interface_14069C370_1*)pLocal19)->vf10(0);
         void* pLocal20 = sub_000000014069D6E0(pLocal13, (void*)"Health");
-        sub_0000000140894060((Widget*)pLocal20, pLocal12->n0C ? sub_0000000140511370(pLocal12->n00) : 0);
+        sub_0000000140894060((Widget*)pLocal20, tLocal12.n0C ? sub_0000000140511370(tLocal12.n00) : 0);
         ++pThis->n1D0;
         nLocal1 = 1;
     }

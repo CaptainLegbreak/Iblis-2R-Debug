@@ -183,6 +183,8 @@ struct Object_14046D8F0_3
 struct Object_1404789A0
 {
     void* _unk0x00[3];
+    void** begin();   // 0x000000014047DDD0
+    void** end();   // 0x000000014047E4C0
 };
 struct Object_1404727A0_3
 {
@@ -903,11 +905,8 @@ void* sub_000000014046DDC0(void* pArg1)
     Object_14046DDC0_3 tLocal7;
     void* pLocal8 = *(void**)sub_0000000140474140(&tLocal7, &tLocal5);
     sub_0000000140471050(pLocal6, pLocal8);
-    Object_1404789A0* pLocal9 = &tLocal5;
-    void** pLocal10 = (void**)sub_000000014047DDD0(pLocal9);
-    for (void** pLocal11 = (void**)sub_000000014047E4C0(pLocal9); pLocal10 != pLocal11; ++pLocal10)
+    for (void* pLocal12 : tLocal5)
     {
-        void* pLocal12 = *pLocal10;
         if (!sub_0000000140336690() && sub_00000001419FA7D0(pLocal12) > (void*)0x100000)
             continue;
         if (sub_0000000140480FA0(&tLocal1) >= (void*)20)
@@ -955,12 +954,9 @@ void sub_000000014046E160()
     void* pLocal1 = sub_00000001403A8980(sub_0000000140642760());
     Object_14046DDC0 tLocal2;
     sub_000000014046DDC0(&tLocal2);
-    Object_14046DDC0* pLocal3 = &tLocal2;
-    Object_14046E160* pLocal4 = (Object_14046E160*)sub_000000014047DDF0(pLocal3);
-    for (Object_14046E160* pLocal5 = (Object_14046E160*)sub_000000014047E4F0(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_14046E160& tLocal6 : tLocal2)
     {
-        Object_14046E160* pLocal6 = pLocal4;
-        sub_0000000140641F10(pLocal1, (D2Record1403C3FE0Strc*)pLocal6);
+        sub_0000000140641F10(pLocal1, (D2Record1403C3FE0Strc*)(&tLocal6));
     }
     sub_0000000140477430(&tLocal2);
 }
@@ -1123,27 +1119,36 @@ static void* sub_000000014046E840(void* pArg1)
     return pArg1;
 }
 
+struct Iter_14047D8D0
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_14046EA20_3& operator*();   // 0x0000000140477C50
+    Iter_14047D8D0& operator++();   // 0x0000000140477F60
+    bool operator!=(const Iter_14047D8D0&);   // 0x00000001404777B0
+};
+struct List_14047D8D0
+{
+    Iter_14047D8D0 begin();   // 0x000000014047D8D0
+    Iter_14047D8D0 end();   // 0x000000014047E290
+};
+
 // 0x000000014046EA20
 static void sub_000000014046EA20(void* pArg1)
 {
     void* pLocal1 = ((void*(*)())sub_000000014046E6A0)();
     Object_14046EA20 tLocal2;
     sub_00000001403D3440(&tLocal2, 3);
-    void* pLocal3 = pArg1;
-    Object_14046D8F0_1 tLocal4;
-    sub_000000014047D8D0(pLocal3, &tLocal4);
-    Object_14046EA20_2 tLocal5;
-    sub_000000014047E290(pLocal3, &tLocal5);
-    for (; sub_00000001404777B0(&tLocal4, &tLocal5); sub_0000000140477F60(&tLocal4))
+    for (Object_14046EA20_3& tLocal6 : *(List_14047D8D0*)pArg1)
     {
-        Object_14046EA20_3* pLocal6 = (Object_14046EA20_3*)sub_0000000140477C50(&tLocal4);
         void* pLocal7 = sub_00000001403DBAB0(pLocal1);
         void* pLocal8 = sub_00000001403DBAB0(pLocal1);
-        void* pLocal9 = c_str(&pLocal6->n28);
+        void* pLocal9 = c_str(&tLocal6.n28);
         Object_14046EA20_4 tLocal10;
         void* pLocal11 = sub_00000001403D32B0(&tLocal10, pLocal9, pLocal8);
         void* pLocal12 = sub_00000001403DBAB0(pLocal1);
-        void* pLocal13 = c_str(&pLocal6->n00);
+        void* pLocal13 = c_str(&tLocal6.n00);
         Object_14046EA20_5 tLocal14;
         void* pLocal15 = sub_00000001403D32B0(&tLocal14, pLocal13, pLocal12);
         sub_00000001404799E0(&tLocal2, pLocal15, pLocal11, pLocal7);
@@ -1249,20 +1254,16 @@ static unsigned char sub_000000014046EF00()
     void* pLocal10 = &((Object_14035C9C0*)sub_00000001403574D0(&pLocal3))->n10;
     void* pLocal11;
     sub_000000014044D900(pLocal10, &pLocal11);
-    void* pLocal12 = &pLocal11;
-    Object_14035C9C0* pLocal13 = (Object_14035C9C0*)sub_0000000140450A00(pLocal12);
-    void* pLocal14 = sub_0000000140450BA0(pLocal12);
-    for (; pLocal13 != pLocal14; pLocal13 = (Object_14035C9C0*)(&pLocal13->n10))
+    for (RapidJsonValue& tLocal15 : *(RapidJsonArray*)&pLocal11)
     {
-        void* pLocal15 = pLocal13;
-        if (!sub_000000014035E5E0((Object_14035E5E0*)pLocal15))
+        if (!sub_000000014035E5E0((Object_14035E5E0*)(&tLocal15)))
         {
             LogWrite("LootFilterPersistence", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterPersistence.cpp", 304, "[LoadPresetsFromDisk] Encountered non-string values in %s::%s", g_0000000145BEFE48, g_0000000145BEFE80);
             continue;
         }
         unsigned char nLocal17;
         void* pLocal16 = Allocator_143E5C680(&nLocal17);
-        void* pLocal18 = sub_000000014035E1B0((Object_140354340*)pLocal15);
+        void* pLocal18 = sub_000000014035E1B0((Object_140354340*)(&tLocal15));
         D2StringStrc tLocal19;
         String_143E5C680(&tLocal19, pLocal18, (unsigned long long)pLocal16);
         if (sub_00000001403975D0(&tLocal19))
@@ -2236,11 +2237,8 @@ void sub_00000001404789A0(void** pArg1, void* pArg2)
 {
     Object_1404789A0 tLocal1;
     sub_0000000140476830(&tLocal1, (Object_140476830*)(sub_0000000140479BD0(pArg2)));
-    Object_1404789A0* pLocal2 = &tLocal1;
-    void** pLocal3 = (void**)sub_000000014047DDD0(pLocal2);
-    for (void** pLocal4 = (void**)sub_000000014047E4C0(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (void* pLocal5 : tLocal1)
     {
-        void* pLocal5 = *pLocal3;
         if (sub_00000001419FACC0(pLocal5, g_0000000145BF0508))
         {
             void* pLocal6 = *pArg1;

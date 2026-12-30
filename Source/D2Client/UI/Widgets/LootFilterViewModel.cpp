@@ -348,13 +348,10 @@ unsigned char sub_0000000143FAB880(void** pArg1, D2Record1403C3FE0Strc* pArg2)
         ((bool(*)(Buffer&))FreeBuffer)(tLocal1);
         return nLocal2;
     }
-    Object_14046E160* pLocal3 = (Object_14046E160*)sub_0000000140479BC0(pArg2);
-    Object_140471D70* pLocal4 = (Object_140471D70*)sub_0000000140646A90(pLocal3);
-    for (Object_140471D70* pLocal5 = (Object_140471D70*)sub_0000000140646EC0(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140471D70& tLocal6 : *((Object_14046E160*)sub_0000000140479BC0(pArg2)))
     {
-        Object_140471D70* pLocal6 = pLocal4;
         Buffer tLocal7;
-        bool bLocal8 = sub_0000000140642710(sub_0000000140479B10(pLocal6, &tLocal7), 1);
+        bool bLocal8 = sub_0000000140642710(sub_0000000140479B10(&tLocal6, &tLocal7), 1);
         ((bool(*)(Buffer&))FreeBuffer)(tLocal7);
         if (bLocal8)
         {
@@ -488,19 +485,21 @@ unsigned char sub_0000000143FABEC0(void* pArg1, void* pArg2, void* pArg3)
     return (unsigned char)nLocal1;
 }
 
+struct List_140646A70
+{
+    Object_140471D70* begin();   // 0x0000000140646A70
+    Object_140471D70* end();   // 0x0000000143FB26E0
+};
+
 // 0x0000000143FABF30
 void sub_0000000143FABF30(void* pArg1, unsigned char nArg2)
 {
     void* pLocal1 = sub_0000000143FACA80((Object_143FAB1A0*)pArg1);
     if (pLocal1)
     {
-        void* pLocal2 = pLocal1;
-        Object_140471D70* pLocal3 = (Object_140471D70*)sub_0000000140646A70(pLocal2);
-        void* pLocal4 = sub_0000000143FB26E0(pLocal2);
-        for (; pLocal3 != pLocal4; pLocal3 = pLocal3 + 1)
+        for (Object_140471D70& tLocal5 : *(List_140646A70*)pLocal1)
         {
-            void* pLocal5 = pLocal3;
-            sub_00000001406FA880((unsigned char*)pLocal5, nArg2);
+            sub_00000001406FA880((unsigned char*)(&tLocal5), nArg2);
         }
     }
 }
@@ -530,6 +529,67 @@ void sub_0000000143FABFC0(Object_143FAB1A0* pArg1, unsigned char nArg2)
     BC_ASSERT(false, "Tried to open edit rule panel when tthere is no active loot filter profile");
 }
 
+struct List_140735FB0
+{
+    Object_140671760* begin();   // 0x0000000140735FB0
+    Object_140671760* end();   // 0x000000014068AD90
+};
+
+struct List_1434E50E0
+{
+    Object_140640800* begin();   // 0x00000001434E50E0
+    Object_140640800* end();   // 0x00000001434E59C0
+};
+
+// The end of these two maps has a type of its own: with one type for both, sub_0000000143FAC1D0 gets another frame.
+struct IterEnd_143FB22A0
+{
+    long long n00;                          // 0x00
+    long long n08;                          // 0x08
+    long long n10;                          // 0x10
+};
+struct Iter_143FB22A0
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_143FAC1D0_29& operator*();   // 0x0000000143FB0780
+    Iter_143FB22A0& operator++();   // 0x0000000143FB0830
+    bool operator!=(const IterEnd_143FB22A0&);   // 0x0000000143FB06D0
+};
+struct List_143FB22A0
+{
+    Iter_143FB22A0 begin();   // 0x0000000143FB22A0
+    IterEnd_143FB22A0 end();   // 0x0000000143FB2650
+};
+
+struct IterEnd_143FB20A0
+{
+    long long n00;                          // 0x00
+    long long n08;                          // 0x08
+    long long n10;                          // 0x10
+};
+struct Iter_143FB20A0
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_143FAC1D0_24& operator*();   // 0x0000000143FB07A0
+    Iter_143FB20A0& operator++();   // 0x0000000143FB08E0
+    bool operator!=(const IterEnd_143FB20A0&);   // 0x0000000143FB0680
+};
+struct List_143FB20A0
+{
+    Iter_143FB20A0 begin();   // 0x0000000143FB20A0
+    IterEnd_143FB20A0 end();   // 0x0000000143FB2570
+};
+
+struct List_143FB23C0
+{
+    unsigned char* begin();   // 0x0000000143FB23C0
+    unsigned char* end();   // 0x0000000143FB2710
+};
+
 // 0x0000000143FAC1D0
 void sub_0000000143FAC1D0(void* pArg1)
 {
@@ -538,46 +598,38 @@ void sub_0000000143FAC1D0(void* pArg1)
     sub_0000000143FB0160(&tLocal2);
     char aLocal3[80];
     sub_000000014095E630(aLocal3, nLocal1);
-    void* pLocal4 = aLocal3;
-    unsigned long long nLocal5 = (unsigned long long)sub_0000000143FB23C0(pLocal4);
-    void* pLocal6 = sub_0000000143FB2710(pLocal4);
-    for (; (void*)nLocal5 != pLocal6; ++nLocal5)
+    for (unsigned char& nLocal7 : *(List_143FB23C0*)aLocal3)
     {
-        void* pLocal7 = (void*)nLocal5;
         Object_143FAC1D0_2 tLocal8;
         sub_0000000143FB0220(&tLocal8);
         Object_143FAC1D0_3 tLocal9;
-        sub_0000000143FAEC00((Object_143FAEC00*)(&tLocal2), &tLocal9, pLocal7, sub_0000000143FAF780(&tLocal8));
+        sub_0000000143FAEC00((Object_143FAEC00*)(&tLocal2), &tLocal9, &nLocal7, sub_0000000143FAF780(&tLocal8));
         sub_0000000143FB0570(&tLocal8);
     }
-    void* pLocal10 = (void*)DATATBLS_GetItemsTable(nLocal1);
-    Object_140671760* pLocal11 = (Object_140671760*)sub_0000000140735FB0(pLocal10);
-    void* pLocal12 = sub_000000014068AD90(pLocal10);
-    for (; pLocal11 != pLocal12; pLocal11 = pLocal11 + 1)
+    for (Object_140671760& tLocal13 : *(List_140735FB0*)DATATBLS_GetItemsTable(nLocal1))
     {
-        Object_140671760* pLocal13 = (Object_140671760*)pLocal11;
-        if (pLocal13->n13A || !pLocal13->n1BC)
+        if (tLocal13.n13A || !tLocal13.n1BC)
         {
             continue;
         }
         Object_143FAC1D0_7* UICat = 0;
-        if (((int)(pLocal13->n1BC)) >= DataTablesGetNumItemUICategories(nLocal1))
+        if (((int)(tLocal13.n1BC)) >= DataTablesGetNumItemUICategories(nLocal1))
         {
-            D2ItemTypesTxt* pLocal16 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(nLocal1, pLocal13->n12E);
+            D2ItemTypesTxt* pLocal16 = (D2ItemTypesTxt*)DATATBLS_GetItemTypesTxtRecord(nLocal1, tLocal13.n12E);
             if (pLocal16)
             {
                 UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, (*(unsigned char*)&pLocal16->UICategory));
                 if (!UICat)
                 {
-                    void* pLocal17 = StrGetStringById(pLocal13->nFC);
-                    int nLocal18 = pLocal13->n12E;
+                    void* pLocal17 = StrGetStringById(tLocal13.nFC);
+                    int nLocal18 = tLocal13.n12E;
                     LogWrite("ItemTbls", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp", 355, "UICAT: Item Type has no UI Category: %d, item: %s", nLocal18, pLocal17);
                 }
             }
         }
         else
         {
-            UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal13->n1BC);
+            UICat = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, tLocal13.n1BC);
 #line 362 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp"
             BC_ASSERT(UICat);
         }
@@ -599,7 +651,7 @@ void sub_0000000143FAC1D0(void* pArg1)
                 {
                     void* pLocal27 = &((Object_143FAC1D0_13*)sub_0000000143FB0750(&tLocal24))->n08;
                     D2StringViewStrc tLocal28;
-                    sub_0000000140384160((Object_140384160*)(&tLocal28), StrGetStringById(pLocal13->nFC));
+                    sub_0000000140384160((Object_140384160*)(&tLocal28), StrGetStringById(tLocal13.nFC));
                     sub_00000001414D6BB0(pLocal27, &tLocal28);
                 }
                 else
@@ -607,7 +659,7 @@ void sub_0000000143FAC1D0(void* pArg1)
                     unsigned char nLocal30;
                     void* pLocal29 = ViewAllocator(&nLocal30);
                     D2StringViewStrc tLocal31;
-                    sub_0000000140384160((Object_140384160*)(&tLocal31), StrGetStringById(pLocal13->nFC));
+                    sub_0000000140384160((Object_140384160*)(&tLocal31), StrGetStringById(tLocal13.nFC));
                     Object_143FAC1D0_17 tLocal32;
                     Object_143FAC1D0_19 tLocal34;
                     Object_143FAC1D0_18 tLocal33;
@@ -624,46 +676,30 @@ void sub_0000000143FAC1D0(void* pArg1)
             }
             else
             {
-                LogWrite("ItemTbls", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp", 387, "UICAT: ERROR: INVALID TOP LEVEL CATEGORY FOR %s", StrGetStringById(pLocal13->nFC));
+                LogWrite("ItemTbls", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp", 387, "UICAT: ERROR: INVALID TOP LEVEL CATEGORY FOR %s", StrGetStringById(tLocal13.nFC));
             }
         }
     }
-    void* pLocal39 = &tLocal2;
-    Object_143FAC1D0_8 tLocal40;
-    sub_0000000143FB20A0(pLocal39, &tLocal40);
-    Object_143FAC1D0_9 tLocal41;
-    sub_0000000143FB2570(pLocal39, &tLocal41);
-    for (; sub_0000000143FB0680(&tLocal40, &tLocal41); sub_0000000143FB08E0(&tLocal40))
+    for (Object_143FAC1D0_24& tLocal42 : *(List_143FB20A0*)&tLocal2)
     {
-        Object_143FAC1D0_24* pLocal42 = (Object_143FAC1D0_24*)sub_0000000143FB07A0(&tLocal40);
-        Object_143FAC1D0_7* pLocal43 = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal42->n00);
+        Object_143FAC1D0_7* pLocal43 = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, tLocal42.n00);
         Object_143FAC1D0_25 tLocal45;
         void* pLocal44 = &tLocal45;
         LogWrite("ItemTbls", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp", 398, "UICAT: Parent Category = %s", StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal44, &pLocal43->n02)));
-        void* pLocal46 = &pLocal42->n08;
-        Object_143FAC1D0_27 tLocal47;
-        sub_0000000143FB22A0(pLocal46, &tLocal47);
-        Object_143FAC1D0_28 tLocal48;
-        sub_0000000143FB2650(pLocal46, &tLocal48);
-        for (; sub_0000000143FB06D0(&tLocal47, &tLocal48); sub_0000000143FB0830(&tLocal47))
+        for (Object_143FAC1D0_29& tLocal49 : *(List_143FB22A0*)&tLocal42.n08)
         {
-            Object_143FAC1D0_29* pLocal49 = (Object_143FAC1D0_29*)sub_0000000143FB0780(&tLocal47);
-            Object_143FAC1D0_7* pLocal50 = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, pLocal49->n00);
+            Object_143FAC1D0_7* pLocal50 = (Object_143FAC1D0_7*)sub_000000014095E590(nLocal1, tLocal49.n00);
             Object_143FAC1D0_30 tLocal52;
             void* pLocal51 = &tLocal52;
             LogWrite("ItemTbls", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp", 402, "UICAT: \t Category = %s", StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal51, &pLocal50->n02)));
             unsigned char nLocal54;
             char aLocal53[48];
             ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(aLocal53, (void const*)"Items: ", (unsigned long long)sub_0000000140335370(&nLocal54));
-            void* pLocal55 = &pLocal49->n08;
-            Object_140640800* pLocal56 = (Object_140640800*)sub_00000001434E50E0(pLocal55);
-            void* pLocal57 = sub_00000001434E59C0(pLocal55);
-            for (; pLocal56 != pLocal57; pLocal56 = pLocal56 + 1)
+            for (Object_140640800& tLocal58 : *(List_1434E50E0*)&tLocal49.n08)
             {
-                void* pLocal58 = pLocal56;
                 Object_143FAC1D0_33 tLocal60;
                 void* pLocal59 = &tLocal60;
-                sub_0000000140F49E70(aLocal53, Handle_141293D00((Object_140384120*)pLocal59, (Object_140384120_1*)pLocal58));
+                sub_0000000140F49E70(aLocal53, Handle_141293D00((Object_140384120*)pLocal59, (Object_140384120_1*)(&tLocal58)));
                 sub_000000014033D8E0(aLocal53, (void*)", ");
             }
             LogWrite("ItemTbls", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterViewModel.cpp", 411, "UICat: \t\t %s", c_str(aLocal53));
@@ -691,23 +727,32 @@ static bool sub_0000000143FACAC0(Object_143FACAC0_1* pArg1, Object_143FACAC0* pA
     return sub_0000000143776CB0(pLocal2, pLocal1) < 0;
 }
 
+struct Iter_1406898F0
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_140662800_2& operator*();   // 0x000000014067B030
+    Iter_1406898F0& operator++();   // 0x000000014067B200
+    bool operator!=(const Iter_1406898F0&);   // 0x0000000140645A60
+};
+struct List_1406898F0
+{
+    Iter_1406898F0 begin();   // 0x00000001406898F0
+    Iter_1406898F0 end();   // 0x0000000140646D00
+};
+
 // 0x0000000143FACB50
 void* sub_0000000143FACB50(void* pArg1, void* pArg2)
 {
     Object_143FACB50 tLocal1;
     sub_0000000143FB02D0(&tLocal1);
-    void* pLocal2 = pArg2;
-    Object_140662800 tLocal3;
-    sub_00000001406898F0(pLocal2, &tLocal3);
-    Object_140662800_1 tLocal4;
-    sub_0000000140646D00(pLocal2, &tLocal4);
-    for (; sub_0000000140645A60(&tLocal3, &tLocal4); sub_000000014067B200(&tLocal3))
+    for (Object_140662800_2& tLocal5 : *(List_1406898F0*)pArg2)
     {
-        Object_140662800_2* pLocal5 = (Object_140662800_2*)sub_000000014067B030(&tLocal3);
         void* pLocal6;
-        void* pLocal7 = sub_0000000143FAF7A0(&pLocal6, &pLocal5->n28);
+        void* pLocal7 = sub_0000000143FAF7A0(&pLocal6, &tLocal5.n28);
         void* pLocal8;
-        void* pLocal9 = sub_0000000143FAF7D0(&pLocal8, &pLocal5->n00);
+        void* pLocal9 = sub_0000000143FAF7D0(&pLocal8, &tLocal5.n00);
         sub_0000000143FAF260(&tLocal1, pLocal9, pLocal7);
     }
     void* pLocal10 = sub_0000000143FB26C0(&tLocal1);

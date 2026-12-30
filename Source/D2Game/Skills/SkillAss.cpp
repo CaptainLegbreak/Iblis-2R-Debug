@@ -1440,11 +1440,8 @@ void sub_0000000140E4CD60(D2GameStrc* pArg1, UNIT* pArg2, D2DamageStrc* pArg3)
     if (!pArg3 || !(pArg3->wResultFlags & 1))
         return;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    Object_140420460* pLocal2 = (Object_140420460*)(&pLocal1->tChargeStates);
-    short* pLocal3 = (short*)sub_000000014070C780(pLocal2);
-    for (short* pLocal4 = (short*)sub_0000000140420460(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (short nLocal5 : *((Object_140420460*)(&pLocal1->tChargeStates)))
     {
-        short nLocal5 = *pLocal3;
         if (!StatsGetState(pArg2, nLocal5))
             continue;
         TStats* pLocal6 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal5);

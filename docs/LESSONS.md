@@ -25,6 +25,13 @@ Add to this file when something new explains more than one function. One lesson,
 - Two addresses the code takes from the frame can be one object: the client SDK's logger (`0x145127D70`, 0x100 bytes) has its stream at +0x68,
   `sub_00000001403BD1A0(&log.stream, "text")`. What the constructor writes shows how far the object reaches.
 
+## Loops
+
+- A pointer to the list, then its begin and its end stored in locals of their own, then a loop until the two meet: `for (T& x : list)`. The first statement of
+  the body stores the element: its address for `T&`, its value for `T`. The class needs `begin()` and `end()` with their addresses; for a map they give out a class with `*`, `++` and `!=`.
+- The same over a constant list, with two copies of a 16-byte object on the way: `for (T x : { a, b })`, with a, b of type T.
+- Loops over their own parameters (`for (; pFirst != pLast; ++pFirst)`) are library templates, not these.
+
 ## Conditions
 
 - `return a ? b : c;` stores its result in a slot; `if (a) return b; return c;` doesn't.

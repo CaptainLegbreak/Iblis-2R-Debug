@@ -20,7 +20,6 @@ struct IAllocator_415AEB00;
 struct D2DataTablesStrc;
 struct Object_140A829B0;
 struct Object_140A829B0_1;
-struct Object_140A829B0_2;
 struct Object_140A8B7A0;
 struct Object_140A84DC0;
 struct Object_140A84E20;
@@ -89,11 +88,6 @@ struct Object_140A829B0
 struct Object_140A829B0_1
 {
     void* _unk0x00[4];
-};
-struct Object_140A829B0_2
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                 // 0x168
 };
 struct Object_140A84DC0
 {
@@ -228,6 +222,12 @@ int sub_0000000140A82970(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     return ((int(*)(void*))sub_00000001403D26B0)(((void*)(pLocal1)->shrineDataTable.size()));
 }
+
+struct List_140A8B5C0
+{
+    Object_140A8B7A0* begin();   // 0x0000000140A8B5C0
+    Object_140A8B7A0* end();   // 0x0000000140A8B7A0
+};
 
 // 0x0000000140A829B0
 void sub_0000000140A829B0(unsigned char nArg1)
@@ -386,16 +386,12 @@ void sub_0000000140A829B0(unsigned char nArg1)
     Object_140A829B0_1 tLocal2;
     sub_0000000140A89920(&pLocal1->n1528, sub_0000000140A87510(&tLocal2, nArg1, (void*)"objects", aLocal3));
     sub_0000000140947E30(&tLocal2);
-    void* pLocal4 = &pLocal1->n1528;
-    Object_140A829B0_2* pLocal5 = (Object_140A829B0_2*)sub_0000000140A8B5C0(pLocal4);
-    void* pLocal6 = sub_0000000140A8B7A0((Object_140A8B7A0_1*)pLocal4);
-    for (; pLocal5 != pLocal6; pLocal5 = (Object_140A829B0_2*)(&pLocal5->n168))
+    for (Object_140A8B7A0& tLocal7 : *(List_140A8B5C0*)&pLocal1->n1528)
     {
-        Object_140A8B7A0* pLocal7 = (Object_140A8B7A0*)pLocal5;
         int nLocal8 = 0;
         for (; nLocal8 < 8; ++nLocal8)
         {
-            pLocal7->a98[nLocal8] <<= 8;
+            tLocal7.a98[nLocal8] <<= 8;
         }
     }
 }

@@ -1830,6 +1830,18 @@ void sub_000000014051D540(Object_14040F760* pArg1)
     pArg1->m_initialized = 1;
 }
 
+struct List_140535170
+{
+    Object_140535470* begin();   // 0x0000000140535170
+    Object_140535470* end();   // 0x0000000140535470
+};
+
+struct List_14051AD20
+{
+    unsigned char* begin();   // 0x000000014051AD20
+    unsigned char* end();   // 0x000000014051B590
+};
+
 // 0x000000014051D8E0
 void sub_000000014051D8E0(Object_14040F760* pArg1)
 {
@@ -1851,12 +1863,8 @@ void sub_000000014051D8E0(Object_14040F760* pArg1)
     sub_000000014052F050(&tLocal4);
     void* pLocal5 = sub_00000001437095E0();
     sub_0000000143709420(pLocal5, &tLocal4);
-    void* pLocal6 = &tLocal4;
-    unsigned long long nLocal7 = (unsigned long long)sub_000000014051AD20(pLocal6);
-    void* pLocal8 = sub_000000014051B590(pLocal6);
-    for (; (void*)nLocal7 != pLocal8; ++nLocal7)
+    for (unsigned char nLocal9 : *(List_14051AD20*)&tLocal4)
     {
-        unsigned char nLocal9 = ((Object_14051D8E0_3*)nLocal7)->n00;
         sub_000000014370BD50(nLocal9, (Object_1405308E0*)(&tLocal3));
     }
     Object_14051D8E0_4 tLocal10;
@@ -1883,19 +1891,15 @@ void sub_000000014051D8E0(Object_14040F760* pArg1)
     sub_000000014052F3B0((D2StringStrc*)(&tLocal15), 0);
     sub_0000000140531230(&pArg1->n24C0, &tLocal15);
     ReleaseBuffer(*(Buffer*)(&tLocal15));
-    void* pLocal16 = &pArg1->n26E8;
-    Object_140535470* pLocal17 = (Object_140535470*)sub_0000000140535170(pLocal16);
-    void* pLocal18 = sub_0000000140535470((Object_140535470_1*)pLocal16);
-    for (; pLocal17 != pLocal18; pLocal17 = pLocal17 + 1)
+    for (Object_140535470& tLocal19 : *(List_140535170*)&pArg1->n26E8)
     {
-        Object_140535470* pLocal19 = (Object_140535470*)pLocal17;
         Object_14051D8E0_11 tLocal20;
         sub_000000014052F3B0((D2StringStrc*)(&tLocal20), 0);
-        sub_0000000140531230(&pLocal19->nF8, &tLocal20);
+        sub_0000000140531230(&tLocal19.nF8, &tLocal20);
         ReleaseBuffer(*(Buffer*)(&tLocal20));
         Object_14051D8E0_13 tLocal21;
         sub_000000014052F3B0((D2StringStrc*)(&tLocal21), 0);
-        sub_0000000140531230(&pLocal19->n1D8, &tLocal21);
+        sub_0000000140531230(&tLocal19.n1D8, &tLocal21);
         ReleaseBuffer(*(Buffer*)(&tLocal21));
     }
     pArg1->m_initialized = 0;
@@ -2115,17 +2119,20 @@ void sub_000000014051E700(Object_14051E700* pArg1, unsigned char nArg2, void* pA
     }
 }
 
+struct List_140535130
+{
+    Object_14051E890_1* begin();   // 0x0000000140535130
+    Object_14051E890_1* end();   // 0x0000000140535410
+};
+
 // 0x000000014051E890
 int sub_000000014051E890(int nArg1, unsigned char nArg2)
 {
     int nLocal1 = -1;
-    void* pLocal2 = &((Object_14040F760*)sub_000000014051D4C0())->n1F14;
-    Object_14051E890_1* pLocal3 = (Object_14051E890_1*)sub_0000000140535130(pLocal2);
-    for (Object_14051E890_1* pLocal4 = (Object_14051E890_1*)sub_0000000140535410(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (Object_14051E890_1& tLocal5 : *(List_140535130*)(&((Object_14040F760*)sub_000000014051D4C0())->n1F14))
     {
-        Object_14051E890_1* pLocal5 = pLocal3;
-        if (pLocal5->n00 == nArg1)
-            nLocal1 = pLocal5->n04;
+        if (tLocal5.n00 == nArg1)
+            nLocal1 = tLocal5.n04;
     }
     if (nLocal1 == -1)
         return -1;
@@ -2135,15 +2142,12 @@ int sub_000000014051E890(int nArg1, unsigned char nArg2)
 // 0x000000014051E960
 unsigned char sub_000000014051E960(int nArg1, int* pArg2, bool* pArg3)
 {
-    void* pLocal1 = &((Object_14040F760*)sub_000000014051D4C0())->n1F14;
-    Object_14051E890_1* pLocal2 = (Object_14051E890_1*)sub_0000000140535130(pLocal1);
-    for (Object_14051E890_1* pLocal3 = (Object_14051E890_1*)sub_0000000140535410(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_14051E890_1& tLocal4 : *(List_140535130*)(&((Object_14040F760*)sub_000000014051D4C0())->n1F14))
     {
-        Object_14051E890_1* pLocal4 = pLocal2;
-        if (pLocal4->n04 == nArg1 || pLocal4->n08 == nArg1)
+        if (tLocal4.n04 == nArg1 || tLocal4.n08 == nArg1)
         {
-            *pArg2 = pLocal4->n00;
-            *pArg3 = pLocal4->n08 == nArg1;
+            *pArg2 = tLocal4.n00;
+            *pArg3 = tLocal4.n08 == nArg1;
             return 1;
         }
     }
@@ -3286,15 +3290,11 @@ void sub_00000001405224A0(Object_14040F760* pArg1, void* pArg2)
         sub_0000000140444B00(&pLocal9);
         void* pLocal11;
         sub_000000014044D900(pLocal10, &pLocal11);
-        void* pLocal12 = &pLocal11;
-        Object_14035C9C0* pLocal13 = (Object_14035C9C0*)sub_0000000140450A00(pLocal12);
-        void* pLocal14 = sub_0000000140450BA0(pLocal12);
-        for (; pLocal13 != pLocal14; pLocal13 = (Object_14035C9C0*)(&pLocal13->n10))
+        for (RapidJsonValue& tLocal15 : *(RapidJsonArray*)&pLocal11)
         {
-            void* pLocal15 = pLocal13;
             Element_140531960 tLocal16 = {};
             int nLocal17 = -1;
-            sub_000000014052CBF0(pLocal15, (void*)"controllerButton", &nLocal17, 1);
+            sub_000000014052CBF0(&tLocal15, (void*)"controllerButton", &nLocal17, 1);
             switch (nLocal17)
             {
             case 0:
@@ -3320,10 +3320,10 @@ void sub_00000001405224A0(Object_14040F760* pArg1, void* pArg2)
                 BC_ASSERT(false, "Controller keys for skill button bindings must be either A, B, X, Y, R1, or R2, please check data");
             }
             int nLocal18 = -1;
-            sub_000000014052CBF0(pLocal15, (void*)"skillButton", &nLocal18, 1);
+            sub_000000014052CBF0(&tLocal15, (void*)"skillButton", &nLocal18, 1);
             tLocal16.n04 = nLocal18;
             int nLocal19 = -1;
-            sub_000000014052CBF0(pLocal15, (void*)"altSkillButton", &nLocal19, 1);
+            sub_000000014052CBF0(&tLocal15, (void*)"altSkillButton", &nLocal19, 1);
             tLocal16.n08 = nLocal19;
             void* pLocal20 = &pArg1->n1F14;
             ((Array_140531960*)pLocal20)->operator[]((long long)nLocal17) = tLocal16;
@@ -3347,30 +3347,22 @@ void sub_00000001405227E0(Object_14040F760* pArg1, void* pArg2)
         int classIndex = 0;
         void* pLocal8;
         ((Class_1405227E0_14044D900*)((&((Object_14035C9C0*)sub_00000001403574D0(&pLocal2))->n10)))->sub_000000014044D900(&pLocal8);
-        void* pLocal9 = &pLocal8;
-        Object_14035C9C0* pLocal10 = (Object_14035C9C0*)sub_0000000140450A00(pLocal9);
-        void* pLocal11 = sub_0000000140450BA0(pLocal9);
-        for (; pLocal10 != pLocal11; pLocal10 = (Object_14035C9C0*)(&pLocal10->n10))
+        for (RapidJsonValue& tLocalX : *(RapidJsonArray*)&pLocal8)
         {
-            void* pLocalX = pLocal10;
 #line 323 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
             if (BC_VERIFY_TEXT(classIndex < 8, "(classIndex < NUM_PLAYERCLASS)", "The player class index %i is invalid. Ignoring the data during load.", classIndex))
             {
                 void* pLocal13;
-                ((Class_1405227E0_14044D900*)(pLocalX))->sub_000000014044D900(&pLocal13);
-                void* pLocal14 = &pLocal13;
-                Object_14035C9C0* pLocal15 = (Object_14035C9C0*)sub_0000000140450A00(pLocal14);
-                void* pLocal16 = sub_0000000140450BA0(pLocal14);
-                for (; pLocal15 != pLocal16; pLocal15 = (Object_14035C9C0*)(&pLocal15->n10))
+                ((Class_1405227E0_14044D900*)(&tLocalX))->sub_000000014044D900(&pLocal13);
+                for (RapidJsonValue& tLocal17 : *(RapidJsonArray*)&pLocal13)
                 {
-                    void* pLocal17 = pLocal15;
                     int buttonIndex = -1;
-                    sub_000000014052CBF0(pLocal17, (void*)"button", &buttonIndex, 1);
+                    sub_000000014052CBF0(&tLocal17, (void*)"button", &buttonIndex, 1);
 #line 329 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
                     if (BC_VERIFY_TEXT(buttonIndex > -1 && buttonIndex < 16, "(buttonIndex > SKILL_BUTTON_NONE && buttonIndex < SKILL_BUTTON_COUNT)", "Default button index %i is invalid. Ignoring the data during load.", buttonIndex))
                     {
                         int skillType = -1;
-                        sub_000000014052CBF0(pLocal17, (void*)"skill", &skillType, 1);
+                        sub_000000014052CBF0(&tLocal17, (void*)"skill", &skillType, 1);
 #line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
                         if (BC_VERIFY_TEXT(skillType >= 0 && skillType < DataTablesGetNumSkills(nLocal1), "(skillType >= 0 && skillType < DataTablesGetNumSkills(ver))", "The button default skill index %i is invalid. Ignoring the data during load.", skillType))
                         {

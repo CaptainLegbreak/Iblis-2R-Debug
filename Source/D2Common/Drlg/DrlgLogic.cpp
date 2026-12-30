@@ -484,6 +484,12 @@ static void sub_0000000140B4EB40(Object_140B4EB40* ptLogicalRoomInfo, int nArg2)
     }
 }
 
+struct List_140B4C740
+{
+    DRLG_ROOM** begin();   // 0x0000000140B4C740
+    DRLG_ROOM** end();   // 0x0000000140B4C960
+};
+
 // 0x0000000140B4EBF0
 static void sub_0000000140B4EBF0(DRLG_ROOM* pArg1, int nIdOld, int nIdNew, int nArg4)
 {
@@ -509,11 +515,8 @@ static void sub_0000000140B4EBF0(DRLG_ROOM* pArg1, int nIdOld, int nIdNew, int n
     }
     if (nLocal3 != 0)
     {
-        void* pLocal4 = (unsigned char*)&pArg1->ptVisibleRooms;
-        DRLG_ROOM** pLocal5 = (DRLG_ROOM**)sub_0000000140B4C740(pLocal4);
-        for (DRLG_ROOM** pLocal6 = (DRLG_ROOM**)sub_0000000140B4C960(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+        for (DRLG_ROOM* pLocal7 : *(List_140B4C740*)((unsigned char*)&pArg1->ptVisibleRooms))
         {
-            DRLG_ROOM* pLocal7 = *pLocal5;
             if (pLocal7 == pArg1)
                 continue;
             if (pLocal7->ptDrlgLevel->eLevelId != pArg1->ptDrlgLevel->eLevelId)
@@ -544,11 +547,8 @@ static void sub_0000000140B4EF00(DRLG_ROOM* pArg1)
 {
 #line 375 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgLogic.cpp"
     D2_HALT_ASSERT_TEXT(!sub_00000001409AF010(&pArg1->ptVisibleRooms), "!ptRoom->ptVisibleRooms.empty()");
-    void* pLocal1 = &pArg1->ptVisibleRooms;
-    DRLG_ROOM** pLocal2 = (DRLG_ROOM**)sub_0000000140B4C740(pLocal1);
-    for (DRLG_ROOM** pLocal3 = (DRLG_ROOM**)sub_0000000140B4C960(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (DRLG_ROOM* pLocal4 : *(List_140B4C740*)&pArg1->ptVisibleRooms)
     {
-        DRLG_ROOM* pLocal4 = *pLocal2;
         if (pLocal4 == pArg1)
             continue;
         void* pLocal5 = pLocal4->pB0;
@@ -576,16 +576,19 @@ static void sub_0000000140B4EF00(DRLG_ROOM* pArg1)
     }
 }
 
+struct List_140B4C780
+{
+    Object_140B4F200* begin();   // 0x0000000140B4C780
+    Object_140B4F200* end();   // 0x0000000140B4C9B0
+};
+
 // 0x0000000140B4F140
 static void sub_0000000140B4F140(DRLG_ROOM* pArg1, void* pArg2)
 {
-    void* pLocal1 = &((Object_140B4F140*)pArg1->ptDrlgTiles)->n20;
-    Object_140B4F200* pLocal2 = (Object_140B4F200*)sub_0000000140B4C780(pLocal1);
-    for (Object_140B4F200* pLocal3 = (Object_140B4F200*)sub_0000000140B4C9B0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140B4F200& tLocal4 : *(List_140B4C780*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20))
     {
-        Object_140B4F200* pLocal4 = pLocal2;
-        if (pLocal4->n18 & 4 && !(pLocal4->n18 & 0x1C000))
-            sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, pLocal4->n08, pLocal4->n0C, (void*)8, 0);
+        if (tLocal4.n18 & 4 && !(tLocal4.n18 & 0x1C000))
+            sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, tLocal4.n08, tLocal4.n0C, (void*)8, 0);
     }
 }
 
@@ -607,19 +610,13 @@ static int sub_0000000140B4F200(Object_140B4F200* pArg1)
 // 0x0000000140B4F270
 static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
 {
-    void* pLocal1 = &((Object_140B4F140*)pArg1->ptDrlgTiles)->n20;
-    Object_140B4F200* pLocal2 = (Object_140B4F200*)sub_0000000140B4C780(pLocal1);
-    for (Object_140B4F200* pLocal3 = (Object_140B4F200*)sub_0000000140B4C9B0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140B4F200& tLocal4 : *(List_140B4C780*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20))
     {
-        Object_140B4F200* pLocal4 = pLocal2;
-        if (sub_0000000140B4F200(pLocal4))
-            sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, pLocal4->n08, pLocal4->n0C, (void*)1, 0);
+        if (sub_0000000140B4F200(&tLocal4))
+            sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, tLocal4.n08, tLocal4.n0C, (void*)1, 0);
     }
-    void* pLocal5 = (unsigned char*)&pArg1->ptVisibleRooms;
-    DRLG_ROOM** pLocal6 = (DRLG_ROOM**)sub_0000000140B4C740(pLocal5);
-    for (DRLG_ROOM** pLocal7 = (DRLG_ROOM**)sub_0000000140B4C960(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+    for (DRLG_ROOM* pLocal8 : *(List_140B4C740*)((unsigned char*)&pArg1->ptVisibleRooms))
     {
-        DRLG_ROOM* pLocal8 = *pLocal6;
         if (pLocal8 != pArg1 && ((Object_140B4F140*)pLocal8->ptDrlgTiles))
         {
             for (Object_140B4F270_3* pLocal9 = ((Object_140B4F140*)pLocal8->ptDrlgTiles)->p00; pLocal9; pLocal9 = pLocal9->p10)
@@ -650,14 +647,11 @@ static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
 // 0x0000000140B4F4D0
 static void sub_0000000140B4F4D0(DRLG_ROOM* pArg1)
 {
-    void* pLocal1 = &((Object_140B4F140*)pArg1->ptDrlgTiles)->n20;
-    Object_140B4F200* pLocal2 = (Object_140B4F200*)sub_0000000140B4C780(pLocal1);
-    for (Object_140B4F200* pLocal3 = (Object_140B4F200*)sub_0000000140B4C9B0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140B4F200& tLocal4 : *(List_140B4C780*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20))
     {
-        Object_140B4F200* pLocal4 = pLocal2;
-        int nLocal5 = pLocal4->n08 + pArg1->tCoords.nBackCornerTileX;
-        int nLocal6 = pLocal4->n0C + pArg1->tCoords.nBackCornerTileY;
-        sub_0000000140B4E100(pArg1, (Object_140B4E100_2*)pLocal4, nLocal5, nLocal6);
+        int nLocal5 = tLocal4.n08 + pArg1->tCoords.nBackCornerTileX;
+        int nLocal6 = tLocal4.n0C + pArg1->tCoords.nBackCornerTileY;
+        sub_0000000140B4E100(pArg1, (Object_140B4E100_2*)(&tLocal4), nLocal5, nLocal6);
     }
 }
 

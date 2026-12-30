@@ -205,7 +205,6 @@ struct Object_1409DD0B0_4
 {
     unsigned short n00;                     // 0x00
     char _unk0x02[0x6];
-    unsigned char n08;                      // 0x08
 };
 struct Object_1409D4600
 {
@@ -500,6 +499,8 @@ struct Object_1409DCB60_1
 struct Object_1409DD0B0
 {
     long long _unk0x00[6];
+    Object_1409DD0B0_4* begin();   // 0x00000001409E6B50
+    Object_1409DD0B0_4* end();   // 0x00000001409E6C10
 };
 struct Object_1409DD0B0_1
 {
@@ -1410,11 +1411,8 @@ int sub_00000001409D6050(UNIT* pArg1, void* pArg2)
     int nLocal1 = 0;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal2);
-    Object_140420460* pLocal4 = (Object_140420460*)(&pLocal3->tChargeStates);
-    short* pLocal5 = (short*)sub_000000014070C780(pLocal4);
-    for (short* pLocal6 = (short*)sub_0000000140420460(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+    for (short nLocal7 : *((Object_140420460*)(&pLocal3->tChargeStates)))
     {
-        short nLocal7 = *pLocal5;
         if (!StatsGetState(pArg1, nLocal7))
             continue;
         TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal7);
@@ -1965,6 +1963,12 @@ int sub_00000001409D7840(unsigned char nArg1, int nArg2, int nArg3)
     return nLocal1;
 }
 
+struct List_14070C780
+{
+    short* begin();   // 0x000000014070C780
+    short* end();   // 0x0000000140420460
+};
+
 // 0x00000001409D7940
 void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1409D7940_4* pArg3, Object_1409D7940_5* pArg4)
 {
@@ -1974,12 +1978,8 @@ void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    void* pLocal3 = (unsigned char*)&pLocal2->tbl0468;
-    Object_140A7B580* pLocal4 = (Object_140A7B580*)sub_000000014070C780(pLocal3);
-    void* pLocal5 = sub_0000000140420460((Object_140420460*)pLocal3);
-    for (; pLocal4 != pLocal5; pLocal4 = (Object_140A7B580*)(&pLocal4->n02))
+    for (short nLocal6 : *(List_14070C780*)((unsigned char*)&pLocal2->tbl0468))
     {
-        short nLocal6 = (short)pLocal4->n00;
         if (!StatsGetState((UNIT*)pArg1, nLocal6))
         {
             continue;
@@ -2936,11 +2936,8 @@ int SKILLS_RemoveTransformStatesFromShapeshiftedUnit(UNIT* pArg1)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    Object_140420460* pLocal3 = (Object_140420460*)((unsigned char*)&pLocal2->tbl0468);
-    short* pLocal4 = (short*)sub_000000014070C780(pLocal3);
-    for (short* pLocal5 = (short*)sub_0000000140420460(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (short nLocal6 : *((Object_140420460*)((unsigned char*)&pLocal2->tbl0468)))
     {
-        short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
         TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal6);
@@ -3002,11 +2999,8 @@ unsigned char sub_00000001409DA2F0(UNIT* pArg1)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    Object_140420460* pLocal3 = (Object_140420460*)(&pLocal2->n480);
-    short* pLocal4 = (short*)sub_000000014070C780(pLocal3);
-    for (short* pLocal5 = (short*)sub_0000000140420460(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (short nLocal6 : *((Object_140420460*)(&pLocal2->n480)))
     {
-        short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
         TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal6);
@@ -4098,15 +4092,11 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
             nLocal8 = *(unsigned short*)((char*)&pLocal22 + 0);
         }
         nLocal9 = nLocal8;
-        void* pLocal25 = &tLocal10;
-        Object_1409DD0B0_4* pLocal26 = (Object_1409DD0B0_4*)sub_00000001409E6B50(pLocal25);
-        void* pLocal27 = sub_00000001409E6C10(pLocal25);
-        for (; pLocal26 != pLocal27; pLocal26 = (Object_1409DD0B0_4*)(&pLocal26->n08))
+        for (Object_1409DD0B0_4& tLocal28 : tLocal10)
         {
-            Object_1409DD0B0_4* pLocal28 = pLocal26;
-            if (pLocal28->n00 > nLocal9)
+            if (tLocal28.n00 > nLocal9)
             {
-                nLocal9 = pLocal28->n00;
+                nLocal9 = tLocal28.n00;
             }
         }
         sub_00000001409E49A0(&tLocal10);

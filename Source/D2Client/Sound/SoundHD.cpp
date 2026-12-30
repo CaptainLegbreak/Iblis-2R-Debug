@@ -1572,6 +1572,12 @@ bool sub_00000001406CA090(void* pArg1)
     return bLocal19;
 }
 
+struct List_1406EAA30
+{
+    Object_1406CA680* begin();   // 0x00000001406EAA30
+    Object_1406CA680* end();   // 0x00000001406EB970
+};
+
 // 0x00000001406CA2E0
 void sub_00000001406CA2E0()
 {
@@ -1584,13 +1590,10 @@ void sub_00000001406CA2E0()
     void* pLocal6 = sub_00000001406DDB10(pLocal1, &tLocal5);
     Object_1406CA2E0_3 tLocal7;
     sub_00000001406D9450(pLocal6, &tLocal7);
-    void* pLocal8 = g_0000000149E8B240;
-    Object_1406CA680* pLocal9 = (Object_1406CA680*)sub_00000001406EAA30(pLocal8);
-    for (Object_1406CA680* pLocal10 = (Object_1406CA680*)sub_00000001406EB970(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (Object_1406CA680& tLocal11 : *(List_1406EAA30*)g_0000000149E8B240)
     {
-        Object_1406CA680* pLocal11 = pLocal9;
         Object_1406CA2E0_5 tLocal12;
-        sub_000000014060C2C0(&pLocal11->n00, sub_00000001415662E0(&tLocal12, 2, 0));
+        sub_000000014060C2C0(&tLocal11.n00, sub_00000001415662E0(&tLocal12, 2, 0));
         sub_000000014060C040(&tLocal12);
     }
 }
@@ -1603,12 +1606,9 @@ void sub_00000001406CA3D0()
     sub_00000001406D9800(sub_00000001406DDAC0(pLocal1, &tLocal2));
     Object_1406CA3D0_1 tLocal3;
     sub_00000001406D9990(sub_00000001406DDB10(pLocal1, &tLocal3));
-    void* pLocal4 = g_0000000149E8B240;
-    Object_1406CA680* pLocal5 = (Object_1406CA680*)sub_00000001406EAA30(pLocal4);
-    for (Object_1406CA680* pLocal6 = (Object_1406CA680*)sub_00000001406EB970(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+    for (Object_1406CA680& tLocal7 : *(List_1406EAA30*)g_0000000149E8B240)
     {
-        Object_1406CA680* pLocal7 = pLocal5;
-        D2SoundSampleDestroy(&pLocal7->n00);
+        D2SoundSampleDestroy(&tLocal7.n00);
     }
     Object_1406CA680 tLocal8;
     sub_000000014060BB40(&tLocal8, nullptr);

@@ -387,10 +387,13 @@ struct Object_1406C8D70_3
     int _unk0x2C;
     void* _unk0x30[1];
 };
+struct Object_1406C4840;
 struct Object_1406C9190_1
 {
     Object_1406C4840* p00;                  // 0x00
     void* p08;                              // 0x08
+    Object_1406C4840* begin();   // 0x00000001406C8F60
+    Object_1406C4840* end();   // 0x00000001406C9190
 };
 struct Object_1406C92E0_1
 {
@@ -742,15 +745,12 @@ void sub_00000001406C5080()
     }
     unsigned int nLocal1 = 0;
     unsigned int nLocal2 = 0;
-    Object_1406C9190_1* pLocal3 = (Object_1406C9190_1*)g_0000000149E8A1D0;
-    Object_1406C4840* pLocal4 = (Object_1406C4840*)sub_00000001406C8F60(pLocal3);
-    for (Object_1406C4840* pLocal5 = (Object_1406C4840*)sub_00000001406C9190(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_1406C4840& tLocal6 : *(Object_1406C9190_1*)g_0000000149E8A1D0)
     {
-        Object_1406C4840* pLocal6 = pLocal4;
-        if (((Object_1406C5080_2 *)pLocal6->p14) && sub_000000014060C5D0(&pLocal6->n00) && sub_0000000141566E10(&pLocal6->n00))
+        if (((Object_1406C5080_2 *)tLocal6.p14) && sub_000000014060C5D0(&tLocal6.n00) && sub_0000000141566E10(&tLocal6.n00))
         {
             ++nLocal1;
-            nLocal2 += ((Object_1406C5080_2 *)pLocal6->p14)->n48;
+            nLocal2 += ((Object_1406C5080_2 *)tLocal6.p14)->n48;
         }
     }
     if (nLocal1 > 1)

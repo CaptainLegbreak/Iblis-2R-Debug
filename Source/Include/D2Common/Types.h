@@ -528,11 +528,14 @@ struct Object_140956B70
     char _unk0x10[0x28];
 };
 
+struct Object_14095E630_1;
 struct Object_14093B600
 {
     Object_1409BEDF0* p00;                  // 0x00
     void* p08;                              // 0x08
     long long n10;                          // 0x10
+    Object_14095E630_1* begin();   // 0x0000000140998A60
+    Object_14095E630_1* end();   // 0x00000001409998F0
 };
 
 struct Object_140A485B0_2
@@ -1760,12 +1763,15 @@ struct Object_140A15070
     char _unk0x00[0x3E8];
 };
 
+struct D2WeightedUniqueModStrc;
 struct Object_140A16990
 {
     void** p00;                             // 0x00
     long long n08;                          // 0x08
     long long n10;                          // 0x10
     char _unk0x18[0x38];
+    D2WeightedUniqueModStrc* begin();   // 0x0000000140A24610
+    D2WeightedUniqueModStrc* end();   // 0x0000000140A24BD0
 };
 
 

@@ -589,15 +589,11 @@ void sub_0000000143F0E9B0(HelpPanel* pThis)
                         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal36));
                     }
                 }
-                void* pLocal41 = &tLocal12;
-                Object_143F0E9B0_26* pLocal42 = (Object_143F0E9B0_26*)sub_0000000143F11610(pLocal41);
-                void* pLocal43 = sub_0000000143F11620(pLocal41);
-                for (; pLocal42 != pLocal43; pLocal42 = pLocal42 + 1)
+                for (Object_143F0E9B0_26& tLocal44 : tLocal12)
                 {
-                    void* pLocal44 = pLocal42;
-                    if (sub_000000014034CF20(sub_0000000143F10B30(pLocal44), &tLocal29))
+                    if (sub_000000014034CF20(sub_0000000143F10B30(&tLocal44), &tLocal29))
                     {
-                        Object_143F0E9B0_27* pLocal45 = (Object_143F0E9B0_27*)sub_0000000143F10B20(pLocal44);
+                        Object_143F0E9B0_27* pLocal45 = (Object_143F0E9B0_27*)sub_0000000143F10B20(&tLocal44);
                         if (pLocal45->n00 == sub_000000014370A5D0())
                         {
                             void* pLocal46 = sub_00000001406993F0(child);

@@ -85,7 +85,6 @@ struct Object_140AD55F0;
 struct Object_140AD55F0_2;
 struct Object_140AD5DB0_4;
 struct Object_140AD5DB0_6;
-struct Object_140AD5DB0_7;
 struct Object_140AD6C90;
 struct Object_140AD6D10;
 struct Object_140AD6D10_1;
@@ -158,6 +157,8 @@ struct D2AxisListStrc
 struct D2AxisVectorStrc
 {
     char ab00[0x38];                          // 0x00
+    D2Vector* begin();   // 0x0000000140ADAD10
+    D2Vector* end();   // 0x0000000140ADADA0
 };
 struct Object_1409ED8B0_1
 {
@@ -590,11 +591,8 @@ struct Object_140AD55F0_2
 struct Object_140AD5DB0_6
 {
     long long _unk0x00[12];
-};
-struct Object_140AD5DB0_7
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
+    D2Vector* begin();   // 0x0000000140ADAD10
+    D2Vector* end();   // 0x0000000140ADADA0
 };
 struct Object_140AD6C90
 {
@@ -1811,12 +1809,8 @@ void sub_0000000140AD5840(D2PathInfoStrc* ptInfo, const D2Vector& tFrom, const D
         D2AxisVectorStrc tVector;
         sub_0000000140AD9390(&tVector, { g_tAxisX, ((D2Vector(*)(const D2Vector&))sub_000000014073B180)(g_tAxisX), g_tAxisY, ((D2Vector(*)(const D2Vector&))sub_000000014073B180)(g_tAxisY) }, sub_0000000140AD9380(&nAllocator));
         bool advancedTile = false;
-        D2AxisVectorStrc* pAxes = &tVector;
-        const D2Vector* pAxis = sub_0000000140ADAD10(pAxes);
-        const D2Vector* pAxisEnd = sub_0000000140ADADA0(pAxes);
-        for (; pAxis != pAxisEnd; ++pAxis)
+        for (const D2Vector& tAxis : tVector)
         {
-            const D2Vector& tAxis = *pAxis;
             D2Vector tEdge = ((D2Vector(*)(const D2Vector&, const D2Vector&))sub_0000000140388C40)(tTile, ((D2Vector(*)(const D2Vector&, float))sub_000000014040E7A0)(tAxis, 0.5f));
             float fSlope = ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tAxis, tDirection);
             if (sub_0000000140732870(fSlope))
@@ -1943,14 +1937,10 @@ int sub_0000000140AD5DB0(D2PathInfoStrc* pArg1)
                 float fBestAlignment = -1.0f;
                 float fBestDistance = 0.0f;
                 int nLocal19 = -1;
-                void* pLocal20 = &tLocal18;
-                Object_140AD5DB0_7* pLocal21 = (Object_140AD5DB0_7*)sub_0000000140ADAD10((D2AxisVectorStrc*)pLocal20);
-                void* pLocal22 = (void*)sub_0000000140ADADA0((D2AxisVectorStrc*)pLocal20);
-                for (; pLocal21 != pLocal22; pLocal21 = (Object_140AD5DB0_7*)(&pLocal21->n08))
+                for (D2Vector& tLocal23 : tLocal18)
                 {
-                    D2Vector* pLocal23 = (D2Vector*)pLocal21;
                     ++nLocal19;
-                    D2Vector tLocal24 = ((D2Vector(*)(const D2Vector&))sub_0000000140534B10)(*pLocal23);
+                    D2Vector tLocal24 = ((D2Vector(*)(const D2Vector&))sub_0000000140534B10)(tLocal23);
                     float fWayDistance = 0.0f;
                     float fLocal25 = -1.0f;
                     unsigned short nWayBlocked = 0;
@@ -1988,12 +1978,12 @@ int sub_0000000140AD5DB0(D2PathInfoStrc* pArg1)
                     {
                         continue;
                     }
-                    if (bMoved && -1.1920929e-07f > ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(*pLocal23, (*(D2Vector*)&pPath->n240)))
+                    if (bMoved && -1.1920929e-07f > ((float(*)(const D2Vector&, const D2Vector&))sub_0000000140508DE0)(tLocal23, (*(D2Vector*)&pPath->n240)))
                     {
                         continue;
                     }
                     ((void(*)(void*, const D2Vector&, const D2PathCoordStrc&))sub_0000000140ADA410)(&tLocal9, tLocal24, tWayEnd);
-                    (*(D2Vector*)&pPath->n240) = *pLocal23;
+                    (*(D2Vector*)&pPath->n240) = tLocal23;
                     (*(D2Vector*)&pPath->n248) = tDirection;
                     pPath->n250 = nBlocked;
                     fBestAlignment = fWayAlignment;

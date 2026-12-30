@@ -94,15 +94,18 @@ void* sub_0000000143EFBFD0(Object_143EE2A40* pArg1, void* pArg2, void* pArg3)
     return pArg1;
 }
 
+struct List_14058AEF0
+{
+    void** begin();   // 0x000000014058AEF0
+    void** end();   // 0x000000014058B0D0
+};
+
 // 0x0000000143EFC460
 void sub_0000000143EFC460(Object_143EFC460* pArg1, OptionsPanel* pArg2)
 {
     int nLocal1 = pArg1->p00 ? sub_0000000142A47E70(pArg1->p00) : 100;
-    void* pLocal2 = &pArg1->n08;
-    void** pLocal3 = (void**)sub_000000014058AEF0(pLocal2);
-    for (void** pLocal4 = (void**)sub_000000014058B0D0(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (void* pLocal5 : *(List_14058AEF0*)&pArg1->n08)
     {
-        void* pLocal5 = *pLocal3;
         D2StringViewStrc tLocal6;
         D2StringViewStrc* pLocal7 = &tLocal6;
         Object_143EFC460_2* pLocal8 = (Object_143EFC460_2*)sub_0000000143EDE720(pArg2, sub_0000000140384160((Object_140384160*)pLocal7, pLocal5));

@@ -182,6 +182,8 @@ struct Object_140513140_in64840
 struct Object_143F64350_1
 {
     void* _unk0x00[3];
+    Object_143F64350_3* begin();   // 0x0000000143F69BA0
+    Object_143F64350_3* end();   // 0x0000000143F69D00
 };
 struct Object_143F64350_2
 {
@@ -463,14 +465,10 @@ void sub_0000000143F64350(SkillSelectPanel* pThis)
     {
         Object_143F64350_1 tLocal4;
         sub_0000000143F686E0(&tLocal4, &pThis->m_displayGroups, (void*)(long long)(int)pThis->m_displayGroupsCount);
-        void* pLocal5 = &tLocal4;
-        Object_143F64350_2* pLocal6 = (Object_143F64350_2*)sub_0000000143F69BA0(pLocal5);
-        void* pLocal7 = sub_0000000143F69D00(pLocal5);
-        for (; pLocal6 != pLocal7; pLocal6 = pLocal6 + 1)
+        for (Object_143F64350_3& tLocal8 : tLocal4)
         {
-            Object_143F64350_3* pLocal8 = (Object_143F64350_3*)pLocal6;
             void* pLocal9 = pThis->m_selectionTray;
-            pLocal8->p188 = sub_0000000140727640(pLocal9, pLocal3, 0);
+            tLocal8.p188 = sub_0000000140727640(pLocal9, pLocal3, 0);
         }
         sub_00000001415B1930(pThis, (void*)"TitleTemplate");
     }

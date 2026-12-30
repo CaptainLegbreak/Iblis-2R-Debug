@@ -541,19 +541,16 @@ static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
     int nLocal4 = nArg3;
     bool bLocal5 = nArg4 == 1;
     int nLocal6 = 0;
-    void* pLocal7 = &pArg1->desecratedZonesData;
-    D2DesecratedLevelStrc* pLocal8 = (D2DesecratedLevelStrc*)sub_0000000140C94130(pLocal7);
-    for (D2DesecratedLevelStrc* pLocal9 = (D2DesecratedLevelStrc*)sub_0000000140C94170(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (D2DesecratedLevelStrc& tLocal10 : pArg1->desecratedZonesData)
     {
-        D2DesecratedLevelStrc* pLocal10 = pLocal8;
-        sub_0000000140DADAC0(&pLocal1, pLocal10, nLocal3);
-        if (nLocal4 == pLocal10->levelId && !bLocal5)
+        sub_0000000140DADAC0(&pLocal1, &tLocal10, nLocal3);
+        if (nLocal4 == tLocal10.levelId && !bLocal5)
         {
-            D2MonsterRegionStrc* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&(*(void *(*)[1])&pArg1->aptMonsterRegions)[0]), pLocal10->levelId);
+            D2MonsterRegionStrc* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&(*(void *(*)[1])&pArg1->aptMonsterRegions)[0]), tLocal10.levelId);
             if (pLocal11)
             {
                 sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#BaseLevel", pLocal11->tDesecratedData.baseLevel, -1);
-                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#AdjustedLevel", sub_0000000140D8A3C0(pArg1, pLocal10->levelId, pArg1->bDifficultyLevel, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0), -1);
+                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#AdjustedLevel", sub_0000000140D8A3C0(pArg1, tLocal10.levelId, pArg1->bDifficultyLevel, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0), -1);
                 sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (D2LevelDifficultyStrc*)(&pLocal11->tDesecratedData.difficulty));
             }
         }
@@ -562,14 +559,11 @@ static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
     }
     sub_0000000140B15870(pArg2, (void*)"Desecrate#ActiveLevelsCount", nLocal6, -1);
     nLocal6 = 0;
-    D2QueuedLevels* pLocal12 = (D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels;
-    D2QueuedLevelStrc* pLocal13 = (D2QueuedLevelStrc*)sub_0000000140C94150(pLocal12);
-    for (D2QueuedLevelStrc* pLocal14 = (D2QueuedLevelStrc*)sub_0000000140C941A0(pLocal12); pLocal13 != pLocal14; ++pLocal13)
+    for (D2QueuedLevelStrc& tLocal15 : *((D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels))
     {
-        D2QueuedLevelStrc* pLocal15 = pLocal13;
-        sub_0000000140DADAC0(&pLocal1, (D2DesecratedLevelStrc*)(&pLocal15->level.levelId), nLocal3);
-        if (nLocal4 == pLocal15->level.levelId && bLocal5 == true)
-            sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (D2LevelDifficultyStrc*)(&pLocal15->difficulty));
+        sub_0000000140DADAC0(&pLocal1, (D2DesecratedLevelStrc*)(&tLocal15.level.levelId), nLocal3);
+        if (nLocal4 == tLocal15.level.levelId && bLocal5 == true)
+            sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (D2LevelDifficultyStrc*)(&tLocal15.difficulty));
         ++nLocal6;
         ++nLocal3;
     }
@@ -615,6 +609,12 @@ static void sub_0000000140DABC20(Object_140DABC20* pArg1, void* pArg2, int nArg3
     }
 }
 
+struct List_140DAFA80
+{
+    Object_140DABE70_7* begin();   // 0x0000000140DAFA80
+    Object_140DABE70_7* end();   // 0x0000000140DAFB70
+};
+
 // 0x0000000140DABE70
 static void DebugData_PopulateTreasure(Object_140DABC20* pArg1, void* pArg2, void* pArg3)
 {
@@ -638,16 +638,13 @@ static void DebugData_PopulateTreasure(Object_140DABC20* pArg1, void* pArg2, voi
     sub_0000000140B15960(pArg3, (void*)"Treasure#TreasureClassName", &pLocal6->p10->n50, -1);
     sub_0000000140B15870(pArg3, (void*)"Treasure#NumItems", (int)sub_0000000140DAFF10(&pLocal6->n18), -1);
     int nLocal7 = 0;
-    void* pLocal8 = &pLocal6->n18;
-    Object_140DABE70_7* pLocal9 = (Object_140DABE70_7*)sub_0000000140DAFA80(pLocal8);
-    for (Object_140DABE70_7* pLocal10 = (Object_140DABE70_7*)sub_0000000140DAFB70(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (Object_140DABE70_7& tLocal11 : *(List_140DAFA80*)&pLocal6->n18)
     {
-        Object_140DABE70_7* pLocal11 = pLocal9;
         ++nLocal7;
-        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemRoll", pLocal11->n00, nLocal7);
-        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemCode", pLocal11->n04, nLocal7);
-        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemModType", pLocal11->n08, nLocal7);
-        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemSpecMod", pLocal11->n0C, nLocal7);
+        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemRoll", tLocal11.n00, nLocal7);
+        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemCode", tLocal11.n04, nLocal7);
+        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemModType", tLocal11.n08, nLocal7);
+        sub_0000000140B15870(pArg3, (void*)"Treasure#ItemSpecMod", tLocal11.n0C, nLocal7);
     }
     void* pLocal12 = &pArg1->p1AAA8->nA0;
     Object_140DABE70_2 tLocal13;

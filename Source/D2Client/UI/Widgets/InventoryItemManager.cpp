@@ -599,6 +599,8 @@ struct Object_14055B8A0
 struct Object_14055B8A0_in54100
 {
     char _unk0x00[0x80];
+    UNIT** begin();   // 0x000000014048D3C0
+    UNIT** end();   // 0x000000014048D490
 };
 struct Object_14055B990_1
 {
@@ -2556,15 +2558,18 @@ bool sub_0000000140552540(int nArg1)
     return pLocal1 && pLocal2 && !sub_0000000140A6AC30(pLocal2) ? 0 : 1;
 }
 
+struct List_140560D50
+{
+    void** begin();   // 0x0000000140560D50
+    void** end();   // 0x0000000140561410
+};
+
 // 0x00000001405525B0
 int sub_00000001405525B0(void* pArg1)
 {
     int nLocal1 = 0;
-    void* pLocal2 = pArg1;
-    void** pLocal3 = (void**)sub_0000000140560D50(pLocal2);
-    for (void** pLocal4 = (void**)sub_0000000140561410(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (void* pLocal5 : *(List_140560D50*)pArg1)
     {
-        void* pLocal5 = *pLocal3;
         void* pLocal6 = UnitGetFromId(SharedInventoryGetProxyUnitId((int*)pLocal5), 0);
         void* pLocal7 = sub_000000014039C810(pLocal6);
         unsigned char nLocal8 = pLocal7 ? true : false;
@@ -2922,18 +2927,27 @@ void* sub_0000000140553940(unsigned char nArg1, void* pArg2)
     return sub_000000014055DBE0(sub_000000014055DDD0((Object_14055DDD0*)g_0000000149DCA408, &nArg1), pArg2);
 }
 
+struct Iter_140560B10
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_140553980_2& operator*();   // 0x000000014055E040
+    Iter_140560B10& operator++();   // 0x000000014055E100
+    bool operator!=(const Iter_140560B10&);   // 0x000000014055DC10
+};
+struct List_140560B10
+{
+    Iter_140560B10 begin();   // 0x0000000140560B10
+    Iter_140560B10 end();   // 0x00000001405612E0
+};
+
 // 0x0000000140553980
 bool sub_0000000140553980(int nArg1)
 {
-    void* pLocal1 = g_0000000149DCA408;
-    Object_140553980 tLocal2;
-    sub_0000000140560B10(pLocal1, &tLocal2);
-    Object_140553980_1 tLocal3;
-    sub_00000001405612E0(pLocal1, &tLocal3);
-    for (; sub_000000014055DC10(&tLocal2, &tLocal3); sub_000000014055E100(&tLocal2))
+    for (Object_140553980_2& tLocal4 : *(List_140560B10*)g_0000000149DCA408)
     {
-        Object_140553980_2* pLocal4 = (Object_140553980_2*)sub_000000014055E040(&tLocal2);
-        void* pLocal5 = &pLocal4->n08;
+        void* pLocal5 = &tLocal4.n08;
         if (sub_0000000140560E70((Object_140560E70*)pLocal5, &nArg1) > (void*)0)
         {
             return true;
@@ -2959,17 +2973,11 @@ bool sub_0000000140553A20(unsigned char nArg1, int nArg2)
 // 0x0000000140553AC0
 bool sub_0000000140553AC0(int nArg1)
 {
-    void* pLocal1 = g_0000000149DCA408;
-    Object_140553980 tLocal2;
-    sub_0000000140560B10(pLocal1, &tLocal2);
-    Object_140553980_1 tLocal3;
-    sub_00000001405612E0(pLocal1, &tLocal3);
-    for (; sub_000000014055DC10(&tLocal2, &tLocal3); sub_000000014055E100(&tLocal2))
+    for (Object_140553980_2& tLocal4 : *(List_140560B10*)g_0000000149DCA408)
     {
-        Object_140553980_2* pLocal4 = (Object_140553980_2*)sub_000000014055E040(&tLocal2);
-        Object_140560E70* pLocal5 = (Object_140560E70*)(&pLocal4->n08);
+        Object_140560E70* pLocal5 = (Object_140560E70*)(&tLocal4.n08);
         if (sub_0000000140560E70(pLocal5, &nArg1) > nullptr)
-            return pLocal4->b00;
+            return tLocal4.b00;
     }
     return false;
 }
@@ -3092,26 +3100,23 @@ void sub_0000000140554100(Object_14054CB00* pArg1, UNIT* pArg2, unsigned char nA
         Object_140554100_2 tLocal13 = {};
         Object_1404D2BA0 tLocal14;
         sub_0000000140A6A120((Object_140A6A120*)(&tLocal14), 0, tLocal13.n00);
-        Object_14055B8A0_in54100* pLocal15 = &tLocal6;
-        UNIT** pLocal16 = (UNIT**)sub_000000014048D3C0(pLocal15);
-        for (UNIT** pLocal17 = (UNIT**)sub_000000014048D490(pLocal15); pLocal16 != pLocal17; ++pLocal16)
+        for (UNIT*& pLocal18 : tLocal6)
         {
-            UNIT** pLocal18 = pLocal16;
-            if (sub_0000000140A71E90(*pLocal18, (Object_140A71E90_3*)(&tLocal14), &tLocal5, &tLocal1))
+            if (sub_0000000140A71E90(pLocal18, (Object_140A71E90_3*)(&tLocal14), &tLocal5, &tLocal1))
             {
-                int nLocal19 = sub_00000001409F7610(*pLocal18);
+                int nLocal19 = sub_00000001409F7610(pLocal18);
                 unsigned char nLocal20 = 1;
-                int nLocal21 = UnitGetIdEx(*pLocal18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x82F);
+                int nLocal21 = UnitGetIdEx(pLocal18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x82F);
                 Object_1405575A0 tLocal22;
                 sub_000000014055BA80(pArg1, sub_000000014055BCC0(&tLocal22, &nLocal21, &nLocal20, &nLocal19, &tLocal14.n08));
-                sub_0000000140A72100(*pLocal18, &tLocal14, &tLocal1);
+                sub_0000000140A72100(pLocal18, &tLocal14, &tLocal1);
             }
             else
             {
                 Object_140554100_4 tLocal23 = {};
-                int nLocal24 = sub_00000001409F7610(*pLocal18);
+                int nLocal24 = sub_00000001409F7610(pLocal18);
                 unsigned char nLocal25 = 0;
-                int nLocal26 = UnitGetIdEx(*pLocal18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x834);
+                int nLocal26 = UnitGetIdEx(pLocal18, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp", 0x834);
                 Object_140554100_5 tLocal27;
                 sub_000000014055B990(pArg1, sub_000000014055BD70(&tLocal27, &nLocal26, &nLocal25, &nLocal24, &tLocal23));
             }

@@ -87,7 +87,6 @@ struct Object_140DC19C0;
 struct Object_140DB70E0_2;
 struct Object_140DB70E0_3;
 struct Object_140DB70E0_5;
-struct Object_140DB70E0_6;
 struct Object_140DB7A60;
 struct Object_140DB7C20;
 struct Object_140DB7CE0;
@@ -95,7 +94,6 @@ struct Object_140DB7F70_1;
 struct Object_140DB8000_1;
 struct Object_140DB8080_4;
 struct Object_140DB8080_5;
-struct Object_140DB83F0_10;
 struct Object_140DC3810;
 struct Object_140C680E0;
 struct Object_140DB83F0_5;
@@ -457,11 +455,6 @@ struct D2TradeRequestStrc
 {
     int nId;                                // 0x00
 };
-struct Object_140DB70E0_6
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
-};
 struct Object_140DBF340
 {
     long long _unk0x00[2];
@@ -469,6 +462,8 @@ struct Object_140DBF340
 struct Object_140DB70E0
 {
     void* _unk0x00[3];
+    Object_140DC19C0* begin();   // 0x0000000140DC5190
+    Object_140DC19C0* end();   // 0x0000000140DC5230
 };
 struct Object_140DB83F0_14
 {
@@ -544,7 +539,6 @@ struct Object_140DB83F0_1
     unsigned char n06;                      // 0x06
     unsigned short n08;                     // 0x08
     unsigned short n0A;                     // 0x0A
-    unsigned char n0C;                      // 0x0C
 };
 struct Object_140DB9B70_1
 {
@@ -770,11 +764,6 @@ struct Object_140DB8080_5
     int _unk0x24;
 };
 #pragma pack(pop)
-struct Object_140DB83F0_10
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
-};
 struct Object_140DB83F0_4
 {
     int n00;                            // 0x00
@@ -2936,13 +2925,9 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
     void* pLocal54;
     ((void*(*)(void**, Object_140DC19C0*, Object_140DC19C0*, Object_140DC19C0*, Object_140DC19C0*, void*, unsigned char))sub_0000000140DC2340)(&pLocal54, (Object_140DC19C0*)pLocal53, (Object_140DC19C0*)pLocal52, (Object_140DC19C0*)pLocal51, (Object_140DC19C0*)pLocal50, pLocal49, nLocal43);
     unsigned long long nLocal55 = ((unsigned long long(*)(void*))sub_0000000140DC58F0)(&tLocal1);
-    void* pLocal56 = &tLocal1;
-    Object_140DB70E0_6* pLocal57 = (Object_140DB70E0_6*)sub_0000000140DC5190(pLocal56);
-    void* pLocal58 = sub_0000000140DC5230(pLocal56);
-    for (; pLocal57 != pLocal58; pLocal57 = (Object_140DB70E0_6*)(&pLocal57->n10))
+    for (Object_140DC19C0& tLocal59 : tLocal1)
     {
-        Object_140DC19C0* pLocal59 = (Object_140DC19C0*)pLocal57;
-        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, pLocal59->n00);
+        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, tLocal59.n00);
 #line 1913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
         BC_ASSERT(hItem);
         ItemSetItemCell((UNIT*)hItem, 1);
@@ -2953,19 +2938,15 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
         ItemSetItemCell((UNIT*)hItem, 0);
     }
     nLocal55 += ((unsigned long long(*)(void*))sub_0000000140DC58F0)(&tLocal2);
-    void* pLocal62 = &tLocal2;
-    Object_140DB70E0_6* pLocal63 = (Object_140DB70E0_6*)sub_0000000140DC5190(pLocal62);
-    void* pLocal64 = sub_0000000140DC5230(pLocal62);
-    for (; pLocal63 != pLocal64; pLocal63 = (Object_140DB70E0_6*)(&pLocal63->n10))
+    for (Object_140DC19C0& tLocal65 : tLocal2)
     {
-        Object_140DC19C0* pLocal65 = (Object_140DC19C0*)pLocal63;
-        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, pLocal65->n00);
+        void* hItem = SUNIT_GetServerUnit((D2GameStrc*)pArg2, 4, tLocal65.n00);
 #line 1941 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"
         BC_ASSERT(hItem);
         D2ItemCellStrc tLocal67;
-        tLocal67.nX = pLocal65->n0C;
-        tLocal67.nY = pLocal65->n0E;
-        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)((D2GameStrc*)pArg2, (UNIT*)pArg4, (UNIT*)hItem, pLocal65->n08 | 1, 2, 0, 1, 0, tLocal67);
+        tLocal67.nX = tLocal65.n0C;
+        tLocal67.nY = tLocal65.n0E;
+        ((void(*)(D2GameStrc*, UNIT*, UNIT*, int, int, int, int, int, D2ItemCellStrc))sub_0000000140DD98E0)((D2GameStrc*)pArg2, (UNIT*)pArg4, (UNIT*)hItem, tLocal65.n08 | 1, 2, 0, 1, 0, tLocal67);
     }
     sub_0000000140600F40((Object_140600F40*)pArg1, &nLocal55);
     ((Buffer_140C8B960*)(&tLocal2))->Buffer_140C8B960::~Buffer_140C8B960();
@@ -3193,13 +3174,9 @@ static unsigned char sub_0000000140DB8080(D2GameStrc* pArg1, SCLIENT* pArg2, UNI
 // 0x0000000140DB83F0
 static bool sub_0000000140DB83F0(void* pArg1, D2ClientTradeStrc* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
 {
-    void* pLocal1 = &pArg2->tPlaces;
-    Object_140DB83F0_1* pLocal2 = (Object_140DB83F0_1*)sub_0000000140DC5170(pLocal1);
-    void* pLocal3 = sub_0000000140DC5210(pLocal1);
-    for (; pLocal2 != pLocal3; pLocal2 = (Object_140DB83F0_1*)(&pLocal2->n0C))
+    for (Object_140DB83F0_1& tLocal4 : pArg2->tPlaces)
     {
-        Object_140DB83F0_1* pLocal4 = pLocal2;
-        void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, pLocal4->n00);
+        void* pLocal5 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, tLocal4.n00);
         if (!pLocal5)
         {
             return false;
@@ -3211,48 +3188,44 @@ static bool sub_0000000140DB83F0(void* pArg1, D2ClientTradeStrc* pArg2, void* pA
             return false;
         }
         Object_140DB83F0_5 tLocal7;
-        tLocal7.n00 = pLocal4->n00;
+        tLocal7.n00 = tLocal4.n00;
         sub_0000000140DAA4F0(pArg4, &tLocal7);
-        switch (pLocal4->n04)
+        switch (tLocal4.n04)
         {
         case 0:
-            if (pLocal4->n06)
+            if (tLocal4.n06)
             {
                 return false;
             }
             int nLocal8;
-            *(unsigned short*)((char*)&nLocal8 + 0) = pLocal4->n08;
-            *(unsigned short*)((char*)&nLocal8 + 2) = pLocal4->n0A;
+            *(unsigned short*)((char*)&nLocal8 + 0) = tLocal4.n08;
+            *(unsigned short*)((char*)&nLocal8 + 2) = tLocal4.n0A;
             Object_140DB83F0_6 tLocal9;
             sub_0000000140DC5530(pArg5, sub_0000000140A6A120((Object_140A6A120*)(&tLocal9), 0, nLocal8));
             break;
         case 1:
-            if (!pLocal4->n05 || pLocal4->n05 >= 13)
+            if (!tLocal4.n05 || tLocal4.n05 >= 13)
             {
                 return false;
             }
             Object_140DB83F0_7 tLocal10;
-            sub_0000000140DC5530(pArg5, sub_0000000140A6A060((Object_140A6A060*)(&tLocal10), pLocal4->n05));
+            sub_0000000140DC5530(pArg5, sub_0000000140A6A060((Object_140A6A060*)(&tLocal10), tLocal4.n05));
             break;
         case 2:
-            if (pLocal4->n08 >= 16)
+            if (tLocal4.n08 >= 16)
             {
                 return false;
             }
             Object_140DB83F0_8 tLocal11;
-            sub_0000000140DC5530(pArg5, &((sub_0000000140A6A0C0_Record*)(&tLocal11))->sub_0000000140A6A0C0_Record::sub_0000000140A6A0C0_Record((short)pLocal4->n08));
+            sub_0000000140DC5530(pArg5, &((sub_0000000140A6A0C0_Record*)(&tLocal11))->sub_0000000140A6A0C0_Record::sub_0000000140A6A0C0_Record((short)tLocal4.n08));
         }
         Object_140DB83F0_5 tLocal12;
-        tLocal12.n00 = pLocal4->n00;
+        tLocal12.n00 = tLocal4.n00;
         sub_0000000140DAA4F0(pArg6, &tLocal12);
     }
-    void* pLocal13 = &pArg2->tOffer;
-    Object_140DB83F0_10* pLocal14 = (Object_140DB83F0_10*)sub_0000000140DC51B0(pLocal13);
-    void* pLocal15 = sub_0000000140DC5250(pLocal13);
-    for (; pLocal14 != pLocal15; pLocal14 = (Object_140DB83F0_10*)(&pLocal14->n10))
+    for (Object_140DC3810& tLocal16 : pArg2->tOffer)
     {
-        Object_140DC3810* pLocal16 = (Object_140DC3810*)pLocal14;
-        void* pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, pLocal16->n00);
+        void* pLocal17 = SUNIT_GetServerUnit((D2GameStrc*)pArg1, 4, tLocal16.n00);
         if (!pLocal17)
         {
             return false;
@@ -3264,26 +3237,22 @@ static bool sub_0000000140DB83F0(void* pArg1, D2ClientTradeStrc* pArg2, void* pA
             return false;
         }
         Object_140DB83F0_5 tLocal19;
-        tLocal19.n00 = pLocal16->n00;
+        tLocal19.n00 = tLocal16.n00;
         sub_0000000140DAA4F0(pArg4, &tLocal19);
     }
-    void* pLocal20 = &pArg2->tItems;
-    Object_140DB83F0_14* pLocal21 = (Object_140DB83F0_14*)sub_0000000140DC5150(pLocal20);
-    void* pLocal22 = sub_0000000140DC51F0(pLocal20);
-    for (; pLocal21 != pLocal22; pLocal21 = pLocal21 + 1)
+    for (Object_140DB83F0_14& tLocal23 : pArg2->tItems)
     {
-        Object_140DB83F0_14* pLocal23 = pLocal21;
-        if (pLocal23->n10 != -1)
+        if (tLocal23.n10 != -1)
         {
             continue;
         }
         int nLocal24;
-        *(unsigned short*)((char*)&nLocal24 + 0) = pLocal23->n0C;
-        *(unsigned short*)((char*)&nLocal24 + 2) = pLocal23->n0E;
+        *(unsigned short*)((char*)&nLocal24 + 0) = tLocal23.n0C;
+        *(unsigned short*)((char*)&nLocal24 + 2) = tLocal23.n0E;
         Object_140BEC5E0 tLocal25;
         sub_0000000140DC5530(pArg5, sub_0000000140A6A120((Object_140A6A120*)(&tLocal25), 0, nLocal24));
         Object_140DB83F0_5 tLocal26;
-        tLocal26.n00 = pLocal23->n00;
+        tLocal26.n00 = tLocal23.n00;
         sub_0000000140DAA4F0(pArg6, &tLocal26);
     }
     return true;
@@ -4562,20 +4531,23 @@ void sub_0000000140DC36F0(Object_140DC36F0* pArg1)
         sub_0000000140BBFFF0(&success);
 }
 
+struct List_140DC51B0
+{
+    Object_140DC3810* begin();   // 0x0000000140DC51B0
+    Object_140DC3810* end();   // 0x0000000140DC5250
+};
+
 // 0x0000000140DC3810
 static unsigned char sub_0000000140DC3810(D2GameStrc*** pArg1, void* pArg2)
 {
-    void* pLocal1 = pArg2;
-    Object_140DC3810* pLocal2 = (Object_140DC3810*)sub_0000000140DC51B0(pLocal1);
-    for (Object_140DC3810* pLocal3 = (Object_140DC3810*)sub_0000000140DC5250(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140DC3810& tLocal4 : *(List_140DC51B0*)pArg2)
     {
-        Object_140DC3810* pLocal4 = pLocal2;
-        UNIT* pLocal5 = SUNIT_GetServerUnit(**pArg1, 4, pLocal4->n00);
+        UNIT* pLocal5 = SUNIT_GetServerUnit(**pArg1, 4, tLocal4.n00);
         if (!pLocal5)
             return 0;
-        if (ITEMSDataTestFlagsDebug(pLocal5, 16, 0x8DA, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp") && (ITEMSDataGetFlags(pLocal5) & 0x15004B10) != (pLocal4->n08 & 0x15004B10))
+        if (ITEMSDataTestFlagsDebug(pLocal5, 16, 0x8DA, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp") && (ITEMSDataGetFlags(pLocal5) & 0x15004B10) != (tLocal4.n08 & 0x15004B10))
             return 0;
-        if (UnitGetClassEx(pLocal5, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"), 0x8E0) != pLocal4->n04)
+        if (UnitGetClassEx(pLocal5, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp"), 0x8E0) != tLocal4.n04)
             return 0;
     }
     return 1;

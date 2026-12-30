@@ -50,7 +50,6 @@ struct Object_140B04690
 struct Object_140B058C0_1
 {
     char _unk0x00[0x1CC];
-    unsigned char n1CC;                  // 0x1CC
 };
 struct Object_140B05F70
 {
@@ -327,18 +326,20 @@ static void sub_0000000140B04690(unsigned char nArg1, void* pArg2, void* pArg3, 
     }
 }
 
+struct List_140B07390
+{
+    Object_140B058C0_1* begin();   // 0x0000000140B07390
+    Object_140B058C0_1* end();   // 0x0000000140B07460
+};
+
 // 0x0000000140B058C0
 static void sub_0000000140B058C0(void* filename, void* pArg2, void* pArg3, unsigned char nArg4)
 {
     Object_14093AD90 tLocal1;
     sub_000000014085FA60(&tLocal1);
-    void* pLocal2 = pArg2;
-    Object_140B058C0_1* pLocal3 = (Object_140B058C0_1*)sub_0000000140B07390(pLocal2);
-    void* pLocal4 = sub_0000000140B07460(pLocal2);
-    for (; pLocal3 != pLocal4; pLocal3 = (Object_140B058C0_1*)(&pLocal3->n1CC))
+    for (Object_140B058C0_1& tLocal5 : *(List_140B07390*)pArg2)
     {
-        void* pLocal5 = pLocal3;
-        int index = (short)sub_0000000140B06A50(&nArg4, pLocal5);
+        int index = (short)sub_0000000140B06A50(&nArg4, &tLocal5);
         void* entryKey = sub_00000001419D95A0(pArg3, index, 0);
         Object_14093AD90_2 tLocal8;
         sub_0000000140959AB0(&tLocal1, &tLocal8, &index);

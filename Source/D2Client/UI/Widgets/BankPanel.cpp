@@ -449,6 +449,12 @@ int sub_000000014074B310(char (&szTo)[100], const char* szFormat, ...);   // 0x0
 // iblis: differs the caller's types
 
 
+struct List_14074C5A0
+{
+    Object_14074B3F0* begin();   // 0x000000014074C5A0
+    Object_14074B3F0* end();   // 0x000000014074C600
+};
+
 // 0x00000001407455E0
 void sub_00000001407455E0(BankPanel* pThis)
 {
@@ -466,16 +472,12 @@ void sub_00000001407455E0(BankPanel* pThis)
         pThis->m_horadricCube = sub_000000014074AE70(pThis, (void*)"advancedstash_horadriccube");
 #line 422 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
         BC_ASSERT_TEXT(pThis->m_horadricCube, "m_horadricCube");
-        void* pLocal3 = g_000000014997D1B4;
-        Object_14074B3F0* pLocal4 = (Object_14074B3F0*)sub_000000014074C5A0(pLocal3);
-        void* pLocal5 = sub_000000014074C600(pLocal3);
-        for (; pLocal4 != pLocal5; pLocal4 = pLocal4 + 1)
+        for (Object_14074B3F0& tLocal6 : *(List_14074C5A0*)g_000000014997D1B4)
         {
-            void* pLocal6 = pLocal4;
             Object_140474F70 tLocal7;
             sub_000000014055D2E0(&tLocal7);
-            Object_1407455E0_6* pLocal8 = (Object_1407455E0_6*)sub_000000014074B3F0((Object_14074B3F0*)pLocal6);
-            Object_1407455E0_8* pLocal9 = (Object_1407455E0_8*)sub_000000014074B3E0(pLocal6);
+            Object_1407455E0_6* pLocal8 = (Object_1407455E0_6*)sub_000000014074B3F0((Object_14074B3F0*)(&tLocal6));
+            Object_1407455E0_8* pLocal9 = (Object_1407455E0_8*)sub_000000014074B3E0(&tLocal6);
             void* pLocal10 = &pThis->n278;
             void* widget = ((Object_1407455E0_5*)&((D2Array_14074BB00*)pLocal10)->operator[]((unsigned long long)(unsigned int)pLocal8->n00))->p00;
 #line 438 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
@@ -913,12 +915,9 @@ void sub_0000000140747030(BankPanel* pThis)
 // 0x0000000140747220
 unsigned char sub_0000000140747220(BankPanel* pThis)
 {
-    Object_140747220* pLocal1 = (Object_140747220*)(&pThis->m_backgroundFile);
-    Object_140747220* pLocal2 = pLocal1;
-    for (Object_140747220* pLocal3 = pLocal1 + 5; pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140747220& tLocal4 : *(Object_140747220 (*)[5])(&pThis->m_backgroundFile))
     {
-        Object_140747220* pLocal4;
-        if (!(pLocal4 = pLocal2, sub_00000001403975D0(pLocal4)))
+        if (!(sub_00000001403975D0(&tLocal4)))
             return 0;
     }
     return 1;

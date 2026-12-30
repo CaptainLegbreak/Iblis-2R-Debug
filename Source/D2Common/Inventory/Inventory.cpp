@@ -4157,6 +4157,12 @@ static void sub_0000000140A76040(UNIT* pArg1, void* pArg2)
     memset(pArg2, 0, 6);
 }
 
+struct List_140735FB0
+{
+    Object_140A760C0_1* begin();   // 0x0000000140735FB0
+    Object_140A760C0_1* end();   // 0x000000014068AD90
+};
+
 // 0x0000000140A760C0
 static void INVENTORY_InitializeComponentArray(unsigned char nArg1)
 {
@@ -4172,14 +4178,11 @@ static void INVENTORY_InitializeComponentArray(unsigned char nArg1)
         g_0000000149E92090[3].n00 = 0x20797668;
         g_0000000149E92090[3].n04 = 3;
         int nLocal2 = 4;
-        D2ItemsTable* pLocal3 = pLocal1;
-        Object_140A760C0_1* pLocal4 = (Object_140A760C0_1*)sub_0000000140735FB0(pLocal3);
-        for (Object_140A760C0_1* pLocal5 = (Object_140A760C0_1*)sub_000000014068AD90(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+        for (Object_140A760C0_1& tLocal6 : *(List_140735FB0*)pLocal1)
         {
-            Object_140A760C0_1* pLocal6 = pLocal4;
-            int nLocal7 = pLocal6->n90 != 0 ? pLocal6->n90 : pLocal6->n80;
+            int nLocal7 = tLocal6.n90 != 0 ? tLocal6.n90 : tLocal6.n80;
             int nLocal8 = 1;
-            if (!ITEMS_CheckType(nArg1, pLocal6->n12E, 45) && !ITEMS_CheckType(nArg1, pLocal6->n12E, 3) && !ITEMS_CheckType(nArg1, pLocal6->n12E, 51) && !ITEMS_CheckType(nArg1, pLocal6->n12E, 37) || ITEMS_CheckType(nArg1, pLocal6->n12E, 76))
+            if (!ITEMS_CheckType(nArg1, tLocal6.n12E, 45) && !ITEMS_CheckType(nArg1, tLocal6.n12E, 3) && !ITEMS_CheckType(nArg1, tLocal6.n12E, 51) && !ITEMS_CheckType(nArg1, tLocal6.n12E, 37) || ITEMS_CheckType(nArg1, tLocal6.n12E, 76))
                 nLocal8 = 0;
             for (int nLocal9 = 0; nLocal9 < nLocal2; ++nLocal9)
             {
@@ -4192,7 +4195,7 @@ static void INVENTORY_InitializeComponentArray(unsigned char nArg1)
             if (nLocal8 == 1)
             {
                 int nLocal10 = nLocal2;
-                while (ITEMS_CheckType(nArg1, g_00000001499A4C50[nLocal10].n04, 45) && ITEMS_CheckType(nArg1, pLocal6->n12E, 45) || ITEMS_CheckType(nArg1, g_00000001499A4C50[nLocal10].n04, 50) && ITEMS_CheckType(nArg1, pLocal6->n12E, 50) || g_0000000149E92090[nLocal10].n00 != 0)
+                while (ITEMS_CheckType(nArg1, g_00000001499A4C50[nLocal10].n04, 45) && ITEMS_CheckType(nArg1, tLocal6.n12E, 45) || ITEMS_CheckType(nArg1, g_00000001499A4C50[nLocal10].n04, 50) && ITEMS_CheckType(nArg1, tLocal6.n12E, 50) || g_0000000149E92090[nLocal10].n00 != 0)
                 {
                     ++nLocal10;
                     if (nLocal10 >= 255)
@@ -4201,7 +4204,7 @@ static void INVENTORY_InitializeComponentArray(unsigned char nArg1)
                 if (nLocal10 >= 255)
                     nLocal10 = nLocal2;
                 g_0000000149E92090[nLocal10].n00 = nLocal7;
-                g_0000000149E92090[nLocal10].n04 = pLocal6->n12E;
+                g_0000000149E92090[nLocal10].n04 = tLocal6.n12E;
                 if (nLocal2 == nLocal10)
                     ++nLocal2;
             }

@@ -168,20 +168,35 @@ void sub_0000000140B520E0(Object_140B520E0* pArg1, ...);
 void sub_0000000140B523B0(Object_140B523B0* pArg1, ...);
 
 
+struct List_140B4C740
+{
+    void** begin();   // 0x0000000140B4C740
+    void** end();   // 0x0000000140B4C960
+};
+
 // 0x0000000140B50960
 void sub_0000000140B50960(DRLG_ROOM* pArg1, float fArg2)
 {
     DRLG_ROOM* ptRoom = pArg1;
 #line 122 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgAnim.cpp"
     D2_HALT_ASSERT(ptRoom);
-    void* pLocal2 = &ptRoom->ptVisibleRooms;
-    void** pLocal3 = (void**)sub_0000000140B4C740(pLocal2);
-    for (void** pLocal4 = (void**)sub_0000000140B4C960(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (void* pLocal5 : *(List_140B4C740*)&ptRoom->ptVisibleRooms)
     {
-        void* pLocal5 = *pLocal3;
         sub_0000000140B51160((Object_140B51160*)pLocal5, fArg2);
     }
 }
+
+struct List_140B4C740__2
+{
+    Object_140B50A30_2** begin();   // 0x0000000140B4C740
+    Object_140B50A30_2** end();   // 0x0000000140B4C960
+};
+
+struct List_140B4C740__3
+{
+    Object_140B50A30_5** begin();   // 0x0000000140B4C740
+    Object_140B50A30_5** end();   // 0x0000000140B4C960
+};
 
 // 0x0000000140B50A30
 void sub_0000000140B50A30(Object_140B50A30_1* pArg1, Object_140B50A30* pArg2)
@@ -193,11 +208,8 @@ void sub_0000000140B50A30(Object_140B50A30_1* pArg1, Object_140B50A30* pArg2)
     int nLocal3 = 0;
     if (pLocal1)
     {
-        void* pLocal4 = &pLocal1->n10;
-        Object_140B50A30_2** pLocal5 = (Object_140B50A30_2**)sub_0000000140B4C740(pLocal4);
-        for (Object_140B50A30_2** pLocal6 = (Object_140B50A30_2**)sub_0000000140B4C960(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+        for (Object_140B50A30_2* pLocal7 : *(List_140B4C740__2*)&pLocal1->n10)
         {
-            Object_140B50A30_2* pLocal7 = *pLocal5;
             if (pLocal7->p90 && pLocal7->p90->p08)
             {
                 nLocal3 = pLocal7->p90->p08->n0C;
@@ -205,11 +217,8 @@ void sub_0000000140B50A30(Object_140B50A30_1* pArg1, Object_140B50A30* pArg2)
             }
         }
     }
-    void* pLocal8 = &pLocal2->n10;
-    Object_140B50A30_5** pLocal9 = (Object_140B50A30_5**)sub_0000000140B4C740(pLocal8);
-    for (Object_140B50A30_5** pLocal10 = (Object_140B50A30_5**)sub_0000000140B4C960(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (Object_140B50A30_5* pLocal11 : *(List_140B4C740__3*)&pLocal2->n10)
     {
-        Object_140B50A30_5* pLocal11 = *pLocal9;
         if (pLocal11->p90)
         {
             Object_140B50A30_7* pLocal12 = pLocal11->p90->p08;

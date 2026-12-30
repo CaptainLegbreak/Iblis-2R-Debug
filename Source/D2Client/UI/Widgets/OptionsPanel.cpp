@@ -726,6 +726,12 @@ void sub_0000000143EDC6A0(OptionsPanel* pThis)
     Update_1415B02A0(pThis);
 }
 
+struct List_143EE5800
+{
+    Object_143EDC980* begin();   // 0x0000000143EE5800
+    Object_143EDC980* end();   // 0x0000000143EE5A00
+};
+
 // 0x0000000143EDC980
 void sub_0000000143EDC980(OptionsPanel* pThis)
 {
@@ -749,13 +755,10 @@ void sub_0000000143EDC980(OptionsPanel* pThis)
             if (pLocal6)
             {
                 unsigned char nLocal7 = 0;
-                void* pLocal8 = &(pThis)->n180;
-                Object_143EDC980* pLocal9 = (Object_143EDC980*)sub_0000000143EE5800(pLocal8);
-                for (Object_143EDC980* pLocal10 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+                for (Object_143EDC980& tLocal12 : *(List_143EE5800*)(&(pThis)->n180))
                 {
                     WidgetSlots* pLocal11;
-                    Object_143EDC980* pLocal12;
-                    if (pLocal11 = (WidgetSlots*)FindDescendant((Widget*)pLocal5, (char const*)c_str(&((Object_143EE3530*)(pLocal12 = pLocal9, sub_0000000143EE3470(pLocal12)))->n98)))
+                    if (pLocal11 = (WidgetSlots*)FindDescendant((Widget*)pLocal5, (char const*)c_str(&((Object_143EE3530*)(sub_0000000143EE3470(&tLocal12)))->n98)))
                     {
                         nLocal7 = 1;
                         break;
@@ -846,35 +849,32 @@ void sub_0000000143EDD020(OptionsPanel* pThis, void* pArg2)
     Object_143EDD020* pLocal1 = (Object_143EDD020*)sub_0000000143EE0980(pThis, sub_0000000141633C00(pArg2));
     if (pLocal1)
     {
-        void* pLocal2 = &pThis->n180;
-        Object_143EDC980* pLocal3 = (Object_143EDC980*)sub_0000000143EE5800(pLocal2);
-        for (Object_143EDC980* pLocal4 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+        for (Object_143EDC980& tLocal5 : *(List_143EE5800*)&pThis->n180)
         {
-            Object_143EDC980* pLocal5 = pLocal3;
-            if (sub_0000000143EE0930(pLocal5, nullptr))
+            if (sub_0000000143EE0930(&tLocal5, nullptr))
                 continue;
-            if (!((Object_143EE3530*)sub_0000000143EE3470(pLocal5))->p90)
+            if (!((Object_143EE3530*)sub_0000000143EE3470(&tLocal5))->p90)
                 continue;
             void* pLocal6 = &pLocal1->n10;
             Object_143EDD020_4 tLocal7;
-            sub_0000000143EE5A30(pLocal6, &tLocal7, &((Object_143EE3530*)sub_0000000143EE3470(pLocal5))->n98);
+            sub_0000000143EE5A30(pLocal6, &tLocal7, &((Object_143EE3530*)sub_0000000143EE3470(&tLocal5))->n98);
             void* pLocal8 = &pLocal1->n10;
             Object_143EDD020_6 tLocal9;
             if (sub_0000000143EE3250(&tLocal7, sub_0000000143EE5990(pLocal8, &tLocal9)))
                 continue;
             Object_143EDD020_7* pLocal10 = (Object_143EDD020_7*)(&((Object_143EDD020_8*)sub_0000000143EE3440(&tLocal7))->n28);
-            if (sub_0000000143EE4EE0(((Object_143EE3530*)sub_0000000143EE3470(pLocal5))->p90))
+            if (sub_0000000143EE4EE0(((Object_143EE3530*)sub_0000000143EE3470(&tLocal5))->p90))
             {
                 if (sub_00000001406B9A50(&pLocal10->n08))
                 {
-                    void* pLocal11 = ((Object_143EE3530*)sub_0000000143EE3470(pLocal5))->p90;
+                    void* pLocal11 = ((Object_143EE3530*)sub_0000000143EE3470(&tLocal5))->p90;
                     void* pLocal12 = sub_0000000143C7D7D0(&pLocal10->n08);
                     sub_0000000142A48200(pLocal11, pLocal12);
                 }
             }
             else if (sub_0000000140561820(&pLocal10->n00))
             {
-                void* pLocal13 = ((Object_143EE3530*)sub_0000000143EE3470(pLocal5))->p90;
+                void* pLocal13 = ((Object_143EE3530*)sub_0000000143EE3470(&tLocal5))->p90;
                 int nLocal14 = *(int*)sub_0000000140873E90(&pLocal10->n00);
                 sub_0000000142A48110(pLocal13, nLocal14);
             }
@@ -887,18 +887,15 @@ void sub_0000000143EDD020(OptionsPanel* pThis, void* pArg2)
 // 0x0000000143EDD260
 void sub_0000000143EDD260(OptionsPanel* pThis, Object_140384120_1* pArg2)
 {
-    void* pLocal1 = &pThis->n180;
-    Object_143EDC980* pLocal2 = (Object_143EDC980*)sub_0000000143EE5800(pLocal1);
-    for (Object_143EDC980* pLocal3 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_143EDC980& tLocal4 : *(List_143EE5800*)&pThis->n180)
     {
-        Object_143EDC980* pLocal4 = pLocal2;
         Object_140384120 tLocal5;
         Object_140384120* pLocal6 = &tLocal5;
         void* pLocal7 = Handle_141293D00(pLocal6, pArg2);
-        void* pLocal8 = &((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->n98;
+        void* pLocal8 = &((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->n98;
         if (sub_0000000140C59BF0(pLocal8, pLocal7))
         {
-            Object_143EDD260_3* pLocal9 = (Object_143EDD260_3*)sub_0000000143EE3470(pLocal4);
+            Object_143EDD260_3* pLocal9 = (Object_143EDD260_3*)sub_0000000143EE3470(&tLocal4);
             pLocal9->Slot2(pThis);
         }
     }
@@ -907,12 +904,9 @@ void sub_0000000143EDD260(OptionsPanel* pThis, Object_140384120_1* pArg2)
 // 0x0000000143EDD360
 void sub_0000000143EDD360(OptionsPanel* pThis)
 {
-    void* pLocal1 = &pThis->n180;
-    Object_143EDC980* pLocal2 = (Object_143EDC980*)sub_0000000143EE5800(pLocal1);
-    for (Object_143EDC980* pLocal3 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_143EDC980& tLocal4 : *(List_143EE5800*)&pThis->n180)
     {
-        Object_143EDC980* pLocal4 = pLocal2;
-        Object_143EDD360_2* pLocal5 = (Object_143EDD360_2*)sub_0000000143EE3470(pLocal4);
+        Object_143EDD360_2* pLocal5 = (Object_143EDD360_2*)sub_0000000143EE3470(&tLocal4);
         pLocal5->Slot3(pThis);
     }
 }
@@ -1387,19 +1381,16 @@ void sub_0000000143EDE920(OptionsPanel* pThis, unsigned char nArg2)
 // 0x0000000143EDE9C0
 void sub_0000000143EDE9C0(OptionsPanel* pThis, void* pArg2)
 {
-    void* pLocal1 = &pThis->n180;
-    Object_143EDC980* pLocal2 = (Object_143EDC980*)sub_0000000143EE5800(pLocal1);
-    for (Object_143EDC980* pLocal3 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_143EDC980& tLocal4 : *(List_143EE5800*)&pThis->n180)
     {
-        Object_143EDC980* pLocal4 = pLocal2;
-        if (((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90)
+        if (((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90)
         {
-            if (sub_0000000143EE4AF0(((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90) || !pThis->m_applySettingsImmediately && !((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->n110)
-                sub_0000000142A48330(((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90);
-            Object_143EDE9C0_6* pLocal5 = ((Object_143EDE9C0_6 *)((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90);
+            if (sub_0000000143EE4AF0(((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90) || !pThis->m_applySettingsImmediately && !((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->n110)
+                sub_0000000142A48330(((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90);
+            Object_143EDE9C0_6* pLocal5 = ((Object_143EDE9C0_6 *)((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90);
             if (pLocal5->Slot0())
             {
-                Object_143EDE9C0_8* pLocal6 = ((Object_143EDE9C0_8 *)((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90);
+                Object_143EDE9C0_8* pLocal6 = ((Object_143EDE9C0_8 *)((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90);
                 pLocal6->Slot2();
             }
         }
@@ -1420,12 +1411,9 @@ void sub_0000000143EDEB20(OptionsPanel* pThis, void* pArg2)
 // 0x0000000143EDEB70
 void sub_0000000143EDEB70(OptionsPanel* pThis, void* pArg2)
 {
-    void* pLocal1 = &pThis->n180;
-    Object_143EDC980* pLocal2 = (Object_143EDC980*)sub_0000000143EE5800(pLocal1);
-    for (Object_143EDC980* pLocal3 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_143EDC980& tLocal4 : *(List_143EE5800*)&pThis->n180)
     {
-        Object_143EDC980* pLocal4 = pLocal2;
-        Object_143EDEB70_2* pLocal5 = (Object_143EDEB70_2*)sub_0000000143EE3470(pLocal4);
+        Object_143EDEB70_2* pLocal5 = (Object_143EDEB70_2*)sub_0000000143EE3470(&tLocal4);
         pLocal5->Slot5(pArg2);
     }
 }
@@ -1433,13 +1421,9 @@ void sub_0000000143EDEB70(OptionsPanel* pThis, void* pArg2)
 // 0x0000000143EDEC10
 void sub_0000000143EDEC10(OptionsPanel* pThis, void* pArg2)
 {
-    void* pLocal1 = &pThis->n180;
-    Object_143EDC980* pLocal2 = (Object_143EDC980*)sub_0000000143EE5800(pLocal1);
-    void* pLocal3 = sub_0000000143EE5A00(pLocal1);
-    for (; pLocal2 != pLocal3; pLocal2 = pLocal2 + 1)
+    for (Object_143EDC980& tLocal4 : *(List_143EE5800*)&pThis->n180)
     {
-        void* pLocal4 = pLocal2;
-        Object_143EE3530* pLocal5 = (Object_143EE3530*)sub_0000000143EE3470(pLocal4);
+        Object_143EE3530* pLocal5 = (Object_143EE3530*)sub_0000000143EE3470(&tLocal4);
         ((void (*)(void*, void*))pLocal5->p00->p30)(pLocal5, pArg2);
     }
 }
@@ -1466,32 +1450,29 @@ void* sub_0000000143EDED40(Object_143EDED40* pArg1, Object_143EDED40_1* pArg2)
     sub_0000000141633680(pArg1, pArg2->Slot11());
     pArg1->p00 = g_00000001489B3460;
     sub_0000000143EE29F0(&pArg1->n10);
-    void* pLocal1 = &pArg2->n180;
-    Object_143EDC980* pLocal2 = (Object_143EDC980*)sub_0000000143EE5800(pLocal1);
-    for (Object_143EDC980* pLocal3 = (Object_143EDC980*)sub_0000000143EE5A00(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_143EDC980& tLocal4 : *(List_143EE5800*)&pArg2->n180)
     {
-        Object_143EDC980* pLocal4 = pLocal2;
-        if (sub_0000000143EE0930(pLocal4, nullptr))
+        if (sub_0000000143EE0930(&tLocal4, nullptr))
             continue;
-        if (!((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90)
+        if (!((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90)
             continue;
-        Object_143EDED40_4* pLocal5 = ((Object_143EDED40_4 *)((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90);
+        Object_143EDED40_4* pLocal5 = ((Object_143EDED40_4 *)((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90);
         if (!pLocal5->Slot0())
             continue;
         Object_143EDED40_6 tLocal6;
         sub_0000000143EE2B60(&tLocal6);
-        if (sub_0000000143EE4EE0(((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90))
+        if (sub_0000000143EE4EE0(((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90))
         {
-            void* pLocal7 = (((Object_142A481A0_inDED40 *)((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90))->sub_0000000142A481A0();
+            void* pLocal7 = (((Object_142A481A0_inDED40 *)((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90))->sub_0000000142A481A0();
             sub_0000000140C59920(&tLocal6.n08, &pLocal7);
         }
         else
         {
-            int nLocal8 = sub_0000000142A47E70(((Object_14044F180 *)((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->p90));
+            int nLocal8 = sub_0000000142A47E70(((Object_14044F180 *)((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->p90));
             sub_00000001406A28F0(&tLocal6, &nLocal8);
         }
         void* pLocal9 = &pArg1->n10;
-        sub_0000000143EE31F0(sub_0000000143EE32A0(pLocal9, &((Object_143EE3530*)sub_0000000143EE3470(pLocal4))->n98), &tLocal6);
+        sub_0000000143EE31F0(sub_0000000143EE32A0(pLocal9, &((Object_143EE3530*)sub_0000000143EE3470(&tLocal4))->n98), &tLocal6);
         sub_0000000143EE3050(&tLocal6);
     }
     return pArg1;

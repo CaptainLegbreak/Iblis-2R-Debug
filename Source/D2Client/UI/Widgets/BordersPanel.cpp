@@ -86,11 +86,12 @@ struct Interface_140896890_3
 struct Object_140896890_4
 {
     char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
 };
 struct Object_140896890_3
 {
     void* _unk0x00[2];
+    Object_140896890_4* begin();   // 0x0000000140897B20
+    Object_140896890_4* end();   // 0x0000000140897B40
 };
 struct Object_140897AB0
 {
@@ -190,14 +191,10 @@ void BordersPanel_Draw(BordersPanel* pThis)
                 tLocal6.n18 = pThis->m_leftStartFrame;
                 Object_140896890_3 tLocal7;
                 sub_00000001408976B0(&tLocal7, &pThis->m_leftPositions, (void*)(long long)(int)pThis->m_leftPositionsCount);
-                void* pLocal8 = &tLocal7;
-                Object_140896890_4* pLocal9 = (Object_140896890_4*)sub_0000000140897B20(pLocal8);
-                void* pLocal10 = sub_0000000140897B40(pLocal8);
-                for (; pLocal9 != pLocal10; pLocal9 = (Object_140896890_4*)(&pLocal9->n08))
+                for (Object_140896890_4& tLocal11 : tLocal7)
                 {
-                    void* pLocal11 = pLocal9;
                     void* pLocal12 = &pThis->n1F0;
-                    sub_00000001415B6B30((Object_1415B69A0*)pLocal12, (Object_1415B6B30_1*)pLocal11, (Object_1415B7510*)(&tLocal6), 1.0f);
+                    sub_00000001415B6B30((Object_1415B69A0*)pLocal12, (Object_1415B6B30_1*)(&tLocal11), (Object_1415B7510*)(&tLocal6), 1.0f);
                     ++tLocal6.n18;
                 }
             }
@@ -206,14 +203,10 @@ void BordersPanel_Draw(BordersPanel* pThis)
                 tLocal6.n18 = pThis->m_rightStartFrame;
                 Object_140896890_3 tLocal13;
                 sub_00000001408976B0(&tLocal13, &pThis->m_rightPositions, (void*)(long long)(int)pThis->m_rightPositionsCount);
-                void* pLocal14 = &tLocal13;
-                Object_140896890_4* pLocal15 = (Object_140896890_4*)sub_0000000140897B20(pLocal14);
-                void* pLocal16 = sub_0000000140897B40(pLocal14);
-                for (; pLocal15 != pLocal16; pLocal15 = (Object_140896890_4*)(&pLocal15->n08))
+                for (Object_140896890_4& tLocal17 : tLocal13)
                 {
-                    void* pLocal17 = pLocal15;
                     void* pLocal18 = &pThis->n1F0;
-                    sub_00000001415B6B30((Object_1415B69A0*)pLocal18, (Object_1415B6B30_1*)pLocal17, (Object_1415B7510*)(&tLocal6), 1.0f);
+                    sub_00000001415B6B30((Object_1415B69A0*)pLocal18, (Object_1415B6B30_1*)(&tLocal17), (Object_1415B7510*)(&tLocal6), 1.0f);
                     ++tLocal6.n18;
                 }
             }

@@ -75,7 +75,6 @@ struct Object_140BAB250;
 struct D2TreasureClassesStrc;
 struct Object_140C11280;
 struct Object_140BABF80;
-struct Object_140BABF80_1;
 struct Object_140BABF80_3;
 struct Object_140BAC100;
 struct Object_1409624A0_7;
@@ -492,11 +491,6 @@ struct Object_140BAACA0_2
 struct Object_140BAB250
 {
     void* _unk0x00[2];
-};
-struct Object_140BABF80_1
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
 };
 struct Object_140BABF80_3
 {
@@ -1495,12 +1489,9 @@ int sub_0000000140BAACA0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
     BC_ASSERT(removed);
     if (0)
         sub_0000000140BBFFF0(&removed);
-    Object_140BC0770* pLocal12 = &tLocal2;
-    int* pLocal13 = (int*)sub_0000000140BC4160(pLocal12);
-    for (int* pLocal14 = (int*)sub_0000000140BC4450(pLocal12); pLocal13 != pLocal14; ++pLocal13)
+    for (int& nLocal15 : tLocal2)
     {
-        int* pLocal15 = pLocal13;
-        ((void(*)(void*, void*))ITEMS_RemoveFromAllPlayers)(pArg1, ((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 4, *pLocal15));
+        ((void(*)(void*, void*))ITEMS_RemoveFromAllPlayers)(pArg1, ((void*(*)(D2GameStrc*, int, int))SUNIT_GetServerUnit)(pArg1, 4, nLocal15));
     }
     int nLocal16 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 0x8D7);
     unsigned char nLocal17 = UnitGetType(pArg2);
@@ -1841,12 +1832,8 @@ int sub_0000000140BABF80(void* pArg1, void* pArg2, void* pArg3)
     Object_140BABF80 tLocal3;
     tLocal3.n00 = 4;
     (*(int*)&tLocal3.n04) = 5;
-    Object_140BABF80_1* pLocal4 = (Object_140BABF80_1*)(&tLocal3);
-    Object_140BABF80* pLocal5 = (Object_140BABF80*)pLocal4;
-    void* pLocal6 = &pLocal4->n08;
-    for (; pLocal5 != pLocal6; pLocal5 = (Object_140BABF80*)(&pLocal5->n04))
+    for (int nLocal7 : *(int (*)[2])(&tLocal3))
     {
-        int nLocal7 = pLocal5->n00;
         void* pLocal8 = sub_0000000140A6C8B0(pLocal2, nLocal7);
         if (!pLocal8)
         {
@@ -1876,15 +1863,12 @@ int sub_0000000140BAC100(Object_140BAC100* pArg1, void* pArg2, void* pArg3)
     BC_ASSERT(affixes);
     unsigned char nLocal1 = 0;
     int nLocal2 = 0;
-    Object_14068ADC0_1* pLocal3 = affixes;
-    Object_1409624A0_7* pLocal4 = (Object_1409624A0_7*)sub_0000000140998B80(pLocal3);
-    for (Object_1409624A0_7* pLocal5 = (Object_1409624A0_7*)sub_000000014068ADC0(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_1409624A0_7& tLocal6 : *affixes)
     {
-        Object_1409624A0_7* pLocal6 = pLocal4;
-        if (!sub_0000000143776CB0(&pLocal6->n00, pArg3))
+        if (!sub_0000000143776CB0(&tLocal6.n00, pArg3))
         {
             Object_140BAC100_2 tLocal7;
-            sub_0000000140BC0310(&tLocal7, (void*)"#%d = \"%s\" with Level %d", nLocal2, &pLocal6->n00, pLocal6->n58);
+            sub_0000000140BC0310(&tLocal7, (void*)"#%d = \"%s\" with Level %d", nLocal2, &tLocal6.n00, tLocal6.n58);
             sub_0000000140BB82C0(pArg2, &tLocal7);
             nLocal1 = 1;
         }
@@ -2801,6 +2785,19 @@ static void sub_0000000140BAF070_ParseDummyStats(void* pStats, const char* szArg
     }
 }
 
+struct Iter_140BC40E0
+{
+    void* p00;                              // 0x00
+    void*& operator*();   // 0x0000000140BC1D10
+    Iter_140BC40E0& operator++();   // 0x0000000140BC1D60
+    bool operator!=(const Iter_140BC40E0&);   // 0x0000000140BC1AF0
+};
+struct List_140BC40E0
+{
+    Iter_140BC40E0 begin();   // 0x0000000140BC40E0
+    Iter_140BC40E0 end();   // 0x0000000140BC43D0
+};
+
 // 0x0000000140BAF290
 static void sub_0000000140BAF290(UNIT* pArg1, void* pArg2)
 {
@@ -2810,15 +2807,9 @@ static void sub_0000000140BAF290(UNIT* pArg1, void* pArg2)
         sub_0000000140BC1970(pArg2);
         return;
     }
-    void* pLocal1 = pArg2;
-    void* pLocal2;
-    sub_0000000140BC40E0(pLocal1, &pLocal2);
-    void* pLocal3;
-    sub_0000000140BC43D0(pLocal1, &pLocal3);
-    for (; sub_0000000140BC1AF0(&pLocal2, &pLocal3); sub_0000000140BC1D60(&pLocal2))
+    for (void*& pLocal4 : *(List_140BC40E0*)pArg2)
     {
-        void** pLocal4 = (void**)sub_0000000140BC1D10(&pLocal2);
-        void* pLocal5 = *pLocal4;
+        void* pLocal5 = pLocal4;
         int* pLocal6 = (int*)sub_0000000140BC0AC0((Object_140BC0AC0*)sub_0000000140BBF230(&pLocal5));
         int* pLocal7 = (int*)sub_0000000140BC0A90(sub_0000000140BBF230(&pLocal5));
         STATLIST_SetUnitStat(pArg1, *pLocal6, *pLocal7, 0);
@@ -4735,6 +4726,12 @@ int PLRMSGCHEATS_CheatChronicleFillUniques(D2GameStrc* pGame, UNIT* pPlayer, con
     return 1;
 }
 
+struct List_140B378A0
+{
+    Object_140B32E40* begin();   // 0x0000000140B378A0
+    Object_140B32E40* end();   // 0x0000000140B37E70
+};
+
 // 0x0000000140BB60B0
 static int PLRMSGCHEATS_CheatChronicleFillRunewords(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
@@ -4751,14 +4748,11 @@ static int PLRMSGCHEATS_CheatChronicleFillRunewords(D2GameStrc* pArg1, UNIT* pAr
     sub_0000000140B2EC70(pLocal6, 0);
     sub_0000000140C7ADD0(UnitGetClient(pArg2), 0);
     int nLocal7 = 0;
-    void* pLocal8 = g_0000000149E92B28;
-    Object_140B32E40* pLocal9 = (Object_140B32E40*)sub_0000000140B378A0(pLocal8);
-    for (Object_140B32E40* pLocal10 = (Object_140B32E40*)sub_0000000140B37E70(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (Object_140B32E40& tLocal11 : *(List_140B378A0*)g_0000000149E92B28)
     {
-        Object_140B32E40* pLocal11 = pLocal9;
-        if (!sub_0000000140BC0B20(pLocal11))
+        if (!sub_0000000140BC0B20(&tLocal11))
             continue;
-        short* pLocal12 = *(short**)sub_0000000140BC0AF0(pLocal11);
+        short* pLocal12 = *(short**)sub_0000000140BC0AF0(&tLocal11);
         nLocal7 += nLocal5;
         if (nLocal7 >= 100)
         {
@@ -4781,6 +4775,12 @@ static int PLRMSGCHEATS_CheatChronicleFillRunewords(D2GameStrc* pArg1, UNIT* pAr
     return 1;
 }
 
+struct List_140B37860
+{
+    short** begin();   // 0x0000000140B37860
+    short** end();   // 0x0000000140B37E20
+};
+
 // 0x0000000140BB6300
 static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
@@ -4797,11 +4797,8 @@ static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, v
     sub_0000000140B2EC70(pLocal6, 1);
     sub_0000000140C7ADD0(UnitGetClient(pArg2), 1);
     int nLocal7 = 0;
-    void* pLocal8 = g_0000000149E92B10;
-    short** pLocal9 = (short**)sub_0000000140B37860(pLocal8);
-    for (short** pLocal10 = (short**)sub_0000000140B37E20(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (short*& pLocal11 : *(List_140B37860*)g_0000000149E92B10)
     {
-        short** pLocal11 = pLocal9;
         nLocal7 += nLocal5;
         if (nLocal7 >= 100)
         {
@@ -4809,13 +4806,13 @@ static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, v
             continue;
         }
         int nLocal12 = sub_0000000140BB9D20(pArg2);
-        sub_0000000140B2EB70(pLocal6, 1, **pLocal11, 0xBF4, nLocal12);
+        sub_0000000140B2EB70(pLocal6, 1, *pLocal11, 0xBF4, nLocal12);
         Object_140BB6300 tLocal13;
         tLocal13.n02 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 927);
         tLocal13.n00 = 135;
         tLocal13.n01 = 0;
         tLocal13.n0C = 1;
-        (*(short*)&tLocal13.n0A) = **pLocal11;
+        (*(short*)&tLocal13.n0A) = *pLocal11;
         tLocal13.n06 = -1;
         tLocal13.n11 = 0xBF4;
         tLocal13.n0D = nLocal12;
@@ -4823,6 +4820,12 @@ static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, v
     }
     return 1;
 }
+
+struct List_140B37840
+{
+    Object_140BB6520** begin();   // 0x0000000140B37840
+    Object_140BB6520** end();   // 0x0000000140B37DF0
+};
 
 // 0x0000000140BB6520
 static int PLRMSGCHEATS_CheatChronicleWipe(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
@@ -4840,11 +4843,8 @@ static int PLRMSGCHEATS_CheatChronicleWipe(D2GameStrc* pArg1, UNIT* pArg2, void*
     sub_0000000140B2EC70(pLocal6, 2);
     sub_0000000140C7ADD0(UnitGetClient(pArg2), 2);
     int nLocal7 = 0;
-    void* pLocal8 = g_0000000149E92B40;
-    Object_140BB6520** pLocal9 = (Object_140BB6520**)sub_0000000140B37840(pLocal8);
-    for (Object_140BB6520** pLocal10 = (Object_140BB6520**)sub_0000000140B37DF0(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (Object_140BB6520*& pLocal11 : *(List_140B37840*)g_0000000149E92B40)
     {
-        Object_140BB6520** pLocal11 = pLocal9;
         nLocal7 += nLocal5;
         if (nLocal7 >= 100)
         {
@@ -4852,13 +4852,13 @@ static int PLRMSGCHEATS_CheatChronicleWipe(D2GameStrc* pArg1, UNIT* pArg2, void*
             continue;
         }
         int nLocal12 = sub_0000000140BB9D20(pArg2);
-        sub_0000000140B2EB70(pLocal6, 2, (*pLocal11)->n46, 0, nLocal12);
+        sub_0000000140B2EB70(pLocal6, 2, (pLocal11)->n46, 0, nLocal12);
         Object_140BB6300 tLocal13;
         tLocal13.n02 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 825);
         tLocal13.n00 = 135;
         tLocal13.n01 = 0;
         tLocal13.n0C = 2;
-        tLocal13.n0A = (*pLocal11)->n46;
+        tLocal13.n0A = (pLocal11)->n46;
         tLocal13.n06 = -1;
         tLocal13.n11 = 0xBF4;
         tLocal13.n0D = nLocal12;

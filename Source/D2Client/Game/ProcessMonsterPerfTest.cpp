@@ -84,6 +84,8 @@ struct Static_14048CC30
     Static_14048CC30();   // 0x000000014048CC30
     ~Static_14048CC30();   // 0x000000014048CCE0
     void* _unk0x00[1];
+    void** begin();   // 0x000000014048D3C0
+    void** end();   // 0x000000014048D490
 };
 struct sub_0000000140383FB0_Arg
 {
@@ -301,12 +303,8 @@ void sub_0000000140594230()
                                     sub_0000000140595670(pLocal20);
                                     if (g_0000000149DCEA34 > 0)
                                     {
-                                        void* pLocal39 = &s_t149DCEA58;
-                                        Object_14048C4A0* pLocal40 = (Object_14048C4A0*)sub_000000014048D3C0(pLocal39);
-                                        void* pLocal41 = sub_000000014048D490(pLocal39);
-                                        for (; pLocal40 != pLocal41; pLocal40 = pLocal40 + 1)
+                                        for (void* pLocal42 : s_t149DCEA58)
                                         {
-                                            void* pLocal42 = (*(void **)&pLocal40->n00);
                                             sub_0000000140595670(pLocal42);
                                         }
                                     }

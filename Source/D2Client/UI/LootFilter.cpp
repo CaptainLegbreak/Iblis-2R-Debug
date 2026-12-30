@@ -994,20 +994,17 @@ bool sub_00000001406427E0(Object_1406427E0* pArg1, void* pArg2)
     if (((Object_1406427E0_2 *)tLocal2.itemStats)->n13A)
         return true;
     unsigned char nLocal3 = 0;
-    Object_14046E160* pLocal4 = (Object_14046E160*)sub_0000000140479BC0(pLocal1);
-    Object_140471D70* pLocal5 = (Object_140471D70*)sub_0000000140646A90(pLocal4);
-    for (Object_140471D70* pLocal6 = (Object_140471D70*)sub_0000000140646EC0(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+    for (Object_140471D70& tLocal7 : *((Object_14046E160*)sub_0000000140479BC0(pLocal1)))
     {
-        Object_140471D70* pLocal7 = pLocal5;
-        if (!sub_00000001406463B0(pLocal7))
+        if (!sub_00000001406463B0(&tLocal7))
             continue;
-        if (nLocal3 && !sub_0000000140646410((Object_140471D70*)pLocal7))
+        if (nLocal3 && !sub_0000000140646410((Object_140471D70*)(&tLocal7)))
             continue;
-        bool bLocal8 = sub_00000001406408C0((Object_140471D70*)pLocal7, (D2LootFilterItemDataStrc*)(&tLocal2));
+        bool bLocal8 = sub_00000001406408C0((Object_140471D70*)(&tLocal7), (D2LootFilterItemDataStrc*)(&tLocal2));
         unsigned char* pLocal9 = (unsigned char*)(&bLocal8);
         if (*pLocal9)
         {
-            if (sub_0000000140646410((Object_140471D70*)pLocal7))
+            if (sub_0000000140646410((Object_140471D70*)(&tLocal7)))
                 return true;
             else
                 nLocal3 = 1;

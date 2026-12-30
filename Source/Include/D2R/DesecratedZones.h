@@ -25,6 +25,8 @@ struct D2UniqueModBoosts
     unsigned long long nCapacity;           // 0x10
     char aInline[3 * 12];                   // 0x18  3 of them
     D2UniqueModBoosts();   // 0x0000000140A194A0
+    D2UniqueModBoostStrc* begin();   // 0x0000000140CBEB00
+    D2UniqueModBoostStrc* end();   // 0x0000000140CBEDD0
 };
 struct D2HeraldMinionStrc
 {
@@ -136,6 +138,8 @@ struct D2QueuedLevels
     D2QueuedLevels();   // 0x0000000140BA1FB0
     unsigned long long size() const;   // 0x0000000140C94550
     D2QueuedLevelStrc& operator[](unsigned long long nIndex);   // 0x0000000140C93440
+    D2QueuedLevelStrc* begin();   // 0x0000000140C94150
+    D2QueuedLevelStrc* end();   // 0x0000000140C941A0
 };
 
 // The config. A level of a zone names its difficulties by their place in the config's list of them: normal, nightmare, hell for each of the two versions.
@@ -157,6 +161,8 @@ struct D2ZoneLevels
     unsigned long long nCapacity;           // 0x10
     char aInline[15 * 0x38];                // 0x18  15 of them
     D2ZoneLevels();   // 0x0000000140A19360
+    D2ZoneLevelStrc* begin();   // 0x0000000140A24650
+    D2ZoneLevelStrc* end();   // 0x0000000140A24C30
 };
 struct D2DesecratedZoneStrc
 {
@@ -169,6 +175,8 @@ struct D2ZoneVector
     D2DesecratedZoneStrc* pData;            // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
+    D2DesecratedZoneStrc* begin();   // 0x0000000140A24690
+    D2DesecratedZoneStrc* end();   // 0x0000000140A24C80
 };
 struct D2ZoneGroupStrc
 {
@@ -211,6 +219,8 @@ struct D2ZoneGroups
     D2ZoneGroupStrc* pData;                 // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
+    D2ZoneGroupStrc* begin();   // 0x0000000140A246B0
+    D2ZoneGroupStrc* end();   // 0x0000000140A24CB0
 };
 struct D2DesecrateDifficulties
 {

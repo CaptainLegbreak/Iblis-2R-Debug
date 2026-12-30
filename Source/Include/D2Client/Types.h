@@ -921,6 +921,8 @@ struct Object_140395660
     void* p00;                              // 0x00
     unsigned long long n08;                 // 0x08
     void* p10;                              // 0x10
+    int* begin();   // 0x00000001403963A0
+    int* end();   // 0x00000001403977E0
 };
 
 struct Object_140419960
@@ -946,6 +948,8 @@ struct Object_14048D4C0
     void** p00;                             // 0x00
     long long n08;                          // 0x08
     char _unk0x10[0x28];
+    UNIT** begin();   // 0x000000014048D3C0
+    UNIT** end();   // 0x000000014048D490
 };
 
 struct Object_140390B90
@@ -1072,6 +1076,18 @@ struct Object_14035E6F0
     char _unk0x11[0xF];
 };
 
+// A value in a RapidJSON document (GenericValue, 16 bytes), and the array it gives out to loop over (GenericArray).
+struct RapidJsonValue
+{
+    char _unk0x00[0xE];
+    unsigned short flags;                   // 0x0E
+};
+struct RapidJsonArray
+{
+    RapidJsonValue* value;                  // 0x00
+    RapidJsonValue* begin();                // 0x0000000140450A00
+    RapidJsonValue* end();                  // 0x0000000140450BA0
+};
 struct Object_14035C9C0
 {
     char _unk0x00[0xE];
@@ -1179,11 +1195,14 @@ struct Object_14067A620
     Object_140672AA0* p10;                  // 0x10
 };
 
+struct Object_1403C57E0;
 struct Object_1403E41F0
 {
     Object_1403D1A80* p00;                  // 0x00
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
+    Object_1403C57E0* begin();   // 0x00000001403E4170
+    Object_1403C57E0* end();   // 0x00000001403E4750
 };
 
 struct Object_140667750
@@ -1387,6 +1406,8 @@ struct Object_14046E160
     long long n10;                          // 0x10
     unsigned char n18;                      // 0x18
     char _unk0x19[0x27];
+    Object_140471D70* begin();   // 0x0000000140646A90
+    Object_140471D70* end();   // 0x0000000140646EC0
 };
 
 struct Object_140476160
@@ -2017,11 +2038,14 @@ struct Object_1404AA420
     long long n10;                          // 0x10
 };
 
+struct Object_14056B730_2;
 struct Object_14056B730
 {
     Object_140570D80_1* p00;                // 0x00
     long long n08;                          // 0x08
     long long n10;                          // 0x10
+    Object_14056B730_2* begin();   // 0x0000000140577820
+    Object_14056B730_2* end();   // 0x0000000140577D70
 };
 
 struct Object_1403430F0
@@ -3093,6 +3117,8 @@ struct Object_1403F5FD0
 struct Object_14059A190
 {
     void* _unk0x00[4];
+    int* begin();   // 0x00000001403963C0
+    int* end();   // 0x0000000140397810
 };
 
 struct Object_14040F390
@@ -3324,6 +3350,8 @@ struct Object_140509310_1
     Object_140509310* p00;                  // 0x00
     void* p08;                              // 0x08
     void* _unk0x10[2];
+    Object_140509310* begin();   // 0x0000000140508EC0
+    Object_140509310* end();   // 0x0000000140509310
 };
 
 struct Object_14034D040
@@ -4945,6 +4973,8 @@ struct Object_14041BE50
 struct Object_14046DDC0
 {
     void* _unk0x00[3];
+    Object_14046E160* begin();   // 0x000000014047DDF0
+    Object_14046E160* end();   // 0x000000014047E4F0
 };
 
 struct Object_140415DA0
@@ -5365,6 +5395,8 @@ struct Object_143EECAC0
     Object_143EEBBA0* p00;                  // 0x00
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
+    Object_143EEBBA0* begin();   // 0x0000000143FA9530
+    Object_143EEBBA0* end();   // 0x0000000143FA98D0
 };
 
 struct Object_143EECFC0
@@ -5765,6 +5797,7 @@ struct Object_1408F4520_1
     unsigned char n10;                      // 0x10
 };
 
+struct Object_143F0E9B0_26;
 struct Object_143F106A0
 {
     unsigned char n00;                      // 0x00
@@ -5772,6 +5805,8 @@ struct Object_143F106A0
     unsigned char n08;                      // 0x08
     char _unk0x09[0x7];
     long long _unk0x10[4];
+    Object_143F0E9B0_26* begin();   // 0x0000000143F11610
+    Object_143F0E9B0_26* end();   // 0x0000000143F11620
 };
 
 struct Object_14074B510
@@ -6682,6 +6717,8 @@ struct Object_14060F540
     void** p00;                             // 0x00
     void* m_size;                              // 0x08
     unsigned long long n10;                 // 0x10
+    void** begin();   // 0x000000014060E560
+    void** end();   // 0x000000014060E840
 };
 
 struct Object_1406CB8F0_1

@@ -138,6 +138,8 @@ struct Object_1403977E0
 {
     int* p00;                               // 0x00
     long long n08;                          // 0x08
+    int* begin();   // 0x00000001403963A0
+    int* end();   // 0x00000001403977E0
 };
 struct Object_140397860
 {
@@ -148,10 +150,13 @@ struct Object_140397890
 {
     char _unk0x00[0x18C];
 };
+struct Object_14065F380;
 struct Object_140397890_1
 {
     Object_140397890* p00;                  // 0x00
     void* p08;                              // 0x08
+    Object_14065F380* begin();   // 0x0000000140396420
+    Object_14065F380* end();   // 0x0000000140397890
 };
 struct Object_1403A6350
 {
@@ -191,6 +196,8 @@ struct Object_140420460
 {
     short* p00;                             // 0x00
     long long n08;                          // 0x08
+    short* begin();   // 0x000000014070C780
+    short* end();   // 0x0000000140420460
 };
 struct Object_14048D3E0
 {
@@ -256,10 +263,13 @@ struct Object_1405CE7C0
 {
     char _unk0x00[0x1C0];
 };
+struct Object_14097E110;
 struct Object_1405CE7C0_1
 {
     Object_1405CE7C0* p00;                  // 0x00
     void* p08;                              // 0x08
+    Object_14097E110* begin();   // 0x00000001405CE690
+    Object_14097E110* end();   // 0x00000001405CE7C0
 };
 struct Object_1405DE0D0
 {
@@ -296,10 +306,13 @@ struct Object_14068ADC0
 {
     char _unk0x00[0x8C];
 };
+struct Object_1409624A0_7;
 struct Object_14068ADC0_1
 {
     Object_14068ADC0* p00;                  // 0x00
     void* p08;                              // 0x08
+    Object_1409624A0_7* begin();   // 0x0000000140998B80
+    Object_1409624A0_7* end();   // 0x000000014068ADC0
 };
 struct Object_140735FF0
 {
@@ -355,10 +368,13 @@ struct Object_140999B30
 {
     char _unk0x00[0x144];
 };
+struct D2ItemStatCostTxt;
 struct Object_140999B30_1
 {
     Object_140999B30* p00;                  // 0x00
     void* p08;                              // 0x08
+    D2ItemStatCostTxt* begin();   // 0x0000000140998C60
+    D2ItemStatCostTxt* end();   // 0x0000000140999B30
 };
 struct Object_1409D14A0
 {
@@ -410,10 +426,13 @@ struct Object_140AC9A30
 {
     char _unk0x00[0x4C];
 };
+struct Object_140A8D180;
 struct Object_140AC9A30_1
 {
     Object_140AC9A30* p00;                  // 0x00
     void* p08;                              // 0x08
+    Object_140A8D180* begin();   // 0x0000000140AC8C60
+    Object_140A8D180* end();   // 0x0000000140AC9A30
 };
 struct Object_140ADF5A0
 {

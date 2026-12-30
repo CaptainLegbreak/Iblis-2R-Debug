@@ -213,6 +213,8 @@ struct Object_143F79B20
     int n220;                           // 0x220
     int n224;                           // 0x224
     void* _unk0x228[1];
+    void** begin();   // 0x0000000143F7E6D0
+    void** end();   // 0x0000000143F7E6E0
 };
 struct Object_143F7B360_74
 {
@@ -220,9 +222,6 @@ struct Object_143F7B360_74
     void* p08;                              // 0x08
     int n10;                                // 0x10
     int n14;                                // 0x14
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x47];
-    unsigned char n60;                      // 0x60
 };
 struct Frame_143F79B20_1
 {
@@ -1070,12 +1069,8 @@ void sub_0000000143F79B20(CharacterStatsPanel* pThis, void* pArg2, unsigned char
     tFrame1.tLocal19.p28 = pLocal14;
     tFrame1.tLocal19.p30 = pLocal16;
     tFrame1.tLocal19.p38 = pLocal18;
-    void* pLocal20 = &tFrame1.tLocal19;
-    Object_143F79B20_1* pLocal21 = (Object_143F79B20_1*)sub_0000000143F7E6D0(pLocal20);
-    void* pLocal22 = sub_0000000143F7E6E0(pLocal20);
-    for (; pLocal21 != pLocal22; pLocal21 = (Object_143F79B20_1*)(&pLocal21->n08))
+    for (void* pLocal23 : tFrame1.tLocal19)
     {
-        void* pLocal23 = pLocal21->p00;
         sub_00000001403965F0(sub_00000001407447A0((TextBoxWidget*)pLocal23));
         *(Object_140416A20_1*)(&tFrame1.tLocal19.n40) = *(Object_140416A20_1*)(&pThis->m_defaultTextColor.r);
         *(Object_140416A20_1*)(&((Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal23))->n08) = *(Object_140416A20_1*)(&tFrame1.tLocal19.n40);
@@ -1916,20 +1911,16 @@ void sub_0000000143F7B360(CharacterStatsPanel* pArg1, int nArg2, int nArg3)
         {(void*)"LightningResistanceTitle", (void*)"LightningText", 41, 42},
         {(void*)"PoisonResistanceTitle", (void*)"PoisonText", 45, 46}
     };
-        Object_143F7B360_74* pLocal117 = (Object_143F7B360_74*)aLocal118;
-        Object_143F7B360_74* pLocal119 = (Object_143F7B360_74*)pLocal117;
-        void* pLocal120 = &pLocal117->n60;
-        for (; pLocal119 != pLocal120; pLocal119 = (Object_143F7B360_74*)(&pLocal119->n18))
+        for (Object_143F7B360_74& tLocal121 : *(Object_143F7B360_74 (*)[4])((Object_143F7B360_74*)aLocal118))
         {
-            Object_143F7B360_74* pLocal121 = (Object_143F7B360_74*)pLocal119;
             bool (*pfn)(void*, Values_143F7B360);
-            void* pLocal122 = sub_00000001415B16D0(pArg1, pLocal121->p08);
+            void* pLocal122 = sub_00000001415B16D0(pArg1, tLocal121.p08);
             if (pLocal122 && ((Interface_143F7B360_2*)pLocal122)->vf8(Values_143F7B360{ nArg2, nArg3 }))
             {
                 Object_143F7B360_77 tLocal123;
                 *(D2RectStrc*)(&pArg1->n238) = *(D2RectStrc*)sub_000000014069E3F0(pLocal122, &tLocal123);
                 D2StringStrc tLocal124;
-                String_000000014005D040(&pArg1->n198, sub_0000000140405290(&tLocal124, (UNIT*)pLocal1, pLocal121->n10, pLocal121->n14));
+                String_000000014005D040(&pArg1->n198, sub_0000000140405290(&tLocal124, (UNIT*)pLocal1, tLocal121.n10, tLocal121.n14));
                 FreeBuffer(*(Buffer*)(&tLocal124));
             }
         }

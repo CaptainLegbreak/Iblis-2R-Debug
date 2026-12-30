@@ -273,12 +273,8 @@ int sub_000000014089A7F0(void* pArg1, int nArg2, int nArg3, int nArg4, int nArg5
         }
     }
     int nLocal14 = pLocal6->CltParam[0];
-    Object_14089A7F0_5* pLocal15 = (Object_14089A7F0_5*)(&tLocal8);
-    Object_14089A7F0_6* pLocal16 = (Object_14089A7F0_6*)pLocal15;
-    void* pLocal17 = &pLocal15->n40;
-    for (; pLocal16 != pLocal17; pLocal16 = pLocal16 + 1)
+    for (void* pLocal18 : *(void*(*)[8])(&tLocal8))
     {
-        void* pLocal18 = pLocal16->p00;
         if (!pLocal18)
         {
             break;

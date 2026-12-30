@@ -1179,16 +1179,19 @@ void StopByKey_140178AF0(void* pArg1)
     sub_00000001406058F0((Object_1406058F0_1*)pLocal1);
 }
 
+struct List_14060E560
+{
+    Object_140601A70_1** begin();   // 0x000000014060E560
+    Object_140601A70_1** end();   // 0x000000014060E840
+};
+
 // 0x0000000140601A70
 void* sub_0000000140601A70(int nArg1, unsigned char nArg2)
 {
     unsigned char nLocal1 = 0;
     Object_140421580* pLocal2 = (Object_140421580*)sub_0000000140421DC0(nArg1, &nLocal1, 0);
-    void* pLocal3 = g_0000000149E81B58;
-    Object_140601A70_1** pLocal4 = (Object_140601A70_1**)sub_000000014060E560(pLocal3);
-    for (Object_140601A70_1** pLocal5 = (Object_140601A70_1**)sub_000000014060E840(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140601A70_1* pLocal6 : *(List_14060E560*)g_0000000149E81B58)
     {
-        Object_140601A70_1* pLocal6 = *pLocal4;
         if (pLocal6->n04 == nArg1)
             return pLocal6->p0C;
         if (nArg2 && nLocal1 && pLocal6->n04 == pLocal2->nC7)
@@ -1279,40 +1282,49 @@ void sub_0000000140601E40(void* pArg1, int nArg2, int nArg3, int nArg4)
     sub_0000000140606310((Object_140606310*)pLocal1, (Object_140606310_1*)(&tLocal2));
 }
 
+struct List_14060E560__2
+{
+    Object_140601ED0** begin();   // 0x000000014060E560
+    Object_140601ED0** end();   // 0x000000014060E840
+};
+
 // 0x0000000140601ED0
 void sub_0000000140601ED0(int nArg1)
 {
-    void* pLocal1 = g_0000000149E81B58;
-    Object_140601ED0** pLocal2 = (Object_140601ED0**)sub_000000014060E560(pLocal1);
-    for (Object_140601ED0** pLocal3 = (Object_140601ED0**)sub_000000014060E840(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140601ED0* pLocal4 : *(List_14060E560__2*)g_0000000149E81B58)
     {
-        Object_140601ED0* pLocal4 = *pLocal2;
         if (pLocal4->n04 == nArg1)
             sub_00000001406058F0((Object_1406058F0_1*)pLocal4);
     }
 }
 
+struct List_14060E560__3
+{
+    Object_140601F50** begin();   // 0x000000014060E560
+    Object_140601F50** end();   // 0x000000014060E840
+};
+
 // 0x0000000140601F50
 void sub_0000000140601F50()
 {
-    void* pLocal1 = g_0000000149E81B58;
-    Object_140601F50** pLocal2 = (Object_140601F50**)sub_000000014060E560(pLocal1);
-    for (Object_140601F50** pLocal3 = (Object_140601F50**)sub_000000014060E840(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140601F50* pLocal4 : *(List_14060E560__3*)g_0000000149E81B58)
     {
-        Object_140601F50* pLocal4 = *pLocal2;
         if (sub_00000001406C0230(pLocal4->n04))
             sub_00000001406058F0((Object_1406058F0_1*)pLocal4);
     }
 }
 
+struct List_14060E560__4
+{
+    Object_140601FE0** begin();   // 0x000000014060E560
+    Object_140601FE0** end();   // 0x000000014060E840
+};
+
 // 0x0000000140601FE0
 int sub_0000000140601FE0()
 {
-    void* pLocal1 = g_0000000149E81B58;
-    Object_140601FE0** pLocal2 = (Object_140601FE0**)sub_000000014060E560(pLocal1);
-    for (Object_140601FE0** pLocal3 = (Object_140601FE0**)sub_000000014060E840(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140601FE0* pLocal4 : *(List_14060E560__4*)g_0000000149E81B58)
     {
-        Object_140601FE0* pLocal4 = *pLocal2;
         if (pLocal4->n3C == 2)
             continue;
         if (((unsigned char(*)(int))sub_00000001406C0230)(pLocal4->n04))
@@ -1592,24 +1604,20 @@ void sub_0000000140602E10()
         {
             void* pLocal2;
             sub_000000014044D900(&tLocal1.nA0, &pLocal2);
-            void* pLocal3 = &pLocal2;
-            Object_14035C9C0* pLocal4 = (Object_14035C9C0*)sub_0000000140450A00(pLocal3);
-            void* pLocal5 = sub_0000000140450BA0(pLocal3);
-            for (; pLocal4 != pLocal5; pLocal4 = (Object_14035C9C0*)(&pLocal4->n10))
+            for (RapidJsonValue& tLocal6 : *(RapidJsonArray*)&pLocal2)
             {
-                void* pLocal6 = pLocal4;
-                if (sub_0000000140479BF0(pLocal6, (void*)"Speaker") && sub_0000000140479BF0(pLocal6, (void*)"AudioFileName"))
+                if (sub_0000000140479BF0(&tLocal6, (void*)"Speaker") && sub_0000000140479BF0(&tLocal6, (void*)"AudioFileName"))
                 {
                     unsigned char nLocal8;
                     void* pLocal7 = sub_0000000140335370(&nLocal8);
-                    void* pLocal9 = sub_000000014035E1B0((Object_140354340*)sub_0000000140608690(pLocal6, (void*)"AudioFileName"));
+                    void* pLocal9 = sub_000000014035E1B0((Object_140354340*)sub_0000000140608690(&tLocal6, (void*)"AudioFileName"));
                     Object_140602E10_2 tLocal10;
                     sub_0000000140354F20(&tLocal10, pLocal9, pLocal7);
                     sub_0000000140530F90(&tLocal10, substr((Object_14039A230*)(&tLocal10), &tLocal1.n100, 0, sub_000000014047ED70(&tLocal10, (void*)".", (void*)0xFFFFFFFFFFFFFFFFULL)));
                     FreeBuffer(*(Buffer*)(&tLocal1.n100));
                     Object_14060BE40 tLocal11;
                     sub_000000014060BE40((Object_14060BE40*)(&tLocal11));
-                    sub_000000014060C1D0(&tLocal11, sub_000000014035E1B0((Object_140354340*)sub_0000000140608690(pLocal6, (void*)"Speaker")));
+                    sub_000000014060C1D0(&tLocal11, sub_000000014035E1B0((Object_140354340*)sub_0000000140608690(&tLocal6, (void*)"Speaker")));
                     sub_000000014060C3D0(sub_000000014060C470((Object_14060C470*)g_0000000149E87480, &tLocal10), &tLocal11);
                     sub_000000014060C130(&tLocal11);
                     FreeBuffer_140366EE0(*(Buffer*)(&tLocal10));
@@ -1814,6 +1822,18 @@ void sub_0000000140603D30()
     g_0000000149E87500 = 0;
 }
 
+struct List_14060E560__5
+{
+    Object_140605620_SoundInstHandling** begin();   // 0x000000014060E560
+    Object_140605620_SoundInstHandling** end();   // 0x000000014060E840
+};
+
+struct List_14060E560__6
+{
+    Object_140606310_SoundInstHandling** begin();   // 0x000000014060E560
+    Object_140606310_SoundInstHandling** end();   // 0x000000014060E840
+};
+
 // 0x0000000140603D90
 void SoundInstHandling(unsigned int nArg1)
 {
@@ -1837,11 +1857,8 @@ void SoundInstHandling(unsigned int nArg1)
     void* pLocal8 = sub_000000014060E840(g_0000000149E81B58);
     void* pLocal9 = sub_000000014060E560(g_0000000149E81B58);
     ((void(*)(void*, void*, void*))sub_000000014060B1A0)(pLocal9, pLocal8, pLocal7);
-    void* pLocal10 = g_0000000149E81B58;
-    Object_140605620_SoundInstHandling** pLocal11 = (Object_140605620_SoundInstHandling**)sub_000000014060E560(pLocal10);
-    for (Object_140605620_SoundInstHandling** pLocal12 = (Object_140605620_SoundInstHandling**)sub_000000014060E840(pLocal10); pLocal11 != pLocal12; ++pLocal11)
+    for (Object_140605620_SoundInstHandling* pLocal13 : *(List_14060E560__5*)g_0000000149E81B58)
     {
-        Object_140605620_SoundInstHandling* pLocal13 = *pLocal11;
         if (pLocal13->n4A == 0 || sub_0000000140605620((Object_140605620*)pLocal13))
             continue;
         if (pLocal13->n3C == 0)
@@ -1849,11 +1866,8 @@ void SoundInstHandling(unsigned int nArg1)
         if (pLocal13->n3C == 1)
             sub_00000001406059E0((Object_1406059E0*)pLocal13);
     }
-    void* pLocal14 = g_0000000149E81B58;
-    Object_140606310_SoundInstHandling** pLocal15 = (Object_140606310_SoundInstHandling**)sub_000000014060E560(pLocal14);
-    for (Object_140606310_SoundInstHandling** pLocal16 = (Object_140606310_SoundInstHandling**)sub_000000014060E840(pLocal14); pLocal15 != pLocal16; ++pLocal15)
+    for (Object_140606310_SoundInstHandling* pLocal17 : *(List_14060E560__6*)g_0000000149E81B58)
     {
-        Object_140606310_SoundInstHandling* pLocal17 = *pLocal15;
         Object_140421580* pLocal18 = (Object_140421580*)sub_0000000140421DC0(pLocal17->n04, nullptr, 0);
         int nLocal19 = 1;
         if (sub_0000000140421BE0(pLocal17->n04) && !sub_0000000142A47E70(sub_0000000140580060()) && !sub_0000000140486760())
@@ -1967,21 +1981,15 @@ void SoundInstHandling(unsigned int nArg1)
             SoundChannelSetLocation(pLocal17->hChannel, 0);
         }
     }
-    Object_14060F540* pLocal40 = &tLocal2;
-    void** pLocal41 = (void**)sub_000000014060E560(pLocal40);
-    for (void** pLocal42 = (void**)sub_000000014060E840(pLocal40); pLocal41 != pLocal42; ++pLocal41)
+    for (void* pLocal43 : tLocal2)
     {
-        void* pLocal43 = *pLocal41;
         sub_0000000140605A40((int*)pLocal43);
     }
     sub_000000014060E5A0(&tLocal2);
     int nLocal44 = sub_0000000140368DA0();
     int nLocal45 = 0;
-    void* pLocal46 = g_0000000149E81B58;
-    Object_140605620_SoundInstHandling** pLocal47 = (Object_140605620_SoundInstHandling**)sub_000000014060E560(pLocal46);
-    for (Object_140605620_SoundInstHandling** pLocal48 = (Object_140605620_SoundInstHandling**)sub_000000014060E840(pLocal46); pLocal47 != pLocal48; ++pLocal47)
+    for (Object_140605620_SoundInstHandling* pLocal49 : *(List_14060E560__5*)g_0000000149E81B58)
     {
-        Object_140605620_SoundInstHandling* pLocal49 = *pLocal47;
         if (((Object_140421580*)sub_0000000140421DC0(pLocal49->n04, nullptr, 0))->aAF[1] & gdwBitMasks[2] && !sub_0000000140605620((Object_140605620*)pLocal49))
         {
             nLocal45 = 1;
@@ -2036,14 +2044,17 @@ int sub_0000000140604A30(Object_140604A30* pArg1, Object_140604A30_1* pArg2, int
     return pArg1->p0C > pArg2->p0C ? 1 : 0;
 }
 
+struct List_14060E560__7
+{
+    Object_140604BC0** begin();   // 0x000000014060E560
+    Object_140604BC0** end();   // 0x000000014060E840
+};
+
 // 0x0000000140604BC0
 void sub_0000000140604BC0(int nArg1, int nArg2)
 {
-    void* pLocal1 = g_0000000149E81B58;
-    Object_140604BC0** pLocal2 = (Object_140604BC0**)sub_000000014060E560(pLocal1);
-    for (Object_140604BC0** pLocal3 = (Object_140604BC0**)sub_000000014060E840(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140604BC0* pLocal4 : *(List_14060E560__7*)g_0000000149E81B58)
     {
-        Object_140604BC0* pLocal4 = *pLocal2;
         if (!sub_00000001406C02B0(pLocal4->n04))
             continue;
         if (((bool(*)(void*, int))AllOf)(pLocal4->p0C, nArg1))
@@ -2073,14 +2084,17 @@ void sub_0000000140604DD0(void* pArg1, int nArg2)
     pLocal1->n4E = nArg2;
 }
 
+struct List_14060E560__8
+{
+    Object_140604E10** begin();   // 0x000000014060E560
+    Object_140604E10** end();   // 0x000000014060E840
+};
+
 // 0x0000000140604E10
 void sub_0000000140604E10()
 {
-    void* pLocal1 = g_0000000149E81B58;
-    Object_140604E10** pLocal2 = (Object_140604E10**)sub_000000014060E560(pLocal1);
-    for (Object_140604E10** pLocal3 = (Object_140604E10**)sub_000000014060E840(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_140604E10* pLocal4 : *(List_14060E560__8*)g_0000000149E81B58)
     {
-        Object_140604E10* pLocal4 = *pLocal2;
         if (!pLocal4 || !pLocal4->p34 || sub_0000000140608580(&pLocal4->p34->n00, nullptr))
             continue;
         Object_140421580* pLocal5 = (Object_140421580*)sub_0000000140421DC0(pLocal4->n04, nullptr, 1);
@@ -2246,16 +2260,19 @@ static void* sub_0000000140605750()
     return 0;
 }
 
+struct List_14060E560__9
+{
+    Object_140605860** begin();   // 0x000000014060E560
+    Object_140605860** end();   // 0x000000014060E840
+};
+
 // 0x0000000140605860
 void* sub_0000000140605860(void* pArg1)
 {
     if (pArg1)
     {
-        void* pLocal1 = g_0000000149E81B58;
-        Object_140605860** pLocal2 = (Object_140605860**)sub_000000014060E560(pLocal1);
-        for (Object_140605860** pLocal3 = (Object_140605860**)sub_000000014060E840(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+        for (Object_140605860* pLocal4 : *(List_14060E560__9*)g_0000000149E81B58)
         {
-            Object_140605860* pLocal4 = *pLocal2;
             if (pLocal4->p0C == pArg1)
                 return pLocal4;
         }
@@ -2312,15 +2329,18 @@ static void sub_0000000140605A40(int* pArg1)
     *pArg1 = 0;
 }
 
+struct List_14060E560__10
+{
+    Object_140605AE0** begin();   // 0x000000014060E560
+    Object_140605AE0** end();   // 0x000000014060E840
+};
+
 // 0x0000000140605AE0
 static void* sub_0000000140605AE0(int nArg1, void* pArg2, Object_140605AE0* pArg3)
 {
     Object_140605AE0* pLocal1 = nullptr;
-    void* pLocal2 = g_0000000149E81B58;
-    Object_140605AE0** pLocal3 = (Object_140605AE0**)sub_000000014060E560(pLocal2);
-    for (Object_140605AE0** pLocal4 = (Object_140605AE0**)sub_000000014060E840(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (Object_140605AE0* pLocal5 : *(List_14060E560__10*)g_0000000149E81B58)
     {
-        Object_140605AE0* pLocal5 = *pLocal3;
         Object_140421580* pLocal6 = (Object_140421580*)sub_0000000140421DC0(pLocal5->n04, nullptr, 0);
         if (pLocal6->nC7 != nArg1)
             continue;

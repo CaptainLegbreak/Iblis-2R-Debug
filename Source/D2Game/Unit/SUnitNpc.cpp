@@ -1749,11 +1749,8 @@ bool sub_0000000140DF90D0(UNIT* pArg1)
     TStats* pLocal1 = nullptr;
     bool bLocal2 = false;
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    Object_140420460* pLocal4 = (Object_140420460*)(&pLocal3->n450);
-    short* pLocal5 = (short*)sub_000000014070C780(pLocal4);
-    for (short* pLocal6 = (short*)sub_0000000140420460(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+    for (short nLocal7 : *((Object_140420460*)(&pLocal3->n450)))
     {
-        short nLocal7 = *pLocal5;
         if (StatsGetState(pArg1, nLocal7))
         {
             pLocal1 = STATLIST_GetStatListFromUnitAndState((UNIT*)(pArg1), nLocal7);

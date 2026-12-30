@@ -1404,16 +1404,19 @@ void* sub_000000014090D9B0(Object_14090C150* pArg1)
     return pLocal1->p08;
 }
 
+struct List_140910580
+{
+    void** begin();   // 0x0000000140910580
+    void** end();   // 0x0000000140910670
+};
+
 // 0x000000014090DA00
 int sub_000000014090DA00(Object_14090DA00_1* pArg1, Object_14090DA00* pArg2)
 {
     Object_14090DA00* pLocal1 = pArg2;
     Object_14090DA00_1* pLocal2 = pArg1;
-    void* pLocal3 = &pLocal1->n68;
-    void** pLocal4 = (void**)sub_0000000140910580(pLocal3);
-    for (void** pLocal5 = (void**)sub_0000000140910670(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (void* pLocal6 : *(List_140910580*)&pLocal1->n68)
     {
-        void* pLocal6 = *pLocal4;
         void* pLocal7 = sub_0000000140910670(&pLocal2->n68);
         void* pLocal8 = sub_0000000140910580(&pLocal2->n68);
         void* pLocal9 = sub_000000014090FCD0(pLocal8, pLocal7, &pLocal6);
@@ -1696,11 +1699,8 @@ void* sub_000000014090E5C0(void* pArg1, int nArg2)
 // 0x000000014090E630
 static int sValidateClients(ROOM* pArg1)
 {
-    void* pLocal1 = &pArg1->hClients;
-    void** pLocal2 = (void**)sub_0000000140910580(pLocal1);
-    for (void** pLocal3 = (void**)sub_0000000140910670(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (void* pLocal4 : *(List_140910580*)&pArg1->hClients)
     {
-        void* pLocal4 = *pLocal2;
         if (0)
             sub_000000014090FB50(&pLocal4);
         (void)(pLocal4 || (_wassert((const wchar_t*)L"client != nullptr", (const wchar_t*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp", 0x493), 0));

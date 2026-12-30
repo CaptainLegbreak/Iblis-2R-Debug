@@ -132,6 +132,7 @@ struct Object_14048CE10
     int n00;                                // 0x00
     int n04;                                // 0x04
 };
+struct UNIT;
 struct Object_140AE6180
 {
     void* _unk0x00[3];
@@ -142,6 +143,8 @@ struct Object_140AE6180
     int n34;                                // 0x34
     int n38;                                // 0x38
     int n3C;                                // 0x3C
+    UNIT** begin();   // 0x000000014048D3C0
+    UNIT** end();   // 0x000000014048D490
 };
 struct sub_000000014048CB30_Pair
 {
@@ -922,11 +925,8 @@ static void* SELECT_FindSkillTarget(unsigned char nArg1, void* pArg2, UNIT* pArg
     tLocal5.n3C = 9;
     UNITFINDS_InitializeUnitFindData(nArg1, &tLocal5);
     int nLocal6 = 10;
-    Object_140AE6180* pLocal7 = &tLocal5;
-    UNIT** pLocal8 = (UNIT**)sub_000000014048D3C0(pLocal7);
-    for (UNIT** pLocal9 = (UNIT**)sub_000000014048D490(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (UNIT* pLocal10 : tLocal5)
     {
-        UNIT* pLocal10 = *pLocal8;
         int nLocal11 = sub_00000001409A27E0(pLocal10, *pArg4, *pArg5);
         if (CUNIT_IsUnitSelectable(pLocal10, 0, 0, -1, nLocal3) && nLocal11 < nLocal6)
         {

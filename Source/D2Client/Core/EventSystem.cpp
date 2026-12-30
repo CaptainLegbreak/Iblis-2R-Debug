@@ -129,6 +129,8 @@ struct Object_1403EECA0
     Object_1403EB640* p00;                  // 0x00
     long long n08;                          // 0x08
     long long n10;                          // 0x10
+    Object_1403EB640* begin();   // 0x00000001403EE5D0
+    Object_1403EB640* end();   // 0x00000001403EE820
 };
 struct Object_1403E7990
 {
@@ -1050,13 +1052,9 @@ static unsigned char sub_00000001403E8D40(D2EventManagerStrc* pArg1, int nArg2, 
     Object_1403EECA0 tLocal13;
     ((void*(*)(void*, void*, void*, void*, void*))sub_00000001403EA260)(&tLocal13, pLocal6, pLocal12, sub_00000001403EC000(&nLocal14), 0);
     unsigned char nLocal15 = 0;
-    void* pLocal16 = &tLocal13;
-    Object_1403EB640* pLocal17 = (Object_1403EB640*)sub_00000001403EE5D0(pLocal16);
-    void* pLocal18 = sub_00000001403EE820((Object_1403EECA0*)pLocal16);
-    for (; pLocal17 != pLocal18; pLocal17 = pLocal17 + 1)
+    for (Object_1403EB640& tLocal19 : tLocal13)
     {
-        Object_1403EB640* pLocal19 = (Object_1403EB640*)pLocal17;
-        if (((bool (*)(void*))pLocal19->p08)(pArg3))
+        if (((bool (*)(void*))tLocal19.p08)(pArg3))
         {
             nLocal15 = 1;
             break;

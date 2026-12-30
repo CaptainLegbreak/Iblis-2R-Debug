@@ -102,7 +102,6 @@ struct Object_143F7EBD0_10
 struct Object_143F7EBD0_3
 {
     char _unk0x00[0x144];
-    unsigned char n144;                     // 0x144
 };
 struct Object_143F7FA20_6
 {
@@ -316,6 +315,18 @@ void sub_0000000143F7E7A0(D2UIWidgetStrc* pArg1, Object_143F7E7A0* pArg2)
 static void* sub_0000000143F80710(void* pArg1, void* pArg2);
 
 
+struct List_140998C60
+{
+    Object_143F7EBD0_3* begin();   // 0x0000000140998C60
+    Object_143F7EBD0_3* end();   // 0x0000000140999B30
+};
+
+struct List_140998C60__2
+{
+    D2ItemStatCostTxt* begin();   // 0x0000000140998C60
+    D2ItemStatCostTxt* end();   // 0x0000000140999B30
+};
+
 // 0x0000000143F7EBD0
 void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
 {
@@ -328,12 +339,8 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
         return;
     }
     int nLocal3 = 0;
-    void* pLocal4 = &pThis->n178;
-    Object_143F7EBD0_3* pLocal5 = (Object_143F7EBD0_3*)sub_0000000140998C60(pLocal4);
-    void* pLocal6 = sub_0000000140999B30((Object_140999B30_1*)pLocal4);
-    for (; pLocal5 != pLocal6; pLocal5 = (Object_143F7EBD0_3*)(&pLocal5->n144))
+    for (Object_143F7EBD0_3& tLocal7 : *(List_140998C60*)&pThis->n178)
     {
-        void* pLocal7 = pLocal5;
         void* pLocal8 = pThis->p170;
         void* pLocal9 = sub_00000001407BC9C0((ListWidget*)pLocal8, nLocal3);
         void* pLocal10 = sub_00000001406994F0(pLocal9, (void*)"StatText");
@@ -341,7 +348,7 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
         if (BC_VERIFY_TEXT(pLocal10, "statsTextbox"))
         {
             D2StringStrc tLocal12;
-            void* pLocal11 = sub_0000000143F7FA20(pThis, &tLocal12, (Object_1408E0D90*)pLocal7);
+            void* pLocal11 = sub_0000000143F7FA20(pThis, &tLocal12, (Object_1408E0D90*)(&tLocal7));
             Object_143F7EBD0_5 tLocal13;
             ((sub_00000001403C03E0_Pair*)pLocal11)->Make(&tLocal13);
             ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal10, &tLocal13);
@@ -350,28 +357,20 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
         ++nLocal3;
     }
     sub_000000014059C2D0(&pThis->n1A8);
-    void* pLocal14 = &pThis->n190;
-    Object_143F7EBD0_3* pLocal15 = (Object_143F7EBD0_3*)sub_0000000140998C60(pLocal14);
-    void* pLocal16 = sub_0000000140999B30((Object_140999B30_1*)pLocal14);
-    for (; pLocal15 != pLocal16; pLocal15 = (Object_143F7EBD0_3*)(&pLocal15->n144))
+    for (D2ItemStatCostTxt& tLocal17 : *(List_140998C60__2*)&pThis->n190)
     {
-        D2ItemStatCostTxt* pLocal17 = (D2ItemStatCostTxt*)pLocal15;
-        if (sub_0000000143F7F990(pThis, (D2ItemStatCostTxt*)pLocal17))
+        if (sub_0000000143F7F990(pThis, (D2ItemStatCostTxt*)(&tLocal17)))
         {
             void* pLocal18 = &pThis->n1A8;
-            int nLocal19 = pLocal17->stat;
+            int nLocal19 = tLocal17.stat;
             sub_0000000140398420(pLocal18, &nLocal19);
         }
     }
     if (sub_0000000143F81280(&pThis->n1C0, &pThis->n1A8))
     {
-        void* pLocal20 = &pThis->n190;
-        Object_143F7EBD0_3* pLocal21 = (Object_143F7EBD0_3*)sub_0000000140998C60(pLocal20);
-        void* pLocal22 = sub_0000000140999B30((Object_140999B30_1*)pLocal20);
-        for (; pLocal21 != pLocal22; pLocal21 = (Object_143F7EBD0_3*)(&pLocal21->n144))
+        for (Object_143F7EBD0_3& tLocal23 : *(List_140998C60*)&pThis->n190)
         {
-            void* pLocal23 = pLocal21;
-            int nLocal24 = sub_0000000143F7F990(pThis, (D2ItemStatCostTxt*)pLocal23);
+            int nLocal24 = sub_0000000143F7F990(pThis, (D2ItemStatCostTxt*)(&tLocal23));
             if (nLocal24)
             {
                 void* pLocal25 = pThis->p170;
@@ -381,7 +380,7 @@ void sub_0000000143F7EBD0(AdvancedStatsPanel* pThis)
                 if (BC_VERIFY_TEXT(pLocal27, "statsTextbox"))
                 {
                     D2StringStrc tLocal29;
-                    void* pLocal28 = sub_0000000143F7FA20(pThis, &tLocal29, (Object_1408E0D90*)pLocal23);
+                    void* pLocal28 = sub_0000000143F7FA20(pThis, &tLocal29, (Object_1408E0D90*)(&tLocal23));
                     Object_143F7EBD0_10 tLocal30;
                     ((sub_00000001403C03E0_Pair*)pLocal28)->Make(&tLocal30);
                     ((void(*)(TextBoxWidget*, void*))sub_00000001415D8460)((TextBoxWidget*)pLocal27, &tLocal30);
@@ -459,33 +458,27 @@ void sub_0000000143F7F590(AdvancedStatsPanel* pArg1)
     sub_0000000140999340(&pArg1->n178);
     sub_0000000140999340(&pArg1->n190);
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
-    Object_140999B30_1* pLocal2 = (Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl);
-    D2ItemStatCostTxt* pLocal3 = (D2ItemStatCostTxt*)sub_0000000140998C60(pLocal2);
-    for (D2ItemStatCostTxt* pLocal4 = (D2ItemStatCostTxt*)sub_0000000140999B30(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (D2ItemStatCostTxt& tLocal5 : *((Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl)))
     {
-        D2ItemStatCostTxt* pLocal5 = pLocal3;
-        if (pLocal5->advdisplay == 1)
+        if (tLocal5.advdisplay == 1)
         {
             Object_140395660* pLocal6 = (Object_140395660*)(&pArg1->n178);
-            sub_0000000143F81CF0(pLocal6, pLocal5);
-            sub_0000000143F7F790(pArg1, pLocal5);
+            sub_0000000143F81CF0(pLocal6, &tLocal5);
+            sub_0000000143F7F790(pArg1, &tLocal5);
         }
     }
     sub_000000014059C2D0(&pArg1->n1C0);
-    Object_140999B30_1* pLocal7 = (Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl);
-    D2ItemStatCostTxt* pLocal8 = (D2ItemStatCostTxt*)sub_0000000140998C60(pLocal7);
-    for (D2ItemStatCostTxt* pLocal9 = (D2ItemStatCostTxt*)sub_0000000140999B30(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (D2ItemStatCostTxt& tLocal10 : *((Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl)))
     {
-        D2ItemStatCostTxt* pLocal10 = pLocal8;
-        if (pLocal10->advdisplay == 2)
+        if (tLocal10.advdisplay == 2)
         {
             Object_140395660* pLocal11 = (Object_140395660*)(&pArg1->n190);
-            sub_0000000143F81CF0(pLocal11, pLocal10);
-            if (sub_0000000143F7F990(pArg1, (D2ItemStatCostTxt*)pLocal10))
+            sub_0000000143F81CF0(pLocal11, &tLocal10);
+            if (sub_0000000143F7F990(pArg1, (D2ItemStatCostTxt*)(&tLocal10)))
             {
-                sub_0000000143F7F790(pArg1, pLocal10);
+                sub_0000000143F7F790(pArg1, &tLocal10);
                 void* pLocal12 = &pArg1->n1C0;
-                int nLocal13 = pLocal10->stat;
+                int nLocal13 = tLocal10.stat;
                 sub_0000000140398420(pLocal12, &nLocal13);
             }
         }

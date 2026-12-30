@@ -2211,19 +2211,28 @@ static int sub_00000001406A8950(Object_1406A8950* pArg1, void* pArg2)
     return 1;
 }
 
+struct Iter_1406B1D90
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_1406A8DA0_2& operator*();   // 0x00000001406AF160
+    Iter_1406B1D90& operator++();   // 0x00000001406AF1C0
+    bool operator!=(const Iter_1406B1D90&);   // 0x00000001406AEE60
+};
+struct List_1406B1D90
+{
+    Iter_1406B1D90 begin();   // 0x00000001406B1D90
+    Iter_1406B1D90 end();   // 0x00000001406B2400
+};
+
 // 0x00000001406A8DA0
 int sub_00000001406A8DA0(int nArg1)
 {
-    void* pLocal1 = g_0000000149E89D18;
-    Object_1406A50C0 tLocal2;
-    sub_00000001406B1D90(pLocal1, &tLocal2);
-    Object_1406A50C0_1 tLocal3;
-    sub_00000001406B2400(pLocal1, &tLocal3);
-    for (; sub_00000001406AEE60(&tLocal2, &tLocal3); sub_00000001406AF1C0(&tLocal2))
+    for (Object_1406A8DA0_2& tLocal4 : *(List_1406B1D90*)g_0000000149E89D18)
     {
-        Object_1406A8DA0_2* pLocal4 = (Object_1406A8DA0_2*)sub_00000001406AF160(&tLocal2);
-        if (pLocal4->n04 == nArg1)
-            return pLocal4->n00;
+        if (tLocal4.n04 == nArg1)
+            return tLocal4.n00;
     }
     return -1;
 }
@@ -2561,26 +2570,28 @@ static bool sub_00000001406A9E80(void* pArg1)
     return *(bool*)&nLocal21;
 }
 
+struct List_1406B1ED0
+{
+    Object_1406AA210* begin();   // 0x00000001406B1ED0
+    Object_1406AA210* end();   // 0x00000001406B24C0
+};
+
 // 0x00000001406AA210
 static void sub_00000001406AA210(void* pArg1)
 {
     void* pLocal1 = g_0000000149E89C98;
-    void* pLocal2 = pLocal1;
-    Object_1406AA210* pLocal3 = (Object_1406AA210*)sub_00000001406B1ED0(pLocal2);
-    void* pLocal4 = sub_00000001406B24C0(pLocal2);
-    for (; pLocal3 != pLocal4; pLocal3 = pLocal3 + 1)
+    for (Object_1406AA210& tLocal5 : *(List_1406B1ED0*)pLocal1)
     {
-        Object_1406AA210* pLocal5 = (Object_1406AA210*)pLocal3;
-        void* pItem = UnitGetFromId(pLocal5->n00, 4);
+        void* pItem = UnitGetFromId(tLocal5.n00, 4);
 #line 1293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
         BC_ASSERT(pItem);
         Object_1406AA210_2 tLocal7;
         sub_0000000140A6A180((Object_140A6A180*)(&tLocal7), pItem);
-        if (ITEM_LOCATION_EQUALS((Object_1404D2BA0*)(&tLocal7), (Object_1404D28A0*)(&pLocal5->n04)))
+        if (ITEM_LOCATION_EQUALS((Object_1404D2BA0*)(&tLocal7), (Object_1404D28A0*)(&tLocal5.n04)))
         {
             continue;
         }
-        if (tLocal7.n00 == 1 && (tLocal7.n0C == 5 || tLocal7.n0C == 12 || tLocal7.n0C == 4 || tLocal7.n0C == 11) && tLocal7.n00 == pLocal5->n04 && tLocal7.n0C == pLocal5->n10)
+        if (tLocal7.n00 == 1 && (tLocal7.n0C == 5 || tLocal7.n0C == 12 || tLocal7.n0C == 4 || tLocal7.n0C == 11) && tLocal7.n00 == tLocal5.n04 && tLocal7.n0C == tLocal5.n10)
         {
             continue;
         }
@@ -2593,7 +2604,7 @@ static void sub_00000001406AA210(void* pArg1)
         unsigned char nLocal10 = ItemGetInvPage((UNIT*)pItem);
         unsigned char nLocal11 = ItemGetBodyLoc((UNIT*)pItem);
         unsigned char nLocal12 = (unsigned char)UnitGetMode((UNIT const*)pItem);
-        sub_00000001406AD7E0((Object_1406AD7E0*)pArg1, &pLocal5->n00, &nLocal12, &nLocal11, &nLocal10, &nLocal9, &nLocal8);
+        sub_00000001406AD7E0((Object_1406AD7E0*)pArg1, &tLocal5.n00, &nLocal12, &nLocal11, &nLocal10, &nLocal9, &nLocal8);
     }
 }
 
@@ -2627,15 +2638,9 @@ static void sub_00000001406AA3F0(void* pArg1, void* pArg2)
 static void sub_00000001406AA590(UNIT* pArg1)
 {
     D2InventoryStrc* pLocal1 = UnitGetInventoryEx(pArg1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"), 0x598);
-    void* pLocal2 = g_0000000149E89D18;
-    Object_1406A50C0 tLocal3;
-    sub_00000001406B1D90(pLocal2, &tLocal3);
-    Object_1406AA590_1 tLocal4;
-    sub_00000001406B2400(pLocal2, &tLocal4);
-    for (; sub_00000001406AEE60(&tLocal3, &tLocal4); sub_00000001406AF1C0(&tLocal3))
+    for (Object_1406A8DA0_2& tLocal5 : *(List_1406B1D90*)g_0000000149E89D18)
     {
-        Object_1406A8DA0_2* pLocal5 = (Object_1406A8DA0_2*)sub_00000001406AF160(&tLocal3);
-        int nLocal6 = pLocal5->n04;
+        int nLocal6 = tLocal5.n04;
         void* pLocal7 = sub_000000014039C7B0(nLocal6, 4);
         if (!pLocal7)
             continue;

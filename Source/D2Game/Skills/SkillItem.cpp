@@ -1340,21 +1340,18 @@ static bool sub_0000000140E6AA60(D2GameStrc* game, UNIT* pArg2, UNIT* pArg3)
     sub_0000000140BF7DC0(pArg2, spellState, 0);
     sub_00000001409164B0(pLocal4, game->nFrame + nLocal3 + frameLength);
     EVENT_SetEvent(game, (Unit*)pArg2, 12, game->nFrame + nLocal3 + frameLength, 0, 0, 0);
-    Object_140E6AA60* pLocal7 = (Object_140E6AA60*)((unsigned char*)&itemStats->stat);
-    Object_140E6AA60* pLocal8 = pLocal7;
-    for (Object_140E6AA60* pLocal9 = pLocal7 + 3; pLocal8 != pLocal9; ++pLocal8)
+    for (Object_140E6AA60& tLocal10 : *(Object_140E6AA60 (*)[3])((unsigned char*)&itemStats->stat))
     {
-        Object_140E6AA60* pLocal10 = pLocal8;
-        if (pLocal10->n00 < 0)
+        if (tLocal10.n00 < 0)
             continue;
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        if (!BC_VERIFY_TEXT(((void*)DataTablesGetItemStatCost(game->gameVersion, pLocal10->n00)), "DataTablesGetStatsDesc(game->gameVersion, stat)"))
+        if (!BC_VERIFY_TEXT(((void*)DataTablesGetItemStatCost(game->gameVersion, tLocal10.n00)), "DataTablesGetStatsDesc(game->gameVersion, stat)"))
             continue;
-        int nLocal11 = sub_0000000140AE77B0(game->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&itemStats->calc)[(long long)pLocal10 - (long long)((unsigned char*)&itemStats->stat) >> 1]));
+        int nLocal11 = sub_0000000140AE77B0(game->gameVersion, pArg2, pArg3, (unsigned int)(((int*)&itemStats->calc)[(long long)(&tLocal10) - (long long)((unsigned char*)&itemStats->stat) >> 1]));
         if (nLocal11 != 0)
         {
-            StatListSetStat(game->gameVersion, pLocal4, pLocal10->n00, nLocal11, 0);
-            if (pLocal10->n00 == 28 && nLocal11 > 0)
+            StatListSetStat(game->gameVersion, pLocal4, tLocal10.n00, nLocal11, 0);
+            if (tLocal10.n00 == 28 && nLocal11 > 0)
             {
                 int nLocal12 = StatsGetCurrentStat(pArg2, 11, 0);
                 if (StatsGetCurrentStat(pArg2, 10, 0) < nLocal12)
@@ -1371,23 +1368,17 @@ static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     sub_0000000140E6FCC0(pArg2);
     sub_0000000140E6FDC0(pArg3);
     sub_0000000140E71000(pArg3, sub_0000000140C820E0(&pArg1->desecratedZonesData));
-    void* pLocal1 = &pArg1->desecratedZonesData;
-    D2DesecratedLevelStrc* pLocal2 = (D2DesecratedLevelStrc*)sub_0000000140C94130(pLocal1);
-    for (D2DesecratedLevelStrc* pLocal3 = (D2DesecratedLevelStrc*)sub_0000000140C94170(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (D2DesecratedLevelStrc& tLocal4 : pArg1->desecratedZonesData)
     {
-        D2DesecratedLevelStrc* pLocal4 = pLocal2;
         Object_140E6AF40_2 tLocal5;
-        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal5, &pLocal4->zoneId);
+        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal5, &tLocal4.zoneId);
         Object_140E6AF40_3 tLocal6;
-        sub_0000000140E702C0(pArg3, &tLocal6, &pLocal4->levelId);
+        sub_0000000140E702C0(pArg3, &tLocal6, &tLocal4.levelId);
     }
-    D2QueuedLevels* pLocal7 = (D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels;
-    D2QueuedLevelStrc* pLocal8 = (D2QueuedLevelStrc*)sub_0000000140C94150(pLocal7);
-    for (D2QueuedLevelStrc* pLocal9 = (D2QueuedLevelStrc*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (D2QueuedLevelStrc& tLocal10 : *((D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels))
     {
-        D2QueuedLevelStrc* pLocal10 = pLocal8;
         Object_140E6AF40_2 tLocal11;
-        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal11, &pLocal10->level.zoneId);
+        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal11, &tLocal10.level.zoneId);
     }
 }
 
@@ -1523,24 +1514,21 @@ bool sub_0000000140E6B660(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
     if (!BC_VERIFY(itemStats))
         return false;
     unsigned char nLocal3 = 0;
-    Object_140E6B660_1* pLocal4 = (Object_140E6B660_1*)(&itemStats->cstate1);
-    Object_140E6B660_1* pLocal5 = pLocal4;
-    for (Object_140E6B660_1* pLocal6 = pLocal4 + 2; pLocal5 != pLocal6; ++pLocal5)
+    for (Object_140E6B660_1& tLocal7 : *(Object_140E6B660_1 (*)[2])(&itemStats->cstate1))
     {
-        Object_140E6B660_1* pLocal7 = pLocal5;
-        if (pLocal7->n00 < 0)
+        if (tLocal7.n00 < 0)
             continue;
 #line 744 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        if (BC_VERIFY_TEXT(pLocal7->n00 > 0 && pLocal7->n00 < DataTablesGetNumStates(pArg1->gameVersion), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
+        if (BC_VERIFY_TEXT(tLocal7.n00 > 0 && tLocal7.n00 < DataTablesGetNumStates(pArg1->gameVersion), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
         {
-            TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg2, pLocal7->n00);
+            TStats* pLocal8 = STATLIST_GetStatListFromUnitAndState(pArg2, tLocal7.n00);
             if (pLocal8)
             {
                 sub_00000001409160B0(pArg2, pLocal8);
                 sub_00000001409147C0(pArg1->gameVersion, pLocal8);
             }
-            if (StatsGetState(pArg2, pLocal7->n00))
-                SKILLS_GetPassiveState(pArg2, pLocal7->n00, 0);
+            if (StatsGetState(pArg2, tLocal7.n00))
+                SKILLS_GetPassiveState(pArg2, tLocal7.n00, 0);
             nLocal3 = 1;
         }
     }
@@ -1632,15 +1620,12 @@ bool sub_0000000140E6BD50(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3)
     if (!BC_VERIFY(itemStats))
         return false;
     unsigned char nLocal3 = 0;
-    Object_140E6B660_1* pLocal4 = (Object_140E6B660_1*)(&itemStats->cstate1);
-    Object_140E6B660_1* pLocal5 = pLocal4;
-    for (Object_140E6B660_1* pLocal6 = pLocal4 + 2; pLocal5 != pLocal6; ++pLocal5)
+    for (Object_140E6B660_1& tLocal7 : *(Object_140E6B660_1 (*)[2])(&itemStats->cstate1))
     {
-        Object_140E6B660_1* pLocal7 = pLocal5;
-        if (pLocal7->n00 < 0)
+        if (tLocal7.n00 < 0)
             continue;
 #line 843 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
-        if (BC_VERIFY_TEXT(pLocal7->n00 > 0 && pLocal7->n00 < DataTablesGetNumStates(pArg1->gameVersion), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
+        if (BC_VERIFY_TEXT(tLocal7.n00 > 0 && tLocal7.n00 < DataTablesGetNumStates(pArg1->gameVersion), "state > 0 && state < DataTablesGetNumStates(game->gameVersion)"))
             nLocal3 = 1;
     }
     return sub_0000000140E6BBF0(pArg1, (UNIT*)pArg2, pArg3) || nLocal3;

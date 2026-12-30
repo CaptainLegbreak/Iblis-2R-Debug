@@ -1314,12 +1314,9 @@ static void sub_00000001403C5680(void* pArg1, void* pArg2)
 static void sub_00000001403C57E0(unsigned char* pArg1, Object_1403E41F0* pArg2)
 {
     pArg1[0] = 0;
-    Object_1403E41F0* pLocal1 = pArg2;
-    Object_1403C57E0* pLocal2 = (Object_1403C57E0*)sub_00000001403E4170(pLocal1);
-    for (Object_1403C57E0* pLocal3 = (Object_1403C57E0*)sub_00000001403E4750(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_1403C57E0& tLocal4 : *pArg2)
     {
-        Object_1403C57E0* pLocal4 = pLocal2;
-        sub_00000001403D22C0(pArg1, sub_000000014033DC20(pLocal4));
+        sub_00000001403D22C0(pArg1, sub_000000014033DC20(&tLocal4));
         sub_00000001403D22C0(pArg1, (void*)"\n");
     }
 }
@@ -6004,13 +6001,10 @@ void* sub_00000001403DDB00(Object_1403D3840* pArg1)
 void sub_00000001403DDB40(void* pArg1, Object_1403E41F0* pArg2, void* pArg3)
 {
     sub_00000001403DF6D0(pArg1);
-    Object_1403E41F0* pLocal1 = pArg2;
-    Object_1403C57E0* pLocal2 = (Object_1403C57E0*)sub_00000001403E4170(pLocal1);
-    for (Object_1403C57E0* pLocal3 = (Object_1403C57E0*)sub_00000001403E4750(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_1403C57E0& tLocal4 : *pArg2)
     {
-        Object_1403C57E0* pLocal4 = pLocal2;
         Object_140354340 tLocal5;
-        sub_00000001403D32B0(&tLocal5, sub_000000014033DC20(pLocal4), pArg3);
+        sub_00000001403D32B0(&tLocal5, sub_000000014033DC20(&tLocal4), pArg3);
         sub_00000001403DE840((Object_1403DC950*)pArg1, (Object_1403DEC20*)(&tLocal5), pArg3);
         sub_0000000140355DA0(&tLocal5);
     }
@@ -6036,18 +6030,21 @@ void sub_00000001403DDC50(void* pArg1, Object_1403DDDE0* pArg2, void* pArg3)
     sub_0000000140355DA0(&tLocal1);
 }
 
+struct List_1403E4150
+{
+    Object_1403DDDE0* begin();   // 0x00000001403E4150
+    Object_1403DDDE0* end();   // 0x00000001403E4720
+};
+
 // 0x00000001403DDDE0
 void sub_00000001403DDDE0(void* pArg1, void* pArg2, void* pArg3)
 {
     sub_00000001403DF6D0(pArg1);
-    void* pLocal1 = pArg2;
-    Object_1403DDDE0* pLocal2 = (Object_1403DDDE0*)sub_00000001403E4150(pLocal1);
-    for (Object_1403DDDE0* pLocal3 = (Object_1403DDDE0*)sub_00000001403E4720(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_1403DDDE0& tLocal4 : *(List_1403E4150*)pArg2)
     {
-        Object_1403DDDE0* pLocal4 = pLocal2;
         Object_140354340 tLocal5;
         sub_0000000140354340(&tLocal5);
-        sub_00000001403DDC50(&tLocal5, (Object_1403DDDE0*)pLocal4, pArg3);
+        sub_00000001403DDC50(&tLocal5, (Object_1403DDDE0*)(&tLocal4), pArg3);
         sub_00000001403DE840((Object_1403DC950*)pArg1, (Object_1403DEC20*)(&tLocal5), pArg3);
         sub_0000000140355DA0(&tLocal5);
     }

@@ -153,7 +153,6 @@ struct Object_1405D1FA0
     int n10;                                // 0x10
     int n14;                                // 0x14
     int n18;                                // 0x18
-    unsigned char n1C;                      // 0x1C
 };
 struct Object_1405D1FA0_16
 {
@@ -731,6 +730,8 @@ struct Static_1405D89C0
     Static_1405D89C0();   // 0x00000001405D89C0
     ~Static_1405D89C0();   // 0x00000001405D98B0
     void* _unk0x00[1];
+    Object_1405DA930* begin();   // 0x00000001405DDA80
+    Object_1405DA930* end();   // 0x00000001405DE0B0
 };
 struct Static_1405D8B50
 {
@@ -1545,15 +1546,11 @@ static void sub_00000001405D18D0(unsigned char nArg1)
                     int nLocal26 = nLocal25;
                     int nLocal27 = sub_0000000140916320(nArg1, pLocal21, (D2StatStrc*)(&tLocal23.a00[nLocal24])) - pLocal18->n170;
                     unsigned char nLocal28 = 0;
-                    void* pLocal29 = &s_t149E80900;
-                    Object_1405D18D0_7* pLocal30 = (Object_1405D18D0_7*)sub_00000001405DDA80(pLocal29);
-                    void* pLocal31 = sub_00000001405DE0B0(pLocal29);
-                    for (; pLocal30 != pLocal31; pLocal30 = (Object_1405D18D0_7*)(&pLocal30->n10))
+                    for (Object_1405DA930& tLocal32 : s_t149E80900)
                     {
-                        Object_1405DA930* pLocal32 = (Object_1405DA930*)pLocal30;
-                        if (pLocal32->n04 == nLocal26)
+                        if (tLocal32.n04 == nLocal26)
                         {
-                            pLocal32->n0C = nLocal27;
+                            tLocal32.n0C = nLocal27;
                             nLocal28 = 1;
                             break;
                         }
@@ -1576,13 +1573,8 @@ static void sub_00000001405D18D0(unsigned char nArg1)
             tLocal33 = *(Object_1405DA930*)g_0000000149969928;
             sub_00000001405DA930((unsigned char*)(&s_t149E80B78), (Object_1405DA930*)(&tLocal33));
         }
-        void* pLocal34 = &s_t149E80900;
-        Object_1405D18D0_7* pLocal35 = (Object_1405D18D0_7*)sub_00000001405DDA80(pLocal34);
-        void* pLocal36 = sub_00000001405DE0B0(pLocal34);
-        for (; pLocal35 != pLocal36; pLocal35 = (Object_1405D18D0_7*)(&pLocal35->n10))
+        for (Object_1405DA930 tLocal37 : s_t149E80900)
         {
-            Object_1405DA930 tLocal37;
-            tLocal37 = *(Object_1405DA930*)pLocal35;
             Object_1405DA930 tLocal38;
             tLocal38 = tLocal37;
             sub_00000001405DA930((unsigned char*)(&s_t149E80B78), (Object_1405DA930*)(&tLocal38));
@@ -1595,6 +1587,18 @@ static void sub_00000001405D18D0(unsigned char nArg1)
         sub_00000001405DDD20(&s_t149E80900);
     }
 }
+
+struct List_1405DDAA0
+{
+    Object_1405D1FA0* begin();   // 0x00000001405DDAA0
+    Object_1405D1FA0* end();   // 0x00000001405DE0D0
+};
+
+struct List_1405DDAC0
+{
+    Object_1405D1FA0_22* begin();   // 0x00000001405DDAC0
+    Object_1405D1FA0_22* end();   // 0x00000001405DE0F0
+};
 
 // 0x00000001405D1FA0
 static void sub_00000001405D1FA0()
@@ -1639,18 +1643,14 @@ static void sub_00000001405D1FA0()
         return;
     }
     void* pLocal6 = sub_000000014036B3B0();
-    void* pLocal7 = pLocal6;
-    Object_1405D1FA0* pLocal8 = (Object_1405D1FA0*)sub_00000001405DDAA0(pLocal7);
-    void* pLocal9 = sub_00000001405DE0D0((Object_1405DE0D0_1*)pLocal7);
-    for (; pLocal8 != pLocal9; pLocal8 = (Object_1405D1FA0*)(&pLocal8->n1C))
+    for (Object_1405D1FA0& tLocal10 : *(List_1405DDAA0*)pLocal6)
     {
-        Object_1405D1FA0* pLocal10 = (Object_1405D1FA0*)pLocal8;
-        if (pLocal10->n08 != g_0000000149969940 || pLocal10->n04 != g_000000014996993C)
+        if (tLocal10.n08 != g_0000000149969940 || tLocal10.n04 != g_000000014996993C)
         {
             continue;
         }
         void* pLocal11;
-        sub_00000001405D9560(&pLocal11, pLocal10->n10, pLocal10->n14);
+        sub_00000001405D9560(&pLocal11, tLocal10.n10, tLocal10.n14);
         Object_1405D1FA0_2 tLocal12;
         sub_00000001405DE1C0(&s_t149E80B80, &tLocal12, &pLocal11);
         Object_1405D1FA0_3 tLocal13;
@@ -1661,11 +1661,11 @@ static void sub_00000001405D1FA0()
             sub_00000001405D6FB0(&s_t149E80B80, &tLocal14, &pLocal11, sub_00000001405D8DF0(&tLocal15));
             sub_00000001405D99C0(&tLocal15);
         }
-        int nLocal16 = pLocal10->n0C - sub_00000001403690C0();
+        int nLocal16 = tLocal10.n0C - sub_00000001403690C0();
         Object_1405D1FA0_6 tLocal17;
         sub_00000001405D9510(&tLocal17);
-        tLocal17.n08 = pLocal10->n00;
-        tLocal17.n04 = pLocal10->n18;
+        tLocal17.n08 = tLocal10.n00;
+        tLocal17.n04 = tLocal10.n18;
         tLocal17.n0C = nLocal16;
         tLocal17.n00 = 0;
         void* pLocal18 = sub_00000001405DA290(&s_t149E80B80, &pLocal11);
@@ -1688,18 +1688,14 @@ static void sub_00000001405D1FA0()
     {
         Object_1405D18D0_4* pLocal24 = (Object_1405D18D0_4*)pLocal23->uMisc.tClient.uniqueId;
         void* pLocal25 = &pLocal24->n1AA90;
-        void* pLocal26 = pLocal25;
-        Object_1405D1FA0* pLocal27 = (Object_1405D1FA0*)sub_00000001405DDAA0(pLocal26);
-        void* pLocal28 = sub_00000001405DE0D0((Object_1405DE0D0_1*)pLocal26);
-        for (; pLocal27 != pLocal28; pLocal27 = (Object_1405D1FA0*)(&pLocal27->n1C))
+        for (Object_1405D1FA0& tLocal29 : *(List_1405DDAA0*)pLocal25)
         {
-            Object_1405D1FA0* pLocal29 = (Object_1405D1FA0*)pLocal27;
-            if (pLocal29->n08 != UnitGetType(pLocal23) || pLocal29->n04 != UnitGetIdEx(pLocal23, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugOnline.cpp", 718))
+            if (tLocal29.n08 != UnitGetType(pLocal23) || tLocal29.n04 != UnitGetIdEx(pLocal23, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugOnline.cpp", 718))
             {
                 continue;
             }
             void* pLocal30;
-            sub_00000001405D9560(&pLocal30, pLocal29->n10, pLocal29->n14);
+            sub_00000001405D9560(&pLocal30, tLocal29.n10, tLocal29.n14);
             Object_1405D1FA0_2 tLocal31;
             sub_00000001405DE1C0(&s_t149E80B80, &tLocal31, &pLocal30);
             Object_1405D1FA0_3 tLocal32;
@@ -1710,11 +1706,11 @@ static void sub_00000001405D1FA0()
                 sub_00000001405D6FB0(&s_t149E80B80, &tLocal33, &pLocal30, sub_00000001405D8DF0(&tLocal34));
                 sub_00000001405D99C0(&tLocal34);
             }
-            int nLocal35 = pLocal29->n0C - pLocal24->n170;
+            int nLocal35 = tLocal29.n0C - pLocal24->n170;
             Object_1405D1FA0_15 tLocal36;
             sub_00000001405D9510(&tLocal36);
-            tLocal36.n08 = pLocal29->n00;
-            tLocal36.n04 = pLocal29->n18;
+            tLocal36.n08 = tLocal29.n00;
+            tLocal36.n04 = tLocal29.n18;
             tLocal36.n0C = nLocal35;
             tLocal36.n00 = 1;
             void* pLocal37 = sub_00000001405DA290(&s_t149E80B80, &pLocal30);
@@ -1747,13 +1743,8 @@ static void sub_00000001405D1FA0()
             void* pLocal48 = CUNIT_GetUnitName((UNIT*)pLocal47);
             sub_000000014294E2D0((void*)"%s", pLocal48 ? pLocal48 : (void*)"Player");
             sub_00000001429968F0(10.0f);
-            void* pLocal49 = &tLocal46.n08;
-            Object_1405D1FA0_21* pLocal50 = (Object_1405D1FA0_21*)sub_00000001405DDAC0(pLocal49);
-            void* pLocal51 = sub_00000001405DE0F0(pLocal49);
-            for (; pLocal50 != pLocal51; pLocal50 = (Object_1405D1FA0_21*)(&pLocal50->n10))
+            for (Object_1405D1FA0_22 tLocal52 : *(List_1405DDAC0*)&tLocal46.n08)
             {
-                Object_1405D1FA0_22 tLocal52;
-                tLocal52 = *(Object_1405D1FA0_22*)pLocal50;
                 void* pLocal53 = tLocal52.n00 ? (void*)(&s_t149E80BC8) : (void*)(&s_t149E80BB0);
                 sub_0000000142995D60(0, pLocal53);
                 sub_00000001429968F0(10.0f);

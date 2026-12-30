@@ -72,7 +72,6 @@ struct Object_140DCF540;
 struct Object_140DC6ED0;
 struct Object_140DC6ED0_1;
 struct Object_140DC6ED0_2;
-struct Object_140DC7590_10;
 struct Object_140DC7590_11;
 struct Object_140DC7590_12;
 struct Object_140DC7590_13;
@@ -87,7 +86,6 @@ struct Object_140DC7590_4;
 struct Object_140DC7590_6;
 struct Object_140DC7590_7;
 struct Object_140DCC7F0;
-struct Object_140DC7590_9;
 struct Object_140D770D0;
 struct Object_140DC8D10;
 struct Object_140DC8D10_1;
@@ -615,10 +613,6 @@ struct Object_140DC7590_1
 {
     void* _unk0x00[4];
 };
-struct Object_140DC7590_10
-{
-    void* _unk0x00[3];
-};
 struct Object_140DC7590_11
 {
     void* _unk0x00[3];
@@ -660,10 +654,6 @@ struct Object_140DC7590_18
 struct Object_140DC7590_7
 {
     void* _unk0x00[4];
-};
-struct Object_140DC7590_9
-{
-    void* _unk0x00[3];
 };
 struct Object_140DC8D10_1
 {
@@ -1430,6 +1420,21 @@ void* PlrSave2_CreateHirelingUnit(D2GameStrc* game, UNIT* player, int nArg3, uns
     return pLocal1;
 }
 
+struct Iter_140DD81C0
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_140DC7590_12& operator*();   // 0x0000000140DD64A0
+    Iter_140DD81C0& operator++();   // 0x0000000140DD65D0
+    bool operator!=(const Iter_140DD81C0&);   // 0x0000000140DD6410
+};
+struct List_140DD81C0
+{
+    Iter_140DD81C0 begin();   // 0x0000000140DD81C0
+    Iter_140DD81C0 end();   // 0x0000000140DD84A0
+};
+
 // 0x0000000140DC7590
 int sub_0000000140DC7590(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3)
 {
@@ -1595,19 +1600,13 @@ int sub_0000000140DC7590(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3)
     sub_0000000140DCC7F0(&tLocal36, (unsigned char)(*(E8*)&pArg1->gameVersion), pArg3);
     int nLocal37 = pArg1->dwGameFlags & 0x800 ? sub_0000000140DCC700((unsigned char)(*(E8*)&pArg1->gameVersion)) : sub_0000000140DCC6B0((*(E8*)&pArg1->gameVersion));
     int nLocal38 = pArg1->dwGameFlags & 0x800 ? sub_0000000140DCC7A0((unsigned char)(*(E8*)&pArg1->gameVersion)) : sub_0000000140DCC750((unsigned char)(*(E8*)&pArg1->gameVersion));
-    void* pLocal39 = &tLocal36;
-    Object_140DC7590_9 tLocal40;
-    sub_0000000140DD81C0(pLocal39, &tLocal40);
-    Object_140DC7590_10 tLocal41;
-    sub_0000000140DD84A0(pLocal39, &tLocal41);
-    for (; sub_0000000140DD6410(&tLocal40, &tLocal41); sub_0000000140DD65D0(&tLocal40))
+    for (Object_140DC7590_12& tLocal42 : *(List_140DD81C0*)&tLocal36)
     {
-        Object_140DC7590_12* pLocal42 = (Object_140DC7590_12*)sub_0000000140DD64A0(&tLocal40);
-        if (!sub_0000000140560E70((Object_140560E70*)(&tLocal4), sub_0000000140DD5110(pLocal42)))
+        if (!sub_0000000140560E70((Object_140560E70*)(&tLocal4), sub_0000000140DD5110(&tLocal42)))
         {
             Object_140DC7590_11 tLocal43;
             Member_143516DB0_58(&tLocal43);
-            if (nLocal37 == pLocal42->n00)
+            if (nLocal37 == tLocal42.n00)
             {
                 void* pLocal44 = sub_000000014034A970();
                 sub_00000001403990B0(&tLocal43, sub_0000000140348280(pLocal44));
@@ -1626,7 +1625,7 @@ int sub_0000000140DC7590(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3)
             }
             else
             {
-                if (nLocal38 == pLocal42->n00)
+                if (nLocal38 == tLocal42.n00)
                 {
                     void* pLocal56 = sub_000000014034A980();
                     sub_00000001403990B0(&tLocal43, sub_0000000140348280(pLocal56));
@@ -1647,20 +1646,20 @@ int sub_0000000140DC7590(D2GameStrc* pArg1, SCLIENT* pArg2, void* pArg3)
             if (sub_0000000140509210(&tLocal43))
             {
                 void* pLocal68 = sub_00000001405DB810((unsigned char)(*(E8*)&pArg1->gameVersion));
-                int nLocal69 = pLocal42->n00;
+                int nLocal69 = tLocal42.n00;
                 SrvPrint(6, (void*)"Ignoring consumable license %u, only awarding Deluxe (%u) or Ultimate (%u) for GameVersion %s", nLocal69, nLocal37, nLocal38, pLocal68);
                 ((E_14351A280_120*)(&tLocal43))->E_14351A280_120::~E_14351A280_120();
                 continue;
             }
             else
             {
-                SrvPrint(6, (void*)"Creating delivery stash for consumable license %s (%u); INFO: Deluxe (%u) Ultimate (%u); GameVersion %s", pLocal42->n00 == nLocal37 ? (void*)"Deluxe" : (void*)(pLocal42->n00 == nLocal38 ? (void*)"Ultimate" : (void*)"Unknown"), pLocal42->n00, nLocal37, nLocal38, sub_00000001405DB810((unsigned char)(*(E8*)&pArg1->gameVersion)));
+                SrvPrint(6, (void*)"Creating delivery stash for consumable license %s (%u); INFO: Deluxe (%u) Ultimate (%u); GameVersion %s", tLocal42.n00 == nLocal37 ? (void*)"Deluxe" : (void*)(tLocal42.n00 == nLocal38 ? (void*)"Ultimate" : (void*)"Unknown"), tLocal42.n00, nLocal37, nLocal38, sub_00000001405DB810((unsigned char)(*(E8*)&pArg1->gameVersion)));
             }
             long long nLocal70 = (long long)sub_0000000140396380(&tLocal43);
             void* pLocal71 = (void*)(nLocal70 + (long long)sub_000000014039A0F0(&tLocal43));
             Object_140DC7590_16 tLocal72;
-            tLocal72.n00 = pLocal42->n00;
-            *(Object_140DC7590_17*)(&tLocal72.n04) = *(Object_140DC7590_17*)(&pLocal42->n04);
+            tLocal72.n00 = tLocal42.n00;
+            *(Object_140DC7590_17*)(&tLocal72.n04) = *(Object_140DC7590_17*)(&tLocal42.n04);
             int nLocal73 = !pArg1->bIsLadderGame;
             int nLocal74 = 1;
             Object_140DC7590_18 tLocal75;
@@ -2733,6 +2732,12 @@ static void* sub_0000000140DCC2D0(void* pArg1, void** pArg2, void* pArg3)
     return pArg1;
 }
 
+struct List_140DD82E0
+{
+    Object_1409FD840* begin();   // 0x0000000140DD82E0
+    Object_1409FD840* end();   // 0x0000000140DD8530
+};
+
 // 0x0000000140DCC3D0
 int sub_0000000140DCC3D0(void* pArg1, void* pArg2, void* pArg3)
 {
@@ -2770,13 +2775,9 @@ int sub_0000000140DCC3D0(void* pArg1, void* pArg2, void* pArg3)
             sub_0000000140DD6270(&tLocal3);
             return nLocal10;
         }
-        void* pLocal11 = sub_0000000140DD6560(&tLocal3);
-        Object_1409FD840* pLocal12 = (Object_1409FD840*)sub_0000000140DD82E0(pLocal11);
-        void* pLocal13 = sub_0000000140DD8530(pLocal11);
-        for (; pLocal12 != pLocal13; pLocal12 = pLocal12 + 1)
+        for (Object_1409FD840& tLocal14 : *(List_140DD82E0*)sub_0000000140DD6560(&tLocal3))
         {
-            void* pLocal14 = pLocal12;
-            if (!sub_00000001409FD840(pArg3, pLocal14))
+            if (!sub_00000001409FD840(pArg3, &tLocal14))
             {
                 int nLocal15 = 30;
                 sub_0000000140DD6250(&tLocal4);

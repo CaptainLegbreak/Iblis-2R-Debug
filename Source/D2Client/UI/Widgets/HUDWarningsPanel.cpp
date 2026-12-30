@@ -261,6 +261,12 @@ void sub_0000000143EDA1C0(HUDWarningsPanel* pThis)
     sub_0000000143EDB670(pThis);
 }
 
+struct List_14072C3C0
+{
+    Object_14072A050_1* begin();   // 0x000000014072C3C0
+    Object_14072A050_1* end();   // 0x000000014072C3E0
+};
+
 // 0x0000000143EDA220
 void sub_0000000143EDA220(HUDWarningsPanel* pThis)
 {
@@ -352,26 +358,22 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
     ((Interface_143EDA220_3*)pThis->m_hostilePlayerWidget)->vf10(sub_000000014050CA20() ? true : false);
     Update_1415B02A0(pThis);
     int nLocal17 = 0;
-    void* pLocal18 = &pThis->n58;
-    Object_14072A050_1* pLocal19 = (Object_14072A050_1*)sub_000000014072C3C0(pLocal18);
-    void* pLocal20 = sub_000000014072C3E0(pLocal18);
-    for (; pLocal19 != pLocal20; pLocal19 = pLocal19 + 1)
+    for (Object_14072A050_1& tLocal21 : *(List_14072C3C0*)&pThis->n58)
     {
-        void* pLocal21 = pLocal19;
         bool nLocal22 = 0;
-        if (sub_000000014038FF10((Object_14038FF10*)sub_000000014069DE00(pLocal21)))
+        if (sub_000000014038FF10((Object_14038FF10*)sub_000000014069DE00(&tLocal21)))
         {
             nLocal22 = 1;
         }
         else
         {
-            if (sub_000000014072C410(pLocal21) == pThis->m_hostilePlayerWidget)
+            if (sub_000000014072C410(&tLocal21) == pThis->m_hostilePlayerWidget)
             {
                 nLocal22 = !sub_000000014038FF10((Object_14038FF10*)pThis->m_infoTextWidget);
             }
             else
             {
-                if (sub_000000014072C410(pLocal21) == pThis->m_durabilityWidget)
+                if (sub_000000014072C410(&tLocal21) == pThis->m_durabilityWidget)
                 {
                     nLocal22 = 1;
                 }
@@ -379,13 +381,13 @@ void sub_0000000143EDA220(HUDWarningsPanel* pThis)
         }
         if (nLocal22)
         {
-            float fLocal23 = sub_000000014069E330((Object_14069E330*)sub_000000014069DE00(pLocal21));
-            void* pLocal24 = sub_000000014069DE00(pLocal21);
+            float fLocal23 = sub_000000014069E330((Object_14069E330*)sub_000000014069DE00(&tLocal21));
+            void* pLocal24 = sub_000000014069DE00(&tLocal21);
             D2RectStrc tLocal25;
             GetRect((Widget*)pLocal24, (D2RectStrc*)(&tLocal25));
             void* pLocal27;
             void* pLocal26 = sub_000000014041CE20((D2PointStrc*)sub_000000014041E630((Object_14041E630_1*)(&tLocal25), (Object_14041E630*)(&pLocal27)), fLocal23);
-            void* pLocal28 = sub_000000014069DE00(pLocal21);
+            void* pLocal28 = sub_000000014069DE00(&tLocal21);
             Object_143EDA220_10 tLocal29;
             tLocal29.n00 = -*(int*)((char*)&pLocal26 + 0);
             tLocal29.n04 = nLocal17;

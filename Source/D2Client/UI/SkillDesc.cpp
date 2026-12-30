@@ -2243,11 +2243,8 @@ static int SKILLDESC_SumProgressiveBonus()
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pLocal1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal2);
     int nLocal4 = 0;
-    Object_140420460* pLocal5 = (Object_140420460*)(&pLocal3->tChargeStates);
-    short* pLocal6 = (short*)sub_000000014070C780(pLocal5);
-    for (short* pLocal7 = (short*)sub_0000000140420460(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+    for (short nLocal8 : *((Object_140420460*)(&pLocal3->tChargeStates)))
     {
-        short nLocal8 = *pLocal6;
         if (!StatsGetState(pLocal1, nLocal8))
             continue;
         TStats* pLocal9 = STATLIST_GetStatListFromUnitAndState((UNIT*)pLocal1, nLocal8);
@@ -2283,11 +2280,8 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    Object_140420460* pLocal3 = (Object_140420460*)(&pLocal2->tChargeStates);
-    short* pLocal4 = (short*)sub_000000014070C780(pLocal3);
-    for (short* pLocal5 = (short*)sub_0000000140420460(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (short nLocal6 : *((Object_140420460*)(&pLocal2->tChargeStates)))
     {
-        short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
         TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nLocal6);

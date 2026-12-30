@@ -333,9 +333,6 @@ struct Object_1415FD020
 struct Object_143F45D90_19
 {
     char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x8F];
-    unsigned char nA8;                      // 0xA8
 };
 struct Object_143F45D90_18
 {
@@ -344,9 +341,6 @@ struct Object_143F45D90_18
 struct Object_143F45D90_16
 {
     char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x8F];
-    unsigned char nA8;                      // 0xA8
 };
 struct Object_143F44670_2
 {
@@ -997,13 +991,9 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
         void* pLocal48 = UISystem::GetPropertyStore();
         int nLocal49 = sub_0000000140743640(pLocal48, (void*)0x7D8F57E3857C067DULL);
         static Elem_14B844D60 s_t14B844D60[7];
-        Object_143F45D90_16* pLocal50 = (Object_143F45D90_16*)(s_t14B844D60);
-        Object_143F45D90_16* pLocal51 = (Object_143F45D90_16*)pLocal50;
-        void* pLocal52 = &pLocal50->nA8;
-        for (; pLocal51 != pLocal52; pLocal51 = (Object_143F45D90_16*)(&pLocal51->n18))
+        for (Object_143F45D90_16& tLocal53 : *(Object_143F45D90_16 (*)[7])(s_t14B844D60))
         {
-            void* pLocal53 = pLocal51;
-            sub_0000000143F4BE10(pLocal53);
+            sub_0000000143F4BE10(&tLocal53);
         }
         void* pLocal54 = UNITS_GetStartSkill((UNIT*)pLocal1);
         for (; pLocal54; pLocal54 = SKILLS_GetNextSkill((D2SkillStrc*)pLocal54))
@@ -1016,13 +1006,9 @@ void sub_0000000143F45D90(SkillsTreePanel* pThis)
             }
         }
         static Elem_14B844E30 s_t14B844E30[7];
-        Object_143F45D90_19* pLocal57 = (Object_143F45D90_19*)(s_t14B844E30);
-        Object_143F45D90_19* pLocal58 = (Object_143F45D90_19*)pLocal57;
-        void* pLocal59 = &pLocal57->nA8;
-        for (; pLocal58 != pLocal59; pLocal58 = (Object_143F45D90_19*)(&pLocal58->n18))
+        for (Object_143F45D90_19& tLocal60 : *(Object_143F45D90_19 (*)[7])(s_t14B844E30))
         {
-            void* pLocal60 = pLocal58;
-            sub_0000000143F4BE70(pLocal60);
+            sub_0000000143F4BE70(&tLocal60);
         }
         void* pLocal61 = &((Object_143F4C0C0*)(s_t14B844E30))[3];
         int nLocal62 = 357;

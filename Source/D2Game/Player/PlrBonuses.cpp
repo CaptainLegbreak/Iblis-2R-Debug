@@ -120,6 +120,12 @@ void UnitApplyIgrBonuses(UNIT* pArg1)
     D2GAME_UpdateAttribute(pArg1, 80, 25, pArg1, 0);
 }
 
+struct List_140E96640
+{
+    Object_140E94630* begin();   // 0x0000000140E96640
+    Object_140E94630* end();   // 0x0000000140E96850
+};
+
 // 0x0000000140E94630
 int UnitApplyLimitedTimeEventBonuses(UNIT* pArg1, void* pArg2)
 {
@@ -131,25 +137,22 @@ int UnitApplyLimitedTimeEventBonuses(UNIT* pArg1, void* pArg2)
     sub_0000000140911120(pArg1, (D2StatListExStrc*)pLocal3, 1);
     unsigned char nLocal4 = UnitGetGameVersion((UNIT const*)pArg1);
     int nLocal5 = 0;
-    void* pLocal6 = pArg2;
-    Object_140E94630* pLocal7 = (Object_140E94630*)sub_0000000140E96640(pLocal6);
-    for (Object_140E94630* pLocal8 = (Object_140E94630*)sub_0000000140E96850(pLocal6); pLocal7 != pLocal8; ++pLocal7)
+    for (Object_140E94630& tLocal9 : *(List_140E96640*)pArg2)
     {
-        Object_140E94630* pLocal9 = pLocal7;
-        if (sub_0000000140E95780(&pLocal9->n00))
+        if (sub_0000000140E95780(&tLocal9.n00))
         {
-            int nLocal10 = pLocal9->n18;
-            Object_140E94630_1* pLocal11 = (Object_140E94630_1*)sub_0000000140E95730(&pLocal9->n00);
+            int nLocal10 = tLocal9.n18;
+            Object_140E94630_1* pLocal11 = (Object_140E94630_1*)sub_0000000140E95730(&tLocal9.n00);
             int nLocal12 = pLocal11->n00;
             short nLocal13 = pLocal11->n08;
             StatListSetStat(nLocal4, pLocal3, nLocal10, nLocal12, nLocal13);
             D2GAME_UpdateAttribute(pArg1, nLocal10, nLocal12, pArg1, nLocal13);
             nLocal5 = 1;
         }
-        else if (sub_0000000140E957D0(&pLocal9->n00))
+        else if (sub_0000000140E957D0(&tLocal9.n00))
         {
-            int nLocal14 = pLocal9->n18;
-            int nLocal15 = *(int*)sub_0000000140E95750(&pLocal9->n00);
+            int nLocal14 = tLocal9.n18;
+            int nLocal15 = *(int*)sub_0000000140E95750(&tLocal9.n00);
             StatListSetStat(nLocal4, pLocal3, nLocal14, nLocal15, 0);
             D2GAME_UpdateAttribute(pArg1, nLocal14, nLocal15, pArg1, 0);
             nLocal5 = 1;
@@ -185,15 +188,12 @@ void GameApplyClientBonuses(D2GameStrc* game, SCLIENT* hClient, UNIT* hPlayer)
     sub_0000000140E95B30(&tLocal11);
     Object_140E95DA0 tLocal12;
     sub_0000000140E95890(&tLocal12, &tLocal11, &game, &hPlayer);
-    D2ClientBonuses& tBonuses = hClient->tBonuses;
-    Object_140E95240* pLocal14 = (Object_140E95240*)sub_0000000140E96620(&tBonuses);
-    for (Object_140E95240* pLocal15 = (Object_140E95240*)sub_0000000140E96830(&tBonuses); pLocal14 != pLocal15; ++pLocal14)
+    for (Object_140E95240& tLocal16 : hClient->tBonuses)
     {
-        Object_140E95240* pLocal16 = pLocal14;
-        if (nLocal5 > pLocal16->n28)
+        if (nLocal5 > tLocal16.n28)
             continue;
-        long long nLocal17 = pLocal16->n28 - nLocal5;
-        if (sub_000000014034CF20(&pLocal16->n00, g_000000014A890E30))
+        long long nLocal17 = tLocal16.n28 - nLocal5;
+        if (sub_000000014034CF20(&tLocal16.n00, g_000000014A890E30))
         {
             void* pLocal18 = sub_0000000140E95DA0((Object_140E95DA0*)(&tLocal12), (void*)nLocal17);
             if (pLocal18)
@@ -203,7 +203,7 @@ void GameApplyClientBonuses(D2GameStrc* game, SCLIENT* hClient, UNIT* hPlayer)
                 D2GAME_UpdateAttribute(hPlayer, 85, 30, hPlayer, 0);
             }
         }
-        else if (sub_000000014034CF20(&pLocal16->n00, g_000000014A890E08))
+        else if (sub_000000014034CF20(&tLocal16.n00, g_000000014A890E08))
         {
             void* pLocal19 = sub_0000000140E95DA0((Object_140E95DA0*)(&tLocal12), (void*)nLocal17);
             if (pLocal19)
@@ -213,7 +213,7 @@ void GameApplyClientBonuses(D2GameStrc* game, SCLIENT* hClient, UNIT* hPlayer)
                 D2GAME_UpdateAttribute(hPlayer, 80, 30, hPlayer, 0);
             }
         }
-        else if (sub_000000014034CF20(&pLocal16->n00, g_000000014A890DE0))
+        else if (sub_000000014034CF20(&tLocal16.n00, g_000000014A890DE0))
         {
             void* pLocal20 = sub_0000000140E95DA0((Object_140E95DA0*)(&tLocal12), (void*)nLocal17);
             if (pLocal20)

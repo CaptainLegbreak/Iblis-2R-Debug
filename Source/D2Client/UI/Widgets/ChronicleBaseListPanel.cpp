@@ -676,18 +676,21 @@ void sub_0000000143EE9850(ChronicleBaseListPanel* pArg1)
     }
 }
 
+struct List_1415991D0
+{
+    Object_14072A050_1* begin();   // 0x00000001415991D0
+    Object_14072A050_1* end();   // 0x0000000141599280
+};
+
 // 0x0000000143EE9A90
 void sub_0000000143EE9A90(ChronicleBaseListPanel* pThis)
 {
     LootFilterString tLocal1;
     unsigned char nLocal2;
     ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal1, (void const*)g_00000001489B401D, (unsigned long long)sub_0000000140335370(&nLocal2));
-    void* pLocal3 = sub_0000000141598490((Widget*)pThis->m_itemListWidget);
-    Object_14072A050_1* pLocal4 = (Object_14072A050_1*)sub_00000001415991D0(pLocal3);
-    for (Object_14072A050_1* pLocal5 = (Object_14072A050_1*)sub_0000000141599280(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_14072A050_1& tLocal6 : *(List_1415991D0*)(sub_0000000141598490((Widget*)pThis->m_itemListWidget)))
     {
-        Object_14072A050_1* pLocal6 = pLocal4;
-        D2UIWidgetStrc* pLocal7 = (D2UIWidgetStrc*)sub_0000000143EEAF10(sub_000000014072C410(pLocal6));
+        D2UIWidgetStrc* pLocal7 = (D2UIWidgetStrc*)sub_0000000143EEAF10(sub_000000014072C410(&tLocal6));
         if (pLocal7 && sub_00000001415E72F0(pLocal7))
         {
             sub_0000000140387B90(&tLocal1, sub_0000000140699950(pLocal7));

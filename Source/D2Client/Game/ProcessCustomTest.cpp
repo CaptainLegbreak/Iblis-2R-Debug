@@ -734,11 +734,8 @@ void sub_000000014059A190(void* pArg1, void* pArg2)
         int nLocal2 = 0;
         Object_14059A190 tLocal3;
         sub_000000014036ABB0(&tLocal3, pLocal1);
-        Object_14059A190* pLocal4 = &tLocal3;
-        int* pLocal5 = (int*)sub_00000001403963C0(pLocal4);
-        for (int* pLocal6 = (int*)sub_0000000140397810(pLocal4); pLocal5 != pLocal6; ++pLocal5)
+        for (int nLocal7 : tLocal3)
         {
-            int nLocal7 = *pLocal5;
             if (nLocal7 == 0)
             {
                 ++nLocal2;

@@ -417,18 +417,14 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, D2DesecratedZoneStrc* pArg2, E8 des
             sub_0000000140386F30(&tLocal4);
         }
         int nLocal5 = sub_0000000140BC4500(&pArg1->desecratedZonesData.alwaysUniqueMod) ? ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->desecratedZonesData.alwaysUniqueMod))->n00 : 0;
-        void* pLocal6 = &pArg2->levels;
-        D2ZoneLevelStrc* pLocal7 = (D2ZoneLevelStrc*)sub_0000000140A24650(pLocal6);
-        void* pLocal8 = sub_0000000140A24C30(pLocal6);
-        for (; pLocal7 != pLocal8; pLocal7 = pLocal7 + 1)
+        for (D2ZoneLevelStrc& tLocal9 : pArg2->levels)
         {
-            D2ZoneLevelStrc* pLocal9 = pLocal7;
-            void* pLocal10 = sub_0000000140A0D9D0(pLocal9, pArg1->gameVersion, pArg1->bDifficultyLevel);
+            void* pLocal10 = sub_0000000140A0D9D0(&tLocal9, pArg1->gameVersion, pArg1->bDifficultyLevel);
             D2LevelDifficultyStrc tDifficulty = {};
             void* pLocal13 = &tDifficulty;
             sub_0000000140BC19F0((D2LevelDifficultyStrc*)pLocal13, (D2DesecrateDifficultyStrc*)pLocal10);
             tDifficulty.alwaysUniqueMod = nLocal5;
-            sub_0000000140C8F930(pArg1, desecrationType, &pArg2->id, pLocal9->levelId, pLocal9->waypointLevelId, &tDifficulty);
+            sub_0000000140C8F930(pArg1, desecrationType, &pArg2->id, tLocal9.levelId, tLocal9.waypointLevelId, &tDifficulty);
         }
     }
 }

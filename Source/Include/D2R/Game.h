@@ -97,6 +97,7 @@ struct D2GameOptional
     D2GameOptional(D2NoValue tNone);   // 0x0000000140A197F0
 };
 // The terror zones' part of a game. Its start and size are the game's constructor's; the name is Blizzard's (game->desecratedZonesData.heraldTier).
+struct D2DesecratedLevelStrc;
 struct D2DesecratedZonesDataStrc
 {
     D2ActiveLevels activeLevels;            // 0x00000  (the debug reader calls them active and queued)
@@ -106,6 +107,8 @@ struct D2DesecratedZonesDataStrc
     D2GameOptional alwaysUniqueMod = g_0000000145D01E7E;// 0x14DA8  drawn once for a game (0x140A0D740)
     D2DesecratedZonesDataStrc& operator=(D2DesecratedZonesDataStrc&& tOther);   // 0x0000000140BA37D0
     ~D2DesecratedZonesDataStrc();   // 0x00000001403876A0
+    D2DesecratedLevelStrc* begin();   // 0x0000000140C94130
+    D2DesecratedLevelStrc* end();   // 0x0000000140C94170
 };
 static_assert(sizeof(D2DesecratedZonesDataStrc) == 0x14DB0, "the game's constructor");
 struct D2ColossalGuids
@@ -116,6 +119,8 @@ struct D2ColossalGuids
     D2ColossalGuids();   // 0x0000000140945410
     void clear();   // 0x0000000140956BD0
     unsigned long long size() const;   // 0x000000014068C050
+    int* begin();   // 0x0000000140CC7920
+    int* end();   // 0x0000000140CC7960
 };
 struct D2ColossalMap
 {
@@ -173,6 +178,8 @@ struct D2GameItemAuras
     void Remove(D2ItemAuraStrc* ptAura);    // 0x0000000140C74D00
     void Add(const D2ItemAuraStrc& tAura);  // 0x0000000140C74DF0
     bool empty() const;                     // 0x0000000140C74CA0
+    D2ItemAuraStrc* begin();   // 0x0000000140C74C10
+    D2ItemAuraStrc* end();   // 0x0000000140C74CE0
 };
 struct D2GameCallback
 {
@@ -388,12 +395,15 @@ struct D2ClientVectorC0
     unsigned long long nCapacity;           // 0x10
     D2ClientVectorC0();   // 0x0000000140C8B3A0
 };
+struct Object_140E95240;
 struct D2ClientBonuses
 {
     D2AccountBonusStrc* pData;              // 0x00
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity;           // 0x10
     D2ClientBonuses();   // 0x0000000140C8B370
+    Object_140E95240* begin();   // 0x0000000140E96620
+    Object_140E95240* end();   // 0x0000000140E96830
 };
 struct D2ClientSaveSections
 {
@@ -404,6 +414,7 @@ struct D2ClientSaveSections
     unsigned long long size() const;   // 0x0000000140C8EF90
     bool empty() const;   // 0x0000000140C8ED30
 };
+struct Object_140DC3810;
 struct D2TradeOffers
 {
     D2TradeOfferStrc* pData;                // 0x00
@@ -411,7 +422,10 @@ struct D2TradeOffers
     unsigned long long nCapacity;           // 0x10
     D2TradeOffers();   // 0x0000000140C8B430
     void clear();   // 0x0000000140C8E9F0
+    Object_140DC3810* begin();   // 0x0000000140DC51B0
+    Object_140DC3810* end();   // 0x0000000140DC5250
 };
+struct Object_140DB83F0_14;
 struct D2TradeItems
 {
     D2TradeItemStrc* pData;                 // 0x00
@@ -420,7 +434,10 @@ struct D2TradeItems
     D2TradeItems();   // 0x0000000140C8B3D0
     void clear();   // 0x0000000140C8E930
     void push_back(D2TradeItemStrc&& tItem);   // 0x0000000140DC1B40
+    Object_140DB83F0_14* begin();   // 0x0000000140DC5150
+    Object_140DB83F0_14* end();   // 0x0000000140DC51F0
 };
+struct Object_140DB83F0_1;
 struct D2TradePlaces
 {
     D2TradePlaceStrc* pData;                // 0x00
@@ -429,6 +446,8 @@ struct D2TradePlaces
     D2TradePlaces();   // 0x0000000140C8B400
     void clear();   // 0x0000000140C8E990
     void push_back(D2TradePlaceStrc&& tPlace);   // 0x0000000140DC1C30
+    Object_140DB83F0_1* begin();   // 0x0000000140DC5170
+    Object_140DB83F0_1* end();   // 0x0000000140DC5210
 };
 struct D2ClientExpStrc
 {

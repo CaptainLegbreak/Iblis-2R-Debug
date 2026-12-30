@@ -508,6 +508,8 @@ struct Object_140411890_3
 struct Object_140411890_6
 {
     void* _unk0x00[2];
+    void** begin();   // 0x000000014041FFE0
+    void** end();   // 0x00000001404203D0
 };
 struct Object_140411890_7
 {
@@ -1182,7 +1184,7 @@ void sub_000000014041C780(ArrayRecord* pRecord);
 static void* sub_000000014041CD50(Object_14041CD50** pArg1);
 static void* sub_000000014041CDA0(Object_14041CDA0** pArg1);
 static void* sub_000000014041CEC0(Object_14041CEC0* pArg1, Object_14041CEC0_1* pArg2, int nArg3);
-static void* sub_000000014041CF20(void** pArg1);
+void* sub_000000014041CF20(void** pArg1);
 static bool sub_000000014041CFC0(void* pArg1, void* pArg2);
 static void sub_000000014041D220(Object_14041D220_1* pArg1, void* pArg2, void* pArg3);
 void sub_000000014041D470(Object_14041D470** pArg1);
@@ -1326,6 +1328,12 @@ void sub_0000000140411660()
     g_0000000149D3B2D6 = 0;
 }
 
+struct List_140420060
+{
+    Object_140411890_8* begin();   // 0x0000000140420060
+    Object_140411890_8* end();   // 0x0000000140420490
+};
+
 // 0x0000000140411890
 void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0* pArg3)
 {
@@ -1368,12 +1376,8 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
     RoomGetClientRooms((ROOM*)((ROOM*)pLocal2), (ROOM***)(&pLocal6), &nLocal7);
     Object_140411890_6 tLocal8;
     sub_000000014041BDC0(&tLocal8, pLocal6, (void*)(unsigned long long)(unsigned int)nLocal7);
-    void* pLocal9 = &tLocal8;
-    Object_140411890_7* pLocal10 = (Object_140411890_7*)sub_000000014041FFE0(pLocal9);
-    void* pLocal11 = sub_00000001404203D0(pLocal9);
-    for (; pLocal10 != pLocal11; pLocal10 = (Object_140411890_7*)(&pLocal10->n08))
+    for (void* pLocal12 : tLocal8)
     {
-        void* pLocal12 = pLocal10->p00;
         void* pLocal13 = sub_000000014090E170(pLocal12);
         for (; pLocal13; pLocal13 = sub_00000001409F4150((UNIT*)pLocal13))
         {
@@ -1402,29 +1406,25 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
         int nLocal20 = (int)((unsigned long long)(long long)(nLocal18 / 2) % (unsigned long long)sub_0000000140420FF0(g_0000000149D3B338));
         int nLocal21 = sub_00000001416D2C70(0);
         int nLocal22 = 0;
-        void* pLocal23 = g_0000000149D3B338;
-        Object_140411890_8* pLocal24 = (Object_140411890_8*)sub_0000000140420060(pLocal23);
-        void* pLocal25 = sub_0000000140420490(pLocal23);
-        for (; pLocal24 != pLocal25; pLocal24 = pLocal24 + 1)
+        for (Object_140411890_8& tLocal26 : *(List_140420060*)g_0000000149D3B338)
         {
-            Object_140411890_8* pLocal26 = (Object_140411890_8*)pLocal24;
             bool nLocal27 = nLocal22 == nLocal20;
             Object_141002300 tLocal28;
-            tLocal28.n00 = pLocal26->n14;
-            tLocal28.n04 = pLocal26->n18;
-            tLocal28.n08 = sub_000000014041E610((Object_14041E610*)(&pLocal26->n14));
-            tLocal28.n0C = sub_000000014041E4B0((Object_14041E4B0*)(&pLocal26->n14));
+            tLocal28.n00 = tLocal26.n14;
+            tLocal28.n04 = tLocal26.n18;
+            tLocal28.n08 = sub_000000014041E610((Object_14041E610*)(&tLocal26.n14));
+            tLocal28.n0C = sub_000000014041E4B0((Object_14041E4B0*)(&tLocal26.n14));
             if (nLocal27)
             {
                 sub_0000000141002B60(tLocal28.n00, tLocal28.n04, tLocal28.n08, tLocal28.n0C, (unsigned char)(!(nLocal18 % 2) ? 0 : 255), sub_00000001416EAAB0(fLocal19, 0), 1);
             }
             sub_0000000141002300((Object_141002300*)(&tLocal28), (unsigned char)nLocal27);
             int nLocal29 = (int)(long long)((char*)sub_0000000140420FF0(g_0000000149D3B338) - (long long)nLocal22) * nLocal21;
-            int nLocal30 = (int)((long long)((char*)pLocal26->p08 - (char*)sub_0000000140420080(&((D2AutomapTilesetStrc*)((char*)s_tilesets))[pLocal26->n00].n30)) >> 4);
-            void* pLocal31 = (D2AutomapTilesetStrc*)((char*)s_tilesets) + pLocal26->n00;
+            int nLocal30 = (int)((long long)((char*)tLocal26.p08 - (char*)sub_0000000140420080(&((D2AutomapTilesetStrc*)((char*)s_tilesets))[tLocal26.n00].n30)) >> 4);
+            void* pLocal31 = (D2AutomapTilesetStrc*)((char*)s_tilesets) + tLocal26.n00;
             Object_140348EF0 tLocal32;
             D2Value1414FAA90Strc(&tLocal32, &((Vector_1403C02D0*)pLocal31)->operator[]((long long)nLocal30));
-            sub_000000014033DA40(&tLocal32, UISystem::GetRenderingToHD() ? (void*)"_%02d" : (void*)", frame %d", pLocal26->n10);
+            sub_000000014033DA40(&tLocal32, UISystem::GetRenderingToHD() ? (void*)"_%02d" : (void*)", frame %d", tLocal26.n10);
             int nLocal33;
             if (nLocal27)
             {
@@ -1434,8 +1434,8 @@ void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0
             {
                 nLocal33 = 5;
             }
-            int nLocal34 = pLocal26->n18 - nLocal29;
-            int nLocal35 = pLocal26->n14;
+            int nLocal34 = tLocal26.n18 - nLocal29;
+            int nLocal35 = tLocal26.n14;
             void* pLocal36 = c_str(&tLocal32);
             sub_00000001416D2530(pLocal36, nLocal35, nLocal34, 0, 2, nLocal33, 5);
             ++nLocal22;
@@ -2161,22 +2161,29 @@ static void sub_0000000140414440(Object_14041C6A0* pArg1, void* pArg2, void* pAr
     }
 }
 
+struct Iter_140420020
+{
+    void* p00;                              // 0x00
+    Object_140413090_1& operator*();   // 0x000000014041CDA0
+    Iter_140420020& operator++();   // 0x000000014041CF20
+    bool operator!=(const Iter_140420020&);   // 0x000000014041CB60
+};
+struct List_140420020
+{
+    Iter_140420020 begin();   // 0x0000000140420020
+    Iter_140420020 end();   // 0x0000000140420420
+};
+
 // 0x00000001404148C0
 static void* sub_00000001404148C0(void* pArg1, void* pArg2, Object_1404148C0_6* pArg3)
 {
     Object_140395660 tLocal1;
     sub_000000014041C2F0(&tLocal1);
-    void* pLocal2 = pArg2;
-    void* pLocal3;
-    sub_0000000140420020(pLocal2, &pLocal3);
-    void* pLocal4;
-    sub_0000000140420420(pLocal2, &pLocal4);
-    for (; sub_000000014041CB60(&pLocal3, &pLocal4); sub_000000014041CF20(&pLocal3))
+    for (Object_140413090_1& tLocal5 : *(List_140420020*)pArg2)
     {
-        Object_140413090_1* pLocal5 = (Object_140413090_1*)sub_000000014041CDA0((Object_14041CDA0**)(&pLocal3));
-        if (!pLocal5->n00)
+        if (!tLocal5.n00)
         {
-            unsigned short aLocal7[] = { (*(unsigned short*)&pLocal5->n02), (*(unsigned short*)&pLocal5->n04), (*(unsigned short*)&pLocal5->n08) };
+            unsigned short aLocal7[] = { (*(unsigned short*)&tLocal5.n02), (*(unsigned short*)&tLocal5.n04), (*(unsigned short*)&tLocal5.n08) };
             Object_1404148C0_2 tLocal8;
             Object_1404148C0_3 tLocal6;
             tLocal8 = *(Object_1404148C0_2*)sub_000000014041C160(&tLocal6, aLocal7, (char*)aLocal7 + 6);
@@ -3356,7 +3363,7 @@ static void* sub_000000014041CEC0(Object_14041CEC0* pArg1, Object_14041CEC0_1* p
 }
 
 // 0x000000014041CF20
-static void* sub_000000014041CF20(void** pArg1)
+void* sub_000000014041CF20(void** pArg1)
 {
     *pArg1 = sub_00000001403C32F0(*pArg1);
     return pArg1;

@@ -141,7 +141,6 @@ struct Object_143ED20C0_2
 {
     char _unk0x00[0x4];
     int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
 };
 struct Object_143ED2D70_3
 {
@@ -809,6 +808,12 @@ void sub_0000000143ED1E90(PartyPanel* pThis)
     Update_1415B02A0(pThis);
 }
 
+struct List_143500820
+{
+    Object_143ED20C0_2* begin();   // 0x0000000143500820
+    Object_143ED20C0_2* end();   // 0x00000001435008D0
+};
+
 // 0x0000000143ED20C0
 void PartyPanel_Draw(PartyPanel* pThis)
 {
@@ -818,16 +823,12 @@ void PartyPanel_Draw(PartyPanel* pThis)
     void* pLocal3 = c_str(&pThis->n8);
     sub_000000014069E5D0((Object_140349500*)(&tLocal1), pLocal3, nLocal2);
     Draw_1415B0380(pThis);
-    void* pLocal4 = &pThis->n1F0;
-    Object_143ED20C0_2* pLocal5 = (Object_143ED20C0_2*)sub_0000000143500820(pLocal4);
-    void* pLocal6 = sub_00000001435008D0(pLocal4);
-    for (; pLocal5 != pLocal6; pLocal5 = (Object_143ED20C0_2*)(&pLocal5->n08))
+    for (Object_143ED20C0_2& tLocal7 : *(List_143500820*)&pThis->n1F0)
     {
-        Object_143ED20C0_2* pLocal7 = (Object_143ED20C0_2*)pLocal5;
         if (!UISystem::GetRenderingToHD())
         {
             void* pLocal8 = pThis->m_listContainer;
-            void* pLocal9 = sub_00000001407BC9C0((ListWidget*)pLocal8, pLocal7->n04);
+            void* pLocal9 = sub_00000001407BC9C0((ListWidget*)pLocal8, tLocal7.n04);
             if (pLocal9)
             {
                 D2RectStrc tLocal10;
@@ -965,22 +966,18 @@ void sub_0000000143ED2D70(PartyPanel* pThis)
             tLocal5.p248 = sub_0000000140FC06B0(pLocal4, (void*)"HostileButton");
             tLocal5.p250 = sub_0000000140FC06B0(pLocal4, (void*)"LootBodyButton");
             tLocal5.p258 = sub_0000000140FC06B0(pLocal4, (void*)"SquelchPlayerButton");
-            Object_143ED2D70_2* pLocal6 = (Object_143ED2D70_2*)(&tLocal5.p240);
-            Object_143ED2D70_3* pLocal7 = (Object_143ED2D70_3*)pLocal6;
-            void* pLocal8 = &pLocal6->n20;
-            for (; pLocal7 != pLocal8; pLocal7 = pLocal7 + 1)
+            for (Object_143ED2D70_3& tLocal9 : *(Object_143ED2D70_3 (*)[4])(&tLocal5.p240))
             {
-                Object_143ED2D70_3* pLocal9 = (Object_143ED2D70_3*)pLocal7;
-                if (pLocal9->p00)
+                if (tLocal9.p00)
                 {
-                    tFrame1.tLocal10 = *(Object_143ECE520*)sub_00000001416C6200(pLocal9->p00);
-                    tFrame1.tLocal11 = *(Object_143ECE520*)(&((Object_143F459B0*)sub_00000001416C6200(pLocal9->p00))->n88);
+                    tFrame1.tLocal10 = *(Object_143ECE520*)sub_00000001416C6200(tLocal9.p00);
+                    tFrame1.tLocal11 = *(Object_143ECE520*)(&((Object_143F459B0*)sub_00000001416C6200(tLocal9.p00))->n88);
                     *(Object_143ECE520*)(&tLocal5) = tFrame1.tLocal11;
                     *(Object_143ECE520*)(&tLocal5.n90) = tFrame1.tLocal10;
                     ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal5.n120), (Object_143ECE520*)(&tLocal5.n90), (Object_143ECE520*)(&tLocal5));
                     int nLocal12 = ROSTER_GetRecordUnitId((D2RosterUnitStrc*)pLocal1);
                     sub_000000014057F2C0(&tLocal5.n120, &nLocal12);
-                    tFrame1.pLocal13 = pLocal9->p00;
+                    tFrame1.pLocal13 = tLocal9.p00;
                     tFrame1.pLocal14 = sub_00000001406A3090(&tLocal5.n120);
                     sub_00000001406A3DF0((ButtonWidget*)tFrame1.pLocal13, tFrame1.pLocal14);
                     sub_0000000140356B90((Object_140356B90*)(&tLocal5.n120));

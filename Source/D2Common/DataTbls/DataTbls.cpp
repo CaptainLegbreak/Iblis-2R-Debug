@@ -31,11 +31,7 @@ struct Object_140923BE0;
 struct Object_140923CC0;
 struct Object_140923D30;
 struct Object_1409496B0;
-struct Object_140923E00;
-struct Object_140923E00_1;
-struct Object_140923E00_5;
 struct Object_140ADF6E0;
-struct Object_140924160;
 struct Object_1409AC930;
 struct Object_140924630;
 struct Object_140924630_1;
@@ -72,7 +68,6 @@ struct Object_140928910_1;
 struct Object_140928910_2;
 struct Object_140928A60_9;
 struct Object_140A8D6D0_3;
-struct Object_140928A60_12;
 struct Object_140928A60_13;
 struct Object_140B23BA0_5;
 struct Object_140928A60_17;
@@ -354,15 +349,10 @@ struct Object_140928A60_9
     char _unk0x2D[0x87];
     short nB4;                              // 0xB4
     char _unk0xB6[0x236];
-    unsigned char n2EC;                     // 0x2EC
 };
 struct Object_14093B8B0
 {
     void* _unk0x00[3];
-};
-struct Object_140923E00_1
-{
-    void* _unk0x00[2];
 };
 struct Object_140940A10
 {
@@ -376,19 +366,6 @@ struct Object_1409436D0
 {
     unsigned char n00;                      // 0x00
     char _unk0x01[0x30B];
-};
-struct Object_140923E00
-{
-    unsigned char n00;                  // 0x00
-    unsigned char n01;                  // 0x01
-};
-struct Object_140923E00_5
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_140924160
-{
-    unsigned char n00;                  // 0x00
 };
 struct Object_140924630
 {
@@ -500,11 +477,6 @@ struct Object_140928A60_1
 {
     void* p00;                          // 0x00
 };
-struct Object_140928A60_12
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-};
 struct Object_140928A60_13
 {
     char _unk0x00[0x2C];
@@ -610,7 +582,6 @@ struct Object_1409399D0
 struct Object_14093AD90_1
 {
     char _unk0x00[0x2EC];
-    unsigned char n2EC;                 // 0x2EC
 };
 struct Object_14093B110_1
 {
@@ -1540,21 +1511,8 @@ void sub_0000000140923D30()
 // 0x0000000140923E00
 void sub_0000000140923E00(unsigned char nArg1)
 {
-    Object_140923E00 tLocal1;
-    tLocal1.n00 = 2;
-    tLocal1.n01 = 3;
-    Object_140923E00_1 tLocal2;
-    sub_0000000140426890(&tLocal2, &tLocal1, (void*)(&tLocal1 + 1));
-    void* pLocal4 = &tLocal2;
-    Object_140923E00_1 tLocal5;
-    tLocal5 = *(Object_140923E00_1*)pLocal4;
-    unsigned long long nLocal6 = (unsigned long long)sub_0000000140425230(&tLocal5);
-    Object_140923E00_1 tLocal7;
-    tLocal7 = *(Object_140923E00_1*)pLocal4;
-    void* pLocal8 = sub_0000000140425950(&tLocal7);
-    for (; (void*)nLocal6 != pLocal8; ++nLocal6)
+    for (unsigned char nLocal9 : { (unsigned char)2, (unsigned char)3 })
     {
-        unsigned char nLocal9 = ((Object_140923E00_5*)nLocal6)->n00;
         sub_00000001409267D0(nLocal9);
         Object_140ADF6E0* pLocal10 = (Object_140ADF6E0*)DataTablesGetInstance(nLocal9);
         if (nArg1)
@@ -1629,12 +1587,8 @@ void DataTablesInitAll(unsigned char server)
             sub_0000000140923D30();
         }
     }
-    std::initializer_list<unsigned char>&& list40 = { 2, 3 };
-    unsigned long long nLocal2 = (unsigned long long)std::begin(list40);
-    void* pLocal3 = (void*)std::end(list40);
-    for (; (void*)nLocal2 != pLocal3; ++nLocal2)
+    for (unsigned char nLocal4 : { (unsigned char)2, (unsigned char)3 })
     {
-        unsigned char nLocal4 = ((Object_140924160*)nLocal2)->n00;
         unsigned char nLocal5;
         sub_0000000140947140(&nLocal5, (void*)"DataTables", (void*)"DataTables");
         Object_1409AC930 tLocal6;
@@ -2426,6 +2380,18 @@ static void* sub_0000000140928910(void* pArg1, unsigned char nArg2, void* pArg3)
     return pArg1;
 }
 
+struct List_140956AF0
+{
+    Object_140928A60_9* begin();   // 0x0000000140956AF0
+    Object_140928A60_9* end();   // 0x0000000140958C00
+};
+
+struct List_1403963A0
+{
+    int* begin();   // 0x00000001403963A0
+    int* end();   // 0x00000001403977E0
+};
+
 // 0x0000000140928A60
 static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
 {
@@ -2894,30 +2860,22 @@ static void DATATBLS_LoadSkills_SkillDescTxt(unsigned char nArg1)
     int nLocal17 = DataTablesGetNumPlayerClass(nArg1);
     void* pLocal18 = &pLocal1->numSkillsByClass;
     ((Object_140958DA0*)pLocal18)->sub_000000014095BB20((long long)nLocal17);
-    void* pLocal19 = &pLocal1->skillDataTbl;
-    Object_140928A60_9* pLocal20 = (Object_140928A60_9*)sub_0000000140956AF0(pLocal19);
-    void* pLocal21 = sub_0000000140958C00((Object_14093C620*)pLocal19);
-    for (; pLocal20 != pLocal21; pLocal20 = (Object_140928A60_9*)(&pLocal20->n2EC))
+    for (Object_140928A60_9& tLocal22 : *(List_140956AF0*)&pLocal1->skillDataTbl)
     {
-        Object_140928A60_9* pLocal22 = pLocal20;
-        if (pLocal22->n2C >= 0 && pLocal22->n2C < nLocal17)
+        if (tLocal22.n2C >= 0 && tLocal22.n2C < nLocal17)
         {
             void* pLocal23 = &pLocal1->numSkillsByClass;
-            Object_140A8D6D0_3* pLocal24 = (Object_140A8D6D0_3*)((Class_140597370*)pLocal23)->operator[]((void*)(long long)pLocal22->n2C);
+            Object_140A8D6D0_3* pLocal24 = (Object_140A8D6D0_3*)((Class_140597370*)pLocal23)->operator[]((void*)(long long)tLocal22.n2C);
             ++pLocal24->n00;
         }
-        if (pLocal22->nB4 >= 0)
+        if (tLocal22.nB4 >= 0)
         {
             ++nLocal16;
         }
     }
     pLocal1->nMaxSkillsForAnyClass = 0;
-    void* pLocal25 = &pLocal1->numSkillsByClass;
-    Object_140928A60_12* pLocal26 = (Object_140928A60_12*)sub_00000001403963A0(pLocal25);
-    void* pLocal27 = sub_00000001403977E0((Object_1403977E0*)pLocal25);
-    for (; pLocal26 != pLocal27; pLocal26 = (Object_140928A60_12*)(&pLocal26->n04))
+    for (int nLocal28 : *(List_1403963A0*)&pLocal1->numSkillsByClass)
     {
-        int nLocal28 = pLocal26->n00;
         if (nLocal28 > pLocal1->nMaxSkillsForAnyClass)
         {
             pLocal1->nMaxSkillsForAnyClass = nLocal28;
@@ -3620,18 +3578,20 @@ void sub_00000001409399D0(Object_1409399D0* pArg1, unsigned char* pArg2)
     bcDebugArgs::UpdateStrLen(pArg1);
 }
 
+struct List_140956B10
+{
+    Object_14093AD90_1* begin();   // 0x0000000140956B10
+    Object_14093AD90_1* end();   // 0x0000000140958C30
+};
+
 // 0x000000014093AD90
 static void sub_000000014093AD90(void* filename, void* pArg2, void* pArg3, unsigned char nArg4)
 {
     Object_14093AD90 tLocal1;
     sub_000000014085FA60(&tLocal1);
-    void* pLocal2 = pArg2;
-    Object_14093AD90_1* pLocal3 = (Object_14093AD90_1*)sub_0000000140956B10(pLocal2);
-    void* pLocal4 = sub_0000000140958C30(pLocal2);
-    for (; pLocal3 != pLocal4; pLocal3 = (Object_14093AD90_1*)(&pLocal3->n2EC))
+    for (Object_14093AD90_1& tLocal5 : *(List_140956B10*)pArg2)
     {
-        void* pLocal5 = pLocal3;
-        int index = (short)sub_000000014094B6B0(&nArg4, (unsigned short*)pLocal5);
+        int index = (short)sub_000000014094B6B0(&nArg4, (unsigned short*)(&tLocal5));
         void* entryKey = sub_00000001419D95A0(pArg3, index, 0);
         Object_14093AD90_2 tLocal8;
         sub_0000000140959AB0(&tLocal1, &tLocal8, &index);

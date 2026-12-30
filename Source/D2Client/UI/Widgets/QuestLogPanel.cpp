@@ -312,6 +312,12 @@ Object_143F6DFC0* sub_0000000143F6DFC0(void* pOwner, void* pFirst, void* pSecond
 Object_143F6E030* sub_0000000143F6E030(void* pOwner, void* pFirst, void* pSecond);
 
 
+struct List_1415991D0
+{
+    Object_14072A050_1* begin();   // 0x00000001415991D0
+    Object_14072A050_1* end();   // 0x0000000141599280
+};
+
 // 0x0000000143F6B350
 void* sub_0000000143F6B350(QuestLogPanel* pThis)
 {
@@ -363,13 +369,9 @@ void* sub_0000000143F6B350(QuestLogPanel* pThis)
             void* pLocal12 = sub_00000001415B16D0(pThis, &tLocal11);
             if (pLocal12)
             {
-                void* pLocal13 = sub_0000000141598490(pLocal12);
-                Object_14072A050_1* pLocal14 = (Object_14072A050_1*)sub_00000001415991D0(pLocal13);
-                void* pLocal15 = sub_0000000141599280(pLocal13);
-                for (; pLocal14 != pLocal15; pLocal14 = pLocal14 + 1)
+                for (Object_14072A050_1& tLocal16 : *(List_1415991D0*)sub_0000000141598490(pLocal12))
                 {
-                    void* pLocal16 = pLocal14;
-                    void* pLocal17 = sub_0000000143F6D910(sub_000000014072C410(pLocal16));
+                    void* pLocal17 = sub_0000000143F6D910(sub_000000014072C410(&tLocal16));
                     if (pLocal17)
                     {
                         Object_143F6B350_3* pLocal18 = (Object_143F6B350_3*)sub_0000000143F6E0A0(pLocal17);

@@ -1307,20 +1307,16 @@ void sub_0000000143F86990(HirelingInventoryPanel* pThis, void* pArg2)
         {(void*)"LightningResistanceTitle", (void*)"LightningText", 41, 42},
         {(void*)"PoisonResistanceTitle", (void*)"PoisonText", 45, 46}
     };
-        Object_143F86990_8* pLocal21 = (Object_143F86990_8*)aLocal22;
-        Object_143F86990_9* pLocal23 = (Object_143F86990_9*)pLocal21;
-        void* pLocal24 = &pLocal21->n60;
-        for (; pLocal23 != pLocal24; pLocal23 = pLocal23 + 1)
+        for (Object_143F86990_9& tLocal25 : *(Object_143F86990_9 (*)[4])((Object_143F86990_8*)aLocal22))
         {
-            Object_143F86990_9* pLocal25 = (Object_143F86990_9*)pLocal23;
-            void* pLocal26 = sub_00000001415B16D0(pThis, pLocal25->p00);
+            void* pLocal26 = sub_00000001415B16D0(pThis, tLocal25.p00);
             void* pLocal27;
-            if (pLocal26 && (((Interface_143F86990_8*)pLocal26)->vf8(pArg2) || (pLocal27 = sub_00000001415B16D0(pThis, pLocal25->p08), ((Interface_143F86990_9*)pLocal27)->vf8(pArg2))))
+            if (pLocal26 && (((Interface_143F86990_8*)pLocal26)->vf8(pArg2) || (pLocal27 = sub_00000001415B16D0(pThis, tLocal25.p08), ((Interface_143F86990_9*)pLocal27)->vf8(pArg2))))
             {
                 Object_143F86990_11 tLocal28;
                 *(D2RectStrc*)(&pThis->n2B0) = *(D2RectStrc*)sub_000000014069E3F0(pLocal26, &tLocal28);
                 D2StringStrc tLocal29;
-                String_000000014005D040(&pThis->n288, sub_0000000140405290(&tLocal29, (UNIT*)pLocal1, pLocal25->n10, pLocal25->n14));
+                String_000000014005D040(&pThis->n288, sub_0000000140405290(&tLocal29, (UNIT*)pLocal1, tLocal25.n10, tLocal25.n14));
                 ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal29));
             }
         }

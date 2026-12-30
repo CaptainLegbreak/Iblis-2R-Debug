@@ -1053,13 +1053,9 @@ static void DLIGHTMAP_AddBlendedAreaLight(Object_140468750* pArg1)
     {
         return;
     }
-    Object_14046A780_1* pLocal5 = (Object_14046A780_1*)g_0000000149D4B8A0;
-    Object_14046AEB0* pLocal6 = (Object_14046AEB0*)pLocal5;
-    void* pLocal7 = &pLocal5->n4000;
-    for (; pLocal6 != pLocal7; pLocal6 = pLocal6 + 1)
+    for (Object_14046AEB0& tLocal8 : *(Object_14046AEB0 (*)[64])((Object_14046A780_1*)g_0000000149D4B8A0))
     {
-        void* pLocal8 = pLocal6;
-        sub_000000014046CB50(pLocal8);
+        sub_000000014046CB50(&tLocal8);
     }
     int nLocal9 = pArg1->n18 >> 3;
     int nLocal10 = pArg1->n10 >> 3;
@@ -1143,12 +1139,9 @@ static void DLIGHTMAP_BuildLightMask(Object_14046A290* pArg1)
     if (((Object_140468750*)pArg1)->n18 >= 256)
         return;
     int nLocal1 = ((Object_140468750*)pArg1)->n18 << 1 >> 3;
-    Object_14046AEB0* pLocal2 = (Object_14046AEB0*)(g_0000000149D4B8A0);
-    Object_14046AEB0* pLocal3 = pLocal2;
-    for (Object_14046AEB0* pLocal4 = pLocal2 + 64; pLocal3 != pLocal4; ++pLocal3)
+    for (Object_14046AEB0& tLocal5 : *(Object_14046AEB0 (*)[64])(g_0000000149D4B8A0))
     {
-        Object_14046AEB0* pLocal5 = pLocal3;
-        sub_000000014046CB50(pLocal5);
+        sub_000000014046CB50(&tLocal5);
     }
     int nLocal6 = ((Object_140468750*)pArg1)->n18 >> 3;
     int nLocal7 = ((Object_140468750*)pArg1)->n10 >> 3;

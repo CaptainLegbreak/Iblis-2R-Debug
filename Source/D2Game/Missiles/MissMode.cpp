@@ -473,6 +473,8 @@ struct NullOptStrc
 struct Object_14063B800_1
 {
     char _unk0x00[0x9A0];
+    MissileParams* begin();   // 0x000000014063B6C0
+    MissileParams* end();   // 0x000000014063B800
 };
 struct Object_140C026E0
 {
@@ -6012,12 +6014,9 @@ int sub_0000000140C43930(D2GameStrc* pArg1, UNIT* pArg2)
     sub_0000000140638DC0(&tLocal8);
     if (sub_0000000140AF52E0(pArg1->gameVersion, pArg2, pLocal1, nLocal5, nLocal7, &tLocal8))
     {
-        Object_14063B800_1* pLocal9 = &tLocal8;
-        MissileParams* pLocal10 = (MissileParams*)sub_000000014063B6C0(pLocal9);
-        for (MissileParams* pLocal11 = (MissileParams*)sub_000000014063B800(pLocal9); pLocal10 != pLocal11; ++pLocal10)
+        for (MissileParams& tLocal12 : tLocal8)
         {
-            MissileParams* pLocal12 = pLocal10;
-            MISSILES_CreateMissileFromParams(pArg1, pLocal12);
+            MISSILES_CreateMissileFromParams(pArg1, &tLocal12);
         }
     }
     int nLocal13 = sub_0000000140C30D70(pArg1, pArg2);
@@ -6049,12 +6048,9 @@ int sub_0000000140C43BD0(D2GameStrc* pArg1, UNIT* pArg2)
     sub_0000000140638DC0(&tLocal7);
     if (sub_0000000140AF5820(pArg1->gameVersion, pArg2, pLocal1, nLocal5, nLocal6, &tLocal7))
     {
-        Object_14063B800_1* pLocal8 = &tLocal7;
-        MissileParams* pLocal9 = (MissileParams*)sub_000000014063B6C0(pLocal8);
-        for (MissileParams* pLocal10 = (MissileParams*)sub_000000014063B800(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+        for (MissileParams& tLocal11 : tLocal7)
         {
-            MissileParams* pLocal11 = pLocal9;
-            UNIT* pLocal12 = MISSILES_CreateMissileFromParams(pArg1, pLocal11);
+            UNIT* pLocal12 = MISSILES_CreateMissileFromParams(pArg1, &tLocal11);
             if (pLocal12)
                 sub_0000000140AF1DA0(pLocal12, sub_0000000140AF1D60(pArg2));
         }

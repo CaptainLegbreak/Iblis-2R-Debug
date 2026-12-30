@@ -2079,12 +2079,8 @@ static void sub_00000001408B4B10(void* pArg1, void* pArg2, void* pArg3)
         __stosb((unsigned char*)(&tLocal13.n30), 0, 532);
         __stosb((unsigned char*)(&tLocal13.n250), 0, 532);
         int nLocal14 = 0;
-        Object_1408B4B10_6* pLocal15 = (Object_1408B4B10_6*)(&pLocal1->n08);
-        Object_1408B4B10_6* pLocal16 = (Object_1408B4B10_6*)pLocal15;
-        void* pLocal17 = &pLocal15->n40;
-        for (; pLocal16 != pLocal17; pLocal16 = (Object_1408B4B10_6*)(&pLocal16->n08))
+        for (void* pLocal18 : *(void*(*)[8])(&pLocal1->n08))
         {
-            void* pLocal18 = pLocal16->p00;
             if (pLocal18 == (void*)0xFFFFFFFFLL)
             {
                 continue;

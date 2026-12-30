@@ -225,6 +225,8 @@ struct Object_14056A8F0_1
     int n70;                            // 0x70
     unsigned char n74;                  // 0x74
     char _unk0x75[0x3];
+    Object_14056A8F0_2* begin();   // 0x00000001405776F0
+    Object_14056A8F0_2* end();   // 0x0000000140577C30
 };
 struct Group_14056A8F0_2
 {
@@ -262,6 +264,8 @@ struct Object_140570C90
     long long n08;                          // 0x08
     long long n10;                          // 0x10
     char _unk0x18[0x108];
+    Object_14056AEA0_1* begin();   // 0x0000000140577800
+    Object_14056AEA0_1* end();   // 0x0000000140577D50
 };
 struct Object_140569490_1
 {
@@ -299,7 +303,6 @@ struct Object_14056A8F0_2
 {
     int n00;                                // 0x00
     void* p08;                              // 0x08
-    unsigned char n10;                      // 0x10
 };
 struct Object_140569490_4
 {
@@ -1397,6 +1400,19 @@ void sub_0000000140569220(Object_140568570* pArg1, void* pArg2, void* pArg3)
     sub_0000000140572210(&tLocal1);
 }
 
+struct Iter_1405777C0
+{
+    void* p00;                              // 0x00
+    Object_140569490_5& operator*();   // 0x0000000140572C80
+    Iter_1405777C0& operator++();   // 0x0000000140572E20
+    bool operator!=(const Iter_1405777C0&);   // 0x0000000140572830
+};
+struct List_1405777C0
+{
+    Iter_1405777C0 begin();   // 0x00000001405777C0
+    Iter_1405777C0 end();   // 0x0000000140577D10
+};
+
 // 0x0000000140569490
 void sub_0000000140569490(void* pArg1, void* pArg2, void* pArg3)
 {
@@ -1456,16 +1472,10 @@ void sub_0000000140569490(void* pArg1, void* pArg2, void* pArg3)
     if (!sub_0000000140577BF0(&tLocal1))
     {
         sub_000000014294DFB0();
-        void* pLocal19 = &tLocal1;
-        void* pLocal20;
-        sub_00000001405777C0(pLocal19, &pLocal20);
-        void* pLocal21;
-        sub_0000000140577D10(pLocal19, &pLocal21);
-        for (; sub_0000000140572830(&pLocal20, &pLocal21); sub_0000000140572E20(&pLocal20))
+        for (Object_140569490_5& tLocal22 : *(List_1405777C0*)&tLocal1)
         {
-            Object_140569490_5* pLocal22 = (Object_140569490_5*)sub_0000000140572C80(&pLocal20);
-            int nLocal23 = pLocal22->n00;
-            void* pLocal24 = &pLocal22->n08;
+            int nLocal23 = tLocal22.n00;
+            void* pLocal24 = &tLocal22.n08;
             void* pLocal25 = sub_000000014056C7A0(nLocal23);
             if (sub_0000000142959C00_CollapsingHeader((char const*)pLocal25, 0))
             {
@@ -1532,16 +1542,10 @@ void sub_0000000140569870(Object_140568570* pArg1, void* pArg2, void* pArg3)
     {
         sub_000000014294DFB0();
         D2DataTablesStrc* pLocal19 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400);
-        void* pLocal20 = &tLocal1;
-        void* pLocal21;
-        sub_00000001405777C0(pLocal20, &pLocal21);
-        void* pLocal22;
-        sub_0000000140577D10(pLocal20, &pLocal22);
-        for (; sub_0000000140572830(&pLocal21, &pLocal22); sub_0000000140572E20(&pLocal21))
+        for (Object_140569490_5& tLocal23 : *(List_1405777C0*)&tLocal1)
         {
-            Object_140569490_5* pLocal23 = (Object_140569490_5*)sub_0000000140572C80(&pLocal21);
-            int nLocal24 = pLocal23->n00;
-            void* pLocal25 = &pLocal23->n08;
+            int nLocal24 = tLocal23.n00;
+            void* pLocal25 = &tLocal23.n08;
             void* pLocal26 = sub_00000001419D95A0(pLocal19->p2A8, nLocal24, 0);
             if (sub_0000000142959C00_CollapsingHeader((char const*)pLocal26, 0))
             {
@@ -1551,6 +1555,19 @@ void sub_0000000140569870(Object_140568570* pArg1, void* pArg2, void* pArg3)
     }
     sub_0000000140572230(&tLocal1);
 }
+
+struct Iter_140577740
+{
+    void* p00;                              // 0x00
+    Object_140569C70_3& operator*();   // 0x0000000140572C40
+    Iter_140577740& operator++();   // 0x0000000140572DA0
+    bool operator!=(const Iter_140577740&);   // 0x0000000140572790
+};
+struct List_140577740
+{
+    Iter_140577740 begin();   // 0x0000000140577740
+    Iter_140577740 end();   // 0x0000000140577C90
+};
 
 // 0x0000000140569C70
 void sub_0000000140569C70(Object_140568570* pArg1, void* pArg2, void* pArg3)
@@ -1600,16 +1617,10 @@ void sub_0000000140569C70(Object_140568570* pArg1, void* pArg2, void* pArg3)
         }
     }
     D2DataTablesStrc* pLocal13 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400);
-    void* pLocal14 = &tLocal2;
-    void* pLocal15;
-    sub_0000000140577740(pLocal14, &pLocal15);
-    void* pLocal16;
-    sub_0000000140577C90(pLocal14, &pLocal16);
-    for (; sub_0000000140572790(&pLocal15, &pLocal16); sub_0000000140572DA0(&pLocal15))
+    for (Object_140569C70_3& tLocal17 : *(List_140577740*)&tLocal2)
     {
-        Object_140569C70_3* pLocal17 = (Object_140569C70_3*)sub_0000000140572C40(&pLocal15);
-        int nLocal18 = pLocal17->n00;
-        Object_140569C70_5* pLocal19 = (Object_140569C70_5*)(&pLocal17->n04);
+        int nLocal18 = tLocal17.n00;
+        Object_140569C70_5* pLocal19 = (Object_140569C70_5*)(&tLocal17.n04);
         void* pLocal20 = sub_00000001419D95A0(pLocal13->p2A8, nLocal18, 0);
         void* pLocal21 = &pArg1->n1B8;
         if (!sub_00000001439BA750((Object_1439BA750*)pLocal21, pLocal20))
@@ -1737,6 +1748,19 @@ void sub_000000014056A120(Object_140568570* pArg1, void* pArg2, void* pArg3)
     }
 }
 
+struct Iter_140577780
+{
+    void* p00;                              // 0x00
+    Object_14056A5C0_1& operator*();   // 0x0000000140572C20
+    Iter_140577780& operator++();   // 0x0000000140572D60
+    bool operator!=(const Iter_140577780&);   // 0x00000001405727E0
+};
+struct List_140577780
+{
+    Iter_140577780 begin();   // 0x0000000140577780
+    Iter_140577780 end();   // 0x0000000140577CD0
+};
+
 // 0x000000014056A5C0
 void sub_000000014056A5C0(Object_140568570* pArg1, void* pArg2, unsigned char nArg3)
 {
@@ -1749,16 +1773,10 @@ void sub_000000014056A5C0(Object_140568570* pArg1, void* pArg2, unsigned char nA
     sub_000000014294E2D0((void*)"Client");
     sub_000000014295CC70();
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400);
-    void* pLocal2 = pArg2;
-    void* pLocal3;
-    sub_0000000140577780(pLocal2, &pLocal3);
-    void* pLocal4;
-    sub_0000000140577CD0(pLocal2, &pLocal4);
-    for (; sub_00000001405727E0(&pLocal3, &pLocal4); sub_0000000140572D60(&pLocal3))
+    for (Object_14056A5C0_1& tLocal5 : *(List_140577780*)pArg2)
     {
-        Object_14056A5C0_1* pLocal5 = (Object_14056A5C0_1*)sub_0000000140572C20(&pLocal3);
-        int nLocal6 = pLocal5->n00;
-        Object_14056A5C0_2* pLocal7 = (Object_14056A5C0_2*)(&pLocal5->n04);
+        int nLocal6 = tLocal5.n00;
+        Object_14056A5C0_2* pLocal7 = (Object_14056A5C0_2*)(&tLocal5.n04);
         int nLocal8 = nLocal6 >> 16 & 0xFFFF;
         unsigned short nLocal9 = (unsigned short)(nLocal6 & 0xFFFF);
         void* pLocal10 = sub_00000001419D95A0(pLocal1->hStatsIdx, nLocal8, 0);
@@ -1833,12 +1851,8 @@ void sub_000000014056A8F0(Object_140568570* pArg1, void* pArg2, void* pArg3)
         __stosb((unsigned char*)(&tGroup2.tLocal2.n74), 0, 4);
         tGroup2.pLocal3 = (void*)"Freeze";
         bool nLocal4 = 0;
-        void* pLocal5 = &tGroup2.tLocal2;
-        Object_14056A8F0_2* pLocal6 = (Object_14056A8F0_2*)sub_00000001405776F0(pLocal5);
-        void* pLocal7 = sub_0000000140577C30((sub_0000000140577C30_Object*)pLocal5);
-        for (; pLocal6 != pLocal7; pLocal6 = (Object_14056A8F0_2*)(&pLocal6->n10))
+        for (Object_14056A8F0_2& tLocal8 : tGroup2.tLocal2)
         {
-            Object_14056A8F0_2* pLocal8 = (Object_14056A8F0_2*)pLocal6;
             if (nLocal4)
             {
                 sub_0000000142996790(0.0f, -1.0f);
@@ -1846,10 +1860,10 @@ void sub_000000014056A8F0(Object_140568570* pArg1, void* pArg2, void* pArg3)
             nLocal4 = !nLocal4;
             void* pLocal10;
             void* pLocal9 = sub_00000001403D4670((Object_1403D4670*)(&pLocal10), 0.0f, 0.0f);
-            void* pLocal11 = pLocal8->p08;
+            void* pLocal11 = tLocal8.p08;
             if (sub_000000014294EC40(pLocal11, pLocal9))
             {
-                nLocal1 = pLocal8->n00;
+                nLocal1 = tLocal8.n00;
             }
         }
         if (nLocal1 != 13)
@@ -1983,47 +1997,44 @@ void sub_000000014056AEA0(void* pArg1, UNIT* pArg2, void* pArg3)
     sub_000000014295CC70();
     sub_000000014294E2D0((void*)"Inspect Stats");
     sub_000000014295CC70();
-    Object_140570C90* pLocal9 = &tLocal3;
-    Object_14056AEA0_1* pLocal10 = (Object_14056AEA0_1*)sub_0000000140577800(pLocal9);
-    for (Object_14056AEA0_1* pLocal11 = (Object_14056AEA0_1*)sub_0000000140577D50(pLocal9); pLocal10 != pLocal11; ++pLocal10)
+    for (Object_14056AEA0_1& tLocal12 : tLocal3)
     {
-        Object_14056AEA0_1* pLocal12 = pLocal10;
         bool bLocal13 = false;
-        bool bLocal14 = pLocal12->n11 && pLocal12->n10;
-        sub_000000014294E2D0((void*)"%s", sub_000000014056DD20(pLocal12->n00));
+        bool bLocal14 = tLocal12.n11 && tLocal12.n10;
+        sub_000000014294E2D0((void*)"%s", sub_000000014056DD20(tLocal12.n00));
         sub_000000014295CC70();
-        int nLocal15 = pLocal12->n08;
+        int nLocal15 = tLocal12.n08;
         unsigned char nLocal16 = UnitGetGameVersion((UNIT const*)pArg2);
         D2ItemsTxt* pLocal17 = DataTables_GetItemsTxt(nLocal16, nLocal15);
         if (pLocal17)
             sub_000000014294E2D0((void*)"%s", StrGetStringById((*(short*)&pLocal17->namestr)));
         else
-            sub_000000014294E2D0((void*)"?\?? %d", pLocal12->n08);
+            sub_000000014294E2D0((void*)"?\?? %d", tLocal12.n08);
         sub_000000014295CC70();
-        bLocal13 = bLocal14 && pLocal12->n0C != pLocal12->n0D;
+        bLocal13 = bLocal14 && tLocal12.n0C != tLocal12.n0D;
         if (bLocal13)
             sub_0000000142995CA0(0, g_0000000149DCCDB0);
-        sub_000000014294E2D0((void*)"%s/%s", pLocal12->n0C ? (void*)"Yes" : (void*)"No", pLocal12->n0D ? (void*)"Yes" : (void*)"No");
+        sub_000000014294E2D0((void*)"%s/%s", tLocal12.n0C ? (void*)"Yes" : (void*)"No", tLocal12.n0D ? (void*)"Yes" : (void*)"No");
         if (bLocal13)
             sub_0000000142995E00(1);
         sub_000000014295CC70();
-        bLocal13 = bLocal14 && pLocal12->n0E != pLocal12->n0F;
+        bLocal13 = bLocal14 && tLocal12.n0E != tLocal12.n0F;
         if (bLocal13)
             sub_0000000142995CA0(0, g_0000000149DCCDB0);
-        sub_000000014294E2D0((void*)"%s/%s", pLocal12->n0E ? (void*)"Yes" : (void*)"No", pLocal12->n0F ? (void*)"Yes" : (void*)"No");
+        sub_000000014294E2D0((void*)"%s/%s", tLocal12.n0E ? (void*)"Yes" : (void*)"No", tLocal12.n0F ? (void*)"Yes" : (void*)"No");
         if (bLocal13)
             sub_0000000142995E00(1);
         sub_000000014295CC70();
         Buffer tLocal18;
         InlineString16(&tLocal18);
         Buffer tLocal19;
-        sub_00000001404109E0(&tLocal18, (void*)"+##%s", sub_000000014033DC20(sub_000000014376FA00(&tLocal19, pLocal12->n04)));
+        sub_00000001404109E0(&tLocal18, (void*)"+##%s", sub_000000014033DC20(sub_000000014376FA00(&tLocal19, tLocal12.n04)));
         ((void(*)(Buffer&))FreeBuffer)(tLocal19);
         void* pLocal20;
         void* pLocal21 = sub_00000001403D4670((Object_1403D4670*)(&pLocal20), 0.0f, 0.0f);
         void* pLocal22 = sub_000000014033DC20(&tLocal18);
         if (sub_000000014294EC40(pLocal22, pLocal21))
-            ((bool(*)(int, int, int, unsigned char))sub_000000014056C1E0)(pLocal12->n04, 4, pLocal12->n08, pLocal12->n11 && !pLocal12->n10 ? true : false);
+            ((bool(*)(int, int, int, unsigned char))sub_000000014056C1E0)(tLocal12.n04, 4, tLocal12.n08, tLocal12.n11 && !tLocal12.n10 ? true : false);
         sub_000000014295CC70();
         ((void(*)(Buffer&))FreeBuffer)(tLocal18);
     }
@@ -2077,36 +2088,32 @@ void sub_000000014056B730(Object_140568570* pArg1, void* pArg2, void* pArg3)
     sub_000000014295CC70();
     sub_000000014294E2D0((void*)"Inactive (S/C)");
     sub_000000014295CC70();
-    void* pLocal7 = &tLocal1;
-    Object_14056B730_2* pLocal8 = (Object_14056B730_2*)sub_0000000140577820(pLocal7);
-    void* pLocal9 = sub_0000000140577D70(pLocal7);
-    for (; pLocal8 != pLocal9; pLocal8 = pLocal8 + 1)
+    for (Object_14056B730_2& tLocal10 : tLocal1)
     {
-        Object_14056B730_2* pLocal10 = (Object_14056B730_2*)pLocal8;
-        int nLocal11 = pLocal10->n00;
-        void* pLocal12 = &((D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n400, pLocal10->n04)))->n02;
+        int nLocal11 = tLocal10.n00;
+        void* pLocal12 = &((D2MonStatsTxt*)((void*)DATATBLS_GetMonStatsTxtRecord(pArg1->n400, tLocal10.n04)))->n02;
         sub_000000014294E2D0((void*)"%s (%u)", pLocal12, nLocal11);
         sub_0000000142996790(0.0f, -1.0f);
         D2StringStrc tLocal13;
         InlineString16(&tLocal13);
         D2StringStrc tLocal14;
-        sub_00000001404109E0(&tLocal13, (void*)"+##%s", sub_000000014033DC20(sub_000000014376FA00(&tLocal14, pLocal10->n00)));
+        sub_00000001404109E0(&tLocal13, (void*)"+##%s", sub_000000014033DC20(sub_000000014376FA00(&tLocal14, tLocal10.n00)));
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal14));
         void* pLocal16;
         void* pLocal15 = sub_00000001403D4670((Object_1403D4670*)(&pLocal16), 0.0f, 0.0f);
         void* pLocal17 = sub_000000014033DC20(&tLocal13);
         if (sub_000000014294EC40(pLocal17, pLocal15))
         {
-            sub_000000014056C1E0(pLocal10->n00, 1, pLocal10->n04, pLocal10->n0F && !pLocal10->n0E ? true : false);
+            sub_000000014056C1E0(tLocal10.n00, 1, tLocal10.n04, tLocal10.n0F && !tLocal10.n0E ? true : false);
         }
         sub_000000014295CC70();
-        int nLocal18 = pLocal10->n08;
+        int nLocal18 = tLocal10.n08;
         void* pLocal19 = ((Object_14056B730_8*)DataTablesGetInstance(pArg1->n400))->p12F0;
         sub_000000014294E2D0((void*)"%s", sub_00000001419D95A0(pLocal19, nLocal18, 0));
         sub_000000014295CC70();
-        sub_000000014294E2D0((void*)"%s/%s", pLocal10->n0E ? (void*)"Yes" : (void*)"No", pLocal10->n0F ? (void*)"Yes" : (void*)"No");
+        sub_000000014294E2D0((void*)"%s/%s", tLocal10.n0E ? (void*)"Yes" : (void*)"No", tLocal10.n0F ? (void*)"Yes" : (void*)"No");
         sub_000000014295CC70();
-        sub_000000014294E2D0((void*)"%s/%s", pLocal10->n0C ? (void*)"Yes" : (void*)"No", pLocal10->n0D ? (void*)"Yes" : (void*)"No");
+        sub_000000014294E2D0((void*)"%s/%s", tLocal10.n0C ? (void*)"Yes" : (void*)"No", tLocal10.n0D ? (void*)"Yes" : (void*)"No");
         sub_000000014295CC70();
         ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal13));
     }
@@ -2375,15 +2382,11 @@ static bool sub_000000014056C660(int* pArg1, int nArg2, void** pArg3)
 // 0x000000014056C7A0
 static void* sub_000000014056C7A0(int nArg1)
 {
-    Object_14056C7A0_1* pLocal2 = (Object_14056C7A0_1*)g_0000000145C326D0;
-    Object_14056C7A0* pLocal3 = (Object_14056C7A0*)pLocal2;
-    void* pLocal4 = &pLocal2->n100;
-    for (; pLocal3 != pLocal4; pLocal3 = pLocal3 + 1)
+    for (Object_14056C7A0& tLocal1 : *(Object_14056C7A0 (*)[16])((Object_14056C7A0_1*)g_0000000145C326D0))
     {
-        Object_14056C7A0* pLocal1 = (Object_14056C7A0*)pLocal3;
-        if (pLocal1->n00 == nArg1)
+        if (tLocal1.n00 == nArg1)
         {
-            return pLocal1->p08;
+            return tLocal1.p08;
         }
     }
     return (void*)"???";

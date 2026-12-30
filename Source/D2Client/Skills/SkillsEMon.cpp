@@ -49,6 +49,7 @@ struct Object_1409D5AE0
     int n28;                                // 0x28
     int n2C;                                // 0x2C
 };
+struct UNIT;
 struct Object_140AE6180
 {
     void* _unk0x00[3];
@@ -59,6 +60,8 @@ struct Object_140AE6180
     int n34;                                // 0x34
     int n38;                                // 0x38
     int n3C;                                // 0x3C
+    UNIT** begin();   // 0x000000014048D3C0
+    UNIT** end();   // 0x000000014048D490
 };
 
 extern char g_0000000145CA6400[];   // 0x0000000145CA6400
@@ -691,11 +694,8 @@ int sub_00000001408AA060(UNIT* pArg1, int nArg2, int nArg3)
     tLocal6.n38 = nLocal4;
     tLocal6.n3C = nLocal2;
     UNITFINDS_InitializeUnitFindData(nLocal1, &tLocal6);
-    Object_140AE6180* pLocal7 = &tLocal6;
-    UNIT** pLocal8 = (UNIT**)sub_000000014048D3C0(pLocal7);
-    for (UNIT** pLocal9 = (UNIT**)sub_000000014048D490(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (UNIT* pLocal10 : tLocal6)
     {
-        UNIT* pLocal10 = *pLocal8;
         int nLocal11 = GetUnitCastId(pArg1);
         int nLocal12 = UnitGetGameY(pLocal10);
         int nLocal13 = UnitGetGameX(pLocal10);

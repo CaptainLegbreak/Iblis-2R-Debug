@@ -362,6 +362,8 @@ struct Object_140E88FF0_1
     char _unk0xE4[0x24];
     int n108;                           // 0x108
     char _unk0x10C[0x34];
+    void** begin();   // 0x000000014048D3C0
+    void** end();   // 0x000000014048D490
 };
 struct Object_140E88FF0_2
 {
@@ -2724,12 +2726,8 @@ void D2GAME_SHRINES_Storm(unsigned char nArg1, Object_140E88FF0* pArg2, Object_1
     tLocal4.n38 = nLocal3;
     tLocal4.n3C = pArg3->n08;
     UNITFINDS_InitializeUnitFindData(nArg1, (Object_140AE6180*)(&tLocal4));
-    void* pLocal5 = &tLocal4;
-    Object_140C51060_1* pLocal6 = (Object_140C51060_1*)sub_000000014048D3C0(pLocal5);
-    void* pLocal7 = sub_000000014048D490(pLocal5);
-    for (; pLocal6 != pLocal7; pLocal6 = (Object_140C51060_1*)(&pLocal6->n08))
+    for (void* pLocal8 : tLocal4)
     {
-        void* pLocal8 = pLocal6->p00;
         if (pLocal8)
         {
             int nLocal9 = UnitGetType((UNIT*)pLocal8);

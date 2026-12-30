@@ -5015,13 +5015,10 @@ static void sub_00000001404F99E0()
         return;
     }
     Object_1404F99E0 tLocal5 = {};
-    Object_140509310_1* pLocal6 = &tLocal4;
-    Object_140509310* pLocal7 = (Object_140509310*)sub_0000000140508EC0(pLocal6);
-    for (Object_140509310* pLocal8 = (Object_140509310*)((void*(*)(Object_140509310_1*))sub_0000000140509310)(pLocal6); pLocal7 != pLocal8; ++pLocal7)
+    for (Object_140509310& tLocal9 : tLocal4)
     {
-        Object_140509310* pLocal9 = pLocal7;
-        void* pLocal10 = sub_000000014039A0F0(&pLocal9->n08);
-        void* pLocal11 = sub_0000000140486430(&pLocal9->n08);
+        void* pLocal10 = sub_000000014039A0F0(&tLocal9.n08);
+        void* pLocal11 = sub_0000000140486430(&tLocal9.n08);
         memcpy(&tLocal5, pLocal11, (unsigned long long)pLocal10);
         void* pLocal12 = ((void*(*)(int, int))UnitGetFromId)(tLocal5.n01, 0);
         if (!pLocal12)
@@ -5038,15 +5035,15 @@ static void sub_00000001404F99E0()
         void* pLocal14 = ROSTER_FindRosterUnitById(tLocal5.n01);
         if (!pLocal14)
         {
-            if (pLocal9->n00 < 10)
+            if (tLocal9.n00 < 10)
             {
-                ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"ClientShare", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x101B, (char const*)"Couldn't find roster ENTRY for unit %u Retry %d of %d", tLocal5.n01, pLocal9->n00 + 1, 10);
-                void* pLocal15 = sub_0000000140503BC0(&pLocal9->n08);
-                int nLocal16 = pLocal9->n00 + 1;
+                ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"ClientShare", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x101B, (char const*)"Couldn't find roster ENTRY for unit %u Retry %d of %d", tLocal5.n01, tLocal9.n00 + 1, 10);
+                void* pLocal15 = sub_0000000140503BC0(&tLocal9.n08);
+                int nLocal16 = tLocal9.n00 + 1;
                 sub_0000000140503630(g_0000000149D6D198, &nLocal16, pLocal15);
             }
             else
-                ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"ClientShare", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1021, (char const*)"Couldn't find roster ENTRY for unit %u; ignoring; out of retries at count %d of %d", tLocal5.n01, pLocal9->n00 + 1, 10);
+                ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"ClientShare", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1021, (char const*)"Couldn't find roster ENTRY for unit %u; ignoring; out of retries at count %d of %d", tLocal5.n01, tLocal9.n00 + 1, 10);
             continue;
         }
         void* pLocal17 = ((void*(*)(void*))sub_000000014050AF10)(pLocal14);
@@ -5054,7 +5051,7 @@ static void sub_00000001404F99E0()
         if (!pLocal17 || !strlen((const char*)pLocal17))
         {
             ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"ClientShare", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x102A, (char const*)"Roster entry for user %u has empty name, retrying", tLocal5.n01);
-            sub_0000000140503520((Object_140503520*)g_0000000149D6D198, &pLocal9->n00, sub_0000000140503BC0(&pLocal9->n08));
+            sub_0000000140503520((Object_140503520*)g_0000000149D6D198, &tLocal9.n00, sub_0000000140503BC0(&tLocal9.n08));
             continue;
         }
         int nLocal18 = 0;
@@ -5864,6 +5861,19 @@ void Handle_SCMD_UNLOCK_ACHIEVEMENT(Object_1404FCB70* pArg1)
     sub_00000001403ACAB0(UnitGetControlIndex(), nLocal2, (void*)0xFFFFFFFF);
 }
 
+struct Iter_140508E80
+{
+    void* p00;                              // 0x00
+    unsigned char& operator*();   // 0x0000000140505640
+    Iter_140508E80& operator++();   // 0x00000001405056A0
+    bool operator!=(const Iter_140508E80&);   // 0x00000001405053F0
+};
+struct List_140508E80
+{
+    Iter_140508E80 begin();   // 0x0000000140508E80
+    Iter_140508E80 end();   // 0x00000001405092D0
+};
+
 // 0x00000001404FCBC0
 static void sub_00000001404FCBC0(Object_1404FCBC0* pArg1)
 {
@@ -5886,14 +5896,8 @@ static void sub_00000001404FCBC0(Object_1404FCBC0* pArg1)
         Object_1404FCBC0_3 tLocal7;
         sub_0000000140503A20(&tLocal3, &tLocal7, sub_0000000140503BD0(&nLocal6));
     }
-    Object_1404FCBC0_1* pLocal8 = &tLocal3;
-    void* pLocal9;
-    sub_0000000140508E80(pLocal8, &pLocal9);
-    void* pLocal10;
-    sub_00000001405092D0(pLocal8, &pLocal10);
-    for (; sub_00000001405053F0(&pLocal9, &pLocal10); sub_00000001405056A0(&pLocal9))
+    for (unsigned char nLocal11 : *(List_140508E80*)&tLocal3)
     {
-        unsigned char nLocal11 = *(unsigned char*)sub_0000000140505640(&pLocal9);
         Object_140356B90 tLocal12;
         void* pLocal13 = sub_0000000140355A80(&tLocal12, D2UINameStrc("ChronicleListPanelMessage", 25), D2UINameStrc("UpdateChronicle", 15));
         UISystem::Broadcast(sub_0000000140501300(pLocal13, &nLocal11));

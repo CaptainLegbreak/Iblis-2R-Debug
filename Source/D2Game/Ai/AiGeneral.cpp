@@ -452,6 +452,12 @@ int sub_0000000140CC4DE0(void* pArg1, UNIT* pArg2)
     return ((int(*)(void*))sub_00000001403D26B0)(sub_000000014068C050(&pLocal1->n88));
 }
 
+struct List_140CC7920
+{
+    int* begin();   // 0x0000000140CC7920
+    int* end();   // 0x0000000140CC7960
+};
+
 // 0x0000000140CC4F20
 void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
@@ -461,11 +467,8 @@ void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
         sub_0000000140CC6F30(pArg3);
         return;
     }
-    void* pLocal2 = &pLocal1->n88;
-    int* pLocal3 = (int*)sub_0000000140CC7920(pLocal2);
-    for (int* pLocal4 = (int*)sub_0000000140CC7960(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (int nLocal5 : *(List_140CC7920*)&pLocal1->n88)
     {
-        int nLocal5 = *pLocal3;
         UNIT* pLocal6 = SUNIT_GetServerUnit(pArg1, 1, nLocal5);
         if (sub_0000000140CC5AF0(pArg2, pLocal6))
             sub_0000000140CC7270(pArg3, pLocal6);

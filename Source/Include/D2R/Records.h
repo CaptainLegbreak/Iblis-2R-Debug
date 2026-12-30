@@ -265,10 +265,13 @@ typedef void (*StatListRemovedFn)(bool, void*, int, void*);
 typedef bool (*StatListExpireFn)(void*, int, void*);
 typedef void (*StatChangedFn)(void*, void*, void*, int, int, int);
 // Three of its members have constructors of their own in Stats.cpp.
+struct Object_140911120;
 struct StatArray
 {
     StatArray();                            // 0x000000014091E1D0
     long long _unk0x00[3];
+    Object_140911120* begin();   // 0x00000001409226C0
+    Object_140911120* end();   // 0x0000000140922970
 };
 struct StatListInts
 {

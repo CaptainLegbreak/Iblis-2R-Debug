@@ -1420,20 +1420,14 @@ void* GameCreateClient(D2GameStrc* pArg1, int nArg2, Object_140C84CA0_2* pArg3)
     void* pLocal2 = (void*)sub_0000000143794CB0();
     (*(void **)&pLocal1->p5A0) = pLocal2;
     ClientInitTradeState(pLocal1);
-    Object_140C84CA0_3* pLocal3 = (Object_140C84CA0_3*)(&pLocal1->atHotkeys);
-    Object_140C84CA0_3* pLocal4 = pLocal3;
-    for (Object_140C84CA0_3* pLocal5 = pLocal3 + 16; pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140C84CA0_3& tLocal6 : *(Object_140C84CA0_3 (*)[16])(&pLocal1->atHotkeys))
     {
-        Object_140C84CA0_3* pLocal6 = pLocal4;
-        pLocal6->n00 = -1;
-        pLocal6->n04 = -1;
+        tLocal6.n00 = -1;
+        tLocal6.n04 = -1;
     }
-    Object_140C84CA0_4* pLocal7 = (Object_140C84CA0_4*)(&pLocal1->n698);
-    Object_140C84CA0_4* pLocal8 = pLocal7;
-    for (Object_140C84CA0_4* pLocal9 = pLocal7 + 6; pLocal8 != pLocal9; ++pLocal8)
+    for (Object_140C84CA0_4& tLocal10 : *(Object_140C84CA0_4 (*)[6])(&pLocal1->n698))
     {
-        Object_140C84CA0_4* pLocal10 = pLocal8;
-        pLocal10->n00 = 0;
+        tLocal10.n00 = 0;
     }
     pLocal1->pNext = (pArg1)->pClientList;
     (pArg1)->pClientList = pLocal1;

@@ -29,7 +29,6 @@ struct TypeField;
 struct Object_143F74790_6
 {
     char _unk0x00[0x28];
-    unsigned char n28;                      // 0x28
 };
 struct Object_143F74790_1
 {
@@ -53,10 +52,14 @@ struct Object_143F74790_2
 struct Object_143F74790_5
 {
     void* _unk0x00[2];
+    Object_143F74790_6* begin();   // 0x0000000143F768E0
+    Object_143F74790_6* end();   // 0x0000000143F76900
 };
 struct Object_143F74790_7
 {
     void* _unk0x00[3];
+    Object_143F74790_6* begin();   // 0x0000000143F768E0
+    Object_143F74790_6* end();   // 0x0000000143F76900
 };
 struct Object_143F74AB0
 {
@@ -128,29 +131,21 @@ void sub_0000000143F74790(AutoMapPanel* pThis)
         BC_ASSERT_TEXT(currIn->numPaths > 0, "currIn.numPaths > 0");
         Object_143F74790_5 tLocal5;
         sub_0000000143F76240(&tLocal5, &currIn->n00, (void*)(long long)currIn->numPaths);
-        void* pLocal6 = &tLocal5;
-        Object_143F74790_6* pLocal7 = (Object_143F74790_6*)sub_0000000143F768E0(pLocal6);
-        void* pLocal8 = sub_0000000143F76900(pLocal6);
-        for (; pLocal7 != pLocal8; pLocal7 = (Object_143F74790_6*)(&pLocal7->n28))
+        for (Object_143F74790_6& tLocal9 : tLocal5)
         {
-            void* pLocal9 = pLocal7;
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-            BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal9), "!path.empty()");
+            BC_ASSERT_TEXT(!sub_00000001403975D0(&tLocal9), "!path.empty()");
             void* pLocal10 = pLocal4;
-            sub_00000001403C38B0((Object_1403363A0*)pLocal10, pLocal9);
+            sub_00000001403C38B0((Object_1403363A0*)pLocal10, &tLocal9);
         }
         Object_143F74790_7 tLocal11;
         sub_0000000143F76240(&tLocal11, &currIn->n288, (void*)(long long)currIn->n508);
-        void* pLocal12 = &tLocal11;
-        Object_143F74790_6* pLocal13 = (Object_143F74790_6*)sub_0000000143F768E0(pLocal12);
-        void* pLocal14 = sub_0000000143F76900(pLocal12);
-        for (; pLocal13 != pLocal14; pLocal13 = (Object_143F74790_6*)(&pLocal13->n28))
+        for (Object_143F74790_6& tLocal15 : tLocal11)
         {
-            void* pLocal15 = pLocal13;
 #line 56 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
-            BC_ASSERT_TEXT(!sub_00000001403975D0(pLocal15), "!miniPath.empty()");
+            BC_ASSERT_TEXT(!sub_00000001403975D0(&tLocal15), "!miniPath.empty()");
             void* pLocal16 = &pLocal4->n18;
-            sub_00000001403C38B0((Object_1403363A0*)pLocal16, pLocal15);
+            sub_00000001403C38B0((Object_1403363A0*)pLocal16, &tLocal15);
         }
     }
     sub_0000000140411250(sub_0000000143F76230(&tLocal1));

@@ -488,14 +488,11 @@ void* sub_00000001406F2C60(Object_14046E6A0* pArg1, D2Record1403C3FE0Strc* pArg2
     sub_00000001403D9910(&tLocal1, pLocal9, &tLocal5, pLocal6);
     Object_1406F2C60_3 tLocal10;
     sub_00000001403D3440(&tLocal10, 4);
-    Object_14046E160* pLocal11 = (Object_14046E160*)sub_0000000140479BC0(pArg2);
-    Object_140471D70* pLocal12 = (Object_140471D70*)sub_0000000140646A90(pLocal11);
-    for (Object_140471D70* pLocal13 = (Object_140471D70*)sub_0000000140646EC0(pLocal11); pLocal12 != pLocal13; ++pLocal12)
+    for (Object_140471D70& tLocal14 : *((Object_14046E160*)sub_0000000140479BC0(pArg2)))
     {
-        Object_140471D70* pLocal14 = pLocal12;
         Object_140354340 tLocal15;
         sub_00000001403D3440(&tLocal15, 3);
-        sub_00000001406F2FB0(pLocal14, &tLocal15, sub_00000001403DBAB0(&tLocal1));
+        sub_00000001406F2FB0(&tLocal14, &tLocal15, sub_00000001403DBAB0(&tLocal1));
         if (sub_00000001406FA7E0(&tLocal15))
         {
             sub_0000000140476010(pArg1, g_0000000145C7AB86);
@@ -519,6 +516,53 @@ void* sub_00000001406F2C60(Object_14046E6A0* pArg1, D2Record1403C3FE0Strc* pArg2
     sub_0000000140355D20((Object_140355D20*)(&tLocal1));
     return pArg1;
 }
+
+struct Iter_140560C10__2
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_1406F2FB0_27& operator*();   // 0x000000014055E020
+    Iter_140560C10__2& operator++();   // 0x0000000140477EB0
+    bool operator!=(const Iter_140560C10__2&);   // 0x0000000140477760
+};
+struct List_140560C10__2
+{
+    Iter_140560C10__2 begin();   // 0x0000000140560C10
+    // iblis: differs a loop over the map calls it for its first element; one single source took it for operator[]
+    Iter_140560C10__2 end();   // 0x0000000140561350
+};
+
+struct Iter_140560C10
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_1406F2FB0_16& operator*();   // 0x000000014055E020
+    Iter_140560C10& operator++();   // 0x0000000140477EB0
+    bool operator!=(const Iter_140560C10&);   // 0x0000000140477760
+};
+struct List_140560C10
+{
+    Iter_140560C10 begin();   // 0x0000000140560C10
+    // iblis: differs a loop over the map calls it for its first element; one single source took it for operator[]
+    Iter_140560C10 end();   // 0x0000000140561350
+};
+
+struct Iter_1406FBB90
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_1406F2FB0_10& operator*();   // 0x0000000140645BC0
+    Iter_1406FBB90& operator++();   // 0x0000000140478170
+    bool operator!=(const Iter_1406FBB90&);   // 0x00000001404778A0
+};
+struct List_1406FBB90
+{
+    Iter_1406FBB90 begin();   // 0x00000001406FBB90
+    Iter_1406FBB90 end();   // 0x0000000140646E50
+};
 
 // 0x00000001406F2FB0
 void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
@@ -563,15 +607,9 @@ void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
     {
         Object_140354340 tLocal26;
         ((Object_1403D3440_1*)(&tLocal26))->Object_1403D3440_1::Object_1403D3440_1(4);
-        void* pLocal27 = sub_00000001406FA480(pArg1);
-        Object_140641550_1 tLocal28;
-        sub_00000001406FBB90(pLocal27, &tLocal28);
-        Object_140641550_2 tLocal29;
-        sub_0000000140646E50(pLocal27, &tLocal29);
-        for (; sub_00000001404778A0(&tLocal28, &tLocal29); sub_0000000140478170(&tLocal28))
+        for (Object_1406F2FB0_10& tLocal30 : *(List_1406FBB90*)sub_00000001406FA480(pArg1))
         {
-            Object_1406F2FB0_10* pLocal30 = (Object_1406F2FB0_10*)sub_0000000140645BC0(&tLocal28);
-            Object_143FAC1D0_7* pLocal31 = (Object_143FAC1D0_7*)sub_000000014095E590(3, pLocal30->n00);
+            Object_143FAC1D0_7* pLocal31 = (Object_143FAC1D0_7*)sub_000000014095E590(3, tLocal30.n00);
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"
             if (BC_VERIFY_TEXT(pLocal31, "catDetails"))
             {
@@ -588,19 +626,13 @@ void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
     {
         Object_140354340 tLocal33;
         ((Object_1403D3440_1*)(&tLocal33))->Object_1403D3440_1::Object_1403D3440_1(4);
-        void* pLocal34 = sub_00000001406FA4A0(pArg1);
-        Object_14055D8E0_2 tLocal35;
-        sub_0000000140560C10(pLocal34, &tLocal35);
-        Object_14055D8E0 tLocal36;
-        sub_0000000140561350(pLocal34, &tLocal36);
-        for (; sub_0000000140477760(&tLocal35, &tLocal36); sub_0000000140477EB0(&tLocal35))
+        for (Object_1406F2FB0_16& tLocal37 : *(List_140560C10*)sub_00000001406FA4A0(pArg1))
         {
-            Object_1406F2FB0_16* pLocal37 = (Object_1406F2FB0_16*)sub_000000014055E020(&tLocal35);
             unsigned char aLocal38[5];
-            aLocal38[0] = (unsigned char)(pLocal37->n00 != 32 ? pLocal37->n00 : 0);
-            aLocal38[1] = (unsigned char)(pLocal37->n01 != 32 ? pLocal37->n01 : 0);
-            aLocal38[2] = (unsigned char)(pLocal37->n02 != 32 ? pLocal37->n02 : 0);
-            aLocal38[3] = (unsigned char)(pLocal37->n03 != 32 ? pLocal37->n03 : 0);
+            aLocal38[0] = (unsigned char)(tLocal37.n00 != 32 ? tLocal37.n00 : 0);
+            aLocal38[1] = (unsigned char)(tLocal37.n01 != 32 ? tLocal37.n01 : 0);
+            aLocal38[2] = (unsigned char)(tLocal37.n02 != 32 ? tLocal37.n02 : 0);
+            aLocal38[3] = (unsigned char)(tLocal37.n03 != 32 ? tLocal37.n03 : 0);
             aLocal38[4] = 0;
             Object_140354340 tLocal39;
             ((Object_1403D32B0_1*)(&tLocal39))->Object_1403D32B0_1::Object_1403D32B0_1(aLocal38, pArg3);
@@ -614,15 +646,9 @@ void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
     {
         Object_140354340 tLocal40;
         ((Object_1403D3440_1*)(&tLocal40))->Object_1403D3440_1::Object_1403D3440_1(4);
-        void* pLocal41 = sub_00000001406FA520(pArg1);
-        Object_140641550_1 tLocal42;
-        sub_00000001406FBB90(pLocal41, &tLocal42);
-        Object_140641550_2 tLocal43;
-        sub_0000000140646E50(pLocal41, &tLocal43);
-        for (; sub_00000001404778A0(&tLocal42, &tLocal43); sub_0000000140478170(&tLocal42))
+        for (Object_1406F2FB0_10& tLocal44 : *(List_1406FBB90*)sub_00000001406FA520(pArg1))
         {
-            Object_1406F2FB0_10* pLocal44 = (Object_1406F2FB0_10*)sub_0000000140645BC0(&tLocal42);
-            Object_143FAC1D0_7* pLocal45 = (Object_143FAC1D0_7*)sub_000000014095E590(3, pLocal44->n00);
+            Object_143FAC1D0_7* pLocal45 = (Object_143FAC1D0_7*)sub_000000014095E590(3, tLocal44.n00);
 #line 229 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"
             if (BC_VERIFY_TEXT(pLocal45, "catDetails"))
             {
@@ -639,19 +665,13 @@ void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3)
     {
         Object_140354340 tLocal47;
         ((Object_1403D3440_1*)(&tLocal47))->Object_1403D3440_1::Object_1403D3440_1(4);
-        void* pLocal48 = sub_00000001406FA540(pArg1);
-        Object_14055D8E0_2 tLocal49;
-        sub_0000000140560C10(pLocal48, &tLocal49);
-        Object_14055D8E0 tLocal50;
-        sub_0000000140561350(pLocal48, &tLocal50);
-        for (; sub_0000000140477760(&tLocal49, &tLocal50); sub_0000000140477EB0(&tLocal49))
+        for (Object_1406F2FB0_27& tLocal51 : *(List_140560C10__2*)sub_00000001406FA540(pArg1))
         {
-            Object_1406F2FB0_27* pLocal51 = (Object_1406F2FB0_27*)sub_000000014055E020(&tLocal49);
             unsigned char aLocal52[5];
-            aLocal52[0] = (unsigned char)(pLocal51->n00 != 32 ? pLocal51->n00 : 0);
-            aLocal52[1] = (unsigned char)(pLocal51->n01 != 32 ? pLocal51->n01 : 0);
-            aLocal52[2] = (unsigned char)(pLocal51->n02 != 32 ? pLocal51->n02 : 0);
-            aLocal52[3] = (unsigned char)(pLocal51->n03 != 32 ? pLocal51->n03 : 0);
+            aLocal52[0] = (unsigned char)(tLocal51.n00 != 32 ? tLocal51.n00 : 0);
+            aLocal52[1] = (unsigned char)(tLocal51.n01 != 32 ? tLocal51.n01 : 0);
+            aLocal52[2] = (unsigned char)(tLocal51.n02 != 32 ? tLocal51.n02 : 0);
+            aLocal52[3] = (unsigned char)(tLocal51.n03 != 32 ? tLocal51.n03 : 0);
             aLocal52[4] = 0;
             Object_140354340 tLocal53;
             ((Object_1403D32B0_1*)(&tLocal53))->Object_1403D32B0_1::Object_1403D32B0_1(aLocal52, pArg3);
@@ -689,6 +709,12 @@ bool sub_00000001406F3B50(void* pArg1, void* pArg2)
     return bLocal5;
 }
 
+struct List_1403E40C0
+{
+    Object_140354340* begin();   // 0x00000001403E40C0
+    Object_140354340* end();   // 0x00000001403E4670
+};
+
 // 0x00000001406F3C50
 bool sub_00000001406F3C50(void* pArg1, Object_14046E160* pArg2)
 {
@@ -710,16 +736,13 @@ bool sub_00000001406F3C50(void* pArg1, Object_14046E160* pArg2)
             void* pLocal7 = &((Object_14035C9C0*)sub_00000001403574B0(pLocal4))->n10;
             void* pLocal8;
             sub_00000001403DBB70(pLocal7, &pLocal8);
-            void* pLocal9 = &pLocal8;
-            Object_140354340* pLocal10 = (Object_140354340*)sub_00000001403E40C0(pLocal9);
-            for (Object_140354340* pLocal11 = (Object_140354340*)sub_00000001403E4670(pLocal9); pLocal10 != pLocal11; ++pLocal10)
+            for (Object_140354340& tLocal12 : *(List_1403E40C0*)&pLocal8)
             {
-                Object_140354340* pLocal12 = pLocal10;
                 if (sub_0000000140646270((Object_14046E160*)pArg2))
                     break;
                 Object_143FAF950 tLocal13;
                 sub_00000001406F8890((Object_140471D70*)(&tLocal13));
-                if (sub_00000001406F3EF0((Object_14035E5A0*)pLocal12, (Object_140471D70*)(&tLocal13)))
+                if (sub_00000001406F3EF0((Object_14035E5A0*)(&tLocal12), (Object_140471D70*)(&tLocal13)))
                     sub_0000000140641800(pArg2, &tLocal13);
                 sub_00000001404774B0((Object_140471D70*)(&tLocal13));
             }
@@ -733,6 +756,12 @@ bool sub_00000001406F3C50(void* pArg1, Object_14046E160* pArg2)
     FreeBuffer(tLocal2);
     return bLocal14;
 }
+
+struct List_1403E40C0__2
+{
+    Object_14035E5E0* begin();   // 0x00000001403E40C0
+    Object_14035E5E0* end();   // 0x00000001403E4670
+};
 
 // 0x00000001406F3EF0
 bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70* pArg2)
@@ -813,18 +842,15 @@ bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70* pArg2)
             void* pLocal33 = &((Object_14035C9C0*)sub_00000001403574B0(pLocal31))->n10;
             void* pLocal34;
             sub_00000001403DBB70(pLocal33, &pLocal34);
-            void* pLocal35 = &pLocal34;
-            Object_14035E5E0* pLocal36 = (Object_14035E5E0*)sub_00000001403E40C0(pLocal35);
-            for (Object_14035E5E0* pLocal37 = (Object_14035E5E0*)sub_00000001403E4670(pLocal35); pLocal36 != pLocal37; ++pLocal36)
+            for (Object_14035E5E0& tLocal38 : *(List_1403E40C0__2*)&pLocal34)
             {
-                Object_14035E5E0* pLocal38 = pLocal36;
-                if (sub_000000014035E5E0(pLocal38))
+                if (sub_000000014035E5E0(&tLocal38))
                 {
-                    bool bLocal39 = ((bool(*)(unsigned char, void*))sub_000000014095E520)(3, sub_000000014035E1B0(pLocal38));
+                    bool bLocal39 = ((bool(*)(unsigned char, void*))sub_000000014095E520)(3, sub_000000014035E1B0(&tLocal38));
                     if (Byte(bLocal39) != Byte(0))
                         ((void*(*)(void*, unsigned char))sub_0000000140640FF0)(pArg2, bLocal39);
                     else
-                        LogWrite((void*)((char const*)"LootFilterParser"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"), 404, (void*)((char const*)"Failed to deserialize category %s. Either invalid or data table issue."), sub_000000014035E1B0(pLocal38));
+                        LogWrite((void*)((char const*)"LootFilterParser"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"), 404, (void*)((char const*)"Failed to deserialize category %s. Either invalid or data table issue."), sub_000000014035E1B0(&tLocal38));
                 }
             }
             sub_00000001403D4C20(&pLocal34);
@@ -838,15 +864,12 @@ bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70* pArg2)
             void* pLocal43 = &((Object_14035C9C0*)sub_00000001403574B0(pLocal41))->n10;
             void* pLocal44;
             sub_00000001403DBB70(pLocal43, &pLocal44);
-            void* pLocal45 = &pLocal44;
-            Object_14035E5E0* pLocal46 = (Object_14035E5E0*)sub_00000001403E40C0(pLocal45);
-            for (Object_14035E5E0* pLocal47 = (Object_14035E5E0*)sub_00000001403E4670(pLocal45); pLocal46 != pLocal47; ++pLocal46)
+            for (Object_14035E5E0& tLocal48 : *(List_1403E40C0__2*)&pLocal44)
             {
-                Object_14035E5E0* pLocal48 = pLocal46;
-                if (sub_000000014035E5E0(pLocal48))
+                if (sub_000000014035E5E0(&tLocal48))
                 {
                     int nLocal49;
-                    sub_00000001406F4A90((char*)(sub_000000014035E1B0(pLocal48)), (char*)(&nLocal49));
+                    sub_00000001406F4A90((char*)(sub_000000014035E1B0(&tLocal48)), (char*)(&nLocal49));
                     sub_0000000140641070_AddEquipmentCode((Object_140471D70*)pArg2, nLocal49);
                 }
             }
@@ -861,18 +884,15 @@ bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70* pArg2)
             void* pLocal53 = &((Object_14035C9C0*)sub_00000001403574B0(pLocal51))->n10;
             void* pLocal54;
             sub_00000001403DBB70(pLocal53, &pLocal54);
-            void* pLocal55 = &pLocal54;
-            Object_14035E5E0* pLocal56 = (Object_14035E5E0*)sub_00000001403E40C0(pLocal55);
-            for (Object_14035E5E0* pLocal57 = (Object_14035E5E0*)sub_00000001403E4670(pLocal55); pLocal56 != pLocal57; ++pLocal56)
+            for (Object_14035E5E0& tLocal58 : *(List_1403E40C0__2*)&pLocal54)
             {
-                Object_14035E5E0* pLocal58 = pLocal56;
-                if (sub_000000014035E5E0(pLocal58))
+                if (sub_000000014035E5E0(&tLocal58))
                 {
-                    bool bLocal59 = ((bool(*)(unsigned char, void*))sub_000000014095E520)(3, sub_000000014035E1B0(pLocal58));
+                    bool bLocal59 = ((bool(*)(unsigned char, void*))sub_000000014095E520)(3, sub_000000014035E1B0(&tLocal58));
                     if (Byte(bLocal59) != Byte(0))
                         ((void*(*)(void*, unsigned char))sub_0000000140641180)(pArg2, bLocal59);
                     else
-                        LogWrite((void*)((char const*)"LootFilterParser"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"), 444, (void*)((char const*)"Failed to deserialize category %s. Either invalid or data table issue."), sub_000000014035E1B0(pLocal58));
+                        LogWrite((void*)((char const*)"LootFilterParser"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.cpp"), 444, (void*)((char const*)"Failed to deserialize category %s. Either invalid or data table issue."), sub_000000014035E1B0(&tLocal58));
                 }
             }
             sub_00000001403D4C20(&pLocal54);
@@ -886,15 +906,12 @@ bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70* pArg2)
             void* pLocal63 = &((Object_14035C9C0*)sub_00000001403574B0(pLocal61))->n10;
             void* pLocal64;
             sub_00000001403DBB70(pLocal63, &pLocal64);
-            void* pLocal65 = &pLocal64;
-            Object_14035E5E0* pLocal66 = (Object_14035E5E0*)sub_00000001403E40C0(pLocal65);
-            for (Object_14035E5E0* pLocal67 = (Object_14035E5E0*)sub_00000001403E4670(pLocal65); pLocal66 != pLocal67; ++pLocal66)
+            for (Object_14035E5E0& tLocal68 : *(List_1403E40C0__2*)&pLocal64)
             {
-                Object_14035E5E0* pLocal68 = pLocal66;
-                if (sub_000000014035E5E0(pLocal68))
+                if (sub_000000014035E5E0(&tLocal68))
                 {
                     int nLocal69;
-                    sub_00000001406F4A90((char*)(sub_000000014035E1B0(pLocal68)), (char*)(&nLocal69));
+                    sub_00000001406F4A90((char*)(sub_000000014035E1B0(&tLocal68)), (char*)(&nLocal69));
                     sub_0000000140641200_AddMiscItemCode((Object_140471D70*)pArg2, nLocal69);
                 }
             }
@@ -955,14 +972,11 @@ void sub_00000001406F68E0(Object_1403DC950* pArg1, Object_1406F68E0** pArg2, voi
     {
         void* pLocal1;
         sub_00000001403DBB70(pArg1, &pLocal1);
-        void* pLocal2 = &pLocal1;
-        Object_14035E5E0* pLocal3 = (Object_14035E5E0*)sub_00000001403E40C0(pLocal2);
-        for (Object_14035E5E0* pLocal4 = (Object_14035E5E0*)sub_00000001403E4670(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+        for (Object_14035E5E0& tLocal5 : *(List_1403E40C0__2*)&pLocal1)
         {
-            Object_14035E5E0* pLocal5 = pLocal3;
-            if (sub_000000014035E5E0(pLocal5))
+            if (sub_000000014035E5E0(&tLocal5))
             {
-                int nLocal8 = ((*pArg2)->p10)(pArg2, sub_000000014035E1B0(pLocal5));
+                int nLocal8 = ((*pArg2)->p10)(pArg2, sub_000000014035E1B0(&tLocal5));
                 ((void(*)(void*, int))sub_00000001406F9770)(pArg3, nLocal8);
             }
             else
@@ -974,6 +988,21 @@ void sub_00000001406F68E0(Object_1403DC950* pArg1, Object_1406F68E0** pArg2, voi
     ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"LootFilterParser", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\LootFilterParser.h", 121, (char const*)"Failed to deserialize enum set: Json Object is not an array, or enum type description is missing");
 }
 
+struct Iter_1406FB990
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    int& operator*();   // 0x0000000140645B80
+    Iter_1406FB990& operator++();   // 0x0000000140478010
+    bool operator!=(const Iter_1406FB990&);   // 0x0000000140477800
+};
+struct List_1406FB990
+{
+    Iter_1406FB990 begin();   // 0x00000001406FB990
+    Iter_1406FB990 end();   // 0x0000000140646D70
+};
+
 // 0x00000001406F7010
 void sub_00000001406F7010(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
 {
@@ -981,15 +1010,9 @@ void sub_00000001406F7010(void* pArg1, void* pArg2, void* pArg3, void* pArg4, vo
     {
         Object_140354340 tLocal1;
         sub_00000001403D3440(&tLocal1, 4);
-        void* pLocal2 = pArg1;
-        Object_1406F7010_1 tLocal3;
-        sub_00000001406FB990(pLocal2, &tLocal3);
-        Object_140641400_2 tLocal4;
-        sub_0000000140646D70(pLocal2, &tLocal4);
-        for (; sub_0000000140477800(&tLocal3, &tLocal4); sub_0000000140478010(&tLocal3))
+        for (int& nLocal5 : *(List_1406FB990*)pArg1)
         {
-            int* pLocal5 = (int*)sub_0000000140645B80(&tLocal3);
-            void* pLocal6 = sub_00000001406FA240(pArg3, *pLocal5);
+            void* pLocal6 = sub_00000001406FA240(pArg3, nLocal5);
             if (pLocal6)
             {
                 Object_1406F7010_3 tLocal7;
@@ -1066,19 +1089,28 @@ bool sub_00000001406FA0A0(Object_140354340* pArg1)
     return !pArg1->n00;
 }
 
+struct Iter_1406FB690
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_1406FA240_2& operator*();   // 0x00000001406F8E80
+    Iter_1406FB690& operator++();   // 0x00000001406F8EE0
+    bool operator!=(const Iter_1406FB690&);   // 0x00000001406F8D90
+};
+struct List_1406FB690
+{
+    Iter_1406FB690 begin();   // 0x00000001406FB690
+    Iter_1406FB690 end();   // 0x00000001406FBED0
+};
+
 // 0x00000001406FA240
 void* sub_00000001406FA240(void* pArg1, int nArg2)
 {
-    void* pLocal1 = sub_00000001406F2270();
-    Object_1406FA240 tLocal2;
-    sub_00000001406FB690(pLocal1, &tLocal2);
-    Object_1406FA240_1 tLocal3;
-    sub_00000001406FBED0(pLocal1, &tLocal3);
-    for (; sub_00000001406F8D90(&tLocal2, &tLocal3); sub_00000001406F8EE0(&tLocal2))
+    for (Object_1406FA240_2& tLocal4 : *(List_1406FB690*)sub_00000001406F2270())
     {
-        Object_1406FA240_2* pLocal4 = (Object_1406FA240_2*)sub_00000001406F8E80(&tLocal2);
-        if (pLocal4->n28 == nArg2)
-            return sub_0000000140362620(&pLocal4->n00);
+        if (tLocal4.n28 == nArg2)
+            return sub_0000000140362620(&tLocal4.n00);
     }
     return gszEmptyAssertText;
 }

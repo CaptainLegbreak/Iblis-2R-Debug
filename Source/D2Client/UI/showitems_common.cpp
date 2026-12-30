@@ -268,16 +268,18 @@ void sub_00000001406BD830(unsigned char nArg1)
     *(bool*)sub_00000001406BDC80(g_0000000149E89F60, (void*)(unsigned long long)sub_00000001406BDDA0(nArg1)) = !*(unsigned char*)sub_00000001406BDC80(g_0000000149E89F60, (void*)(unsigned long long)sub_00000001406BDDA0(nArg1));
 }
 
+struct List_1406BDEF0
+{
+    unsigned char* begin();   // 0x00000001406BDEF0
+    unsigned char* end();   // 0x00000001406BDF10
+};
+
 // 0x00000001406BD8A0
 void sub_00000001406BD8A0()
 {
-    void* pLocal1 = g_0000000149E89F60;
-    unsigned long long nLocal2 = (unsigned long long)sub_00000001406BDEF0(pLocal1);
-    void* pLocal3 = sub_00000001406BDF10(pLocal1);
-    for (; (void*)nLocal2 != pLocal3; ++nLocal2)
+    for (unsigned char& nLocal4 : *(List_1406BDEF0*)g_0000000149E89F60)
     {
-        Object_1406BD8A0* pLocal4 = (Object_1406BD8A0*)nLocal2;
-        pLocal4->n00 = 0;
+        nLocal4 = 0;
     }
 }
 

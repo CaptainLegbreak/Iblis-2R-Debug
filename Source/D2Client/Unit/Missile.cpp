@@ -399,6 +399,8 @@ struct Object_14063B800_1
 struct Object_14063B800_1_in30E10
 {
     char _unk0x00[0x9A0];
+    Object_140630E10* begin();   // 0x000000014063B6C0
+    Object_140630E10* end();   // 0x000000014063B800
 };
 struct Object_14063B980
 {
@@ -7131,12 +7133,9 @@ void sub_0000000140630E10(UNIT* pArg1, float fArg2)
     sub_0000000140638DC0(&tLocal7);
     if (sub_0000000140AF52E0(nLocal1, pArg1, pLocal6, nLocal3, nLocal5, &tLocal7))
     {
-        Object_14063B800_1_in30E10* pLocal8 = &tLocal7;
-        Object_140630E10* pLocal9 = (Object_140630E10*)sub_000000014063B6C0(pLocal8);
-        for (Object_140630E10* pLocal10 = (Object_140630E10*)sub_000000014063B800((Object_14063B800_1*)pLocal8); pLocal9 != pLocal10; ++pLocal9)
+        for (Object_140630E10& tLocal11 : tLocal7)
         {
-            Object_140630E10* pLocal11 = pLocal9;
-            sub_000000014061AB90((D2MissileParamStrc*)pLocal11, 0);
+            sub_000000014061AB90((D2MissileParamStrc*)(&tLocal11), 0);
         }
     }
     sub_0000000140AF0910(pArg1);
@@ -7161,13 +7160,10 @@ void sub_0000000140631050(UNIT* pArg1, float fArg2)
     sub_0000000140638DC0(&tLocal6);
     if (sub_0000000140AF5820(nLocal1, pArg1, pLocal5, nLocal3, nLocal4, &tLocal6))
     {
-        Object_14063B800_1_in30E10* pLocal7 = &tLocal6;
-        Object_140630E10* pLocal8 = (Object_140630E10*)sub_000000014063B6C0(pLocal7);
-        for (Object_140630E10* pLocal9 = (Object_140630E10*)sub_000000014063B800((Object_14063B800_1*)pLocal7); pLocal8 != pLocal9; ++pLocal8)
+        for (Object_140630E10& tLocal10 : tLocal6)
         {
-            Object_140630E10* pLocal10 = pLocal8;
-            pLocal10->n44 = pLocal2->CltParam[0];
-            UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)pLocal10, 0);
+            tLocal10.n44 = pLocal2->CltParam[0];
+            UNIT* pLocal11 = (UNIT*)sub_000000014061AB90((D2MissileParamStrc*)(&tLocal10), 0);
             if (pLocal11)
             {
                 bool bLocal12 = ((bool(*)(void*))PATH_GetDirection)(UnitGetPath(pArg1));

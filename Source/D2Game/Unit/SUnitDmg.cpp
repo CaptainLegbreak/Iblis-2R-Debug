@@ -152,6 +152,8 @@ struct GameCreateInfo
 struct Object_140AE6180
 {
     void* _unk0x00[3];
+    UNIT** begin();   // 0x000000014048D3C0
+    UNIT** end();   // 0x000000014048D490
 };
 struct Object_140C1E060_2
 {
@@ -238,6 +240,8 @@ struct Object_140C24EA0_3
 struct Object_140C260F0_3
 {
     char _unk0x00[0x70];
+    Object_140C260F0_4* begin();   // 0x0000000140C2F790
+    Object_140C260F0_4* end();   // 0x0000000140C2F7D0
 };
 struct Object_140C22F00
 {
@@ -1878,11 +1882,8 @@ int SUNITDMG_SetMissileDamageFlagsForNearbyUnits(D2GameStrc* pArg1, UNIT* pArg2,
         return nLocal7;
     }
     int nLocal8 = 0;
-    Object_140AE6180* pLocal9 = &tLocal3;
-    UNIT** pLocal10 = (UNIT**)sub_000000014048D3C0(pLocal9);
-    for (UNIT** pLocal11 = (UNIT**)sub_000000014048D490(pLocal9); pLocal10 != pLocal11; ++pLocal10)
+    for (UNIT* pLocal12 : tLocal3)
     {
-        UNIT* pLocal12 = *pLocal10;
         if ((pLocal6 != pLocal12 || nArg8 != 0) && (pLocal5 != pLocal12 || nArg7 != 0) && sub_0000000140C9D9E0(pArg1, pLocal5, pLocal12) && SKILLS_TestLineToUnit(nArg3, nArg4, pLocal12, 0x805))
         {
             Object_140BC19B0 tLocal13;
@@ -2714,16 +2715,13 @@ static int sub_0000000140C260F0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* 
     int nLocal5 = 0;
     int nLocal6 = 0;
     int nLocal7 = 0;
-    Object_140C260F0_3* pLocal8 = &tLocal4;
-    Object_140C260F0_4* pLocal9 = (Object_140C260F0_4*)sub_0000000140C2F790(pLocal8);
-    for (Object_140C260F0_4* pLocal10 = (Object_140C260F0_4*)sub_0000000140C2F7D0(pLocal8); pLocal9 != pLocal10; ++pLocal9)
+    for (Object_140C260F0_4& tLocal11 : tLocal4)
     {
-        Object_140C260F0_4* pLocal11 = pLocal9;
-        if (pLocal11->n04 < 0)
+        if (tLocal11.n04 < 0)
         {
-            int nLocal12 = sub_00000001404AA320(&pLocal11->n04);
+            int nLocal12 = sub_00000001404AA320(&tLocal11.n04);
             nLocal5 += nLocal12;
-            if (sub_0000000140C2EDF0((Object_140C2EDF0*)(&nLocal3), pLocal11->n00))
+            if (sub_0000000140C2EDF0((Object_140C2EDF0*)(&nLocal3), tLocal11.n00))
                 nLocal6 += nLocal12;
             else
                 nLocal7 += nLocal12;
@@ -2768,18 +2766,15 @@ static int sub_0000000140C263D0(D2DamageInfoStrc* pArg1, D2DamageStatTableStrc* 
     sub_00000001409120C0(pArg1->hAttacker, pArg2->n10, &tLocal3);
     int nLocal4 = 0;
     int sumOfMods = 0;
-    Object_140C260F0_3* pLocal5 = &tLocal3;
-    Object_140C260F0_4* pLocal6 = (Object_140C260F0_4*)sub_0000000140C2F790(pLocal5);
-    for (Object_140C260F0_4* pLocal7 = (Object_140C260F0_4*)sub_0000000140C2F7D0(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+    for (Object_140C260F0_4& tLocal8 : tLocal3)
     {
-        Object_140C260F0_4* pLocal8 = pLocal6;
-        sumOfMods += pLocal8->n04;
-        if (pLocal8->n04 > 0)
+        sumOfMods += tLocal8.n04;
+        if (tLocal8.n04 > 0)
         {
-            if (sub_0000000140C2E660((Object_140C2D8A0*)(&nLocal2), pLocal8->n00))
-                nLocal4 += pLocal8->n04 / 5;
+            if (sub_0000000140C2E660((Object_140C2D8A0*)(&nLocal2), tLocal8.n00))
+                nLocal4 += tLocal8.n04 / 5;
             else
-                nLocal4 += pLocal8->n04;
+                nLocal4 += tLocal8.n04;
         }
     }
 #line 1452 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitDmg.cpp"

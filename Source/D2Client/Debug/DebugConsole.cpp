@@ -200,7 +200,6 @@ struct Node_140AA18E0
 struct Object_1403BA8E0_8
 {
     char _unk0x00[0x28];
-    unsigned char n28;                      // 0x28
 };
 struct Object_1403B8650
 {
@@ -274,9 +273,12 @@ struct Object_1403B5500
     Object_1403B5500(const Object_1403B5500&);
     int _unk0x00[3];
 };
+struct Object_1403B9B00_1;
 struct Object_1403B7FE0_1
 {
     void* _unk0x00[3];
+    Object_1403B9B00_1* begin();   // 0x00000001403B7FC0
+    Object_1403B9B00_1* end();   // 0x00000001403B7FE0
 };
 struct Object_1403B8650_1
 {
@@ -1393,11 +1395,8 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
         nLocal5 = 12;
     }
     unsigned char nLocal6 = 1;
-    Object_1403B7FE0_1* pLocal7 = &tLocal3;
-    Object_1403B9B00_1* pLocal8 = (Object_1403B9B00_1*)sub_00000001403B7FC0(pLocal7);
-    for (Object_1403B9B00_1* pLocal9 = (Object_1403B9B00_1*)sub_00000001403B7FE0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    for (Object_1403B9B00_1& tLocal10 : tLocal3)
     {
-        Object_1403B9B00_1* pLocal10 = pLocal8;
         if (nLocal6)
         {
             nLocal6 = 0;
@@ -1413,28 +1412,25 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
                 sub_00000001403BDF40(&tLocal16, (void*)"%H:%M:%S", &tLocal14);
                 int nLocal17 = PrismGetFrameCount();
                 Buffer tLocal18;
-                sub_00000001403C31D0(pLocal10, nullptr, (Object_1403C31D0*)sub_000000014376CC50(&tLocal18, (void*)"%s.%d(%d)%s ", &tLocal16, tLocal14.n00 / 0xF4240, nLocal17, pLocal4));
+                sub_00000001403C31D0(&tLocal10, nullptr, (Object_1403C31D0*)sub_000000014376CC50(&tLocal18, (void*)"%s.%d(%d)%s ", &tLocal16, tLocal14.n00 / 0xF4240, nLocal17, pLocal4));
                 ((void(*)(Buffer&))FreeBuffer)(tLocal18);
             }
             else
             {
                 Buffer tLocal19;
-                sub_00000001403C31D0(pLocal10, nullptr, (Object_1403C31D0*)sub_000000014376CC50(&tLocal19, (void*)"(%d)%s ", PrismGetFrameCount(), pLocal4));
+                sub_00000001403C31D0(&tLocal10, nullptr, (Object_1403C31D0*)sub_000000014376CC50(&tLocal19, (void*)"(%d)%s ", PrismGetFrameCount(), pLocal4));
                 ((void(*)(Buffer&))FreeBuffer)(tLocal19);
             }
         }
         else
-            sub_000000014033E7C0(pLocal10, nullptr, pLocal4);
+            sub_000000014033E7C0(&tLocal10, nullptr, pLocal4);
     }
     Object_1403B8650* pLocal20 = ((Object_1403B8650*)sub_00000001403C13A0());
-    Object_1403B7FE0_1* pLocal21 = &tLocal3;
-    Object_1403B9B00_1* pLocal22 = (Object_1403B9B00_1*)sub_00000001403B7FC0(pLocal21);
-    for (Object_1403B9B00_1* pLocal23 = (Object_1403B9B00_1*)sub_00000001403B7FE0(pLocal21); pLocal22 != pLocal23; ++pLocal22)
+    for (Object_1403B9B00_1& tLocal24 : tLocal3)
     {
-        Object_1403B9B00_1* pLocal24 = pLocal22;
         Object_1403BF8E0_inB9B00 tLocal25;
         sub_00000001403BF8E0((Object_1403BF8E0*)(&tLocal25));
-        Erase(&tLocal25, pLocal24);
+        Erase(&tLocal25, &tLocal24);
         tLocal25.n28 = (unsigned char)nLocal5;
         void* pLocal26 = &pLocal20->n08;
         sub_00000001403C3780(pLocal26, &tLocal25);
@@ -1660,6 +1656,25 @@ void* sub_00000001403BA5F0(void* pArg1, void* pArg2, unsigned char nArg3)
     return pArg1;
 }
 
+struct List_1403B7FC0
+{
+    Object_1403BA8E0_8* begin();   // 0x00000001403B7FC0
+    Object_1403BA8E0_8* end();   // 0x00000001403B7FE0
+};
+
+struct Iter_1403C29D0
+{
+    void* p00;                              // 0x00
+    Object_1403BBE50& operator*();   // 0x00000001403C0500
+    Iter_1403C29D0& operator++();   // 0x00000001403C0570
+    bool operator!=(const Iter_1403C29D0&);   // 0x00000001403C0120
+};
+struct List_1403C29D0
+{
+    Iter_1403C29D0 begin();   // 0x00000001403C29D0
+    Iter_1403C29D0 end();   // 0x00000001403C2DE0
+};
+
 // 0x00000001403BA8E0
 void sub_00000001403BA8E0(unsigned char nArg1)
 {
@@ -1714,20 +1729,14 @@ void sub_00000001403BA8E0(unsigned char nArg1)
     {
         if (sub_00000001403C2DA0(&pLocal1->n48))
         {
-            void* pLocal13 = &pLocal1->n90;
-            void* pLocal14;
-            sub_00000001403C29D0(pLocal13, &pLocal14);
-            void* pLocal15;
-            sub_00000001403C2DE0(pLocal13, &pLocal15);
-            for (; sub_00000001403C0120(&pLocal14, &pLocal15); sub_00000001403C0570(&pLocal14))
+            for (Object_1403BBE50& tLocal16 : *(List_1403C29D0*)&pLocal1->n90)
             {
-                Object_1403BBE50* pLocal16 = (Object_1403BBE50*)sub_00000001403C0500(&pLocal14);
-                void* pLocal17 = sub_000000014033DC20(&pLocal16->n00);
+                void* pLocal17 = sub_000000014033DC20(&tLocal16.n00);
                 void* pLocal18 = sub_000000014033DC20(pLocal2);
                 if (!sub_00000001403B7990(pLocal18, pLocal17, (unsigned long long)pLocal3))
                 {
                     void* pLocal19 = &pLocal1->n48;
-                    sub_00000001403C38B0((Object_1403363A0*)pLocal19, &pLocal16->n00);
+                    sub_00000001403C38B0((Object_1403363A0*)pLocal19, &tLocal16.n00);
                 }
             }
             pLocal1->n40 = 0;
@@ -1755,13 +1764,9 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                 if (sub_00000001403B8000(&pLocal1->n48) <= (void*)5)
                 {
                     sub_00000001403B8B90((void*)"Possible completions:");
-                    void* pLocal27 = &pLocal1->n48;
-                    Object_1403BA8E0_8* pLocal28 = (Object_1403BA8E0_8*)sub_00000001403B7FC0(pLocal27);
-                    void* pLocal29 = sub_00000001403B7FE0((Object_1403B7FE0_1*)pLocal27);
-                    for (; pLocal28 != pLocal29; pLocal28 = (Object_1403BA8E0_8*)(&pLocal28->n28))
+                    for (Object_1403BA8E0_8& tLocal30 : *(List_1403B7FC0*)&pLocal1->n48)
                     {
-                        void* pLocal30 = pLocal28;
-                        Object_1403BA8E0_9* pLocal31 = (Object_1403BA8E0_9*)sub_00000001419E47F0(sub_000000014033DC20(pLocal30));
+                        Object_1403BA8E0_9* pLocal31 = (Object_1403BA8E0_9*)sub_00000001419E47F0(sub_000000014033DC20(&tLocal30));
                         if (pLocal31)
                         {
                             void* pLocal32 = sub_000000014033DC20(sub_00000001419E3DD0(pLocal31));
@@ -1770,7 +1775,7 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                         }
                         else
                         {
-                            sub_00000001403B8B90((void*)"    %s", sub_000000014033DC20(pLocal30));
+                            sub_00000001403B8B90((void*)"    %s", sub_000000014033DC20(&tLocal30));
                         }
                     }
                 }
@@ -1781,13 +1786,9 @@ void sub_00000001403BA8E0(unsigned char nArg1)
                     sub_00000001403353E0(&tLocal34, (void const*)"Possible completions: ", (unsigned long long)sub_0000000140335370(&nLocal35));
                     int nLocal36 = 0;
                     int nLocal37 = 5;
-                    void* pLocal38 = &pLocal1->n48;
-                    Object_1403BA8E0_8* pLocal39 = (Object_1403BA8E0_8*)sub_00000001403B7FC0(pLocal38);
-                    void* pLocal40 = sub_00000001403B7FE0((Object_1403B7FE0_1*)pLocal38);
-                    for (; pLocal39 != pLocal40; pLocal39 = (Object_1403BA8E0_8*)(&pLocal39->n28))
+                    for (Object_1403BA8E0_8& tLocal41 : *(List_1403B7FC0*)&pLocal1->n48)
                     {
-                        void* pLocal41 = pLocal39;
-                        sub_000000014033DA40(&tLocal34, (void*)" %s", sub_000000014033DC20(pLocal41));
+                        sub_000000014033DA40(&tLocal34, (void*)" %s", sub_000000014033DC20(&tLocal41));
                         ++nLocal36;
                         if (nLocal36 == 5)
                         {
@@ -2177,30 +2178,24 @@ static void sub_00000001403BBDC0(void* pArg1)
 // 0x00000001403BBE50
 void sub_00000001403BBE50(void* pArg1)
 {
-    void* pLocal1 = &((Object_1403B8650*)sub_00000001403C13A0())->n90;
-    void* pLocal2;
-    sub_00000001403C29D0(pLocal1, &pLocal2);
-    void* pLocal3;
-    sub_00000001403C2DE0(pLocal1, &pLocal3);
-    for (; sub_00000001403C0120(&pLocal2, &pLocal3); sub_00000001403C0570(&pLocal2))
+    for (Object_1403BBE50& tLocal4 : *(List_1403C29D0*)(&((Object_1403B8650*)sub_00000001403C13A0())->n90))
     {
-        Object_1403BBE50* pLocal4 = (Object_1403BBE50*)sub_00000001403C0500(&pLocal2);
-        void* pLocal5 = &pLocal4->n50;
+        void* pLocal5 = &tLocal4.n50;
         void* pLocal6 = sub_0000000140397DD0(pLocal5, 10, nullptr);
         if (pLocal6 != (void*)-1)
         {
-            void* pLocal7 = &pLocal4->n50;
+            void* pLocal7 = &tLocal4.n50;
             Buffer tLocal8;
             ((void*(*)(void*, void*, void*, void*))sub_000000014039A230)(pLocal7, &tLocal8, nullptr, pLocal6);
             void* pLocal9 = sub_000000014033DC20(&tLocal8);
-            void* pLocal10 = sub_000000014033DC20(&pLocal4->n00);
+            void* pLocal10 = sub_000000014033DC20(&tLocal4.n00);
             sub_00000001403B8B90((void*)"%s:    %s", pLocal10, pLocal9);
             ((void(*)(Buffer&))FreeBuffer)(tLocal8);
         }
         else
         {
-            void* pLocal11 = sub_000000014033DC20(&pLocal4->n50);
-            void* pLocal12 = sub_000000014033DC20(&pLocal4->n00);
+            void* pLocal11 = sub_000000014033DC20(&tLocal4.n50);
+            void* pLocal12 = sub_000000014033DC20(&tLocal4.n00);
             sub_00000001403B8B90((void*)"%s:    %s", pLocal12, pLocal11);
         }
     }

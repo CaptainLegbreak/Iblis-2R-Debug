@@ -576,11 +576,8 @@ void sub_00000001407042E0(UNIT* pArg1)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    Object_140420460* pLocal3 = (Object_140420460*)(&pLocal2->n498);
-    short* pLocal4 = (short*)sub_000000014070C780(pLocal3);
-    for (short* pLocal5 = (short*)sub_0000000140420460(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (short nLocal6 : *((Object_140420460*)(&pLocal2->n498)))
     {
-        short nLocal6 = *pLocal4;
         if (!StatsGetState(pArg1, nLocal6))
             continue;
         D2StatesTxt* pLocal7 = (D2StatesTxt*)sub_000000014070C680(nLocal1, nLocal6);

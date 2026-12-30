@@ -45,8 +45,6 @@ struct Object_1419F3BD0;
 struct Object_140B2FAB0_11;
 struct Object_140B2FAB0_1;
 struct Object_140B2EC70;
-struct Object_140B2FAB0_3;
-struct Object_140B2FAB0_4;
 struct Object_140B2FAB0_5;
 struct Object_140B2FAB0_6;
 struct Object_140B2FAB0_9;
@@ -60,7 +58,6 @@ struct Object_140B303F0_3;
 struct Object_140B303F0_4;
 struct Object_140B30640_1;
 struct Object_140B30640_2;
-struct Object_140B30640_4;
 struct Object_140B30640_6;
 struct Object_140B31070;
 struct Object_140B31140;
@@ -157,24 +154,11 @@ struct Object_140B2F590_2
     char _unk0x00[0x14];
     unsigned char n14;                      // 0x14
 };
-struct Object_140B30640_4
-{
-    void* p00;                              // 0x00
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x27];
-    unsigned char n30;                      // 0x30
-};
 struct Object_140B30640_1
 {
     char _unk0x00[0x130];
     unsigned char n130;                     // 0x130
     char _unk0x131[0x2F];
-    unsigned char n160;                     // 0x160
-};
-struct Object_140B2FAB0_3
-{
-    void* p00;                              // 0x00
-    unsigned char n08;                      // 0x08
 };
 struct Object_140B2FAB0_5
 {
@@ -283,7 +267,6 @@ struct Object_140B2F590_7
 struct Object_140B2F590_8
 {
     char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
 };
 struct Object_140B2F590_9
 {
@@ -305,10 +288,8 @@ struct Object_140B2FAB0_1
 struct Object_140B2FAB0_11
 {
     void* ap00[3];                      // 0x00
-};
-struct Object_140B2FAB0_4
-{
-    void* _unk0x00[3];
+    void** begin();   // 0x0000000140B37610
+    void** end();   // 0x0000000140B37CD0
 };
 struct Object_140B2FAB0_6
 {
@@ -721,6 +702,12 @@ bool sub_0000000140B2F520(void* pArg1, void* pArg2)
     return sub_0000000140503460(pArg1, pArg2) >= (void*)20 && !memcmp(&nLocal1, pArg1, 4);
 }
 
+struct List_140B37880
+{
+    Object_140B2F590_8* begin();   // 0x0000000140B37880
+    Object_140B2F590_8* end();   // 0x0000000140B37E50
+};
+
 // 0x0000000140B2F590
 void* sub_0000000140B2F590(void* pArg1, Object_140B2F590* pArg2, void* pArg3)
 {
@@ -766,14 +753,10 @@ void* sub_0000000140B2F590(void* pArg1, Object_140B2F590* pArg2, void* pArg3)
     *(Object_140B2F590_7*)(&tLocal2.n20) = *(Object_140B2F590_7*)sub_0000000140B344A0(&tLocal2.n48, &tJoined.a, &(Object_140B2F590_6_Base2&)tLocal15);
     *(Object_140B2F590_7*)(&tLocal2.n38) = *(Object_140B2F590_7*)(&tLocal2.n20);
     sub_0000000140B34750(&tLocal2, &tLocal2.n38, pLocal6);
-    void* pLocal17 = &tLocal2;
-    Object_140B2F590_8* pLocal18 = (Object_140B2F590_8*)sub_0000000140B37880(pLocal17);
-    void* pLocal19 = sub_0000000140B37E50(pLocal17);
-    for (; pLocal18 != pLocal19; pLocal18 = (Object_140B2F590_8*)(&pLocal18->n10))
+    for (Object_140B2F590_8& tLocal20 : *(List_140B37880*)&tLocal2)
     {
-        void* pLocal20 = pLocal18;
-        Object_140B2F590_11* pLocal21 = (Object_140B2F590_11*)sub_0000000140B33A10(pLocal20);
-        Object_140B2F590_9* pLocal22 = (Object_140B2F590_9*)sub_0000000140B338B0(pLocal20);
+        Object_140B2F590_11* pLocal21 = (Object_140B2F590_11*)sub_0000000140B33A10(&tLocal20);
+        Object_140B2F590_9* pLocal22 = (Object_140B2F590_9*)sub_0000000140B338B0(&tLocal20);
         unsigned long long nLocal23 = (unsigned long long)pLocal22->p00;
         void* pLocal24;
         while ((pLocal24 = (void*)nLocal23, --nLocal23, pLocal24))
@@ -807,6 +790,21 @@ void* sub_0000000140B2F590(void* pArg1, Object_140B2F590* pArg2, void* pArg3)
     return pArg1;
 }
 
+struct Iter_140B37720
+{
+    void* p00;                              // 0x00
+    void* p08;                              // 0x08
+    void* p10;                              // 0x10
+    Object_140B2FAB0_5& operator*();   // 0x0000000140B34BB0
+    Iter_140B37720& operator++();   // 0x0000000140B34C10
+    bool operator!=(const Iter_140B37720&);   // 0x0000000140B34A70
+};
+struct List_140B37720
+{
+    Iter_140B37720 begin();   // 0x0000000140B37720
+    Iter_140B37720 end();   // 0x0000000140B37D60
+};
+
 // 0x0000000140B2FAB0
 bool SerializeToStream(Object_140B2EC70* pArg1, Object_140B2FAB0* pArg2, void* pArg3)
 {
@@ -823,21 +821,11 @@ bool SerializeToStream(Object_140B2EC70* pArg1, Object_140B2FAB0* pArg2, void* p
         return false;
     }
     Object_140B2FAB0_11 aLocal4 = { pArg1, &pArg1->n20, &pArg1->n40 };
-    void* pLocal3 = &aLocal4;
-    Object_140B2FAB0_3* pLocal5 = (Object_140B2FAB0_3*)sub_0000000140B37610(pLocal3);
-    void* pLocal6 = sub_0000000140B37CD0(pLocal3);
-    for (; pLocal5 != pLocal6; pLocal5 = (Object_140B2FAB0_3*)(&pLocal5->n08))
+    for (void* pLocal7 : aLocal4)
     {
-        void* pLocal7 = pLocal5->p00;
-        void* pLocal8 = pLocal7;
-        Object_140B2FAB0_4 tLocal9;
-        Object_140B2FAB0_4 tEnd;
-        sub_0000000140B37720(pLocal8, &tLocal9);
-        sub_0000000140B37D60(pLocal8, &tEnd);
-        for (; sub_0000000140B34A70(&tLocal9, &tEnd); sub_0000000140B34C10(&tLocal9))
+        for (Object_140B2FAB0_5& tLocal10 : *(List_140B37720*)pLocal7)
         {
-            Object_140B2FAB0_5* pLocal10 = (Object_140B2FAB0_5*)sub_0000000140B34BB0(&tLocal9);
-            void* pLocal11 = &pLocal10->n04;
+            void* pLocal11 = &tLocal10.n04;
 #line 377 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp"
             if (!BC_VERIFY_TEXT(sValidateChronicalEntry((Object_140B30870*)pLocal11), "sValidateChronicalEntry(entry)"))
             {
@@ -850,21 +838,11 @@ bool SerializeToStream(Object_140B2EC70* pArg1, Object_140B2FAB0* pArg2, void* p
     Object_1419F3BD0 tBuffer;
     void* pLocal12 = &tBuffer;
     BITMANIP_Initialize((Object_1419F3AF0*)pLocal12, pLocal1, (long long)sub_0000000140503460(pLocal1, pArg3));
-    void* pLocal13 = &aLocal4;
-    Object_140B2FAB0_3* pLocal14 = (Object_140B2FAB0_3*)sub_0000000140B37610(pLocal13);
-    void* pLocal15 = sub_0000000140B37CD0(pLocal13);
-    for (; pLocal14 != pLocal15; pLocal14 = (Object_140B2FAB0_3*)(&pLocal14->n08))
+    for (void* pLocal16 : aLocal4)
     {
-        void* pLocal16 = pLocal14->p00;
-        void* pLocal17 = pLocal16;
-        Object_140B2FAB0_4 tEntry;
-        Object_140B2FAB0_4 tEntryEnd;
-        sub_0000000140B37720(pLocal17, &tEntry);
-        sub_0000000140B37D60(pLocal17, &tEntryEnd);
-        for (; sub_0000000140B34A70(&tEntry, &tEntryEnd); sub_0000000140B34C10(&tEntry))
+        for (Object_140B2FAB0_5& tLocal18 : *(List_140B37720*)pLocal16)
         {
-            Object_140B2FAB0_5* pLocal18 = (Object_140B2FAB0_5*)sub_0000000140B34BB0(&tEntry);
-            Object_140B2FAB0_9* pLocal19 = (Object_140B2FAB0_9*)(&pLocal18->n04);
+            Object_140B2FAB0_9* pLocal19 = (Object_140B2FAB0_9*)(&tLocal18.n04);
             BitBufferPushInt((Object_1419F3BD0*)pLocal12, pLocal19->n00, 32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Chronicle\\Chronicle.cpp", 401);
             if (pLocal19->n04 != (E8)2 && !pLocal19->n06)
             {
@@ -1024,6 +1002,12 @@ int sub_0000000140B303F0()
     return sub_0000000140382210((unsigned long long)(sub_0000000140B39580(g_0000000149E92B40)));
 }
 
+struct List_14086F030
+{
+    Object_140B30640_1* begin();   // 0x000000014086F030
+    Object_140B30640_1* end();   // 0x000000014086F3F0
+};
+
 // 0x0000000140B30640
 int sub_0000000140B30640()
 {
@@ -1031,29 +1015,21 @@ int sub_0000000140B30640()
     sub_0000000140B37A40(g_0000000149E92B28);
     sub_0000000140B39220(g_0000000149E92B28, (char*)((void*)pLocal1->setsTbl.size()) + (long long)((void*)pLocal1->setItemsTbl.size()));
     int nLocal2 = 0;
-    void* pLocal3 = (unsigned char*)&pLocal1->setsTbl;
-    Object_140B30640_1* pLocal4 = (Object_140B30640_1*)sub_000000014086F030(pLocal3);
-    void* pLocal5 = sub_000000014086F3F0((Object_14093B600*)pLocal3);
-    for (; pLocal4 != pLocal5; pLocal4 = (Object_140B30640_1*)(&pLocal4->n160))
+    for (Object_140B30640_1& tLocal6 : *(List_14086F030*)((unsigned char*)&pLocal1->setsTbl))
     {
-        Object_140B30640_1* pLocal6 = pLocal4;
         Object_140B30640_2 tLocal8 = {};
         unsigned char nLocal7 = tLocal8.n00;
         unsigned char nLocal9 = nLocal7;
-        void* pLocal10 = sub_0000000140B33650((D2Record1414811A0Strc*)(&pLocal6->n130));
-        void* pLocal11 = sub_0000000140B32D10(&pLocal6->n130);
+        void* pLocal10 = sub_0000000140B33650((D2Record1414811A0Strc*)(&tLocal6.n130));
+        void* pLocal11 = sub_0000000140B32D10(&tLocal6.n130);
         if (sub_0000000140B32B50((Object_140B32B50*)pLocal11, pLocal10, nLocal9))
         {
             continue;
         }
-        void* pLocal12 = pLocal6;
+        void* pLocal12 = &tLocal6;
         sub_0000000140B33470(g_0000000149E92B28, &pLocal12);
-        Object_140B30640_4* pLocal13 = (Object_140B30640_4*)(&pLocal6->n130);
-        Object_140B30640_4* pLocal14 = pLocal13;
-        void* pLocal15 = &pLocal13->n30;
-        for (; pLocal14 != pLocal15; pLocal14 = (Object_140B30640_4*)(&pLocal14->n08))
+        for (Object_140B30640_6* pLocal16 : *(Object_140B30640_6*(*)[6])(&tLocal6.n130))
         {
-            Object_140B30640_6* pLocal16 = (Object_140B30640_6*)pLocal14->p00;
             if (!pLocal16)
             {
                 continue;

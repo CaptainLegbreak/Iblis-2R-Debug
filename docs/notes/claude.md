@@ -488,3 +488,14 @@
 - Loops over the two lists are `for (... : ...)` again: Debug keeps the range, the begin and the end in locals, in that order, which is how to tell one.
 - `n64` is always 0. That `bLadder` is the ladder flag is read from its uses (bit 0x200000 of the character's flags, the skill descriptions).
 - Repaired: the step of 14:11 had renamed `Game` in the first comment line of the files under Game folders to D2GameStrc, and a few lines the same way to D2InventoryStrc.
+
+**2026-12-29: loops over lists are written as such** (owner's yes in chat, 20:52 Pacific)
+
+- 345 loops in the real files are `for (x : list)` now; there were 35. They were found by their shape: the list, its begin and its end in three locals, in that order, before the loop.
+- Four kinds: lists and vectors (with fixed arrays), maps with an iterator class of their own, constant lists, and RapidJSON arrays (`RapidJsonArray` and `RapidJsonValue` in `D2Client/Types.h`).
+- Where the list's type is a record of ours, `begin()` and `end()` are members of it. Where it isn't known, the loop goes through a cast to a small `List_<address of begin>`: 199 loops. Those casts go when the member gets its real type.
+- Element types have the size the loop steps by. That cut 32 placeholders that were too long, and showed one that was too short.
+- `for (x : { 2, 3 })` over the two game versions stands three times in the program: DataTbls.cpp twice, SoundHdr.cpp once.
+- 0x140560C10 is a map's begin (it skips the empty buckets). One single source calls it `operator[]`; the two places in LootFilterParser.cpp carry an `iblis: differs`.
+- In LootFilterViewModel.cpp two maps have an end type of its own, because sub_0000000143FAC1D0's frame only comes out right that way. Why is open.
+- Still by hand: three loops whose element is used inside a larger expression (DebugPanel.cpp, trade.cpp, Stats.cpp), one whose iterator is read after it, and two that copy each element with its own constructor (DebugOnline.cpp, VideoOptionsPanel.cpp).

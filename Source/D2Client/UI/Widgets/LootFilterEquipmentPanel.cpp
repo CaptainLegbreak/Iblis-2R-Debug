@@ -112,6 +112,32 @@ void sub_0000000143F274A0(LootFilterEquipmentPanel* pThis)
     sub_0000000143F2BB20(pLocal2, std::initializer_list<Element_143F28C00>{ Element_143F28C00{ 0, sub_000000014074ADB0(pThis, (void*)"NormalQualityChbx") }, Element_143F28C00{ 1, sub_000000014074ADB0(pThis, (void*)"ExceptionalQualityChbx") }, Element_143F28C00{ 2, sub_000000014074ADB0(pThis, (void*)"EliteQualityChbx") } });
 }
 
+struct Iter_143F2B720
+{
+    void* p00;                              // 0x00
+    Object_143F27850_3& operator*();   // 0x0000000143F297E0
+    Iter_143F2B720& operator++();   // 0x0000000143F29840
+    bool operator!=(const Iter_143F2B720&);   // 0x0000000143F29710
+};
+struct List_143F2B720
+{
+    Iter_143F2B720 begin();   // 0x0000000143F2B720
+    Iter_143F2B720 end();   // 0x0000000143F2B880
+};
+
+struct Iter_143F2B6E0
+{
+    void* p00;                              // 0x00
+    Object_143F27850& operator*();   // 0x0000000143F297C0
+    Iter_143F2B6E0& operator++();   // 0x0000000143F29800
+    bool operator!=(const Iter_143F2B6E0&);   // 0x0000000143F296C0
+};
+struct List_143F2B6E0
+{
+    Iter_143F2B6E0 begin();   // 0x0000000143F2B6E0
+    Iter_143F2B6E0 end();   // 0x0000000143F2B840
+};
+
 // 0x0000000143F27850
 void sub_0000000143F27850(LootFilterEquipmentPanel* pThis)
 {
@@ -122,15 +148,8 @@ void sub_0000000143F27850(LootFilterEquipmentPanel* pThis)
     if (pLocal1)
     {
         void* pLocal2 = sub_00000001406FA4E0(pLocal1);
-        void* pLocal3 = &pThis->n188;
-        void* pLocal4;
-        sub_0000000143F2B6E0(pLocal3, &pLocal4);
-        void* pLocal5;
-        sub_0000000143F2B840(pLocal3, &pLocal5);
-        for (; sub_0000000143F296C0(&pLocal4, &pLocal5); sub_0000000143F29800(&pLocal4))
+        for (Object_143F27850 tLocal6 : *(List_143F2B6E0*)&pThis->n188)
         {
-            Object_143F27850 tLocal6;
-            tLocal6 = *(Object_143F27850*)sub_0000000143F297C0(&pLocal4);
             sub_00000001415FBD30_Object* pLocal7 = tLocal6.p08;
             if (pLocal7)
             {
@@ -149,15 +168,8 @@ void sub_0000000143F27850(LootFilterEquipmentPanel* pThis)
             sub_00000001415FBDC0((Object_1415FD020*)pLocal13, bLocal14);
         }
         char* pLocal15 = sub_00000001406FA4C0((sub_00000001406FA4C0_Object*)pLocal1);
-        void* pLocal16 = &pThis->n1B8;
-        void* pLocal17;
-        sub_0000000143F2B720(pLocal16, &pLocal17);
-        void* pLocal18;
-        sub_0000000143F2B880(pLocal16, &pLocal18);
-        for (; sub_0000000143F29710(&pLocal17, &pLocal18); sub_0000000143F29840(&pLocal17))
+        for (Object_143F27850_3 tLocal19 : *(List_143F2B720*)&pThis->n1B8)
         {
-            Object_143F27850_3 tLocal19;
-            tLocal19 = *(Object_143F27850_3*)sub_0000000143F297E0(&pLocal17);
             sub_00000001415FBD30_Object* pLocal20 = tLocal19.p08;
             if (pLocal20)
             {

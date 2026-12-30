@@ -196,6 +196,12 @@ void sub_000000014072C0A0(Object_14072C0A0** pArg1, ...);
 Object_14072C1C0* sub_000000014072C1C0(void* pOwner, void* pFirst, void* pSecond);
 
 
+struct List_14072C3C0
+{
+    Object_14072A050_1* begin();   // 0x000000014072C3C0
+    Object_14072A050_1* end();   // 0x000000014072C3E0
+};
+
 // 0x00000001407288A0
 void sub_00000001407288A0(PlayerInventoryPanel* pThis)
 {
@@ -345,12 +351,9 @@ void sub_00000001407288A0(PlayerInventoryPanel* pThis)
         }
     }
     int nLocal55 = sub_0000000140729CF0();
-    void* pLocal56 = &pThis->n58;
-    Object_14072A050_1* pLocal57 = (Object_14072A050_1*)sub_000000014072C3C0(pLocal56);
-    for (Object_14072A050_1* pLocal58 = (Object_14072A050_1*)sub_000000014072C3E0(pLocal56); pLocal57 != pLocal58; ++pLocal57)
+    for (Object_14072A050_1& tLocal59 : *(List_14072C3C0*)&pThis->n58)
     {
-        Object_14072A050_1* pLocal59 = pLocal57;
-        InventoryItemWidget* pLocal60 = (InventoryItemWidget*)sub_000000014069F740(sub_000000014072C410(pLocal59));
+        InventoryItemWidget* pLocal60 = (InventoryItemWidget*)sub_000000014069F740(sub_000000014072C410(&tLocal59));
         if (pLocal60)
             sub_0000000140728650(pLocal60, nLocal55);
     }
@@ -372,12 +375,9 @@ void sub_00000001407288A0(PlayerInventoryPanel* pThis)
     Update_1415B02A0(pThis);
     if (sub_00000001404032B0(11))
     {
-        void* pLocal69 = &pThis->n58;
-        Object_14072A050_1* pLocal70 = (Object_14072A050_1*)sub_000000014072C3C0(pLocal69);
-        for (Object_14072A050_1* pLocal71 = (Object_14072A050_1*)sub_000000014072C3E0(pLocal69); pLocal70 != pLocal71; ++pLocal70)
+        for (Object_14072A050_1& tLocal72 : *(List_14072C3C0*)&pThis->n58)
         {
-            Object_14072A050_1* pLocal72 = pLocal70;
-            InventoryItemWidget* pLocal73 = (InventoryItemWidget*)sub_000000014069F740(sub_000000014072C410(pLocal72));
+            InventoryItemWidget* pLocal73 = (InventoryItemWidget*)sub_000000014069F740(sub_000000014072C410(&tLocal72));
             if (pLocal73)
             {
                 void* pLocal74 = sub_000000014088DC80(pLocal73, nullptr);
@@ -561,12 +561,9 @@ void sub_0000000140729FE0(PlayerInventoryPanel* pThis, void* pArg2)
 // 0x000000014072A050
 void sub_000000014072A050(PlayerInventoryPanel* pThis, void* pArg2)
 {
-    void* pLocal1 = &pThis->n58;
-    Object_14072A050_1* pLocal2 = (Object_14072A050_1*)sub_000000014072C3C0(pLocal1);
-    for (Object_14072A050_1* pLocal3 = (Object_14072A050_1*)sub_000000014072C3E0(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    for (Object_14072A050_1& tLocal4 : *(List_14072C3C0*)&pThis->n58)
     {
-        Object_14072A050_1* pLocal4 = pLocal2;
-        InventorySlotWidget* pLocal5 = (InventorySlotWidget*)sub_000000014072B9E0(sub_000000014072C410(pLocal4));
+        InventorySlotWidget* pLocal5 = (InventorySlotWidget*)sub_000000014072B9E0(sub_000000014072C410(&tLocal4));
         if (pLocal5)
         {
             sub_000000014088DB70(pLocal5, (UNIT*)pArg2);

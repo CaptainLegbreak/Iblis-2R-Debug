@@ -1038,11 +1038,8 @@ static int sub_0000000140E3A410(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     int nLocal1 = 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    Object_140420460* pLocal3 = (Object_140420460*)(&pLocal2->n450);
-    short* pLocal4 = (short*)sub_000000014070C780(pLocal3);
-    for (short* pLocal5 = (short*)sub_0000000140420460(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (short nLocal6 : *((Object_140420460*)(&pLocal2->n450)))
     {
-        short nLocal6 = *pLocal4;
         if (StatsGetState(pArg2, nLocal6))
         {
             TStats* pLocal7 = STATLIST_GetStatListFromUnitAndState(pArg2, nLocal6);

@@ -372,6 +372,12 @@ void sub_0000000140911060(UNIT* hUnit)
     sub_00000001409F4E90(hUnit, nullptr);
 }
 
+struct List_1409226C0
+{
+    Object_140911120* begin();   // 0x00000001409226C0
+    Object_140911120* end();   // 0x0000000140922970
+};
+
 // 0x0000000140911120
 void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
 {
@@ -442,24 +448,18 @@ void sub_0000000140911120(UNIT* hUnit, D2StatListExStrc* hStats, int nArg3)
     if (nArg3 != 0)
     {
         pLocal2->dwFlags &= 0xBFFFFFFF;
-        void* pLocal17 = pLocal16;
-        Object_140911120* pLocal18 = (Object_140911120*)sub_00000001409226C0(pLocal17);
-        for (Object_140911120* pLocal19 = (Object_140911120*)sub_0000000140922970(pLocal17); pLocal18 != pLocal19; ++pLocal18)
+        for (Object_140911120& tLocal20 : *(List_1409226C0*)pLocal16)
         {
-            Object_140911120* pLocal20 = pLocal18;
-            sub_0000000140919340(nLocal5, pLocal1, pLocal20->n00, pLocal20->n04, pLocal4);
+            sub_0000000140919340(nLocal5, pLocal1, tLocal20.n00, tLocal20.n04, pLocal4);
         }
         return;
     }
     pLocal2->dwFlags |= 0x40000000;
-    void* pLocal21 = pLocal16;
-    Object_140911120* pLocal22 = (Object_140911120*)sub_00000001409226C0(pLocal21);
-    for (Object_140911120* pLocal23 = (Object_140911120*)sub_0000000140922970(pLocal21); pLocal22 != pLocal23; ++pLocal22)
+    for (Object_140911120& tLocal24 : *(List_1409226C0*)pLocal16)
     {
-        Object_140911120* pLocal24 = pLocal22;
-        D2ItemStatCostTxt* pLocal25 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal5, pLocal24->n00 >> 16 & 0xFFFF));
+        D2ItemStatCostTxt* pLocal25 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal5, tLocal24.n00 >> 16 & 0xFFFF));
         if (pLocal25 && !(pLocal25->flags[0] & gdwBitMasks[2]))
-            sub_0000000140919340(nLocal5, pLocal1, pLocal24->n00, pLocal24->n04, pLocal4);
+            sub_0000000140919340(nLocal5, pLocal1, tLocal24.n00, tLocal24.n04, pLocal4);
     }
 }
 
@@ -524,24 +524,18 @@ void sub_00000001409116E0(unsigned char nArg1, TStats* pArg2)
         void* pLocal16 = sub_00000001409176B0(pLocal1);
         if (nLocal15 != 0)
         {
-            void* pLocal17 = pLocal16;
-            Object_140911120* pLocal18 = (Object_140911120*)sub_00000001409226C0(pLocal17);
-            for (Object_140911120* pLocal19 = (Object_140911120*)sub_0000000140922970(pLocal17); pLocal18 != pLocal19; ++pLocal18)
+            for (Object_140911120& tLocal20 : *(List_1409226C0*)pLocal16)
             {
-                Object_140911120* pLocal20 = pLocal18;
-                D2ItemStatCostTxt* pLocal21 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nArg1, pLocal20->n00 >> 16 & 0xFFFF));
+                D2ItemStatCostTxt* pLocal21 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nArg1, tLocal20.n00 >> 16 & 0xFFFF));
                 if (pLocal21 && !(pLocal21->flags[0] & gdwBitMasks[2]))
-                    sub_0000000140919340(nArg1, pLocal2, pLocal20->n00, -pLocal20->n04, (UNIT*)pLocal4);
+                    sub_0000000140919340(nArg1, pLocal2, tLocal20.n00, -tLocal20.n04, (UNIT*)pLocal4);
             }
         }
         else
         {
-            void* pLocal22 = pLocal16;
-            Object_140911120* pLocal23 = (Object_140911120*)sub_00000001409226C0(pLocal22);
-            for (Object_140911120* pLocal24 = (Object_140911120*)sub_0000000140922970(pLocal22); pLocal23 != pLocal24; ++pLocal23)
+            for (Object_140911120& tLocal25 : *(List_1409226C0*)pLocal16)
             {
-                Object_140911120* pLocal25 = pLocal23;
-                sub_0000000140919340(nArg1, pLocal2, pLocal25->n00, -pLocal25->n04, (UNIT*)pLocal4);
+                sub_0000000140919340(nArg1, pLocal2, tLocal25.n00, -tLocal25.n04, (UNIT*)pLocal4);
             }
         }
     }
@@ -654,16 +648,13 @@ void sub_00000001409120C0(UNIT* unit, int nArg2, void* pArg3)
     for (TStats* pLocal3 = ptUnitStats->pChildren; pLocal3; pLocal3 = pLocal3->pPrevious)
     {
         void* pLocal4 = sub_00000001409176B0(pLocal3);
-        void* pLocal5 = pLocal4;
-        Object_140911120* pLocal6 = (Object_140911120*)sub_00000001409226C0(pLocal5);
-        for (Object_140911120* pLocal7 = (Object_140911120*)sub_0000000140922970(pLocal5); pLocal6 != pLocal7; ++pLocal6)
+        for (Object_140911120& tLocal8 : *(List_1409226C0*)pLocal4)
         {
-            Object_140911120* pLocal8 = pLocal6;
-            if (pLocal8->n00 == nLocal2 && pLocal8->n04 != 0)
+            if (tLocal8.n00 == nLocal2 && tLocal8.n04 != 0)
             {
                 int nLocal9 = pLocal3->nState;
                 void* pLocal10;
-                sub_00000001409236F0(pArg3, sub_000000014091D8F0(&pLocal10, &nLocal9, &pLocal8->n04));
+                sub_00000001409236F0(pArg3, sub_000000014091D8F0(&pLocal10, &nLocal9, &tLocal8.n04));
             }
         }
     }
@@ -1039,11 +1030,8 @@ void sub_00000001409133C0(UNIT* hUnit, void* hClientUnit, Fn_1409133C0 pfnChange
     if (!(ptStats->tStats.dwFlags & 0x80000000))
         return;
     short nLocal2 = 0;
-    Object_1403977E0* pLocal3 = (Object_1403977E0*)(&ptStats->tC0);
-    int* pLocal4 = (int*)sub_00000001403963A0(pLocal3);
-    for (int* pLocal5 = (int*)sub_00000001403977E0(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (int nLocal6 : *((Object_1403977E0*)(&ptStats->tC0)))
     {
-        int nLocal6 = *pLocal4;
         D2StatStrc* pLocal7 = STATLIST_FindStat((D2StatsArrayStrc*)(&ptStats->tStats.tBase), nLocal6);
         if (!pLocal7)
             pfnChangeFunction(hUnit, nLocal6 >> 16 & 0xFFFF, 0, hClientUnit, 0);
@@ -1801,12 +1789,9 @@ void sub_0000000140915840(unsigned char nArg1, void* hSumList, TStats* hAddList)
     if (!hSumList || !hAddList)
         return;
     TStats* pLocal1 = hAddList;
-    void* pLocal2 = &pLocal1->tBase;
-    Object_140911120* pLocal3 = (Object_140911120*)sub_00000001409226C0(pLocal2);
-    for (Object_140911120* pLocal4 = (Object_140911120*)sub_0000000140922970(pLocal2); pLocal3 != pLocal4; ++pLocal3)
+    for (Object_140911120& tLocal5 : pLocal1->tBase)
     {
-        Object_140911120* pLocal5 = pLocal3;
-        StatListAddStat(nArg1, (Object_140914E60*)hSumList, pLocal5->n00 >> 16 & 0xFFFF, pLocal5->n04, (unsigned short)(pLocal5->n00 & 0xFFFF));
+        StatListAddStat(nArg1, (Object_140914E60*)hSumList, tLocal5.n00 >> 16 & 0xFFFF, tLocal5.n04, (unsigned short)(tLocal5.n00 & 0xFFFF));
     }
 }
 
@@ -1871,12 +1856,9 @@ void sub_0000000140915AD0(UNIT* pArg1, UNIT* pArg2)
     if (!(ptStats->tStats.dwFlags & 0x80000000))
         return;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    void* pLocal3 = &ptStats->tAccrued;
-    Object_140911120* pLocal4 = (Object_140911120*)sub_00000001409226C0(pLocal3);
-    for (Object_140911120* pLocal5 = (Object_140911120*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140911120& tLocal6 : ptStats->tAccrued)
     {
-        Object_140911120* pLocal6 = pLocal4;
-        D2ItemStatCostTxt* pLocal7 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal2, pLocal6->n00 >> 16 & 0xFFFF));
+        D2ItemStatCostTxt* pLocal7 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal2, tLocal6.n00 >> 16 & 0xFFFF));
         int nLocal8;
         switch (Byte(pLocal7->op))
         {
@@ -2218,14 +2200,11 @@ int sub_00000001409168D0(UNIT* hCloth, UNIT* hDye)
     ptDye->dwFlags &= 0xBFFFFFFF;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hCloth);
     void* pLocal2 = sub_00000001409176B0(ptDye);
-    void* pLocal3 = pLocal2;
-    Object_140911120* pLocal4 = (Object_140911120*)sub_00000001409226C0(pLocal3);
-    for (Object_140911120* pLocal5 = (Object_140911120*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140911120& tLocal6 : *(List_1409226C0*)pLocal2)
     {
-        Object_140911120* pLocal6 = pLocal4;
-        D2ItemStatCostTxt* pLocal7 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal1, pLocal6->n00 >> 16 & 0xFFFF));
+        D2ItemStatCostTxt* pLocal7 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal1, tLocal6.n00 >> 16 & 0xFFFF));
         if (pLocal7 && pLocal7->flags[0] & gdwBitMasks[2])
-            sub_0000000140919340(nLocal1, ptParent, pLocal6->n00, pLocal6->n04, hDye);
+            sub_0000000140919340(nLocal1, ptParent, tLocal6.n00, tLocal6.n04, hDye);
     }
     return 1;
 }
@@ -2263,14 +2242,11 @@ int sub_0000000140916BD0(UNIT* hCloth, UNIT* hDye)
     ptDye->dwFlags |= 0x40000000;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hCloth);
     void* pLocal2 = sub_00000001409176B0(ptDye);
-    void* pLocal3 = pLocal2;
-    Object_140911120* pLocal4 = (Object_140911120*)sub_00000001409226C0(pLocal3);
-    for (Object_140911120* pLocal5 = (Object_140911120*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140911120& tLocal6 : *(List_1409226C0*)pLocal2)
     {
-        Object_140911120* pLocal6 = pLocal4;
-        D2ItemStatCostTxt* pLocal7 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal1, pLocal6->n00 >> 16 & 0xFFFF));
+        D2ItemStatCostTxt* pLocal7 = (D2ItemStatCostTxt*)((void*)DataTablesGetItemStatCost(nLocal1, tLocal6.n00 >> 16 & 0xFFFF));
         if (pLocal7 && pLocal7->flags[0] & gdwBitMasks[2])
-            sub_0000000140919340(nLocal1, ptParent, pLocal6->n00, -pLocal6->n04, hDye);
+            sub_0000000140919340(nLocal1, ptParent, tLocal6.n00, -tLocal6.n04, hDye);
     }
     return 1;
 }
@@ -2297,12 +2273,9 @@ void sub_0000000140916ED0(UNIT* unit, void* pArg2)
         sub_000000014091E3F0(pArg2);
         return;
     }
-    void* pLocal3 = pLocal2;
-    Object_140911120* pLocal4 = (Object_140911120*)sub_00000001409226C0(pLocal3);
-    for (Object_140911120* pLocal5 = (Object_140911120*)sub_0000000140922970(pLocal3); pLocal4 != pLocal5; ++pLocal4)
+    for (Object_140911120& tLocal6 : *(List_1409226C0*)pLocal2)
     {
-        Object_140911120* pLocal6 = pLocal4;
-        sub_0000000140920D40(pArg2, pLocal6);
+        sub_0000000140920D40(pArg2, &tLocal6);
     }
     sub_000000014091E3F0(pArg2);
 }
