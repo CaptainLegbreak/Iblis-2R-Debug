@@ -1,5 +1,5 @@
 // Source/D2Common/Drlg/Preset.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 80 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 79 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -33,7 +33,6 @@ struct D2PresetRegionStrc;
 struct Object_140B3DA00;
 struct D2PresetUnitStrc;
 struct Object_140B4A0A0;
-struct Element_140B492A0;
 struct Group_140B41FD0_3;
 struct IAllocator;
 struct IAllocator_415AEB00;
@@ -86,8 +85,6 @@ struct Object_140B3C930_4;
 struct Object_140B3C930_5;
 struct Object_140B3CC70;
 struct Object_140B3CC70_10;
-struct Object_140B3CC70_11;
-struct Object_140B6F540_2;
 struct Object_140B3CC70_1;
 struct Object_140B3CC70_2;
 struct Object_140B3CC70_3;
@@ -174,8 +171,6 @@ struct Object_140B42600_13;
 struct Object_140B42600_1;
 struct Object_140B42600_3;
 struct Object_1409C3C30;
-struct Object_140B432A0_1;
-struct Object_140B4F200;
 struct Object_140B46CB0;
 struct Object_140B46D40;
 struct Object_140B46DD0;
@@ -198,7 +193,6 @@ struct Object_14379ECC0;
 struct Streamer;
 struct Temp;
 struct TempA;
-struct Vector_140B492A0;
 
 
 typedef void (*Fn_140B3F080)(void*, void*);
@@ -347,7 +341,7 @@ struct Object_140B432A0
     char _unk0x70[0xC];
     int n7C;                                // 0x7C
     char _unk0x80[0x10];
-    Object_140B432A0_1* ptDrlgTiles;        // 0x90
+    DRLGTILES* ptDrlgTiles;                 // 0x90
 };
 struct Object_140B41A60_1
 {
@@ -652,15 +646,6 @@ struct Object_140B3CC70_1
     int n1C;                                // 0x1C
     int n20;                                // 0x20
     int n24;                                // 0x24
-};
-struct Object_140B3CC70_11
-{
-    char _unk0x00[0x10];
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    unsigned char n20;                      // 0x20
 };
 struct Object_140B3CC70_2
 {
@@ -1018,11 +1003,6 @@ struct Object_140B42600_13
     int n20;                            // 0x20
     int n24;                            // 0x24
 };
-struct Object_140B432A0_1
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-};
 struct Object_140B46CB0
 {
     virtual void Slot0();
@@ -1083,12 +1063,6 @@ struct Temp
 };
    // eight bytes passed as an object
 struct alignas(8) TempA { void* p; };   // the same with an alignment of its own: copied once less
-struct Vector_140B492A0
-{
-    Element_140B492A0& operator[](unsigned long long);   // 0x0000000140B492A0
-    void* _unk0x00[1];
-};
-
 extern char g_0000000149E92BB8[];   // 0x0000000149E92BB8
 extern char g_0000000149E92BB0[];   // 0x0000000149E92BB0
 extern void* g_0000000149E92C88;   // 0x0000000149E92C88
@@ -1482,15 +1456,12 @@ void sub_0000000140B3CC70(unsigned char nArg1, DRLG_ROOM* ptRoom)
     if (nLocal3 != 0)
         sub_0000000140B50F60(nArg1, ptRoom, ptPresetInfo->p08->p08->n20, ptPresetInfo->at18, nLocal20, ptPresetInfo->at158, nLocal21, &ptPresetInfo->n1A8);
 #line 1915 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-    D2_HALT_ASSERT_TEXT(*(Object_140B3CC70_11 **)&ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
-    Object_140B3CC70_11* pLocal24 = (*(Object_140B3CC70_11 **)&ptRoom->ptDrlgTiles);
-    Object_140B6F540_2* pLocal25 = (Object_140B6F540_2*)(&pLocal24->n20);
-    Object_140B6F540_2* pLocal26 = pLocal25;
-    sub_0000000140B4D7F0(pLocal26, (void*)(long long)pLocal24->n10);
-    void* pLocal27 = &pLocal25->n20;
-    sub_0000000140B4D7F0(pLocal27, (void*)(long long)pLocal24->n14);
-    void* pLocal28 = &pLocal25->n40;
-    sub_0000000140B4D7F0(pLocal28, (void*)(long long)pLocal24->n18);
+    D2_HALT_ASSERT_TEXT(ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
+    DRLGTILES* ptDrlgTiles = ptRoom->ptDrlgTiles;
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
+    ptTiles->tWallTiles.resize(ptDrlgTiles->nWallTilesCurr);
+    ptTiles->tFloorTiles.resize(ptDrlgTiles->nFloorTilesCurr);
+    ptTiles->tShadowTiles.resize(ptDrlgTiles->nShadowTilesCurr);
     if (ptPresetInfo->p08->p08->n0C != 0)
         sub_0000000140B4DD00(ptRoom, &ptPresetInfo->atB8[0], &ptPresetInfo->at158[0], &ptPresetInfo->at18[0]);
     else
@@ -3120,12 +3091,6 @@ static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* p
     }
 }
 
-struct List_140B4C780
-{
-    Object_140B4F200* begin();   // 0x0000000140B4C780
-    Object_140B4F200* end();   // 0x0000000140B4C9B0
-};
-
 // 0x0000000140B432A0
 static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B432A0_3* pArg3, long long nArg4, int nArg5)
 {
@@ -3135,7 +3100,7 @@ static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B
     tLocal1.nBackCornerTileY = pArg3->n04 - 1;
     tLocal1.nSizeTileX = pArg3->n08 + 2;
     tLocal1.nSizeTileY = pArg3->n0C + 2;
-    for (Object_140B4F200& tLocal5 : *(List_140B4C780*)&pArg1->ptDrlgTiles->n20)
+    for (DRLG_TILE& tLocal5 : pArg1->ptDrlgTiles->tTiles.tWallTiles)
     {
         int nLocal6;
         int nLocal7;

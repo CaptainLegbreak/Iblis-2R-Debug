@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/MonsterTbls.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 223 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 181 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -29,7 +29,6 @@ struct D2ItemsTable;
 struct Element_1403A7050;
 struct Element_14040E610;
 struct Element_140ABC370;
-struct Element_140ABC4C0;
 struct Element_140ABC840;
 struct Element_140ABC8B0;
 struct Object_140384160_in98180;
@@ -234,7 +233,6 @@ struct Registry_1409A3300;
 struct Reported;
 struct Vector_1403A7050;
 struct Vector_14040E610;
-struct Vector_140ABC4C0;
 struct Vector_140ABC840;
 struct Vector_140ABC8B0;
 struct Vector_140ABCA00;
@@ -1132,11 +1130,6 @@ struct Vector_1403A7050
 struct Vector_14040E610
 {
     Element_14040E610& operator[](unsigned long long);   // 0x000000014040E610
-    void* _unk0x00[1];
-};
-struct Vector_140ABC4C0
-{
-    Element_140ABC4C0& operator[](unsigned long long);   // 0x0000000140ABC4C0
     void* _unk0x00[1];
 };
 struct Vector_140ABC840

@@ -85,28 +85,16 @@ struct D2GameEvents
     void* ap00[3];                          // 0x00
     D2GameEvents();   // 0x0000000140BA2080
 };
-struct D2NoValue
-{
-    unsigned char n00;                      // 0x00
-};
 extern const D2NoValue g_0000000145D01E7E;   // 0x0000000145D01E7E
-struct D2GameOptional
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    D2GameOptional(D2NoValue tNone);   // 0x0000000140A197F0
-};
 // The terror zones' part of a game. Its start and size are the game's constructor's; the name is Blizzard's (game->desecratedZonesData.heraldTier).
 struct D2DesecratedLevelStrc;
 struct D2DesecratedZonesDataStrc
 {
-    D2ActiveLevels activeLevels;            // 0x00000  (the debug reader calls them active and queued)
-    D2QueuedLevels queuedLevels;            // 0x01F08
+    blz::embedded_vector<D2DesecratedLevelStrc, 55> activeLevels;   // 0x00000  (the debug reader calls them active and queued)
+    blz::embedded_vector<D2QueuedLevelStrc, 40> queuedLevels;   // 0x01F08
     unsigned int heraldTokens = 0;          // 0x14DA0
     int heraldTier = 1;                     // 0x14DA4
     D2GameOptional alwaysUniqueMod = g_0000000145D01E7E;// 0x14DA8  drawn once for a game (0x140A0D740)
-    D2DesecratedZonesDataStrc& operator=(D2DesecratedZonesDataStrc&& tOther);   // 0x0000000140BA37D0
-    ~D2DesecratedZonesDataStrc();   // 0x00000001403876A0
     D2DesecratedLevelStrc* begin();   // 0x0000000140C94130
     D2DesecratedLevelStrc* end();   // 0x0000000140C94170
 };

@@ -1,5 +1,5 @@
 // Source/D2Client/Game/Game.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 429 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 403 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/IdleOperation.h"
@@ -17,6 +17,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "blz/string.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2R/TableRows.h"
@@ -86,7 +87,6 @@ struct Object_14036A370_1;
 struct Object_14036A8A0;
 struct Object_14036A9D0;
 struct Object_14036A9D0_1;
-struct Object_14036ABB0;
 struct Object_14036AD70;
 struct Object_14036AED0;
 struct Object_14036B570;
@@ -100,8 +100,6 @@ struct Object_14036C4E0;
 struct Object_14036CC60_1;
 struct Object_14036D1D0;
 struct Object_14036D2F0_1;
-struct Object_14036DB00_1;
-struct Object_14036DC80_3;
 struct Object_14036DC80_5;
 struct Object_14036DC80_6;
 struct Object_14036E5A0_1;
@@ -164,7 +162,6 @@ struct Object_140372EB0_9;
 struct Object_140373290_2;
 struct Object_1403734B0;
 struct Object_1403734B0_1;
-struct Object_1403735C0_6;
 struct Object_140377130_1;
 struct Object_1403776A0;
 struct Object_1403779B0;
@@ -235,8 +232,6 @@ struct Object_140385D30;
 struct Object_140385D30_1;
 struct Object_1403875C0;
 struct Object_140387630;
-struct Object_1403876A0;
-struct Object_140387700;
 struct Object_140387770;
 struct D2GameStrc;
 struct Object_140387960;
@@ -245,8 +240,6 @@ struct Object_140387A00;
 struct Object_140387A00_1;
 struct Object_140387C60;
 struct Object_140387F30_1;
-struct Object_1403880B0;
-struct Object_140388510;
 struct Object_140388970;
 struct Object_1403889E0;
 struct Object_140388A50;
@@ -293,9 +286,6 @@ struct Object_140390DB0_in71C70;
 struct Object_1403916E0;
 struct Object_140391BE0;
 struct Object_140392030_2;
-struct Object_140392330;
-struct Object_140392330_2;
-struct Object_140392330_3;
 struct Object_1403938D0;
 struct Object_140393990;
 struct Object_140393990_1;
@@ -323,7 +313,6 @@ struct Object_140397920_1;
 struct Object_140397B00;
 struct Object_140397B00_1;
 struct D2ClientDesecratedLevels;
-struct Object_140398680;
 struct Object_1403998F0;
 struct Object_140399930;
 struct Object_1403999F0;
@@ -340,9 +329,6 @@ struct Object_1409F7650_1;
 struct Object_142DA20E0;
 struct Renderer;
 struct Result_14036B6C0;
-struct Static_140385670;
-struct Static_140385890;
-struct Static_1403858C0;
 struct Static_1403981F0;
 struct String_140BBDA90;
 struct Text16;
@@ -354,7 +340,6 @@ struct Type_140378310;
 struct Type_140378420;
 struct sub_0000000140383FB0_Arg;
 struct sub_0000000140385C90_in893F0;
-struct sub_00000001403966E0_Vector;
 struct sub_0000000140FC3E90_Object;
 struct sub_0000000140FC3E90_Object_sTestConnection;
 struct InventoryItemManager
@@ -422,11 +407,6 @@ struct Object_14036BEA0_2
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
-};
-struct Object_14036DB00_1
-{
-    long long n00;                          // 0x00
-    unsigned char n08;                      // 0x08
 };
 struct Object_1403828A0
 {
@@ -856,10 +836,6 @@ struct Object_14036A9D0_1
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_14036ABB0
-{
-    char _unk0x00[0x18];
-};
 struct Object_14036AD70
 {
     int n00;                            // 0x00
@@ -915,10 +891,6 @@ struct Object_14036D2F0_1
     int n04;                            // 0x04
     int n08;                            // 0x08
     int n0C;                            // 0x0C
-};
-struct Object_14036DC80_3
-{
-    int n00;                            // 0x00
 };
 struct Object_14036DC80_5
 {
@@ -1232,12 +1204,6 @@ struct Object_1403734B0_1
 {
     char _unk0x00[0x100];
 };
-struct Object_1403735C0_6
-{
-    void* _unk0x00[3];
-    int* begin();   // 0x00000001403963C0
-    int* end();   // 0x0000000140397810
-};
 struct Object_140377130_1
 {
     unsigned char n00;                  // 0x00
@@ -1365,10 +1331,18 @@ struct Object_14037F9C0
 {
     char _unk0x00[0x8];
 };
+// One step of the script: what to do, and how long to wait before it. The function is a blz::function, which isn't written yet.
 struct Object_14037FAC0
 {
-    char _unk0x00[0x30];
+    Object_14037FAC0(Object_14037FAC0&& tOther);    // 0x0000000140385D30
+    ~Object_14037FAC0();                            // 0x00000001403877E0
+
+    long long nMilliseconds;                // 0x00
+    unsigned char tFunction[0x28];          // 0x08
 };
+// A level's id and its type: both are numbers of four bytes, and the lists of them are not those of an int.
+enum class LevelId_1403987F0 : int {};
+enum class LevelType_140398920 : int {};
 struct Object_14037FCB0
 {
     char _unk0x00[0x68];
@@ -1572,19 +1546,6 @@ struct Object_140387630
     char _unk0x81[0x467];
     unsigned char n4E8;                     // 0x4E8
 };
-struct Object_1403876A0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x1F07];
-    unsigned char n1F08;                // 0x1F08
-    char _unk0x1F09[0x12E9F];
-    unsigned char n14DA8;               // 0x14DA8
-};
-struct Object_140387700
-{
-    char _unk0x00[0x90];
-    unsigned char n90;                      // 0x90
-};
 struct Object_140387770
 {
     char _unk0x00[0x8];
@@ -1628,16 +1589,6 @@ struct Object_140387F30_1
 {
     char _unk0x00[0x18];
     unsigned char n18;                      // 0x18
-};
-struct Object_1403880B0
-{
-    void* sub_00000001403880B0(unsigned long long);   // 0x00000001403880B0
-    void* _unk0x00[1];
-};
-struct Object_140388510
-{
-    void* sub_0000000140388510(unsigned long long);   // 0x0000000140388510
-    void* _unk0x00[1];
 };
 struct Object_140388970
 {
@@ -1852,20 +1803,6 @@ struct Object_1403916E0
     float f00;                              // 0x00
     float f04;                              // 0x04
 };
-struct Object_140392330
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-    unsigned long long n10;             // 0x10
-};
-struct Object_140392330_2
-{
-    void* p00;                          // 0x00
-};
-struct Object_140392330_3
-{
-    void* _unk0x00[2];
-};
 struct Object_1403938D0
 {
     void* p00;                          // 0x00
@@ -1989,12 +1926,6 @@ struct Object_140397B00_1
     Object_140397B00* p00;                  // 0x00
     long long n08;                          // 0x08
 };
-struct Object_140398680
-{
-    Object_14037FAC0* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-};
 struct Object_1403998F0
 {
     char _unk0x00[0x10];
@@ -2029,24 +1960,6 @@ struct Result_14036B6C0
     Result_14036B6C0(const Result_14036B6C0&);
     void* _unk0x00[2];
 };
-struct Static_140385670
-{
-    Static_140385670(std::initializer_list<char>, const Allocator_140335370&);   // 0x0000000140385670
-    ~Static_140385670();   // 0x0000000140345710
-    void* _unk0x00[3];
-};
-struct Static_140385890
-{
-    Static_140385890();   // 0x0000000140385890
-    ~Static_140385890();   // 0x0000000140387430
-    void* _unk0x00[1];
-};
-struct Static_1403858C0
-{
-    Static_1403858C0();   // 0x00000001403858C0
-    ~Static_1403858C0();   // 0x0000000140387490
-    void* _unk0x00[1];
-};
 struct Static_1403981F0
 {
     Static_1403981F0();   // 0x00000001403981F0
@@ -2067,11 +1980,6 @@ struct sub_0000000140385C90
 struct sub_0000000140385C90_in893F0
 {
     sub_0000000140385C90_in893F0();   // 0x0000000140385C90
-};
-struct sub_00000001403966E0_Vector
-{
-    void sub_00000001403966E0();   // 0x00000001403966E0
-    void* _unk0x00[1];
 };
 struct sub_0000000140FC3E90_Object
 {
@@ -2305,7 +2213,7 @@ static int GAME_GetLevelBlankScreen();
 static void* sub_0000000140371C70(void* pArg1, void* pArg2);
 static unsigned char sub_00000001403720C0();
 static int sub_0000000140372E90(int nArg1);
-static void* sub_0000000140372EB0();
+static blz::vector<Object_14037FAC0>* sub_0000000140372EB0();
 void* sub_00000001403776A0(Object_1403776A0* pArg1, void* pArg2);
 void* sub_0000000140378E80(Object_140378E80* pArg1, void* pArg2);
 static void* sub_0000000140379290(Object_140379290* pArg1, void* pArg2);
@@ -2315,6 +2223,10 @@ static bool sub_000000014037AA50(int* pArg1, int* pArg2);
 void sub_000000014037BF20(void* pArg1, void* pArg2);
 void* sub_000000014037DBE0(void* pArg1);
 void sub_000000014037E710(Object_14037E710* pArg1, void* pArg2);
+blz::vector<int> sub_000000014036ABB0(const char* pArg2);   // 0x000000014036ABB0
+// iblis: differs it hands the numbers back by value
+void sub_00000001403735C0(blz::vector<LevelId_1403987F0>& tLevels);   // 0x00000001403735C0
+// iblis: differs the list's own type
 static bool sub_00000001403802C0(D2ClientDesecratedLevelStrc* pArg1, void* pArg2, int nArg3);
 static void* sub_00000001403822A0(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, int nArg3);
 static void* sub_00000001403824F0(void** pArg1, unsigned char* pArg2, unsigned char* pArg3, void* pArg4, void* pArg5);
@@ -3271,10 +3183,9 @@ void sub_000000014036A0A0(UNIT* ptLocalPortal)
     DRLG_ROOM* drlgDestRoom = (*(DRLG_ROOM **)&destRoom->p18);
 #line 3086 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     BC_ASSERT(drlgDestRoom);
-    for (int nLocal6 = 0; (unsigned long long)(long long)nLocal6 < (unsigned long long)sub_000000014039A110(&drlgDestRoom->ptVisibleRooms); ++nLocal6)
+    for (int nLocal6 = 0; (unsigned long long)(long long)nLocal6 < drlgDestRoom->ptVisibleRooms.size(); ++nLocal6)
     {
-        void* pLocal7 = &drlgDestRoom->ptVisibleRooms;
-        DRLG_ROOM* pLocal8 = *(DRLG_ROOM**)sub_0000000140388120(pLocal7, (void*)(long long)nLocal6);
+        DRLG_ROOM* pLocal8 = *(DRLG_ROOM**)((void*)&drlgDestRoom->ptVisibleRooms[(long long)nLocal6]);
         if (pLocal8 && pLocal8 != drlgDestRoom)
         {
             int nLocal9 = pLocal8->tCoords.nBackCornerTileX;
@@ -3464,30 +3375,24 @@ void sub_000000014036AB20()
 }
 
 // 0x000000014036ABB0
-void* sub_000000014036ABB0(void* pArg1, void* pArg2)
+blz::vector<int> sub_000000014036ABB0(const char* pArg2)
 {
-    Object_14036ABB0 tLocal1;
-    sub_00000001403857A0(&tLocal1);
-    Buffer tLocal2;
-    unsigned char nLocal3;
-    sub_00000001403353E0(&tLocal2, (void const*)pArg2, (unsigned long long)sub_0000000140335370(&nLocal3));
+    blz::vector<int> tNumbers;
+    blz::string tLocal2(pArg2);
     long long nLocal4 = 0;
     while (nLocal4 != -1)
     {
         long long nLocal5 = (long long)sub_0000000140397DD0((D2StringStrc*)(&tLocal2), 44, (void*)nLocal4);
         Buffer tLocal6;
         ((void*(*)(void*, void*, void*, void*))sub_000000014039A230)(&tLocal2, &tLocal6, (void*)nLocal4, (void*)nLocal5);
-        int nLocal7 = sub_000000014376F3C0(&tLocal6, nullptr, 10);
-        sub_0000000140398420(&tLocal1, &nLocal7);
+        int nNumber = sub_000000014376F3C0(&tLocal6, nullptr, 10);
+        tNumbers.push_back(nNumber);
         nLocal4 = nLocal5;
         if (nLocal4 != -1)
             ++nLocal4;
         FreeBuffer(tLocal6);
     }
-    sub_0000000140385740(pArg1, &tLocal1);
-    FreeBuffer(tLocal2);
-    sub_00000001403871D0(&tLocal1);
-    return pArg1;
+    return tNumbers;
 }
 
 // 0x000000014036ACF0
@@ -3763,8 +3668,7 @@ bool sub_000000014036B840(int nArg1, int nArg2, int nArg3, unsigned char nArg4, 
     tLocal1.monsterLevel = nArg3;
     tLocal1.type = nArg4;
     tLocal1.experienceBoost = nArg5;
-    void* pLocal2 = &sgpGame->desecratedLevels;
-    sub_0000000140398550((D2ClientDesecratedLevels*)pLocal2, (D2ClientDesecratedLevelStrc*)(&tLocal1));
+    sgpGame->desecratedLevels.push_back(tLocal1);
     return true;
 }
 
@@ -3772,18 +3676,16 @@ bool sub_000000014036B840(int nArg1, int nArg2, int nArg3, unsigned char nArg4, 
 bool sub_000000014036B8E0(int nArg1)
 {
     if (sgpGame->desecratedLevels.size() <= 0)
-    {
         return false;
-    }
-    void* pLocal1 = &sgpGame->desecratedLevels;
-    void* pLocal2 = sgpGame->desecratedLevels.end();
+    auto& tLevels = sgpGame->desecratedLevels;
+    D2ClientDesecratedLevelStrc* ptEnd = sgpGame->desecratedLevels.end();
     int nLocal4;
     int nLocal3 = ((Object_14036B8E0_1*)sub_00000001403826B0(&nLocal4, &nArg1))->n00;
     int nLocal5 = nLocal3;
     void* pLocal6 = sgpGame->desecratedLevels.end();
     void* pLocal7 = sgpGame->desecratedLevels.begin();
     void* pLocal8 = sub_00000001403822A0((D2ClientDesecratedLevelStrc*)pLocal7, (D2ClientDesecratedLevelStrc*)pLocal6, nLocal5);
-    sub_0000000140397CE0((D2ClientDesecratedLevels*)pLocal1, pLocal8, pLocal2);
+    tLevels.erase((D2ClientDesecratedLevelStrc*)pLocal8, ptEnd);
     return true;
 }
 
@@ -3983,9 +3885,8 @@ void sub_000000014036C280(unsigned char nArg1, unsigned char nArg2, int nArg3, i
 void sub_000000014036C4E0()
 {
     sub_000000014036A040(0);
-    ((sub_00000001403966E0_Vector*)sub_000000014036B3B0())->sub_00000001403966E0();
-    void* pLocal1 = sub_000000014036B3B0();
-    sub_00000001403995F0(pLocal1, (void*)100);
+    ((blz::vector<Object_14037FFF0_2>*)sub_000000014036B3B0())->clear();
+    ((blz::vector<Object_14037FFF0_2>*)sub_000000014036B3B0())->reserve(100);
     if (gnGameType == 1 || gnGameType == 2)
     {
         if (sub_0000000140512850() & 0x2000)
@@ -4495,8 +4396,8 @@ static void sDrawGameScreen(int nArg1)
 static void sub_000000014036DB00()
 {
     static Static_1403981F0 s_t149D2C5C0;
-    void* pLocal1 = sub_0000000140372EB0();
-    if ((void*)g_0000000149D2C5D0 >= sub_000000014039A1D0(pLocal1))
+    const blz::vector<Object_14037FAC0>& tSteps = *sub_0000000140372EB0();
+    if (g_0000000149D2C5D0 >= tSteps.size())
     {
         return;
     }
@@ -4510,13 +4411,11 @@ static void sub_000000014036DB00()
     void* pLocal3;
     sub_000000014037A720(&pLocal3, sub_00000001403981F0(&pLocal4), &s_t149D2C5C0);
     void* pLocal6;
-    unsigned char nLocal7 = (long long)((void*)(sub_0000000140347B40(sub_0000000140381240(&pLocal6, &pLocal3)))) >= ((Object_14036DB00_1*)sub_00000001403884A0(pLocal1, (void*)g_0000000149D2C5D0))->n00 ? true : false;
+    unsigned char nLocal7 = (long long)((void*)(sub_0000000140347B40(sub_0000000140381240(&pLocal6, &pLocal3)))) >= tSteps[g_0000000149D2C5D0].nMilliseconds ? true : false;
     if (nLocal7)
     {
-        void* pLocal8 = (void*)g_0000000149D2C5D0;
-        ++g_0000000149D2C5D0;
-        Object_14036DB00_1* pLocal9 = (Object_14036DB00_1*)sub_00000001403884A0(pLocal1, pLocal8);
-        sub_000000014038C0B0(&pLocal9->n08);
+        const Object_14037FAC0& tStep = tSteps[g_0000000149D2C5D0++];
+        sub_000000014038C0B0((void*)&tStep.tFunction);
         void* pLocal10;
         *(long long*)&s_t149D2C5C0 = ((Object_14036DB00*)sub_00000001403981F0(&pLocal10))->n00;
     }
@@ -4526,7 +4425,7 @@ static void sub_000000014036DB00()
 static void sub_000000014036DC80()
 {
     static Static_1403981F0 s_t149D2C5E0;
-    static Static_1403858C0 s_t149D2C5F8;
+    static blz::vector<LevelId_1403987F0> s_t149D2C5F8;
     void* pLocal1 = &GetGlobalInitParams().perftestname;
     static int s_t149D2C620 = GetGlobalInitParams().perftesttime * 1000;
     static Static_1403981F0 s_t149D2C628;
@@ -4629,7 +4528,7 @@ static void sub_000000014036DC80()
                 sub_0000000142AB9FB0();
                 g_0000000149D2C61D = 0;
             }
-            if ((void*)(long long)g_0000000149D2C5F0 >= sub_000000014039A1F0(&s_t149D2C5F8))
+            if (g_0000000149D2C5F0 >= s_t149D2C5F8.size())
             {
                 void* pLocal24 = UnitGetControl(UnitGetControlIndex());
                 void* pLocal26;
@@ -4644,9 +4543,7 @@ static void sub_000000014036DC80()
                 }
                 return;
             }
-            unsigned long long nLocal29 = (long long)g_0000000149D2C5F0;
-            ++g_0000000149D2C5F0;
-            g_0000000149D2C618 = ((Object_14036DC80_3*)((Object_140388510*)(&s_t149D2C5F8))->sub_0000000140388510(nLocal29))->n00;
+            g_0000000149D2C618 = (int)s_t149D2C5F8[g_0000000149D2C5F0++];
             int nLocal30 = g_0000000149D2C618;
             unsigned char nLocal31 = GetGlobalInitParams().gameVersion;
             D2LevelsTxt* pLocal32 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(nLocal31, nLocal30);
@@ -4688,7 +4585,7 @@ static void sub_000000014036DC80()
         ((bool(*)(Object_140383FB0))sub_000000014036A8A0)(Object_140383FB0((void*)"allskills 5", sub_0000000140335370(&nLocal42)));
         unsigned char nLocal43;
         ((bool(*)(Object_140383FB0))sub_000000014036A8A0)(Object_140383FB0((void*)"mongod 1", sub_0000000140335370(&nLocal43)));
-        sub_00000001403735C0(&s_t149D2C5F8);
+        sub_00000001403735C0(s_t149D2C5F8);
         sub_000000014036AB20();
         sub_0000000142AB9600(1);
     }
@@ -4698,7 +4595,7 @@ static void sub_000000014036DC80()
 static void sub_000000014036E5A0()
 {
     static Static_1403981F0 s_t149D2C640;
-    static Static_140385670 s_t149D2C650({ 'a', 'b', 'd', 'i', 'n', 'p', 's', 'w' }, Allocator_140335370());
+    static blz::vector<char> s_t149D2C650({ 'a', 'b', 'd', 'i', 'n', 'p', 's', 'w' });
     static int s_t149D2C670 = GetGlobalInitParams().animcapturelevel;
     static int s_t149D2C678 = GetGlobalInitParams().animcapturewidth;
     static int s_t149D2C680 = GetGlobalInitParams().animcaptureheight;
@@ -4795,7 +4692,7 @@ static void sub_000000014036E5A0()
     unsigned char nLocal22 = (long long)sub_0000000140347B40(sub_0000000140381240(&pLocal23, &pLocal7)) >= 0x3E80 ? true : false;
     if (nLocal22)
     {
-        if ((void*)(long long)g_0000000149D2C6A0 >= sub_0000000140348280(&s_t149D2C650))
+        if (g_0000000149D2C6A0 >= s_t149D2C650.size())
         {
             void* pLocal24 = UnitGetControl(UnitGetControlIndex());
             void* pLocal26;
@@ -4809,10 +4706,8 @@ static void sub_000000014036E5A0()
             }
             return;
         }
-        unsigned long long nLocal29 = (long long)g_0000000149D2C6A0;
-        ++g_0000000149D2C6A0;
         char tLocal30[256];
-        sub_0000000140381040(tLocal30, "player %c", (*(char*)&((Object_14036E5A0_9*)((Object_1403880B0*)(&s_t149D2C650))->sub_00000001403880B0(nLocal29))->n00));
+        sub_0000000140381040(tLocal30, "player %c", s_t149D2C650[g_0000000149D2C6A0++]);
         unsigned char nLocal31;
         ((bool(*)(Object_140383FB0_in6E5A0))sub_000000014036A8A0)(Object_140383FB0_in6E5A0(tLocal30, sub_0000000140335370(&nLocal31)));
         g_0000000149D2C69A = 0;
@@ -6144,33 +6039,33 @@ static int sub_0000000140372E90(int nArg1)
 }
 
 // 0x0000000140372EB0
-static void* sub_0000000140372EB0()
+static blz::vector<Object_14037FAC0>* sub_0000000140372EB0()
 {
     Frame_140372EB0_1 tFrame1;
-    static Static_140385890 s_t149D2C598;
+    static blz::vector<Object_14037FAC0> s_t149D2C598;
     tFrame1.nLocal1 = 0x1388;
     tFrame1.pLocal2 = (Object_140372EB0_1*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
     if (!g_0000000149D2C5B8)
     {
         g_0000000149D2C5B8 = 1;
-        sub_00000001403996B0(&s_t149D2C598, (void*)((long long)sub_000000014039A150(&tFrame1.pLocal2->n1460) * 3));
+        s_t149D2C598.reserve((unsigned long long)sub_000000014039A150(&tFrame1.pLocal2->n1460) * 3);
         sub_0000000140382C30(&tFrame1.pLocal3, &tFrame1.nLocal1);
         tFrame1.tLocal4.p00 = (void*)1500;
         __stosb((unsigned char*)(&tFrame1.tLocal5), 0, 1);
         sub_0000000140378AD0(&tFrame1.tLocal4.n08, tFrame1.tLocal5.n00);
-        sub_0000000140398680((Object_140398680*)(&s_t149D2C598), &tFrame1.tLocal4);
+        s_t149D2C598.push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tFrame1.tLocal4);
         sub_00000001403877E0(&tFrame1.tLocal4);
         tFrame1.tLocal4.p30 = (void*)1500;
         __stosb((unsigned char*)(&tFrame1.tLocal6), 0, 1);
         sub_0000000140379390(&tFrame1.tLocal4.n38, tFrame1.tLocal6.n00);
-        sub_0000000140398680((Object_140398680*)(&s_t149D2C598), &tFrame1.tLocal4.p30);
+        s_t149D2C598.push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tFrame1.tLocal4.p30);
         sub_00000001403877E0(&tFrame1.tLocal4.p30);
         if (GetGlobalInitParams().extended)
         {
             tFrame1.tLocal4.p60 = (void*)1500;
             __stosb((unsigned char*)(&tFrame1.tLocal7), 0, 1);
             sub_0000000140379620(&tFrame1.tLocal4.n68, tFrame1.tLocal7.n00);
-            sub_0000000140398680((Object_140398680*)(&s_t149D2C598), &tFrame1.tLocal4.p60);
+            s_t149D2C598.push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tFrame1.tLocal4.p60);
             sub_00000001403877E0(&tFrame1.tLocal4.p60);
             tFrame1.nLocal8 = (int)(long long)sub_000000014039A150(&tFrame1.pLocal2->n1460);
             tFrame1.pLocal9 = &tFrame1.pLocal2->n1460;
@@ -6206,7 +6101,7 @@ static void* sub_0000000140372EB0()
         tFrame1.pLocal16 = (void*)5000;
         __stosb((unsigned char*)(&tFrame1.tLocal17), 0, 1);
         sub_0000000140378D50(&tFrame1.tLocal18, tFrame1.tLocal17.n00);
-        sub_0000000140398680((Object_140398680*)(&s_t149D2C598), &tFrame1.pLocal16);
+        s_t149D2C598.push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tFrame1.pLocal16);
         sub_00000001403877E0(&tFrame1.pLocal16);
     }
     return &s_t149D2C598;
@@ -6286,98 +6181,71 @@ bool sub_00000001403734B0(int nArg1, Object_1403734B0* pArg2)
 }
 
 // 0x00000001403735C0
-void sub_00000001403735C0(void* pArg1)
+void sub_00000001403735C0(blz::vector<LevelId_1403987F0>& tLevels)
 {
-    sub_0000000140396740((Object_140396740*)pArg1);
-    Object_1403735C0 tLocal1;
-    sub_0000000140385710(&tLocal1);
-    void* pLocal2 = &GetGlobalInitParams().perfacts;
-    if (!bcIsStrNullOrEmpty((char*)pLocal2))
+    tLevels.clear();
+    blz::vector<unsigned char> tActs;
+    const char* szActs = GetGlobalInitParams().perfacts;
+    if (!bcIsStrNullOrEmpty((char*)szActs))
     {
-        Object_140395660 tLocal3;
-        sub_000000014036ABB0(&tLocal3, pLocal2);
-        for (int nLocal7 : tLocal3)
+        for (int nAct : sub_000000014036ABB0(szActs))
         {
-            if (nLocal7 > 0 && nLocal7 <= 5)
-            {
-                unsigned char nLocal8 = *(unsigned char*)((char*)&nLocal7 + 0);
-                sub_00000001403982C0((Object_1403735C0*)(&tLocal1), &nLocal8);
-            }
+            if (nAct > 0 && nAct <= 5)
+                tActs.push_back((unsigned char)nAct);
         }
-        sub_00000001403871D0(&tLocal3);
     }
     unsigned char nLocal9 = (E8)GetGlobalInitParams().perfnorepeatbiomes != E8() ? true : false;
-    Object_140398920 tLocal10;
-    sub_00000001403858F0(&tLocal10);
-    Object_140398920 tLocal11;
-    sub_00000001403858F0(&tLocal11);
-    void* pLocal12 = &GetGlobalInitParams().perfbiomes;
-    if (!bcIsStrNullOrEmpty((char*)pLocal12))
+    blz::vector<LevelType_140398920> tBiomesDone;
+    blz::vector<LevelType_140398920> tBiomes;
+    const char* szBiomes = GetGlobalInitParams().perfbiomes;
+    if (!bcIsStrNullOrEmpty((char*)szBiomes))
     {
-        Object_1403735C0_6 tLocal13;
-        sub_000000014036ABB0(&tLocal13, pLocal12);
-        for (int nLocal17 : tLocal13)
+        for (int nBiome : sub_000000014036ABB0(szBiomes))
         {
-            if (nLocal17 > 0 && nLocal17 < 36)
-            {
-                int nLocal18 = nLocal17;
-                sub_0000000140398920((Object_140398920*)(&tLocal11), &nLocal18);
-            }
+            if (nBiome > 0 && nBiome < 36)
+                tBiomes.push_back((LevelType_140398920)nBiome);
         }
-        sub_00000001403871D0(&tLocal13);
     }
-    void* pLocal19 = &GetGlobalInitParams().perfids;
-    if (!bcIsStrNullOrEmpty((char*)pLocal19))
+    const char* szIds = GetGlobalInitParams().perfids;
+    if (!bcIsStrNullOrEmpty((char*)szIds))
     {
-        Object_14059A190 tLocal20;
-        sub_000000014036ABB0(&tLocal20, pLocal19);
-        for (int nLocal24 : tLocal20)
+        for (int nId : sub_000000014036ABB0(szIds))
         {
-            if (nLocal24 > 0 && nLocal24 < DataTablesGetNumLevels(GetGlobalInitParams().gameVersion))
+            if (nId > 0 && nId < DataTablesGetNumLevels(GetGlobalInitParams().gameVersion))
             {
-                int nLocal25 = nLocal24;
-                sub_00000001403987F0(pArg1, &nLocal25);
+                LevelId_1403987F0 nLevel = (LevelId_1403987F0)nId;
+                tLevels.push_back(nLevel);
             }
         }
-        sub_00000001403871D0(&tLocal20);
     }
     else
     {
         int nLocal26 = 1;
-        int nLocal27 = nLocal26;
+        LevelId_1403987F0 nLevel = (LevelId_1403987F0)nLocal26;
         while (nLocal26 < DataTablesGetNumLevels(GetGlobalInitParams().gameVersion))
         {
-            D2LevelDefTxt* pLocal28 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(GetGlobalInitParams().gameVersion, nLocal27);
-            D2LevelsTxt* pLocal29 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(GetGlobalInitParams().gameVersion, nLocal27);
-            bool nLocal30 = 1;
-            if (sub_000000014039A0F0(&tLocal1) > (void*)0)
+            D2LevelDefTxt* pLocal28 = (D2LevelDefTxt*)DATATBLS_GetLevelDefRecord(GetGlobalInitParams().gameVersion, (int)nLevel);
+            D2LevelsTxt* pLocal29 = (D2LevelsTxt*)DATATBLS_GetLevelsTxtRecord(GetGlobalInitParams().gameVersion, (int)nLevel);
+            bool bTake = 1;
+            if (tActs.size() > 0)
             {
-                int nLocal31 = pLocal29->Act + 1;
-                nLocal30 = sub_0000000140381410((unsigned char*)sub_0000000140396380(&tLocal1), (unsigned char*)sub_00000001403977C0(&tLocal1), &nLocal31) != sub_00000001403977C0(&tLocal1);
+                int nAct = pLocal29->Act + 1;
+                bTake = sub_0000000140381410(tActs.begin(), tActs.end(), &nAct) != tActs.end();
             }
-            if (nLocal30 && nLocal9)
+            if (bTake && nLocal9)
             {
-                nLocal30 = sub_0000000140381470((Object_140381470*)sub_0000000140396460(&tLocal10), sub_00000001403978F0(&tLocal10), (Object_140381470_1*)(&pLocal28->LevelType)) == sub_00000001403978F0(&tLocal10);
-                if (nLocal30)
-                {
-                    sub_0000000140398A90(&tLocal10, &pLocal28->LevelType);
-                }
+                bTake = sub_0000000140381470((Object_140381470*)tBiomesDone.begin(), tBiomesDone.end(), (Object_140381470_1*)(&pLocal28->LevelType)) == tBiomesDone.end();
+                if (bTake)
+                    tBiomesDone.push_back((const LevelType_140398920&)pLocal28->LevelType);
             }
-            if (nLocal30 && sub_000000014039A210(&tLocal11) > (void*)0)
-            {
-                nLocal30 = sub_0000000140381470((Object_140381470*)sub_0000000140396460(&tLocal11), sub_00000001403978F0(&tLocal11), (Object_140381470_1*)(&pLocal28->LevelType)) != sub_00000001403978F0(&tLocal11);
-            }
-            if (nLocal30)
-            {
-                sub_00000001403987F0(pArg1, &nLocal27);
-            }
+            if (bTake && tBiomes.size() > 0)
+                bTake = sub_0000000140381470((Object_140381470*)tBiomes.begin(), tBiomes.end(), (Object_140381470_1*)(&pLocal28->LevelType)) != tBiomes.end();
+            if (bTake)
+                tLevels.push_back(nLevel);
             ++nLocal26;
-            nLocal27 = nLocal26;
+            nLevel = (LevelId_1403987F0)nLocal26;
         }
     }
-    sub_00000001403874B0(&tLocal11);
-    sub_00000001403874B0(&tLocal10);
-    sub_00000001403871B0(&tLocal1);
 }
 
 // 0x0000000140376CD0
@@ -6846,15 +6714,6 @@ void sub_000000014037F700(Object_14037F700* pArg1, void* pArg2, unsigned char nA
     for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
     {
         sub_000000014038CD20(pArg1, 0);
-    }
-}
-
-// 0x000000014037F7A0
-void sub_000000014037F7A0(Object_14037F7A0* pArg1, void* pArg2, unsigned char nArg3)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        sub_000000014038CDC0(pArg1, 0);
     }
 }
 
@@ -7516,20 +7375,6 @@ void* sub_00000001403855D0(void* pArg1)
     return pArg1;
 }
 
-// 0x0000000140385670
-void* sub_0000000140385670(void* pArg1, void* pArg2, void* pArg3)
-{
-    sub_0000000140335350(pArg1, pArg3);
-    sub_0000000140347690(pArg1);
-    unsigned char nLocal2;
-    unsigned char nLocal1 = nLocal2;
-    unsigned char nLocal3 = nLocal1;
-    void* pLocal4 = sub_00000001403977A0(pArg2);
-    void* pLocal5 = sub_0000000140396360(pArg2);
-    sub_000000014037EF60(pArg1, pLocal5, pLocal4, nLocal3);
-    return pArg1;
-}
-
 // 0x0000000140385960
 void* sub_0000000140385960(Object_140385960* pArg1)
 {
@@ -7589,20 +7434,6 @@ void sub_0000000140387630(Object_140387630* pArg1)
     sub_0000000140386B60(&pArg1->n80);
 }
 
-// 0x00000001403876A0
-void sub_00000001403876A0(Object_1403876A0* pArg1)
-{
-    sub_0000000140386F30(&pArg1->n14DA8);
-    sub_0000000140386BE0(&pArg1->n1F08);
-    sub_0000000140386BC0(&pArg1->n00);
-}
-
-// 0x0000000140387700
-void sub_0000000140387700(Object_140387700* pArg1)
-{
-    sub_0000000140387680(&pArg1->n90);
-}
-
 // 0x0000000140387770
 void* sub_0000000140387770(Object_140387770* pArg1)
 {
@@ -7623,7 +7454,7 @@ void sub_0000000140387810(D2GameStrc* pArg1)
     sub_00000001403873B0(&pArg1->pfnCallback);
     sub_0000000140386C00(&pArg1->savedActiveItemAuras);
     sub_0000000140387530((Object_140077640*)(&pArg1->colossalData.anObjectGUIDs));
-    sub_00000001403876A0((Object_1403876A0*)(&pArg1->desecratedZonesData));
+    pArg1->desecratedZonesData.D2DesecratedZonesDataStrc::~D2DesecratedZonesDataStrc();
     sub_0000000140386E80(&pArg1->tEvents);
     sub_0000000140387740(&pArg1->tNpcControl.tRecords);
     sub_0000000140387230(&pArg1->tInactiveUnits);
@@ -7932,17 +7763,17 @@ static void sub_000000014038A480(Object_14038A480_2* pArg1, int nArg2)
     tLocal1.p20 = (void*)(long long)pArg1->p00->n00;
     *(Object_1403828A0*)(&tLocal1.n10) = *(Object_1403828A0*)sub_00000001403828A0((Object_1403828A0*)(&tLocal1.nB0), (Object_1403828A0*)(&tLocal1.nC0));
     sub_0000000140379290((Object_140379290*)(&tLocal1.n28), &tLocal1.n10);
-    sub_0000000140398680((Object_140398680*)g_0000000149D2C598, &tLocal1.p20);
+    ((blz::vector<Object_14037FAC0>*)g_0000000149D2C598)->push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tLocal1.p20);
     sub_00000001403877E0(&tLocal1.p20);
     tLocal1.p50 = (void*)1500;
     __stosb((unsigned char*)(&tLocal1), 0, 1);
     sub_0000000140379950(&tLocal1.n58, tLocal1.n00);
-    sub_0000000140398680((Object_140398680*)g_0000000149D2C598, &tLocal1.p50);
+    ((blz::vector<Object_14037FAC0>*)g_0000000149D2C598)->push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tLocal1.p50);
     sub_00000001403877E0(&tLocal1.p50);
     tLocal1.p80 = (void*)1500;
     __stosb((unsigned char*)(&tLocal1.n01), 0, 1);
     sub_0000000140379170(&tLocal1.n88, tLocal1.n01);
-    sub_0000000140398680((Object_140398680*)g_0000000149D2C598, &tLocal1.p80);
+    ((blz::vector<Object_14037FAC0>*)g_0000000149D2C598)->push_back((Object_14037FAC0&&)*(Object_14037FAC0*)&tLocal1.p80);
     sub_00000001403877E0(&tLocal1.p80);
 }
 
@@ -8080,18 +7911,6 @@ void* sub_000000014038CD70(void* pObject, unsigned int nFlags)
     return pObject;
 }
 
-// 0x000000014038CDC0
-void* sub_000000014038CDC0(void* pObject, unsigned int nFlags)
-{
-    sub_0000000140387700((Object_140387700*)pObject);
-    if (nFlags & 1)
-    {
-        sub_00000001437D55F0(pObject, 0x790);
-    }
-
-    return pObject;
-}
-
 // 0x000000014038D6A0
 void* sub_000000014038D6A0(int* pArg1, Object_14038D6A0* pArg2)
 {
@@ -8144,7 +7963,7 @@ void* sub_000000014038E6C0(unsigned char nArg1, int nArg2)
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1092 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(nDesc >= 0 && size_t(nDesc) < dataTable->skillDescTbl.size());
-    if (nDesc < 0 || (unsigned long long)(long long)nDesc >= (unsigned long long)((void*)dataTable->skillDescTbl.size()))
+    if (nDesc < 0 || (unsigned long long)(long long)nDesc >= dataTable->skillDescTbl.size())
         return nullptr;
     return ((void*)&dataTable->skillDescTbl[nDesc]);
 }
@@ -8185,14 +8004,13 @@ void* sub_000000014038F3F0(Object_14038F3F0* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n98);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140397610(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)11);
-    if (sub_0000000140397610(&pArg1->m_messageQueue))
+    BC_ASSERT_NAMED(!pArg1->m_messageQueue.empty(), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)11);
+    if (pArg1->m_messageQueue.empty())
         sub_000000014038EDE0(pArg1);
     void* pLocal2;
     if (pArg1->nA0)
     {
-        void* pLocal3 = &pArg1->m_messageQueue;
-        pLocal2 = sub_0000000140388190(pLocal3, pArg1->p90);
+        pLocal2 = &pArg1->m_messageQueue[pArg1->n90];
     }
     else
         pLocal2 = sub_0000000140391220((Object_14038F3F0*)pArg1);
@@ -8208,14 +8026,13 @@ void* sub_000000014038F670(Object_14038F670* pArg1)
     void* pLocal1;
     sub_0000000140339D20(&pLocal1, &pArg1->n90);
 #line 98 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140397690(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)15);
-    if (sub_0000000140397690(&pArg1->m_messageQueue))
+    BC_ASSERT_NAMED(!pArg1->m_messageQueue.empty(), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)15);
+    if (pArg1->m_messageQueue.empty())
         sub_000000014038EE60(pArg1);
     void* pLocal2;
     if (pArg1->n98)
     {
-        void* pLocal3 = &pArg1->m_messageQueue;
-        pLocal2 = sub_0000000140388270(pLocal3, pArg1->p88);
+        pLocal2 = &pArg1->m_messageQueue[pArg1->n88];
     }
     else
         pLocal2 = sub_0000000140391480((Object_14038F670*)pArg1);
@@ -8407,11 +8224,10 @@ void sub_0000000140390DF0(void* pArg1)
 void* sub_0000000140391220(Object_14038F3F0* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140397610(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)11);
-    if (sub_0000000140397610(&pArg1->m_messageQueue))
+    BC_ASSERT_NAMED(!pArg1->m_messageQueue.empty(), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)11);
+    if (pArg1->m_messageQueue.empty())
         sub_000000014038EDE0(pArg1);
-    void* pLocal1 = &pArg1->m_messageQueue;
-    void* pLocal2 = sub_0000000140388190(pLocal1, pArg1->p90);
+    void* pLocal2 = &pArg1->m_messageQueue[pArg1->n90];
     pArg1->nA0 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
     BC_ASSERT_TEXT(!sub_000000014038FE90((char*)pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
@@ -8423,11 +8239,10 @@ void* sub_0000000140391220(Object_14038F3F0* pArg1)
 void* sub_0000000140391480(Object_14038F670* pArg1)
 {
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
-    BC_ASSERT_NAMED(!sub_0000000140397690(&pArg1->m_messageQueue), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)15);
-    if (sub_0000000140397690(&pArg1->m_messageQueue))
+    BC_ASSERT_NAMED(!pArg1->m_messageQueue.empty(), "!m_messageQueue.empty()", "\"The message queue for telemetry event %d must be of size greater than 0\"\0static_cast<size_t>(EventType)\0", "The message queue for telemetry event %d must be of size greater than 0", (unsigned __int64)15);
+    if (pArg1->m_messageQueue.empty())
         sub_000000014038EE60(pArg1);
-    void* pLocal1 = &pArg1->m_messageQueue;
-    void* pLocal2 = sub_0000000140388270(pLocal1, pArg1->p88);
+    void* pLocal2 = &pArg1->m_messageQueue[pArg1->n88];
     pArg1->n98 = 1;
 #line 218 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Analytics\\include\\D2Analytics\\TelemetryQueueManager.h"
     BC_ASSERT_TEXT(!sub_000000014038FED0((char*)pLocal2), "messageWrapper.GetStatus() == MessageStatus::Empty", "Trying to acquire a message that is already owned");
@@ -8482,40 +8297,6 @@ void sub_0000000140392030(Object_140367C30* pArg1, Object_140367C30* pArg2)
     pArg2->p08 = 0;
 }
 
-// 0x0000000140392330
-void sub_0000000140392330(Object_140395660* pArg1, Object_140392330* pArg2)
-{
-    if (sub_000000014037A4E0(pArg1, pArg2) || pArg2->n10 >> 63 & 1)
-    {
-        (*(void **)&pArg1->n08) = 0;
-        unsigned char nLocal2;
-        unsigned char nLocal1 = nLocal2;
-        unsigned char nLocal3 = nLocal1;
-        void* pLocal5;
-        void* pLocal4 = ((Object_140392330_2*)sub_0000000140385180(&pLocal5, (int*)pArg2->p00 + (pArg2->n08)))->p00;
-        void* pLocal6 = pLocal4;
-        Object_140392330_3 tLocal8;
-        void* pLocal7 = ((Object_140392330_2*)sub_0000000140385180(&tLocal8, pArg2->p00))->p00;
-        void* pLocal9 = pLocal7;
-        sub_000000014037F290(pArg1, pLocal9, pLocal6, nLocal3);
-        return;
-    }
-    sub_00000001403952B0(pArg1, pArg2->p00);
-    (*(void **)&pArg1->n08) = (void*)pArg2->n08;
-    ((Bits64_0_63*)&pArg1->p10)->b = pArg2->n10 & 0x7FFFFFFFFFFFFFFFLL;
-    pArg2->p00 = 0;
-    pArg2->n08 = 0;
-    pArg2->n10 &= 0x8000000000000000ULL;
-}
-
-// 0x0000000140393830
-void sub_0000000140393830(Object_140393830* pArg1)
-{
-    unsigned char nLocal1;
-    sub_000000014037F6C0(pArg1->pData, (D2ClientDesecratedLevelStrc*)pArg1->pData + (pArg1->nSize), nLocal1);
-    sub_0000000140392EE0(pArg1);
-}
-
 // 0x00000001403938D0
 void sub_00000001403938D0(Object_1403938D0* pArg1)
 {
@@ -8530,22 +8311,6 @@ void sub_0000000140393990(Object_140393990* pArg1)
     unsigned char nLocal1;
     sub_000000014037F780(pArg1->p00, (Object_140393990_1*)pArg1->p00 + (pArg1->n08), nLocal1);
     sub_0000000140393060(pArg1);
-}
-
-// 0x00000001403939F0
-void sub_00000001403939F0(Object_1403939F0* pArg1)
-{
-    unsigned char nLocal1;
-    sub_000000014037F7A0((Object_14037F7A0*)(pArg1->p00), (Object_14037F7A0*)pArg1->p00 + (pArg1->n08), nLocal1);
-    sub_00000001403930C0(pArg1);
-}
-
-// 0x0000000140393B40
-void sub_0000000140393B40(Object_140393B40* pArg1)
-{
-    unsigned char nLocal1;
-    sub_000000014037F860(pArg1->pData, (Object_14037FFF0_2*)pArg1->pData + (pArg1->nSize), nLocal1);
-    sub_0000000140393240(pArg1);
 }
 
 // 0x0000000140393BE0
@@ -8601,16 +8366,6 @@ void sub_0000000140394CC0(Object_140394CC0* pArg1)
     pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
 }
 
-// 0x0000000140395660
-void sub_0000000140395660(Object_140395660* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_000000014037FC40((int*)(pArg1->p00), (int*)((int*)pArg1->p00 + (pArg1->n08)), (int*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014037F4A0(pArg1->p00, (int*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_0000000140392B80(pArg1);
-}
-
 // 0x0000000140395700
 void sub_0000000140395700(Array_140395700* pArray, void* pTo)
 {
@@ -8629,26 +8384,6 @@ void sub_0000000140395820(Object_140395820* pArg1, void* pArg2)
     unsigned char nLocal2;
     sub_000000014037F5E0((Object_14037F5E0*)pArg1->p00, (Object_14037F5E0*)pArg1->p00 + (pArg1->n08), nLocal2);
     sub_0000000140392DC0(pArg1);
-}
-
-// 0x0000000140395940
-void sub_0000000140395940(Object_140393830* pArray, void* pTo)
-{
-    unsigned char uTag0;
-    unsigned char uTag1;
-    sub_000000014037FF70((Object_14037FF70*)(pArray->pData), &pArray->pData[pArray->nSize], (Object_14037FF70*)pTo, uTag0);
-    sub_000000014037F6C0(pArray->pData, &pArray->pData[pArray->nSize], uTag1);
-    sub_0000000140392EE0(pArray);
-}
-
-// 0x00000001403959D0
-void sub_00000001403959D0(Object_140393B40* pArray, void* pTo)
-{
-    unsigned char uTag0;
-    unsigned char uTag1;
-    sub_000000014037FFF0((Object_14037FFF0*)(pArray->pData), &pArray->pData[pArray->nSize], (Object_14037FFF0*)pTo, uTag0);
-    sub_000000014037F860(pArray->pData, &pArray->pData[pArray->nSize], uTag1);
-    sub_0000000140393240(pArray);
 }
 
 // 0x0000000140395D50
@@ -8709,12 +8444,6 @@ void sub_0000000140397500(Object_140397500* pArg1)
     }
 }
 
-// 0x0000000140397840
-void* sub_0000000140397840(D2ClientDesecratedLevels* pArg1)
-{
-    return &pArg1->pData[(long long)(*(void **)&pArg1->nSize)];
-}
-
 // 0x0000000140397920
 void* sub_0000000140397920(Object_140397920_1* pArg1, void* pArg2, void* pArg3)
 {
@@ -8743,30 +8472,10 @@ void* sub_0000000140397B00(Object_140397B00_1* pArg1, void* pArg2, void* pArg3)
     return pLocal1;
 }
 
-// 0x0000000140397CE0
-void* sub_0000000140397CE0(D2ClientDesecratedLevels* pArg1, void* pArg2, void* pArg3)
-{
-    if (pArg2 == pArg3)
-        return pArg3;
-    void* pLocal1 = pArg2;
-    void* pLocal2 = pArg3;
-    D2ClientDesecratedLevelStrc* pLocal3 = (D2ClientDesecratedLevelStrc*)sub_0000000140382190((D2ClientDesecratedLevelStrc*)pLocal2, (D2ClientDesecratedLevelStrc*)(&pArg1->pData[pArg1->nSize]), (D2ClientDesecratedLevelStrc*)pLocal1);
-    unsigned char nLocal4;
-    sub_000000014037F6C0(pLocal3, &pArg1->pData[pArg1->nSize], nLocal4);
-    pArg1->nSize = pLocal3 - pArg1->pData;
-    return pLocal1;
-}
-
 // 0x0000000140397DD0
 void* sub_0000000140397DD0(D2StringStrc* pArg1, unsigned char nArg2, void* pArg3)
 {
     return ((void*(*)(void*, void*, void*, void*, void*))sub_0000000140338EB0)(pArg1->p00, pArg1->p08, &nArg2, pArg3, (void*)1);
-}
-
-// 0x0000000140397F90
-void* sub_0000000140397F90(void* pArg1)
-{
-    return (void*)0x1FFFFFFFFFFFFFFF;
 }
 
 // 0x0000000140397FB0
@@ -8779,18 +8488,6 @@ void* sub_0000000140397FB0(void* pArg1)
 void* sub_0000000140397FF0(void* pArg1)
 {
     return (void*)0x155555555555555;
-}
-
-// 0x0000000140398030
-void* sub_0000000140398030(void* pArg1)
-{
-    return (void*)0x666666666666666;
-}
-
-// 0x0000000140398050
-void* sub_0000000140398050(void* pArg1)
-{
-    return (void*)0x492492492492492;
 }
 
 // 0x00000001403981F0
@@ -8809,98 +8506,6 @@ void sub_0000000140398240(Object_140398240* pArg1, unsigned char nArg2)
     ((void(*)(void*, void*))sub_0000000140336510)(pArg1, (void*)nLocal1);
     sub_0000000140396110((char*)pArg1->p00 + pArg1->m_size, &nArg2);
     sub_0000000140336000((Object_140336000*)pArg1, (void*)nLocal1);
-}
-
-// 0x00000001403982C0
-void sub_00000001403982C0(Object_1403735C0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (long long)sub_0000000140380240(pArg2) - pArg1->n00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001403990B0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    long long nLocal2 = pArg1->n00 + pArg1->n08;
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        void* pLocal5 = sub_0000000140381E10((void*)(pArg1->n00 + nLocal1));
-        sub_000000014037FA90((unsigned char*)nLocal2, (unsigned char*)pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        void* pLocal8 = sub_0000000140381E10(pArg2);
-        sub_000000014037FA90((unsigned char*)nLocal2, (unsigned char*)pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
-}
-
-// 0x0000000140398550
-void sub_0000000140398550(D2ClientDesecratedLevels* pArg1, D2ClientDesecratedLevelStrc* pArg2)
-{
-    unsigned long long nLocal1 = (D2ClientDesecratedLevelStrc*)sub_0000000140380210(pArg2) - pArg1->pData;
-    if (pArg1->nSize == (pArg1->nCapacity & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140399530(pArg1, (void*)((pArg1->nCapacity & 0x7FFFFFFFFFFFFFFF) + 1));
-    D2ClientDesecratedLevelStrc* pLocal2 = &pArg1->pData[pArg1->nSize];
-    if (nLocal1 < pArg1->nSize)
-    {
-        unsigned char nLocal3;
-        sub_000000014037F3F0(pLocal2, &pArg1->pData[nLocal1], nLocal3);
-    }
-    else
-    {
-        unsigned char nLocal4;
-        sub_000000014037F3F0(pLocal2, pArg2, nLocal4);
-    }
-    ++pArg1->nSize;
-}
-
-// 0x0000000140398680
-void sub_0000000140398680(Object_140398680* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_14037FAC0*)sub_0000000140380290(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001403996B0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_14037FAC0* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        Object_14037FAC0* pLocal5 = (Object_14037FAC0*)sub_0000000140381E70(&pArg1->p00[nLocal1]);
-        sub_000000014037FAC0(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        Object_14037FAC0* pLocal8 = (Object_14037FAC0*)sub_0000000140381E70(pArg2);
-        sub_000000014037FAC0(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
-}
-
-// 0x0000000140398920
-void sub_0000000140398920(Object_140398920* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (int*)sub_00000001403802B0(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140399830(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    void* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        void* pLocal5 = sub_0000000140381F70(&pArg1->p00[nLocal1]);
-        sub_000000014037FB20(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        void* pLocal8 = sub_0000000140381F70(pArg2);
-        sub_000000014037FB20(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
 }
 
 // 0x00000001403998F0
@@ -8950,4 +8555,4 @@ void sub_000000014039A020(Object_140399F60* pArg1)
     pArg1->a10[0] |= 32;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140385990, 0x0000000140385A70, 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20, 0x0000000140376E10, 0x0000000140376EA0, 0x0000000140381BE0, 0x0000000140385470, 0x00000001403854E0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140385990, 0x0000000140385A70, 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388900, 0x0000000140376E10, 0x0000000140376EA0, 0x0000000140381BE0, 0x0000000140385470, 0x00000001403854E0

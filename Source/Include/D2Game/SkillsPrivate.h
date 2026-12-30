@@ -1135,10 +1135,6 @@ void* sub_0000000140C820E0(void*);   // 0x0000000140C820E0
 int ClientGetCLoopValue(SCLIENT*);   // 0x0000000140C868E0
 bool sub_0000000140C90050(void*);   // 0x0000000140C90050
 void sub_0000000140C900A0(void*, void*, unsigned char);   // 0x0000000140C900A0
-void* sub_0000000140C94130(void*);   // 0x0000000140C94130
-void* sub_0000000140C94150(void*);   // 0x0000000140C94150
-void* sub_0000000140C94170(void*);   // 0x0000000140C94170
-void* sub_0000000140C941A0(D2QueuedLevels*);   // 0x0000000140C941A0
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
 void EVENT_SetEvent(D2GameStrc*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950

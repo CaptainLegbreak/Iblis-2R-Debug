@@ -23,7 +23,6 @@ struct D2TilePointStrc;
 struct D2TileRoomStrc_in77F10;
 struct DRLG_ROOM;
 struct Object_140B3EEC0_1;
-struct Object_140B6F980;
 struct Object_140B75720;
 struct Object_140B75720_1;
 struct Object_140B75830;
@@ -875,7 +874,7 @@ static void sub_0000000140B76F60(unsigned char nArg1, int nArg2, int nArg3, Obje
             }
         }
     }
-    sub_0000000140B6F980((Object_140B6F980*)ptDrlgTiles, nLocal7);
+    sub_0000000140B6F980((DRLGTILES*)ptDrlgTiles, nLocal7);
     nLocal8 = 0;
     for (; nLocal8 < pArg5->n0C; ++nLocal8)
     {

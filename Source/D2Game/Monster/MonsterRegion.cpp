@@ -1,5 +1,5 @@
 // Source/D2Game/Monster/MonsterRegion.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 27 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 25 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -387,9 +387,9 @@ int sub_0000000140D8A7C0(D2GameStrc* pArg1, int nArg2)
 // 0x0000000140D8A830
 void sub_0000000140D8A830(D2MonsterRegionStrc* pArg1, int nArg2, void* pArg3)
 {
-    (*(unsigned char*)&pArg1->tDesecratedData.desecrated) = 1;
+    pArg1->tDesecratedData.desecrated = true;
     pArg1->tDesecratedData.baseLevel = nArg2;
-    sub_0000000140C93320(&pArg1->tDesecratedData.difficulty, pArg3);
+    pArg1->tDesecratedData.difficulty = *(D2LevelDifficultyStrc*)pArg3;
 }
 
 // 0x0000000140D8A880
@@ -472,7 +472,7 @@ D2MonsterRegionStrc* D2MonsterRegionStrc_ctor(void* pArg1)
 // 0x0000000140D8B4A0
 void sub_0000000140D8B4A0(Object_140D8B4A0* pArg1)
 {
-    sub_0000000140D8B4D0(&pArg1->n2E8);
+    ((D2DesecratedDataStrc*)&pArg1->n2E8)->D2DesecratedDataStrc::~D2DesecratedDataStrc();
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140D8B390, 0x0000000140D8B3C0, 0x0000000140D8B500
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140D8B500

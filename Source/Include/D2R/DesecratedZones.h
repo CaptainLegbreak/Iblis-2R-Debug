@@ -3,6 +3,29 @@
 // its keys (ReadDesecratedZonesConfig.h) and the debug reader by its labels ("DesecrateDiff#BoundMin"); heraldTiers, uniqueMod, zones and desecrated are in
 // asserts too. The inline capacities come from the constructors, and each record's size from what copies or makes it.
 
+#include "blz/vector.h"
+
+// What says "nothing" to an optional.
+struct D2NoValue
+{
+    unsigned char n00;                      // 0x00
+};
+// A number, or none.
+struct D2GameOptional
+{
+    D2GameOptional(D2NoValue tNone);   // 0x0000000140A197F0
+    D2GameOptional(int&& nValue);   // 0x0000000140A19730
+    D2GameOptional(const int& nValue);   // 0x0000000140A19790
+    ~D2GameOptional();   // 0x0000000140386F30
+    D2GameOptional& operator=(D2GameOptional&& tOther);   // 0x0000000140BA3300
+    // iblis: differs its own type
+    bool HasValue() const;   // 0x0000000140BC4500
+    int& Value();   // 0x0000000140BC4C00
+
+    alignas(int) unsigned char aValue[4];   // 0x00
+    bool bHasValue;                         // 0x04
+};
+
 // A zone's id: a hash and the text it is of.
 struct D2ZoneIdStrc
 {
@@ -14,63 +37,38 @@ struct D2ZoneIdStrc
 };
 struct D2UniqueModBoostStrc
 {
-    int uniqueMod;                          // 0x00
-    int boost;                              // 0x04
-    int behavior;                           // 0x08  0 adds the boost, 1 always, 2 never
-};
-struct D2UniqueModBoosts
-{
-    D2UniqueModBoostStrc* pData;            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[3 * 12];                   // 0x18  3 of them
-    D2UniqueModBoosts();   // 0x0000000140A194A0
-    D2UniqueModBoostStrc* begin();   // 0x0000000140CBEB00
-    D2UniqueModBoostStrc* end();   // 0x0000000140CBEDD0
+    int uniqueMod = 0;                      // 0x00
+    int boost = 0;                          // 0x04
+    int behavior = 0;                       // 0x08  0 adds the boost, 1 always, 2 never
 };
 struct D2HeraldMinionStrc
 {
-    int type;                               // 0x00  only 0 has a monster of its own
-    bool alwaysInclude;                     // 0x04
-    int monster;                            // 0x08
-    int chance;                             // 0x0C
-    int min;                                // 0x10
-    int max;                                // 0x14  0 for no limit
-};
-struct D2HeraldMinions
-{
-    D2HeraldMinionStrc* pData;              // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[3 * 24];                   // 0x18  3 of them
+    int type = -1;                          // 0x00  only 0 has a monster of its own
+    bool alwaysInclude = false;             // 0x04
+    int monster = -1;                       // 0x08
+    int chance = 0;                         // 0x0C
+    int min = 0;                            // 0x10
+    int max = 0;                            // 0x14  0 for no limit
 };
 struct D2HeraldMinionRulesStrc
 {
-    int behavior;                           // 0x00
-    int minMinions;                         // 0x04
-    int maxMinions;                         // 0x08
-    D2HeraldMinions minions;                // 0x10
+    int behavior = 0;                       // 0x00
+    int minMinions = 0;                     // 0x04
+    int maxMinions = 0;                     // 0x08
+    blz::embedded_vector<D2HeraldMinionStrc, 3> minions;   // 0x10
 };
 struct D2HeraldTierStrc
 {
-    int heraldHealthBoostPercent;           // 0x00
-    int heraldDamageBoostPercent;           // 0x04
-    int heraldTreasureClassLevelBoost;      // 0x08
-    int minionHealthBoostPercent;           // 0x0C
-    int minionDamageBoostPercent;           // 0x10
-    int minionTreasureClassLevelBoost;      // 0x14
-    D2HeraldMinionRulesStrc minionRules;    // 0x18
-    int minUniqueMods;                      // 0x88
-    int maxUniqueMods;                      // 0x8C
-    D2UniqueModBoosts uniqueModBoosts;      // 0x90
-};
-struct D2HeraldTiers
-{
-    D2HeraldTierStrc* pData;                // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[8 * 0xD0];                 // 0x18  8 of them
-    D2HeraldTiers();   // 0x0000000140A19250
+    int heraldHealthBoostPercent = 0;       // 0x00
+    int heraldDamageBoostPercent = 0;       // 0x04
+    int heraldTreasureClassLevelBoost = 0;  // 0x08
+    int minionHealthBoostPercent = 0;       // 0x0C
+    int minionDamageBoostPercent = 0;       // 0x10
+    int minionTreasureClassLevelBoost = 0;  // 0x14
+    D2HeraldMinionRulesStrc minionRules = {};   // 0x18
+    int minUniqueMods = 0;                  // 0x88
+    int maxUniqueMods = 0;                  // 0x8C
+    blz::embedded_vector<D2UniqueModBoostStrc, 3> uniqueModBoosts;   // 0x90
 };
 // What a zone does to its monsters in one difficulty.
 struct D2DesecrateDifficultyStrc
@@ -82,16 +80,17 @@ struct D2DesecrateDifficultyStrc
     int experienceBoost = 0;                // 0x10
     float heraldTokenChance = 0.0f;         // 0x14
     float heraldConvertChance = 0.0f;       // 0x18
-    D2UniqueModBoosts uniqueModBoosts;      // 0x20
-    D2HeraldTiers heraldTiers;              // 0x60
-    D2DesecrateDifficultyStrc& operator=(const D2DesecrateDifficultyStrc& tOther);   // 0x0000000140BC19F0
+    blz::embedded_vector<D2UniqueModBoostStrc, 3> uniqueModBoosts;   // 0x20
+    blz::embedded_vector<D2HeraldTierStrc, 8> heraldTiers;   // 0x60
+};
+// The same as the config lists it.
+struct D2ConfigDifficultyStrc : D2DesecrateDifficultyStrc
+{
 };
 // The same as a level carries it, with the modifier the game drew for every unique there.
 struct D2LevelDifficultyStrc : D2DesecrateDifficultyStrc
 {
     int alwaysUniqueMod = 0;                // 0x6F8
-    D2LevelDifficultyStrc& operator=(const D2LevelDifficultyStrc& tOther);   // 0x0000000140C93320
-    ~D2LevelDifficultyStrc();   // 0x0000000140387680
 };
 // A monster region's (region->tDesecratedData).
 struct D2DesecratedDataStrc
@@ -99,9 +98,6 @@ struct D2DesecratedDataStrc
     bool desecrated = false;                // 0x00
     int baseLevel = -1;                     // 0x04
     D2LevelDifficultyStrc difficulty = {};  // 0x08
-    D2DesecratedDataStrc& operator=(D2DesecratedDataStrc&& tOther);   // 0x0000000140D8B500
-    // iblis: differs its name in the tree is a guess from a function with the same code; it moves this record
-    ~D2DesecratedDataStrc();   // 0x0000000140D8B4D0
 };
 // A level of a game that is a terror zone now.
 struct D2DesecratedLevelStrc
@@ -116,140 +112,78 @@ struct D2QueuedLevelStrc
 {
     D2DesecratedLevelStrc level = {};       // 0x00
     D2LevelDifficultyStrc difficulty = {};  // 0x90
-    D2QueuedLevelStrc& operator=(D2QueuedLevelStrc&& tOther);   // 0x0000000140C93370
-    ~D2QueuedLevelStrc();   // 0x0000000140387700
-};
-struct D2ActiveLevels
-{
-    D2DesecratedLevelStrc* pData;           // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[55 * 0x90];                // 0x18  55 of them
-    D2ActiveLevels();   // 0x0000000140BA1F80
-    unsigned long long size() const;   // 0x0000000140C820E0
-    D2DesecratedLevelStrc& operator[](unsigned long long nIndex);   // 0x0000000140C933D0
-};
-struct D2QueuedLevels
-{
-    D2QueuedLevelStrc* pData;               // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[40 * 0x790];               // 0x18  40 of them
-    D2QueuedLevels();   // 0x0000000140BA1FB0
-    unsigned long long size() const;   // 0x0000000140C94550
-    D2QueuedLevelStrc& operator[](unsigned long long nIndex);   // 0x0000000140C93440
-    D2QueuedLevelStrc* begin();   // 0x0000000140C94150
-    D2QueuedLevelStrc* end();   // 0x0000000140C941A0
 };
 
 // The config. A level of a zone names its difficulties by their place in the config's list of them: normal, nightmare, hell for each of the two versions.
 struct D2ZoneDifficultiesStrc
 {
-    long long expansion[3];                 // 0x00
-    long long rotw[3];                      // 0x18
+    long long expansion[3] = {};            // 0x00
+    long long rotw[3] = {};                 // 0x18
 };
 struct D2ZoneLevelStrc
 {
-    int levelId;                            // 0x00
-    int waypointLevelId;                    // 0x04
-    D2ZoneDifficultiesStrc difficulties;    // 0x08
-};
-struct D2ZoneLevels
-{
-    D2ZoneLevelStrc* pData;                 // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[15 * 0x38];                // 0x18  15 of them
-    D2ZoneLevels();   // 0x0000000140A19360
-    D2ZoneLevelStrc* begin();   // 0x0000000140A24650
-    D2ZoneLevelStrc* end();   // 0x0000000140A24C30
+    int levelId = 0;                        // 0x00
+    int waypointLevelId = 0;                // 0x04
+    D2ZoneDifficultiesStrc difficulties = {};   // 0x08
 };
 struct D2DesecratedZoneStrc
 {
     D2ZoneIdStrc id;                        // 0x00
-    D2ZoneLevels levels;                    // 0x88
-    ~D2DesecratedZoneStrc();   // 0x0000000140A1B270
-};
-struct D2ZoneVector
-{
-    D2DesecratedZoneStrc* pData;            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    D2DesecratedZoneStrc* begin();   // 0x0000000140A24690
-    D2DesecratedZoneStrc* end();   // 0x0000000140A24C80
+    blz::embedded_vector<D2ZoneLevelStrc, 15> levels;   // 0x88
 };
 struct D2ZoneGroupStrc
 {
-    int groupId;                            // 0x00
-    D2ZoneVector zones;                     // 0x08
+    int groupId = 0;                        // 0x00
+    blz::vector<D2DesecratedZoneStrc> zones;   // 0x08
 };
 struct D2WeightedUniqueModStrc
 {
-    int uniqueMod;                          // 0x00
-    int chance;                             // 0x04
-};
-struct D2UniqueModPool
-{
-    D2WeightedUniqueModStrc* pData;         // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[6 * 8];                    // 0x18  6 of them
+    int uniqueMod = 0;                      // 0x00
+    int chance = 0;                         // 0x04
 };
 struct D2GameDifficultyStrc
 {
-    unsigned char ladderEnabled;            // 0x00
-    unsigned char nonLadderEnabled;         // 0x01
-    unsigned int maxHeraldTokens;           // 0x04
-    int maxHeraldTiers;                     // 0x08
-    D2UniqueModPool alwaysUniqueModPool;    // 0x10
+    unsigned char ladderEnabled = 0;        // 0x00
+    unsigned char nonLadderEnabled = 0;     // 0x01
+    unsigned int maxHeraldTokens = 0;       // 0x04
+    int maxHeraldTiers = 0;                 // 0x08
+    blz::embedded_vector<D2WeightedUniqueModStrc, 6> alwaysUniqueModPool;   // 0x10
+};
+struct D2GameDifficultiesStrc
+{
+    D2GameDifficultyStrc expansion[3];      // 0x00
+    D2GameDifficultyStrc rotw[3];           // 0x108
 };
 struct D2DesecrateWarningStrc
 {
-    int announceTimeMinutes;                // 0x00
-    int tier;                               // 0x04
-};
-struct D2DesecrateWarnings
-{
-    D2DesecrateWarningStrc* pData;          // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-};
-struct D2ZoneGroups
-{
-    D2ZoneGroupStrc* pData;                 // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    D2ZoneGroupStrc* begin();   // 0x0000000140A246B0
-    D2ZoneGroupStrc* end();   // 0x0000000140A24CB0
-};
-struct D2DesecrateDifficulties
-{
-    D2DesecrateDifficultyStrc* pData;       // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
+    int announceTimeMinutes = 0;            // 0x00
+    int tier = 0;                           // 0x04
 };
 struct D2DesecrateConfigStrc
 {
-    long long startTime;                    // 0x00
-    long long endTime;                      // 0x08
-    unsigned int zoneDurationMinutes;       // 0x10
-    unsigned int breakDurationMinutes;      // 0x14
-    unsigned int manualDeprioritizeThreshold;// 0x18
-    unsigned int manualRemovalThreshold;    // 0x1C
-    long long seed;                         // 0x20
-    D2GameDifficultyStrc expansion[3];      // 0x28
-    D2GameDifficultyStrc rotw[3];           // 0x130
-    D2DesecrateWarnings warnings;           // 0x238
-    D2ZoneVector zones;                     // 0x250
-    D2ZoneGroups manualZones;               // 0x268
-    D2DesecrateDifficulties difficulties;   // 0x280
+    long long startTime = 0;                // 0x00
+    long long endTime = 0;                  // 0x08
+    unsigned int zoneDurationMinutes = 1;   // 0x10
+    unsigned int breakDurationMinutes = 0;  // 0x14
+    unsigned int manualDeprioritizeThreshold = 0;// 0x18
+    unsigned int manualRemovalThreshold = 0;// 0x1C
+    long long seed = 0;                     // 0x20
+    D2GameDifficultiesStrc gameDifficulties = {};   // 0x28
+    blz::vector<D2DesecrateWarningStrc> warnings;   // 0x238
+    blz::vector<D2DesecratedZoneStrc> zones;   // 0x250
+    blz::vector<D2ZoneGroupStrc> manualZones;   // 0x268
+    blz::vector<D2ConfigDifficultyStrc> difficulties;   // 0x280
 };
 // Which zone it is by the clock (0x140A0E740).
+struct D2DesecrateSequenceStrc
+{
+    int desecrateNum = -1;                  // 0x00
+    int zoneIndex = 0;                      // 0x04
+    blz::vector<double> weights;            // 0x08  one for each zone
+};
 struct D2DesecrateScheduleStrc
 {
-    int desecrateNum;                       // 0x00
-    int zoneIndex;                          // 0x04
-    void* apWeights[3];                     // 0x08  a double for each zone
+    D2DesecrateSequenceStrc sequence;       // 0x00
     long long startTime;                    // 0x20
     unsigned int nPeriodSeconds;            // 0x28
 };

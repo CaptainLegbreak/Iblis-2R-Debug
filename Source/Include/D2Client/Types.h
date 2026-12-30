@@ -1,4 +1,5 @@
 #pragma once
+#include "blz/vector.h"
 #include "D2R/Path.h"
 #include "D2R/TableRows.h"
 // Types that several of D2Client's files share, one definition each. Two types became one where a value of the first is passed, returned or
@@ -72,7 +73,6 @@ struct Object_14036CC60;
 struct Object_14036DB00;
 struct Object_14036E5A0_9;
 struct Object_1403719D0_4;
-struct Object_1403735C0;
 struct Object_140377130;
 struct Object_140378310;
 struct Object_140378490;
@@ -99,12 +99,8 @@ struct Object_140385260;
 struct Object_14038F3F0;
 struct Object_14038F670;
 struct Object_140390B90;
-struct Object_140393830;
-struct Object_140393B40;
 struct Object_140395660;
-struct D2ClientDesecratedLevels;
 struct Object_140398240;
-struct Object_140398920;
 struct Object_140399F60;
 struct UNIT;
 struct Object_14039AD60;
@@ -292,9 +288,6 @@ struct Object_1404C53D0;
 struct Object_1404C57A0;
 struct Object_1404C69A0;
 struct Object_1404C6A00;
-struct Object_1404C6EB0;
-struct Object_1404C6F30;
-struct Object_1404C6FB0;
 struct Object_1404C7790;
 struct Object_1404CA190;
 struct Object_1404CA2D0;
@@ -346,11 +339,9 @@ struct Object_140503740;
 struct Object_140503C60;
 struct Object_140504CC0;
 struct Object_140506FF0;
-struct Object_140507970;
 struct Object_140509310;
 struct Object_140509310_1;
 struct Object_140509560;
-struct Object_14050A4A0;
 struct Object_14050BE60;
 struct Object_14050C870;
 struct Object_140511BF0;
@@ -449,7 +440,6 @@ struct Object_140587CD0;
 struct Object_140594230_3;
 struct Object_140594230_4;
 struct Object_140594230_5;
-struct Object_14059A190;
 struct Object_14059C440;
 struct Object_1405D1180;
 struct Object_1405D1210;
@@ -741,11 +731,9 @@ struct Object_143EDD880;
 struct Object_143EDE7E0_3;
 struct Object_143EDED40;
 struct Object_143EE8D00_10;
-struct Object_143EE9780_1;
-struct Object_143EEBBA0;
-struct Object_143EECAC0;
+struct ChronicleListEntry;
 struct Object_143EECD50;
-struct Object_143EECFC0;
+struct ChronicleListViewModel;
 struct Object_143EF4AE0_1;
 struct Object_143EF81C0_1;
 struct Object_143EFC460_2;
@@ -768,7 +756,6 @@ struct Object_143F777A0;
 struct Object_143F790A0_2;
 struct Object_143F8E460;
 struct vpx_image;
-struct Object_143F9CD40;
 struct Object_143F9D0F0_2;
 struct Object_143F9D0F0_3;
 struct Object_143FA0210;
@@ -2286,12 +2273,6 @@ struct Object_14072F020
     int n04;                                // 0x04
 };
 
-struct Object_140393830
-{
-    D2ClientDesecratedLevelStrc* pData;                // 0x00
-    unsigned long long nSize;               // 0x08
-};
-
 struct Object_14037F520
 {
     char _unk0x00[0x68];
@@ -2308,12 +2289,14 @@ struct Object_1403F4490
     float f04;                              // 0x04
 };
 
+struct TelemetryMessage_140388190 { char _unk0x00[0x68]; };
+struct TelemetryMessage_140388270 { char _unk0x00[0x60]; };
 struct Object_14038F3F0
 {
     char _unk0x00[0x8];
-    unsigned char m_messageQueue;                      // 0x08
-    char _unk0x09[0x87];
-    void* p90;                              // 0x90
+    blz::vector<TelemetryMessage_140388190> m_messageQueue;    // 0x08
+    char _unk0x20[0x70];
+    unsigned long long n90;                              // 0x90
     unsigned char n98;                      // 0x98
     char _unk0x99[0x7];
     unsigned char nA0;                      // 0xA0
@@ -2575,13 +2558,6 @@ struct D2PointStrc
     int nY;                                 // 0x04
 };
 
-struct Object_140398920
-{
-    int* p00;                               // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-};
-
 struct Object_14048DE90
 {
     int n00;                                // 0x00
@@ -2650,12 +2626,13 @@ struct Object_14039B4A0
     void* _unk0x08;
 };
 
+struct TelemetryMessage_140505440 { char _unk0x00[0x40]; };
 struct Object_140506FF0
 {
     char _unk0x00[0x8];
-    unsigned char m_messageQueue;                      // 0x08
-    char _unk0x09[0x21F];
-    void* p228;                             // 0x228
+    blz::vector<TelemetryMessage_140505440> m_messageQueue;    // 0x08
+    char _unk0x20[0x208];
+    unsigned long long n228;                             // 0x228
     unsigned char n230;                     // 0x230
     char _unk0x231[0x7];
     unsigned char n238;                     // 0x238
@@ -2907,15 +2884,6 @@ struct Object_140530530
     float f28;                              // 0x28
 };
 
-struct Object_1403735C0
-{
-    Object_1403735C0() = default;
-    explicit Object_1403735C0(int);
-    long long n00;                          // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-};
-
 struct Object_14073C870
 {
     char _unk0x00[0x21];
@@ -2960,9 +2928,9 @@ struct Object_1405E48C0
 struct Object_14038F670
 {
     char _unk0x00[0x8];
-    unsigned char m_messageQueue;                      // 0x08
-    char _unk0x09[0x7F];
-    void* p88;                              // 0x88
+    blz::vector<TelemetryMessage_140388270> m_messageQueue;    // 0x08
+    char _unk0x20[0x68];
+    unsigned long long n88;                              // 0x88
     unsigned char n90;                      // 0x90
     char _unk0x91[0x7];
     unsigned char n98;                      // 0x98
@@ -3032,12 +3000,6 @@ struct Object_1403FC100
     char _unk0x238[0x38];
 };
 
-struct Object_140393B40
-{
-    Object_14037FFF0_2* pData;              // 0x00
-    unsigned long long nSize;               // 0x08
-};
-
 struct Object_140736CD0
 {
     char _unk0x00[0x3C];
@@ -3096,13 +3058,6 @@ struct Object_1403F5FD0
     void* p18;                              // 0x18
 };
 
-struct Object_14059A190
-{
-    void* _unk0x00[4];
-    int* begin();   // 0x00000001403963C0
-    int* end();   // 0x0000000140397810
-};
-
 struct Object_14040F390
 {
     char _unk0x00[0x168];
@@ -3124,12 +3079,6 @@ struct Object_141001F90
 struct Object_14052DD90
 {
     char _unk0x00[0xC];
-};
-
-struct Object_140507970
-{
-    Object_140503C60* pData;                // 0x00
-    unsigned long long nSize;               // 0x08
 };
 
 struct Object_140377130
@@ -3416,14 +3365,6 @@ struct Object_14035C1C0_1
 struct Object_140489B00
 {
     int n00;                                // 0x00
-};
-
-struct Object_14050A4A0
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    unsigned long long n10;                 // 0x10
-    unsigned char n18;                      // 0x18
 };
 
 struct Object_1404B9600
@@ -4386,12 +4327,6 @@ struct Object_14069F900
     int _unk0x04;
 };
 
-struct Object_1404C6F30
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-};
-
 struct Object_14085F2F0
 {
     void* p00;                              // 0x00
@@ -4458,12 +4393,6 @@ struct Object_1406B0750
     unsigned long long nSize;               // 0x08
 };
 
-struct Object_1404C6EB0
-{
-    char _unk0x00[0x48];
-    unsigned char n48;                      // 0x48
-};
-
 
 struct Object_143FC2900
 {
@@ -4521,12 +4450,13 @@ struct Object_143EAB6B0
     long long _unk0x00[2];
 };
 
+struct TelemetryMessage_1404CA190 { char _unk0x00[0x48]; };
 struct Object_1404CA190
 {
     char _unk0x00[0x8];
-    unsigned char m_messageQueue;                      // 0x08
-    char _unk0x09[0x25F];
-    void* p268;                             // 0x268
+    blz::vector<TelemetryMessage_1404CA190> m_messageQueue;    // 0x08
+    char _unk0x20[0x248];
+    unsigned long long n268;                             // 0x268
     unsigned char n270;                     // 0x270
     char _unk0x271[0x7];
     unsigned char n278;                     // 0x278
@@ -4574,12 +4504,6 @@ struct Object_1404C57A0
     long long n10;                          // 0x10
 };
 
-struct Object_1404C6FB0
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
-};
-
 struct Object_1406AD060
 {
     char _unk0x00[0x9];
@@ -4592,12 +4516,13 @@ struct Object_14046D5E0
     long long _unk0x08[3];
 };
 
+struct TelemetryMessage_1404CA400 { char _unk0x00[0x40]; };
 struct Object_1404CA400
 {
     char _unk0x00[0x8];
-    unsigned char m_messageQueue;                      // 0x08
-    char _unk0x09[0x11F];
-    void* p128;                             // 0x128
+    blz::vector<TelemetryMessage_1404CA400> m_messageQueue;    // 0x08
+    char _unk0x20[0x108];
+    unsigned long long n128;                             // 0x128
     unsigned char n130;                     // 0x130
     char _unk0x131[0x7];
     unsigned char n138;                     // 0x138
@@ -4681,12 +4606,13 @@ struct Object_143FC8460
     unsigned long long n10;                 // 0x10
 };
 
+struct TelemetryMessage_1404CA2D0 { char _unk0x00[0x40]; };
 struct Object_1404CA2D0
 {
     char _unk0x00[0x8];
-    unsigned char m_messageQueue;                      // 0x08
-    char _unk0x09[0x5F];
-    void* p68;                              // 0x68
+    blz::vector<TelemetryMessage_1404CA2D0> m_messageQueue;    // 0x08
+    char _unk0x20[0x48];
+    unsigned long long n68;                              // 0x68
     unsigned char n70;                      // 0x70
     char _unk0x71[0x7];
     unsigned char n78;                      // 0x78
@@ -5355,43 +5281,6 @@ struct Object_143FB35E0
     unsigned char n60;                      // 0x60
 };
 
-struct Object_143EECAC0
-{
-    Object_143EEBBA0* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-    Object_143EEBBA0* begin();   // 0x0000000143FA9530
-    Object_143EEBBA0* end();   // 0x0000000143FA98D0
-};
-
-struct Object_143EECFC0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x17];
-    unsigned char n18;                      // 0x18
-    char _unk0x19[0x17];
-    unsigned char n30;                      // 0x30
-    char _unk0x31[0x27];
-    unsigned char n58;                      // 0x58
-    char _unk0x59[0x27];
-    unsigned char n80;                      // 0x80
-    char _unk0x81[0x3];
-    short n84;                              // 0x84
-    short n86;                              // 0x86
-    short n88;                              // 0x88
-    unsigned char n8A;                      // 0x8A
-    void* p90;                              // 0x90
-    unsigned char n98;                      // 0x98
-    unsigned char n99;                      // 0x99
-    unsigned char n9A;                      // 0x9A
-    char _unk0x9B[0x5];
-    unsigned char nA0;                      // 0xA0
-    char _unk0xA1[0x27];
-    int nC8;                                // 0xC8
-    char _unk0xCC[0x4];
-    unsigned char nD0;                      // 0xD0
-};
-
 struct Object_1408C8EB0_1
 {
     int n00;                                // 0x00
@@ -5473,37 +5362,6 @@ struct Object_1437C2130_1
     unsigned char n02;                      // 0x02
     int n04;                                // 0x04
     char _unk0x08[0x18];
-};
-
-struct Object_143EEBBA0
-{
-    unsigned char n00;                      // 0x00
-    short n02;                              // 0x02
-    int n04;                                // 0x04
-    short n08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    short n30;                              // 0x30
-    short n32;                              // 0x32
-    unsigned char n34;                      // 0x34
-    unsigned char n35;                      // 0x35
-    char _unk0x36[0x2];
-    unsigned char n38;                      // 0x38
-    char _unk0x39[0x17];
-    unsigned char n50;                      // 0x50
-    char _unk0x51[0x27];
-    unsigned char n78;                      // 0x78
-    char _unk0x79[0x7];
-    unsigned char n80;                      // 0x80
-    char _unk0x81[0xB7];
-    unsigned char n138;                     // 0x138
-    char _unk0x139[0xA3];
-    int n1DC;                               // 0x1DC
-    unsigned char n1E0;                     // 0x1E0
-    unsigned char n1E1;                     // 0x1E1
-    unsigned char n1E2;                     // 0x1E2
 };
 
 struct Object_143FA0210
@@ -6214,20 +6072,6 @@ struct Object_140FFCDC0_4
 struct Object_1408BE920_4
 {
     long long n00;                          // 0x00
-};
-
-struct Object_143F9CD40
-{
-    short n00;                              // 0x00
-    char _unk0x02[0x22];
-    short n24;                              // 0x24
-    int n28;                                // 0x28
-    char _unk0x2C[0x4];
-    unsigned char n30;                      // 0x30
-    char _unk0x31[0x67];
-    unsigned char n98;                      // 0x98
-    char _unk0x99[0x8F];
-    unsigned char n128;                     // 0x128
 };
 
 struct Object_14055C1B0_1
@@ -7471,14 +7315,6 @@ struct Object_1404D1610
     char _unk0x09[0x3];
     unsigned char n0C;                      // 0x0C
     char _unk0x0D[0xF];
-};
-
-struct Object_143EE9780_1
-{
-    char _unk0x00[0x2];
-    unsigned short n02;                     // 0x02
-    char _unk0x04[0x30];
-    unsigned char n34;                      // 0x34
 };
 
 struct Object_14072A050_1

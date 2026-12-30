@@ -1,5 +1,5 @@
 // Source/D2Common/Drlg/RoomTile.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 40 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 39 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstdlib>
@@ -15,24 +15,8 @@
 
 struct DrlgCoords;
 struct DRLG;
-struct Object_140B4F140;
-struct Object_140B6EE30_2;
-struct Object_140B6F0C0_2;
-struct Object_140B6F0C0_3;
-struct Object_140B6F540_2;
-struct Object_140B6F670;
-struct Object_140B6F670_1;
-struct Object_140B6F670_2;
-struct Object_140B6F8B0;
-struct Object_140B6F980;
-struct Object_140B6F980_1;
-struct Object_140B75670;
-struct Object_140B50F60_1;
-struct Object_140B6FB00_2;
 struct Object_140B6FB00_3;
 struct Object_140B6FC50_3;
-struct Object_140B6FF90_2;
-struct Object_140B701A0_2;
 struct Object_1409AF590;
 struct Object_140B70410_3;
 struct Object_140B70610;
@@ -49,16 +33,13 @@ struct Object_140B714F0_1;
 struct Object_140B714F0_2;
 struct Object_140B717E0_1;
 struct Object_140B512E0_6;
-struct Object_140B717E0_6;
 struct Object_140B717E0_7;
 struct Object_140B71F00;
 struct Object_140B71BD0_2;
-struct Object_140B71DD0_1;
 struct Object_140B71DD0_2;
 struct Object_140B722C0_1;
 struct Object_140B722C0_2;
 struct Object_140B722C0_3;
-struct Object_140B730C0_2;
 struct Object_143EAE560;
 struct sub_0000000143EAE510_Object;
 
@@ -74,12 +55,6 @@ struct Object_140B71F00
     Object_140B512E0_6* p08;                // 0x08
     Object_140B71F00* p10;                  // 0x10
 };
-struct Object_140B75670
-{
-    char _unk0x00[0x30];
-    void* p30;                              // 0x30
-    char _unk0x38[0x10];
-};
 struct Object_140B717E0_1
 {
     char _unk0x00[0x2C];
@@ -87,75 +62,11 @@ struct Object_140B717E0_1
     char _unk0x30[0x20];
     int n50;                                // 0x50
 };
-struct Object_140B6EE30_2
-{
-    char _unk0x00[0x18];
-    unsigned long long n18;             // 0x18
-    char _unk0x20[0x18];
-    unsigned long long n38;             // 0x38
-    char _unk0x40[0x18];
-    unsigned long long n58;             // 0x58
-};
-struct Object_140B6F0C0_2
-{
-    char _unk0x00[0x18];
-    long long n18;                          // 0x18
-    char _unk0x20[0x18];
-    Object_140B6F0C0_3* p38;                // 0x38
-};
-struct Object_140B6F0C0_3
-{
-    char _unk0x00[0x6];
-};
-struct Object_140B6F670
-{
-    char _unk0x00[0x90];
-    void* p90;                          // 0x90
-};
-struct Object_140B6F670_1
-{
-    char _unk0x00[0x18];
-    int n18;                            // 0x18
-    char _unk0x1C[0x4];
-    unsigned char n20;                  // 0x20
-};
-struct Object_140B6F670_2
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                  // 0x40
-};
-struct Object_140B6F980
-{
-    char _unk0x00[0x18];
-    int n18;                                // 0x18
-    char _unk0x1C[0x4];
-    unsigned char n20;                      // 0x20
-};
-struct Object_140B6F980_1
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                      // 0x40
-};
-struct Object_140B6FB00_2
-{
-    char _unk0x00[0x10];
-    Object_140B6FB00_2* p10;                // 0x10
-};
 struct Object_140B6FB00_3
 {
     void* p00;                              // 0x00
     char _unk0x08[0x10];
     Object_140B6FB00_3* p18;                // 0x18
-};
-struct Object_140B6FF90_2
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
-struct Object_140B701A0_2
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                  // 0x40
 };
 struct Object_140B70410_3
 {
@@ -222,11 +133,6 @@ struct Object_140B714F0_2
     char _unk0x1C[0x14];
     Object_140B714F0_2* p30;                // 0x30
 };
-struct Object_140B717E0_6
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-};
 struct Object_140B717E0_7
 {
     char _unk0x00[0x20];
@@ -247,10 +153,6 @@ struct Object_140B71BD0_2
     int n28;                                // 0x28
     char _unk0x2C[0x4];
     Object_140B71BD0_2* p30;                // 0x30
-};
-struct Object_140B71DD0_1
-{
-    void* p00;                          // 0x00
 };
 struct Object_140B71DD0_2
 {
@@ -275,15 +177,6 @@ struct Object_140B722C0_3
     char _unk0x1C[0xC];
     int n28;                                // 0x28
 };
-struct Object_140B730C0_2
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1F];
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x1F];
-    unsigned char n40;                      // 0x40
-};
-
 extern int g_0000000145CFD240[];   // 0x0000000145CFD240
 extern Object_140B70960 g_0000000145CFD2E0[];   // 0x0000000145CFD2E0
 extern Object_140B70960_1 g_0000000145CFD4A0[];   // 0x0000000145CFD4A0
@@ -294,7 +187,7 @@ extern Object_140B722C0_1 g_0000000145CFDF20[];   // 0x0000000145CFDF20
 static int sub_0000000140B70960(int nArg1, long long nArg2, unsigned char nArg3);
 static void sub_0000000140B70B00(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B70B00* pArg3, long long nArg4, int nArg5, int nArg6, int nArg7);
 static void sub_0000000140B70E20(unsigned char nArg1, void* pArg2, Object_140B70E20* pArg3, long long nArg4, int nArg5, int nArg6, int nArg7);
-static void sub_0000000140B71160(DRLG_ROOM* pArg1, Object_140B6F8B0* pArg2, int nArg3, int nArg4);
+static void sub_0000000140B71160(DRLG_ROOM* pArg1, DRLG_TILE* pArg2, int nArg3, int nArg4);
 static char sub_0000000140B71240(int nDirection);
 static void sub_0000000140B71270(unsigned char nArg1, Object_140B71270* ptWarp, int nArg3);
 static int sub_0000000140B71350(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg3, int nArg4, long long nArg5, int nArg6);
@@ -369,7 +262,7 @@ void sub_0000000140B6ED10(unsigned char nArg1, DRLG_ROOM* ptRoom)
 #line 1463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptRoom);
 #line 1464 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT(!sub_00000001409AF010(&ptRoom->ptVisibleRooms), "!ptRoom->ptVisibleRooms.empty()");
+    D2_HALT_ASSERT_TEXT(!ptRoom->ptVisibleRooms.empty(), "!ptRoom->ptVisibleRooms.empty()");
     sub_0000000140A3EC10((D2SeedStrc*)(&ptRoom->tSeed), ptRoom->n08);
     switch (ptRoom->eRoomType)
     {
@@ -387,12 +280,12 @@ void sub_0000000140B6EE30(DRLG_ROOM* ptRoom, void* pArg2, int nArg3, int nArg4, 
 #line 1377 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptRoom);
 #line 1378 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT((Object_140B4F140*)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
+    D2_HALT_ASSERT_TEXT(ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
     int nLocal1 = ptRoom->tCoords.nSizeTileX + (nArg4 ? 0 : 1);
     int nLocal2 = ptRoom->tCoords.nSizeTileY + (nArg5 ? 0 : 1);
     int nLocal3 = ptRoom->tCoords.nBackCornerTileX;
     int nLocal4 = ptRoom->tCoords.nBackCornerTileY;
-    Object_140B6EE30_2* pLocal5 = (Object_140B6EE30_2*)(&((Object_140B4F140*)ptRoom->ptDrlgTiles)->n20);
+    DrlgTiles* ptTiles = &ptRoom->ptDrlgTiles->tTiles;
     int nLocal6 = 0;
     for (; nLocal6 < nLocal2; ++nLocal6)
     {
@@ -403,11 +296,11 @@ void sub_0000000140B6EE30(DRLG_ROOM* ptRoom, void* pArg2, int nArg3, int nArg4, 
             void* pLocal9 = pLocal8;
             if ((long long)pLocal9 & 1)
             {
-                ++pLocal5->n18;
+                ++ptTiles->nWallTiles;
             }
             if ((long long)pLocal9 & 2)
             {
-                ++pLocal5->n38;
+                ++ptTiles->nFloorTiles;
             }
             else
             {
@@ -415,13 +308,13 @@ void sub_0000000140B6EE30(DRLG_ROOM* ptRoom, void* pArg2, int nArg3, int nArg4, 
                 {
                     if (sub_0000000140A2B880((DrlgCoords*)(&((DrlgCoords*)(&ptRoom->tCoords.nBackCornerTileX))->nBackCornerTileX), nLocal7 + nLocal3, nLocal6 + nLocal4))
                     {
-                        ++pLocal5->n38;
+                        ++ptTiles->nFloorTiles;
                     }
                 }
             }
             if ((long long)pLocal9 & 0x8000000)
             {
-                ++pLocal5->n58;
+                ++ptTiles->nShadowTiles;
             }
         }
     }
@@ -433,10 +326,10 @@ void sub_0000000140B6F0C0(DRLG_ROOM* ptRoom, void* pArg2, void* pArg3, int nArg4
 #line 1419 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptRoom);
 #line 1420 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT((Object_140B4F140*)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
+    D2_HALT_ASSERT_TEXT(ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
     int nLocal1 = ptRoom->tCoords.nSizeTileX + (nArg4 != 0 ? 0 : 1);
     int nLocal2 = ptRoom->tCoords.nSizeTileY + (nArg5 != 0 ? 0 : 1);
-    Object_140B6F0C0_2* pLocal3 = (Object_140B6F0C0_2*)(&((Object_140B4F140*)ptRoom->ptDrlgTiles)->n20);
+    DrlgTiles* ptTiles = &ptRoom->ptDrlgTiles->tTiles;
     for (int nLocal4 = 0; nLocal4 < nLocal2; ++nLocal4)
     {
         for (int nLocal5 = 0; nLocal5 < nLocal1; ++nLocal5)
@@ -452,12 +345,12 @@ void sub_0000000140B6F0C0(DRLG_ROOM* ptRoom, void* pArg2, void* pArg3, int nArg4
                 nLocal9 = (long long)GridGetVal((D2DrlgGridStrc*)pArg2, nLocal5, nLocal4);
                 nLocal8 = nLocal9;
                 if (nLocal8 & 0xFFFFFFFF80000000)
-                    ++pLocal3->p38;
+                    ptTiles->nFloorTiles += 6;
                 else
-                    ++pLocal3->n18;
+                    ptTiles->nWallTiles += 1;
                 break;
             case 3:
-                ++pLocal3->n18;
+                ptTiles->nWallTiles += 1;
             }
         }
     }
@@ -497,7 +390,7 @@ void sub_0000000140B6F4B0(DRLG_ROOM* ptRoom)
     D2_HALT_ASSERT(ptRoom);
     if (ptRoom->ptDrlgTiles)
         return;
-    ptRoom->ptDrlgTiles = sub_0000000140B745B0(sub_0000000141A00380());
+    ptRoom->ptDrlgTiles = (DRLGTILES*)sub_0000000140B745B0(sub_0000000141A00380());
 }
 
 // 0x0000000140B6F540
@@ -506,49 +399,35 @@ void sub_0000000140B6F540(DRLG_ROOM* ptRoom)
 #line 1508 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptRoom);
 #line 1509 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT((Object_140B4F140*)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
-    Object_140B6F540_2* pLocal1 = (Object_140B6F540_2*)(&((Object_140B4F140*)ptRoom->ptDrlgTiles)->n20);
-    void* pLocal2 = &pLocal1->n20;
-    sub_0000000140B4D7F0(pLocal2, pLocal1->p38);
-    Object_140B6F540_2* pLocal3 = pLocal1;
-    sub_0000000140B4D7F0(pLocal3, pLocal1->p18);
-    if (sub_00000001409AC8F0(&pLocal1->n40))
-    {
-        void* pLocal4 = &pLocal1->n40;
-        sub_0000000140B4D7F0(pLocal4, pLocal1->p58);
-    }
+    D2_HALT_ASSERT(ptRoom->ptDrlgTiles);
+    DrlgTiles* ptTiles = &ptRoom->ptDrlgTiles->tTiles;
+    ptTiles->tFloorTiles.resize(ptTiles->nFloorTiles);
+    ptTiles->tWallTiles.resize(ptTiles->nWallTiles);
+    if (ptTiles->tShadowTiles.empty())
+        ptTiles->tShadowTiles.resize(ptTiles->nShadowTiles);
 }
 
 // 0x0000000140B6F670
-void sub_0000000140B6F670(Object_140B6F670* pArg1)
+void sub_0000000140B6F670(DRLG_ROOM* ptRoom)
 {
-    Object_140B6F670_1* ptDrlgTiles = (Object_140B6F670_1*)pArg1->p90;
+    DRLGTILES* ptDrlgTiles = ptRoom->ptDrlgTiles;
 #line 644 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptDrlgTiles);
-    Object_140B6F670_2* ptTiles = (Object_140B6F670_2*)(&ptDrlgTiles->n20);
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
 #line 647 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptTiles);
-    if (!ptDrlgTiles->n18)
+    if (!ptDrlgTiles->nShadowTilesCurr)
     {
-        sub_0000000140B756A0(&ptTiles->n40);
+        ptTiles->tShadowTiles.clear();
         return;
     }
-    if (sub_0000000140910C90(&ptTiles->n40) <= (void*)(long long)ptDrlgTiles->n18)
-    {
+    if (ptTiles->tShadowTiles.size() <= ptDrlgTiles->nShadowTilesCurr)
         return;
-    }
-    void* pLocal3 = &ptTiles->n40;
-    sub_0000000140B4D7F0(pLocal3, (void*)(long long)ptDrlgTiles->n18);
-    int nLocal4 = 0;
-    for (; nLocal4 < ptDrlgTiles->n18 - 1; ++nLocal4)
-    {
-        void* pLocal5 = &ptTiles->n40;
-        void* pLocal6 = sub_0000000140B74880(pLocal5, (void*)(long long)(nLocal4 + 1));
-        void* pLocal7 = &ptTiles->n40;
-        ((Object_140B6F8B0*)sub_0000000140B74880(pLocal7, (void*)(long long)nLocal4))->p30 = pLocal6;
-    }
-    void* pLocal8 = &ptTiles->n40;
-    ((Object_140B6F8B0*)sub_0000000140B74880(pLocal8, (void*)(long long)nLocal4))->p30 = 0;
+    ptTiles->tShadowTiles.resize(ptDrlgTiles->nShadowTilesCurr);
+    int nTile = 0;
+    for (; nTile < ptDrlgTiles->nShadowTilesCurr - 1; ++nTile)
+        ptTiles->tShadowTiles[nTile].ptNext = &ptTiles->tShadowTiles[nTile + 1];
+    ptTiles->tShadowTiles[nTile].ptNext = nullptr;
 }
 
 // 0x0000000140B6F830
@@ -559,10 +438,10 @@ void* sub_0000000140B6F830(unsigned char nArg1, void* pArg2, int nArg3, int nArg
 }
 
 // 0x0000000140B6F8B0
-void sub_0000000140B6F8B0(unsigned char nArg1, void* pArg2, Object_140B6F8B0* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7)
+void sub_0000000140B6F8B0(unsigned char nArg1, void* pArg2, DRLG_TILE* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7)
 {
     pArg3->p20 = pArg7;
-    pArg3->n28 = 0;
+    pArg3->eTileType = 0;
     pArg3->n18 = 0;
     pArg3->n38 = 0;
     pArg3->n3D = 255;
@@ -574,36 +453,30 @@ void sub_0000000140B6F8B0(unsigned char nArg1, void* pArg2, Object_140B6F8B0* pA
 }
 
 // 0x0000000140B6F980
-void sub_0000000140B6F980(Object_140B6F980* ptDrlgTiles, int nArg2)
+void sub_0000000140B6F980(DRLGTILES* ptDrlgTiles, int nArg2)
 {
     if (nArg2 == 0)
         return;
 #line 1525 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptDrlgTiles);
-    Object_140B6F980_1* ptTiles = (Object_140B6F980_1*)(&ptDrlgTiles->n20);
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
 #line 1527 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptTiles);
-    void* pLocal2 = &ptTiles->n40;
-    sub_0000000140B4D7F0(pLocal2, (void*)((long long)sub_0000000140910C90(&ptTiles->n40) + (long long)nArg2));
-    for (int nLocal3 = 0; nLocal3 < ptDrlgTiles->n18 - 1; ++nLocal3)
-    {
-        void* pLocal4 = &ptTiles->n40;
-        void* pLocal5 = sub_0000000140B74880(pLocal4, (void*)(long long)(nLocal3 + 1));
-        void* pLocal6 = &ptTiles->n40;
-        ((Object_140B6F8B0*)sub_0000000140B74880(pLocal6, (void*)(long long)nLocal3))->p30 = pLocal5;
-    }
-    ((Object_140B75670*)sub_0000000140B75670((Object_140B6F540_2*)(&ptTiles->n40)))->p30 = nullptr;
+    ptTiles->tShadowTiles.resize(ptTiles->tShadowTiles.size() + nArg2);
+    for (int nTile = 0; nTile < ptDrlgTiles->nShadowTilesCurr - 1; ++nTile)
+        ptTiles->tShadowTiles[nTile].ptNext = &ptTiles->tShadowTiles[nTile + 1];
+    ptTiles->tShadowTiles.back().ptNext = nullptr;
 }
 
 // 0x0000000140B6FB00
 void sub_0000000140B6FB00(DRLG_ROOM* pArg1)
 {
     sub_0000000140B730C0(pArg1);
-    Object_140B50F60_1* pLocal1 = (*(Object_140B50F60_1 **)&pArg1->ptDrlgTiles);
+    DRLGTILES* pLocal1 = pArg1->ptDrlgTiles;
     if (!pLocal1)
         return;
-    Object_140B6FB00_2* pLocal2 = pLocal1->p00;
-    Object_140B6FB00_2* pLocal3 = nullptr;
+    DrlgWarpTiles* pLocal2 = pLocal1->p00;
+    DrlgWarpTiles* pLocal3 = nullptr;
     while (pLocal2)
     {
         pLocal3 = pLocal2;
@@ -626,35 +499,34 @@ void sub_0000000140B6FB00(DRLG_ROOM* pArg1)
     }
     void* pLocal10 = sub_0000000141A00380();
     sub_0000000140B74440(pLocal10, pLocal1);
-    (*(Object_140B50F60_1 **)&pArg1->ptDrlgTiles) = nullptr;
+    pArg1->ptDrlgTiles = nullptr;
 }
 
 // 0x0000000140B6FC50
 void* sub_0000000140B6FC50(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC50_3* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7, int nArg8)
 {
-    Object_140B4F140* pLocal1 = (Object_140B4F140*)pArg2->ptDrlgTiles;
+    DRLGTILES* ptDrlgTiles = pArg2->ptDrlgTiles;
 #line 486 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal1, "ptDrlgTiles");
-    void* ptTiles = &pLocal1->n20;
+    D2_HALT_ASSERT(ptDrlgTiles);
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
 #line 490 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptTiles);
 #line 491 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT((void*)(long long)pLocal1->n10 < sub_0000000140910C90(ptTiles), "size_t(ptDrlgTiles->nWallTilesCurr) < ptTiles->tWallTiles.size()");
-    void* pLocal3 = ptTiles;
-    Object_140B6F8B0* pLocal4 = (Object_140B6F8B0*)sub_0000000140B74880(pLocal3, (void*)(long long)pLocal1->n10);
+    D2_HALT_ASSERT_TEXT((unsigned long long)(long long)ptDrlgTiles->nWallTilesCurr < ptTiles->tWallTiles.size(), "size_t(ptDrlgTiles->nWallTilesCurr) < ptTiles->tWallTiles.size()");
+    DRLG_TILE* pLocal4 = &ptTiles->tWallTiles[ptDrlgTiles->nWallTilesCurr];
     if (pArg3)
     {
-        pLocal4->p30 = pArg3->p00;
+        pLocal4->ptNext = (DRLG_TILE*)pArg3->p00;
         pArg3->p00 = pLocal4;
     }
     else
     {
-        pLocal4->p30 = 0;
+        pLocal4->ptNext = nullptr;
     }
-    ++pLocal1->n10;
+    ++ptDrlgTiles->nWallTilesCurr;
     sub_0000000140B71160(pArg2, pLocal4, nArg4, nArg5);
     pLocal4->p20 = pArg7;
-    pLocal4->n28 = nArg8;
+    pLocal4->eTileType = nArg8;
     pLocal4->n18 = 0;
     pLocal4->n38 = 0;
     pLocal4->n3D = 255;
@@ -673,26 +545,25 @@ void* sub_0000000140B6FC50(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC
 // 0x0000000140B6FF90
 void* sub_0000000140B6FF90(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC50_3* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7)
 {
-    Object_140B4F140* pLocal1 = (Object_140B4F140*)pArg2->ptDrlgTiles;
+    DRLGTILES* ptDrlgTiles = pArg2->ptDrlgTiles;
 #line 560 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal1, "ptDrlgTiles");
-    Object_140B6FF90_2* ptTiles = (Object_140B6FF90_2*)(&pLocal1->n20);
+    D2_HALT_ASSERT(ptDrlgTiles);
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
 #line 564 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptTiles);
 #line 565 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT((void*)(long long)pLocal1->n14 < sub_0000000140910C90(&ptTiles->n20), "size_t(ptDrlgTiles->nFloorTilesCurr) < ptTiles->tFloorTiles.size()");
-    void* pLocal3 = &ptTiles->n20;
-    Object_140B6F8B0* pLocal4 = (Object_140B6F8B0*)sub_0000000140B74880(pLocal3, (void*)(long long)pLocal1->n14);
+    D2_HALT_ASSERT_TEXT((unsigned long long)(long long)ptDrlgTiles->nFloorTilesCurr < ptTiles->tFloorTiles.size(), "size_t(ptDrlgTiles->nFloorTilesCurr) < ptTiles->tFloorTiles.size()");
+    DRLG_TILE* pLocal4 = &ptTiles->tFloorTiles[ptDrlgTiles->nFloorTilesCurr];
     if (pArg3)
     {
-        pLocal4->p30 = pArg3->p00;
+        pLocal4->ptNext = (DRLG_TILE*)pArg3->p00;
         pArg3->p00 = pLocal4;
     }
     else
     {
-        pLocal4->p30 = 0;
+        pLocal4->ptNext = nullptr;
     }
-    ++pLocal1->n14;
+    ++ptDrlgTiles->nFloorTilesCurr;
     sub_0000000140B6F8B0(nArg1, pArg2, pLocal4, nArg4, nArg5, pArg6, pArg7);
     return pLocal4;
 }
@@ -700,29 +571,28 @@ void* sub_0000000140B6FF90(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC
 // 0x0000000140B701A0
 void* sub_0000000140B701A0(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC50_3* pArg3, int nArg4, int nArg5, long long nArg6, void* pArg7)
 {
-    Object_140B4F140* pLocal1 = (Object_140B4F140*)pArg2->ptDrlgTiles;
+    DRLGTILES* ptDrlgTiles = pArg2->ptDrlgTiles;
 #line 593 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal1, "ptDrlgTiles");
-    Object_140B701A0_2* ptTiles = (Object_140B701A0_2*)(&pLocal1->n20);
+    D2_HALT_ASSERT(ptDrlgTiles);
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
 #line 597 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptTiles);
-    void* pLocal3 = &ptTiles->n40;
-    Object_140B6F8B0* pLocal4 = (Object_140B6F8B0*)sub_0000000140B74880(pLocal3, (void*)(long long)pLocal1->n18);
+    DRLG_TILE* pLocal4 = &ptTiles->tShadowTiles[ptDrlgTiles->nShadowTilesCurr];
     if (pArg3)
     {
-        pLocal4->p30 = pArg3->p00;
+        pLocal4->ptNext = (DRLG_TILE*)pArg3->p00;
         pArg3->p00 = pLocal4;
     }
     else
     {
-        pLocal4->p30 = 0;
+        pLocal4->ptNext = nullptr;
     }
 #line 611 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal1->n18 < (int)(long long)sub_0000000140910C90(&ptTiles->n40), "ptDrlgTiles->nShadowTilesCurr < (int)ptTiles->tShadowTiles.size()");
-    ++pLocal1->n18;
+    D2_HALT_ASSERT_TEXT(ptDrlgTiles->nShadowTilesCurr < (int)ptTiles->tShadowTiles.size(), "ptDrlgTiles->nShadowTilesCurr < (int)ptTiles->tShadowTiles.size()");
+    ++ptDrlgTiles->nShadowTilesCurr;
     sub_0000000140B71160(pArg2, pLocal4, nArg4, nArg5);
     pLocal4->p20 = pArg7;
-    pLocal4->n28 = 13;
+    pLocal4->eTileType = 13;
     pLocal4->n18 = 0;
     pLocal4->n38 = 0;
     pLocal4->n3D = 255;
@@ -950,7 +820,7 @@ static void sub_0000000140B70E20(unsigned char nArg1, void* pArg2, Object_140B70
 }
 
 // 0x0000000140B71160
-static void sub_0000000140B71160(DRLG_ROOM* pArg1, Object_140B6F8B0* pArg2, int nArg3, int nArg4)
+static void sub_0000000140B71160(DRLG_ROOM* pArg1, DRLG_TILE* pArg2, int nArg3, int nArg4)
 {
 #line 468 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT_TEXT(sub_0000000140A2B8F0((DrlgCoords*)(&pArg1->tCoords.nBackCornerTileX), nArg3, nArg4), "DrlgCoordsTestInclude(&ptRoom->tCoords, nX, nY)");
@@ -1077,10 +947,10 @@ static void sub_0000000140B717E0(unsigned char nArg1, DRLG_ROOM* pArg2, int nArg
         Object_140B512E0_6* pLocal9 = (Object_140B512E0_6*)sub_0000000140B6FF90(nArg1, pArg2, (Object_140B6FC50_3*)(&pLocal2->n28), nArg3 + ((int*)((void**)(void*)"" + nLocal6))[0], nArg4 + ((int*)((void**)(void*)"" + nLocal6))[1], (void*)(unsigned long long)nLocal7, pLocal8);
         pLocal9->n18 |= 8;
     }
-    Object_140B717E0_6* pLocal10 = (Object_140B717E0_6*)(&((Object_140B4F140*)pArg2->ptDrlgTiles)->n20);
-    Object_140B717E0_7* pLocal11 = (Object_140B717E0_7*)sub_0000000140B75700(&pLocal10->n20);
+    DrlgTiles* ptTiles = &pArg2->ptDrlgTiles->tTiles;
+    Object_140B717E0_7* pLocal11 = (Object_140B717E0_7*)ptTiles->tFloorTiles.data();
     nLocal6 = 0;
-    for (; nLocal6 < ((Object_140B4F140*)pArg2->ptDrlgTiles)->n14; ++nLocal6)
+    for (; nLocal6 < pArg2->ptDrlgTiles->nFloorTilesCurr; ++nLocal6)
     {
         if (sub_0000000143EAE420(pLocal11->p20) == nLocal5 && (unsigned int)sub_0000000143EAE560((Object_143EAE560*)pLocal11->p20) < 4)
         {
@@ -1141,18 +1011,14 @@ static void* sub_0000000140B71BD0(DRLG_ROOM* ptRoom, int nArg2, long long nArg3,
 static void* sub_0000000140B71DD0(DRLG_ROOM* pArg1, int nArg2, long long nArg3, int nArg4, int nArg5, Object_140B71DD0_2* pArg6)
 {
     void* pLocal1 = 0;
-    unsigned long long nLocal2 = 0;
-    for (; (void*)nLocal2 < sub_000000014039A110(&pArg1->ptVisibleRooms); ++nLocal2)
+    for (unsigned long long i = 0; i < pArg1->ptVisibleRooms.size(); ++i)
     {
-        void* pLocal3 = &pArg1->ptVisibleRooms;
-        if (((Object_140B71DD0_1*)sub_0000000140388120(pLocal3, (void*)nLocal2))->p00 != pArg1)
+        if (pArg1->ptVisibleRooms[i] != pArg1)
         {
-            void* pLocal4 = &pArg1->ptVisibleRooms;
-            pLocal1 = sub_0000000140B71BD0((DRLG_ROOM*)((Object_140B71DD0_1*)sub_0000000140388120(pLocal4, (void*)nLocal2))->p00, nArg2, nArg3, nArg4, nArg5);
+            pLocal1 = sub_0000000140B71BD0(pArg1->ptVisibleRooms[i], nArg2, nArg3, nArg4, nArg5);
             if (pLocal1)
             {
-                void* pLocal5 = &pArg1->ptVisibleRooms;
-                pArg6->p00 = ((Object_140B71DD0_1*)sub_0000000140388120(pLocal5, (void*)nLocal2))->p00;
+                pArg6->p00 = pArg1->ptVisibleRooms[i];
                 return pLocal1;
             }
         }
@@ -1211,14 +1077,14 @@ static void sub_0000000140B722C0(unsigned char nArg1, DRLG_ROOM* pArg2, DRLG_ROO
 #line 1051 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT(ptTile);
 #line 1052 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-    D2_HALT_ASSERT_TEXT(((Object_140B6F8B0*)ptTile)->n28 != 4, "ptTile->eTileType != BASE_ULCORNER_LEFT");
+    D2_HALT_ASSERT_TEXT(((DRLG_TILE*)ptTile)->eTileType != 4, "ptTile->eTileType != BASE_ULCORNER_LEFT");
 #line 1053 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
     D2_HALT_ASSERT_TEXT(nArg5 != 4, "eTileType != BASE_ULCORNER_LEFT");
     int nLocal1 = g_0000000145CFDEC0[nArg5];
-    if (((Object_140B6F8B0*)ptTile)->n18 & 1)
+    if (((DRLG_TILE*)ptTile)->n18 & 1)
     {
-        if (((Object_140B6F8B0*)ptTile)->n28 == 9 || ((Object_140B6F8B0*)ptTile)->n28 == 8)
-            sub_0000000140B70E20(nArg1, pArg2, (Object_140B70E20*)((Object_140B6F8B0*)ptTile), nArg6, ((Object_140B6F8B0*)ptTile)->n28, nArg7, nArg8);
+        if (((DRLG_TILE*)ptTile)->eTileType == 9 || ((DRLG_TILE*)ptTile)->eTileType == 8)
+            sub_0000000140B70E20(nArg1, pArg2, (Object_140B70E20*)((DRLG_TILE*)ptTile), nArg6, ((DRLG_TILE*)ptTile)->eTileType, nArg7, nArg8);
         return;
     }
     else if (nArg6 & 0x80)
@@ -1228,22 +1094,22 @@ static void sub_0000000140B722C0(unsigned char nArg1, DRLG_ROOM* pArg2, DRLG_ROO
         if (!(nArg7 - pArg2->tCoords.nBackCornerTileX) || !(nArg8 - pArg2->tCoords.nBackCornerTileY))
             nLocal1 = -1;
     }
-    else if ((((Object_140B6F8B0*)ptTile)->n28 == 9 || ((Object_140B6F8B0*)ptTile)->n28 == 8) && (!(nArg7 - pArg3->tCoords.nBackCornerTileX) || !(nArg8 - pArg3->tCoords.nBackCornerTileY)))
+    else if ((((DRLG_TILE*)ptTile)->eTileType == 9 || ((DRLG_TILE*)ptTile)->eTileType == 8) && (!(nArg7 - pArg3->tCoords.nBackCornerTileX) || !(nArg8 - pArg3->tCoords.nBackCornerTileY)))
         return;
     int nLocal2;
-    if (nLocal1 >= 0 && ((Object_140B6F8B0*)ptTile)->n28 <= 7)
-        nLocal2 = (&g_0000000145CFDF20[nLocal1])->an00[((Object_140B6F8B0*)ptTile)->n28 - 1];
+    if (nLocal1 >= 0 && ((DRLG_TILE*)ptTile)->eTileType <= 7)
+        nLocal2 = (&g_0000000145CFDF20[nLocal1])->an00[((DRLG_TILE*)ptTile)->eTileType - 1];
     else if (nLocal1 == -1)
         nLocal2 = nArg5;
     else
         return;
-    if (((Object_140B6F8B0*)ptTile)->n28 != 3)
+    if (((DRLG_TILE*)ptTile)->eTileType != 3)
     {
         if (nLocal2 == 3)
         {
-            ((Object_140B6F8B0*)ptTile)->n18 |= 8;
-            ((Object_140B6F8B0*)ptTile)->n18 |= 0xC000;
-            sub_0000000140A39C40(pArg3->hRoom, ((Object_140B6F8B0*)ptTile), nullptr);
+            ((DRLG_TILE*)ptTile)->n18 |= 8;
+            ((DRLG_TILE*)ptTile)->n18 |= 0xC000;
+            sub_0000000140A39C40(pArg3->hRoom, ((DRLG_TILE*)ptTile), nullptr);
             Object_140B722C0_2* pLocal3 = (Object_140B722C0_2*)sub_0000000140B71FC0(nArg1, pArg2, 3, (void*)nArg6, nArg7, nArg8);
 #line 1141 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
             D2_HALT_ASSERT_TEXT(pLocal3->n28 == 4, "ptTileNew->eTileType == BASE_ULCORNER_LEFT");
@@ -1254,22 +1120,22 @@ static void sub_0000000140B722C0(unsigned char nArg1, DRLG_ROOM* pArg2, DRLG_ROO
     else if (nLocal2 != 3)
     {
 #line 1147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_HALT_ASSERT_TEXT(((Object_140B722C0_3 *)((Object_140B6F8B0*)ptTile)->p30), "ptTile->ptNext");
+        D2_HALT_ASSERT_TEXT(((Object_140B722C0_3 *)((DRLG_TILE*)ptTile)->ptNext), "ptTile->ptNext");
 #line 1148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\RoomTile.cpp"
-        D2_HALT_ASSERT_TEXT(((Object_140B722C0_3 *)((Object_140B6F8B0*)ptTile)->p30)->n28 == 4, "ptTile->ptNext->eTileType == BASE_ULCORNER_LEFT");
-        ((Object_140B722C0_3 *)((Object_140B6F8B0*)ptTile)->p30)->n18 |= 8;
-        sub_0000000140A39C40(pArg3->hRoom, ((Object_140B722C0_3 *)((Object_140B6F8B0*)ptTile)->p30), nullptr);
+        D2_HALT_ASSERT_TEXT(((Object_140B722C0_3 *)((DRLG_TILE*)ptTile)->ptNext)->n28 == 4, "ptTile->ptNext->eTileType == BASE_ULCORNER_LEFT");
+        ((Object_140B722C0_3 *)((DRLG_TILE*)ptTile)->ptNext)->n18 |= 8;
+        sub_0000000140A39C40(pArg3->hRoom, ((Object_140B722C0_3 *)((DRLG_TILE*)ptTile)->ptNext), nullptr);
     }
-    int nLocal4 = ((Object_140B6F8B0*)ptTile)->n28 == 0 && sub_0000000143EAE420(((Object_140B6F8B0*)ptTile)->p20) == 30 && !sub_0000000143EAE560(((Object_140B6F8B0*)ptTile)->p20) ? 1 : 0;
-    if (nLocal2 != ((Object_140B6F8B0*)ptTile)->n28 || nLocal4 != 0)
+    int nLocal4 = ((DRLG_TILE*)ptTile)->eTileType == 0 && sub_0000000143EAE420(((DRLG_TILE*)ptTile)->p20) == 30 && !sub_0000000143EAE560(((DRLG_TILE*)ptTile)->p20) ? 1 : 0;
+    if (nLocal2 != ((DRLG_TILE*)ptTile)->eTileType || nLocal4 != 0)
     {
         void* pLocal5 = FindHTile(pArg3, nLocal2, (void*)nArg6);
-        ((Object_140B6F8B0*)ptTile)->n28 = nLocal2;
-        if (pLocal5 != ((Object_140B6F8B0*)ptTile)->p20 && pArg3->hRoom)
-            sub_0000000140A39C40(pArg3->hRoom, ((Object_140B6F8B0*)ptTile), pLocal5);
-        ((Object_140B6F8B0*)ptTile)->p20 = pLocal5;
+        ((DRLG_TILE*)ptTile)->eTileType = nLocal2;
+        if (pLocal5 != ((DRLG_TILE*)ptTile)->p20 && pArg3->hRoom)
+            sub_0000000140A39C40(pArg3->hRoom, ((DRLG_TILE*)ptTile), pLocal5);
+        ((DRLG_TILE*)ptTile)->p20 = pLocal5;
     }
-    sub_0000000140B70E20(nArg1, pArg2, (Object_140B70E20*)((Object_140B6F8B0*)ptTile), nArg6, ((Object_140B6F8B0*)ptTile)->n28, nArg7, nArg8);
+    sub_0000000140B70E20(nArg1, pArg2, (Object_140B70E20*)((DRLG_TILE*)ptTile), nArg6, ((DRLG_TILE*)ptTile)->eTileType, nArg7, nArg8);
 }
 
 // 0x0000000140B72930
@@ -1384,18 +1250,18 @@ int sub_0000000140B73080(ROOM* pArg1)
     if (!pArg1)
         return 0;
     DRLG_ROOM* pLocal1 = (DRLG_ROOM*)sub_000000014090E3B0(pArg1);
-    return (*(Object_140B50F60_1 **)&pLocal1->ptDrlgTiles)->n18;
+    return pLocal1->ptDrlgTiles->nShadowTilesCurr;
 }
 
 // 0x0000000140B730C0
 static void sub_0000000140B730C0(DRLG_ROOM* pArg1)
 {
-    if (!((Object_140B4F140*)pArg1->ptDrlgTiles))
+    if (!pArg1->ptDrlgTiles)
         return;
-    Object_140B730C0_2* pLocal1 = (Object_140B730C0_2*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20);
-    sub_0000000140B756A0(&pLocal1->n00);
-    sub_0000000140B756A0(&pLocal1->n20);
-    sub_0000000140B756A0(&pLocal1->n40);
+    DrlgTiles* ptTiles = &pArg1->ptDrlgTiles->tTiles;
+    ptTiles->tWallTiles.clear();
+    ptTiles->tFloorTiles.clear();
+    ptTiles->tShadowTiles.clear();
 }
 
 // 0x0000000140B73130
@@ -1408,11 +1274,5 @@ static void sub_0000000140B73130(DRLG_ROOM* pArg1)
         pLocal1->p18 = nullptr;
         pLocal1 = pLocal1->p08;
     }
-}
-
-// 0x0000000140B75670
-void* sub_0000000140B75670(Object_140B6F540_2* pArg1)
-{
-    return &pArg1->p00[(long long)((char*)pArg1->p08 - 1)];
 }
 

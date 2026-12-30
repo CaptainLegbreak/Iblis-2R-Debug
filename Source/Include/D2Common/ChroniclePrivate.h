@@ -33,7 +33,6 @@ struct Object_140B32200;
 struct Object_140B32200_1;
 struct Object_140B32440;
 struct Object_140B32440_1;
-struct Object_140B32FD0;
 struct Object_140B33AC0;
 struct Object_140B34230;
 struct Object_140B34580;
@@ -47,7 +46,6 @@ struct Object_1419F3BD0;
 void* sub_0000000140B2F0F0(void* pArg1, UNIT* pArg2);   // 0x0000000140B2F0F0
 float sub_0000000140B2F1E0(void* pArg1, unsigned char nArg2);   // 0x0000000140B2F1E0
 bool sub_0000000140B2F520(void* pArg1, void* pArg2);   // 0x0000000140B2F520
-void* sub_0000000140B2F590(void* pArg1, Object_140B2F590* pArg2, void* pArg3);   // 0x0000000140B2F590
 bool SerializeToStream(Object_140B2EC70* pArg1, Object_140B2FAB0* pArg2, void* pArg3);   // 0x0000000140B2FAB0
 bool sub_0000000140B2FF50(unsigned char nArg1);   // 0x0000000140B2FF50
 void sub_0000000140B2FF80();   // 0x0000000140B2FF80
@@ -76,7 +74,6 @@ void* sub_0000000140B32440(Object_140B32440_1* pArg1, void* pArg2, Object_140B32
 void sub_0000000140B325A0(unsigned char nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140B325A0
 void* sub_0000000140B32720(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140B32720
 void sub_0000000140B32920(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140B32920
-void* sub_0000000140B32FD0(Object_140B32FD0* pArg1);   // 0x0000000140B32FD0
 void** sub_0000000140B33650(D2Record1414811A0Strc* pRecord);   // 0x0000000140B33650
 void* sub_0000000140B337D0(void* pArg1);   // 0x0000000140B337D0
 void sub_0000000140B33840(void* pArg1);   // 0x0000000140B33840

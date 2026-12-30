@@ -591,3 +591,18 @@
 - A function that returns a vector by value needs `// iblis: differs`. Two number lists that only differ in the type (`unsigned int`, `unsigned long`) are two instances with two addresses.
 - Checked: all 17,235; the headers, 167 of 167. Tried on purpose: a wrong assert line, `<=` for `<` in `shrink_to_fit`, 24 for 25. All fail.
 - Open: about 120 other files still call the vector's functions by address (some 900 calls), because the thing that holds the vector is a stand-in type there, and some 50 template functions are written out in about 30 files. In the data tables 127 copies stay until the loader template that uses them is written; it needs `blz::function`.
+
+**2026-12-30: five more parts of the game use the vector template** (owner's "yes continue", 10:38 Pacific)
+
+- Converted whole: the chronicle (`Chronicle.cpp`, `ChronicleListViewModel.cpp` and its panels), the client's `Game.cpp` and `SCmd.cpp`, `trade.cpp`, `npcmenu.cpp`, `DesecratedZones.cpp`. What shares their records went with them: the level code (`Drlg/`, `Dungeon.cpp`), and on the server's side `Level.cpp`, `Game.cpp`, `SCmd.cpp`, `MonsterUnique.cpp`, `MonsterRegion.cpp`, `SDebugReader.cpp`, `PlrMsgCheats.cpp`.
+- **The real files hold 17,038 functions, 197 fewer**: copies of template code, constructors and assignments by hand that the compiler makes now. They are compared where they are used.
+- New headers: `D2Common/ChronicleTables.h`, `D2Client/ChronicleListViewModel.h`, and `blz/string.h`, which only declares `blz::string` (its bodies are open).
+- `D2R/DesecratedZones.h` has the lists of the terror zones as `blz::vector` and `blz::embedded_vector` with their real element types, and the records' own default values. Their constructors, copies, assignments and destructors are nobody's code any more. Found on the way: the config keeps both versions' settings in one record (`gameDifficulties`), its difficulties are a type of their own on top of the one a level has, and the schedule's first three members are a record that is replaced as a whole.
+- `embedded_vector` has its own `_construct` and `_allocate_elements`; the second name is in Warcraft III's symbols. `vector` got the copy assignment, `at` and the constructor from a list in braces. Four index lines: 459 `operator[]`, 468 `operator[] const`, 477 `at`, 486 `at const`. So the line says whether the pointer was const, and the zone config is read through a const pointer.
+- `_uninitialized_copy` copies in one go when it reads through a pointer to const, and element by element when it doesn't. For that the chronicle's pointers to properties are not const. That is the simplest reading, not a proof.
+- What an NPC offers is `NpcMenu`: five strings, five callbacks and a flag, `{ npc, count, 0, 0, ... }` with no inner braces. With them the compiler clears the padding too, and the program doesn't.
+- An optional number keeps its value in a byte array, not an `int`: only then the temporary stands where the program has it.
+- `// One file, as Blizzard compiled it: N functions` was stale in 103 files; it is what the file holds now.
+- The functions with only a single source next to their file are 381, from 418.
+- Checked: all 17,038 in 439 files; the headers, 167 of 167. Tried on purpose: a wrong line for `at`, room for 7 herald tiers in place of 8, another default for the zone's duration, a 1 for a 0 in a new menu. All four fail.
+- Open: some 100 files still call the vector's functions by address. Most sites: `DebugMacro.cpp`, `SkillSelectPanel.cpp`, `automap.cpp`, `Stats.cpp`, `ControllerManager.cpp`. Some closures of the zones' reader, and what `blz::optional` and `blz::string` do inside, are still by address.

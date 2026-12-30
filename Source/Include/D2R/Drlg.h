@@ -6,6 +6,7 @@
 // Offsets are Debug's. ReleaseAssert's are 4 or 8 lower behind each seed (D2R/Seed.h); the checks at the end hold for both.
 #include <stddef.h>
 #include "D2R/Seed.h"
+#include "blz/vector.h"
 
 struct DRLG;
 struct DRLG_LEVEL;
@@ -33,12 +34,66 @@ struct RoomCoords                       // ours too
     int nSizeTileY;                     // 0x1C
 };
 
+struct DRLG_TILE                        // the name is ours; the asserts call one ptTile
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    int n08;                            // 0x08
+    int n0C;                            // 0x0C
+    char _unk0x10[0x8];
+    int n18;                            // 0x18
+    void* p20;                          // 0x20
+    int eTileType;                      // 0x28
+    DRLG_TILE* ptNext;                  // 0x30
+    int n38;                            // 0x38
+    unsigned char n3C;                  // 0x3C
+    unsigned char n3D;                  // 0x3D
+    unsigned char n3E;                  // 0x3E
+    long long n40;                      // 0x40
+};
+
+struct DrlgTiles                        // ours; the asserts call it ptTiles and give the three lists' names
+{
+    blz::vector<DRLG_TILE> tWallTiles;      // 0x00
+    unsigned long long nWallTiles;          // 0x18  how many there will be: counted first, then the list is resized
+    blz::vector<DRLG_TILE> tFloorTiles;     // 0x20
+    unsigned long long nFloorTiles;         // 0x38
+    blz::vector<DRLG_TILE> tShadowTiles;    // 0x40
+    unsigned long long nShadowTiles;        // 0x58
+};
+
+struct DrlgWarpTiles                    // ours: a list of lists, one for each warp
+{
+    int n00;                            // 0x00
+    DRLG_TILE* p08;                     // 0x08
+    DrlgWarpTiles* p10;                 // 0x10
+};
+
+struct DrlgAnimTiles                    // ours: a list of the tiles that take turns
+{
+    DRLG_TILE** p00;                    // 0x00
+    int n08;                            // 0x08  how many
+    int n0C;                            // 0x0C  whose turn it is, times 256
+    int n10;                            // 0x10  the speed
+    DrlgAnimTiles* p18;                 // 0x18
+};
+
+struct DRLGTILES                        // ours, after ptDrlgTiles
+{
+    DrlgWarpTiles* p00;                 // 0x00
+    DrlgAnimTiles* p08;                 // 0x08
+    int nWallTilesCurr;                 // 0x10
+    int nFloorTilesCurr;                // 0x14
+    int nShadowTilesCurr;               // 0x18
+    DrlgTiles tTiles;                   // 0x20
+};
+
 struct DRLG_ROOM
 {
     void* p00;                          // 0x00
     int n08;                            // 0x08
     char _unk0x0C[0x4];
-    unsigned char ptVisibleRooms[0x18]; // 0x10  a container (ptVisibleRooms.empty())
+    blz::vector<DRLG_ROOM*> ptVisibleRooms; // 0x10  the room itself and those next to it
     unsigned short an28[4];             // 0x28
     D2SeedStrc tSeed;                   // 0x30  tSeed is ours
     DRLG_ROOM* p40;                     // 0x40
@@ -51,7 +106,7 @@ struct DRLG_ROOM
     int eRoomType;                      // 0x7C
     void* ptWarps;                      // 0x80
     int n88;                            // 0x88
-    void* ptDrlgTiles;                  // 0x90
+    DRLGTILES* ptDrlgTiles;             // 0x90
     DRLG_LEVEL* ptDrlgLevel;            // 0x98
     void* pA0;                          // 0xA0
     int nA8;                            // 0xA8

@@ -856,7 +856,7 @@ void sub_000000014090C1E0(Object_14090C1E0_2* pArg1, ROOM* pArg2, Object_14090C1
     }
     if (pLocal2)
         pLocal4 = pLocal2->p18;
-    sub_0000000140B50A30(pLocal3, pLocal4);
+    sub_0000000140B50A30((DRLG_ROOM*)pLocal3, (DRLG_ROOM*)pLocal4);
 }
 
 // 0x000000014090C2A0

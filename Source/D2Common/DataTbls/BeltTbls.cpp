@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/BeltTbls.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 17 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -309,5 +309,3 @@ void sub_0000000140B14070(Object_140B12840* pArg1, void* pArg2)
     }
     ++pArg1->n08;
 }
-
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B142A0

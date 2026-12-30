@@ -1,5 +1,5 @@
 // Source/D2Game/Game/SCmd.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 185 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 184 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -2143,26 +2143,20 @@ void sub_0000000140C76550(void* pArg1, int nArg2, short nArg3, short nArg4)
 {
 }
 
-struct List_140C82050
-{
-    D2DesecratedLevelStrc* begin();   // 0x0000000140C82050
-    D2DesecratedLevelStrc* end();   // 0x0000000140C82090
-};
-
 // 0x0000000140C76590
 void sub_0000000140C76590(SCLIENT* pArg1)
 {
     D2GameStrc* pLocal1 = (D2GameStrc*)ClientGetGame(pArg1);
-    void* pLocal2 = &pLocal1->desecratedZonesData;
+    const auto& activeLevels = pLocal1->desecratedZonesData.activeLevels;
     Object_140C76590_1 tLocal3 = {};
     *(unsigned char*)((char*)&tLocal3 + 0) = 112;
     int nLocal4 = 0;
-    int nLocal5 = (int)(long long)sub_0000000140C820E0(pLocal2) - 1;
+    int nLocal5 = (int)activeLevels.size() - 1;
     *(unsigned short*)((void*)&((Fld_4*)&tLocal3)->f) = (unsigned short)((*(unsigned int*)&((Object_140A651C0_2*)bcMax(&nLocal5, &nLocal4))->n00) / 63 + 1);
     *(unsigned short*)((void*)&((Fld_2*)&tLocal3)->f) = 1;
     *(unsigned char*)((void*)&((Fld_1*)&tLocal3)->f) = 0;
     unsigned int nLocal6 = 0;
-    for (D2DesecratedLevelStrc& tLocal10 : *(List_140C82050*)pLocal2)
+    for (const D2DesecratedLevelStrc& tLocal10 : activeLevels)
     {
         tLocal3.a08[nLocal6].n00 = *(unsigned short*)((char*)(&tLocal10) + 0);
         tLocal3.a08[nLocal6].n02 = (*(unsigned short*)&tLocal10.waypointLevelId);
@@ -4710,11 +4704,5 @@ bool sub_0000000140C81F40(unsigned char nArg1)
     if (Byte(nArg1) > Byte(3))
         nArg1 = 0;
     return *(bool*)&nArg1;
-}
-
-// 0x0000000140C82090
-void* sub_0000000140C82090(D2DesecratedZonesDataStrc* pArg1)
-{
-    return &((D2DesecratedLevelStrc *)pArg1->activeLevels.pData)[(long long)(*(void **)&pArg1->activeLevels.nSize)];
 }
 

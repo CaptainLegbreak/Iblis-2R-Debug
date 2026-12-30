@@ -2,17 +2,18 @@
 // The game's shared pointers, by what they point at. AudioInstance and StreamedFile are classes the program names; which pointer is whose is read
 // from the functions that hand it out. The other names are ours.
 #include "blz/shared_ptr.h"
+#include "blz/vector.h"
 
 namespace SoundEngine { namespace Audio { class AudioInstance; } }
 class StreamedFile;                        // Streamer::StreamedFile
 struct UnitDefinition;
-struct D2DesecrateConfigList;
+struct D2DesecrateConfigStrc;
 struct D2DamageRecords;
 
 typedef blz::shared_ptr<SoundEngine::Audio::AudioInstance> AudioInstancePtr;
 typedef blz::shared_ptr<StreamedFile> StreamedFilePtr;
 typedef blz::shared_ptr<UnitDefinition> UnitDefinitionPtr;
-typedef blz::shared_ptr<D2DesecrateConfigList> DesecrateConfigPtr;
+typedef blz::shared_ptr<blz::vector<D2DesecrateConfigStrc>> DesecrateConfigPtr;
 typedef blz::shared_ptr<D2DamageRecords> DamageRecordPtr;
 
 // Asks for a file by its path. Streamer::FileRequest.

@@ -26,7 +26,6 @@ struct Object_140B4E400;
 struct Object_140B4DF60_1;
 struct Object_140B4E100;
 struct Object_140B4E100_2;
-struct Object_140B4F200;
 struct Object_140B4E200_2;
 struct Object_140B4E2E0_2;
 struct Object_140B4E3B0;
@@ -37,8 +36,6 @@ struct Object_140B4E950_1;
 struct Object_140B4EB40;
 struct Object_140B4EB40_1;
 struct Object_140B4EBF0_2;
-struct Object_140B4F140;
-struct Object_140B4F270_3;
 struct Object_140B4F580_2;
 struct Object_140B50530;
 struct Object_1409C3C30;
@@ -161,13 +158,6 @@ struct Object_140B4EBF0_2
     char _unk0x2C[0x4];
     Object_140B4EBF0_2* p30;                // 0x30
 };
-struct Object_140B4F270_3
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    Object_140B4F200* p08;                // 0x08
-    Object_140B4F270_3* p10;                // 0x10
-};
 struct Object_140B4F580_2
 {
     int n00;                            // 0x00
@@ -205,7 +195,7 @@ static void sub_0000000140B4EBF0(DRLG_ROOM* pArg1, int nIdOld, int nIdNew, int n
 static void sub_0000000140B4EDE0(DRLG_ROOM* pArg1, DRLG_ROOM* pArg2, int nArg3, int nArg4);
 static void sub_0000000140B4EF00(DRLG_ROOM* pArg1);
 static void sub_0000000140B4F140(DRLG_ROOM* pArg1, void* pArg2);
-static int sub_0000000140B4F200(Object_140B4F200* pArg1);
+static int sub_0000000140B4F200(DRLG_TILE* pArg1);
 static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2);
 static void sub_0000000140B4F4D0(DRLG_ROOM* pArg1);
 static void sub_0000000140B4F580(DRLG_ROOM* pArg1, Object_140B50650* pArg2, int nArg3);
@@ -484,12 +474,6 @@ static void sub_0000000140B4EB40(Object_140B4EB40* ptLogicalRoomInfo, int nArg2)
     }
 }
 
-struct List_140B4C740
-{
-    DRLG_ROOM** begin();   // 0x0000000140B4C740
-    DRLG_ROOM** end();   // 0x0000000140B4C960
-};
-
 // 0x0000000140B4EBF0
 static void sub_0000000140B4EBF0(DRLG_ROOM* pArg1, int nIdOld, int nIdNew, int nArg4)
 {
@@ -515,7 +499,7 @@ static void sub_0000000140B4EBF0(DRLG_ROOM* pArg1, int nIdOld, int nIdNew, int n
     }
     if (nLocal3 != 0)
     {
-        for (DRLG_ROOM* pLocal7 : *(List_140B4C740*)((unsigned char*)&pArg1->ptVisibleRooms))
+        for (DRLG_ROOM* pLocal7 : pArg1->ptVisibleRooms)
         {
             if (pLocal7 == pArg1)
                 continue;
@@ -546,8 +530,8 @@ static void sub_0000000140B4EDE0(DRLG_ROOM* pArg1, DRLG_ROOM* pArg2, int nArg3, 
 static void sub_0000000140B4EF00(DRLG_ROOM* pArg1)
 {
 #line 375 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\DrlgLogic.cpp"
-    D2_HALT_ASSERT_TEXT(!sub_00000001409AF010(&pArg1->ptVisibleRooms), "!ptRoom->ptVisibleRooms.empty()");
-    for (DRLG_ROOM* pLocal4 : *(List_140B4C740*)&pArg1->ptVisibleRooms)
+    D2_HALT_ASSERT_TEXT(!pArg1->ptVisibleRooms.empty(), "!ptRoom->ptVisibleRooms.empty()");
+    for (DRLG_ROOM* pLocal4 : pArg1->ptVisibleRooms)
     {
         if (pLocal4 == pArg1)
             continue;
@@ -576,16 +560,10 @@ static void sub_0000000140B4EF00(DRLG_ROOM* pArg1)
     }
 }
 
-struct List_140B4C780
-{
-    Object_140B4F200* begin();   // 0x0000000140B4C780
-    Object_140B4F200* end();   // 0x0000000140B4C9B0
-};
-
 // 0x0000000140B4F140
 static void sub_0000000140B4F140(DRLG_ROOM* pArg1, void* pArg2)
 {
-    for (Object_140B4F200& tLocal4 : *(List_140B4C780*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20))
+    for (DRLG_TILE& tLocal4 : pArg1->ptDrlgTiles->tTiles.tWallTiles)
     {
         if (tLocal4.n18 & 4 && !(tLocal4.n18 & 0x1C000))
             sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, tLocal4.n08, tLocal4.n0C, (void*)8, 0);
@@ -593,14 +571,14 @@ static void sub_0000000140B4F140(DRLG_ROOM* pArg1, void* pArg2)
 }
 
 // 0x0000000140B4F200
-static int sub_0000000140B4F200(Object_140B4F200* pArg1)
+static int sub_0000000140B4F200(DRLG_TILE* pArg1)
 {
     int nLocal1 = (unsigned int)(pArg1->n18 & 0x1C000) >> 14;
     if (nLocal1 != 1)
     {
         return 0;
     }
-    if (pArg1->n28 == 15)
+    if (pArg1->eTileType == 15)
     {
         return 0;
     }
@@ -610,20 +588,20 @@ static int sub_0000000140B4F200(Object_140B4F200* pArg1)
 // 0x0000000140B4F270
 static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
 {
-    for (Object_140B4F200& tLocal4 : *(List_140B4C780*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20))
+    for (DRLG_TILE& tLocal4 : pArg1->ptDrlgTiles->tTiles.tWallTiles)
     {
         if (sub_0000000140B4F200(&tLocal4))
             sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, tLocal4.n08, tLocal4.n0C, (void*)1, 0);
     }
-    for (DRLG_ROOM* pLocal8 : *(List_140B4C740*)((unsigned char*)&pArg1->ptVisibleRooms))
+    for (DRLG_ROOM* pLocal8 : pArg1->ptVisibleRooms)
     {
-        if (pLocal8 != pArg1 && ((Object_140B4F140*)pLocal8->ptDrlgTiles))
+        if (pLocal8 != pArg1 && pLocal8->ptDrlgTiles)
         {
-            for (Object_140B4F270_3* pLocal9 = ((Object_140B4F140*)pLocal8->ptDrlgTiles)->p00; pLocal9; pLocal9 = pLocal9->p10)
+            for (DrlgWarpTiles* pLocal9 = pLocal8->ptDrlgTiles->p00; pLocal9; pLocal9 = pLocal9->p10)
             {
                 if (pLocal9->n00 != 0)
                     continue;
-                Object_140B4F200* pLocal10 = pLocal9->p08;
+                DRLG_TILE* pLocal10 = pLocal9->p08;
                 while (pLocal10)
                 {
                     if (sub_0000000140B4F200(pLocal10))
@@ -637,7 +615,7 @@ static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
                             sub_0000000140B815D0((D2DrlgGridStrc*)pArg2, nLocal11, nLocal12, (void*)1, 0);
                         }
                     }
-                    pLocal10 = pLocal10->p30;
+                    pLocal10 = pLocal10->ptNext;
                 }
             }
         }
@@ -647,7 +625,7 @@ static void sub_0000000140B4F270(DRLG_ROOM* pArg1, void* pArg2)
 // 0x0000000140B4F4D0
 static void sub_0000000140B4F4D0(DRLG_ROOM* pArg1)
 {
-    for (Object_140B4F200& tLocal4 : *(List_140B4C780*)(&((Object_140B4F140*)pArg1->ptDrlgTiles)->n20))
+    for (DRLG_TILE& tLocal4 : pArg1->ptDrlgTiles->tTiles.tWallTiles)
     {
         int nLocal5 = tLocal4.n08 + pArg1->tCoords.nBackCornerTileX;
         int nLocal6 = tLocal4.n0C + pArg1->tCoords.nBackCornerTileY;

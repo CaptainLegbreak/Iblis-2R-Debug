@@ -1,5 +1,5 @@
 // Source/D2Client/UI/trade.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 132 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 114 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -15,10 +15,8 @@
 #include "D2Client/Types.h"
 
 
-struct Class_1406AF010;
 struct D2InventoryStrc;
 struct D2ItemSpotStrc;
-struct Element_1406AF080;
 struct Group_1406AD1D0_4;
 struct Group_1406AD990_3;
 struct Made_1403837F0;
@@ -32,10 +30,7 @@ struct Object_1406A5160_2;
 struct Object_1406A5210;
 struct Object_1406A5900_1;
 struct Object_1406A6490;
-struct Object_1406A6490_2;
-struct Object_1406A6490_3;
 struct Object_1406A6490_4;
-struct Object_1406A6850_2;
 struct Object_1406A6C80;
 struct Object_1406A6C80_1;
 struct Object_1406A7000_1;
@@ -54,7 +49,6 @@ struct Object_1406A72F0_19;
 struct Object_1406A72F0_1;
 struct Object_1406A72F0_20;
 struct Object_1406A72F0_2;
-struct Object_1406A72F0_3;
 struct Object_1406A72F0_4;
 struct Object_1406A72F0_5;
 struct Object_1406A72F0_8;
@@ -62,7 +56,6 @@ struct Object_1406A7C30;
 struct Object_1406A7C80;
 struct Object_1406A7D90;
 struct Object_1406A7D90_1;
-struct Object_1406A7D90_4;
 struct Object_1406A7D90_5;
 struct Object_1406A7FE0;
 struct Object_1406A7FE0_1;
@@ -74,25 +67,15 @@ struct Object_1406A8950;
 struct Object_1406A8DA0_2;
 struct Object_1406A8E30_2;
 struct Object_1406A9220;
-struct Object_1406A9E80_1;
 struct Object_1406A9E80_2;
 struct Object_1406AA210;
 struct Object_1406AA210_2;
-struct Object_1406AA3F0;
-struct Object_1406AA680;
 struct Object_1406ACCA0;
 struct Object_1406ACF80;
 struct Object_1406AD060_1;
 struct Object_1406AD150;
-struct Object_1406AD1D0_1;
-struct Object_1406AD1D0_3;
-struct Object_1406AD570_1;
 struct Object_1406AD660;
 struct Object_1406AD660_1;
-struct Object_1406AD990_1;
-struct Object_1406AD990_2;
-struct Object_1406ADCE0_1;
-struct Object_1406ADCE0_2;
 struct Object_1406ADDD0;
 struct Object_1406ADE40;
 struct Object_1406ADE40_1;
@@ -134,7 +117,6 @@ struct Object_140A71E90_3;
 struct Object_1419F3AF0;
 struct Object_1419F3B90;
 struct PropertyStore;
-struct Vector_1406AF080;
 
 enum class Byte : unsigned char {};
 
@@ -182,11 +164,77 @@ struct Object_1406ACD10_2
 {
     char _unk0x00[0x19];
 };
-struct Object_1406AA680
+// What a player offers: an item as the other side is to see it.
+struct TradeItem
 {
+    TradeItem(int nItemId, unsigned int dwItemFlags, int nClass, unsigned char nX, unsigned char nY)
+        : n00(nItemId), n04(dwItemFlags), n08(nClass), n0C(nX), n0D(nY) {}
+
+    int n00;                                // 0x00
+    unsigned int n04;                       // 0x04
+    int n08;                                // 0x08
+    unsigned char n0C;                      // 0x0C
+    unsigned char n0D;                      // 0x0D
+};
+// The same with the item's place in the trade's grid.
+struct TradeGridItem
+{
+    TradeGridItem(unsigned int nItemId, unsigned int dwItemFlags, int nClass, unsigned short nX, unsigned short nY)
+        : n00(nItemId), n04(dwItemFlags), n08(nClass), n0C(nX), n0E(nY) {}
+
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    unsigned short n0C;                     // 0x0C
+    unsigned short n0E;                     // 0x0E
+};
+#pragma pack(push, 1)
+// An item that is to be taken over, and where to.
+struct TradeAcceptItem
+{
+    TradeAcceptItem(int nItemId, unsigned int dwItemFlags, int nClass, unsigned short nX, unsigned short nY, int nParentId)
+        : n00(nItemId), n04(dwItemFlags), n08(nClass), n0C(nX), n0E(nY), n10(nParentId), n14(0), n15(0) {}
+
+    int n00;                                // 0x00
+    int n04;                                // 0x04
+    int n08;                                // 0x08
+    unsigned short n0C;                     // 0x0C
+    unsigned short n0E;                     // 0x0E
+    int n10;                                // 0x10
+    unsigned char n14;                      // 0x14
+    int n15;                                // 0x15
+};
+// An item of one's own that has moved while the trade was open.
+struct TradeMovedItem
+{
+    TradeMovedItem(int nItemId, unsigned char nMode, unsigned char nBodyLoc, unsigned char nPage, unsigned char nX, unsigned char nY)
+        : n00(nItemId), n04(nMode), n05(nBodyLoc), n06(nPage), n07(nX), n08(nY) {}
+
     int n00;                                // 0x00
     unsigned char n04;                      // 0x04
-    char _unk0x05[0xF];
+    unsigned char n05;                      // 0x05
+    unsigned char n06;                      // 0x06
+    unsigned char n07;                      // 0x07
+    unsigned char n08;                      // 0x08
+};
+#pragma pack(pop)
+// sgSnapShotInvLocs: where every item was before the trade.
+struct TradeSnapShotItem
+{
+    struct Location
+    {
+        Location() = default;
+        Location(int nPage, int nX);
+        int n00, n04, n08, n0C;
+    };
+
+    int n00;                                // 0x00
+    Location tLoc;                          // 0x04
+};
+struct TradePlace
+{
+    unsigned short n00;                     // 0x00
+    unsigned short n02;                     // 0x02
 };
 struct Object_1406A6C80
 {
@@ -194,15 +242,7 @@ struct Object_1406A6C80
     int n04;                                // 0x04
     int n08;                                // 0x08
     char _unk0x0C[0x4];
-    unsigned char n10;                      // 0x10
-};
-struct Object_1406A6490_3
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    unsigned char n0C;                      // 0x0C
-    unsigned char n0D;                      // 0x0D
+    blz::vector<TradeItem> tItems;          // 0x10
 };
 struct Object_1406AA210
 {
@@ -248,10 +288,6 @@ struct Object_1406AD150
 struct Object_1406A50C0_1
 {
     void* _unk0x00[3];
-};
-struct Class_1406AF010
-{
-    void* operator[](void*);   // 0x00000001406AF010
 };
 struct D2ItemSpotStrc
 {
@@ -301,27 +337,9 @@ struct Object_1406A5900_1
 {
     void* _unk0x00[3];
 };
-struct Object_1406A6490_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    unsigned char n0C;                  // 0x0C
-    char _unk0x0D[0x1];
-    unsigned char n0E;                  // 0x0E
-};
 struct Object_1406A6490_4
 {
     char _unk0x00[0x3];
-};
-struct Object_1406A6850_2
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    unsigned char n0C;                  // 0x0C
-    char _unk0x0D[0x1];
-    unsigned char n0E;                  // 0x0E
 };
 #pragma pack(push, 1)
 struct Object_1406A6C80_1
@@ -438,10 +456,6 @@ struct Object_1406A72F0_20
     unsigned char n07;                  // 0x07
     unsigned char n08;                  // 0x08
 };
-struct Object_1406A72F0_3
-{
-    void* _unk0x00[3];
-};
 struct Object_1406A72F0_4
 {
     void* _unk0x00[2];
@@ -485,10 +499,6 @@ struct Object_1406A7D90_5
 {
     char _unk0x00[16];
 };
-struct Object_1406A7D90_4
-{
-    long long _unk0x00[2];
-};
 struct Object_1406A7FE0
 {
     char _unk0x00[0x19];
@@ -529,13 +539,6 @@ struct Object_1406A9220
     Object_1406A9220(int, int, int);
     long long _unk0x00[17];
 };
-struct Object_1406A9E80_1
-{
-    unsigned short n00;                 // 0x00
-    unsigned char n02;                  // 0x02
-    char _unk0x03[0x1];
-    unsigned char n04;                  // 0x04
-};
 struct Object_1406A9E80_2
 {
     int n00;                            // 0x00
@@ -552,14 +555,6 @@ struct Object_1406AA210_2
     int _unk0x08;
     int n0C;                            // 0x0C
 };
-struct Object_1406AA3F0
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-    unsigned char _unk0x05;
-    unsigned short _unk0x06;
-    void* _unk0x08[2];
-};
 struct Object_1406ACCA0
 {
     char _unk0x00[0x4];
@@ -571,18 +566,6 @@ struct Object_1406ACF80
 struct Object_1406AD060_1
 {
     char _unk0x00[0x9];
-};
-struct Object_1406AD1D0_1
-{
-    char _unk0x00[0x19];
-};
-struct Object_1406AD1D0_3
-{
-    unsigned short n00;                 // 0x00
-};
-struct Object_1406AD570_1
-{
-    char _unk0x00[0x4];
 };
 struct Object_1406AD660
 {
@@ -597,22 +580,6 @@ struct Object_1406AD660_1
 struct Object_1406AD7E0_1
 {
     char _unk0x00[0x9];
-};
-struct Object_1406AD990_1
-{
-    long long _unk0x00[2];
-};
-struct Object_1406AD990_2
-{
-    unsigned short n00;                 // 0x00
-};
-struct Object_1406ADCE0_1
-{
-    char _unk0x00[0x14];
-};
-struct Object_1406ADCE0_2
-{
-    char _unk0x00[0x14];
 };
 struct Object_1406ADDD0
 {
@@ -816,14 +783,9 @@ struct Object_1419F3B90
 {
     void* _unk0x00[5];
 };
-struct Vector_1406AF080
-{
-    Element_1406AF080& operator[](unsigned long long);   // 0x00000001406AF080
-    void* _unk0x00[1];
-};
-
 extern int g_0000000149E89D48;   // 0x0000000149E89D48
-extern char g_0000000149E89C98[];   // 0x0000000149E89C98
+extern blz::vector<TradeSnapShotItem> g_0000000149E89C98;   // 0x0000000149E89C98
+// iblis: differs the list's own type
 extern int g_0000000149E89D4C;   // 0x0000000149E89D4C
 extern int g_0000000149E89D60;   // 0x0000000149E89D60
 extern char g_0000000149E89D6C[];   // 0x0000000149E89D6C
@@ -849,7 +811,8 @@ extern int g_0000000149E89CBC;   // 0x0000000149E89CBC
 extern int g_0000000149E89CC0;   // 0x0000000149E89CC0
 extern unsigned char g_0000000149E89D10;   // 0x0000000149E89D10
 extern int g_0000000149E89CF0;   // 0x0000000149E89CF0
-extern char g_0000000149E89C80[];   // 0x0000000149E89C80
+extern blz::vector<unsigned char> g_0000000149E89C80;   // 0x0000000149E89C80
+// iblis: differs the list's own type
 extern int g_0000000149E89CC4;   // 0x0000000149E89CC4
 extern int g_0000000149E89CEC;   // 0x0000000149E89CEC
 extern unsigned int g_0000000149E89D78;   // 0x0000000149E89D78
@@ -877,7 +840,7 @@ static void sub_00000001406A5DD0();
 static void* sub_00000001406A6090(unsigned char nArg1);
 static bool sub_00000001406A6220();
 static int sub_00000001406A63B0();
-static void* sub_00000001406A6850(void* pArg1, Object_1406A6C80* pArg2, void* pArg3, void* pArg4);
+static void* sub_00000001406A6850(void* pArg1, Object_1406A6C80* pArg2, void* pArg3, const blz::vector<TradeAcceptItem>* pArg4);
 static bool sub_00000001406A6C80(Object_1406A6C80* pArg1, Object_1406A6C80_1* pArg2);
 static void sub_00000001406A6D00(Object_1406A6C80* pArg1);
 static void sub_00000001406A6D90();
@@ -892,16 +855,16 @@ static bool sub_00000001406A7BB0();
 static void sub_00000001406A7C10();
 static void sub_00000001406A7C30(Object_1406A7C30* pArg1);
 static bool sub_00000001406A7C80();
-static bool sub_00000001406A7D90(void* pArg1, void* pArg2);
-static unsigned char sub_00000001406A7FE0(void* pArg1, void* pArg2);
+static bool sub_00000001406A7D90(void* pArg1, blz::vector<TradeGridItem>* pArg2);
+static unsigned char sub_00000001406A7FE0(blz::vector<TradeAcceptItem>* pArg1, blz::vector<TradeMovedItem>* pArg2);
 static bool sub_00000001406A8360();
 static void sub_00000001406A8480();
 static void sub_00000001406A8590(int nArg1);
 static void sub_00000001406A86B0();
 static void sub_00000001406A87E0(int nArg1);
 static void sub_00000001406A88D0();
-static int sub_00000001406A8950(Object_1406A8950* pArg1, void* pArg2);
-static bool sub_00000001406A8E30(Object_1406A9E80* pArg1);
+static int sub_00000001406A8950(Object_1406A8950* pArg1, blz::vector<TradeAcceptItem>* pArg2);
+static bool sub_00000001406A8E30(blz::vector<TradePlace>* pArg1);
 static void* sub_00000001406A9080(unsigned char nArg1, unsigned char nArg2);
 static void sub_00000001406A9220();
 static void sub_00000001406A9410();
@@ -914,14 +877,14 @@ static void sub_00000001406A9820();
 static void sub_00000001406A9870();
 static void* sub_00000001406A98C0();
 static void sub_00000001406A9960();
-static void sub_00000001406A9A70(void* pArg1);
-static void sub_00000001406A9BA0(void* pArg1, void* pArg2);
-static bool sub_00000001406A9CF0(void* pArg1);
-static bool sub_00000001406A9E80(void* pArg1);
-static void sub_00000001406AA210(void* pArg1);
-static void sub_00000001406AA3F0(void* pArg1, void* pArg2);
+static void sub_00000001406A9A70(blz::vector<TradeGridItem>* pArg1);
+static void sub_00000001406A9BA0(void* pArg1, blz::vector<TradeAcceptItem>* pArg2);
+static bool sub_00000001406A9CF0(blz::vector<TradeAcceptItem>* pArg1);
+static bool sub_00000001406A9E80(blz::vector<TradeAcceptItem>* pArg1);
+static void sub_00000001406AA210(blz::vector<TradeMovedItem>* pArg1);
+static void sub_00000001406AA3F0(void* pArg1, blz::vector<TradeSnapShotItem>* pArg2);
 static void sub_00000001406AA590(UNIT* pArg1);
-static void sub_00000001406AA680(void* pArg1, void* pArg2);
+static void sub_00000001406AA680(void* pArg1, blz::vector<TradeSnapShotItem>* pArg2);
 static void sub_00000001406AA8C0();
 static bool sub_00000001406AAA90();
 static bool sub_00000001406AABF0(unsigned char nArg1);
@@ -949,7 +912,7 @@ void sub_00000001406A4600()
 void sub_00000001406A4640()
 {
     sub_00000001406A7C10();
-    sub_00000001406B32C0(g_0000000149E89C98, (void*)100);
+    g_0000000149E89C98.reserve(100);
     void* pLocal1 = UISystem::GetPropertyStore();
     *(unsigned char*)g_0000000149E89D6C = (unsigned char)sub_000000014040C970(pLocal1, (void*)0xF2D7CF8E9CC08212ULL);
     g_0000000149E89D4C = 0;
@@ -1048,8 +1011,7 @@ void* sub_00000001406A4C50()
 // 0x00000001406A4CF0
 void sub_00000001406A4CF0(int nArg1)
 {
-    Object_1406A4CF0 tLocal1;
-    sub_00000001406AE890(&tLocal1);
+    blz::vector<TradeAcceptItem> tLocal1;
     if (!sub_00000001406A9E80(&tLocal1))
     {
         sub_00000001406A9690();
@@ -1059,18 +1021,15 @@ void sub_00000001406A4CF0(int nArg1)
     }
     else
     {
-        Object_1406AD7E0 tLocal4;
-        sub_00000001406AE8C0(&tLocal4);
+        blz::vector<TradeMovedItem> tLocal4;
         sub_00000001406AA210(&tLocal4);
         if (!sub_00000001406A7FE0(&tLocal1, &tLocal4))
         {
             sub_00000001406A7C80();
         }
-        sub_00000001406AED60(&tLocal4);
     }
-    sub_00000001406AED40(&tLocal1);
     return;
-    sub_00000001406AED40(&tLocal1);
+    tLocal1.blz::vector<TradeAcceptItem>::~vector();
 }
 
 // 0x00000001406A4DA0
@@ -1079,7 +1038,7 @@ void sub_00000001406A4DA0()
     if (!sub_00000001406A8360())
     {
 #line 1988 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        BC_ASSERT_TEXT(!sub_00000001406B36A0(g_0000000149E89C98), "sgSnapShotInvLocs.size() == 0");
+        BC_ASSERT_TEXT(g_0000000149E89C98.size() == 0, "sgSnapShotInvLocs.size() == 0");
         sub_00000001406A9820();
     }
 }
@@ -1087,8 +1046,7 @@ void sub_00000001406A4DA0()
 // 0x00000001406A4E00
 void sub_00000001406A4E00()
 {
-    Object_1406A4CF0 tLocal1;
-    sub_00000001406AE890(&tLocal1);
+    blz::vector<TradeAcceptItem> tLocal1;
     if (!sub_00000001406A9E80(&tLocal1))
     {
         sub_00000001406A9690();
@@ -1098,18 +1056,15 @@ void sub_00000001406A4E00()
     }
     else
     {
-        Object_1406AD7E0 tLocal4;
-        sub_00000001406AE8C0(&tLocal4);
+        blz::vector<TradeMovedItem> tLocal4;
         sub_00000001406AA210(&tLocal4);
-        if (!((bool(*)(void*, void*))sub_00000001406A7FE0)(&tLocal1, &tLocal4))
+        if (!((bool(*)(blz::vector<TradeAcceptItem>*, blz::vector<TradeMovedItem>*))sub_00000001406A7FE0)(&tLocal1, &tLocal4))
         {
             sub_00000001406A7C80();
         }
-        sub_00000001406AED60(&tLocal4);
     }
-    sub_00000001406AED40(&tLocal1);
     return;
-    sub_00000001406AED40(&tLocal1);
+    tLocal1.blz::vector<TradeAcceptItem>::~vector();
 }
 
 // 0x00000001406A4EB0
@@ -1163,8 +1118,7 @@ void sub_00000001406A4FE0(int nArg1)
         g_0000000149E89D60 = nArg1;
     Object_1406AEA30_inA4FE0 tLocal2;
     ((void*(*)(Object_1406AEA30_inA4FE0*))sub_00000001406AEA30)(&tLocal2);
-    Object_1406A4FE0 tLocal3;
-    sub_00000001406AE8F0(&tLocal3);
+    blz::vector<TradeGridItem> tLocal3;
     sub_00000001406A9A70(&tLocal3);
     if (sub_00000001406A7D90(&tLocal2, &tLocal3))
     {
@@ -1176,7 +1130,6 @@ void sub_00000001406A4FE0(int nArg1)
         ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"\"trade.cpp\"", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x86F, (char const*)"TradeSetLocalGold, to many trade offers; size");
         ((void(*)())sub_00000001406A7C80)();
     }
-    sub_00000001406AED80(&tLocal3);
 }
 
 // 0x00000001406A50C0
@@ -1283,8 +1236,7 @@ void sub_00000001406A5350(int nArg1)
 // 0x00000001406A5440
 void sub_00000001406A5440(void* pArg1)
 {
-    Object_1406A4CF0 tLocal1;
-    sub_00000001406AE890(&tLocal1);
+    blz::vector<TradeAcceptItem> tLocal1;
     sub_00000001406A9CF0(&tLocal1);
     switch (sub_00000001406A8950((Object_1406A8950*)pArg1, &tLocal1))
     {
@@ -1300,7 +1252,6 @@ void sub_00000001406A5440(void* pArg1)
     case 4:
         sub_00000001406A96C0();
     }
-    sub_00000001406AED40(&tLocal1);
 }
 
 // 0x00000001406A54C0
@@ -1313,7 +1264,7 @@ void sub_00000001406A54C0(Object_1406A7C30* pArg1)
     sub_00000001406AA590(playerUnit);
     g_0000000149E89D48 = 0;
     sub_00000001406B1F70(g_0000000149E89D18);
-    sub_00000001406B20D0(g_0000000149E89C98);
+    g_0000000149E89C98.clear();
     PropertyStore* pLocal2 = UISystem::GetPropertyStore();
     ((void(*)(PropertyStore*, unsigned long long, const bool&))sub_00000001404A9F60)(pLocal2, -948060985116032494LL, *(bool const*)g_0000000149E89D6C);
     sub_00000001406A7C30(pArg1);
@@ -1382,8 +1333,8 @@ void sub_00000001406A5890()
     void* hPlayer = UnitGetControl(UnitGetControlIndex());
 #line 1384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
     BC_ASSERT(hPlayer);
-    sub_00000001406B20D0(g_0000000149E89C98);
-    sub_00000001406AA3F0(hPlayer, g_0000000149E89C98);
+    g_0000000149E89C98.clear();
+    sub_00000001406AA3F0(hPlayer, &g_0000000149E89C98);
 }
 
 // 0x00000001406A5900
@@ -1435,8 +1386,7 @@ void sub_00000001406A5BA0()
 {
     Object_1406AEA30_inA5BA0 tLocal1;
     ((void*(*)(Object_1406AEA30_inA5BA0*))sub_00000001406AEA30)(&tLocal1);
-    Object_1406A4FE0 tLocal2;
-    sub_00000001406AE8F0(&tLocal2);
+    blz::vector<TradeGridItem> tLocal2;
     sub_00000001406A9A70(&tLocal2);
     if (sub_00000001406A7D90(&tLocal1, &tLocal2))
     {
@@ -1448,7 +1398,6 @@ void sub_00000001406A5BA0()
         ((void(*)(const char*, int, const char*, int, const char*, ...))LogWrite)((char const*)"\"trade.cpp\"", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x68D, (char const*)"ClientTradeGridUpdated, to many trade offers; size");
         ((void(*)())sub_00000001406A7C80)();
     }
-    sub_00000001406AED80(&tLocal2);
 }
 
 // 0x00000001406A5C40
@@ -1577,41 +1526,35 @@ int sub_00000001406A6460()
 }
 
 // 0x00000001406A6490
-void* sub_00000001406A6490(void* pArg1, void* pArg2, unsigned long long nArg3)
+void* sub_00000001406A6490(void* pArg1, const blz::vector<TradeGridItem>* pArg2, unsigned long long nArg3)
 {
     Object_1406A6490 tLocal1;
     sub_00000001406AEA30((Object_1406AEA30*)(&tLocal1));
     Object_1406A6C80* pLocal2 = (Object_1406A6C80*)(&g_0000000149E89CE8);
     int nLocal3 = 0;
-    for (; (unsigned long long)(long long)nLocal3 < nArg3 && (void*)(long long)nLocal3 < sub_00000001406B3680(&pLocal2->n10); ++nLocal3)
+    for (; (unsigned long long)(long long)nLocal3 < nArg3 && nLocal3 < pLocal2->tItems.size(); ++nLocal3)
     {
         
-        if (((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal3))->n00 != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pLocal2->n10))[(void*)(long long)nLocal3])->n00 || (((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal3))->n08 != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pLocal2->n10))[(void*)(long long)nLocal3])->n08) || (((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal3))->n04 != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pLocal2->n10))[(void*)(long long)nLocal3])->n04) || (((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal3))->n0C != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pLocal2->n10))[(void*)(long long)nLocal3])->n0C) || (((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal3))->n0E != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pLocal2->n10))[(void*)(long long)nLocal3])->n0D))
+        if ((*pArg2)[nLocal3].n00 != pLocal2->tItems[nLocal3].n00 || ((*pArg2)[nLocal3].n08 != pLocal2->tItems[nLocal3].n08) || ((*pArg2)[nLocal3].n04 != pLocal2->tItems[nLocal3].n04) || ((unsigned char)(*pArg2)[nLocal3].n0C != pLocal2->tItems[nLocal3].n0C) || ((unsigned char)(*pArg2)[nLocal3].n0E != pLocal2->tItems[nLocal3].n0D))
         {
             tLocal1.n00 = 1;
         }
     }
-    if ((void*)nArg3 > sub_00000001406B3680(&pLocal2->n10))
+    if (nArg3 > pLocal2->tItems.size())
     {
         tLocal1.n01 = 1;
     }
-    if ((void*)nArg3 < sub_00000001406B3680(&pLocal2->n10))
+    if (nArg3 < pLocal2->tItems.size())
     {
         tLocal1.n02 = 1;
     }
     if (tLocal1.n00 || tLocal1.n01 || tLocal1.n02)
     {
-        sub_00000001406B2070(&pLocal2->n10);
+        pLocal2->tItems.clear();
         int nLocal9 = 0;
         for (; (unsigned long long)(long long)nLocal9 < nArg3; ++nLocal9)
         {
-            void* pLocal10 = &pLocal2->n10;
-            unsigned char nLocal11 = ((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal9))->n0E;
-            unsigned char nLocal12 = ((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal9))->n0C;
-            void* pLocal13 = &((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal9))->n08;
-            void* pLocal14 = &((Object_1406A6490_2*)sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal9))->n04;
-            void* pLocal15 = sub_00000001406AF0F0(pArg2, (void*)(long long)nLocal9);
-            sub_00000001406AD660((Object_1406AD660*)pLocal10, pLocal15, pLocal14, pLocal13, &nLocal12, &nLocal11);
+            pLocal2->tItems.emplace_back((*pArg2)[nLocal9].n00, (*pArg2)[nLocal9].n04, (*pArg2)[nLocal9].n08, (unsigned char)(*pArg2)[nLocal9].n0C, (unsigned char)(*pArg2)[nLocal9].n0E);
         }
     }
     *(Object_1406A6490_4*)pArg1 = *(Object_1406A6490_4*)(&tLocal1);
@@ -1619,39 +1562,33 @@ void* sub_00000001406A6490(void* pArg1, void* pArg2, unsigned long long nArg3)
 }
 
 // 0x00000001406A6850
-static void* sub_00000001406A6850(void* pArg1, Object_1406A6C80* pArg2, void* pArg3, void* pArg4)
+static void* sub_00000001406A6850(void* pArg1, Object_1406A6C80* pArg2, void* pArg3, const blz::vector<TradeAcceptItem>* pArg4)
 {
     Object_1406A6490 tLocal1;
     sub_00000001406AEA30((Object_1406AEA30*)(&tLocal1));
     int nLocal2 = 0;
-    for (; (void*)(long long)nLocal2 < sub_00000001406B36C0(pArg4) && (void*)(long long)nLocal2 < sub_00000001406B3680(&pArg2->n10); ++nLocal2)
+    for (; nLocal2 < pArg4->size() && nLocal2 < pArg2->tItems.size(); ++nLocal2)
     {
-        if (((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal2))->n00 != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pArg2->n10))[(void*)(long long)nLocal2])->n00 || (((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal2))->n08 != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pArg2->n10))[(void*)(long long)nLocal2])->n08) || (((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal2))->n04 != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pArg2->n10))[(void*)(long long)nLocal2])->n04) || (((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal2))->n0C != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pArg2->n10))[(void*)(long long)nLocal2])->n0C) || (((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal2))->n0E != ((Object_1406A6490_3*)(*((Class_1406AF010*)&pArg2->n10))[(void*)(long long)nLocal2])->n0D))
+        if ((*pArg4)[nLocal2].n00 != pArg2->tItems[nLocal2].n00 || ((*pArg4)[nLocal2].n08 != pArg2->tItems[nLocal2].n08) || ((*pArg4)[nLocal2].n04 != pArg2->tItems[nLocal2].n04) || ((unsigned char)(*pArg4)[nLocal2].n0C != pArg2->tItems[nLocal2].n0C) || ((unsigned char)(*pArg4)[nLocal2].n0E != pArg2->tItems[nLocal2].n0D))
         {
             tLocal1.n00 = 1;
         }
     }
-    if (sub_00000001406B36C0(pArg4) > sub_00000001406B3680(&pArg2->n10))
+    if (pArg4->size() > pArg2->tItems.size())
     {
         tLocal1.n01 = 1;
     }
-    if (sub_00000001406B36C0(pArg4) < sub_00000001406B3680(&pArg2->n10))
+    if (pArg4->size() < pArg2->tItems.size())
     {
         tLocal1.n02 = 1;
     }
     if (tLocal1.n00 || tLocal1.n01 || tLocal1.n02)
     {
-        sub_00000001406B2070(&pArg2->n10);
+        pArg2->tItems.clear();
         int nLocal8 = 0;
-        for (; (void*)(long long)nLocal8 < sub_00000001406B36C0(pArg4); ++nLocal8)
+        for (; nLocal8 < pArg4->size(); ++nLocal8)
         {
-            void* pLocal9 = &pArg2->n10;
-            unsigned char nLocal10 = ((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal8))->n0E;
-            unsigned char nLocal11 = ((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal8))->n0C;
-            void* pLocal12 = &((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal8))->n08;
-            void* pLocal13 = &((Object_1406A6850_2*)&((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal8))->n04;
-            void* pLocal14 = &((Vector_1406AF080*)pArg4)->operator[]((long long)nLocal8);
-            sub_00000001406AD660((Object_1406AD660*)pLocal9, pLocal14, pLocal13, pLocal12, &nLocal11, &nLocal10);
+            pArg2->tItems.emplace_back((*pArg4)[nLocal8].n00, (*pArg4)[nLocal8].n04, (*pArg4)[nLocal8].n08, (unsigned char)(*pArg4)[nLocal8].n0C, (unsigned char)(*pArg4)[nLocal8].n0E);
         }
     }
     *(Object_1406A6490*)pArg1 = *(Object_1406A6490*)(&tLocal1);
@@ -1675,9 +1612,8 @@ static void sub_00000001406A6D00(Object_1406A6C80* pArg1)
     pArg1->n00 = -1;
     pArg1->n04 = 0;
     pArg1->n08 = 0;
-    sub_00000001406B2070(&pArg1->n10);
-    void* pLocal1 = &pArg1->n10;
-    sub_00000001406B3200(pLocal1, (void*)100);
+    pArg1->tItems.clear();
+    pArg1->tItems.reserve(100);
 }
 
 // 0x00000001406A6D90
@@ -1777,8 +1713,7 @@ static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* 
     pArg2->n00 = pArg1->n00;
     void* pLocal2 = &pArg1->n0E;
     unsigned char nLocal3 = pArg1->n0C;
-    Object_1406A72F0_3 tLocal4;
-    sub_00000001406AE7D0(&tLocal4);
+    blz::vector<Object_1406AF9D0*> tLocal4;
     void* pLocal5 = 0;
     Object_1406A72F0_5 tLocal6;
     Object_1406A72F0_4 tLocal7;
@@ -1804,18 +1739,16 @@ static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* 
     sub_00000001406AE0B0((Object_1406AE0B0*)(&tLocal14), &pLocal2, &nLocal3);
     Object_1406A72F0_13 tLocal15;
     sub_00000001406AE2F0(&tLocal15, &pLocal2, &nLocal3);
-    void* pLocal16 = &tLocal4;
-    Object_1406A72F0_14* pLocal17 = (Object_1406A72F0_14*)sub_00000001406B1E90(pLocal16);
-    void* pLocal18 = sub_00000001406B2470(pLocal16);
+    auto& tList = tLocal4;
+    Object_1406A72F0_14* pLocal17 = (Object_1406A72F0_14*)tList.begin();
+    void* pLocal18 = tList.end();
     for (; pLocal17 != pLocal18; pLocal17 = (Object_1406A72F0_14*)(&pLocal17->n08))
     {
         Object_1406A72F0_15 tLocal19;
         tLocal19.p00 = (Object_1406A72F0_18*)pLocal17;
         if (&((Object_1406A72F0_16*)BITMANIP_GetSize((Object_1419F3B90*)(&tLocal13)))->n06 >= (void*)509)
         {
-            unsigned char nLocal20 = 0;
-            sub_00000001406AECC0(&tLocal4);
-            return *(bool*)&nLocal20;
+            return false;
         }
         ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(&tLocal13, tLocal19.p00->p00->n00, (void*)32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 429);
         int nLocal21 = tLocal19.p00->p00->n08;
@@ -1828,9 +1761,7 @@ static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* 
         {
             if (&((Object_1406A72F0_16*)BITMANIP_GetSize((Object_1419F3B90*)(&tLocal13)))->n01 >= (void*)509)
             {
-                unsigned char nLocal23 = 0;
-                sub_00000001406AECC0(&tLocal4);
-                return *(bool*)&nLocal23;
+                return false;
             }
             unsigned char nLocal24 = (unsigned char)(long long)sub_00000001406AF470((Object_1406AE0B0*)(&tLocal14), tLocal19.p00->p00->n00);
             ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(&tLocal13, nLocal24, (void*)3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 442);
@@ -1838,9 +1769,7 @@ static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* 
             {
                 if (&((Object_1406A72F0_16*)BITMANIP_GetSize((Object_1419F3B90*)(&tLocal13)))->n04 >= (void*)509)
                 {
-                    unsigned char nLocal25 = 0;
-                    sub_00000001406AECC0(&tLocal4);
-                    return *(bool*)&nLocal25;
+                    return false;
                 }
                 ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(&tLocal13, sub_00000001406AFB10((Object_1406AFB10_3*)(&tLocal15), tLocal19.p00->p00->n00), (void*)32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 450);
             }
@@ -1853,9 +1782,7 @@ static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* 
     {
         if (&((Object_1406A72F0_16*)BITMANIP_GetSize((Object_1419F3B90*)(&tLocal13)))->n06 >= (void*)509)
         {
-            unsigned char nLocal29 = 0;
-            sub_00000001406AECC0(&tLocal4);
-            return *(bool*)&nLocal29;
+            return false;
         }
         Object_1406A72F0_20* pLocal30 = (Object_1406A72F0_20*)(&((Object_1406A72F0_19*)pLocal26)[(unsigned int)nLocal28]);
         ((void(*)(void*, int, void*, void*, int))BitBufferPushInt)(&tLocal13, pLocal30->n00, (void*)32, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 465);
@@ -1875,9 +1802,7 @@ static bool sub_00000001406A72F0(Object_1406A72F0_2* pArg1, Object_1406A72F0_1* 
         }
     }
     pArg2->n01 = (unsigned short)(long long)BITMANIP_GetSize((Object_1419F3B90*)(&tLocal13));
-    unsigned char nLocal32 = 1;
-    sub_00000001406AECC0(&tLocal4);
-    return *(bool*)&nLocal32;
+    return true;
 }
 
 // 0x00000001406A7AD0
@@ -1901,7 +1826,7 @@ static bool sub_00000001406A7BB0()
 // 0x00000001406A7C10
 static void sub_00000001406A7C10()
 {
-    sub_00000001403990B0(g_0000000149E89C80, (void*)0x400);
+    g_0000000149E89C80.reserve(0x400);
 }
 
 // 0x00000001406A7C30
@@ -1935,14 +1860,14 @@ static bool sub_00000001406A7C80()
 }
 
 // 0x00000001406A7D90
-static bool sub_00000001406A7D90(void* pArg1, void* pArg2)
+static bool sub_00000001406A7D90(void* pArg1, blz::vector<TradeGridItem>* pArg2)
 {
 #line 574 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
     BC_ASSERT_TEXT(g_0000000149E89CB8, "sTradeState.nActiveTradeId != 0");
     unsigned char nLocal1 = 0;
     void* pLocal2 = (void*)30;
     unsigned long long nLocal3 = 0;
-    nLocal3 = sub_00000001406B3700(pArg2) < (void*)255 ? (unsigned long long)sub_00000001406B3700(pArg2) : 255;
+    nLocal3 = pArg2->size() < 255 ? pArg2->size() : 255;
     if (nLocal3 > 0)
     {
         pLocal2 = &((Object_1406A7D90*)pLocal2)[(nLocal3 - 1)].n00;
@@ -1950,17 +1875,17 @@ static bool sub_00000001406A7D90(void* pArg1, void* pArg2)
     Object_1406A7D90_1 tLocal4;
     tLocal4 = By_A7D90::sub_00000001406A6490(pArg2, (void*)nLocal3);
     *(Object_1406A7D90_1*)pArg1 = tLocal4;
-    sub_00000001404863D0((Object_1404863D0*)g_0000000149E89C80);
-    sub_00000001403990B0(g_0000000149E89C80, pLocal2);
-    Object_1406ACEA0* pLocal5 = (Object_1406ACEA0*)sub_0000000140486430(g_0000000149E89C80);
+    g_0000000149E89C80.clear();
+    g_0000000149E89C80.reserve((unsigned long long)pLocal2);
+    Object_1406ACEA0* pLocal5 = (Object_1406ACEA0*)g_0000000149E89C80.data();
     memset(pLocal5, 0, (unsigned long long)pLocal2);
     pLocal5->n00 = (unsigned char)((bool(*)(const Made_1403837F0&))sub_0000000140381860)(Made_1403837F0(43));
     pLocal5->n01 = g_0000000149E89CB8;
     pLocal5->n09 = g_0000000149E89CC0;
     pLocal5->n05 = g_0000000149E89D60;
     pLocal5->n0D = *(unsigned char*)((char*)&nLocal3 + 0);
-    void* pLocal6 = (Object_1406A7D90_4*)sub_00000001406B1F50(pArg2) + (nLocal3);
-    void* pLocal7 = sub_00000001406B1F50(pArg2);
+    void* pLocal6 = pArg2->begin() + nLocal3;
+    void* pLocal7 = pArg2->begin();
     sub_00000001406AD0E0(pLocal7, pLocal6, &((Object_1406A7D90_5*)&pLocal5->n0E)[0]);
     Object_140481A40 tLocal8;
     if (sub_00000001406A7000((Object_1406A7000_1*)pLocal5, (Object_140481A40*)(&tLocal8)))
@@ -1968,38 +1893,38 @@ static bool sub_00000001406A7D90(void* pArg1, void* pArg2)
         sub_0000000140481A40(&tLocal8);
         nLocal1 = 1;
     }
-    sub_00000001404863D0((Object_1404863D0*)g_0000000149E89C80);
+    g_0000000149E89C80.clear();
     return *(bool*)&nLocal1;
 }
 
 // 0x00000001406A7FE0
-static unsigned char sub_00000001406A7FE0(void* pArg1, void* pArg2)
+static unsigned char sub_00000001406A7FE0(blz::vector<TradeAcceptItem>* pArg1, blz::vector<TradeMovedItem>* pArg2)
 {
 #line 617 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
     BC_ASSERT_TEXT(g_0000000149E89CB8, "sTradeState.nActiveTradeId != 0");
     void* pLocal1 = (void*)14;
-    if (sub_00000001406B36C0(pArg1) > (void*)255)
+    if (pArg1->size() > 255)
     {
         LogWrite("\"trade.cpp\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 623, "TradeNet::UpdateAccept, Too many accept items, returning false");
         return 0;
     }
-    if (sub_00000001406B36C0(pArg1) > (void*)0)
+    if (pArg1->size() > 0)
     {
-        pLocal1 = &((Object_1406A7FE0*)pLocal1)[(long long)((char*)sub_00000001406B36C0(pArg1) - 1)];
+        pLocal1 = &((Object_1406A7FE0*)pLocal1)[pArg1->size() - 1];
     }
-    if (sub_00000001406B36E0(pArg2) > (void*)255)
+    if (pArg2->size() > 255)
     {
         LogWrite("\"trade.cpp\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 634, "TradeNet::UpdateAccept, Canceling due to too many move items");
         return 0;
     }
-    if (sub_00000001406B36E0(pArg2) > (void*)0)
+    if (pArg2->size() > 0)
     {
-        pLocal1 = &((Object_1406A7FE0_1*)pLocal1)[(long long)((char*)sub_00000001406B36E0(pArg2) - 1)];
+        pLocal1 = &((Object_1406A7FE0_1*)pLocal1)[pArg2->size() - 1];
     }
     unsigned char nLocal2 = 0;
-    sub_00000001404863D0((Object_1404863D0*)g_0000000149E89C80);
-    sub_00000001403990B0(g_0000000149E89C80, pLocal1);
-    Object_1406A8360* pLocal3 = (Object_1406A8360*)sub_0000000140486430(g_0000000149E89C80);
+    g_0000000149E89C80.clear();
+    g_0000000149E89C80.reserve((unsigned long long)pLocal1);
+    Object_1406A8360* pLocal3 = (Object_1406A8360*)g_0000000149E89C80.data();
     memset(pLocal3, 0, (unsigned long long)pLocal1);
     int nLocal4 = 44;
     int nLocal5;
@@ -2008,15 +1933,15 @@ static unsigned char sub_00000001406A7FE0(void* pArg1, void* pArg2)
     pLocal3->n05 = g_0000000149E89CBC;
     void* pLocal6 = UISystem::GetPropertyStore();
     pLocal3->n09 = (unsigned char)sub_000000014040C970(pLocal6, (void*)0x69D7B777A08F2E84ULL);
-    pLocal3->n0C = (unsigned char)(long long)sub_00000001406B36C0(pArg1);
-    pLocal3->n0D = (unsigned char)(long long)sub_00000001406B36E0(pArg2);
+    pLocal3->n0C = (unsigned char)pArg1->size();
+    pLocal3->n0D = (unsigned char)pArg2->size();
     void* pLocal7 = &pLocal3->n0E;
-    void* pLocal8 = (Object_1406ACFE0*)sub_00000001406B1F10(pArg1) + (pLocal3->n0C);
-    void* pLocal9 = sub_00000001406B1F10(pArg1);
+    void* pLocal8 = pArg1->begin() + pLocal3->n0C;
+    void* pLocal9 = pArg1->begin();
     sub_00000001406ACFE0((Object_1406ACFE0*)pLocal9, (Object_1406ACFE0*)pLocal8, (Object_1406A7FE0_4*)pLocal7);
     void* pLocal10 = &((Object_1406A7FE0_4*)pLocal7)[pLocal3->n0C];
-    void* pLocal11 = (Object_1406AD060*)sub_00000001406B1F30(pArg2) + (pLocal3->n0D);
-    void* pLocal12 = sub_00000001406B1F30(pArg2);
+    void* pLocal11 = pArg2->begin() + pLocal3->n0D;
+    void* pLocal12 = pArg2->begin();
     sub_00000001406AD060((Object_1406AD060*)pLocal12, (Object_1406AD060*)pLocal11, (Object_1406AD060_1*)pLocal10);
     Object_140481AD0 tLocal13;
     if (sub_00000001406A72F0((Object_1406A72F0_2*)pLocal3, (Object_1406A72F0_1*)(&tLocal13)))
@@ -2029,7 +1954,7 @@ static unsigned char sub_00000001406A7FE0(void* pArg1, void* pArg2)
         nLocal2 = 0;
         LogWrite("\"trade.cpp\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 672, "TradeNet::UpdateAccept, packing failure; size");
     }
-    sub_00000001404863D0((Object_1404863D0*)g_0000000149E89C80);
+    g_0000000149E89C80.clear();
     return (unsigned char)nLocal2;
 }
 
@@ -2149,7 +2074,7 @@ static void sub_00000001406A88D0()
 }
 
 // 0x00000001406A8950
-static int sub_00000001406A8950(Object_1406A8950* pArg1, void* pArg2)
+static int sub_00000001406A8950(Object_1406A8950* pArg1, blz::vector<TradeAcceptItem>* pArg2)
 {
     LogWrite("\"trade.cpp\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 805, "ClientTradeEventUpdate");
     if (!g_0000000149E89CB8 && g_0000000149E89CB0 == pArg1->n02 && g_0000000149E89CC0 == pArg1->n1B)
@@ -2234,7 +2159,7 @@ int sub_00000001406A8DA0(int nArg1)
 }
 
 // 0x00000001406A8E30
-static bool sub_00000001406A8E30(Object_1406A9E80* pArg1)
+static bool sub_00000001406A8E30(blz::vector<TradePlace>* pArg1)
 {
     Object_140554100 tLocal1 = {};
     UNIT* pLocal2 = UnitGetControl(UnitGetControlIndex());
@@ -2261,8 +2186,8 @@ static bool sub_00000001406A8E30(Object_1406A9E80* pArg1)
             if (!sub_0000000140A71E90(pLocal9, (Object_140A71E90_3*)(&pLocal11), &tLocal8, &tLocal1))
                 return false;
             sub_0000000140A72100(pLocal9, &pLocal11, &tLocal1);
-            void* pLocal12;
-            sub_00000001406AD570(pArg1, &pLocal12);
+            TradePlace tPlace;
+            pArg1->emplace_back(tPlace);
         }
     }
     return true;
@@ -2458,7 +2383,7 @@ static void sub_00000001406A9960()
 }
 
 // 0x00000001406A9A70
-static void sub_00000001406A9A70(void* pArg1)
+static void sub_00000001406A9A70(blz::vector<TradeGridItem>* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x45F);
@@ -2469,12 +2394,12 @@ static void sub_00000001406A9A70(void* pArg1)
         {
             continue;
         }
-        ((void(*)(void*, const int&, const int&, const int&, const unsigned short&, const unsigned short&))sub_00000001406AD990)(pArg1, UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x468), ITEMSDataGetFlags((UNIT*)pLocal3), UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x46A), (unsigned short)UnitGetGameX((UNIT*)pLocal3), (unsigned short)UnitGetGameY((UNIT*)pLocal3));
+        pArg1->emplace_back((unsigned int)UnitGetIdEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x468), (unsigned int)ITEMSDataGetFlags((UNIT*)pLocal3), UnitGetClassEx((UNIT*)pLocal3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x46A), (unsigned short)UnitGetGameX((UNIT*)pLocal3), (unsigned short)UnitGetGameY((UNIT*)pLocal3));
     }
 }
 
 // 0x00000001406A9BA0
-static void sub_00000001406A9BA0(void* pArg1, void* pArg2)
+static void sub_00000001406A9BA0(void* pArg1, blz::vector<TradeAcceptItem>* pArg2)
 {
     void* pLocal1 = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x473);
     if (pLocal1)
@@ -2489,7 +2414,7 @@ static void sub_00000001406A9BA0(void* pArg1, void* pArg2)
 }
 
 // 0x00000001406A9CF0
-static bool sub_00000001406A9CF0(void* pArg1)
+static bool sub_00000001406A9CF0(blz::vector<TradeAcceptItem>* pArg1)
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = UnitGetInventoryEx((UNIT*)pLocal1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4B3);
@@ -2513,20 +2438,17 @@ static bool sub_00000001406A9CF0(void* pArg1)
 }
 
 // 0x00000001406A9E80
-static bool sub_00000001406A9E80(void* pArg1)
+static bool sub_00000001406A9E80(blz::vector<TradeAcceptItem>* pArg1)
 {
-    Object_1406A9E80 tLocal1;
-    sub_00000001406AE860(&tLocal1);
-    if (!sub_00000001406A8E30((Object_1406A9E80*)(&tLocal1)))
+    blz::vector<TradePlace> tLocal1;
+    if (!sub_00000001406A8E30(&tLocal1))
     {
         LogWrite("\"trade.cpp\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4D3, "fit failure");
-        unsigned char nLocal2 = 0;
-        sub_00000001406AED20(&tLocal1);
-        return *(bool*)&nLocal2;
+        return false;
     }
     void* pLocal3 = UnitGetControl(UnitGetControlIndex());
     void* pLocal4 = UnitGetInventoryEx((UNIT*)pLocal3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4D8);
-    Object_1406A9E80_1* iterPlace = (Object_1406A9E80_1*)sub_00000001406B1EF0(&tLocal1);
+    TradePlace* iterPlace = tLocal1.begin();
     void* pLocal6 = INVENTORY_GetFirstItem((D2InventoryStrc const*)pLocal4);
     for (; pLocal6; pLocal6 = ItemGetNextItem((UNIT*)pLocal6))
     {
@@ -2542,11 +2464,8 @@ static bool sub_00000001406A9E80(void* pArg1)
             BC_ASSERT_TEXT(itemId != -1, "itemId != INVALID_UNIT_ID");
         }
 #line 1257 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        BC_ASSERT_TEXT(iterPlace != sub_00000001406B24E0(&tLocal1), "iterPlace != places.end()");
-        int nLocal8 = -1;
-        int nLocal9 = UnitGetClassEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4EE);
-        int nLocal10 = ITEMSDataGetFlags((UNIT*)pLocal6);
-        sub_00000001406AD1D0((Object_1406A4CF0*)pArg1, &itemId, &nLocal10, &nLocal9, &iterPlace->n00, &iterPlace->n02, &nLocal8);
+        BC_ASSERT_TEXT(iterPlace != tLocal1.end(), "iterPlace != places.end()");
+        pArg1->emplace_back(itemId, (unsigned int)ITEMSDataGetFlags((UNIT*)pLocal6), UnitGetClassEx((UNIT*)pLocal6, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4EE), iterPlace->n00, iterPlace->n02, -1);
         void* pLocal12;
         int nLocal11 = ((Object_1406A9E80_2*)sub_00000001406AF180((Object_1406AF180**)sub_00000001406B2C40((Object_1406A4CF0*)pArg1, &pLocal12)))->n0E;
         void* pLocal14;
@@ -2558,12 +2477,10 @@ static bool sub_00000001406A9E80(void* pArg1)
         void* pLocal20;
         int nLocal19 = ((Object_1406A9E80_2*)sub_00000001406AF180((Object_1406AF180**)sub_00000001406B2C40((Object_1406A4CF0*)pArg1, &pLocal20)))->n00;
         LogWrite("\"trade.cpp\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x4FB, "Accept item %lu %u %lu %d %d", nLocal19, nLocal17, nLocal15, nLocal13, nLocal11);
-        iterPlace = (Object_1406A9E80_1*)(&iterPlace->n04);
+        ++iterPlace;
         sub_00000001406A9BA0(pLocal6, pArg1);
     }
-    unsigned char nLocal21 = 1;
-    sub_00000001406AED20(&tLocal1);
-    return *(bool*)&nLocal21;
+    return true;
 }
 
 struct List_1406B1ED0
@@ -2573,21 +2490,21 @@ struct List_1406B1ED0
 };
 
 // 0x00000001406AA210
-static void sub_00000001406AA210(void* pArg1)
+static void sub_00000001406AA210(blz::vector<TradeMovedItem>* pArg1)
 {
-    void* pLocal1 = g_0000000149E89C98;
-    for (Object_1406AA210& tLocal5 : *(List_1406B1ED0*)pLocal1)
+    auto& tSnapShot = g_0000000149E89C98;
+    for (TradeSnapShotItem& tLocal5 : tSnapShot)
     {
         void* pItem = UnitGetFromId(tLocal5.n00, 4);
 #line 1293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
         BC_ASSERT(pItem);
         Object_1406AA210_2 tLocal7;
         sub_0000000140A6A180((Object_140A6A180*)(&tLocal7), pItem);
-        if (ITEM_LOCATION_EQUALS((Object_1404D2BA0*)(&tLocal7), (Object_1404D28A0*)(&tLocal5.n04)))
+        if (ITEM_LOCATION_EQUALS((Object_1404D2BA0*)(&tLocal7), (Object_1404D28A0*)(&tLocal5.tLoc)))
         {
             continue;
         }
-        if (tLocal7.n00 == 1 && (tLocal7.n0C == 5 || tLocal7.n0C == 12 || tLocal7.n0C == 4 || tLocal7.n0C == 11) && tLocal7.n00 == tLocal5.n04 && tLocal7.n0C == tLocal5.n10)
+        if (tLocal7.n00 == 1 && (tLocal7.n0C == 5 || tLocal7.n0C == 12 || tLocal7.n0C == 4 || tLocal7.n0C == 11) && tLocal7.n00 == tLocal5.tLoc.n00 && tLocal7.n0C == tLocal5.tLoc.n0C)
         {
             continue;
         }
@@ -2595,17 +2512,12 @@ static void sub_00000001406AA210(void* pArg1)
         {
             continue;
         }
-        unsigned char nLocal8 = (unsigned char)UnitGetGameY((UNIT*)pItem);
-        unsigned char nLocal9 = (unsigned char)UnitGetGameX((UNIT*)pItem);
-        unsigned char nLocal10 = ItemGetInvPage((UNIT*)pItem);
-        unsigned char nLocal11 = ItemGetBodyLoc((UNIT*)pItem);
-        unsigned char nLocal12 = (unsigned char)UnitGetMode((UNIT const*)pItem);
-        sub_00000001406AD7E0((Object_1406AD7E0*)pArg1, &tLocal5.n00, &nLocal12, &nLocal11, &nLocal10, &nLocal9, &nLocal8);
+        pArg1->emplace_back(tLocal5.n00, (unsigned char)UnitGetMode((UNIT const*)pItem), (unsigned char)ItemGetBodyLoc((UNIT*)pItem), (unsigned char)ItemGetInvPage((UNIT*)pItem), (unsigned char)UnitGetGameX((UNIT*)pItem), (unsigned char)UnitGetGameY((UNIT*)pItem));
     }
 }
 
 // 0x00000001406AA3F0
-static void sub_00000001406AA3F0(void* pArg1, void* pArg2)
+static void sub_00000001406AA3F0(void* pArg1, blz::vector<TradeSnapShotItem>* pArg2)
 {
     void* hInventory = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x54D);
 #line 1358 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
@@ -2622,10 +2534,10 @@ static void sub_00000001406AA3F0(void* pArg1, void* pArg2)
         bool nLocal5 = UnitGetMode((UNIT const*)pLocal2) == 1;
         if (nLocal3 | nLocal4 | nLocal5)
         {
-            Object_1406AA3F0 tLocal6;
+            TradeSnapShotItem tLocal6;
             tLocal6.n00 = UnitGetIdEx((UNIT*)pLocal2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x55F);
-            sub_0000000140A6A180((Object_140A6A180*)(&tLocal6.n04), pLocal2);
-            sub_00000001406ADCE0((Object_1406ADCE0*)pArg2, &tLocal6);
+            sub_0000000140A6A180((Object_140A6A180*)(&tLocal6.tLoc), pLocal2);
+            pArg2->emplace_back(tLocal6);
         }
     }
 }
@@ -2647,21 +2559,21 @@ static void sub_00000001406AA590(UNIT* pArg1)
 }
 
 // 0x00000001406AA680
-static void sub_00000001406AA680(void* pArg1, void* pArg2)
+static void sub_00000001406AA680(void* pArg1, blz::vector<TradeSnapShotItem>* pArg2)
 {
     void* inventory = UnitGetInventoryEx((UNIT*)pArg1, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x5AC);
 #line 1453 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
     BC_ASSERT(inventory);
-    Object_1406AA680* pLocal2 = (Object_1406AA680*)sub_00000001406B1EB0(pArg2);
-    while (pLocal2 != sub_00000001406B24A0(pArg2))
+    TradeSnapShotItem* pLocal2 = pArg2->begin();
+    while (pLocal2 != pArg2->end())
     {
         void* item = UnitGetFromId(pLocal2->n00, 4);
 #line 1458 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
         BC_ASSERT(item);
         Object_1404D28A0 tLocal4;
-        if (ITEM_LOCATION_EQUALS((Object_1404D2BA0*)sub_0000000140A6A180((Object_140A6A180*)(&tLocal4), item), (Object_1404D28A0*)(&pLocal2->n04)))
+        if (ITEM_LOCATION_EQUALS((Object_1404D2BA0*)sub_0000000140A6A180((Object_140A6A180*)(&tLocal4), item), (Object_1404D28A0*)(&pLocal2->tLoc)))
         {
-            pLocal2 = (Object_1406AA680*)sub_00000001406B2710((Object_1406ADCE0*)pArg2, (Object_1406B2710*)pLocal2);
+            pLocal2 = pArg2->erase(pLocal2);
         }
         else
         {
@@ -2669,15 +2581,15 @@ static void sub_00000001406AA680(void* pArg1, void* pArg2)
             pLocal2 = pLocal2 + 1;
         }
     }
-    Object_1406AA680* pLocal5 = (Object_1406AA680*)sub_00000001406B1EB0(pArg2);
-    while (pLocal5 != sub_00000001406B24A0(pArg2))
+    TradeSnapShotItem* pLocal5 = pArg2->begin();
+    while (pLocal5 != pArg2->end())
     {
         void* item = UnitGetFromId(pLocal5->n00, 4);
 #line 1473 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
         BC_ASSERT(item);
 #line 1475 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-        BC_VERIFY_TEXT(((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_1403837F0))ClientTradeInsertItem)((UNIT*)pArg1, (D2InventoryStrc*)inventory, (UNIT*)item, *(Object_1403837F0*)(&pLocal5->n04)), "ClientTradeInsertItem(player, inventory, item, (*it).tLoc)");
-        pLocal5 = (Object_1406AA680*)sub_00000001406B2710((Object_1406ADCE0*)pArg2, (Object_1406B2710*)pLocal5);
+        BC_VERIFY_TEXT(((bool(*)(UNIT*, D2InventoryStrc*, UNIT*, Object_1403837F0))ClientTradeInsertItem)((UNIT*)pArg1, (D2InventoryStrc*)inventory, (UNIT*)item, *(Object_1403837F0*)(&pLocal5->tLoc)), "ClientTradeInsertItem(player, inventory, item, (*it).tLoc)");
+        pLocal5 = pArg2->erase(pLocal5);
     }
 }
 
@@ -2691,9 +2603,9 @@ static void sub_00000001406AA8C0()
     void* self = UnitGetFromId(sub_00000001406A7B00(), 0);
 #line 1489 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
     BC_ASSERT_TEXT(self == UnitGetControl(UnitGetControlIndex()), "self == UnitGetControl()");
-    sub_00000001406AA680(self, g_0000000149E89C98);
+    sub_00000001406AA680(self, &g_0000000149E89C98);
 #line 1492 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp"
-    BC_ASSERT_TEXT(!sub_00000001406B36A0(g_0000000149E89C98), "sgSnapShotInvLocs.size() == 0");
+    BC_ASSERT_TEXT(g_0000000149E89C98.size() == 0, "sgSnapShotInvLocs.size() == 0");
     sub_00000001406AA590((UNIT*)self);
     void* pLocal2 = UnitGetInventoryEx((UNIT*)self, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\trade.cpp", 0x5D8);
     if (INVENTORYGetHandItem((D2InventoryStrc*)pLocal2))
@@ -2848,106 +2760,6 @@ static void* sub_00000001406AD150(Object_1406AD150* pArg1, Object_1406AD150* pAr
     return (void*)nLocal1;
 }
 
-// 0x00000001406AD1D0
-void* sub_00000001406AD1D0(Object_1406A4CF0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7)
-{
-    if (pArg1->n08 == ((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL))
-    {
-        sub_00000001406B3440(pArg1, (void*)(((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL) + 1));
-    }
-    void* pLocal1 = (Object_1406AD1D0_1*)pArg1->p00 + (pArg1->n08);
-    void* pLocal2 = operator new(25, pLocal1);
-    int nLocal3 = ((Object_1403EA020_1*)sub_0000000140344420(pArg7))->n00;
-    Group_1406AD1D0_4 tGroup4;
-    tGroup4.nLocal4 = ((Object_1406AD1D0_3*)sub_00000001406ADEC0(pArg6))->n00;
-    tGroup4.nLocal5 = ((Object_1406AD1D0_3*)sub_00000001406ADEC0(pArg5))->n00;
-    int nLocal6 = ((Object_1403EA020_1*)sub_0000000140344420(pArg4))->n00;
-    int nLocal7 = ((Object_1406AD1D0_4*)sub_0000000140485570(pArg3))->n00;
-    int nLocal8 = ((Object_140637E60_1*)sub_00000001406389D0(pArg2))->n00;
-    sub_00000001406AEA90((Object_1406AEA90*)pLocal2, nLocal8, nLocal7, nLocal6, tGroup4.nLocal5, tGroup4.nLocal4, nLocal3);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
-// 0x00000001406AD570
-void* sub_00000001406AD570(Object_1406A9E80* pArg1, void* pArg2)
-{
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001406B3380(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    void* pLocal1 = &pArg1->p00[pArg1->n08];
-    Object_1406AD570_1* pLocal2 = (Object_1406AD570_1*)operator new(4, pLocal1);
-    *pLocal2 = *(Object_1406AD570_1*)sub_000000014055BBD0(pArg2);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
-// 0x00000001406AD660
-void* sub_00000001406AD660(Object_1406AD660* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
-{
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001406B3200(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1406AD660_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = operator new(16, pLocal1);
-    unsigned char nLocal3 = *(unsigned char*)sub_00000001404D39D0(pArg6);
-    unsigned char nLocal4 = *(unsigned char*)sub_00000001404D39D0(pArg5);
-    int nLocal5 = *(int*)sub_000000014055BC00(pArg4);
-    int nLocal6 = *(int*)sub_000000014055BC00(pArg3);
-    int nLocal7 = *(int*)sub_000000014055BC00(pArg2);
-    sub_00000001406AE9C0((Object_1406AE9C0*)pLocal2, nLocal7, nLocal6, nLocal5, nLocal4, nLocal3);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
-// 0x00000001406AD7E0
-void* sub_00000001406AD7E0(Object_1406AD7E0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7)
-{
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001406B3500(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1406AD7E0_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = operator new(9, pLocal1);
-    unsigned char nLocal3 = *(unsigned char*)sub_00000001404D39D0(pArg7);
-    unsigned char nLocal4 = *(unsigned char*)sub_00000001404D39D0(pArg6);
-    unsigned char nLocal5 = *(unsigned char*)sub_00000001404D39D0(pArg5);
-    unsigned char nLocal6 = *(unsigned char*)sub_00000001404D39D0(pArg4);
-    unsigned char nLocal7 = *(unsigned char*)sub_00000001404D39D0(pArg3);
-    int nLocal8 = *(int*)sub_00000001406ADED0(pArg2);
-    sub_00000001406AEB30((Object_1406AEB30*)pLocal2, nLocal8, nLocal7, nLocal6, nLocal5, nLocal4, nLocal3);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
-// 0x00000001406AD990
-void* sub_00000001406AD990(Object_1406A4FE0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
-{
-    if (pArg1->n08 == ((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL))
-    {
-        sub_00000001406B35C0(pArg1, (void*)(((long long)pArg1->p10 & 0x7FFFFFFFFFFFFFFFLL) + 1));
-    }
-    void* pLocal1 = (Object_1406AD990_1*)pArg1->p00 + (pArg1->n08);
-    void* pLocal2 = operator new(16, pLocal1);
-    Group_1406AD990_3 tGroup3;
-    tGroup3.nLocal3 = ((Object_1406AD990_2*)sub_00000001406ADEE0(pArg6))->n00;
-    tGroup3.nLocal4 = ((Object_1406AD990_2*)sub_00000001406ADEE0(pArg5))->n00;
-    int nLocal5 = ((Object_1403EA020_1*)sub_0000000140344420(pArg4))->n00;
-    int nLocal6 = ((Object_1406AD1D0_4*)sub_0000000140485570(pArg3))->n00;
-    int nLocal7 = ((Object_1406AD1D0_4*)sub_0000000140485570(pArg2))->n00;
-    sub_00000001406AEBB0((Object_1406AEBB0*)pLocal2, nLocal7, nLocal6, nLocal5, tGroup3.nLocal4, tGroup3.nLocal3);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
-// 0x00000001406ADCE0
-void* sub_00000001406ADCE0(Object_1406ADCE0* pArg1, void* pArg2)
-{
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001406B32C0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1406ADCE0_1* pLocal1 = &((Object_1406ADCE0_1 *)pArg1->p00)[pArg1->n08];
-    Object_1406ADCE0_2* pLocal2 = (Object_1406ADCE0_2*)operator new(20, pLocal1);
-    *pLocal2 = *(Object_1406ADCE0_2*)sub_00000001406ADF00(pArg2);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
 // 0x00000001406ADDD0
 static void* sub_00000001406ADDD0(Object_1406ADDD0* pArg1, void* pArg2, void* pArg3)
 {
@@ -3012,17 +2824,6 @@ void* sub_00000001406AE970(Object_1406ACEA0* pArg1)
     return pArg1;
 }
 
-// 0x00000001406AE9C0
-void* sub_00000001406AE9C0(Object_1406AE9C0* pArg1, int nArg2, int nArg3, int nArg4, unsigned char nArg5, unsigned char nArg6)
-{
-    pArg1->n00 = nArg2;
-    pArg1->n04 = nArg3;
-    pArg1->n08 = nArg4;
-    pArg1->n0C = nArg5;
-    pArg1->n0D = nArg6;
-    return pArg1;
-}
-
 // 0x00000001406AEA30
 void* sub_00000001406AEA30(Object_1406AEA30* pArg1)
 {
@@ -3036,43 +2837,6 @@ void* sub_00000001406AEA30(Object_1406AEA30* pArg1)
 void* sub_00000001406AEA60(Object_1406AEA60* pArg1)
 {
     sub_00000001406AE800(&pArg1->n10);
-    return pArg1;
-}
-
-// 0x00000001406AEA90
-void* sub_00000001406AEA90(Object_1406AEA90* pArg1, int nArg2, int nArg3, int nArg4, unsigned short nArg5, unsigned short nArg6, int nArg7)
-{
-    pArg1->n00 = nArg2;
-    pArg1->n04 = nArg3;
-    pArg1->n08 = nArg4;
-    pArg1->n0C = nArg5;
-    pArg1->n0E = nArg6;
-    pArg1->n10 = nArg7;
-    pArg1->n14 = 0;
-    pArg1->n15 = 0;
-    return pArg1;
-}
-
-// 0x00000001406AEB30
-void* sub_00000001406AEB30(Object_1406AEB30* pArg1, int nArg2, unsigned char nArg3, unsigned char nArg4, unsigned char nArg5, unsigned char nArg6, unsigned char nArg7)
-{
-    pArg1->n00 = nArg2;
-    pArg1->n04 = nArg3;
-    pArg1->n05 = nArg4;
-    pArg1->n06 = nArg5;
-    pArg1->n07 = nArg6;
-    pArg1->n08 = nArg7;
-    return pArg1;
-}
-
-// 0x00000001406AEBB0
-void* sub_00000001406AEBB0(Object_1406AEBB0* pArg1, int nArg2, int nArg3, int nArg4, unsigned short nArg5, unsigned short nArg6)
-{
-    pArg1->n00 = nArg2;
-    pArg1->n04 = nArg3;
-    pArg1->n08 = nArg4;
-    pArg1->n0C = nArg5;
-    pArg1->n0E = nArg6;
     return pArg1;
 }
 
@@ -3117,9 +2881,9 @@ static void sub_00000001406AF9D0(Object_1406ADE40_1* pArg1, Object_1406AF9D0* pA
 {
     if (pArg2->n10 == -1)
     {
-        void* pLocal1 = pArg1->p00;
+        blz::vector<Object_1406AF9D0*>* pLocal1 = (blz::vector<Object_1406AF9D0*>*)pArg1->p00;
         Object_1406AF9D0* pLocal2 = pArg2;
-        sub_00000001406B2AD0((Object_1406B2AD0*)pLocal1, &pLocal2);
+        pLocal1->push_back((Object_1406AF9D0*&&)pLocal2);
         return;
     }
     ++*pArg1->p08;
@@ -3136,42 +2900,6 @@ static int sub_00000001406AFB10(Object_1406AFB10_3* pArg1, int nArg2)
     return ((Object_1406AFB10*)sub_00000001406ADDD0((Object_1406ADDD0*)pLocal1, pLocal2, pLocal3))->n00;
 }
 
-// 0x00000001406B0700
-void sub_00000001406B0700(Object_1406B0700* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001406ACAA0(pArg1->pData, (Object_1406ACD10_2*)pArg1->pData + (pArg1->nSize), nLocal1);
-    sub_00000001406B0480(pArg1);
-}
-
-// 0x00000001406B0750
-void sub_00000001406B0750(Object_1406B0750* pArg1)
-{
-    unsigned char nLocal1;
-    sub_00000001406ACAC0(pArg1->pData, (Object_1406ACD90_2*)pArg1->pData + (pArg1->nSize), nLocal1);
-    sub_00000001406B04E0(pArg1);
-}
-
-// 0x00000001406B1880
-void sub_00000001406B1880(Object_1406B0700* pArray, void* pTo)
-{
-    unsigned char uTag0;
-    unsigned char uTag1;
-    sub_00000001406ACD10((Object_1406ACD10*)(pArray->pData), &pArray->pData[pArray->nSize], (Object_1406ACD10*)pTo, uTag0);
-    sub_00000001406ACAA0(pArray->pData, &pArray->pData[pArray->nSize], uTag1);
-    sub_00000001406B0480(pArray);
-}
-
-// 0x00000001406B1910
-void sub_00000001406B1910(Object_1406B0750* pArray, void* pTo)
-{
-    unsigned char uTag0;
-    unsigned char uTag1;
-    sub_00000001406ACD90((Object_1406ACD90*)(pArray->pData), &pArray->pData[pArray->nSize], (Object_1406ACD90*)pTo, uTag0);
-    sub_00000001406ACAC0(pArray->pData, &pArray->pData[pArray->nSize], uTag1);
-    sub_00000001406B04E0(pArray);
-}
-
 // 0x00000001406B1C70
 void sub_00000001406B1C70(void* pArg1, void* pArg2)
 {
@@ -3186,53 +2914,6 @@ void sub_00000001406B1CD0(void* pArg1, void* pArg2)
     ((void (*)(void*, void*, int))pLocal1->p00->p08)(pLocal1, (void*)((long long)pArg2 * 9), 16);
 }
 
-// 0x00000001406B2710
-void* sub_00000001406B2710(Object_1406ADCE0* pArg1, Object_1406B2710* pArg2)
-{
-    Object_1406B2710* pLocal1 = pArg2;
-    void* pLocal2 = sub_00000001406ADF40(&pLocal1->n14, &pArg1->p00[pArg1->n08], pLocal1);
-    unsigned char nLocal3;
-    ((void(*)(void*, void*, unsigned char))sub_00000001406ACA60)(pLocal2, &pArg1->p00[pArg1->n08], nLocal3);
-    --pArg1->n08;
-    return pLocal1;
-}
-
-// 0x00000001406B2A70
-void* sub_00000001406B2A70(void* pArg1)
-{
-    return (void*)0x51EB851EB851EB8;
-}
-
-// 0x00000001406B2A90
-void* sub_00000001406B2A90(void* pArg1)
-{
-    return (void*)0xE38E38E38E38E38;
-}
-
-// 0x00000001406B2AD0
-void sub_00000001406B2AD0(Object_1406B2AD0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (void**)sub_00000001406ACE90(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001406B3140(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    void* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        void* pLocal5 = sub_00000001406ADF20(&pArg1->p00[nLocal1]);
-        sub_00000001406ACB00(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        void* pLocal8 = sub_00000001406ADF20(pArg2);
-        sub_00000001406ACB00(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
-}
-
 // 0x00000001406B2C40
 void* sub_00000001406B2C40(Object_1406A4CF0* pArg1, void* pArg2)
 {
@@ -3240,4 +2921,4 @@ void* sub_00000001406B2C40(Object_1406A4CF0* pArg1, void* pArg2)
     return pArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406AEDA0, 0x00000001406AF080, 0x00000001406B20D0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001406AEDA0, 0x00000001406B20D0

@@ -3,6 +3,7 @@
 // value is the constructor's (0x140385A70). Names from asserts: dwCurrSimulationTick, newLocalServerTick, rTimeScale, deferredOperateTp with its state and
 // Inactive, queuedDesecratedLevels. The others are ours, for what the code does with them.
 #include "D2R/Records.h"
+#include "blz/vector.h"
 
 extern const long long g_0000000145BB3240;   // 0x0000000145BB3240
 
@@ -22,30 +23,6 @@ struct D2ClientDesecratedLevelStrc
     int monsterLevel = 0;                   // 0x08
     int experienceBoost = 0;                // 0x0C
     unsigned char type = 0;                 // 0x10
-};
-struct D2ClientDesecratedLevels
-{
-    D2ClientDesecratedLevelStrc* pData;     // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[55 * 0x14];                // 0x18  55 of them, as many as a game has
-    D2ClientDesecratedLevels();   // 0x0000000140384E10
-    unsigned long long size() const;   // 0x000000014039A130
-    D2ClientDesecratedLevelStrc* begin();   // 0x00000001403963E0
-    D2ClientDesecratedLevelStrc* end();   // 0x0000000140397840
-    D2ClientDesecratedLevelStrc& operator[](unsigned long long nIndex);   // 0x00000001405054B0
-};
-struct D2DesecratedLevelPackets
-{
-    D2DesecratedLevelPacketStrc* pData;     // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[55 * 8];                   // 0x18  55 of them
-    D2DesecratedLevelPackets();   // 0x0000000140384E40
-    unsigned long long size() const;   // 0x000000014050A840
-    D2DesecratedLevelPacketStrc* begin();   // 0x0000000140508EE0
-    D2DesecratedLevelPacketStrc* end();   // 0x0000000140509330
-    void clear();   // 0x0000000140508FA0
 };
 struct GAMEDATA
 {
@@ -78,8 +55,8 @@ struct GAMEDATA
     int n64 = 0;                            // 0x64
     int nLastCastId = 0;                    // 0x68
     DeferredOperateTownPortal deferredOperateTp;// 0x6C
-    D2ClientDesecratedLevels desecratedLevels;// 0x80
-    D2DesecratedLevelPackets queuedDesecratedLevels;// 0x4E8
+    blz::embedded_vector<D2ClientDesecratedLevelStrc, 55> desecratedLevels; // 0x80  as many as a game has
+    blz::embedded_vector<D2DesecratedLevelPacketStrc, 55> queuedDesecratedLevels; // 0x4E8
 };
 static_assert(sizeof(GAMEDATA) == 0x6B8 && sizeof(D2ClientDesecratedLevelStrc) == 0x14, "what it is made with (0x140381D20)");
 struct D2ClientGamePtr

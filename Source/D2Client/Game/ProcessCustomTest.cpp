@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include "bc/assert.h"
+#include "blz/vector.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/GlobalInitParams.h"
@@ -29,11 +30,8 @@ struct Object_140598330_7;
 struct Object_140598330_8;
 struct Object_140599C10;
 struct Object_140599DF0;
-struct Object_140599EA0_3;
 struct Object_140599EA0_4;
 struct Object_140599EA0_5;
-struct Object_140599FF0;
-struct Object_14059A100_1;
 struct Object_14059B8D0;
 struct Object_14059B8D0_1;
 struct Static_140345050;
@@ -105,10 +103,6 @@ struct Object_140599DF0
 {
     long long _unk0x00[32];
 };
-struct Object_140599EA0_3
-{
-    int n00;                            // 0x00
-};
 struct Object_140599EA0_4
 {
     void* p00;                          // 0x00
@@ -116,14 +110,6 @@ struct Object_140599EA0_4
 struct Object_140599EA0_5
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140599FF0
-{
-    void* _unk0x00[4];
-};
-struct Object_14059A100_1
-{
-    void* _unk0x00[4];
 };
 struct Object_14059B8D0
 {
@@ -172,6 +158,8 @@ struct sub_0000000140383FB0_Arg
     char _unk0x00[0x120];
 };
 
+blz::vector<int> sub_000000014036ABB0(const char* szNumbers);   // 0x000000014036ABB0
+// iblis: differs it hands the numbers back by value
 extern unsigned char g_00000001499681D9;   // 0x00000001499681D9
 extern int g_00000001499681DC;   // 0x00000001499681DC
 extern int g_00000001499681E0;   // 0x00000001499681E0
@@ -673,17 +661,15 @@ void sub_0000000140599EA0(Object_140599EA0_4* pArg1, Object_140599EA0_5* pArg2, 
     sub_000000014059CD00(&tLocal3, (void*)"'", g_0000000145C39367);
     if (sub_000000014033EFC0(&tLocal3) > (void*)0)
     {
-        Object_140395660 tLocal4;
-        sub_000000014036ABB0(&tLocal4, c_str(&tLocal3));
-        if (sub_000000014050A820(&tLocal4) == (void*)2)
+        const blz::vector<int> tIds = sub_000000014036ABB0((const char*)c_str(&tLocal3));
+        if (tIds.size() == 2)
         {
             void* pLocal5;
-            *(int*)((char*)&pLocal5 + 0) = ((Object_140599EA0_3*)sub_000000014059BA30(&tLocal4, 0))->n00;
-            (*(int*)((char*)&pLocal5 + 4)) = ((Object_140599EA0_3*)sub_000000014059BA30(&tLocal4, (void*)1))->n00;
+            *(int*)((char*)&pLocal5 + 0) = tIds[0];
+            (*(int*)((char*)&pLocal5 + 4)) = tIds[1];
             pArg1->p00 = pLocal5;
             pArg2->n00 = 1;
         }
-        sub_00000001403871D0(&tLocal4);
     }
     FreeBuffer(*(Buffer*)(&tLocal3));
 }
@@ -694,11 +680,10 @@ void sub_0000000140599FF0(void* pArg1, void* pArg2, void* pArg3)
     void* pLocal1 = !pArg3 ? &GetGlobalInitParams().perfnpcs : pArg3;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
-        Object_140599FF0 tLocal2;
-        sub_000000014036ABB0(&tLocal2, pLocal1);
-        for (long long nLocal3 = 0; (unsigned long long)nLocal3 < (unsigned long long)sub_000000014050A820(&tLocal2); ++nLocal3)
+        blz::vector<int> tIds = sub_000000014036ABB0((const char*)pLocal1);
+        for (long long nLocal3 = 0; (unsigned long long)nLocal3 < tIds.size(); ++nLocal3)
         {
-            int nLocal4 = *(int*)sub_0000000140597370(&tLocal2, (void*)nLocal3);
+            int nLocal4 = tIds[nLocal3];
             if (nLocal4 >= 0 && nLocal4 < 8)
             {
                 int nLocal5 = nLocal4;
@@ -706,7 +691,6 @@ void sub_0000000140599FF0(void* pArg1, void* pArg2, void* pArg3)
                 sub_0000000140398420(pArg2, &nLocal4);
             }
         }
-        sub_00000001403871D0(&tLocal2);
     }
 }
 
@@ -716,13 +700,11 @@ void sub_000000014059A100(void* pArg1, void* pArg2)
     void* pLocal1 = !pArg2 ? &GetGlobalInitParams().perfplayerskills : pArg2;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
-        Object_14059A100_1 tLocal2;
-        sub_000000014036ABB0(&tLocal2, pLocal1);
-        if (sub_000000014050A820(&tLocal2) > (void*)0)
+        blz::vector<int> tIds = sub_000000014036ABB0((const char*)pLocal1);
+        if (tIds.size() > 0)
         {
-            sub_000000014059B5C0((Object_140395660*)pArg1, (Object_140395660*)(&tLocal2));
+            sub_000000014059B5C0((Object_140395660*)pArg1, (Object_140395660*)(&tIds));
         }
-        sub_00000001403871D0(&tLocal2);
     }
 }
 
@@ -733,9 +715,8 @@ void sub_000000014059A190(void* pArg1, void* pArg2)
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
         int nLocal2 = 0;
-        Object_14059A190 tLocal3;
-        sub_000000014036ABB0(&tLocal3, pLocal1);
-        for (int nLocal7 : tLocal3)
+        blz::vector<int> tIds = sub_000000014036ABB0((const char*)pLocal1);
+        for (int nLocal7 : tIds)
         {
             if (nLocal7 == 0)
             {
@@ -750,7 +731,6 @@ void sub_000000014059A190(void* pArg1, void* pArg2)
                 sub_0000000140593E60(pLocal8, &nLocal9);
             }
         }
-        sub_00000001403871D0(&tLocal3);
     }
 }
 
@@ -760,16 +740,14 @@ void sub_000000014059A2B0(void* pArg1, void* pArg2)
     void* pLocal1 = !pArg2 ? &GetGlobalInitParams().perfmonsters : pArg2;
     if (!bcIsStrNullOrEmpty((char*)pLocal1))
     {
-        Object_140395660 tLocal2;
-        sub_000000014036ABB0(&tLocal2, pLocal1);
-        if (sub_000000014050A820(&tLocal2) > nullptr)
+        blz::vector<int> tIds = sub_000000014036ABB0((const char*)pLocal1);
+        if (tIds.size() > 0)
         {
 #line 183 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ProcessCustomTest.cpp"
-            BC_ASSERT_TEXT(!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2), "monsterIDs.size() % 2 == 0", "Please make sure the monster IDs are provided in the format: -perfmonsters monsterID, monsterCount");
-            if (!((unsigned long long)(long long)sub_000000014050A820(&tLocal2) % 2))
-                sub_000000014059B5C0((Object_140395660*)pArg1, (Object_140395660*)(&tLocal2));
+            BC_ASSERT_TEXT(!(tIds.size() % 2), "monsterIDs.size() % 2 == 0", "Please make sure the monster IDs are provided in the format: -perfmonsters monsterID, monsterCount");
+            if (!(tIds.size() % 2))
+                sub_000000014059B5C0((Object_140395660*)pArg1, (Object_140395660*)(&tIds));
         }
-        sub_00000001403871D0(&tLocal2);
     }
 }
 

@@ -543,7 +543,6 @@ SCLIENT* CLIENTS_GetNext(SCLIENT*);   // 0x0000000140C83BD0
 bool GameLevelIsDesecrated(D2GameStrc*, int);   // 0x0000000140C8F820
 unsigned char sub_0000000140C906C0(D2GameStrc*, int);   // 0x0000000140C906C0
 void CopyChildren(void*, const void*);   // 0x0000000140C932D0
-void sub_0000000140C93320(void*, void*);   // 0x0000000140C93320
 void EVENT_SetEvent(D2GameStrc*, UNIT*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
@@ -633,8 +632,8 @@ void sub_0000000140CBEB20(void*);   // 0x0000000140CBEB20
 void sub_0000000140CBEC70(void*, void*);   // 0x0000000140CBEC70
 void* sub_0000000140CBEDD0(void*);   // 0x0000000140CBEDD0
 void* sub_0000000140CBF0E0(void*);   // 0x0000000140CBF0E0
-void sub_0000000140CBFA80(void*, void*);   // 0x0000000140CBFA80
-void sub_0000000140CBFB40(void*, void*);   // 0x0000000140CBFB40
+void sub_0000000140CBFA80(void*, unsigned long long);   // 0x0000000140CBFA80
+void sub_0000000140CBFB40(void*, unsigned long long);   // 0x0000000140CBFB40
 void* sub_0000000140CBFC10(void*);   // 0x0000000140CBFC10
 void* sub_0000000140CBFC20(void*);   // 0x0000000140CBFC20
 void* sub_0000000140CBFC40(void*);   // 0x0000000140CBFC40
@@ -662,7 +661,6 @@ UNIT* sub_0000000140D78200(D2GameStrc*, UNIT*, int, int);   // 0x0000000140D7820
 void sub_0000000140D7E670(void*, UNIT*, UNIT*, unsigned char);   // 0x0000000140D7E670
 void* SUNITPROXY_GetNpcRecordFromClassId(void*, short, void*);   // 0x0000000140D7E8D0
 void sub_0000000140D8B2B0(void*, void*);   // 0x0000000140D8B2B0
-void sub_0000000140D8B4D0(void*);   // 0x0000000140D8B4D0
 int QuestIsActive(D2GameStrc*, int);   // 0x0000000140D9B420
 void sub_0000000140D9B880(void*, void*);   // 0x0000000140D9B880
 void sub_0000000140D9C140(D2GameStrc*, UNIT*);   // 0x0000000140D9C140

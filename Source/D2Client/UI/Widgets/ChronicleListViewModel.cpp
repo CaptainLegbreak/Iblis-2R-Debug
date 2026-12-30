@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/ChronicleListViewModel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 71 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 53 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -11,6 +11,7 @@
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
+#include "D2Client/ChronicleListViewModel.h"
 #include "D2Client/Types.h"
 
 
@@ -23,39 +24,14 @@ struct Object_143D4E3B0;
 struct Object_143F9B590_1;
 struct Object_143F9B600_1;
 struct Object_143F9B680_1;
-struct Object_143F9BA70;
-struct Object_143F9BA70_1;
-struct Object_143F9BB80;
-struct Object_143F9BBF0;
 struct Object_143F9BFC0_2;
-struct Object_143F9BFC0_3;
-struct Object_143F9BFC0_4;
-struct Object_143F9C3F0;
 struct Object_143F9C3F0_10;
 struct Object_143F9C3F0_11;
-struct Object_143F9C3F0_1;
-struct Object_143F9C3F0_2;
 struct Object_143F9C3F0_3;
 struct Object_143F9C3F0_4;
-struct Object_143F9C3F0_8;
-struct Object_143F9CB50_3;
 struct Object_143F9CB50_4;
-struct Object_143F9CB50_5;
-struct Object_143F9CFC0_2;
-struct Object_143F9CFC0_4;
-struct Object_143F9D0F0_1;
 struct Object_143F9D0F0_5;
 struct Object_143F9D560;
-struct Object_143F9D640_1;
-struct Object_143F9D8E0_3;
-struct Object_143F9D8E0_4;
-struct Object_143F9D8E0_5;
-struct Object_143F9DAC0_2;
-struct Object_143F9DAC0_3;
-struct Object_143F9DD40;
-struct Object_143F9DD40_2;
-struct Object_143F9DD40_in9BFC0;
-struct Object_143F9DD40_in9CD40;
 struct Object_143F9E950;
 struct Object_143F9F240;
 struct Object_143F9F240_1;
@@ -67,31 +43,18 @@ struct Object_143FA0210_3;
 struct Object_143FA03D0;
 struct Object_143FA06B0_1;
 struct Object_143FA06B0_3;
-struct Object_143FA1400_1;
 struct Object_143FA2540;
-struct Object_143FA2880_1;
 struct Object_143FA3730;
 struct Object_143FA3730_This;
 struct Object_143FA3860;
 struct Object_143FA3860_1;
 struct Object_143FA3860_2;
-struct Object_143FA3C30;
-struct Object_143FA4430_2;
-struct Object_143FA4430_3;
-struct Object_143FA4430_4;
-struct Object_143FA4E40;
 struct Object_143FA5500;
 struct Object_143FA57F0;
 struct Object_143FA57F0_1;
 struct Object_143FA5AE0;
 struct Object_143FA5F90;
-struct Object_143FA91F0;
-struct Object_143FA94A0;
 struct Object_143FA98D0;
-struct Object_143FA98D0_1;
-struct Object_143FA9F80_1;
-struct Object_143FA9F80_2;
-struct Vector_143EED540;
 struct sub_0000000140384160_Arg;
 struct sub_0000000143EECD50_Arg;
 struct sub_0000000143FA9690_Vector;
@@ -100,7 +63,7 @@ enum class Byte : unsigned char {};
 
 struct Array_143FA6230
 {
-    Object_143EEBBA0* pData;                   // 0x00
+    ChronicleListEntry* pData;                   // 0x00
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bFixed : 1;
@@ -108,10 +71,6 @@ struct Array_143FA6230
 struct Buffer
 {
     char _unk0x00[0x28];
-};
-struct Object_143F9D8E0_3
-{
-    long long _unk0x00[5];
 };
 struct Object_143F9CB50_4
 {
@@ -132,15 +91,6 @@ struct Object_143F9CB50_4
     unsigned char n1E1;                     // 0x1E1
     char _unk0x1E2[0xE];
 };
-struct Object_143F9D640_1
-{
-    unsigned char n00;                      // 0x00
-    int n04;                                // 0x04
-    unsigned short n08;                     // 0x08
-    bool b0A;                               // 0x0A
-    bool b0B;                               // 0x0B
-    char _unk0x0C[0x4];
-};
 struct Object_143FA03D0
 {
     unsigned char n00;                      // 0x00
@@ -153,15 +103,6 @@ struct Object_143FA2540
 {
     void* _unk0x00[6];
 };
-struct Object_143F9BBF0
-{
-    char _unk0x00[0x22];
-    short n22;                              // 0x22
-    char _unk0x24[0x4];
-    int n28;                                // 0x28
-    char _unk0x2C[0x6C];
-    unsigned char n98;                      // 0x98
-};
 struct Object_143FA5500
 {
     unsigned char n00;                      // 0x00
@@ -169,14 +110,8 @@ struct Object_143FA5500
 };
 struct Object_143F9C3F0_11
 {
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct Object_143FA94A0
-{
-    char _unk0x00[0x78];
-    int n78;                                // 0x78
-    char _unk0x7C[0x16C];
+    int nSet;                               // 0x00
+    blz::vector<ChronicleListEntry> tEntries;   // 0x08
 };
 struct Object_143F9C3F0_10
 {
@@ -185,14 +120,6 @@ struct Object_143F9C3F0_10
 struct Object_143F9B600_1
 {
     void* _unk0x00[2];
-};
-struct Object_143F9C3F0_2
-{
-    char _unk0x00[0x78];
-    unsigned char n78;                      // 0x78
-    char _unk0x79[0x167];
-    unsigned char n1E0;                     // 0x1E0
-    unsigned char n1E1;                     // 0x1E1
 };
 struct Object_143F9B590_1
 {
@@ -217,20 +144,6 @@ struct Object_143D4E3B0
 struct Object_143F9B680_1
 {
     void* _unk0x00[2];
-};
-struct Object_143F9BA70
-{
-    long long _unk0x00[10];
-};
-struct Object_143F9BA70_1
-{
-    long long _unk0x00[52];
-};
-struct Object_143F9BB80
-{
-    char _unk0x00[0x84];
-    unsigned short n84;                     // 0x84
-    unsigned short n86;                     // 0x86
 };
 struct alignas(8) Object_143F9BFC0_2
 {
@@ -262,31 +175,6 @@ struct alignas(8) Object_143F9BFC0_2
     unsigned char n248;                 // 0x248
     char _unk0x249[0xF];
 };
-struct Object_143F9BFC0_3
-{
-    char _unk0x00[0x46];
-    unsigned short n46;                 // 0x46
-    char _unk0x48[0x2];
-    unsigned char n4A;                  // 0x4A
-    char _unk0x4B[0xB];
-    unsigned char n56;                  // 0x56
-    char _unk0x57[0x5];
-    unsigned char n5C;                  // 0x5C
-    char _unk0x5D[0x17];
-    unsigned char n74;                  // 0x74
-};
-struct Object_143F9BFC0_4
-{
-    Object_143F9BFC0_3* p00;            // 0x00
-};
-struct Object_143F9C3F0
-{
-    void* _unk0x00[5];
-};
-struct Object_143F9C3F0_1
-{
-    void* _unk0x00[5];
-};
 struct Object_143F9C3F0_3
 {
     char _unk0x00[0x10];
@@ -294,34 +182,6 @@ struct Object_143F9C3F0_3
 struct Object_143F9C3F0_4
 {
     void* _unk0x00[2];
-};
-struct Object_143F9C3F0_8
-{
-    char _unk0x00[0x4];
-};
-struct Object_143F9CB50_3
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x1];
-    unsigned short n02;                 // 0x02
-    char _unk0x04[0xC];
-    unsigned char n10;                  // 0x10
-};
-struct Object_143F9CB50_5
-{
-    int n00;                            // 0x00
-};
-struct Object_143F9CFC0_2
-{
-    long long _unk0x00[24];
-};
-struct Object_143F9CFC0_4
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_143F9D0F0_1
-{
-    void* _unk0x00[3];
 };
 struct Object_143F9D0F0_2
 {
@@ -338,76 +198,6 @@ struct Object_143F9D0F0_5
 struct Object_143F9D560
 {
     char _unk0x00[0x28];
-};
-struct Object_143F9D8E0_4
-{
-    Object_143F9D8E0_5* p00;            // 0x00
-};
-struct Object_143F9D8E0_5
-{
-    short n00;                          // 0x00
-    unsigned char n02;                  // 0x02
-};
-struct Object_143F9DAC0_2
-{
-    char _unk0x00[0x28];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x7];
-    unsigned short n30;                 // 0x30
-    char _unk0x32[0x1];
-    bool n33;                           // 0x33
-    char _unk0x34[0x4];
-};
-struct Object_143F9DAC0_3
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                  // 0x10
-    char _unk0x11[0x3];
-    int n14;                            // 0x14
-    unsigned short n18;                 // 0x18
-    char _unk0x1A[0x1];
-    bool n1B;                           // 0x1B
-    char _unk0x1C[0x4];
-};
-struct Object_143F9DD40
-{
-    void sub_0000000143F9DD40(Object_143F9DD40_2*);   // 0x0000000143F9DD40
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x7F];
-    unsigned char n80;                      // 0x80
-    char _unk0x81[0x3];
-    short n84;                              // 0x84
-    unsigned short n86;                     // 0x86
-    short n88;                              // 0x88
-};
-struct Object_143F9DD40_2
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1];
-    short n02;                              // 0x02
-    int n04;                                // 0x04
-    short n08;                              // 0x08
-    char _unk0x0A[0x6];
-    void* p10;                              // 0x10
-    char _unk0x18[0x8];
-    void* p20;                              // 0x20
-    char _unk0x28[0x8];
-    short n30;                              // 0x30
-    char _unk0x32[0x1AA];
-    int n1DC;                               // 0x1DC
-    unsigned char n1E0;                     // 0x1E0
-    char _unk0x1E1[0xF];
-};
-struct Object_143F9DD40_in9BFC0
-{
-    void sub_0000000143F9DD40(Object_143F9DD40_2*);   // 0x0000000143F9DD40
-    void* _unk0x00[1];
-};
-struct Object_143F9DD40_in9CD40
-{
-    void sub_0000000143F9DD40(Object_143F9CB50_4*);   // 0x0000000143F9DD40
-    char _unk0x00[0x88];
-    short n88;                              // 0x88
 };
 struct Object_143F9E950
 {
@@ -455,16 +245,6 @@ struct Object_143FA06B0_3
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_143FA1400_1
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* _unk0x10[2];
-};
-struct Object_143FA2880_1
-{
-    char _unk0x00[0x1E8];
-};
 struct Object_143FA3730
 {
     Object_143FA3730(void*);   // 0x0000000143FA3730
@@ -491,32 +271,6 @@ struct Object_143FA3860_2
 {
     unsigned short n00;                 // 0x00
 };
-struct Object_143FA3C30
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x2];
-    unsigned char n0A;                      // 0x0A
-    unsigned char n0B;                      // 0x0B
-    char _unk0x0C[0x4];
-    unsigned char n10;                      // 0x10
-};
-struct Object_143FA4430_2
-{
-    char _unk0x00[0x18];
-};
-struct Object_143FA4430_3
-{
-    char _unk0x00[0x4];
-};
-struct Object_143FA4430_4
-{
-    char _unk0x00[0xA4];
-};
-struct Object_143FA4E40
-{
-    char _unk0x00[0x1E8];
-};
 struct Object_143FA57F0
 {
     unsigned short n00;                 // 0x00
@@ -536,36 +290,9 @@ struct Object_143FA5F90
     unsigned char n01;                      // 0x01
     unsigned char n02;                      // 0x02
 };
-struct Object_143FA91F0
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
 struct Object_143FA98D0
 {
     char _unk0x00[0x1E8];
-};
-struct Object_143FA98D0_1
-{
-    Object_143FA98D0* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
-struct Object_143FA9F80_1
-{
-    Object_143EEBBA0* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-};
-struct Object_143FA9F80_2
-{
-    Object_143EEBBA0* p00;                  // 0x00
-    Object_143EEBBA0* p08;                  // 0x08
-    Object_143EEBBA0* p10;                  // 0x10
-};
-struct Vector_143EED540
-{
-    Object_143EF4AE0_1& operator[](unsigned long long);   // 0x0000000143EED540
-    void* _unk0x00[1];
 };
 struct sub_0000000140384160_Arg
 {
@@ -588,594 +315,473 @@ struct sub_0000000143FA9690_Vector
 };
 
 extern char g_00000001489D769F[];   // 0x00000001489D769F
-extern char g_0000000149E92B10[];   // 0x0000000149E92B10
-extern char g_0000000149E92B40[];   // 0x0000000149E92B40
-extern char g_0000000149E92B28[];   // 0x0000000149E92B28
 extern unsigned char g_00000001489D769E;   // 0x00000001489D769E
 extern char g_000000014B846540[];   // 0x000000014B846540
 extern char g_000000014B846568[];   // 0x000000014B846568
-extern char g_0000000149E92B70[];   // 0x0000000149E92B70
-extern char g_0000000149E92B58[];   // 0x0000000149E92B58
-extern char g_00000001489D7698[];   // 0x00000001489D7698
 
 
 unsigned char sub_0000000143F9F240(void* pArg1, Object_143F9F240* pArg2, Object_143F9F240_1* pArg3);
 bool sub_0000000143F9F2B0(void* pArg1, Object_143F9F2B0_1* pArg2, Object_143F9F2B0* pArg3);
-static unsigned char sub_0000000143FA1CC0(short* pArg1, short* pArg2, void* pArg3);
+static unsigned char sub_0000000143FA1CC0(short* pArg1, short* pArg2, Object_143FA5500 tArg3);
 static bool sub_0000000143FA5500(Object_143FA5500* pArg1, unsigned short nArg2);
 bool sub_0000000143FA5AE0(Object_143FA5AE0* pArg1, void* pArg2, void* pArg3);
 
 
-struct Object_143F9B770;
-struct Object_143F9B770
-{
-    void sub_0000000143F9B770();
-    char _unk0x00[0x8A];
-    unsigned char n8A;                      // 0x8A
-    char _unk0x8B[0x5];
-    void* m_chronData;                      // 0x90
-};
-
-struct Object_143F9DD40_in9DD40;
-struct Object_143F9DD40_1;
-struct Object_143F9DD40_2_in9DD40;
-struct Object_143F9DD40_3;
-struct Object_143F9DD40_3
-{
-    char _unk0x00[0x4];
-};
-struct Object_143F9DD40_2_in9DD40
-{
-    char _unk0x00[0x2];
-    unsigned short n02;                     // 0x02
-    char _unk0x04[0x2E];
-    short n32;                              // 0x32
-    char _unk0x34[0x44];
-    Object_143F9DD40_3 t78;                 // 0x78
-    char _unk0x7C[0x164];
-    unsigned char n1E0;                     // 0x1E0
-};
-struct Object_143F9DD40_1
-{
-    char _unk0x00[0x6];
-    short n06;                              // 0x06
-    Object_143F9DD40_3 t08;                 // 0x08
-};
-struct Object_143F9DD40_in9DD40
-{
-    void sub_0000000143F9DD40(Object_143F9DD40_2_in9DD40* pArg2);
-    char _unk0x00[0x8A];
-    unsigned char n8A;                      // 0x8A
-    char _unk0x8B[0x5];
-    void* m_chronData;                      // 0x90
-};
-
 // 0x0000000143F9B3C0
-void sub_0000000143F9B3C0(Object_143EECFC0* pArg1, unsigned char nArg2)
+void sub_0000000143F9B3C0(ChronicleListViewModel* pArg1, unsigned char nArg2)
 {
-    pArg1->n8A = nArg2;
+    pArg1->m_kind = nArg2;
     UNIT* playerUnit = UnitGetControl(UnitGetControlIndex());
 #line 19 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleListViewModel.cpp"
     BC_ASSERT(playerUnit);
     if (!playerUnit)
         return;
-    pArg1->p90 = PlayerGetChronicleData(playerUnit);
-    pArg1->n88 = (short)(sub_000000014036B040() ? 2 : 101);
-    sub_0000000143F9B770(pArg1);
-    sub_0000000143F9B820((Object_143EECFC0*)pArg1);
+    pArg1->m_chronData = PlayerGetChronicleData(playerUnit);
+    pArg1->m_undiscoveredStr = (short)(sub_000000014036B040() ? 2 : 101);
+    pArg1->sub_0000000143F9B770();
+    sub_0000000143F9B820(pArg1);
     pArg1->nD0 = 1;
 }
 
 // 0x0000000143F9B4A0
-bool sub_0000000143F9B4A0(Object_143EECFC0* pArg1, unsigned char nArg2)
+bool sub_0000000143F9B4A0(ChronicleListViewModel* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = &pArg1->n30;
+    void* pLocal1 = &pArg1->m_collapsedSets;
     void* pLocal3;
     void* pLocal2 = sub_00000001419A7BE0(pLocal1, &pLocal3, &nArg2);
-    void* pLocal4 = &pArg1->n30;
+    void* pLocal4 = &pArg1->m_collapsedSets;
     void* pLocal6;
     void* pLocal5 = sub_00000001419A7B70(pLocal4, &pLocal6);
     return sub_00000001419A4430(pLocal2, pLocal5);
 }
 
 // 0x0000000143F9B510
-bool sub_0000000143F9B510(Object_143EECFC0* pArg1, unsigned short nArg2)
+bool sub_0000000143F9B510(ChronicleListViewModel* pArg1, unsigned short nArg2)
 {
-    void* pLocal1 = &pArg1->n58;
+    void* pLocal1 = &pArg1->m_collapsedFilters;
     void* pLocal3;
     void* pLocal2 = sub_0000000143FA9DF0(pLocal1, &pLocal3, &nArg2);
-    void* pLocal4 = &pArg1->n58;
+    void* pLocal4 = &pArg1->m_collapsedFilters;
     void* pLocal6;
     void* pLocal5 = sub_0000000143FA9860(pLocal4, &pLocal6);
     return sub_0000000143FA48B0(pLocal2, pLocal5);
 }
 
 // 0x0000000143F9B590
-bool sub_0000000143F9B590(Object_143EECFC0* pArg1, unsigned short nArg2)
+bool sub_0000000143F9B590(ChronicleListViewModel* pArg1, unsigned short nArg2)
 {
-    return sub_0000000143FA9F60(&pArg1->n80) && ((Object_143F9B590_1*)sub_0000000143D4E3B0(&pArg1->n80))->n00 == nArg2 ? true : false;
+    return sub_0000000143FA9F60(&pArg1->m_filter) && ((Object_143F9B590_1*)sub_0000000143D4E3B0(&pArg1->m_filter))->n00 == nArg2 ? true : false;
 }
 
 // 0x0000000143F9B600
-void sub_0000000143F9B600(Object_143EECFC0* pArg1, unsigned char nArg2)
+void sub_0000000143F9B600(ChronicleListViewModel* pArg1, unsigned char nArg2)
 {
-    if (!sub_0000000143F9B4A0((Object_143EECFC0*)pArg1, nArg2))
+    if (!sub_0000000143F9B4A0(pArg1, nArg2))
     {
-        void* pLocal1 = &pArg1->n30;
+        void* pLocal1 = &pArg1->m_collapsedSets;
         Object_143F9B600_1 tLocal2;
         sub_0000000143FA2A70(pLocal1, &tLocal2, &nArg2);
     }
     else
     {
-        void* pLocal3 = &pArg1->n30;
+        void* pLocal3 = &pArg1->m_collapsedSets;
         sub_0000000143FA9B30(pLocal3, &nArg2);
     }
-    sub_0000000143F9B770(pArg1);
+    pArg1->sub_0000000143F9B770();
 }
 
 // 0x0000000143F9B680
-void sub_0000000143F9B680(Object_143EECFC0* pArg1, unsigned short nArg2)
+void sub_0000000143F9B680(ChronicleListViewModel* pArg1, unsigned short nArg2)
 {
-    if (!sub_0000000143F9B510((Object_143EECFC0*)pArg1, nArg2))
+    if (!sub_0000000143F9B510(pArg1, nArg2))
     {
-        void* pLocal1 = &pArg1->n58;
+        void* pLocal1 = &pArg1->m_collapsedFilters;
         Object_143F9B680_1 tLocal2;
         sub_0000000143FA2BD0(pLocal1, &tLocal2, &nArg2);
     }
     else
     {
-        void* pLocal3 = &pArg1->n58;
+        void* pLocal3 = &pArg1->m_collapsedFilters;
         sub_0000000143FA9CA0(pLocal3, &nArg2);
     }
-    sub_0000000143F9B820((Object_143EECFC0*)pArg1);
+    sub_0000000143F9B820(pArg1);
 }
 
 // 0x0000000143F9B700
-void sub_0000000143F9B700(Object_143EECFC0* pArg1, unsigned short nArg2)
+void sub_0000000143F9B700(ChronicleListViewModel* pArg1, unsigned short nArg2)
 {
-    if (!sub_0000000143F9B590((Object_143EECFC0*)pArg1, nArg2))
-        sub_0000000143F9EFF0(&pArg1->n80, &nArg2);
+    if (!sub_0000000143F9B590(pArg1, nArg2))
+        sub_0000000143F9EFF0(&pArg1->m_filter, &nArg2);
     else
-        sub_0000000143C89C20(&pArg1->n80);
-    sub_0000000143F9B820((Object_143EECFC0*)pArg1);
+        sub_0000000143C89C20(&pArg1->m_filter);
+    sub_0000000143F9B820(pArg1);
 }
 
 // 0x0000000143F9B770
-void Object_143F9B770::sub_0000000143F9B770()
+void ChronicleListViewModel::sub_0000000143F9B770()
 {
 #line 133 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleListViewModel.cpp"
     BC_ASSERT(m_chronData);
-    if (!this->m_chronData)
+    if (!m_chronData)
         return;
-    switch (Byte(this->n8A))
+    switch (Byte(m_kind))
     {
     case Byte(1):
-        sub_0000000143F9BBF0((Object_143F9DD40*)this);
+        sub_0000000143F9BBF0(this);
         break;
     case Byte(0):
-        sub_0000000143F9C3F0((Object_143F9DD40*)this);
+        sub_0000000143F9C3F0(this);
         break;
     case Byte(2):
-        sub_0000000143F9BFC0((Object_143EECFC0*)this);
+        sub_0000000143F9BFC0(this);
     }
 }
 
 // 0x0000000143F9B820
-void sub_0000000143F9B820(Object_143EECFC0* pArg1)
+void sub_0000000143F9B820(ChronicleListViewModel* pArg1)
 {
-    switch (Byte(pArg1->n8A))
+    switch (Byte(pArg1->m_kind))
     {
     case Byte(0):
-        sub_0000000143F9DAC0((Object_143EECFC0*)pArg1);
+        sub_0000000143F9DAC0(pArg1);
         break;
     case Byte(1):
-        sub_0000000143F9D640((Object_143EECFC0*)pArg1);
+        sub_0000000143F9D640(pArg1);
         break;
     case Byte(2):
-        sub_0000000143F9D8E0((Object_143EECFC0*)pArg1);
+        sub_0000000143F9D8E0(pArg1);
     }
 }
 
 // 0x0000000143F9B880
-void sub_0000000143F9B880(Object_143EECFC0* pArg1, int nArg2, unsigned char nArg3)
+void sub_0000000143F9B880(ChronicleListViewModel* pArg1, int nArg2, unsigned char nArg3)
 {
     switch (nArg2)
     {
     case 0:
-        pArg1->n98 = nArg3;
+        pArg1->m_search.n00 = nArg3;
         break;
     case 1:
-        pArg1->n99 = nArg3;
+        pArg1->m_search.n01 = nArg3;
         break;
     case 2:
-        pArg1->n9A = nArg3;
+        pArg1->m_search.n02 = nArg3;
     }
 }
 
 // 0x0000000143F9B8F0
-void sub_0000000143F9B8F0(Object_143FA98D0_1* pArg1, int nArg2)
+void sub_0000000143F9B8F0(ChronicleListViewModel* pArg1, int nArg2)
 {
-    ((Object_143EECFC0*)pArg1)->nC8 = nArg2;
-    if (Byte(((Object_143EECFC0*)pArg1)->n8A) == Byte(0))
+    pArg1->m_search.nFound = nArg2;
+    if (Byte(pArg1->m_kind) == Byte(0))
     {
-        Object_143EEBBA0* pLocal1;
-        Object_143EECFC0* pLocal2;
-        Object_143EEBBA0* pLocal3;
-        switch (((Object_143EECFC0*)pArg1)->nC8)
+        switch (pArg1->m_search.nFound)
         {
         case 2:
         case 3:
-            sub_0000000143F9B770(((Object_143EECFC0*)pArg1));
-            pLocal2 = ((Object_143EECFC0*)pArg1);
-            pLocal3 = (Object_143EEBBA0*)sub_0000000143FA9530(pLocal2);
-            pLocal1 = (Object_143EEBBA0*)sub_0000000143FA98D0((Object_143FA98D0_1*)pLocal2);
-            for (; pLocal3 != pLocal1; ++pLocal3)
+            pArg1->sub_0000000143F9B770();
+            for (ChronicleListEntry& tEntry : pArg1->m_entries)
             {
-                Object_143EEBBA0* pLocal4 = pLocal3;
-                void* pLocal5 = &((Object_143EECFC0*)pArg1)->n30;
+                void* pLocal5 = &pArg1->m_collapsedSets;
                 Object_143F9B600_1 tLocal6;
-                sub_0000000143FA2A70(pLocal5, &tLocal6, &pLocal4->n34);
+                sub_0000000143FA2A70(pLocal5, &tLocal6, &tEntry.nSet);
             }
         }
     }
 }
 
 // 0x0000000143F9BA70
-void* sub_0000000143F9BA70(void* pArg1, void* pArg2, int nArg3)
+blz::string ChronicleListViewModel::sub_0000000143F9BA70(int nArg3)
 {
-    if (nArg3 >= 0 && (void*)(long long)nArg3 < sub_0000000143EEF8E0(pArg1))
+    if (nArg3 >= 0 && nArg3 < m_entries.size())
     {
-        void* pLocal1 = pArg1;
-        Object_143F9BA70 tLocal2;
-        sub_0000000143EECD50((Object_143EECD50*)(&tLocal2), (Object_143FAAA40*)&((Vector_143EED540*)pLocal1)->operator[]((long long)nArg3));
-        sub_0000000143F9D0F0(pArg1, (Object_143EECD50*)(&tLocal2));
-        Object_143F9BA70_1 tLocal3;
-        D2Value1414FAA90Strc(pArg2, &tLocal3);
-        ((float(*)(void*))sub_0000000143EED370)(&tLocal2);
-        return pArg2;
+        ChronicleListEntry tEntry = m_entries[nArg3];
+        sub_0000000143F9D0F0(this, &tEntry);
+        return tEntry.szDescription;
     }
-    int nLocal4;
-    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(pArg2, g_00000001489D769F, (unsigned long long)sub_0000000140335370(&nLocal4));
-    return pArg2;
+    return blz::string("");
 }
 
 // 0x0000000143F9BB80
-float sub_0000000143F9BB80(Object_143F9BB80* pArg1)
+float sub_0000000143F9BB80(ChronicleListViewModel* pArg1)
 {
-    if (pArg1->n86 > 0 && pArg1->n84 <= pArg1->n86)
-        return (float)pArg1->n84 / (float)pArg1->n86;
+    if (pArg1->m_totalCount > 0 && pArg1->m_foundCount <= pArg1->m_totalCount)
+        return (float)pArg1->m_foundCount / (float)pArg1->m_totalCount;
     return 0.0f;
 }
 
 // 0x0000000143F9BBF0
-void sub_0000000143F9BBF0(Object_143F9DD40* pArg1)
+void sub_0000000143F9BBF0(ChronicleListViewModel* pArg1)
 {
-    sub_0000000143FA9690(&pArg1->n00);
-    Object_143F9DD40* pLocal1 = pArg1;
-    sub_0000000143FAAC40(pLocal1, sub_0000000140B395A0(g_0000000149E92B10));
-    pArg1->n84 = 0;
-    pArg1->n86 = ((unsigned short(*)(void*))sub_00000001403A6640)(sub_0000000140B395A0(g_0000000149E92B10));
+    pArg1->m_entries.clear();
+    pArg1->m_entries.reserve(g_0000000149E92B10.size());
+    pArg1->m_foundCount = 0;
+    pArg1->m_totalCount = ((unsigned short(*)(unsigned long long))sub_00000001403A6640)(g_0000000149E92B10.size());
     unsigned char nLocal2 = GetGlobalInitParams().gameVersion;
-    for (int nLocal3 = 0; (unsigned long long)(long long)nLocal3 < (unsigned long long)sub_0000000140B395A0(g_0000000149E92B10); ++nLocal3)
+    for (int i = 0; i < g_0000000149E92B10.size(); ++i)
     {
-        int nLocal4 = DATATBLS_GetItemIdFromItemCode(nLocal2, (*(Object_143F9BBF0**)sub_0000000143FA4C10(g_0000000149E92B10, (void*)(long long)nLocal3))->n28);
-        Object_143F9DD40_2 tLocal5;
-        sub_0000000143FA3F00((Object_143EEBBA0*)(&tLocal5));
-        tLocal5.n02 = **(short**)sub_0000000143FA4C10(g_0000000149E92B10, (void*)(long long)nLocal3);
-        tLocal5.n1DC = 2;
-        tLocal5.n00 = 1;
-        pArg1->sub_0000000143F9DD40(&tLocal5);
-        if (tLocal5.n1E0)
-            ++pArg1->n84;
-        if (sub_0000000143FA9F60(&pArg1->n80))
+        int nItem = DATATBLS_GetItemIdFromItemCode(nLocal2, g_0000000149E92B10[i]->code);
+        ChronicleListEntry tEntry;
+        tEntry.nRow = *(short*)g_0000000149E92B10[i];
+        tEntry.nType = 2;
+        tEntry.nKind = 1;
+        pArg1->sub_0000000143F9DD40(&tEntry);
+        if (tEntry.bFound)
+            ++pArg1->m_foundCount;
+        if (sub_0000000143FA9F60(&pArg1->m_filter))
         {
-            bool bLocal6 = sub_0000000140A42380(nLocal2, nLocal4);
+            bool bLocal6 = sub_0000000140A42380(nLocal2, nItem);
             bool bLocal7 = Byte(bLocal6) != Byte(0) ? ((bool(*)(unsigned char, unsigned char))sub_0000000140A42330)(nLocal2, bLocal6) : false;
-            if (Byte(bLocal6) != Byte(*(unsigned char*)sub_0000000143D4E3B0(&pArg1->n80)) && Byte(bLocal7) != Byte(*(unsigned char*)sub_0000000143D4E3B0(&pArg1->n80)))
-            {
-                ((float(*)(void*))sub_0000000143EED370)(&tLocal5);
+            if (Byte(bLocal6) != Byte(*(unsigned char*)sub_0000000143D4E3B0(&pArg1->m_filter)) && Byte(bLocal7) != Byte(*(unsigned char*)sub_0000000143D4E3B0(&pArg1->m_filter)))
                 continue;
-            }
         }
-        D2ItemsTxt* pLocal8 = DataTables_GetItemsTxt(nLocal2, nLocal4);
-        if (pLocal8 && sub_0000000143F9CEE0((Object_143EECFC0*)pArg1, sub_0000000140A41AB0(pLocal8)))
-        {
-            ((float(*)(void*))sub_0000000143EED370)(&tLocal5);
+        D2ItemsTxt* ptItem = DataTables_GetItemsTxt(nLocal2, nItem);
+        if (ptItem && sub_0000000143F9CEE0(pArg1, sub_0000000140A41AB0(ptItem)))
             continue;
-        }
-        if (tLocal5.n1E0)
-            tLocal5.n30 = (*(Object_143F9BBF0**)sub_0000000143FA4C10(g_0000000149E92B10, (void*)(long long)nLocal3))->n22;
+        if (tEntry.bFound)
+            tEntry.nNameStr = g_0000000149E92B10[i]->wNameStr;
         else
         {
-            D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal2, nLocal4);
-            if (pLocal9)
-                tLocal5.n30 = (*(short*)&pLocal9->namestr);
+            D2ItemsTxt* ptBase = DataTables_GetItemsTxt(nLocal2, nItem);
+            if (ptBase)
+                tEntry.nNameStr = (*(short*)&ptBase->namestr);
         }
-        tLocal5.n04 = nLocal4;
-        tLocal5.n08 = pArg1->n88;
-        tLocal5.p10 = &(*(Object_143F9BBF0**)sub_0000000143FA4C10(g_0000000149E92B10, (void*)(long long)nLocal3))->n98;
-        tLocal5.p20 = (void*)12;
-        sub_0000000143F9CFC0(pArg1, (Object_143EEBBA0*)(&tLocal5));
-        if (sub_0000000143F9D410((Object_143EECFC0*)pArg1, (Object_143EEBBA0*)(&tLocal5)))
-        {
-            ((float(*)(void*))sub_0000000143EED370)(&tLocal5);
+        tEntry.nItemId = nItem;
+        tEntry.n08 = pArg1->m_undiscoveredStr;
+        tEntry.ptProperties = (ChronicleProperty*)&g_0000000149E92B10[i]->prop1;
+        tEntry.nProperties = 12;
+        sub_0000000143F9CFC0(pArg1, &tEntry);
+        if (sub_0000000143F9D410(pArg1, &tEntry))
             continue;
-        }
-        Object_143F9DD40* pLocal10 = pArg1;
-        sub_0000000143FA2880((Object_143EECAC0*)pLocal10, sub_0000000143FA2E90(&tLocal5));
-        ((float(*)(void*))sub_0000000143EED370)(&tLocal5);
+        pArg1->m_entries.emplace_back(blz::move(tEntry));
     }
-    sub_0000000143FAAF60(&pArg1->n00);
-    sub_0000000143F9D560((Object_143EECFC0*)pArg1, (Object_143FA98D0_1*)(&pArg1->n00));
+    pArg1->m_entries.shrink_to_fit();
+    sub_0000000143F9D560(pArg1, &pArg1->m_entries);
 }
 
 // 0x0000000143F9BFC0
-void sub_0000000143F9BFC0(Object_143EECFC0* pArg1)
+void sub_0000000143F9BFC0(ChronicleListViewModel* pArg1)
 {
-    ((sub_0000000143FA9690_Vector*)(&pArg1->n00))->sub_0000000143FA9690();
-    void* pLocal1 = pArg1;
-    sub_0000000143FAAC40(pLocal1, sub_0000000140B39580(g_0000000149E92B40));
-    (*(unsigned short*)&pArg1->n84) = 0;
-    (*(unsigned short*)&pArg1->n86) = sub_00000001403A6640((unsigned long long)((long long)sub_0000000140B39580(g_0000000149E92B40)));
+    pArg1->m_entries.clear();
+    pArg1->m_entries.reserve(g_0000000149E92B40.size());
+    pArg1->m_foundCount = 0;
+    pArg1->m_totalCount = ((unsigned short(*)(unsigned long long))sub_00000001403A6640)(g_0000000149E92B40.size());
     unsigned char nLocal2 = GetGlobalInitParams().gameVersion;
-    int nLocal3 = 0;
-    for (; (void*)(long long)nLocal3 < sub_0000000140B39580(g_0000000149E92B40); ++nLocal3)
+    for (int i = 0; i < g_0000000149E92B40.size(); ++i)
     {
-        Object_143F9BFC0_2 tLocal4;
-        sub_0000000143FA3F00((Object_143EEBBA0*)(&tLocal4.n68));
-        tLocal4.n6A = ((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n46;
-        tLocal4.n98 = ((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n46;
-        tLocal4.p78 = &((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n74;
-        tLocal4.p88 = (void*)7;
-        tLocal4.n244 = 2;
-        tLocal4.n68 = 2;
-        void* pLocal5 = sub_00000001415B87C0(&tLocal4.nA0);
-        void* pLocal6 = &((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n74;
-        void* pLocal7 = &((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n5C;
-        sub_000000014059B0F0(pLocal7, pLocal6, pLocal5);
-        ((Object_143F9DD40_in9BFC0*)pArg1)->sub_0000000143F9DD40((Object_143F9DD40_2*)(&tLocal4.n68));
-        if (tLocal4.n248)
+        ChronicleListEntry tEntry;
+        tEntry.nRow = g_0000000149E92B40[i]->wRuneId;
+        tEntry.nNameStr = g_0000000149E92B40[i]->wRuneId;
+        tEntry.ptProperties = (ChronicleProperty*)&g_0000000149E92B40[i]->t1code1;
+        tEntry.nProperties = 7;
+        tEntry.nType = 2;
+        tEntry.nKind = 2;
+        sub_000000014059B0F0(g_0000000149E92B40[i]->rune, g_0000000149E92B40[i]->rune + 6, sub_00000001415B87C0(tEntry.anRunes));
+        pArg1->sub_0000000143F9DD40(&tEntry);
+        if (tEntry.bFound)
+            ++pArg1->m_foundCount;
+        if (sub_0000000143FA9F60(&pArg1->m_filter))
         {
-            ++(*(unsigned short*)&pArg1->n84);
-        }
-        if (sub_0000000143FA9F60(&pArg1->n80))
-        {
-            unsigned int nLocal8 = ((Object_143F9B590_1*)((Object_143D4E3B0*)(&pArg1->n80))->sub_0000000143D4E3B0())->n00;
+            unsigned int nLocal8 = ((Object_143F9B590_1*)((Object_143D4E3B0*)(&pArg1->m_filter))->sub_0000000143D4E3B0())->n00;
             unsigned char nLocal9 = nLocal2;
-            tLocal4.p00 = sub_000000014095E480(nLocal9, nLocal8);
-            *(Object_143FA5500*)(&tLocal4.n20) = *(Object_143FA5500*)sub_0000000143FA3380(&tLocal4.n58, &nLocal2, &tLocal4);
-            *(Object_143FA5500*)(&tLocal4.n30) = *(Object_143FA5500*)(&tLocal4.n20);
-            tLocal4.p08 = &((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n56;
-            tLocal4.p10 = &((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n4A;
-            *(Object_143FA5500*)(&tLocal4.n48) = *(Object_143FA5500*)(&tLocal4.n30);
-            unsigned char nLocal10 = sub_0000000143FA1CC0((short*)tLocal4.p10, (short*)tLocal4.p08, &tLocal4.n48);
+            void* pItemTypes = sub_000000014095E480(nLocal9, nLocal8);
+            Object_143FA5500 tLocal58;
+            Object_143FA5500 tLocal20;
+            tLocal20 = *(Object_143FA5500*)sub_0000000143FA3380(&tLocal58, &nLocal2, &pItemTypes);
+            Object_143FA5500 tLocal30;
+            tLocal30 = tLocal20;
+            void* pLocal10 = g_0000000149E92B40[i]->etype;
+            void* pLocal11 = g_0000000149E92B40[i]->itype;
+            unsigned char nLocal10 = sub_0000000143FA1CC0((short*)pLocal11, (short*)pLocal10, tLocal30);
             if (!nLocal10)
-            {
-                sub_0000000143EED370((Object_143EEBBA0*)(&tLocal4.n68));
                 continue;
-            }
         }
-        if (tLocal4.n248)
-        {
-            tLocal4.n98 = ((Object_143F9BFC0_4*)sub_0000000143FA4BA0(g_0000000149E92B40, (void*)(long long)nLocal3))->p00->n46;
-        }
+        if (tEntry.bFound)
+            tEntry.nNameStr = g_0000000149E92B40[i]->wRuneId;
         else
-        {
-            tLocal4.n98 = 0x6C7E;
-        }
-        if (sub_0000000143F9D410((Object_143EECFC0*)pArg1, (Object_143EEBBA0*)(&tLocal4.n68)))
-        {
-            sub_0000000143EED370((Object_143EEBBA0*)(&tLocal4.n68));
+            tEntry.nNameStr = 0x6C7E;
+        if (sub_0000000143F9D410(pArg1, &tEntry))
             continue;
-        }
-        tLocal4.p18 = pArg1;
-        sub_0000000143FA2880((Object_143EECAC0*)tLocal4.p18, sub_0000000143FA2E90(&tLocal4.n68));
-        sub_0000000143EED370((Object_143EEBBA0*)(&tLocal4.n68));
+        pArg1->m_entries.emplace_back(blz::move(tEntry));
     }
-    sub_0000000143FAAF60(&pArg1->n00);
-    sub_0000000143F9D560((Object_143EECFC0*)pArg1, (Object_143FA98D0_1*)(&pArg1->n00));
+    pArg1->m_entries.shrink_to_fit();
+    sub_0000000143F9D560(pArg1, &pArg1->m_entries);
 }
 
-// 0x0000000143F9C3F0
-void sub_0000000143F9C3F0(Object_143F9DD40* pArg1)
+// The two maps by set that the list of sets is made with.
+struct ChronicleEntriesBySet
 {
-    sub_0000000143FA9690(&((Object_143EECFC0*)pArg1)->n00);
-    Object_143EECFC0* pLocal1 = ((Object_143EECFC0*)pArg1);
-    sub_0000000143FAAC40(pLocal1, sub_0000000143FAB0E0(g_0000000149E92B28));
-    Object_143EECAC0 tLocal2;
-    sub_0000000143EECB40(&tLocal2);
-    Object_143F9C3F0 tLocal3;
-    sub_0000000143FA37F0(&tLocal3);
-    Object_143F9C3F0_1 tLocal4;
-    sub_0000000143FA37B0(&tLocal4);
-    ((Object_143EECFC0*)pArg1)->n84 = 0;
-    ((Object_143EECFC0*)pArg1)->n86 = 0;
-    unsigned char nLocal5 = 0;
-    int nLocal6 = -1;
-    for (int nLocal7 = 0; (unsigned long long)(long long)nLocal7 < (unsigned long long)sub_0000000143FAB0E0(g_0000000149E92B28); ++nLocal7)
+    ChronicleEntriesBySet();                // 0x0000000143FA37F0
+    ~ChronicleEntriesBySet();               // 0x0000000143FA4240
+    void* _unk0x00[5];
+};
+struct ChronicleCountBySet
+{
+    ChronicleCountBySet();                  // 0x0000000143FA37B0
+    ~ChronicleCountBySet();                 // 0x0000000143FA4220
+    void* _unk0x00[5];
+};
+
+// 0x0000000143F9C3F0
+void sub_0000000143F9C3F0(ChronicleListViewModel* pArg1)
+{
+    pArg1->m_entries.clear();
+    pArg1->m_entries.reserve(g_0000000149E92B28.size());
+    blz::vector<ChronicleListEntry> tSets;
+    ChronicleEntriesBySet tItems;
+    ChronicleCountBySet tCounts;
+    pArg1->m_foundCount = 0;
+    pArg1->m_totalCount = 0;
+    unsigned char bSkipSet = 0;
+    int nSet = -1;
+    for (int i = 0; i < g_0000000149E92B28.size(); ++i)
     {
-        if (sub_0000000140B33A70(sub_0000000143FA4C80(g_0000000149E92B28, (void*)(long long)nLocal7)))
+        if (sub_0000000140B33A70(&g_0000000149E92B28[i]))
         {
-            Object_143FA38C0 tLocal8;
-            sub_0000000143F9CB50((Object_143EECFC0*)((Object_143EECFC0*)pArg1), &tLocal8, (Object_143F9CB50_3*)(*(void**)sub_0000000143FA2A30(sub_0000000143FA4C80(g_0000000149E92B28, (void*)(long long)nLocal7))), (Object_143F9CB50_5*)(&nLocal6));
-            if (sub_0000000143FA4CF0((Object_143FA38C0*)(&tLocal8)))
+            ChronicleMaybeEntry tEntry = pArg1->sub_0000000143F9CB50(*(D2SetsTxt**)sub_0000000143FA2A30(&g_0000000149E92B28[i]), &nSet);
+            if (tEntry.has_value())
             {
-                nLocal5 = 0;
-                int nLocal9 = nLocal6;
-                *(int*)sub_0000000143FA4950(&tLocal4, &nLocal9) = 0;
-                if (((Object_143F9C3F0_2*)sub_0000000143FA4D10(&tLocal8))->n1E1)
+                bSkipSet = 0;
+                int nLocal9 = nSet;
+                *(int*)sub_0000000143FA4950(&tCounts, &nLocal9) = 0;
+                if (tEntry->bCollapsed)
                 {
                     Object_143F9C3F0_3 tLocal10;
                     Object_143F9C3F0_4 tLocal11;
                     tLocal11 = *(Object_143F9C3F0_4*)sub_0000000143FA3780(&tLocal10);
-                    int nLocal12 = nLocal6;
+                    int nLocal12 = nSet;
                     Object_143F9C3F0_4 tLocal13;
                     tLocal13 = tLocal11;
-                    sub_0000000143FA43A0(sub_0000000143FA4A40(&tLocal3, &nLocal12), &tLocal13);
+                    sub_0000000143FA43A0(sub_0000000143FA4A40(&tItems, &nLocal12), &tLocal13);
                 }
-                sub_0000000143FAA8D0(&tLocal2, sub_0000000143FA2E90(sub_0000000143FA4DD0(&tLocal8)));
+                tSets.push_back(blz::move(*tEntry));
             }
             else
-                nLocal5 = 1;
-            sub_0000000143FA4260(&tLocal8);
+                bSkipSet = 1;
         }
         else
         {
-            ++((Object_143EECFC0*)pArg1)->n86;
-            int nLocal14 = nLocal6;
-            Object_143F9CD40* pLocal15 = *(Object_143F9CD40**)sub_0000000140B33A30(sub_0000000143FA4C80(g_0000000149E92B28, (void*)(long long)nLocal7));
-            Object_143FA38C0 tLocal16;
-            sub_0000000143F9CD40((Object_143F9DD40*)((Object_143EECFC0*)pArg1), &tLocal16, pLocal15, nLocal14);
-            if (sub_0000000143FA4CF0((Object_143FA38C0*)(&tLocal16)))
+            ++pArg1->m_totalCount;
+            int nLocal14 = nSet;
+            D2SetItemsTxt* ptSetItem = *(D2SetItemsTxt**)sub_0000000140B33A30(&g_0000000149E92B28[i]);
+            ChronicleMaybeEntry tEntry = pArg1->sub_0000000143F9CD40(ptSetItem, nLocal14);
+            if (tEntry.has_value())
             {
-                if (((Object_143F9C3F0_2*)sub_0000000143FA4D10(&tLocal16))->n1E0)
-                    ++((Object_143EECFC0*)pArg1)->n84;
-                if (nLocal5)
-                {
-                    sub_0000000143FA4260(&tLocal16);
+                if (tEntry->bFound)
+                    ++pArg1->m_foundCount;
+                if (bSkipSet)
                     continue;
-                }
-                unsigned char nLocal17 = GetGlobalInitParams().gameVersion;
-                int nLocal18 = DATATBLS_GetItemIdFromItemCode(nLocal17, (*(Object_143F9CD40**)sub_0000000140B33A30(sub_0000000143FA4C80(g_0000000149E92B28, (void*)(long long)nLocal7)))->n28);
-                D2ItemsTxt* pLocal19 = DataTables_GetItemsTxt(nLocal17, nLocal18);
-                if (sub_0000000143F9D410((Object_143EECFC0*)((Object_143EECFC0*)pArg1), (Object_143EEBBA0*)(sub_0000000143FA4DD0(&tLocal16))) || pLocal19 && sub_0000000143F9CEE0((Object_143EECFC0*)((Object_143EECFC0*)pArg1), sub_0000000140A41AB0(pLocal19)))
-                {
-                    sub_0000000143FA4260(&tLocal16);
+                unsigned char nVersion = GetGlobalInitParams().gameVersion;
+                int nItem = DATATBLS_GetItemIdFromItemCode(nVersion, (*(D2SetItemsTxt**)sub_0000000140B33A30(&g_0000000149E92B28[i]))->item);
+                D2ItemsTxt* ptItem = DataTables_GetItemsTxt(nVersion, nItem);
+                if (sub_0000000143F9D410(pArg1, &*tEntry) || ptItem && sub_0000000143F9CEE0(pArg1, sub_0000000140A41AB0(ptItem)))
                     continue;
-                }
-                int nLocal20 = nLocal6;
-                int* pLocal21 = (int*)sub_0000000143FA4950(&tLocal4, &nLocal20);
+                int nLocal20 = nSet;
+                int* pLocal21 = (int*)sub_0000000143FA4950(&tCounts, &nLocal20);
                 ++*pLocal21;
-                Object_143FA94A0* pLocal22 = (Object_143FA94A0*)sub_0000000143FA94A0((Object_143EECAC0*)(&tLocal2));
-                (*(Object_143F9C3F0_8*)&pLocal22->n78) = *(Object_143F9C3F0_8*)sub_0000000143FA2E10(&pLocal22->n78, &((Object_143F9C3F0_2*)sub_0000000143FA4D10(&tLocal16))->n78);
-                int nLocal23 = nLocal6;
+                ChronicleListEntry& tSet = tSets.back();
+                tSet.tFound = *(ChronicleTime*)sub_0000000143FA2E10(&tSet.tFound, &tEntry->tFound);
+                int nLocal23 = nSet;
                 void* pLocal24;
-                sub_0000000143FA9D20(&tLocal3, &pLocal24, &nLocal23);
+                sub_0000000143FA9D20(&tItems, &pLocal24, &nLocal23);
                 Object_143F9C3F0_10 tLocal25;
-                if (sub_0000000143FA4900(&pLocal24, sub_0000000143FA9820(&tLocal3, &tLocal25)))
-                {
-                    Object_143EECAC0* pLocal26 = (Object_143EECAC0*)(&((Object_143F9C3F0_11*)sub_0000000143FA4D80(&pLocal24))->n08);
-                    void* pLocal27 = sub_0000000143FA2E90(sub_0000000143FA4DD0(&tLocal16));
-                    sub_0000000143FAA8D0(pLocal26, pLocal27);
-                }
+                if (sub_0000000143FA4900(&pLocal24, sub_0000000143FA9820(&tItems, &tLocal25)))
+                    ((Object_143F9C3F0_11*)sub_0000000143FA4D80(&pLocal24))->tEntries.push_back(blz::move(*tEntry));
             }
-            sub_0000000143FA4260(&tLocal16);
         }
     }
-    sub_0000000143F9D560((Object_143EECFC0*)((Object_143EECFC0*)pArg1), (Object_143FA98D0_1*)((Object_143EECAC0*)(&tLocal2)));
-    for (Object_143EEBBA0& tLocal31 : tLocal2)
+    sub_0000000143F9D560(pArg1, &tSets);
+    for (const ChronicleListEntry& tSet : tSets)
     {
-        unsigned char nLocal32 = tLocal31.n34;
+        unsigned char nLocal32 = tSet.nSet;
         int nLocal33 = nLocal32;
-        if (*(int*)sub_0000000143FA4950(&tLocal4, &nLocal33) == 0)
+        if (*(int*)sub_0000000143FA4950(&tCounts, &nLocal33) == 0)
             continue;
-        Object_143EECFC0* pLocal34 = ((Object_143EECFC0*)pArg1);
-        sub_0000000143FAAA40((Object_143EECAC0*)pLocal34, sub_0000000143FA2EE0(&tLocal31));
+        pArg1->m_entries.push_back(blz::move(tSet));
         int nLocal35 = nLocal32;
         void* pLocal36;
-        sub_0000000143FA9D20(&tLocal3, &pLocal36, &nLocal35);
+        sub_0000000143FA9D20(&tItems, &pLocal36, &nLocal35);
         Object_143F9C3F0_10 tLocal37;
-        if (sub_0000000143FA4900(&pLocal36, sub_0000000143FA9820(&tLocal3, &tLocal37)))
+        if (sub_0000000143FA4900(&pLocal36, sub_0000000143FA9820(&tItems, &tLocal37)))
         {
-            Object_143EECAC0 tLocal38;
-            sub_0000000143FA3AE0(&tLocal38, sub_0000000143FA2ED0(&((Object_143F9C3F0_11*)sub_0000000143FA4D80(&pLocal36))->n08));
-            sub_0000000143F9D560((Object_143EECFC0*)((Object_143EECFC0*)pArg1), (Object_143FA98D0_1*)(&tLocal38));
-            for (Object_143EEBBA0& tLocal42 : tLocal38)
-            {
-                Object_143EECFC0* pLocal43 = ((Object_143EECFC0*)pArg1);
-                sub_0000000143FAAA40((Object_143EECAC0*)pLocal43, sub_0000000143FA2EE0(&tLocal42));
-            }
-            sub_0000000143EED2F0(&tLocal38);
+            blz::vector<ChronicleListEntry> tEntries = blz::move(((Object_143F9C3F0_11*)sub_0000000143FA4D80(&pLocal36))->tEntries);
+            sub_0000000143F9D560(pArg1, &tEntries);
+            for (const ChronicleListEntry& tEntry : tEntries)
+                pArg1->m_entries.push_back(blz::move(tEntry));
         }
     }
-    sub_0000000143FAAF60(&((Object_143EECFC0*)pArg1)->n00);
-    sub_0000000143FA4220(&tLocal4);
-    sub_0000000143FA4240(&tLocal3);
-    sub_0000000143EED2F0(&tLocal2);
+    pArg1->m_entries.shrink_to_fit();
 }
 
 // 0x0000000143F9CB50
-void* sub_0000000143F9CB50(Object_143EECFC0* pArg1, void* pArg2, Object_143F9CB50_3* pArg3, Object_143F9CB50_5* pArg4)
+ChronicleMaybeEntry ChronicleListViewModel::sub_0000000143F9CB50(D2SetsTxt* ptSet, int* pnSet)
 {
     unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
-    if (sub_0000000143FA9F60(&pArg1->n80))
+    if (sub_0000000143FA9F60(&m_filter))
     {
-        unsigned short nLocal2 = ((Object_143F9B590_1*)((Object_143D4E3B0*)(&pArg1->n80))->sub_0000000143D4E3B0())->n00;
+        unsigned short nLocal2 = ((Object_143F9B590_1*)((Object_143D4E3B0*)(&m_filter))->sub_0000000143D4E3B0())->n00;
         int nLocal3 = nLocal2 < DataTablesGetNumPlayerClass(nLocal1) ? nLocal2 : DataTablesGetNumPlayerClass(nLocal1);
         int nLocal4;
-        if (pArg3->n10 >= 0 && pArg3->n10 < DataTablesGetNumPlayerClass(nLocal1))
-        {
-            nLocal4 = pArg3->n10;
-        }
+        if (ptSet->uiclass >= 0 && ptSet->uiclass < DataTablesGetNumPlayerClass(nLocal1))
+            nLocal4 = ptSet->uiclass;
         else
-        {
             nLocal4 = DataTablesGetNumPlayerClass(nLocal1);
-        }
         int nLocal5;
         if (nLocal3 != (nLocal5 = nLocal4))
-        {
-            sub_0000000143FA3930((Object_143FA38C0*)pArg2, g_00000001489D769E);
-            return pArg2;
-        }
+            return ChronicleMaybeEntry(g_00000001489D769E);
     }
-    Object_143F9CB50_4 tLocal6;
-    sub_0000000143FA3F00((Object_143EEBBA0*)(&tLocal6));
-    tLocal6.n02 = 0xFFFF;
-    (*(unsigned short*)&tLocal6.n30) = pArg3->n02;
-    tLocal6.n1DC = 0;
-    tLocal6.n34 = pArg3->n00;
-    tLocal6.n1E1 = (unsigned char)sub_0000000143F9B4A0((Object_143EECFC0*)pArg1, tLocal6.n34);
-    pArg4->n00 = tLocal6.n34;
-    sub_0000000143FA38C0((Object_143FA38C0*)pArg2, sub_0000000143FA2E90(&tLocal6));
-    sub_0000000143EED370((Object_143EEBBA0*)(&tLocal6));
-    return pArg2;
+    ChronicleListEntry tEntry;
+    tEntry.nRow = 0xFFFF;
+    tEntry.nNameStr = ptSet->name;
+    tEntry.nType = 0;
+    tEntry.nSet = *(unsigned char*)&ptSet->index;
+    tEntry.bCollapsed = (unsigned char)sub_0000000143F9B4A0(this, tEntry.nSet);
+    *pnSet = tEntry.nSet;
+    return ChronicleMaybeEntry(blz::move(tEntry));
 }
 
 // 0x0000000143F9CD40
-void* sub_0000000143F9CD40(Object_143F9DD40* pArg1, void* pArg2, Object_143F9CD40* pArg3, int nArg4)
+ChronicleMaybeEntry ChronicleListViewModel::sub_0000000143F9CD40(D2SetItemsTxt* ptSetItem, int nSet)
 {
     unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
-    int nLocal2 = DATATBLS_GetItemIdFromItemCode(nLocal1, pArg3->n28);
-    Object_143F9CB50_4 tLocal3;
-    sub_0000000143FA3F00((Object_143EEBBA0*)(&tLocal3));
-    (*(short*)&tLocal3.n02) = pArg3->n00;
-    tLocal3.n1DC = 1;
-    tLocal3.n00 = 0;
-    ((Object_143F9DD40_in9CD40*)pArg1)->sub_0000000143F9DD40(&tLocal3);
-    if (tLocal3.n1E0)
-        tLocal3.n30 = pArg3->n24;
+    int nLocal2 = DATATBLS_GetItemIdFromItemCode(nLocal1, ptSetItem->item);
+    ChronicleListEntry tEntry;
+    tEntry.nRow = ptSetItem->n00;
+    tEntry.nType = 1;
+    tEntry.nKind = 0;
+    sub_0000000143F9DD40(&tEntry);
+    if (tEntry.bFound)
+        tEntry.nNameStr = ptSetItem->wNameStr;
     else
     {
-        D2ItemsTxt* pLocal4 = DataTables_GetItemsTxt(nLocal1, nLocal2);
-        if (pLocal4)
-            tLocal3.n30 = (*(short*)&pLocal4->namestr);
+        D2ItemsTxt* ptItem = DataTables_GetItemsTxt(nLocal1, nLocal2);
+        if (ptItem)
+            tEntry.nNameStr = (*(short*)&ptItem->namestr);
     }
-    tLocal3.n04 = nLocal2;
-    tLocal3.n08 = ((Object_143F9DD40_in9CD40*)pArg1)->n88;
-    tLocal3.p10 = &pArg3->n98;
-    tLocal3.p18 = &pArg3->n128;
-    tLocal3.p20 = (void*)9;
-    tLocal3.n34 = pArg3->n30;
-    tLocal3.p28 = (void*)10;
-    sub_0000000143F9CFC0(((Object_143F9DD40_in9CD40*)pArg1), (Object_143EEBBA0*)(&tLocal3));
-    sub_0000000143FA38C0((Object_143FA38C0*)pArg2, sub_0000000143FA2E90(&tLocal3));
-    ((float(*)(void*))sub_0000000143EED370)(&tLocal3);
-    return pArg2;
+    tEntry.nItemId = nLocal2;
+    tEntry.n08 = m_undiscoveredStr;
+    tEntry.ptProperties = (ChronicleProperty*)&ptSetItem->prop1;
+    tEntry.ptPartialProperties = (ChronicleProperty*)((char*)ptSetItem + 0x128);
+    tEntry.nProperties = 9;
+    tEntry.nSet = *(unsigned char*)&ptSetItem->set;
+    tEntry.nPartialProperties = 10;
+    sub_0000000143F9CFC0(this, &tEntry);
+    return ChronicleMaybeEntry(blz::move(tEntry));
 }
 
 // 0x0000000143F9CEE0
-bool sub_0000000143F9CEE0(Object_143EECFC0* pArg1, int nArg2)
+bool sub_0000000143F9CEE0(ChronicleListViewModel* pArg1, int nArg2)
 {
-    if (sub_0000000143FA5F90((Object_143FA5F90*)(&pArg1->n98)))
+    if (sub_0000000143FA5F90((Object_143FA5F90*)(&pArg1->m_search.n00)))
     {
         switch (nArg2)
         {
         case 0:
-            return !pArg1->n98;
+            return !pArg1->m_search.n00;
         case 1:
-            return !pArg1->n99;
+            return !pArg1->m_search.n01;
         case 2:
-            return !pArg1->n9A;
+            return !pArg1->m_search.n02;
         }
         return true;
     }
@@ -1183,230 +789,198 @@ bool sub_0000000143F9CEE0(Object_143EECFC0* pArg1, int nArg2)
 }
 
 // 0x0000000143F9CFC0
-void sub_0000000143F9CFC0(void* pArg1, Object_143EEBBA0* pArg2)
+void sub_0000000143F9CFC0(ChronicleListViewModel* pArg1, ChronicleListEntry* pArg2)
 {
-    if ((*(E8*)&pArg2->n00) == (E8)2 || (*(E8*)&pArg2->n00) == (E8)3)
-    {
+    if ((E8)pArg2->nKind == (E8)2 || (E8)pArg2->nKind == (E8)3)
         return;
-    }
     Object_140732E40 tLocal1;
-    sub_0000000140733680((Object_140732E40*)(&tLocal1), (unsigned char)(*(E8*)&pArg2->n00), (*(unsigned short*)&pArg2->n02), pArg2->n1E0, 0);
-    Object_143F9CFC0_2 tLocal2;
-    MoveFrom(&pArg2->n80, sub_0000000140405A10(&tLocal2, (UNIT*)sub_0000000140736020((char*)(&tLocal1))));
-    FreeBuffer_140366EE0(*(Buffer*)(&tLocal2));
-    sub_0000000140405FE0((void*)sub_0000000140736020((char*)(&tLocal1)), &((D2StringStrc*)(&pArg2->n80))->p00, &((Object_143F9CFC0_4*)(&pArg2->n138))->n00);
+    sub_0000000140733680(&tLocal1, pArg2->nKind, pArg2->nRow, pArg2->bFound, 0);
+    pArg2->tImage = sub_0000000140405A10((UNIT*)sub_0000000140736020((char*)(&tLocal1)));
+    sub_0000000140405FE0((void*)sub_0000000140736020((char*)(&tLocal1)), (void**)&pArg2->tImage, (unsigned char*)&pArg2->t138);
     sub_00000001407352C0(&tLocal1);
 }
 
 // 0x0000000143F9D0F0
-void sub_0000000143F9D0F0(void* pArg1, Object_143EECD50* pArg2)
+void sub_0000000143F9D0F0(ChronicleListViewModel* pArg1, ChronicleListEntry* pArg2)
 {
-    if (!pArg2->n1E0)
+    if (!pArg2->bFound)
     {
-        sub_00000001403965F0(&pArg2->n50);
+        sub_00000001403965F0(&pArg2->szDescription);
         return;
     }
     UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
     UNIT* pLocal2 = pLocal1;
-    Object_143F9D0F0_1 tLocal3;
-    sub_0000000143FA3B40(&tLocal3);
-    if (pArg2->p18)
+    blz::vector<ChronicleProperty> tProperties;
+    if (pArg2->ptPartialProperties)
     {
-        sub_0000000143FAAD00(&tLocal3, (void*)(pArg2->n20 + pArg2->n28));
-        Object_143F9D0F0_3* pLocal4 = &pArg2->p10[pArg2->n20];
-        Object_143F9D0F0_3* pLocal5 = pArg2->p10;
-        void* pLocal6 = sub_0000000143FA9900(&tLocal3);
-        sub_0000000143FA2D30(&tLocal3, pLocal6, pLocal5, pLocal4);
-        Object_143F9D0F0_2* pLocal7 = &pArg2->p18[pArg2->n28];
-        Object_143F9D0F0_2* pLocal8 = pArg2->p18;
-        void* pLocal9 = sub_0000000143FA9900(&tLocal3);
-        sub_0000000143FA2D30(&tLocal3, pLocal9, pLocal8, pLocal7);
+        tProperties.reserve(pArg2->nProperties + pArg2->nPartialProperties);
+        tProperties.insert(tProperties.end(), pArg2->ptProperties, pArg2->ptProperties + pArg2->nProperties);
+        tProperties.insert(tProperties.end(), pArg2->ptPartialProperties, pArg2->ptPartialProperties + pArg2->nPartialProperties);
     }
     Object_140732E40 tLocal10;
-    sub_0000000140733680(&tLocal10, pArg2->n00, pArg2->n02, pArg2->n1E0, 1);
+    sub_0000000140733680(&tLocal10, pArg2->nKind, pArg2->nRow, pArg2->bFound, 1);
     Object_143F9D0F0_5 tLocal11;
     Object_143F9D0F0_5* pLocal12 = &tLocal11;
-    long long nLocal13 = pArg2->p18 ? pArg2->n20 + pArg2->n28 : pArg2->n20;
+    long long nLocal13 = pArg2->ptPartialProperties ? pArg2->nProperties + pArg2->nPartialProperties : pArg2->nProperties;
     void* pLocal14 = sub_0000000140600F40(pLocal12, &nLocal13);
-    Object_143F9D0F0_3* pLocal15;
-    if (pArg2->p18)
-        pLocal15 = (Object_143F9D0F0_3*)sub_0000000143FA96F0(&tLocal3);
+    ChronicleProperty* pLocal15;
+    if (pArg2->ptPartialProperties)
+        pLocal15 = tProperties.data();
     else
-        pLocal15 = pArg2->p10;
+        pLocal15 = pArg2->ptProperties;
     void* pLocal16 = (void*)sub_0000000140736020((char*)(&tLocal10));
     Buffer tLocal17;
-    String_000000014005D040(&pArg2->n50, sub_00000001408AF790(&tLocal17, pLocal1, pLocal2, pLocal16, 0, 1, 0, pLocal15, pLocal14));
+    String_000000014005D040(&pArg2->szDescription, sub_00000001408AF790(&tLocal17, pLocal1, pLocal2, pLocal16, 0, 1, 0, (void*)pLocal15, pLocal14));
     ((void(*)(Buffer&))FreeBuffer)(tLocal17);
     sub_00000001407352C0(&tLocal10);
-    sub_0000000143FA4310(&tLocal3);
 }
 
 // 0x0000000143F9D410
-bool sub_0000000143F9D410(Object_143EECFC0* pArg1, Object_143EEBBA0* pArg2)
+bool sub_0000000143F9D410(ChronicleListViewModel* pArg1, ChronicleListEntry* pArg2)
 {
     unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     void* pLocal2;
     void* pLocal3;
-    if (!sub_00000001403975D0(&pArg1->nA0) && !(pLocal3 = c_str(&pArg1->nA0), (pLocal2 = StrGetStringById(pArg2->n30), sub_0000000143776840(pLocal2, pLocal3))))
+    if (!sub_00000001403975D0(&pArg1->m_search.n08) && !(pLocal3 = c_str(&pArg1->m_search.n08), (pLocal2 = StrGetStringById(pArg2->nNameStr), sub_0000000143776840(pLocal2, pLocal3))))
     {
-        if (Byte(pArg2->n00) == Byte(0))
+        if (Byte(pArg2->nKind) == Byte(0))
         {
-            D2SetsTxt* pLocal4 = (D2SetsTxt*)((void*)sub_00000001408B8550(nLocal1, pArg2->n34));
+            D2SetsTxt* pLocal4 = (D2SetsTxt*)((void*)sub_00000001408B8550(nLocal1, pArg2->nSet));
             void* pLocal5;
             void* pLocal6;
-            if (!pLocal4 || !(pLocal6 = c_str(&pArg1->nA0), (pLocal5 = StrGetStringById(pLocal4->name), sub_0000000143776840(pLocal5, pLocal6))))
+            if (!pLocal4 || !(pLocal6 = c_str(&pArg1->m_search.n08), (pLocal5 = StrGetStringById(pLocal4->name), sub_0000000143776840(pLocal5, pLocal6))))
                 return true;
         }
         else
             return true;
     }
-    switch (pArg1->nC8)
+    switch (pArg1->m_search.nFound)
     {
     case 1:
-        if (pArg2->n1E0)
+        if (pArg2->bFound)
             return true;
         break;
     case 2:
     case 3:
-        if (!pArg2->n1E0)
+        if (!pArg2->bFound)
             return true;
     }
     return false;
 }
 
 // 0x0000000143F9D560
-void sub_0000000143F9D560(Object_143EECFC0* pArg1, Object_143FA98D0_1* pArg2)
+void sub_0000000143F9D560(ChronicleListViewModel* pArg1, blz::vector<ChronicleListEntry>* pArg2)
 {
     Object_143F9D560 tLocal1;
     sub_0000000143FA3730(&tLocal1, g_000000014B846540);
-    if (pArg1->nC8 == 3)
+    if (pArg1->m_search.nFound == 3)
         sub_0000000143FA4360(&tLocal1, g_000000014B846568);
     Object_143FA03D0 tLocal2;
     Object_143FA03D0* pLocal3 = &tLocal2;
     void* pLocal4 = sub_0000000143FA3730(pLocal3, &tLocal1);
-    void* pLocal5 = sub_0000000143FA98D0(pArg2);
-    void* pLocal6 = sub_0000000143FA9530(pArg2);
+    void* pLocal5 = pArg2->end();
+    void* pLocal6 = pArg2->begin();
     sub_0000000143FA2FF0(pLocal6, pLocal5, pLocal4);
     sub_0000000143FA41F0(&tLocal1);
 }
 
-struct List_143FA9510
-{
-    Object_14095E770** begin();   // 0x0000000143FA9510
-    Object_14095E770** end();   // 0x0000000143FA98A0
-};
-
 // 0x0000000143F9D640
-void sub_0000000143F9D640(Object_143EECFC0* pArg1)
+void sub_0000000143F9D640(ChronicleListViewModel* pArg1)
 {
-    sub_0000000143FA9630(&pArg1->n18);
-    void* pLocal1 = &pArg1->n18;
-    sub_0000000143FAAB80(pLocal1, sub_0000000143FAB0A0(g_0000000149E92B70));
-    void* pLocal2 = g_0000000149E92B70;
+    pArg1->m_filters.clear();
+    pArg1->m_filters.reserve(g_0000000149E92B70.size());
+    auto& tCategories = g_0000000149E92B70;
     bool bLocal3 = true;
-    for (Object_14095E770* pLocal7 : *(List_143FA9510*)pLocal2)
+    for (D2ItemUICategoriesTxt* ptCategory : tCategories)
     {
-        if (!pLocal7->n08)
+        if (!ptCategory->isEquipment)
             continue;
-        bool bLocal8 = sub_000000014095E770(pLocal7);
-        if (!bLocal8 && bLocal3)
+        bool bTopLevel = sub_000000014095E770((Object_14095E770*)ptCategory);
+        if (!bTopLevel && bLocal3)
             continue;
-        Object_143F9D640_1 tLocal9;
-        sub_0000000143FA3C30((Object_143FA3C30*)(&tLocal9));
-        tLocal9.n00 = 1;
-        (*(short*)&tLocal9.n08) = pLocal7->n00;
-        LootFilterString tLocal10;
-        sub_0000000140387B90(&tLocal10, sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)(&pLocal7->n02)))));
-        tLocal9.b0A = sub_0000000143F9B510((Object_143EECFC0*)pArg1, (unsigned short)(pLocal7->n00));
-        void* pLocal11 = &pArg1->n80;
+        ChronicleListFilter tFilter;
+        tFilter.nKind = 1;
+        tFilter.nRow = ptCategory->Name;
+        sub_0000000140387B90((LootFilterString*)(&tFilter.szName), sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)ptCategory->_unk0x02))));
+        tFilter.bCollapsed = sub_0000000143F9B510(pArg1, (unsigned short)(ptCategory->Name));
+        void* pLocal11 = &pArg1->m_filter;
         int nLocal12 = -1;
-        tLocal9.b0B = sub_0000000143C972F0(pLocal11, &nLocal12) == pLocal7->n00;
-        tLocal9.n04 = bLocal8 ? 0 : 1;
-        void* pLocal13 = &pArg1->n18;
-        sub_0000000143FA2790(pLocal13, sub_0000000143FA2E80(&tLocal9));
-        bLocal3 = !tLocal9.b0A && bLocal8;
-        sub_0000000143EED340(&tLocal9);
+        tFilter.bSelected = sub_0000000143C972F0((Object_143C972F0*)pLocal11, &nLocal12) == ptCategory->Name;
+        tFilter.nIndent = bTopLevel ? 0 : 1;
+        pArg1->m_filters.emplace_back(blz::move(tFilter));
+        bLocal3 = !tFilter.bCollapsed && bTopLevel;
     }
-    sub_0000000143FAAE20(&pArg1->n18);
+    pArg1->m_filters.shrink_to_fit();
 }
 
 // 0x0000000143F9D8E0
-void sub_0000000143F9D8E0(Object_143EECFC0* pArg1)
+void sub_0000000143F9D8E0(ChronicleListViewModel* pArg1)
 {
-    sub_0000000143FA9630(&pArg1->n18);
-    void* pLocal1 = &pArg1->n18;
-    sub_0000000143FAAB80(pLocal1, sub_0000000143FAB0C0(g_0000000149E92B58));
-    int nLocal2 = 0;
-    for (; (void*)(long long)nLocal2 < sub_0000000143FAB0C0(g_0000000149E92B58); ++nLocal2)
+    pArg1->m_filters.clear();
+    pArg1->m_filters.reserve(g_0000000149E92B58.size());
+    for (int i = 0; i < g_0000000149E92B58.size(); ++i)
     {
-        Object_143F9D640_1 tLocal3;
-        sub_0000000143FA3C30((Object_143FA3C30*)(&tLocal3));
-        tLocal3.n00 = 2;
-        Object_143F9D8E0_3 tLocal6;
-        sub_0000000140387B90((LootFilterString*)(&tLocal6), sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)((const char*)(&((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n02))))));
-        tLocal3.n08 = (unsigned short)((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n00;
-        (*(unsigned char*)&tLocal3.b0A) = 0;
-        void* pLocal7 = &pArg1->n80;
+        ChronicleListFilter tFilter;
+        tFilter.nKind = 2;
+        sub_0000000140387B90((LootFilterString*)(&tFilter.szName), sub_00000001404D02D0(StrGetStringByKey(blz::string_view((const char*)g_0000000149E92B58[i]->_unk0x02))));
+        tFilter.nRow = (unsigned short)g_0000000149E92B58[i]->Name;
+        tFilter.bCollapsed = false;
+        void* pLocal7 = &pArg1->m_filter;
         int nLocal8 = -1;
-        tLocal3.b0B = sub_0000000143C972F0((Object_143C972F0*)pLocal7, &nLocal8) == ((Object_143F9D8E0_4*)sub_0000000143FA4B30(g_0000000149E92B58, (void*)(long long)nLocal2))->p00->n00;
-        void* pLocal9 = &pArg1->n18;
-        sub_0000000143FA2790(pLocal9, sub_0000000143FA2E80(&tLocal3));
-        sub_0000000143EED340(&tLocal3);
+        tFilter.bSelected = sub_0000000143C972F0((Object_143C972F0*)pLocal7, &nLocal8) == g_0000000149E92B58[i]->Name;
+        pArg1->m_filters.emplace_back(blz::move(tFilter));
     }
 }
 
 // 0x0000000143F9DAC0
-float sub_0000000143F9DAC0(Object_143EECFC0* pArg1)
+void sub_0000000143F9DAC0(ChronicleListViewModel* pArg1)
 {
     unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
-    sub_0000000143FA9630(&pArg1->n18);
-    void* pLocal2 = &pArg1->n18;
-    sub_0000000143FAAB80(pLocal2, (void*)(long long)(DataTablesGetNumPlayerClass(nLocal1) + 1));
-    Object_143F9DAC0_2 tLocal3;
-    sub_0000000143FA3C30((Object_143FA3C30*)(&tLocal3.n28));
-    tLocal3.n28 = 0;
-    tLocal3.n30 = (unsigned short)DataTablesGetNumPlayerClass(nLocal1);
-    void* pLocal4 = &pArg1->n80;
+    pArg1->m_filters.clear();
+    pArg1->m_filters.reserve(DataTablesGetNumPlayerClass(nLocal1) + 1);
+    ChronicleListFilter tGeneral;
+    tGeneral.nKind = 0;
+    tGeneral.nRow = (unsigned short)DataTablesGetNumPlayerClass(nLocal1);
+    void* pLocal4 = &pArg1->m_filter;
     int nLocal5 = -1;
-    tLocal3.n33 = sub_0000000143C972F0(pLocal4, &nLocal5) == tLocal3.n30;
-    Object_143F9DAC0_3 tLocal7;
-    void* pLocal6 = &tLocal7;
-    Object_143F9D8E0_3 tLocal8;
-    sub_0000000140387B90((LootFilterString*)(&tLocal8), sub_00000001404D02D0(StrGetStringByKey(sub_0000000140384160((Object_140384160*)pLocal6, (void*)"ChronicleGeneralClass"))));
-    void* pLocal9 = &pArg1->n18;
-    sub_0000000143FA2790(pLocal9, sub_0000000143FA2E80(&tLocal3.n28));
-    int nLocal10 = 0;
-    for (; nLocal10 < DataTablesGetNumPlayerClass(nLocal1); ++nLocal10)
+    tGeneral.bSelected = sub_0000000143C972F0((Object_143C972F0*)pLocal4, &nLocal5) == tGeneral.nRow;
+    sub_0000000140387B90((LootFilterString*)(&tGeneral.szName), sub_00000001404D02D0(StrGetStringByKey(blz::string_view("ChronicleGeneralClass"))));
+    pArg1->m_filters.emplace_back(blz::move(tGeneral));
+    for (int i = 0; i < DataTablesGetNumPlayerClass(nLocal1); ++i)
     {
-        sub_0000000143FA3C30((Object_143FA3C30*)(&tLocal7.n10));
-        tLocal7.n10 = 0;
-        tLocal7.n14 = 2;
-        tLocal7.n18 = *(unsigned short*)((char*)&nLocal10 + 0);
-        void* pLocal11 = &pArg1->n80;
+        ChronicleListFilter tFilter;
+        tFilter.nKind = 0;
+        tFilter.nIndent = 2;
+        tFilter.nRow = i;
+        void* pLocal11 = &pArg1->m_filter;
         int nLocal12 = -1;
-        tLocal7.n1B = sub_0000000143C972F0(pLocal11, &nLocal12) == tLocal7.n18;
-        sub_0000000140387B90((LootFilterString*)(&tLocal3), sub_00000001404D02D0(sub_0000000140368010(nLocal10)));
-        void* pLocal13 = &pArg1->n18;
-        sub_0000000143FA2790(pLocal13, sub_0000000143FA2E80(&tLocal7.n10));
-        sub_0000000143EED340(&tLocal7.n10);
+        tFilter.bSelected = sub_0000000143C972F0((Object_143C972F0*)pLocal11, &nLocal12) == tFilter.nRow;
+        sub_0000000140387B90((LootFilterString*)(&tFilter.szName), sub_00000001404D02D0(sub_0000000140368010(i)));
+        pArg1->m_filters.emplace_back(blz::move(tFilter));
     }
-    return sub_0000000143EED340(&tLocal3.n28);
 }
 
+struct ChronicleFind
+{
+    char _unk0x00[0x6];
+    short nNameStr;                         // 0x06
+    ChronicleTime tFound;                   // 0x08
+};
+
 // 0x0000000143F9DD40
-void Object_143F9DD40_in9DD40::sub_0000000143F9DD40(Object_143F9DD40_2_in9DD40* pArg2)
+void ChronicleListViewModel::sub_0000000143F9DD40(ChronicleListEntry* ptEntry)
 {
 #line 117 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleListViewModel.cpp"
     BC_ASSERT(m_chronData);
-    if (!this->m_chronData)
+    if (!m_chronData)
         return;
-    void* pLocal1 = this->m_chronData;
-    Object_143F9DD40_1* pLocal2 = (Object_143F9DD40_1*)sub_0000000140B2F010(pLocal1, this->n8A, pArg2->n02);
-    if (pLocal2)
+    void* pLocal1 = m_chronData;
+    ChronicleFind* ptFind = (ChronicleFind*)sub_0000000140B2F010(pLocal1, m_kind, ptEntry->nRow);
+    if (ptFind)
     {
-        pArg2->n1E0 = 1;
-        pArg2->t78 = pLocal2->t08;
-        pArg2->n32 = pLocal2->n06;
+        ptEntry->bFound = 1;
+        ptEntry->tFound = ptFind->tFound;
+        ptEntry->n32 = ptFind->nNameStr;
     }
 }
 
@@ -1475,17 +1049,17 @@ void sub_0000000143F9FB60(Object_143F9FB60** pArg1, void* pArg2, unsigned char n
 }
 
 // 0x0000000143F9FBA0
-void sub_0000000143F9FBA0(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, long long nArg3, void* pArg4)
+void sub_0000000143F9FBA0(ChronicleListEntry* pArg1, ChronicleListEntry* pArg2, long long nArg3, void* pArg4)
 {
     int nLocal1 = 32;
     while (pArg2 - pArg1 > 32 && nArg3 > 0)
     {
-        Object_143EEBBA0* pLocal2 = pArg1;
-        Object_143EEBBA0* pLocal3 = (Object_143EEBBA0*)((char*)pArg2 - 488);
-        Object_143EEBBA0* pLocal4 = pLocal2;
-        Object_143EEBBA0* pLocal5 = pLocal3;
-        Object_143EEBBA0* pLocal6 = pLocal2;
-        Object_143EEBBA0* pLocal7 = pLocal3;
+        ChronicleListEntry* pLocal2 = pArg1;
+        ChronicleListEntry* pLocal3 = (ChronicleListEntry*)((char*)pArg2 - 488);
+        ChronicleListEntry* pLocal4 = pLocal2;
+        ChronicleListEntry* pLocal5 = pLocal3;
+        ChronicleListEntry* pLocal6 = pLocal2;
+        ChronicleListEntry* pLocal7 = pLocal3;
         Object_143FA03D0 tLocal8;
         Object_143FA03D0* pLocal9 = &tLocal8;
         void* pLocal10 = sub_0000000143FA06B0(pArg1, pArg2, sub_0000000143FA3730(pLocal9, pArg4));
@@ -1515,7 +1089,7 @@ void sub_0000000143F9FBA0(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, long
             Object_143FA03D0* pLocal18;
             if (!sub_0000000143F9FA60(sub_0000000143FA3730(pLocal16, pArg4), pLocal4, pLocal3) && !sub_0000000143F9FA60((pLocal18 = &tLocal17, sub_0000000143FA3730(pLocal18, pArg4)), pLocal3, pLocal4))
             {
-                Object_143EEBBA0* pLocal19 = pLocal6;
+                ChronicleListEntry* pLocal19 = pLocal6;
                 ++pLocal6;
                 sub_0000000143FA3050(pLocal19, pLocal4);
             }
@@ -1531,13 +1105,13 @@ void sub_0000000143F9FBA0(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, long
             ++pLocal4;
         }
         sub_0000000143FA3050(pLocal4, pLocal3);
-        pLocal5 = (Object_143EEBBA0*)((char*)pLocal4 - 488);
+        pLocal5 = (ChronicleListEntry*)((char*)pLocal4 - 488);
         ++pLocal4;
-        for (Object_143EEBBA0* pLocal24 = pLocal2; pLocal24 + 1 < pLocal6; ++pLocal24, --pLocal5)
+        for (ChronicleListEntry* pLocal24 = pLocal2; pLocal24 + 1 < pLocal6; ++pLocal24, --pLocal5)
         {
             sub_0000000143FA3050(pLocal24, pLocal5);
         }
-        for (Object_143EEBBA0* pLocal25 = (Object_143EEBBA0*)((char*)pLocal3 - 488); pLocal25 > pLocal7; --pLocal25, ++pLocal4)
+        for (ChronicleListEntry* pLocal25 = (ChronicleListEntry*)((char*)pLocal3 - 488); pLocal25 > pLocal7; --pLocal25, ++pLocal4)
         {
             sub_0000000143FA3050(pLocal4, pLocal25);
         }
@@ -1577,11 +1151,11 @@ void sub_0000000143FA0210(void* pArg1, void* pArg2, void* pArg3)
         void* pLocal4;
         while (pLocal2 != pArg1 && (pLocal4 = &tLocal5, sub_0000000143F9FA60(sub_0000000143FA3730(pLocal4, pArg3), &tLocal3, &((Object_143FA0210_3*)((char*)pLocal2 - 488))->n00)))
         {
-            sub_0000000143FA4430((Object_143EEBBA0*)pLocal2, (Object_143EEBBA0*)sub_0000000143FA2340((char*)pLocal2 - 488));
+            sub_0000000143FA4430((ChronicleListEntry*)pLocal2, (ChronicleListEntry*)sub_0000000143FA2340((char*)pLocal2 - 488));
             pLocal2 = (char*)pLocal2 - 488;
         }
-        sub_0000000143FA4430((Object_143EEBBA0*)pLocal2, (Object_143EEBBA0*)sub_0000000143FA2340(&tLocal3));
-        sub_0000000143EED370((Object_143EEBBA0*)(&tLocal3));
+        sub_0000000143FA4430((ChronicleListEntry*)pLocal2, (ChronicleListEntry*)sub_0000000143FA2340(&tLocal3));
+        sub_0000000143EED370((ChronicleListEntry*)(&tLocal3));
     }
     sub_0000000143FA41F0(pArg3);
 }
@@ -1653,11 +1227,11 @@ void* sub_0000000143FA03D0(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
 // 0x0000000143FA06B0
 void* sub_0000000143FA06B0(void* pArg1, void* pArg2, void* pArg3)
 {
-    void* pLocal1 = &((Object_143EEBBA0*)pArg1)[(long long)((char*)pArg2 - (char*)pArg1) / 488 / 2].n00;
+    void* pLocal1 = &((ChronicleListEntry*)pArg1)[(long long)((char*)pArg2 - (char*)pArg1) / 488 / 2];
     pArg2 = (char*)pArg2 - 488;
     unsigned long long nLocal2 = ((long long)((char*)pArg2 - (char*)pArg1) / 488 + 1) / 8;
-    void* pLocal3 = ((void*(*)(void*, void*, void*, Object_143FA3730))sub_0000000143FA03D0)(pArg1, &((Object_143EEBBA0*)pArg1)[nLocal2], &((Object_143EEBBA0*)pArg1)[(nLocal2 << 1)], Object_143FA3730(pArg3));
-    void* pLocal4 = ((void*(*)(void*, void*, void*, Object_143FA3730))sub_0000000143FA03D0)(&((Object_143FA06B0_1*)((char*)pLocal1 - nLocal2 * 488))->n00, pLocal1, &((Object_143EEBBA0*)pLocal1)[nLocal2], Object_143FA3730(pArg3));
+    void* pLocal3 = ((void*(*)(void*, void*, void*, Object_143FA3730))sub_0000000143FA03D0)(pArg1, &((ChronicleListEntry*)pArg1)[nLocal2], &((ChronicleListEntry*)pArg1)[(nLocal2 << 1)], Object_143FA3730(pArg3));
+    void* pLocal4 = ((void*(*)(void*, void*, void*, Object_143FA3730))sub_0000000143FA03D0)(&((Object_143FA06B0_1*)((char*)pLocal1 - nLocal2 * 488))->n00, pLocal1, &((ChronicleListEntry*)pLocal1)[nLocal2], Object_143FA3730(pArg3));
     void* pLocal5 = ((void*(*)(void*, void*, void*, Object_143FA3730))sub_0000000143FA03D0)(&((Object_143FA06B0_3*)((char*)pArg2 - (nLocal2 << 1) * 488))->n00, (char*)pArg2 - nLocal2 * 488, pArg2, Object_143FA3730(pArg3));
     void* pLocal6 = ((void*(*)(void*, void*, void*, Object_143FA3730))sub_0000000143FA03D0)(pLocal3, pLocal4, pLocal5, Object_143FA3730(pArg3));
     sub_0000000143FA41F0(pArg3);
@@ -1665,85 +1239,26 @@ void* sub_0000000143FA06B0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143FA0990
-void sub_0000000143FA0990(Object_143EEBBA0* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
+void sub_0000000143FA0990(ChronicleListEntry* pArg1, long long nArg2, long long nArg3, void* pArg4, void* pArg5)
 {
     while (nArg3 > nArg2)
     {
         long long nLocal1 = nArg3 - 1 >> 1;
         if (!sub_0000000143FA5720(pArg5, &pArg1[nLocal1], pArg4))
             break;
-        sub_0000000143FA4430((Object_143EEBBA0*)(&pArg1[nArg3]), (Object_143EEBBA0*)(sub_0000000143FA2340(&pArg1[nLocal1])));
+        sub_0000000143FA4430((ChronicleListEntry*)(&pArg1[nArg3]), (ChronicleListEntry*)(sub_0000000143FA2340(&pArg1[nLocal1])));
         nArg3 = nLocal1;
     }
-    sub_0000000143FA4430((Object_143EEBBA0*)(&pArg1[nArg3]), (Object_143EEBBA0*)(sub_0000000143FA2340(pArg4)));
+    sub_0000000143FA4430((ChronicleListEntry*)(&pArg1[nArg3]), (ChronicleListEntry*)(sub_0000000143FA2340(pArg4)));
     sub_0000000143FA41F0(pArg5);
 }
 
-// 0x0000000143FA0E10
-void* sub_0000000143FA0E10(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(488, pArg1);
-    return sub_0000000143EECD50((Object_143EECD50*)pLocal1, (Object_143FAAA40*)pArg2);
-}
-
-// 0x0000000143FA1400
-void* sub_0000000143FA1400(Object_143EEBBA0** pArg1, Object_143EEBBA0* pArg2, void* pArg3, void* pArg4)
-{
-    long long nLocal1 = pArg2 - *pArg1;
-    void* pLocal2 = sub_0000000143FA2710(pArg3, pArg4);
-    Object_143FA1400_1 tLocal3;
-    ((void*(*)(void*, void*, void*, void*))sub_0000000143FA9F80)(pArg1, &tLocal3, pArg2, pLocal2);
-    pLocal2 = sub_0000000143EEBFE0(tLocal3.p00, tLocal3.p08);
-    if (pLocal2 > nullptr)
-    {
-        void* pLocal4 = pArg3;
-        sub_0000000143FA1C80(&pLocal4, pLocal2);
-        sub_0000000143FA25E0(pArg3, pLocal4, tLocal3.p00);
-        pArg3 = pLocal4;
-    }
-    unsigned char nLocal5;
-    sub_0000000143FA1780(pArg3, pArg4, tLocal3.p08, nLocal5);
-    return &(*pArg1)[nLocal1];
-}
-
-// 0x0000000143FA16A0
-void sub_0000000143FA16A0(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(0x1E8, pArg1);
-    void* pLocal2 = sub_0000000143FA2990(pArg2);
-    sub_0000000143FA3C90(pLocal1, pLocal2);
-}
-
-// 0x0000000143FA1820
-void* sub_0000000143FA1820(void* pArg1, void* pArg2, Object_143EEBBA0* pArg3, unsigned char nArg4)
-{
-    for (; sub_0000000143F9F0F0(&pArg1, &pArg2); ++pArg3, sub_0000000143FA4E40((Object_143FA4E40**)(&pArg1)))
-    {
-        void* pLocal1 = operator new(488, sub_0000000143EEBDE0(pArg3));
-        void* pLocal2 = sub_0000000143FA4DB0(&pArg1);
-        sub_0000000143FA3C90(pLocal1, pLocal2);
-    }
-    return pArg3;
-}
-
-// 0x0000000143FA1990
-void* sub_0000000143FA1990(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, Object_143EEBBA0* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        void* pLocal1 = operator new(488, sub_0000000143EEBDE0(pArg3));
-        void* pLocal2 = sub_0000000143FA2E90(pArg1);
-        sub_0000000143FA3C90(pLocal1, pLocal2);
-    }
-    return pArg3;
-}
-
 // 0x0000000143FA1CC0
-static unsigned char sub_0000000143FA1CC0(short* pArg1, short* pArg2, void* pArg3)
+static unsigned char sub_0000000143FA1CC0(short* pArg1, short* pArg2, Object_143FA5500 tArg3)
 {
     for (; pArg1 != pArg2; ++pArg1)
     {
-        if (sub_0000000143FA5500((Object_143FA5500*)pArg3, *pArg1))
+        if (sub_0000000143FA5500(&tArg3, *pArg1))
             return 1;
     }
     return 0;
@@ -1756,24 +1271,24 @@ void sub_0000000143FA1D30(void* pArg1, long long nArg2, long long nArg3, void* p
     long long nLocal2 = nArg2 * 2 + 2;
     while (nLocal2 < nArg3)
     {
-        if (sub_0000000143FA5720(pArg5, &((Object_143EEBBA0*)pArg1)[nLocal2], &((Object_143EEBBA0*)pArg1)[(nLocal2 - 1)]))
+        if (sub_0000000143FA5720(pArg5, &((ChronicleListEntry*)pArg1)[nLocal2], &((ChronicleListEntry*)pArg1)[(nLocal2 - 1)]))
         {
             --nLocal2;
         }
-        sub_0000000143FA4430((Object_143EEBBA0*)(&((Object_143EEBBA0*)pArg1)[nArg2]), (Object_143EEBBA0*)sub_0000000143FA2340(&((Object_143EEBBA0*)pArg1)[nLocal2]));
+        sub_0000000143FA4430((ChronicleListEntry*)(&((ChronicleListEntry*)pArg1)[nArg2]), (ChronicleListEntry*)sub_0000000143FA2340(&((ChronicleListEntry*)pArg1)[nLocal2]));
         nArg2 = nLocal2;
         nLocal2 = nArg2 * 2 + 2;
     }
     if (nLocal2 == nArg3)
     {
-        sub_0000000143FA4430((Object_143EEBBA0*)(&((Object_143EEBBA0*)pArg1)[nArg2]), (Object_143EEBBA0*)sub_0000000143FA2340(&((Object_143EEBBA0*)pArg1)[(nLocal2 - 1)]));
+        sub_0000000143FA4430((ChronicleListEntry*)(&((ChronicleListEntry*)pArg1)[nArg2]), (ChronicleListEntry*)sub_0000000143FA2340(&((ChronicleListEntry*)pArg1)[(nLocal2 - 1)]));
         nArg2 = nLocal2 - 1;
     }
     Object_143FA03D0 tLocal4;
     void* pLocal3 = &tLocal4;
     void* pLocal5 = sub_0000000143FA3730(pLocal3, pArg5);
     void* pLocal6 = sub_0000000143FA2340(pArg4);
-    sub_0000000143FA0990((Object_143EEBBA0*)pArg1, (long long)pLocal1, nArg2, pLocal6, pLocal5);
+    sub_0000000143FA0990((ChronicleListEntry*)pArg1, (long long)pLocal1, nArg2, pLocal6, pLocal5);
     sub_0000000143FA41F0(pArg5);
 }
 
@@ -1782,15 +1297,15 @@ void sub_0000000143FA2010(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_143FA03D0 tLocal1;
     Object_143FA03D0* pLocal2 = &tLocal1;
-    sub_0000000143FA20D0((Object_143EEBBA0*)pArg1, (Object_143EEBBA0*)pArg2, sub_0000000143FA3730(pLocal2, pArg3));
+    sub_0000000143FA20D0((ChronicleListEntry*)pArg1, (ChronicleListEntry*)pArg2, sub_0000000143FA3730(pLocal2, pArg3));
     Object_143FA03D0 tLocal3;
     Object_143FA03D0* pLocal4 = &tLocal3;
-    sub_0000000143FA23A0((Object_143EEBBA0*)pArg1, (Object_143EEBBA0*)pArg2, sub_0000000143FA3730(pLocal4, pArg3));
+    sub_0000000143FA23A0((ChronicleListEntry*)pArg1, (ChronicleListEntry*)pArg2, sub_0000000143FA3730(pLocal4, pArg3));
     sub_0000000143FA41F0(pArg3);
 }
 
 // 0x0000000143FA20D0
-void sub_0000000143FA20D0(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, void* pArg3)
+void sub_0000000143FA20D0(ChronicleListEntry* pArg1, ChronicleListEntry* pArg2, void* pArg3)
 {
     long long nLocal1 = pArg2 - pArg1;
     if (nLocal1 < 2)
@@ -1820,20 +1335,20 @@ void sub_0000000143FA20D0(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, void
 }
 
 // 0x0000000143FA23A0
-void sub_0000000143FA23A0(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2, void* pArg3)
+void sub_0000000143FA23A0(ChronicleListEntry* pArg1, ChronicleListEntry* pArg2, void* pArg3)
 {
     while (pArg2 - pArg1 > 1)
     {
         --pArg2;
         Object_143F9CB50_4 tLocal1;
         sub_0000000143FA3C90(&tLocal1, sub_0000000143FA2340(pArg2));
-        sub_0000000143FA4430((Object_143EEBBA0*)pArg2, (Object_143EEBBA0*)(sub_0000000143FA2340(pArg1)));
+        sub_0000000143FA4430((ChronicleListEntry*)pArg2, (ChronicleListEntry*)(sub_0000000143FA2340(pArg1)));
         Object_143FA03D0 tLocal2;
         Object_143FA03D0* pLocal3 = &tLocal2;
         void* pLocal4 = sub_0000000143FA3730(pLocal3, pArg3);
         void* pLocal5 = sub_0000000143FA2340(&tLocal1);
         ((void(*)(void*, void*, void*, void*, void*))sub_0000000143FA1D30)(pArg1, nullptr, (void*)(pArg2 - pArg1), pLocal5, pLocal4);
-        sub_0000000143EED370((Object_143EEBBA0*)(&tLocal1));
+        sub_0000000143EED370((ChronicleListEntry*)(&tLocal1));
     }
     sub_0000000143FA41F0(pArg3);
 }
@@ -1843,21 +1358,8 @@ void sub_0000000143FA2540(void* pArg1, void* pArg2, void* pArg3)
 {
     Object_143FA2540 tLocal2;
     void* pLocal1 = &tLocal2;
-    sub_0000000143F9FBA0((Object_143EEBBA0*)pArg1, (Object_143EEBBA0*)pArg2, (long long)((char*)pArg2 - (char*)pArg1) / 488, &((Object_143FA03D0*)sub_0000000143FA3730(pLocal1, pArg3))->n00);
+    sub_0000000143F9FBA0((ChronicleListEntry*)pArg1, (ChronicleListEntry*)pArg2, (long long)((char*)pArg2 - (char*)pArg1) / 488, &((Object_143FA03D0*)sub_0000000143FA3730(pLocal1, pArg3))->n00);
     sub_0000000143FA41F0(pArg3);
-}
-
-// 0x0000000143FA2880
-void* sub_0000000143FA2880(Object_143EECAC0* pArg1, void* pArg2)
-{
-    if ((*(long long*)&pArg1->n08) == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000143FAAC40(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_143FA2880_1* pLocal1 = &((Object_143FA2880_1 *)pArg1->p00)[(*(long long*)&pArg1->n08)];
-    void* pLocal2 = operator new(488, pLocal1);
-    void* pLocal3 = sub_0000000143FA2990(pArg2);
-    sub_0000000143FA3C90(pLocal2, pLocal3);
-    ++(*(long long*)&pArg1->n08);
-    return pLocal1;
 }
 
 // 0x0000000143FA2FF0
@@ -1878,98 +1380,10 @@ void* sub_0000000143FA3860(Object_143FA3860* pArg1, Object_143FA3860_2* pArg2)
     return pArg1;
 }
 
-// 0x0000000143FA38C0
-void* sub_0000000143FA38C0(Object_143FA38C0* pArg1, void* pArg2)
-{
-    pArg1->n1E8 = 1;
-    void* pLocal1 = operator new(488, &pArg1->n00);
-    void* pLocal2 = sub_0000000143FA2E90(pArg2);
-    sub_0000000143FA3C90(pLocal1, pLocal2);
-    return pArg1;
-}
-
-// 0x0000000143FA3930
-void* sub_0000000143FA3930(Object_143FA38C0* pArg1, unsigned char nArg2)
-{
-    pArg1->n1E8 = 0;
-    return pArg1;
-}
-
-// 0x0000000143FA3C30
-void* sub_0000000143FA3C30(Object_143FA3C30* pArg1)
-{
-    pArg1->n04 = 2;
-    pArg1->n0A = 0;
-    pArg1->n0B = 0;
-    sub_0000000140339830(&pArg1->n10);
-    return pArg1;
-}
-
-// 0x0000000143FA3F00
-void* sub_0000000143FA3F00(Object_143EEBBA0* pArg1)
-{
-    pArg1->n02 = 0;
-    pArg1->n04 = 0;
-    pArg1->n08 = 0;
-    pArg1->p10 = nullptr;
-    pArg1->p18 = nullptr;
-    pArg1->p20 = nullptr;
-    pArg1->p28 = nullptr;
-    pArg1->n30 = 0;
-    pArg1->n32 = 0;
-    pArg1->n34 = 0;
-    pArg1->n35 = 0;
-    __stosb((unsigned char*)(&pArg1->n38), 0, 24);
-    sub_0000000140339830(&pArg1->n50);
-    void* pLocal1 = &pArg1->n78;
-    sub_0000000140A5FCF0(pLocal1, g_00000001489D7698);
-    sub_000000014052EE80(&pArg1->n80);
-    sub_000000014040DD50(&pArg1->n138);
-    pArg1->n1DC = 2;
-    pArg1->n1E0 = 0;
-    pArg1->n1E1 = 0;
-    pArg1->n1E2 = 0;
-    return pArg1;
-}
-
-// 0x0000000143FA4430
-void* sub_0000000143FA4430(Object_143EEBBA0* pArg1, Object_143EEBBA0* pArg2)
-{
-    pArg1->n00 = pArg2->n00;
-    pArg1->n02 = pArg2->n02;
-    pArg1->n04 = pArg2->n04;
-    pArg1->n08 = pArg2->n08;
-    pArg1->p10 = pArg2->p10;
-    pArg1->p18 = pArg2->p18;
-    pArg1->p20 = pArg2->p20;
-    pArg1->p28 = pArg2->p28;
-    pArg1->n30 = pArg2->n30;
-    pArg1->n32 = pArg2->n32;
-    pArg1->n34 = pArg2->n34;
-    pArg1->n35 = pArg2->n35;
-    (*(Object_143FA4430_2*)&pArg1->n38) = (*(Object_143FA4430_2*)&pArg2->n38);
-    String_000000014005D040(&pArg1->n50, &pArg2->n50);
-    (*(Object_143FA4430_3*)&pArg1->n78) = (*(Object_143FA4430_3*)&pArg2->n78);
-    MoveFrom(&pArg1->n80, &pArg2->n80);
-    (*(Object_143FA4430_4*)&pArg1->n138) = (*(Object_143FA4430_4*)&pArg2->n138);
-    pArg1->n1DC = pArg2->n1DC;
-    pArg1->n1E0 = pArg2->n1E0;
-    pArg1->n1E1 = pArg2->n1E1;
-    pArg1->n1E2 = pArg2->n1E2;
-    return pArg1;
-}
-
 // 0x0000000143FA4CF0
 bool sub_0000000143FA4CF0(Object_143FA38C0* pArg1)
 {
     return (*(bool*)&pArg1->n1E8);
-}
-
-// 0x0000000143FA4E40
-void* sub_0000000143FA4E40(Object_143FA4E40** pArg1)
-{
-    ++*pArg1;
-    return pArg1;
 }
 
 // 0x0000000143FA5500
@@ -1996,153 +1410,6 @@ bool sub_0000000143FA5F90(Object_143FA5F90* pArg1)
     return pArg1->n00 || pArg1->n01 || pArg1->n02;
 }
 
-// 0x0000000143FA6230
-void sub_0000000143FA6230(Array_143FA6230* pThis, Array_143FA6230* pOther)
-{
-    if (sub_0000000143F9F150(pThis, pOther) || pOther->bFixed)
-    {
-        pThis->nSize = 0;
-        unsigned char uTag;
-        unsigned char uTag0 = uTag;
-        unsigned char uTag1 = uTag0;
-        void* pLastMade;
-        void* pLast = *sub_0000000143FA3830(&pLastMade, &pOther->pData[pOther->nSize]);
-        void* pLast1 = pLast;
-        void* pFirstMade;
-        void* pFirst = *sub_0000000143FA3830(&pFirstMade, pOther->pData);
-        void* pFirst1 = pFirst;
-        sub_0000000143FA0CE0(pThis, pFirst1, pLast1, uTag1);
-    }
-    else
-    {
-        sub_0000000143EEEE40(pThis, pOther->pData);
-        pThis->nSize = pOther->nSize;
-        pThis->nCapacity = pOther->nCapacity;
-        pOther->pData = nullptr;
-        pOther->nSize = 0;
-        pOther->nCapacity = 0;
-    }
-}
-
-// 0x0000000143FA91F0
-void sub_0000000143FA91F0(Object_143FA91F0* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_0000000143FA1990((Object_143EEBBA0*)(pArg1->p00), (Object_143EEBBA0*)((Object_143EEBBA0*)pArg1->p00 + (pArg1->n08)), (Object_143EEBBA0*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_0000000143EEBBA0((Object_143EEBBA0*)(pArg1->p00), (Object_143EEBBA0*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_0000000143EEE920(pArg1);
-}
-
-// 0x0000000143FA94A0
-void* sub_0000000143FA94A0(Object_143EECAC0* pArg1)
-{
-    return &((Object_143FA94A0 *)pArg1->p00)[(long long)((char*)(*(void **)&pArg1->n08) - 1)];
-}
-
-// 0x0000000143FA98D0
-void* sub_0000000143FA98D0(Object_143FA98D0_1* pArg1)
-{
-    return &pArg1->p00[(long long)pArg1->p08];
-}
-
-// 0x0000000143FA9F80
-void* sub_0000000143FA9F80(Object_143FA9F80_1* pArg1, Object_143FA9F80_2* pArg2, Object_143EEBBA0* pArg3, long long nArg4)
-{
-    Object_143EEBBA0* pLocal1 = pArg3;
-    long long nLocal2 = pLocal1 - pArg1->p00;
-    unsigned long long nLocal3 = pArg1->n08;
-    pArg1->n08 += nArg4;
-    Object_143FA9F80_2 tLocal4;
-    if (nLocal3 + nArg4 <= (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-    {
-        if (nLocal2 + nArg4 < nLocal3)
-        {
-            unsigned char nLocal5;
-            sub_0000000143FA1990((Object_143EEBBA0*)((void*)((long long)(&pArg1->p00[nLocal3]) - nArg4 * 488)), (Object_143EEBBA0*)(&pArg1->p00[nLocal3]), (Object_143EEBBA0*)(&pArg1->p00[nLocal3]), nLocal5);
-            sub_0000000143FA2EF0(pLocal1, (void*)((long long)(&pArg1->p00[nLocal3]) - nArg4 * 488), &pArg1->p00[nLocal3]);
-            tLocal4.p00 = pLocal1;
-            tLocal4.p08 = &pLocal1[nArg4];
-            tLocal4.p10 = &pLocal1[nArg4];
-        }
-        else
-        {
-            unsigned char nLocal6;
-            sub_0000000143FA1990((Object_143EEBBA0*)pLocal1, (Object_143EEBBA0*)(&pArg1->p00[nLocal3]), (Object_143EEBBA0*)(&(&pArg1->p00[nLocal2])[nArg4]), nLocal6);
-            tLocal4.p00 = pLocal1;
-            tLocal4.p08 = &pArg1->p00[nLocal3];
-            tLocal4.p10 = &(&pArg1->p00[nLocal2])[nArg4];
-        }
-    }
-    else
-    {
-        void* pLocal7 = sub_0000000143FA7650(pArg1, (void*)(nLocal3 + nArg4));
-        unsigned char nLocal8;
-        Object_143EEBBA0* pLocal9 = (Object_143EEBBA0*)sub_0000000143FA1990((Object_143EEBBA0*)(pArg1->p00), (Object_143EEBBA0*)pLocal1, (Object_143EEBBA0*)pLocal7, nLocal8);
-        unsigned char nLocal10;
-        sub_0000000143FA1990((Object_143EEBBA0*)pLocal1, (Object_143EEBBA0*)(&pArg1->p00[nLocal3]), (Object_143EEBBA0*)(&pLocal9[nArg4]), nLocal10);
-        unsigned char nLocal11;
-        sub_0000000143EEBBA0((Object_143EEBBA0*)(pArg1->p00), &pArg1->p00[nLocal3], nLocal11);
-        sub_0000000143EEE920(pArg1);
-        sub_0000000143EEEE40(pArg1, pLocal7);
-        tLocal4.p00 = pLocal9;
-        tLocal4.p08 = pLocal9;
-        tLocal4.p10 = &pLocal9[nArg4];
-    }
-    *pArg2 = tLocal4;
-    return pArg2;
-}
-
-// 0x0000000143FAA890
-void* sub_0000000143FAA890(void* pArg1)
-{
-    return (void*)0x4325C53EF368EB;
-}
-
-// 0x0000000143FAA8D0
-void sub_0000000143FAA8D0(Object_143EECAC0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_143EEBBA0*)sub_0000000143EEBDE0(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000143FAAC40(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_143EEBBA0* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        Object_143EEBBA0* pLocal5 = (Object_143EEBBA0*)sub_0000000143FA2E90(&pArg1->p00[nLocal1]);
-        sub_0000000143FA16A0(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        Object_143EEBBA0* pLocal8 = (Object_143EEBBA0*)sub_0000000143FA2E90(pArg2);
-        sub_0000000143FA16A0(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
-}
-
-// 0x0000000143FAAA40
-void sub_0000000143FAAA40(Object_143EECAC0* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_143FAAA40*)sub_0000000143FA1C20(pArg2) - ((Object_143FAAA40 *)pArg1->p00);
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000143FAAC40(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_143FAAA40* pLocal2 = &((Object_143FAAA40 *)pArg1->p00)[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        sub_0000000143FA0E10(pLocal2, &((Object_143FAAA40 *)pArg1->p00)[nLocal1], nLocal3);
-    }
-    else
-    {
-        unsigned char nLocal4;
-        sub_0000000143FA0E10(pLocal2, pArg2, nLocal4);
-    }
-    ++pArg1->n08;
-}
-
 // 0x0000000143FAADC0
 void sub_0000000143FAADC0(Object_143FA0210* pArg1)
 {
@@ -2154,4 +1421,4 @@ void sub_0000000143FAADC0(Object_143FA0210* pArg1)
     pArg1->n1E8 = 0;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FA0BC0, 0x0000000143FA25E0, 0x0000000143FA2EF0, 0x0000000143FA4D10, 0x0000000143FA9690
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143FA25E0, 0x0000000143FA2EF0, 0x0000000143FA4D10, 0x0000000143FA9690

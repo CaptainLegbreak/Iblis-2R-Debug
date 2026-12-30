@@ -5,6 +5,7 @@
 #include "D2R/GlobalInitParams.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
+#include "D2Client/ChronicleListViewModel.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/Types.h"
@@ -49,19 +50,19 @@ void sub_0000000143EEFA20(ChronicleSetsListPanel* pThis, unsigned char nArg2, in
     D2SetItemsTxt* pLocal2 = (D2SetItemsTxt*)((void*)sub_000000014040F000(nLocal1, nArg3));
     int nLocal3 = pLocal2->set;
     void* pLocal4 = &pThis->m_viewModel;
-    sub_0000000143F9B600((Object_143EECFC0*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));
+    sub_0000000143F9B600((ChronicleListViewModel*)pLocal4, *(unsigned char*)((char*)&nLocal3 + 0));
     ((Interface_143EEFA20*)pThis->m_itemListWidget)->vf24();
-    void* pLocal5 = sub_0000000143F9B9D0(&pThis->m_viewModel);
+    const blz::vector<ChronicleListEntry>& tEntries = *sub_0000000143F9B9D0(&pThis->m_viewModel);
     int nLocal6 = 0;
-    for (; (void*)(long long)nLocal6 < sub_0000000143EEF8E0(pLocal5); ++nLocal6)
+    for (; nLocal6 < tEntries.size(); ++nLocal6)
     {
-        Object_143EE9780_1* pLocal7 = (Object_143EE9780_1*)sub_0000000143EED5B0(pLocal5, (void*)(long long)nLocal6);
-        if (pLocal7->n34 == nLocal3)
+        const ChronicleListEntry* pLocal7 = &tEntries[nLocal6];
+        if (pLocal7->nSet == nLocal3)
         {
             break;
         }
     }
-    if ((void*)(long long)nLocal6 == sub_0000000143EEF8E0(pLocal5))
+    if (nLocal6 == tEntries.size())
     {
         return;
     }

@@ -6,6 +6,8 @@
 #include "blz/type_traits.h"
 #include "bc/allocator.h"
 
+void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F0
+
 namespace blz
 {
 template <class T>
@@ -68,14 +70,15 @@ template <class I, class T>
 T* _uninitialized_copy(I first, I last, T* result, false_type)
 {
     for (; first != last; ++result, ++first)
-        ::new (result) T(*first);
+        ::new (blz::addressof(*result)) T(*first);
     return result;
 }
-// characters are copied in one go
-inline char* _uninitialized_copy(const char* first, const char* last, char* result, true_type)
+// What is read through a const pointer is copied in one go, and so are characters.
+template <class T>
+T* _uninitialized_copy(const T* first, const T* last, T* result, true_type)
 {
     long long n = last - first;
-    memcpy(result, first, n);
+    memcpy(result, first, n * sizeof(T));
     return result + n;
 }
 inline char* _uninitialized_copy(char* first, char* last, char* result, true_type)

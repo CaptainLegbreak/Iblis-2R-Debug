@@ -428,7 +428,6 @@ void* sub_0000000140BBF7D0(void* pArg1, void* pArg2, void* pArg3);   // 0x000000
 void* sub_0000000140BBF830(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140BBF830
 void sub_0000000140BBFF10(void* pArg1, void* pArg2);   // 0x0000000140BBFF10
 void* sub_0000000140BC0040(Object_140BC0040* pArg1, Object_140BC0040* pArg2, unsigned char nArg3);   // 0x0000000140BC0040
-void* sub_0000000140BC00E0(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);   // 0x0000000140BC00E0
 int sub_0000000140BC01E0(void* pArg1);   // 0x0000000140BC01E0
 void sub_0000000140BC0380(Registry_1409A3300* pArg1, void* pArg2);   // 0x0000000140BC0380
 void sub_0000000140BC03B0(Registry_1409A3300* pArg1, void* pArg2);   // 0x0000000140BC03B0
@@ -444,7 +443,6 @@ void* sub_0000000140BC1640(Object_140BC1640* pArg1, void* pArg2);   // 0x0000000
 void* sub_0000000140BC1680(Object_140BC1680* pArg1, Object_140BC1680_1* pArg2);   // 0x0000000140BC1680
 void* sub_0000000140BC1770(Object_140BC1770* pArg1);   // 0x0000000140BC1770
 void sub_0000000140BC19B0(Object_140BC19B0* pArg1);   // 0x0000000140BC19B0
-void* sub_0000000140BC19F0(D2LevelDifficultyStrc* pArg1, D2DesecrateDifficultyStrc* pArg2);   // 0x0000000140BC19F0
 void* sub_0000000140BC1B40(Object_140B33AC0* pArg1, void* pArg2);   // 0x0000000140BC1B40
 void sub_0000000140BC3240(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140BC3240
 void StatsSetCurrentStat(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140BC3370
@@ -653,7 +651,6 @@ void* sub_0000000140385240(Object_140385240*, unsigned char);   // 0x00000001403
 void* Member_143516DB0_58(void*);   // 0x0000000140385710
 void sub_0000000140386F30(void*);   // 0x0000000140386F30
 void sub_00000001403871B0(void*);   // 0x00000001403871B0
-void sub_0000000140387680(void*);   // 0x0000000140387680
 bool sub_0000000140388CA0(unsigned char);   // 0x0000000140388CA0
 void* sub_000000014038E6C0(unsigned char, int);   // 0x000000014038E6C0
 void* sub_0000000140396380(void*);   // 0x0000000140396380
@@ -980,7 +977,7 @@ int UNITS_GetInventoryGoldLimit(UNIT*);   // 0x0000000140A000F0
 void* sub_0000000140A09B20(void*);   // 0x0000000140A09B20
 int sub_0000000140A0D6C0(unsigned char, int);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
-void* sub_0000000140A0D740(void*, unsigned char, int, void*);   // 0x0000000140A0D740
+D2GameOptional sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
 void* sub_0000000140A0D9D0(D2ZoneLevelStrc*, unsigned char, int);   // 0x0000000140A0D9D0
 void* sub_0000000140A0DEF0(unsigned char, int);   // 0x0000000140A0DEF0
 void* sub_0000000140A16A80(void*);   // 0x0000000140A16A80
@@ -1239,7 +1236,6 @@ void* sub_0000000140BC10E0(void*, void*);   // 0x0000000140BC10E0
 void* sub_0000000140BC11D0(void*, void*);   // 0x0000000140BC11D0
 void* sub_0000000140BC12D0(void*);   // 0x0000000140BC12D0
 void* sub_0000000140BC1300(void*);   // 0x0000000140BC1300
-void sub_0000000140BC1360(void*, List_140BC1450, const Extra2_140BC1360&);   // 0x0000000140BC1360
 void sub_0000000140BC15B0(void*);   // 0x0000000140BC15B0
 void* sub_0000000140BC1610(void*, void*);   // 0x0000000140BC1610
 void sub_0000000140BC16E0(void*);   // 0x0000000140BC16E0

@@ -1,5 +1,5 @@
 // Source/D2Client/Debug/DebugPanel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 284 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 285 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/SharedPointers.h"

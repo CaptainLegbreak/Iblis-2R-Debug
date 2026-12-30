@@ -1,5 +1,5 @@
 // Source/D2Game/Player/PlrMsgCheats.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 188 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 191 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -17,6 +17,7 @@
 #include "D2Common/CmnRand.h"
 #include "D2Game/Damage.h"
 #include "intrin.h"
+#include "D2Common/ChronicleTables.h"
 #include "D2Game/PlayerPrivate.h"
 #include "D2R/Drlg.h"
 #include "D2Game/Types.h"
@@ -138,15 +139,11 @@ struct Object_140BB4E90_1;
 struct Object_140BB4F50;
 struct Object_140BB50A0;
 struct D2LevelDifficultyStrc;
-struct Object_140BB52B0_2;
 struct D2DesecrateDifficultyStrc;
-struct Object_140BB52B0_4;
-struct Object_140BB52B0_5;
 struct D2HeraldMinionStrc;
 struct Object_140BB5FD0;
 struct Object_140B32E40;
 struct Object_140BB6300;
-struct Object_140BB6520;
 struct Object_140BB8100;
 struct Object_140BB6AF0;
 struct Object_140BB85A0;
@@ -182,7 +179,6 @@ struct Object_140BBFBA0;
 struct Object_1409BCE30_1;
 struct Object_140BBFBA0_2;
 struct Object_140BC0040;
-struct Object_140BC00E0;
 struct Object_140BC0770;
 struct Object_140BC0AC0;
 struct Object_140BC0D00;
@@ -224,7 +220,6 @@ struct RawArray_140078550;
 struct Registry_1409A3300;
 struct Static_140366B60;
 struct Unit;
-struct Vector_14088DDD0;
 
 enum D2ItemCellPart : unsigned short;
 enum class Byte : unsigned char {};
@@ -765,21 +760,8 @@ struct Object_140BB50A0
 {
     long long _unk0x00[32];
 };
-struct Object_140BB52B0_2
-{
-    long long _unk0x00[1];
-};
-struct Object_140BB52B0_5
-{
-    long long _unk0x00[8];
-};
 struct Object_140BB5FD0
 {
-};
-struct Object_140BB6520
-{
-    char _unk0x00[0x46];
-    unsigned short n46;                     // 0x46
 };
 struct Object_140BB6AF0
 {
@@ -919,10 +901,6 @@ struct Object_140BBFBA0_2
 struct Object_140BC0040
 {
     char _unk0x00[0xC];
-};
-struct Object_140BC00E0
-{
-    int _unk0x00[3];
 };
 struct Object_140BC0AC0
 {
@@ -1119,12 +1097,6 @@ struct Static_140366B60
     Static_140366B60(void*);   // 0x0000000140366B60
     void* _unk0x00[1];
 };
-struct Vector_14088DDD0
-{
-    Item_14088DDD0& EmplaceBack();   // 0x0000000140A16B70
-    void* _unk0x00[1];
-};
-
 extern char g_0000000145D0501A[];   // 0x0000000145D0501A
 extern char g_0000000145D0501B[];   // 0x0000000145D0501B
 extern char g_0000000145D0502D[];   // 0x0000000145D0502D
@@ -1165,9 +1137,6 @@ extern int g_0000000149E9D6F4;   // 0x0000000149E9D6F4
 extern int gbMultiUnique;   // 0x0000000149E9D700
 extern unsigned char gbMaximumDamage;   // 0x0000000149EA96B1
 extern unsigned char gbMinimumDamage;   // 0x0000000149EA96B2
-extern char g_0000000149E92B28[];   // 0x0000000149E92B28
-extern char g_0000000149E92B10[];   // 0x0000000149E92B10
-extern char g_0000000149E92B40[];   // 0x0000000149E92B40
 extern char g_0000000145D04FE3[];   // 0x0000000145D04FE3
 extern char g_0000000145D05019[];   // 0x0000000145D05019
 extern char g_0000000145D07AA0[];   // 0x0000000145D07AA0
@@ -4892,23 +4861,21 @@ static int sub_0000000140BB52B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             if (pLocal13)
             {
                 D2DesecrateDifficultyStrc* pLocal14 = (D2DesecrateDifficultyStrc*)sub_0000000140A0D9D0((D2ZoneLevelStrc*)pLocal13, (unsigned char)(*(E8*)&pArg1->gameVersion), pArg1->bDifficultyLevel);
-                if (!sub_0000000140BC4500(&pArg1->desecratedZonesData.alwaysUniqueMod))
+                if (!pArg1->desecratedZonesData.alwaysUniqueMod.HasValue())
                 {
                     void* pLocal15 = sub_0000000140BA5230(pArg1);
                     int nLocal16 = pArg1->bDifficultyLevel;
                     unsigned char nLocal17 = (unsigned char)(*(E8*)&pArg1->gameVersion);
-                    Object_140BB52B0_2 tLocal18;
-                    sub_0000000140BA3300(&pArg1->desecratedZonesData.alwaysUniqueMod, sub_0000000140A0D740(&tLocal18, nLocal17, nLocal16, pLocal15));
-                    sub_0000000140386F30(&tLocal18);
+                    pArg1->desecratedZonesData.alwaysUniqueMod = sub_0000000140A0D740(nLocal17, nLocal16, pLocal15);
                 }
-                void* pLocal19 = &tLocal12;
-                sub_0000000140BC19F0((D2LevelDifficultyStrc*)pLocal19, pLocal14);
+                D2DesecrateDifficultyStrc& tBase = tLocal12;
+                tBase = *pLocal14;
                 tLocal12.boostLevel = nLocal5 < 0 ? pLocal14->boostLevel : nLocal5;
                 tLocal12.experienceBoost = nLocal6 < 0 ? pLocal14->experienceBoost : nLocal6;
                 tLocal12.difficultyScale = nLocal7 < 0 ? pLocal14->difficultyScale : nLocal7;
                 tLocal12.boundMin = nLocal8 < 0 ? pLocal14->boundMin : nLocal8;
                 tLocal12.boundMax = nLocal9 < 0 ? pLocal14->boundMax : nLocal9;
-                tLocal12.alwaysUniqueMod = ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->desecratedZonesData.alwaysUniqueMod))->n00;
+                tLocal12.alwaysUniqueMod = pArg1->desecratedZonesData.alwaysUniqueMod.Value();
             }
             else
             {
@@ -4926,17 +4893,15 @@ static int sub_0000000140BB52B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                 tLocal12.heraldTokenChance = aLocal25[(unsigned int)pArg1->bDifficultyLevel];
                 float aLocal26[] = { 5.0f, 5.0f, 5.0f };
                 tLocal12.heraldConvertChance = aLocal26[(unsigned int)pArg1->bDifficultyLevel];
-                Object_140BB52B0_5 tLocal27;
-                Range_140BC1360 tRange;
-                sub_0000000140BC1360(&tLocal27, List_140BC1450(&tRange, (tRange.n00 = 30, tRange.n04 = 50, tRange.n08 = 0, &tRange + 1)), Extra2_140BC1360());
-                sub_0000000140A1B430((char*)&tLocal12 + 32, &tLocal27);
+                blz::embedded_vector<D2UniqueModBoostStrc, 3> tBoosts = { { 30, 50, 0 } };
+                tLocal12.uniqueModBoosts = tBoosts;
                 int aLocal28[] = { 6, 6, 6 };
                 tLocal12.alwaysUniqueMod = aLocal28[(unsigned int)pArg1->bDifficultyLevel];
                 int nLocal29 = sub_0000000140A0D700((unsigned char)(*(E8*)&pArg1->gameVersion), pArg1->bDifficultyLevel);
                 int nLocal30 = 1;
                 for (; nLocal30 <= nLocal29; ++nLocal30)
                 {
-                    D2HeraldTierStrc* pLocal31 = (D2HeraldTierStrc*)&((Vector_14088DDD0*)((char*)&tLocal12 + 96))->EmplaceBack();
+                    D2HeraldTierStrc* pLocal31 = &tLocal12.heraldTiers.emplace_back();
                     int aLocal32[] = { 100, 100, 100 };
                     pLocal31->heraldHealthBoostPercent = aLocal32[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
                     int aLocal33[] = { 10, 10, 10 };
@@ -4952,11 +4917,10 @@ static int sub_0000000140BB52B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                     pLocal31->minionRules.behavior = 0;
                     pLocal31->minionRules.minMinions = nLocal30;
                     pLocal31->minionRules.maxMinions = nLocal30;
-                    D2HeraldMinionStrc* pLocal37 = (D2HeraldMinionStrc*)sub_0000000140A16A80(&pLocal31->minionRules.minions);
+                    D2HeraldMinionStrc* pLocal37 = &pLocal31->minionRules.minions.emplace_back();
                     pLocal37->type = 1;
                     pLocal37->chance = 1;
                 }
-                ((RawArray_140078550*)(&tLocal27))->RawArray_140078550::~RawArray_140078550();
             }
             sub_0000000140C903A0(pArg1);
             nLocal11 = (unsigned char)sub_0000000140C8F930(pArg1, (E8)2, &s_t149E9F210, nLocal4, nLocal10, &tLocal12);
@@ -5006,12 +4970,6 @@ int PLRMSGCHEATS_CheatChronicleFillUniques(D2GameStrc* pGame, UNIT* pPlayer, con
     return 1;
 }
 
-struct List_140B378A0
-{
-    Object_140B32E40* begin();   // 0x0000000140B378A0
-    Object_140B32E40* end();   // 0x0000000140B37E70
-};
-
 // 0x0000000140BB60B0
 static int PLRMSGCHEATS_CheatChronicleFillRunewords(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
@@ -5028,7 +4986,7 @@ static int PLRMSGCHEATS_CheatChronicleFillRunewords(D2GameStrc* pArg1, UNIT* pAr
     sub_0000000140B2EC70(pLocal6, 0);
     sub_0000000140C7ADD0(UnitGetClient(pArg2), 0);
     int nLocal7 = 0;
-    for (Object_140B32E40& tLocal11 : *(List_140B378A0*)g_0000000149E92B28)
+    for (ChronicleSetRow& tLocal11 : g_0000000149E92B28)
     {
         if (!sub_0000000140BC0B20(&tLocal11))
             continue;
@@ -5055,12 +5013,6 @@ static int PLRMSGCHEATS_CheatChronicleFillRunewords(D2GameStrc* pArg1, UNIT* pAr
     return 1;
 }
 
-struct List_140B37860
-{
-    short** begin();   // 0x0000000140B37860
-    short** end();   // 0x0000000140B37E20
-};
-
 // 0x0000000140BB6300
 static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
 {
@@ -5077,7 +5029,7 @@ static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, v
     sub_0000000140B2EC70(pLocal6, 1);
     sub_0000000140C7ADD0(UnitGetClient(pArg2), 1);
     int nLocal7 = 0;
-    for (short*& pLocal11 : *(List_140B37860*)g_0000000149E92B10)
+    for (D2UniqueItemsTxt*& pLocal11 : g_0000000149E92B10)
     {
         nLocal7 += nLocal5;
         if (nLocal7 >= 100)
@@ -5086,13 +5038,13 @@ static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, v
             continue;
         }
         int nLocal12 = sub_0000000140BB9D20(pArg2);
-        sub_0000000140B2EB70(pLocal6, 1, *pLocal11, 0xBF4, nLocal12);
+        sub_0000000140B2EB70(pLocal6, 1, *(short*)pLocal11, 0xBF4, nLocal12);
         Object_140BB6300 tLocal13;
         tLocal13.n02 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 927);
         tLocal13.n00 = 135;
         tLocal13.n01 = 0;
         tLocal13.n0C = 1;
-        (*(short*)&tLocal13.n0A) = *pLocal11;
+        (*(short*)&tLocal13.n0A) = *(short*)pLocal11;
         tLocal13.n06 = -1;
         tLocal13.n11 = 0xBF4;
         tLocal13.n0D = nLocal12;
@@ -5100,12 +5052,6 @@ static int PLRMSGCHEATS_CheatChronicleFillSets(D2GameStrc* pArg1, UNIT* pArg2, v
     }
     return 1;
 }
-
-struct List_140B37840
-{
-    Object_140BB6520** begin();   // 0x0000000140B37840
-    Object_140BB6520** end();   // 0x0000000140B37DF0
-};
 
 // 0x0000000140BB6520
 static int PLRMSGCHEATS_CheatChronicleWipe(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
@@ -5123,7 +5069,7 @@ static int PLRMSGCHEATS_CheatChronicleWipe(D2GameStrc* pArg1, UNIT* pArg2, void*
     sub_0000000140B2EC70(pLocal6, 2);
     sub_0000000140C7ADD0(UnitGetClient(pArg2), 2);
     int nLocal7 = 0;
-    for (Object_140BB6520*& pLocal11 : *(List_140B37840*)g_0000000149E92B40)
+    for (D2RunesTxt*& pLocal11 : g_0000000149E92B40)
     {
         nLocal7 += nLocal5;
         if (nLocal7 >= 100)
@@ -5132,13 +5078,13 @@ static int PLRMSGCHEATS_CheatChronicleWipe(D2GameStrc* pArg1, UNIT* pArg2, void*
             continue;
         }
         int nLocal12 = sub_0000000140BB9D20(pArg2);
-        sub_0000000140B2EB70(pLocal6, 2, (pLocal11)->n46, 0, nLocal12);
+        sub_0000000140B2EB70(pLocal6, 2, pLocal11->wRuneId, 0, nLocal12);
         Object_140BB6300 tLocal13;
         tLocal13.n02 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrMsgCheats.cpp", 825);
         tLocal13.n00 = 135;
         tLocal13.n01 = 0;
         tLocal13.n0C = 2;
-        tLocal13.n0A = (pLocal11)->n46;
+        tLocal13.n0A = pLocal11->wRuneId;
         tLocal13.n06 = -1;
         tLocal13.n11 = 0xBF4;
         tLocal13.n0D = nLocal12;
@@ -6714,14 +6660,6 @@ void* sub_0000000140BC0040(Object_140BC0040* pArg1, Object_140BC0040* pArg2, uns
     return (void*)(pArg2 - pArg1);
 }
 
-// 0x0000000140BC00E0
-void* sub_0000000140BC00E0(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4)
-{
-    unsigned long long nLocal1 = (long long)((char*)pArg2 - (char*)pArg1) / 12;
-    memcpy(pArg3, pArg1, nLocal1 * 12);
-    return &((Object_140BC00E0*)pArg3)[nLocal1];
-}
-
 // 0x0000000140BC01E0
 int sub_0000000140BC01E0(void* pArg1)
 {
@@ -6970,21 +6908,6 @@ void sub_0000000140BC19B0(Object_140BC19B0* pArg1)
 {
     sub_0000000140BC1940(&pArg1->n158);
     sub_0000000140BC1920(&pArg1->n40);
-}
-
-// 0x0000000140BC19F0
-void* sub_0000000140BC19F0(D2LevelDifficultyStrc* pArg1, D2DesecrateDifficultyStrc* pArg2)
-{
-    pArg1->boundMin = pArg2->boundMin;
-    pArg1->boundMax = pArg2->boundMax;
-    pArg1->boostLevel = pArg2->boostLevel;
-    pArg1->difficultyScale = pArg2->difficultyScale;
-    pArg1->experienceBoost = pArg2->experienceBoost;
-    pArg1->heraldTokenChance = pArg2->heraldTokenChance;
-    pArg1->heraldConvertChance = pArg2->heraldConvertChance;
-    sub_0000000140A1B430(&pArg1->uniqueModBoosts, &pArg2->uniqueModBoosts);
-    sub_0000000140A1B3C0(&pArg1->heraldTiers, &pArg2->heraldTiers);
-    return pArg1;
 }
 
 // 0x0000000140BC1B40

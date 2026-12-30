@@ -1,5 +1,5 @@
 // Source/D2Game/Game/Level.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 49 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 39 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -19,7 +19,6 @@ struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2DesecratedLevelStrc;
 struct Group_140C8EFB0_12;
-struct Object_140387700;
 struct Object_14090C2A0;
 struct D2ZoneLevelStrc;
 struct Object_140A18BF0;
@@ -33,8 +32,6 @@ struct Object_140C8F930_1;
 struct Object_140C8F930_4;
 struct Object_140C8F930_6;
 struct Object_14093F4F0;
-struct D2GameOptional_;
-struct Object_140BB52B0_4;
 struct D2DesecratedZoneStrc;
 struct D2QueuedLevelStrc;
 struct Object_140A37C60;
@@ -42,13 +39,8 @@ struct Object_140C90D20;
 struct Object_140C91190;
 struct Object_140EA7EC0;
 struct Object_140C926F0;
-struct Object_140C926F0_2;
 struct Object_140C92770;
 struct Object_140C92770_1;
-struct Object_140C92890_2;
-struct Object_140C92C30;
-struct Object_140C94090;
-struct Object_140C94090_1;
 struct D2MonsterRegionStrc;
 struct Object_140D9DFB0_1;
 
@@ -78,19 +70,11 @@ struct Object_140C8F930_6
 {
     int n00;                            // 0x00
 };
-struct D2GameOptional_                      // where a function hands back a D2GameOptional
-{
-    int an00[2];                            // 0x00
-};
 struct Object_140C90D20
 {
     int n00;                                // 0x00
     int n04;                                // 0x04
     Object_140C90D20* p08;                  // 0x08
-};
-struct Object_140C926F0_2
-{
-    void* _unk0x00[18];
 };
 struct Object_140C92770
 {
@@ -102,24 +86,6 @@ struct Object_140C92770_1
     char _unk0x00[0x790];
     unsigned char n790;                 // 0x790
 };
-struct Object_140C92890_2
-{
-    char _unk0x00[0x90];
-};
-struct Object_140C92C30
-{
-    void* _unk0x00[18];
-};
-struct Object_140C94090
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_140C94090_1
-{
-    void* _unk0x00[242];
-};
-
 
 static void sub_0000000140C91210(void* pArg1, UNIT* hUnit, SCLIENT* pArg3);
 static void sub_0000000140C91380(void* pArg1, void* hRoom, void* pArg3);
@@ -276,13 +242,13 @@ bool GameLevelIsDesecrated(D2GameStrc* pArg1, int nArg2)
     D2MonsterRegionStrc* pLocal1 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
     if (!pLocal1)
         return false;
-    D2DesecratedZonesDataStrc* pLocal2 = (D2DesecratedZonesDataStrc*)(&pArg1->desecratedZonesData);
+    const auto& activeLevels = pArg1->desecratedZonesData.activeLevels;
     int nLocal3;
     int nLocal4 = *(int*)sub_0000000140C92F70(&nLocal3, &nArg2);
     int nLocal5 = nLocal4;
-    void* pLocal6 = sub_0000000140C82090(pLocal2);
-    void* pLocal7 = sub_0000000140C82050(pLocal2);
-    bool inArray = sub_0000000140C92820((D2DesecratedLevelStrc*)pLocal7, pLocal6, nLocal5);
+    const void* pLocal6 = activeLevels.end();
+    const void* pLocal7 = activeLevels.begin();
+    bool inArray = sub_0000000140C92820((D2DesecratedLevelStrc*)pLocal7, (void*)pLocal6, nLocal5);
     bool regionIsDesecrated = MonsterRegionIsDesecrated(pLocal1);
 #line 641 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Level.cpp"
     BC_ASSERT(inArray == regionIsDesecrated, "Desecration mismatch between monster region and array");
@@ -315,27 +281,27 @@ bool sub_0000000140C8F930(D2GameStrc* pArg1, E8 desecrationType, void* pArg3, in
     tLevel.zoneId = *(D2ZoneIdStrc*)pArg3;
     tLevel.type = (unsigned char)desecrationType;
     D2DesecratedZonesDataStrc* pLocal3 = (D2DesecratedZonesDataStrc*)(&pArg1->desecratedZonesData);
-    void* pLocal4 = pLocal3;
+    auto& activeLevels = pLocal3->activeLevels;
     int nLocal6;
     int nLocal5 = ((Object_140C8F930_4*)sub_0000000140C92FA0(&nLocal6, &nArg4))->n00;
     int nLocal7 = nLocal5;
-    void* pLocal8 = sub_0000000140C94170(pLocal4);
-    void* pLocal9 = sub_0000000140C94130(pLocal4);
+    void* pLocal8 = activeLevels.end();
+    void* pLocal9 = activeLevels.begin();
     void* pLocal10 = sub_0000000140C92A70((D2DesecratedLevelStrc*)pLocal9, pLocal8, nLocal7);
-    if (pLocal10 != sub_0000000140C94170(pLocal4))
+    if (pLocal10 != activeLevels.end())
     {
         switch (sub_0000000140C91880((D2DesecratedLevelStrc*)pLocal10, (D2DesecratedLevelStrc*)(&tLevel)))
         {
         case 1:
         {
-            void* pLocal11 = &pLocal3->queuedLevels;
+            auto& queuedLevels = pLocal3->queuedLevels;
                 int nLocal13;
             int nLocal12 = ((Object_140C8F930_6*)sub_0000000140C92DE0(&nLocal13, &nArg4))->n00;
             int nLocal14 = nLocal12;
-            void* pLocal15 = sub_0000000140C941A0((D2QueuedLevels*)pLocal11);
-            void* pLocal16 = sub_0000000140C94150(pLocal11);
+            void* pLocal15 = queuedLevels.end();
+            void* pLocal16 = queuedLevels.begin();
             D2QueuedLevelStrc* pLocal17 = (D2QueuedLevelStrc*)sub_0000000140C92AE0((D2QueuedLevelStrc*)((D2DesecratedLevelStrc*)pLocal16), pLocal15, nLocal14);
-            if (pLocal17 != sub_0000000140C941A0((D2QueuedLevels*)pLocal11))
+            if (pLocal17 != queuedLevels.end())
             {
                 if ((*(E8*)&pLocal17->level.type) == (E8)2)
                 {
@@ -349,8 +315,7 @@ bool sub_0000000140C8F930(D2GameStrc* pArg1, E8 desecrationType, void* pArg3, in
                 D2QueuedLevelStrc tQueued = {};
                 tQueued.level = tLevel;
                 tQueued.difficulty = *(D2LevelDifficultyStrc*)pArg6;
-                void* pLocal18 = &pLocal3->queuedLevels;
-                sub_0000000140C92980((D2QueuedLevels*)pLocal18, &tQueued);
+                pLocal3->queuedLevels.emplace_back(tQueued);
             }
             return false;
         }
@@ -359,29 +324,28 @@ bool sub_0000000140C8F930(D2GameStrc* pArg1, E8 desecrationType, void* pArg3, in
     sub_0000000140C8FED0(pArg1, nArg4);
     int nLocal19 = pArg1->nCreatorLevel == 255 ? -1 : pArg1->nCreatorLevel;
     sub_0000000140D8A830((D2MonsterRegionStrc*)pLocal1, nLocal19, pArg6);
-    void* pLocal20 = pLocal3;
-    sub_0000000140C92890((D2DesecratedZonesDataStrc*)pLocal20, &tLevel);
+    pLocal3->activeLevels.emplace_back(tLevel);
     return true;
 }
 
 // 0x0000000140C8FED0
 bool sub_0000000140C8FED0(D2GameStrc* pArg1, int nArg2)
 {
-    void* pLocal1 = &pArg1->desecratedZonesData;
-    if (sub_0000000140C820E0(pLocal1) <= nullptr)
+    auto& activeLevels = pArg1->desecratedZonesData.activeLevels;
+    if (activeLevels.size() <= 0)
         return false;
     D2MonsterRegionStrc* pLocal2 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
     if (!pLocal2)
         return false;
     MONSTERREGION_ClearDesecrated(pLocal2);
-    void* pLocal3 = sub_0000000140C94170(pLocal1);
+    void* pLocal3 = activeLevels.end();
     int nLocal4;
     int nLocal5 = *(int*)sub_0000000140C92E10(&nLocal4, &nArg2);
     int nLocal6 = nLocal5;
-    D2DesecratedLevelStrc* pLocal7 = (D2DesecratedLevelStrc*)sub_0000000140C94170(pLocal1);
-    D2DesecratedLevelStrc* pLocal8 = (D2DesecratedLevelStrc*)sub_0000000140C94130(pLocal1);
+    D2DesecratedLevelStrc* pLocal7 = activeLevels.end();
+    D2DesecratedLevelStrc* pLocal8 = activeLevels.begin();
     void* pLocal9 = sub_0000000140C92CB0(pLocal8, pLocal7, nLocal6);
-    sub_0000000140C941D0(pLocal1, pLocal9, pLocal3);
+    activeLevels.erase((D2DesecratedLevelStrc*)pLocal9, (D2DesecratedLevelStrc*)pLocal3);
     return true;
 }
 
@@ -408,22 +372,17 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, D2DesecratedZoneStrc* pArg2, E8 des
     if (sub_0000000140C90050(pArg1))
     {
         sub_0000000140C903A0(pArg1);
-        D2GameOptional_ tLocal4;
-        if (!sub_0000000140BC4500(&pArg1->desecratedZonesData.alwaysUniqueMod))
+        if (!pArg1->desecratedZonesData.alwaysUniqueMod.HasValue())
         {
-            void* pLocal1 = sub_0000000140BA5230(pArg1);
-            int nLocal2 = pArg1->bDifficultyLevel;
-            unsigned char nLocal3 = pArg1->gameVersion;
-            sub_0000000140BA3300(&pArg1->desecratedZonesData.alwaysUniqueMod, sub_0000000140A0D740(&tLocal4, nLocal3, nLocal2, pLocal1));
-            sub_0000000140386F30(&tLocal4);
+            pArg1->desecratedZonesData.alwaysUniqueMod = sub_0000000140A0D740(pArg1->gameVersion, pArg1->bDifficultyLevel, sub_0000000140BA5230(pArg1));
         }
-        int nLocal5 = sub_0000000140BC4500(&pArg1->desecratedZonesData.alwaysUniqueMod) ? ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->desecratedZonesData.alwaysUniqueMod))->n00 : 0;
+        int nLocal5 = pArg1->desecratedZonesData.alwaysUniqueMod.HasValue() ? pArg1->desecratedZonesData.alwaysUniqueMod.Value() : 0;
         for (D2ZoneLevelStrc& tLocal9 : pArg2->levels)
         {
             void* pLocal10 = sub_0000000140A0D9D0(&tLocal9, pArg1->gameVersion, pArg1->bDifficultyLevel);
             D2LevelDifficultyStrc tDifficulty = {};
-            void* pLocal13 = &tDifficulty;
-            sub_0000000140BC19F0((D2LevelDifficultyStrc*)pLocal13, (D2DesecrateDifficultyStrc*)pLocal10);
+            D2DesecrateDifficultyStrc& tBase = tDifficulty;
+            tBase = *(D2DesecrateDifficultyStrc*)pLocal10;
             tDifficulty.alwaysUniqueMod = nLocal5;
             sub_0000000140C8F930(pArg1, desecrationType, &pArg2->id, tLocal9.levelId, tLocal9.waypointLevelId, &tDifficulty);
         }
@@ -433,29 +392,29 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, D2DesecratedZoneStrc* pArg2, E8 des
 // 0x0000000140C903A0
 void sub_0000000140C903A0(D2GameStrc* pArg1)
 {
-    D2QueuedLevels& queuedLevels = pArg1->desecratedZonesData.queuedLevels;
+    auto& queuedLevels = pArg1->desecratedZonesData.queuedLevels;
     for (int nLocal2 = (int)queuedLevels.size() - 1; nLocal2 >= 0; --nLocal2)
     {
         D2QueuedLevelStrc* pLocal3 = &queuedLevels[nLocal2];
         if (((bool(*)(void*, unsigned char, void*, int, int, void*))sub_0000000140C8F930)(pArg1, pLocal3->level.type, &pLocal3->level.zoneId, pLocal3->level.levelId, pLocal3->level.waypointLevelId, &pLocal3->difficulty))
-            sub_0000000140C942D0((D2QueuedLevels*)&queuedLevels, &queuedLevels[nLocal2]);
+            queuedLevels.erase(&queuedLevels[nLocal2]);
     }
 }
 
 // 0x0000000140C90480
 void sub_0000000140C90480(D2GameStrc* pArg1, unsigned char nArg2)
 {
-    void* pLocal1 = &(pArg1)->desecratedZonesData.queuedLevels;
-    for (int nLocal2 = (int)(long long)sub_0000000140C94550(pLocal1) - 1; nLocal2 >= 0; --nLocal2)
+    auto& queuedLevels = pArg1->desecratedZonesData.queuedLevels;
+    for (int nLocal2 = (int)queuedLevels.size() - 1; nLocal2 >= 0; --nLocal2)
     {
-        if (Byte(nArg2) == Byte(0) || Byte(((D2QueuedLevelStrc*)sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2))->level.type) == Byte(nArg2))
-            sub_0000000140C942D0((D2QueuedLevels*)pLocal1, (D2QueuedLevelStrc*)(sub_0000000140C93440(pLocal1, (void*)(long long)nLocal2)));
+        if (Byte(nArg2) == Byte(0) || Byte(queuedLevels[nLocal2].level.type) == Byte(nArg2))
+            queuedLevels.erase(&queuedLevels[nLocal2]);
     }
-    void* pLocal3 = &(pArg1)->desecratedZonesData;
-    for (int nLocal4 = (int)(long long)sub_0000000140C820E0(pLocal3) - 1; nLocal4 >= 0; --nLocal4)
+    auto& activeLevels = pArg1->desecratedZonesData.activeLevels;
+    for (int nLocal4 = (int)activeLevels.size() - 1; nLocal4 >= 0; --nLocal4)
     {
-        if (Byte(nArg2) == Byte(0) || Byte(((D2DesecratedLevelStrc*)sub_0000000140C933D0(pLocal3, (void*)(long long)nLocal4))->type) == Byte(nArg2))
-            sub_0000000140C8FED0((D2GameStrc*)(pArg1), *(int*)sub_0000000140C933D0(pLocal3, (void*)(long long)nLocal4));
+        if (Byte(nArg2) == Byte(0) || Byte(activeLevels[nLocal4].type) == Byte(nArg2))
+            sub_0000000140C8FED0((D2GameStrc*)(pArg1), activeLevels[nLocal4].levelId);
     }
     sub_0000000140C903A0((D2GameStrc*)(pArg1));
 }
@@ -848,28 +807,6 @@ static int sub_0000000140C91880(D2DesecratedLevelStrc* pArg1, D2DesecratedLevelS
     return 0;
 }
 
-// 0x0000000140C926F0
-void* sub_0000000140C926F0(Object_140C926F0* pArg1, void* pArg2, Object_140C926F0* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140C926F0*)(&pArg3->n90), pArg1 = (Object_140C926F0*)(&pArg1->n90))
-    {
-        *(Object_140C926F0_2*)pArg3 = *(Object_140C926F0_2*)pArg1;
-    }
-    return pArg3;
-}
-
-// 0x0000000140C92770
-void* sub_0000000140C92770(Object_140C92770_1* pArg1, void* pArg2, Object_140C92770* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; pArg3 = (Object_140C92770*)(&pArg3->n790), pArg1 = (Object_140C92770_1*)(&pArg1->n790))
-    {
-        void* pLocal1 = operator new(1936, sub_0000000140BA05E0(pArg3));
-        void* pLocal2 = sub_0000000140C92B80(pArg1);
-        sub_0000000140BA2C50((Object_140BA2C50_1*)pLocal1, (Object_140BA2C50_1*)pLocal2);
-    }
-    return pArg3;
-}
-
 // 0x0000000140C92820
 static bool sub_0000000140C92820(D2DesecratedLevelStrc* pArg1, void* pArg2, int nArg3)
 {
@@ -881,31 +818,6 @@ static bool sub_0000000140C92820(D2DesecratedLevelStrc* pArg1, void* pArg2, int 
         }
     }
     return false;
-}
-
-// 0x0000000140C92890
-void* sub_0000000140C92890(D2DesecratedZonesDataStrc* pArg1, void* pArg2)
-{
-    if (pArg1->activeLevels.nSize == (pArg1->activeLevels.nCapacity & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140C943D0(pArg1, (void*)((pArg1->activeLevels.nCapacity & 0x7FFFFFFFFFFFFFFF) + 1));
-    D2DesecratedLevelStrc* pLocal1 = &pArg1->activeLevels.pData[pArg1->activeLevels.nSize];
-    Object_140C92890_2* pLocal2 = (Object_140C92890_2*)operator new(144, pLocal1);
-    *pLocal2 = *(Object_140C92890_2*)sub_0000000140C92B50(pArg2);
-    ++pArg1->activeLevels.nSize;
-    return pLocal1;
-}
-
-// 0x0000000140C92980
-void* sub_0000000140C92980(D2QueuedLevels* pArg1, void* pArg2)
-{
-    if (pArg1->nSize == (pArg1->nCapacity & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140C94490(pArg1, (void*)((pArg1->nCapacity & 0x7FFFFFFFFFFFFFFF) + 1));
-    D2QueuedLevelStrc* pLocal1 = &((D2QueuedLevelStrc *)pArg1->pData)[pArg1->nSize];
-    void* pLocal2 = operator new(0x790, pLocal1);
-    void* pLocal3 = sub_0000000140C92B60(pArg2);
-    sub_0000000140C93020(pLocal2, pLocal3);
-    ++pArg1->nSize;
-    return pLocal1;
 }
 
 // 0x0000000140C92A70
@@ -934,14 +846,6 @@ static void* sub_0000000140C92AE0(D2QueuedLevelStrc* pArg1, void* pArg2, int nAr
     return pArg1;
 }
 
-// 0x0000000140C92C30
-void* sub_0000000140C92C30(void* pArg1, void* pArg2, void* pArg3)
-{
-    unsigned long long nLocal1 = (long long)((char*)pArg2 - (char*)pArg1) / 144;
-    memcpy(pArg3, pArg1, nLocal1 * 144);
-    return &((Object_140C92C30*)pArg3)[nLocal1];
-}
-
 // 0x0000000140C92CB0
 static void* sub_0000000140C92CB0(D2DesecratedLevelStrc* pArg1, D2DesecratedLevelStrc* pArg2, int nArg3)
 {
@@ -964,46 +868,3 @@ static void* sub_0000000140C92CB0(D2DesecratedLevelStrc* pArg1, D2DesecratedLeve
     }
     return pLocal1;
 }
-
-// 0x0000000140C93370
-void* sub_0000000140C93370(Object_14093F4F0* pArg1, Object_14093F4F0* pArg2)
-{
-    *(D2DesecratedLevelStrc*)pArg1 = *(D2DesecratedLevelStrc*)pArg2;
-    CopyChildren(&pArg1->n90, &pArg2->n90);
-    return pArg1;
-}
-
-// 0x0000000140C94090
-void sub_0000000140C94090(Object_140C94090* pArg1, void* pArg2)
-{
-    unsigned char nLocal1;
-    sub_0000000140C92770((Object_140C92770_1*)(pArg1->p00), (Object_140C94090_1*)pArg1->p00 + (pArg1->n08), (Object_140C92770*)pArg2, nLocal1);
-    unsigned char nLocal2;
-    sub_000000014037F7A0(pArg1->p00, (Object_140C94090_1*)pArg1->p00 + (pArg1->n08), nLocal2);
-    sub_00000001403930C0(pArg1);
-}
-
-// 0x0000000140C941A0
-void* sub_0000000140C941A0(D2QueuedLevels* pArg1)
-{
-    return &pArg1->pData[(long long)(*(void **)&pArg1->nSize)];
-}
-
-// 0x0000000140C942D0
-void* sub_0000000140C942D0(D2QueuedLevels* pArg1, D2QueuedLevelStrc* pArg2)
-{
-    D2QueuedLevelStrc* pLocal1 = pArg2;
-    void* pLocal2 = sub_0000000140C92BB0(pLocal1 + 1, &pArg1->pData[pArg1->nSize], pLocal1);
-    unsigned char nLocal3;
-    sub_000000014037F7A0(pLocal2, &pArg1->pData[pArg1->nSize], nLocal3);
-    --pArg1->nSize;
-    return pLocal1;
-}
-
-// 0x0000000140C943B0
-void* sub_0000000140C943B0(void* pArg1)
-{
-    return (void*)0x10ECF56BE69C8F;
-}
-
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140C92BB0, 0x0000000140C93440

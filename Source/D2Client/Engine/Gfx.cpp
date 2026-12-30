@@ -18,7 +18,6 @@
 
 
 struct Buffer;
-struct Class_14049A420;
 struct D2HashedFileEntryStrc;
 struct D2HashedFileStrc;
 struct D2InventoryStrc;
@@ -142,11 +141,6 @@ typedef void (*Fn_140542FD0)(void*, void*);
 struct Buffer
 {
     void* _unk0x00[3];
-};
-struct Class_14049A420
-{
-    void* operator->();   // 0x000000014049A420
-    void* _unk0x00[1];
 };
 struct D2HashedFileEntryStrc
 {

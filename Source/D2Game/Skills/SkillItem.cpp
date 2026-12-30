@@ -1376,7 +1376,7 @@ static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         Object_140E6AF40_3 tLocal6;
         sub_0000000140E702C0(pArg3, &tLocal6, &tLocal4.levelId);
     }
-    for (D2QueuedLevelStrc& tLocal10 : *((D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels))
+    for (D2QueuedLevelStrc& tLocal10 : pArg1->desecratedZonesData.queuedLevels)
     {
         Object_140E6AF40_2 tLocal11;
         sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal11, &tLocal10.level.zoneId);

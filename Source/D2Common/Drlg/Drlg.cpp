@@ -37,8 +37,6 @@ struct Object_1409A6B20;
 struct Object_140B69E40;
 struct DrlgCoords;
 struct Object_1409A6BA0_3;
-struct Object_140B4F140;
-struct Object_1409A6BA0_5;
 struct Object_1409A7220;
 struct Object_1409A7420_1;
 struct Object_1409A7420_3;
@@ -74,7 +72,6 @@ struct Object_1409AB950_5;
 struct Object_1409AB950_6;
 struct Object_140B3E1D0;
 struct Object_140B59F90;
-struct Object_140B6F8B0;
 struct Object_143777E80;
 struct Object_14379ECC0;
 
@@ -144,12 +141,6 @@ struct Object_1409A6B20
 struct Object_1409A6BA0_3
 {
     char _unk0x00[0x4];
-};
-struct Object_1409A6BA0_5
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1F];
-    unsigned char n20;                      // 0x20
 };
 struct Object_1409A7220
 {
@@ -598,7 +589,7 @@ void* sub_00000001409A6480(void* pArg1)
 }
 
 // 0x00000001409A6500
-void DRLGANIM_InitCache(DRLG* pArg1, Object_140B6F8B0* ptTile)
+void DRLGANIM_InitCache(DRLG* pArg1, DRLG_TILE* ptTile)
 {
     DRLG* ptDrlg = pArg1;
 #line 1223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
@@ -724,11 +715,11 @@ void sub_00000001409A6BA0(DRLG* pArg1, DRLG_ROOM* ptRoom)
     SKILLS_GameTileToSubtileCoords((int*)(&tLocal1), &tLocal1.n04);
     SKILLS_GameTileToSubtileCoords(&tLocal1.n08, &tLocal1.n0C);
 #line 624 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
-    D2_HALT_ASSERT_TEXT((Object_140B4F140*)ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
+    D2_HALT_ASSERT_TEXT(ptRoom->ptDrlgTiles, "ptRoom->ptDrlgTiles");
 #line 625 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Drlg.cpp"
     D2_HALT_ASSERT_TEXT(ptRoom->dwFlags & 0x100000, "ptRoom->dwFlags & DRLG_ROOM_TILED_MASK");
-    Object_1409A6BA0_5* pLocal4 = (Object_1409A6BA0_5*)(&((Object_140B4F140*)ptRoom->ptDrlgTiles)->n20);
-    if (!sub_00000001409AC8F0(&pLocal4->n00) || !sub_00000001409AC8F0(&pLocal4->n20))
+    DrlgTiles* pLocal4 = &ptRoom->ptDrlgTiles->tTiles;
+    if (!pLocal4->tWallTiles.empty() || !pLocal4->tFloorTiles.empty())
     {
         int nLocal5 = 0;
         if (ptRoom->dwFlags & 0x40000)
@@ -806,10 +797,9 @@ void* sub_00000001409A70A0(unsigned char nArg1, int nArg2, int nArg3, void* ptDr
     {
         if (sub_0000000140A2B880((DrlgCoords*)(&pArg5->tCoords), nArg2, nArg3))
             return pArg5;
-        for (long long nLocal1 = 0; (unsigned long long)nLocal1 < (unsigned long long)sub_000000014039A110(&pArg5->ptVisibleRooms); ++nLocal1)
+        for (long long nLocal1 = 0; (unsigned long long)nLocal1 < pArg5->ptVisibleRooms.size(); ++nLocal1)
         {
-            void* pLocal2 = &pArg5->ptVisibleRooms;
-            DRLG_ROOM* pLocal3 = *(DRLG_ROOM**)sub_0000000140388120(pLocal2, (void*)nLocal1);
+            DRLG_ROOM* pLocal3 = pArg5->ptVisibleRooms[nLocal1];
             if (pArg5 != pLocal3 && sub_0000000140A2B880((DrlgCoords*)(&pLocal3->tCoords), nArg2, nArg3))
                 return pLocal3;
         }
@@ -1140,7 +1130,7 @@ static int DRLG_FreeInactiveVisRoomTiles(unsigned char nArg1, DRLG_LEVEL* pArg2)
                     if (pLocal1->dwFlags & nLocal7)
                     {
                         sub_0000000140A2AF40(pLocal1);
-                        sub_00000001409AC840(&pLocal1->ptVisibleRooms);
+                        pLocal1->ptVisibleRooms.clear();
                     }
                     pLocal1 = pLocal1->ptNext;
                 }

@@ -607,7 +607,7 @@ static int MONSTERUNIQUE_GetUModCount(unsigned char* pArg1);
 static void MONSTERUNIQUE_AddUMod(void* pArg1, int nArg2);
 static void MONSTERUNIQUE_MarkUnique(D2GameStrc* pArg1, UNIT* hUnit);
 static int MONSTERUNIQUE_CanAssignUMod(UNIT* pArg1, D2UniqueMonsterTxt* pArg2, int nArg3);
-static void sub_0000000140CAB5A0(unsigned char nArg1, D2UniqueModBoostStrc* pArg2, void* pArg3);
+static void sub_0000000140CAB5A0(unsigned char nArg1, const D2UniqueModBoostStrc* pArg2, void* pArg3);
 static void sub_0000000140CAB6B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static int MONSTERUNIQUE_RollChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, D2UModWeightsStrc& tWeights);
 static int MONSTERUNIQUE_RollNonChampionUMod(D2GameStrc* ptGame, UNIT* hUnit, unsigned char* pUsed, D2UModWeightsStrc& tWeights);
@@ -681,20 +681,20 @@ void MONSTERUNIQUE_CreatePainWorm(void* pArg1, UNIT* pArg2, int nArg3, int nArg4
 void MONSTERUNIQUE_UpdateAiAndScheduleUModEvent(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);
 static void MONSTERUNIQUE_ExecuteUModCallbacks(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hMissile, int eEvent, unsigned int dwParam1, int nArg6);
 static void sub_0000000140CB44F0(void* pArg1);
-static void sub_0000000140CB4550(unsigned char nArg1, D2HeraldTierStrc* pArg2, void* pArg3);
+static void sub_0000000140CB4550(unsigned char nArg1, const D2HeraldTierStrc* pArg2, void* pArg3);
 static void sub_0000000140CB4600(void* pArg1, int nArg2);
 static void sub_0000000140CB4760(UNIT* pArg1, int nArg2);
 static void sub_0000000140CB47C0(void* pArg1, int nArg2, int nArg3, int nArg4);
 static void sub_0000000140CB4860(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);
-static void sub_0000000140CB48E0(void* pArg1, int nArg2, void* pArg3);
-static bool sub_0000000140CB4970(D2HeraldMinionStrc* pArg1, int* pArg2);
-static void* sub_0000000140CB49B0(D2HeraldMinionRulesStrc* pArg1, void* pArg2, Object_140CBBAB0* pArg3);
-static unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, D2HeraldMinionStrc* ptSpawn, int* pnNext);
+static void sub_0000000140CB48E0(void* pArg1, int nArg2, const void* pArg3);
+static bool sub_0000000140CB4970(const D2HeraldMinionStrc* pArg1, int* pArg2);
+static const D2HeraldMinionStrc* sub_0000000140CB49B0(const D2HeraldMinionRulesStrc* pArg1, void* pArg2, Object_140CBBAB0* pArg3);
+static unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, const D2HeraldMinionStrc* ptSpawn, int* pnNext);
 static bool sub_0000000140CB4D40(void* pArg1, UNIT* pArg2, short nArg3);
-static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesStrc* pArg3);
-static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesStrc* pArg3);
-static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesStrc* pArg3);
-static void sub_0000000140CB53C0(void* pArg1, void* pArg2, D2HeraldMinionRulesStrc* pArg3);
+static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3);
+static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3);
+static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3);
+static void sub_0000000140CB53C0(void* pArg1, void* pArg2, const D2HeraldMinionRulesStrc* pArg3);
 void sub_0000000140CBC330(Object_140CBC330_1* pArg1, void* pArg2);
 void sub_0000000140CBC6A0(int** pArg1, ...);
 void sub_0000000140CBCE60(Object_140CBCE60* pArg1, ...);
@@ -1388,7 +1388,7 @@ bool sub_0000000140CAAA80(D2GameStrc* game, int nArg2, int nArg3, short nArg4, v
     {
         return false;
     }
-    D2LevelDifficultyStrc* difficulty = (D2LevelDifficultyStrc*)(&pLocal2->tDesecratedData.difficulty);
+    const D2LevelDifficultyStrc* difficulty = (D2LevelDifficultyStrc*)(&pLocal2->tDesecratedData.difficulty);
     int nLocal4 = sub_0000000140A0D700(game->gameVersion, game->bDifficultyLevel);
     if (nLocal4 <= 0)
     {
@@ -1400,15 +1400,14 @@ bool sub_0000000140CAAA80(D2GameStrc* game, int nArg2, int nArg3, short nArg4, v
         game->desecratedZonesData.heraldTier = ((Object_140A651C0_2*)bcMax((int*)(&nLocal4), (int*)(&nLocal5)))->n00;
     }
 #line 4924 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
-    BC_ASSERT_TEXT(sub_0000000140CBFC40(&difficulty->heraldTiers) > (void*)0 && sub_0000000140CBFC40(&difficulty->heraldTiers) <= (void*)(long long)nLocal4, "difficulty.heraldTiers.size() > 0 && difficulty.heraldTiers.size() <= maxTiers");
+    BC_ASSERT_TEXT(difficulty->heraldTiers.size() > 0 && difficulty->heraldTiers.size() <= nLocal4, "difficulty.heraldTiers.size() > 0 && difficulty.heraldTiers.size() <= maxTiers");
 #line 4925 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     BC_ASSERT(game->desecratedZonesData.heraldTier >= 1);
     int nLocal6 = game->desecratedZonesData.heraldTier;
-    unsigned long long nLocal7 = (unsigned long long)((char*)sub_0000000140CBFC40(&difficulty->heraldTiers) - 1);
+    unsigned long long nLocal7 = difficulty->heraldTiers.size() - 1;
     unsigned long long nLocal8 = (long long)nLocal6 - 1;
     void* pLocal9 = ((Object_140CCB9F0*)sub_0000000140352640(&nLocal8, &nLocal7))->p00;
-    void* pLocal10 = &difficulty->heraldTiers;
-    D2HeraldTierStrc* pLocal11 = (D2HeraldTierStrc*)sub_0000000140CBBF60(pLocal10, pLocal9);
+    const D2HeraldTierStrc* pLocal11 = &difficulty->heraldTiers[(unsigned long long)pLocal9];
     unsigned short nLocal12 = 0x1808;
     void* pLocal13 = sub_0000000140CAC910(game, pArg5, 0, nArg2, nArg3, nArg4, 0, nLocal12);
     if (!pLocal13)
@@ -1592,12 +1591,12 @@ static int MONSTERUNIQUE_CanAssignUMod(UNIT* pArg1, D2UniqueMonsterTxt* pArg2, i
 }
 
 // 0x0000000140CAB5A0
-static void sub_0000000140CAB5A0(unsigned char nArg1, D2UniqueModBoostStrc* boost, void* pArg3)
+static void sub_0000000140CAB5A0(unsigned char nArg1, const D2UniqueModBoostStrc* boost, void* pArg3)
 {
 #line 364 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"
     if (BC_VERIFY_TEXT(boost->uniqueMod >= 0 && boost->uniqueMod < DataTablesGetMonsterUniqueCount(nArg1), "boost.uniqueMod >= UNIQUEMOD_NONE && boost.uniqueMod < DataTablesGetMonsterUniqueCount(ver)", "Invalid desecrated unique mod boost index."))
     {
-        int* pLocal1 = (int*)sub_0000000140CBBD90(pArg3, &boost->uniqueMod);
+        int* pLocal1 = (int*)sub_0000000140CBBD90(pArg3, (void*)&boost->uniqueMod);
         switch (boost->behavior)
         {
         case 0:
@@ -1634,7 +1633,7 @@ static void sub_0000000140CAB6B0(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
             void* pLocal3 = sub_0000000140D8A750(pArg1, nLocal2);
             if (pLocal3)
             {
-                sub_0000000140CBFB40(pArg3, sub_0000000140CBFC60(pLocal3));
+                sub_0000000140CBFB40(pArg3, (unsigned long long)sub_0000000140CBFC60(pLocal3));
                 for (D2UniqueModBoostStrc& tLocal7 : *(List_140CBEB00*)pLocal3)
                 {
                     sub_0000000140CAB5A0(pArg1->gameVersion, &tLocal7, pArg3);
@@ -3653,10 +3652,10 @@ static void sub_0000000140CB44F0(void* pArg1)
 }
 
 // 0x0000000140CB4550
-static void sub_0000000140CB4550(unsigned char nArg1, D2HeraldTierStrc* pArg2, void* pArg3)
+static void sub_0000000140CB4550(unsigned char nArg1, const D2HeraldTierStrc* pArg2, void* pArg3)
 {
-    sub_0000000140CBFB40(pArg3, sub_0000000140CBFC60(&pArg2->uniqueModBoosts));
-    for (D2UniqueModBoostStrc& tLocal4 : pArg2->uniqueModBoosts)
+    sub_0000000140CBFB40(pArg3, pArg2->uniqueModBoosts.size());
+    for (const D2UniqueModBoostStrc& tLocal4 : pArg2->uniqueModBoosts)
     {
         sub_0000000140CAB5A0(nArg1, &tLocal4, pArg3);
     }
@@ -3727,17 +3726,17 @@ static void sub_0000000140CB4860(UNIT* pArg1, int nArg2, int nArg3, int nArg4, i
 }
 
 // 0x0000000140CB48E0
-static void sub_0000000140CB48E0(void* pArg1, int nArg2, void* pArg3)
+static void sub_0000000140CB48E0(void* pArg1, int nArg2, const void* pArg3)
 {
     Object_140CB48E0 tLocal1;
-    sub_0000000140CBAA40(&tLocal1, &nArg2, pArg3);
+    sub_0000000140CBAA40(&tLocal1, &nArg2, (void*)pArg3);
     Object_140CB48E0_1 tLocal2;
     Object_140CB48E0_1* pLocal3 = &tLocal2;
     sub_0000000140CC47F0(pArg1, sub_0000000140CB90A0(pLocal3, *(Object_140CB48E0*)(&tLocal1)));
 }
 
 // 0x0000000140CB4970
-static bool sub_0000000140CB4970(D2HeraldMinionStrc* pArg1, int* pArg2)
+static bool sub_0000000140CB4970(const D2HeraldMinionStrc* pArg1, int* pArg2)
 {
     if (pArg1->max > 0 && *pArg2 >= pArg1->max)
         return false;
@@ -3745,14 +3744,13 @@ static bool sub_0000000140CB4970(D2HeraldMinionStrc* pArg1, int* pArg2)
 }
 
 // 0x0000000140CB49B0
-static void* sub_0000000140CB49B0(D2HeraldMinionRulesStrc* pArg1, void* pArg2, Object_140CBBAB0* pArg3)
+static const D2HeraldMinionStrc* sub_0000000140CB49B0(const D2HeraldMinionRulesStrc* pArg1, void* pArg2, Object_140CBBAB0* pArg3)
 {
     int nLocal1 = 0;
-    for (long long nLocal2 = 0; (unsigned long long)nLocal2 < (unsigned long long)sub_0000000140CBFC20(&pArg1->minions); ++nLocal2)
+    for (long long nLocal2 = 0; (unsigned long long)nLocal2 < pArg1->minions.size(); ++nLocal2)
     {
-        void* pLocal3 = &pArg1->minions;
-        D2HeraldMinionStrc* pLocal4 = (D2HeraldMinionStrc*)sub_0000000140CBBEF0(pLocal3, (void*)nLocal2);
-        D2HeraldMinionStrc* pLocal5 = pLocal4;
+        const D2HeraldMinionStrc* pLocal4 = &pArg1->minions[nLocal2];
+        const D2HeraldMinionStrc* pLocal5 = pLocal4;
         if (sub_0000000140CB4970(pLocal4, (int*)sub_0000000140CBBAB0(pArg3, (void**)(&pLocal5))))
         {
             if ((*(unsigned char*)&pLocal4->alwaysInclude))
@@ -3763,11 +3761,10 @@ static void* sub_0000000140CB49B0(D2HeraldMinionRulesStrc* pArg1, void* pArg2, O
     if (nLocal1 <= 0)
         return nullptr;
     int nLocal6 = sub_0000000140491100(pArg2, nLocal1);
-    for (long long nLocal7 = 0; (unsigned long long)nLocal7 < (unsigned long long)sub_0000000140CBFC20(&pArg1->minions); ++nLocal7)
+    for (long long nLocal7 = 0; (unsigned long long)nLocal7 < pArg1->minions.size(); ++nLocal7)
     {
-        void* pLocal8 = &pArg1->minions;
-        D2HeraldMinionStrc* pLocal9 = (D2HeraldMinionStrc*)sub_0000000140CBBEF0(pLocal8, (void*)nLocal7);
-        D2HeraldMinionStrc* pLocal10 = pLocal9;
+        const D2HeraldMinionStrc* pLocal9 = &pArg1->minions[nLocal7];
+        const D2HeraldMinionStrc* pLocal10 = pLocal9;
         if (!sub_0000000140CB4970(pLocal9, (int*)sub_0000000140CBBAB0(pArg3, (void**)(&pLocal10))))
             continue;
         if (nLocal6 < pLocal9->chance)
@@ -3778,7 +3775,7 @@ static void* sub_0000000140CB49B0(D2HeraldMinionRulesStrc* pArg1, void* pArg2, O
 }
 
 // 0x0000000140CB4B80
-static unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, D2HeraldMinionStrc* ptSpawn, int* pnNext)
+static unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, const D2HeraldMinionStrc* ptSpawn, int* pnNext)
 {
     short nClassId = -1;
     unsigned char nVersion = UnitGetGameVersion(hUnit);
@@ -3830,13 +3827,13 @@ static bool sub_0000000140CB4D40(void* pArg1, UNIT* pArg2, short nArg3)
 }
 
 // 0x0000000140CB4E70
-static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesStrc* pArg3)
+static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3)
 {
     D2SeedStrc* pLocal1 = UNITS_GetSeed(pArg2);
     Object_140CBBAB0 tLocal2;
     sub_0000000140CBB6E0(&tLocal2);
-    sub_0000000140CBFA80(&tLocal2, sub_0000000140CBFC20(&pArg3->minions));
-    D2HeraldMinionStrc* pLocal3 = (D2HeraldMinionStrc*)sub_0000000140CB49B0(pArg3, pLocal1, (Object_140CBBAB0*)(&tLocal2));
+    sub_0000000140CBFA80(&tLocal2, pArg3->minions.size());
+    const D2HeraldMinionStrc* pLocal3 = sub_0000000140CB49B0(pArg3, pLocal1, (Object_140CBBAB0*)(&tLocal2));
     if (pLocal3)
     {
         int nLocal4 = sub_0000000140491100(pLocal1, pLocal3->max - pLocal3->min + 1) + pLocal3->min;
@@ -3848,7 +3845,7 @@ static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
         for (int nLocal5 = 0; nLocal5 < nLocal4; ++nLocal5)
         {
             void* pLocal6 = &((Object_140CB4E70_2*)sub_0000000140CBBC30((Object_140CBBAB0*)(&tLocal2), (void**)(&pLocal3)))->n04;
-            D2HeraldMinionStrc* pLocal7 = pLocal3;
+            const D2HeraldMinionStrc* pLocal7 = pLocal3;
             unsigned short nLocal8 = MONSTERUNIQUE_GetSpawnClass(pArg2, pLocal7, (int*)pLocal6);
             if ((short)nLocal8 > -1 && sub_0000000140CB4D40(pArg1, pArg2, nLocal8))
             {
@@ -3861,7 +3858,7 @@ static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
 }
 
 // 0x0000000140CB5000
-static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesStrc* pArg3)
+static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3)
 {
     D2SeedStrc* pLocal1 = UNITS_GetSeed(pArg2);
     int nLocal2 = sub_0000000140491100(pLocal1, pArg3->maxMinions - pArg3->minMinions + 1) + pArg3->minMinions;
@@ -3869,18 +3866,18 @@ static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
         return;
     Object_140CBBAB0 tLocal3;
     sub_0000000140CBB6E0(&tLocal3);
-    sub_0000000140CBFA80(&tLocal3, sub_0000000140CBFC20(&pArg3->minions));
+    sub_0000000140CBFA80(&tLocal3, pArg3->minions.size());
     for (int nLocal4 = 0; nLocal4 < nLocal2; ++nLocal4)
     {
-        void* pLocal5 = sub_0000000140CB49B0(pArg3, pLocal1, (Object_140CBBAB0*)(&tLocal3));
+        const D2HeraldMinionStrc* pLocal5 = sub_0000000140CB49B0(pArg3, pLocal1, (Object_140CBBAB0*)(&tLocal3));
         if (pLocal5)
         {
-            void* pLocal6 = &((Object_140CB4E70_2*)sub_0000000140CBBC30((Object_140CBBAB0*)(&tLocal3), &pLocal5))->n04;
-            void* pLocal7 = pLocal5;
-            unsigned short nLocal8 = MONSTERUNIQUE_GetSpawnClass(pArg2, (D2HeraldMinionStrc*)pLocal7, (int*)pLocal6);
+            void* pLocal6 = &((Object_140CB4E70_2*)sub_0000000140CBBC30((Object_140CBBAB0*)(&tLocal3), (void**)(&pLocal5)))->n04;
+            const D2HeraldMinionStrc* pLocal7 = pLocal5;
+            unsigned short nLocal8 = MONSTERUNIQUE_GetSpawnClass(pArg2, pLocal7, (int*)pLocal6);
             if ((short)nLocal8 > -1 && sub_0000000140CB4D40(pArg1, pArg2, nLocal8))
             {
-                int* pLocal9 = (int*)sub_0000000140CBBC30((Object_140CBBAB0*)(&tLocal3), &pLocal5);
+                int* pLocal9 = (int*)sub_0000000140CBBC30((Object_140CBBAB0*)(&tLocal3), (void**)(&pLocal5));
                 ++*pLocal9;
             }
         }
@@ -3889,7 +3886,7 @@ static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
 }
 
 // 0x0000000140CB5190
-static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesStrc* pArg3)
+static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3)
 {
     D2SeedStrc* pLocal1 = UNITS_GetSeed(pArg2);
     int nLocal2 = sub_0000000140491100(pLocal1, pArg3->maxMinions - pArg3->minMinions + 1) + pArg3->minMinions;
@@ -3897,10 +3894,10 @@ static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
         return;
     Object_140CBBC30_inB5190 tLocal3;
     sub_0000000140CBB6E0(&tLocal3);
-    sub_0000000140CBFA80(&tLocal3, sub_0000000140CBFC20(&pArg3->minions));
+    sub_0000000140CBFA80(&tLocal3, pArg3->minions.size());
     for (int nLocal4 = 0; nLocal4 < nLocal2; ++nLocal4)
     {
-        D2HeraldMinionStrc* pLocal5 = (D2HeraldMinionStrc*)sub_0000000140CB49B0(pArg3, pLocal1, (Object_140CBBAB0*)(&tLocal3));
+        const D2HeraldMinionStrc* pLocal5 = sub_0000000140CB49B0(pArg3, pLocal1, (Object_140CBBAB0*)(&tLocal3));
         if (pLocal5)
         {
             int nLocal6 = sub_0000000140491100(pLocal1, pLocal5->max - pLocal5->min + 1) + pLocal5->min;
@@ -3911,7 +3908,7 @@ static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
             for (int nLocal7 = 0; nLocal7 < nLocal6; ++nLocal7)
             {
                 void* pLocal8 = &((Object_140CB4E70_2*)sub_0000000140CBBC30((Object_140CBBAB0*)(&tLocal3), (void**)(&pLocal5)))->n04;
-                D2HeraldMinionStrc* pLocal9 = pLocal5;
+                const D2HeraldMinionStrc* pLocal9 = pLocal5;
                 unsigned short nLocal10 = MONSTERUNIQUE_GetSpawnClass(pArg2, pLocal9, (int*)pLocal8);
                 if ((short)nLocal10 > -1 && sub_0000000140CB4D40(pArg1, pArg2, nLocal10))
                 {
@@ -3926,7 +3923,7 @@ static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, D2HeraldMinionRulesSt
 }
 
 // 0x0000000140CB53C0
-static void sub_0000000140CB53C0(void* pArg1, void* pArg2, D2HeraldMinionRulesStrc* pArg3)
+static void sub_0000000140CB53C0(void* pArg1, void* pArg2, const D2HeraldMinionRulesStrc* pArg3)
 {
     switch (pArg3->behavior)
     {

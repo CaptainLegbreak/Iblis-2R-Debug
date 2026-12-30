@@ -2,6 +2,7 @@
 // Blizzard's own vector (blz 3.11.4, include/blz/vector.h). The asserts give their lines and some of the names; the names of the members, of the
 // private helpers and of the parameters are those of Warcraft III's symbols (blz 3.12.4, refs/w3r/types/blz.h). Every instance's bodies are the
 // compiler's, so nothing has to be declared beside a type, and the checker compares them wherever a file uses them.
+#include <initializer_list>
 #include "bc/assert.h"
 #include "blz/memory.h"
 
@@ -20,6 +21,11 @@ public:
 
     vector() { _init(); }
     vector(const Allocator& alloc) : Allocator(alloc) { _init(); }
+    vector(std::initializer_list<T> il, const Allocator& alloc = Allocator()) : Allocator(alloc)
+    {
+        _init();
+        _construct(il.begin(), il.end(), random_access_iterator_tag());
+    }
     vector(const vector& x) : Allocator(x)
     {
         _init();
@@ -32,6 +38,35 @@ public:
     }
     ~vector() { _destroy(); }
 
+    vector& operator=(const vector& x)
+    {
+        if (this != &x)
+        {
+            if (x.m_size <= m_size)
+            {
+                T* p = blz::copy(x.m_elements, x.m_elements + x.m_size, m_elements);
+                blz::_destroy(p, m_elements + m_size, is_trivially_destructible<T>());
+                m_size = x.m_size;
+            }
+            else if (x.m_size <= m_capacity)
+            {
+                T* p = blz::copy(x.m_elements, x.m_elements + m_size, m_elements);
+                blz::_uninitialized_copy(x.m_elements + m_size, x.m_elements + x.m_size, p, is_trivially_copy_constructible<T>());
+                m_size = x.m_size;
+            }
+            else
+            {
+                blz::_destroy(m_elements, m_elements + m_size, is_trivially_destructible<T>());
+                _deallocate_elements();
+                T* new_elements = this->allocate(x.m_size);
+                blz::_uninitialized_copy(x.m_elements, x.m_elements + x.m_size, new_elements, is_trivially_copy_constructible<T>());
+                m_size = x.m_size;
+                m_capacity = x.m_size;
+                _set_allocated_elements(new_elements);
+            }
+        }
+        return *this;
+    }
     vector& operator=(vector&& x)
     {
         if (this != &x)
@@ -117,6 +152,18 @@ public:
     const T& operator[](size_type n) const
     {
 #line 468 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
+        BC_ASSERT(n < m_size, n, m_size);
+        return m_elements[n];
+    }
+    T& at(size_type n)
+    {
+#line 477 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
+        BC_ASSERT(n < m_size, n, m_size);
+        return m_elements[n];
+    }
+    const T& at(size_type n) const
+    {
+#line 486 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
         BC_ASSERT(n < m_size, n, m_size);
         return m_elements[n];
     }
@@ -380,10 +427,25 @@ class embedded_vector : public vector<T, Allocator>
 {
 public:
     embedded_vector() { _init(); }
+    embedded_vector(std::initializer_list<T> il, const Allocator& alloc = Allocator()) : vector<T, Allocator>(alloc)
+    {
+        _init();
+        _construct(il.begin(), il.end(), random_access_iterator_tag());
+    }
+    embedded_vector(const embedded_vector& x) : vector<T, Allocator>((const Allocator&)x)
+    {
+        _init();
+        _construct(x.m_elements, x.m_elements + x.m_size, random_access_iterator_tag());
+    }
     embedded_vector(embedded_vector&& x) : vector<T, Allocator>((const Allocator&)x)
     {
         _init();
         this->_assign_rv(blz::move(x));
+    }
+    embedded_vector& operator=(const embedded_vector& x)
+    {
+        vector<T, Allocator>::operator=(x);
+        return *this;
     }
     embedded_vector& operator=(embedded_vector&& x)
     {
@@ -392,12 +454,58 @@ public:
     }
     ~embedded_vector() {}
 
+    void shrink_to_fit()
+    {
+        if (this->m_size < this->m_capacity && !this->m_capacity_is_embedded)
+        {
+            T* new_elements;
+            unsigned long long new_capacity;
+            bool new_capacity_is_embedded;
+            if (this->m_size <= N)
+            {
+                new_elements = (T*)m_internal_buffer;
+                new_capacity = N;
+                new_capacity_is_embedded = true;
+            }
+            else
+            {
+                new_elements = this->m_size ? this->allocate(this->m_size) : 0;
+                new_capacity = this->m_size;
+                new_capacity_is_embedded = false;
+            }
+            this->_transfer(new_elements);
+            this->m_elements = new_elements;
+            this->m_capacity = new_capacity;
+            this->m_capacity_is_embedded = new_capacity_is_embedded;
+        }
+    }
+
 private:
     void _init()
     {
         this->m_elements = (T*)m_internal_buffer;
         this->m_capacity = N;
         this->m_capacity_is_embedded = 1;
+    }
+    T* _allocate_elements(unsigned long long n)
+    {
+        if (n > this->m_capacity)
+        {
+            this->_set_allocated_elements(this->allocate(n));
+            this->m_capacity = n;
+        }
+        return this->m_elements;
+    }
+    template <class I>
+    void _construct(I first, I last, forward_iterator_tag)
+    {
+        unsigned long long n = blz::distance(first, last);
+        if (n)
+        {
+            T* elements = _allocate_elements(n);
+            blz::_uninitialized_copy(first, last, elements, is_trivially_copy_constructible<T>());
+            this->m_size = n;
+        }
     }
 
     typename aligned_storage<sizeof(T), alignof(T)>::type m_internal_buffer[N]; // 0x18

@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/LvlTbls.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 202 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 145 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/SharedPointers.h"
@@ -26,8 +26,6 @@ struct Array_1409C9800;
 struct Array_1409C99E0;
 struct BinField;
 struct Buffer;
-struct Class_1409B3F10_1409C4C20;
-struct Class_1409B3F10_1409CF290;
 struct D2SubstTxt;
 struct D2TaskHandle;
 struct Element_1409C4DE0;
@@ -275,14 +273,6 @@ struct BinField
     int nLength;                            // 0x0C
     long long nOffset;                      // 0x10
     void* pLink;                            // 0x18
-};
-struct Class_1409B3F10_1409C4C20
-{
-    void* sub_00000001409C4C20(void*);   // 0x00000001409C4C20
-};
-struct Class_1409B3F10_1409CF290
-{
-    void sub_00000001409CF290(void*);   // 0x00000001409CF290
 };
 struct D2SubstTxt
 {
@@ -3366,4 +3356,4 @@ void sub_00000001409CE3D0(Object_1409CE3D0* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x00000001409C75E0, 0x00000001409CF600, 0x00000001409CF730, 0x00000001409CF860, 0x00000001409CF980, 0x00000001409CFAB0, 0x00000001409CFBE0, 0x00000001409CFE30
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x00000001409C75E0

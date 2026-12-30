@@ -15,17 +15,13 @@ struct Object_140B98EB0;
 struct Object_140B99F20_1;
 struct Object_140B99FF0;
 struct Object_140B9B330_3;
-struct Object_140B9FE90;
 struct Object_140BA1A80;
-struct Object_140BA2C50_1;
-struct Object_140BA37D0;
 struct Object_140BA3A40;
 struct Object_140BAA550;
 struct Object_140BAC5C0_2;
 struct Object_140BAE000;
 struct Object_140BB1810;
 struct D2DesecrateDifficultyStrc;
-struct Object_140BB52B0_4;
 struct Object_140BB6300;
 struct Object_140BBF430;
 struct Object_140BC0770;
@@ -206,17 +202,6 @@ struct Object_140BAC5C0_2
 struct Object_140C72770
 {
     long long _unk0x00[1];
-};
-
-struct Object_140BA37D0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1F07];
-    unsigned char n1F08;                    // 0x1F08
-    char _unk0x1F09[0x12E97];
-    int n14DA0;                             // 0x14DA0
-    int n14DA4;                             // 0x14DA4
-    unsigned char n14DA8;                   // 0x14DA8
 };
 
 struct Object_140C72F50
@@ -1027,11 +1012,6 @@ struct Object_140C51060_1
 };
 
 
-struct Object_140BB52B0_4
-{
-    int n00;                                // 0x00
-};
-
 struct Object_140CC4750
 {
     int n00;                                // 0x00
@@ -1246,11 +1226,6 @@ struct Object_140D770D0
     char _unk0x0C[0x4];
 };
 
-struct Object_140B9FE90
-{
-    void* _unk0x00[18];
-};
-
 
 struct Object_140DA5BB0
 {
@@ -1322,12 +1297,6 @@ struct Object_140BA3A40
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     long long n10;                          // 0x10
-};
-
-struct Object_140BA2C50_1
-{
-    char _unk0x00[0x90];
-    unsigned char n90;                      // 0x90
 };
 
 struct Object_140C8AA30_1

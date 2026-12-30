@@ -89,8 +89,6 @@ struct Object_140B4C0E0;
 struct Object_140B4DC90;
 struct Object_140B4E100_2;
 struct Object_140B50650;
-struct Object_140B50A30;
-struct Object_140B50A30_1;
 struct Object_140B59F90;
 struct Object_140B8C420;
 struct Object_140B62500_1;
@@ -100,12 +98,8 @@ struct Object_140B63EC0_1;
 struct Object_140B63F70_1;
 struct Object_140B64C80_1;
 struct Object_140B65A80;
-struct Object_140B6F670;
-struct Object_140B6F8B0;
-struct Object_140B6F980;
 struct Object_140B6FC50_3;
 struct Object_140B70610;
-struct Object_140B6F540_2;
 struct Object_140B75720_1;
 struct Object_140B75830;
 struct Object_140B75A80;
@@ -168,7 +162,7 @@ int LevelIsTown(int nArg1);   // 0x00000001409A6350
 int sub_00000001409A63A0(int nArg1);   // 0x00000001409A63A0
 int DRLG_GetNumberOfPopulatedRoomsInLevel(unsigned char nArg1, void* pArg2, int nArg3);   // 0x00000001409A63B0
 void* sub_00000001409A6480(void* pArg1);   // 0x00000001409A6480
-void DRLGANIM_InitCache(DRLG* pArg1, Object_140B6F8B0* ptTile);   // 0x00000001409A6500
+void DRLGANIM_InitCache(DRLG* pArg1, DRLG_TILE* ptTile);   // 0x00000001409A6500
 void* DRLG_AllocLevel(unsigned char nArg1, DRLG* ptDrlg, int nArg3);   // 0x00000001409A66D0
 DRLG_LEVEL* DRLG_GetLevel(unsigned char nArg1, DRLG* ptDrlg, int nArg3);   // 0x00000001409A68D0
 void* sub_00000001409A69F0(unsigned char nArg1, void* ptAct, int nArg3);   // 0x00000001409A69F0
@@ -202,7 +196,7 @@ void* DataTablesGetNumActs(unsigned char nArg1);   // 0x00000001409ABEB0
 
 // DrlgAnim.cpp
 void sub_0000000140B50960(DRLG_ROOM* pArg1, float fArg2);   // 0x0000000140B50960
-void sub_0000000140B50A30(Object_140B50A30_1* pArg1, Object_140B50A30* pArg2);   // 0x0000000140B50A30
+void sub_0000000140B50A30(DRLG_ROOM* pArg1, DRLG_ROOM* pArg2);   // 0x0000000140B50A30
 void sub_0000000140B50BC0(DRLG_ROOM* ptRoom, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140B50BC0
 void sub_0000000140B50F60(unsigned char nArg1, DRLG_ROOM* ptRoom, int nArg3, void* pArg4, int nArg5, void* pArg6, int nArg7, void* pArg8);   // 0x0000000140B50F60
 void* sub_0000000140B51FA0(void* pArg1, void* pArg2, ...);   // 0x0000000140B51FA0
@@ -452,10 +446,10 @@ void sub_0000000140B6F0C0(DRLG_ROOM* ptRoom, void* pArg2, void* pArg3, int nArg4
 void sub_0000000140B6F300(unsigned char nArg1, DRLG_ROOM* pArg2, void* pArg3, void* pArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140B6F300
 void sub_0000000140B6F4B0(DRLG_ROOM* ptRoom);   // 0x0000000140B6F4B0
 void sub_0000000140B6F540(DRLG_ROOM* ptRoom);   // 0x0000000140B6F540
-void sub_0000000140B6F670(Object_140B6F670* pArg1);   // 0x0000000140B6F670
+void sub_0000000140B6F670(DRLG_ROOM* pArg1);   // 0x0000000140B6F670
 void* sub_0000000140B6F830(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5);   // 0x0000000140B6F830
-void sub_0000000140B6F8B0(unsigned char nArg1, void* pArg2, Object_140B6F8B0* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7);   // 0x0000000140B6F8B0
-void sub_0000000140B6F980(Object_140B6F980* ptDrlgTiles, int nArg2);   // 0x0000000140B6F980
+void sub_0000000140B6F8B0(unsigned char nArg1, void* pArg2, DRLG_TILE* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7);   // 0x0000000140B6F8B0
+void sub_0000000140B6F980(DRLGTILES* ptDrlgTiles, int nArg2);   // 0x0000000140B6F980
 void sub_0000000140B6FB00(DRLG_ROOM* pArg1);   // 0x0000000140B6FB00
 void* sub_0000000140B6FC50(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC50_3* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7, int nArg8);   // 0x0000000140B6FC50
 void* sub_0000000140B6FF90(unsigned char nArg1, DRLG_ROOM* pArg2, Object_140B6FC50_3* pArg3, int nArg4, int nArg5, void* pArg6, void* pArg7);   // 0x0000000140B6FF90
@@ -464,7 +458,6 @@ void sub_0000000140B70410(unsigned char nArg1, DRLG_ROOM* ptRoom);   // 0x000000
 void sub_0000000140B70610(void* pArg1, Object_140B70610* pArg2);   // 0x0000000140B70610
 void* FindHTile(DRLG_ROOM* pArg1, int nArg2, void* pArg3);   // 0x0000000140B70660
 int sub_0000000140B73080(ROOM* pArg1);   // 0x0000000140B73080
-void* sub_0000000140B75670(Object_140B6F540_2* pArg1);   // 0x0000000140B75670
 
 // TileSub.cpp
 void sub_0000000140B75720(unsigned char nArg1, Object_140B75720_1* pArg2);   // 0x0000000140B75720

@@ -21,8 +21,6 @@ struct DRLG_LEVEL;
 struct Object_140B48E00;
 struct Object_140B7F480_3;
 struct Object_140B5AEA0;
-struct Object_140B50F60_1;
-struct Object_140B6F540_2;
 struct Object_140B80270;
 struct Object_1409C3C30;
 struct Owner;
@@ -207,16 +205,13 @@ void sub_0000000140B7F950(unsigned char nArg1, DRLG_ROOM* ptRoom)
     sub_0000000140B6F540(ptRoom);
     sub_0000000140B6F300(nArg1, ptRoom, &pLocal2->n28, &pLocal2->n00, 0, 0, 0);
     sub_0000000140B6F300(nArg1, ptRoom, &pLocal2->n50, nullptr, 0, 0, 0);
-    Object_140B50F60_1* pLocal3 = (*(Object_140B50F60_1 **)&ptRoom->ptDrlgTiles);
+    DRLGTILES* ptDrlgTiles = ptRoom->ptDrlgTiles;
 #line 245 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\OutRoom.cpp"
-    D2_HALT_ASSERT_TEXT(pLocal3, "ptDrlgTiles");
-    Object_140B6F540_2* pLocal4 = (Object_140B6F540_2*)(&pLocal3->n20);
-    Object_140B6F540_2* pLocal5 = pLocal4;
-    sub_0000000140B4D7F0(pLocal5, (void*)(long long)pLocal3->n10);
-    void* pLocal6 = &pLocal4->n20;
-    sub_0000000140B4D7F0(pLocal6, (void*)(long long)pLocal3->n14);
-    void* pLocal7 = &pLocal4->n40;
-    sub_0000000140B4D7F0(pLocal7, (void*)(long long)pLocal3->n18);
+    D2_HALT_ASSERT(ptDrlgTiles);
+    DrlgTiles* ptTiles = &ptDrlgTiles->tTiles;
+    ptTiles->tWallTiles.resize(ptDrlgTiles->nWallTilesCurr);
+    ptTiles->tFloorTiles.resize(ptDrlgTiles->nFloorTilesCurr);
+    ptTiles->tShadowTiles.resize(ptDrlgTiles->nShadowTilesCurr);
     sub_0000000140B4DF60(ptRoom);
 }
 
