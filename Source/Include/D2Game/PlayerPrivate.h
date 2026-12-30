@@ -679,7 +679,7 @@ void* sub_00000001403ED120(void*, void*);   // 0x00000001403ED120
 void* sub_00000001403EDFF0(void*, void*);   // 0x00000001403EDFF0
 void* sub_00000001403EF270(void*);   // 0x00000001403EF270
 void* sub_00000001403EFA10(void*, void*);   // 0x00000001403EFA10
-void UIDrawLoadScreen(unsigned char);   // 0x0000000140403F60
+void UIDrawLoadScreen(bool);   // 0x0000000140403F60
 void* sub_000000014040EF10(void*, void*);   // 0x000000014040EF10
 void* Format(void*, void*, ...);   // 0x00000001404109E0
 void sub_000000014041A880(int*);   // 0x000000014041A880

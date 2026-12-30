@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 24 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -40,7 +41,6 @@ struct Interface_143F473C0_2;
 struct Interface_143F473C0_3;
 struct Interface_143F473C0_4;
 struct Interface_143F48B60;
-struct Object_14033A3B0;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_1403576C0_1;
@@ -550,7 +550,6 @@ struct sub_0000000143F4B020
 };
 
 extern char g_00000001489C5ADF[];   // 0x00000001489C5ADF
-extern char g_00000001489C68B0[];   // 0x00000001489C68B0
 extern void* g_0000000149C90218;   // 0x0000000149C90218
 extern int g_000000014B844D1C;   // 0x000000014B844D1C
 extern char g_00000001489C5AD9[];   // 0x00000001489C5AD9
@@ -573,15 +572,13 @@ Object_143F4B970* sub_0000000143F4B970(void* pOwner, void* pFirst, void* pSecond
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143F44670
-void SkillsTreePanel_Draw(SkillsTreePanel* pThis)
+void SkillsTreePanel::Draw() const
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489C68B0, 1);
-    unsigned long long nLocal2 = strlen((const char*)c_str(&pThis->n8));
-    void* pLocal3 = c_str(&pThis->n8);
-    sub_000000014069E5D0((Object_140349500*)(&tLocal1), pLocal3, nLocal2);
-    Draw_1415B0380(pThis);
-    void* pLocal4 = sub_0000000143F45C90(pThis, g_000000014B844D1C);
+#line 89 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SkillsTreePanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((SkillsTreePanel*)this)->n8), strlen((const char*)c_str(&((SkillsTreePanel*)this)->n8)));
+    ((SkillsTreePanel*)this)->Draw_1415B0380();
+    void* pLocal4 = sub_0000000143F45C90(((SkillsTreePanel*)this), g_000000014B844D1C);
     if (pLocal4)
     {
         void* pLocal5 = sub_00000001415B16D0((Widget*)pLocal4, g_0000000149C90218);
@@ -639,7 +636,6 @@ void SkillsTreePanel_Draw(SkillsTreePanel* pThis)
             }
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000143F44A80

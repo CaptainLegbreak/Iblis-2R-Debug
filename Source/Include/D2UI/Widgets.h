@@ -877,6 +877,8 @@ struct BordersPanel : Panel
     void* m_rightClickCatcher;                      // 0x208
     void* m_leftBorderHD;                           // 0x210
     void* m_rightBorderHD;                          // 0x218
+
+    void Draw() const;   // 0x0000000140896890
 };
 
 struct NpcDialogPanel : Panel
@@ -1005,6 +1007,8 @@ struct TradePanel : Panel
     unsigned char n188;                             // 0x188
     unsigned char n189;                             // 0x189
     char _unk0x18A[0x6];
+
+    void Draw() const;   // 0x00000001408F5140
 };
 
 struct MainMenuHDPanel : Panel
@@ -1837,6 +1841,8 @@ struct PartyPanel : Panel
     char _unk0x269[0x1F];
     unsigned char n288;                             // 0x288
     char _unk0x289[0x7];
+
+    void Draw() const;   // 0x0000000143ED20C0
 };
 
 struct HUDWarningsPanel : Panel
@@ -2321,6 +2327,8 @@ struct SkillsTreePanel : Panel
     void* p8F8;                                     // 0x8F8
     unsigned char n900;                             // 0x900
     char _unk0x901[0x7];
+
+    void Draw() const;   // 0x0000000143F44670
 };
 
 struct SDHeadsUpPanel : Panel
@@ -2666,6 +2674,8 @@ struct AutoMapPanel : Panel
     float m_unitLabelBackgroundOpacity;             // 0x15DC
     bool b15E0;                                     // 0x15E0
     char _unk0x15E1[0x7];
+
+    void Draw() const;   // 0x0000000143F74D00
 };
 
 struct LevelNamePanel : Panel
@@ -2695,6 +2705,8 @@ struct CharacterStatsPanel : Panel
     char _unk0x239[0xF];
     unsigned char n248;                             // 0x248
     char _unk0x249[0x7];
+
+    void Draw() const;   // 0x0000000143F77DE0
 };
 
 struct AdvancedStatsPanel : Panel
@@ -2769,6 +2781,8 @@ struct ScrollSpeechPanel : Panel
     char _unk0x17E[0x2];
     int n180;                                       // 0x180
     char _unk0x184[0x4];
+
+    void Draw() const;   // 0x0000000143F8B790
 };
 
 struct HireMenuPanel : Panel

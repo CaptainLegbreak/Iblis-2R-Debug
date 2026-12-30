@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Game share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -318,7 +319,7 @@ int sub_0000000140B966C0();   // 0x0000000140B966C0
 int sub_0000000140B96720();   // 0x0000000140B96720
 void sub_0000000140B96760(void* pArg1);   // 0x0000000140B96760
 void SrvProcessMsgs();   // 0x0000000140B967B0
-int SrvProcessAllGames(int nArg1);   // 0x0000000140B96C00
+int SrvProcessAllGames(unsigned long nArg1);   // 0x0000000140B96C00
 void SrvSendAllMsgs(int nArg1);   // 0x0000000140B96CF0
 int SrvEndAllGames();   // 0x0000000140B96E60
 int sub_0000000140B96FA0();   // 0x0000000140B96FA0
@@ -682,8 +683,6 @@ void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 bool sub_0000000140336850();   // 0x0000000140336850
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* InlineString16(void*);   // 0x0000000140339830
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 void* sub_0000000140345250(void*);   // 0x0000000140345250
 D2DurationStrc bcFromNanoseconds(long long);   // 0x00000001403478B0
@@ -755,7 +754,7 @@ void RoomGetClientRooms(ROOM*, ROOM***, int*);   // 0x000000014090BA80
 ROOM* sub_000000014090BF60(unsigned char, void*, int, int, void*, void*, int);   // 0x000000014090BF60
 void sub_000000014090C2A0(Object_14090C2A0*, ROOM*);   // 0x000000014090C2A0
 void sub_000000014090C490(unsigned char, void*, void*);   // 0x000000014090C490
-void DungeonRemovePastLevels(unsigned char, void*);   // 0x000000014090C530
+void DungeonRemovePastLevels(GameVersion, ACT*);   // 0x000000014090C530
 int sub_000000014090C590(void*);   // 0x000000014090C590
 void* DUNGEON_GetRoomFromAct(Object_14090C2A0*);   // 0x000000014090C5E0
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630

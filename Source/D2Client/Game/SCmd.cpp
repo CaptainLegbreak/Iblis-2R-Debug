@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 227 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -43,7 +44,6 @@ struct Interface_1404FD420;
 struct Interface_1404FD420_1;
 struct Interface_1404FD420_2;
 struct Less_140177AA0;
-struct Object_14033A3B0;
 struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_1404EFCB0;
@@ -2246,11 +2246,6 @@ struct Vector_1405054B0
     Element_1405054B0& operator[](unsigned long long);   // 0x00000001405054B0
     void* _unk0x00[1];
 };
-class tracy
-{
-public:
-    static float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-};
 
 extern Object_1404FD420 g_00000001499627F0[];   // 0x00000001499627F0
 // iblis: differs the same type under the one name it has in these files
@@ -2260,7 +2255,6 @@ extern unsigned char g_0000000149D80544;   // 0x0000000149D80544
 extern int g_0000000149DC7150;   // 0x0000000149DC7150
 extern int g_0000000149DC7158;   // 0x0000000149DC7158
 extern int g_0000000149DC7160;   // 0x0000000149DC7160
-extern char g_0000000145C1EED8[];   // 0x0000000145C1EED8
 extern char g_0000000149D6D180[];   // 0x0000000149D6D180
 extern char g_0000000149D6D1B0[];   // 0x0000000149D6D1B0
 extern char g_0000000149D711D0[];   // 0x0000000149D711D0
@@ -2273,7 +2267,6 @@ extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 // iblis: differs this file reads it as another type
 extern char g_0000000149D6D198[];   // 0x0000000149D6D198
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern char g_0000000145C1F2A8[];   // 0x0000000145C1F2A8
 extern int g_0000000149D711C8;   // 0x0000000149D711C8
 extern int g_0000000149D711CC;   // 0x0000000149D711CC
 extern int g_0000000149D7D1E8;   // 0x0000000149D7D1E8
@@ -2453,7 +2446,7 @@ void sSCmd_UnitStateOnValEx(Object_1404FB500* pArg1);   // 0x00000001404FB500
 void sSCmd_UnitStateAllEx(Object_1404FB890* pArg1);   // 0x00000001404FB890
 void sSCmd_HealthUpdate(Object_1404FBC10* pArg1);
 void sSCmd_AttackResult(Object_1404FBCF0* pArg1);
-void sSCmd_NewMonsterEx(void* pArg1);
+void sSCmd_NewMonsterEx(unsigned char* pArg1);
 void Handle_SCMD_UNLOCK_ACHIEVEMENT(Object_1404FCB70* pArg1);
 static void sub_00000001404FCBC0(Object_1404FCBC0* pArg1);
 void Handle_SCMD_CHRONICLE_UPDATE(Object_1404FCF70* pArg1);
@@ -2677,8 +2670,8 @@ L_4F1B39:;
 // 0x00000001404F1BE0
 void ProcessServerMissiles()
 {
-    Object_140370600 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_0000000145C1EED8, 1);
+#line 3858 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
+    ZoneScoped;
     Object_1404F1BE0_1 tLocal2 = {};
     unsigned char nLocal3 = tLocal2.n00;
     unsigned char nLocal4 = nLocal3;
@@ -2687,7 +2680,6 @@ void ProcessServerMissiles()
     unsigned char nLocal7;
     sub_0000000140503870(&nLocal7, (Object_140503870*)pLocal6, pLocal5, nLocal4);
     sub_0000000140509000((Object_140503740*)g_0000000149D6D180);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404F1CA0
@@ -5685,10 +5677,10 @@ void sSCmd_AttackResult(Object_1404FBCF0* pArg1)
 }
 
 // 0x00000001404FBF30
-void sSCmd_NewMonsterEx(void* pArg1)
+void sSCmd_NewMonsterEx(unsigned char* pArg1)
 {
-    Object_140349500 tLocal1;
-    ((void*(*)(Object_14033A3B0*, void*, unsigned char))ZoneScoped)((Object_14033A3B0*)(&tLocal1), g_0000000145C1F2A8, 1);
+#line 5012 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
+    ZoneScoped;
     Object_1404FBF30_1* pLocal2 = (Object_1404FBF30_1*)pArg1;
     int nLocal3 = pLocal2->n01;
     short nLocal4 = pLocal2->n05;
@@ -5705,7 +5697,6 @@ void sSCmd_NewMonsterEx(void* pArg1)
         D2MonStatsExTxt* pLocal12 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal11, nLocal4));
         if (!pLocal12)
         {
-            sub_000000014033AAB0(&tLocal1);
             return;
         }
         unsigned char aLocal13[16];
@@ -5779,7 +5770,6 @@ void sSCmd_NewMonsterEx(void* pArg1)
     void* pLocal32 = sub_000000014039AD60((Object_14039AD60*)(&tLocal31), pLocal10, (unsigned long long)pLocal18, nLocal20, nLocal22, 0, (Object_14039B4A0*)(&tLocal25));
     if (!pLocal32)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_000000014053DD30(pLocal32);
@@ -5808,14 +5798,12 @@ void sSCmd_NewMonsterEx(void* pArg1)
             if (!pLocal36)
             {
                 DebugTrace("WARNING: sSCmd_NewMonsterEx, Attempt to set an invalid stat!  Class: %d, Stat: %d\n", pLocal2->n05, nLocal35);
-                sub_000000014033AAB0(&tLocal1);
                 return;
             }
             pLocal36->bSendBits > 0 || (_wassert(L"ptStat->bSendBits > 0", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x1427), 0);
             if (pLocal36->bSendBits <= 0)
             {
                 DebugTrace("WARNING: sSCmd_NewMonsterEx, Attempt to set an invalid stat!  Class: %d, Stat: %d\n", pLocal2->n05, nLocal35);
-                sub_000000014033AAB0(&tLocal1);
                 return;
             }
             unsigned short nLocal37 = 0;
@@ -5851,7 +5839,6 @@ void sSCmd_NewMonsterEx(void* pArg1)
             nLocal35 = BITMANIP_Read(pLocal7, (void*)9, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp", 0x144D);
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404FCB70

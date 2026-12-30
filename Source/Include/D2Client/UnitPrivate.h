@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Unit share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -610,7 +611,7 @@ bool sub_000000014049B330(UNIT* pArg1);   // 0x000000014049B330
 void sub_000000014049B390(void* pArg1);   // 0x000000014049B390
 void sub_000000014049B5D0(UNIT* pArg1);   // 0x000000014049B5D0
 int UNITMODE_UpdateUnitPath(UNIT* pArg1, unsigned char nArg2);   // 0x000000014049B6E0
-void sub_000000014049B770(void* pArg1, unsigned char nArg2);   // 0x000000014049B770
+void sub_000000014049B770(void* pArg1, bool nArg2);   // 0x000000014049B770
 void UNITMODE_DoUnitAction(int nArg1, void* pArg2, int nArg3, int nArg4);   // 0x000000014049B7B0
 void sub_000000014049BFA0(void* pArg1);   // 0x000000014049BFA0
 int sub_000000014049C1C0(int nArg1, UNIT* hUnit, Object_14049C1C0* pArg3, int nArg4, int nArg5);   // 0x000000014049C1C0
@@ -672,8 +673,6 @@ void* sub_00000001403361E0(void*, void*);   // 0x00000001403361E0
 bool sub_0000000140336790();   // 0x0000000140336790
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 void sub_0000000140348680(int);   // 0x0000000140348680
@@ -782,7 +781,7 @@ void sub_00000001404038D0();   // 0x00000001404038D0
 void sub_0000000140403B20();   // 0x0000000140403B20
 void sub_0000000140403D60();   // 0x0000000140403D60
 bool sub_0000000140403D80();   // 0x0000000140403D80
-void UIDrawLoadScreen(unsigned char);   // 0x0000000140403F60
+void UIDrawLoadScreen(bool);   // 0x0000000140403F60
 void sub_0000000140404170(int);   // 0x0000000140404170
 int INV_GetScreenHeightMinusPanel();   // 0x00000001404043B0
 void* sub_0000000140406AD0(void*);   // 0x0000000140406AD0
@@ -800,7 +799,7 @@ void* sub_000000014040FC40(void*, void*);   // 0x000000014040FC40
 void sub_0000000140412560();   // 0x0000000140412560
 int sub_0000000140421580(int);   // 0x0000000140421580
 int sub_00000001404215C0(int);   // 0x00000001404215C0
-int SoundSelectRandom(int, int);   // 0x0000000140421640
+ESOUND SoundSelectRandom(ESOUND, ForceRedirectType);   // 0x0000000140421640
 int sub_0000000140421910();   // 0x0000000140421910
 int sub_0000000140421A40(void*);   // 0x0000000140421A40
 bool sub_0000000140421D10();   // 0x0000000140421D10
@@ -1520,7 +1519,7 @@ int sub_0000000140A4A520(void*, void*);   // 0x0000000140A4A520
 int sub_0000000140A4B390(unsigned char, void*, void*, int, void*);   // 0x0000000140A4B390
 int ITEMS_DecodeItemFromBitstream(void*, void*, void*, int, void*, unsigned int, void*);   // 0x0000000140A4B6B0
 int sub_0000000140A651C0(UNIT*, float, unsigned char);   // 0x0000000140A651C0
-void PathStepVisual(UNIT*, float, unsigned char, unsigned char);   // 0x0000000140A65470
+void PathStepVisual(UNIT*, float, bool, bool);   // 0x0000000140A65470
 int sub_0000000140A655B0(D2DynamicPathStrc*, void*, void*, unsigned int, unsigned short);   // 0x0000000140A655B0
 int sub_0000000140A65620(D2DynamicPathStrc*, void*, void*, unsigned int, unsigned short);   // 0x0000000140A65620
 int sub_0000000140A65690(D2DynamicPathStrc*, void*, void*, unsigned int, unsigned short);   // 0x0000000140A65690

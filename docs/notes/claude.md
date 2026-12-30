@@ -536,3 +536,15 @@
 - Tried on purpose: a wrong size, a wrong `reset` and a wrong request size each make the check fail; so did five mistakes in the data tables' pointers.
 - An `instance:` line gives an address only; the body is compared when a function of the file uses it.
 - Open: 83 lines still see a member as a pointer through a cast; about 25 releases are by hand (loot filter panels, DebugOnline, InventoryItemManager, WinMain, DebugViewConnection, SUnitNpc); PlrMsg's and the loot filter's makers; the weak pointer.
+
+**2026-12-30: the profiler's zones, and the signatures in them** (owner's yes in chat, 02:21 Pacific)
+
+- `tracy/Tracy.hpp` has tracy's own macros: `ZoneScoped`, `ZoneScopedN("name")`, `ZoneScopedNC("name", colour)`, `ZoneText`. All zones of the real files are written with them, each under its `#line`; nobody calls the two functions by hand any more. A zone in the middle of a function stands in a block of its own.
+- Each zone's record (32 bytes: name, function, file, line, colour) is compared. For `ZoneScoped` the name is `__FUNCSIG__`: the return type, the class, the types of the parameters and `const`. So those functions have Blizzard's own signature, letter for letter; one changed letter in a type's name makes the check fail.
+- About fifty functions had other types before. New from the signatures: `TVIEWDATA`, `ACT`, `TSOUNDINST`, `TSOUNDCHANNEL`, `D2EventParams`, `bcVec2i`, `ESOUND`, `SKILL_TYPE`, `ForceRedirectType`, `SoundDebug::SoundFailureCause::Cause`, `TargetingController::UNIT_TARGET_TYPE` (`D2R/ProgramTypes.h`). What is in most of them is still seen through the files' stand-ins.
+- Members now: `Draw() const` of seven panels, five of `TargetingController`, two of `VideoDecoder`, `VideoReader::FlipBuffers`, `ControllerInputHandler::Update`.
+- `IdleOperation` (`D2R/IdleOperation.h`) is what the main loop hands around: `GameIdle`, `AttachIdle`, `NetInitIdle`, `EventSystemUpdate` and `EventSystemRun` take it by value. `Next`, `Then` and `IdleCallback` are our names. Some thirty other callbacks still take it as an address.
+- Three zones stand in lambdas (SoundSettings.cpp twice, VideoDecoder.cpp). Their signature holds a name the compiler makes up from the file, so they name the record by its address.
+- Two sizes were wrong and only came out equal by luck: the string view in `GameIdle` (12 bytes, it is 16) and three text buffers in `DrawUpdateFPSometer`.
+- To read a record: the `lea rdx` before the call of 0x14033A3B0. The program has 1,833 such calls; I could read 521 functions' signatures from them.
+- Tried on purpose: a wrong line, a wrong zone name, one wrong letter in a type's name. All three fail.

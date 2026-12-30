@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 3 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
 #include "D2Client/UnitPrivate.h"
 
 
@@ -104,7 +105,7 @@ int sub_0000000140721EE0(void* pArg1, int nArg2)
             }
             }
         }
-        nLocal2 = SoundSelectRandom(nLocal4, 1);
+        nLocal2 = SoundSelectRandom((ESOUND)nLocal4, (ForceRedirectType)1);
     } while (nLocal2 == pLocal1->n10 && (++nLocal3, nLocal3 < 20));
     pLocal1->n10 = nLocal2;
     return nLocal2;

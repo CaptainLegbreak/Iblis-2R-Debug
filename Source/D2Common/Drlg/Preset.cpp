@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 80 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/SharedPointers.h"
 #include <cstdlib>
 #include <cstring>
@@ -48,7 +49,6 @@ struct Interface_140B40F20_3;
 struct Interface_140B40F20_4;
 struct Interface_140B40F20_5;
 struct Interface_140B40F20_6;
-struct Object_14033A3B0;
 struct Object_1403558F0;
 struct Object_140384120;
 struct Object_140384120_1;
@@ -130,7 +130,6 @@ struct Object_140B3EEC0_1;
 struct Object_140B3F080;
 struct Object_140B3F080_1;
 struct Object_140B3F080_2;
-struct Object_1409AC930;
 struct Object_140906EB0;
 struct Object_140B3F1B0_2;
 struct Object_140B3F3D0_1;
@@ -1117,11 +1116,9 @@ struct Vector_140B492A0
 extern char g_0000000149E92BB8[];   // 0x0000000149E92BB8
 extern char g_0000000149E92BB0[];   // 0x0000000149E92BB0
 extern void* g_0000000149E92C88;   // 0x0000000149E92C88
-extern char g_0000000145CF6DC0[];   // 0x0000000145CF6DC0
 extern char g_0000000149E92BC0[];   // 0x0000000149E92BC0
 extern char g_0000000149E92C10[];   // 0x0000000149E92C10
 extern char g_0000000149E92C90[];   // 0x0000000149E92C90
-extern char g_0000000145CF6DE8[];   // 0x0000000145CF6DE8
 extern char g_00000001499B9270[];   // 0x00000001499B9270
 extern unsigned char g_0000000145CF65E7;   // 0x0000000145CF65E7
 
@@ -2011,7 +2008,8 @@ void sub_0000000140B3F080(void** pArg1)
 // 0x0000000140B3F1B0
 void PresetPreloadCombinedDs1(unsigned char nArg1)
 {
-    ProfileZone tLocal1(g_0000000145CF6DC0, 1);
+#line 279 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
+    ZoneScoped;
     if ((void*)(unsigned long long)(unsigned int)nArg1 > sub_0000000140B4DB60(g_0000000149E92C10))
     {
         return;
@@ -2197,7 +2195,8 @@ static void* sub_0000000140B3F9D0(void* pArg1, void* pArg2)
 // 0x0000000140B3FCE0
 void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* pArg3)
 {
-    ProfileZone tLocal1(g_0000000145CF6DE8, 1);
+#line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
+    ZoneScopedNC("sPresetFileLoadGuts", 0xEE0000);
 #line 385 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
     D2_HALT_ASSERT(ptFile);
     StreamedFilePtr tLocal2;

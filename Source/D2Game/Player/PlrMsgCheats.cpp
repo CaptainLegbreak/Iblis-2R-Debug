@@ -3359,7 +3359,7 @@ int sub_0000000140BB0C50(D2GameStrc* pArg1, void* pArg2, Object_140BB0C50_2* pAr
     if (nLocal4 < DataTablesGetNumLevels((unsigned char)(*(E8*)&pArg1->gameVersion)) && nLocal4 > 0)
     {
         LEVEL_WarpUnit(pArg1, pArg2, nLocal4, 0);
-        UIDrawLoadScreen(0);
+        UIDrawLoadScreen(false);
         if (nLocal5 || nLocal6)
         {
             unsigned char nLocal8 = DrlgGetActNum((unsigned char)(*(E8*)&pArg1->gameVersion), nLocal4);

@@ -316,10 +316,10 @@ int UNITMODE_UpdateUnitPath(UNIT* pArg1, unsigned char nArg2)
 }
 
 // 0x000000014049B770
-void sub_000000014049B770(void* pArg1, unsigned char nArg2)
+void sub_000000014049B770(void* pArg1, bool nArg2)
 {
     sub_000000014049AD40((UNIT*)pArg1);
-    PathStepVisual((UNIT*)pArg1, sub_0000000140369130(), nArg2, 0);
+    PathStepVisual((UNIT*)pArg1, sub_0000000140369130(), nArg2, false);
 }
 
 // 0x000000014049B7B0

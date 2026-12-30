@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/IdleOperation.h"
 #include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Core share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -176,7 +177,7 @@ void* sub_00000001403E74B0(int* pArg1, void* pArg2);   // 0x00000001403E74B0
 void* sub_00000001403E75A0(Object_1403E75A0* pArg1, Object_1403E75A0_3* pArg2);   // 0x00000001403E75A0
 void* sub_00000001403E76A0(int* pArg1, void* pArg2);   // 0x00000001403E76A0
 void sub_00000001403E7730(Object_1403E7730* pArg1);   // 0x00000001403E7730
-void* EventSystemUpdate(void* pArg1, int* pArg2);   // 0x00000001403E7770
+IdleOperation EventSystemUpdate(IdleOperation tOperation);   // 0x00000001403E7770
 void* sub_00000001403E7990(int nArg1, void* handler);   // 0x00000001403E7990
 void sub_00000001403E7B90(int nArg1, void* pArg2);   // 0x00000001403E7B90
 void sub_00000001403E7CD0(Object_1403E7CD0* pTbl, int nArg2, int nArg3);   // 0x00000001403E7CD0
@@ -185,7 +186,7 @@ void sub_00000001403E7E40();   // 0x00000001403E7E40
 void sub_00000001403E7E80();   // 0x00000001403E7E80
 bool sub_00000001403E7F20(int nArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x00000001403E7F20
 void sub_00000001403E8680(void* pArg1);   // 0x00000001403E8680
-void EventSystemRun(void* pArg1);   // 0x00000001403E8700
+void EventSystemRun(IdleOperation tOperation);   // 0x00000001403E8700
 int sub_00000001403EB1D0(int* pArg1, int* pArg2);   // 0x00000001403EB1D0
 bool sub_00000001403EB5F0(Object_14034CA90_2* pArg1, void* pArg2);   // 0x00000001403EB5F0
 bool sub_00000001403EBA40(int nArg1);   // 0x00000001403EBA40
@@ -461,10 +462,8 @@ void* sub_0000000140338E50(void*);   // 0x0000000140338E50
 int sub_0000000140338E70(void*);   // 0x0000000140338E70
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
 void* sub_000000014033A4F0(void*);   // 0x000000014033A4F0
 void sub_000000014033A630(Object_14033A630*);   // 0x000000014033A630
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_000000014033AB80(void*);   // 0x000000014033AB80
 bool sub_000000014033AD00(void*);   // 0x000000014033AD00
 unsigned long long sub_000000014033C580();   // 0x000000014033C580
@@ -909,7 +908,7 @@ void sub_0000000140923AC0();   // 0x0000000140923AC0
 void sub_0000000140923AD0();   // 0x0000000140923AD0
 void sub_0000000140923D30();   // 0x0000000140923D30
 void sub_0000000140923E00(unsigned char);   // 0x0000000140923E00
-void DataTablesInitAll(unsigned char);   // 0x0000000140924160
+void DataTablesInitAll(bool);   // 0x0000000140924160
 void sub_000000014095EEC0();   // 0x000000014095EEC0
 void PROFCORE_WriteProfileCounters();   // 0x00000001409A1CC0
 void sub_0000000140B92B10();   // 0x0000000140B92B10

@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/Dungeon share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -83,7 +84,7 @@ void* sub_000000014090C190(void* pArg1);   // 0x000000014090C190
 void sub_000000014090C1E0(Object_14090C1E0_2* pArg1, ROOM* pArg2, Object_14090C1E0_1* pArg3);   // 0x000000014090C1E0
 void sub_000000014090C2A0(Object_14090C2A0* pArg1, ROOM* pArg2);   // 0x000000014090C2A0
 void sub_000000014090C490(unsigned char nArg1, ROOM* pArg2, Object_14090C490_1* pArg3);   // 0x000000014090C490
-void DungeonRemovePastLevels(unsigned char nArg1, void* pArg2);   // 0x000000014090C530
+void DungeonRemovePastLevels(GameVersion nArg1, ACT* pArg2);   // 0x000000014090C530
 int sub_000000014090C590(void* pArg1);   // 0x000000014090C590
 void* DUNGEON_GetRoomFromAct(Object_14090C2A0* pArg1);   // 0x000000014090C5E0
 int RoomGetLevelID(ROOM* pArg1);   // 0x000000014090C630
@@ -137,7 +138,7 @@ void sub_000000014090DB00(ROOM* pArg1);   // 0x000000014090DB00
 void sub_000000014090DB40(void* pArg1);   // 0x000000014090DB40
 void DUNGEON_ToggleHasPortalFlag(ROOM* pArg1, int nArg2);   // 0x000000014090DBA0
 void sub_000000014090DBE0(void* pArg1, void* pArg2);   // 0x000000014090DBE0
-void DungeonAnimateTiles(Object_14090DC40_1* pArg1, float fArg2);   // 0x000000014090DC40
+void DungeonAnimateTiles(ROOM* pArg1, float fArg2);   // 0x000000014090DC40
 void sub_000000014090DCB0(ROOM* pArg1, void** pArg2, void** pArg3);   // 0x000000014090DCB0
 int sub_000000014090DD60(ROOM* pArg1);   // 0x000000014090DD60
 void sub_000000014090DDC0(Object_14090DDC0* pArg1, int nArg2);   // 0x000000014090DDC0
@@ -174,8 +175,6 @@ void sub_0000000140910010(ROOM* pArg1);   // 0x0000000140910010
 void* sub_0000000140910760(void*** pArg1, void** pArg2, void** pArg3);   // 0x0000000140910760
 
 // outside the folder
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 bool sub_000000014034D0B0(bcErrorRecord*, const char*, ...);   // 0x000000014034D0B0
 bool sub_00000001405581D0(bcErrorRecord*, const char*, ...);   // 0x00000001405581D0
 void sub_000000014090F6C0(void*, void*);   // 0x000000014090F6C0

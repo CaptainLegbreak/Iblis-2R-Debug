@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 118 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include <new>
 #include <intrin.h>
@@ -47,7 +49,6 @@ struct Object_14090C1E0_1;
 struct Object_14090C1E0_2;
 struct Object_14090C2A0;
 struct Object_14090C490_1;
-struct Object_14090C530;
 struct Object_14090C530_1;
 struct Object_14090C590;
 struct Object_14090C690_1;
@@ -125,10 +126,6 @@ struct Interface_14090FA10
 {
     virtual void vf0();
     virtual void vf1(void*, int);
-};
-struct Object_14090C530
-{
-    void* _unk0x00[3];
 };
 struct Object_14090B810_1
 {
@@ -514,14 +511,7 @@ struct Object_140910760
     void* _unk0x10[2];
 };
 
-extern char g_0000000145CBF368[];   // 0x0000000145CBF368
-extern char g_0000000145CBF390[];   // 0x0000000145CBF390
 
-class tracy
-{
-public:
-    static float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-};
 
 void sub_000000014090B490(ROOM* pArg1, Fn_14090B490 pArg2, void* pArg3);   // 0x000000014090B490
 // iblis: differs a room is one record; the single source has its own placeholder of it
@@ -918,13 +908,12 @@ void sub_000000014090C490(unsigned char nArg1, ROOM* pArg2, Object_14090C490_1* 
 }
 
 // 0x000000014090C530
-void DungeonRemovePastLevels(unsigned char nArg1, void* pArg2)
+void DungeonRemovePastLevels(GameVersion nArg1, ACT* pArg2)
 {
-    Object_14090C530 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145CBF368, 1);
+#line 1367 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
+    ZoneScoped;
     Object_14090C530_1* pLocal2 = (Object_14090C530_1*)pArg2;
-    sub_00000001409A6230(nArg1, (Object_1409A6230*)pLocal2->p70);
-    sub_000000014033AAB0(&tLocal1);
+    sub_00000001409A6230((unsigned char)nArg1, (Object_1409A6230*)pLocal2->p70);
 }
 
 // 0x000000014090C590
@@ -1465,18 +1454,16 @@ void sub_000000014090DBE0(void* pArg1, void* pArg2)
 }
 
 // 0x000000014090DC40
-void DungeonAnimateTiles(Object_14090DC40_1* pArg1, float fArg2)
+void DungeonAnimateTiles(ROOM* pArg1, float fArg2)
 {
-    Object_14090C530 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_0000000145CBF390, 1);
-    Object_14090DC40_1* pLocal2 = pArg1;
+#line 1635 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Dungeon\\Dungeon.cpp"
+    ZoneScoped;
+    Object_14090DC40_1* pLocal2 = (Object_14090DC40_1*)pArg1;
     if (!pLocal2)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_0000000140B50960(pLocal2->p18, fArg2);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014090DCB0

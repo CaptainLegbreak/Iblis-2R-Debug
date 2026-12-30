@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 36 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cstdlib>
 #include "D2HaltAssert.h"
 #include "D2Common/DrlgPrivate.h"
@@ -10,7 +12,6 @@
 
 
 struct D2Record14143B310Strc;
-struct Object_1409AC930;
 struct DRLG_ROOM;
 struct Object_1409ACD20_1;
 struct Object_1409ACE90_1;
@@ -57,7 +58,6 @@ struct Object_1409AD9E0_3
     void* _unk0x00[57];
 };
 
-extern char g_0000000145CCB570[];   // 0x0000000145CCB570
 extern Fn_1409ADBD0 g_0000000149996A20[];   // 0x0000000149996A20
 // iblis: differs this file reads it as another type
 extern Fn_1409AE020 g_0000000149996A40[];   // 0x0000000149996A40
@@ -94,10 +94,10 @@ static int sub_00000001409AE380(int nArg1);
 
 
 // 0x00000001409AC930
-void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2)
+void DrlgTilingUpdate(GameVersion nArg1, DRLG* pArg2)
 {
-    Object_1409AC930 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145CCB570, 1);
+#line 721 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
+    ZoneScoped;
     DRLG* ptDrlg = pArg2;
 #line 724 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
     D2_HALT_ASSERT(ptDrlg);
@@ -107,13 +107,11 @@ void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2)
     if (ptDrlg->n124 > 1)
     {
         ptDrlg->n124 = 0;
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     --ptDrlg->n864;
     if (ptDrlg->n864 > 0)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_00000001409AD7B0(ptDrlg);
@@ -122,7 +120,6 @@ void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2)
     DRLG_ROOM* pLocal3 = ptDrlg->p868;
     if (!pLocal3)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     DRLG_ROOM* pLocal4 = pLocal3;
@@ -131,12 +128,11 @@ void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2)
 #line 752 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Activate.cpp"
         D2_HALT_ASSERT_TEXT(pLocal4->bZoneCurr == 2, "ptRoomCurr->bZoneCurr == 2");
         if (!(pLocal4->dwFlags & 0x100000) && pLocal4 != &ptDrlg->at130[2] && !pLocal4->hRoom)
-            sub_00000001409AD7F0(nArg1, pLocal4);
+            sub_00000001409AD7F0((unsigned char)nArg1, pLocal4);
         pLocal4 = pLocal4->p40;
     } while (pLocal4 != pLocal3 && ptDrlg->n124 < 1);
     ptDrlg->n124 = 0;
     ptDrlg->p868 = pLocal4;
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001409ACBE0

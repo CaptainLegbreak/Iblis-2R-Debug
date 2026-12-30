@@ -81,8 +81,6 @@ void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void String_143E5C680(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_0000000140336790();   // 0x0000000140336790
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140355A80(void*, D2UINameStrc, D2UINameStrc);   // 0x0000000140355A80
 void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 Object_140579000_14 Str_14035B680(void*, void*);   // 0x000000014035B680

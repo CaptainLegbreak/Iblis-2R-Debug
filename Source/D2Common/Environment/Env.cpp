@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 26 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cmath>
 #include <new>
 #include <intrin.h>
@@ -12,7 +14,6 @@
 
 struct D2DrlgActStrc;
 struct Object_14090C150;
-struct Object_1409AC930;
 struct Object_140A09D70;
 struct Object_140A09F80_1;
 struct Object_140A0AB00;
@@ -84,7 +85,6 @@ struct Object_140A0C1A0
     virtual void* Slot1(int, int);
 };
 
-extern char g_0000000145CD6748[];   // 0x0000000145CD6748
 extern Object_140A09F80_1 g_000000014999D290[];   // 0x000000014999D290
 // iblis: differs one merged record; the single source has its own placeholder of it
 extern char g_000000014999D2E0[];   // 0x000000014999D2E0
@@ -105,30 +105,26 @@ static void sub_0000000140A0B440(Object_140A09D70* pArg1, int nArg2, float fArg3
 
 
 // 0x0000000140A09C40
-int EnvironmentProcess(unsigned char nArg1, void* pArg2, ROOM* pArg3, float fArg4)
+int EnvironmentProcess(GameVersion nArg1, ACT* pArg2, ROOM* pArg3, const float fArg4)
 {
-    Object_1409AC930 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145CD6748, 1);
+#line 429 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp"
+    ZoneScoped;
     Object_140A09D70* pLocal2 = (Object_140A09D70*)sub_000000014090D9B0(pArg2);
     (void)(pLocal2 || (_wassert((wchar_t const*)L"ptEnv", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Environment\\Env.cpp", 432), 0));
     int nLocal3 = pLocal2->n04;
     int nLocal4 = 0;
     if (pArg3)
         nLocal4 = RoomGetLevelID(pArg3);
-    int nLocal5 = ((bool(*)(unsigned char, int))DrlgGetActNum)(nArg1, nLocal4);
+    int nLocal5 = ((bool(*)(unsigned char, int))DrlgGetActNum)((unsigned char)nArg1, nLocal4);
     sub_0000000140A0B440(pLocal2, nLocal5, fArg4);
     ENVIRONMENT_UpdateLightIntensity(pLocal2, nLocal4, nLocal5);
     sub_0000000140A0AE50(pLocal2, nLocal4, nLocal5);
     ENVIRONMENT_ApplyArreatSummitLightColor((Object_140A0AB30*)pLocal2, nLocal4);
     if (nLocal3 != pLocal2->n04)
     {
-        int nLocal6 = 1;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal6;
+        return 1;
     }
-    int nLocal7 = 0;
-    sub_000000014033AAB0(&tLocal1);
-    return nLocal7;
+    return 0;
 }
 
 // 0x0000000140A09D70

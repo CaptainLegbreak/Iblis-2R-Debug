@@ -191,6 +191,8 @@ struct Object_143FC8510
 };
 struct TargetingController
 {
+    UNIT* GetInteractionTarget(unsigned int);   // 0x00000001405E5630
+    UNIT* GetLootTarget();                  // 0x00000001405E5800
     static bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
 };
 struct Vector_143FC6DB0
@@ -292,11 +294,11 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
     void* pLocal31 = &pArg1->n2918;
     void* pLocal32;
     sub_0000000143FC7B80(pLocal31, &pLocal32);
-    void* pLocal33 = GetLootTarget((TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0()));
+    void* pLocal33 = ((TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0()))->GetLootTarget();
     if (!pLocal33)
     {
         void* pLocal34 = sub_00000001403A8AB0(sub_000000014051D4C0());
-        pLocal33 = GetInteractionTarget((TargetingController*)pLocal34, nLocal1);
+        pLocal33 = ((TargetingController*)pLocal34)->GetInteractionTarget(nLocal1);
     }
     unsigned int nLocal35 = 0;
     for (; nLocal35 < (unsigned int)nLocal6; ++nLocal35)

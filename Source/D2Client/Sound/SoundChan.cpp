@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 47 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
@@ -411,23 +413,17 @@ struct View_140426BE0
 };
 
 extern char g_0000000145C74DAD[];   // 0x0000000145C74DAD
-extern char g_0000000145C75E20[];   // 0x0000000145C75E20
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern char g_0000000149E8A170[];   // 0x0000000149E8A170
 extern char g_0000000149E8A1D0[];   // 0x0000000149E8A1D0
 // iblis: differs this file reads it as another type
-extern char g_0000000145C75E48[];   // 0x0000000145C75E48
 extern int g_000000014996FB18;   // 0x000000014996FB18
 extern int g_000000014996FB1C;   // 0x000000014996FB1C
-extern char g_0000000145C75E70[];   // 0x0000000145C75E70
-extern char g_0000000145C75E98[];   // 0x0000000145C75E98
 extern int g_0000000149E8A1C8;   // 0x0000000149E8A1C8
 extern unsigned char g_00000001499762E8;   // 0x00000001499762E8
 extern Object_1406C5080* g_0000000149E8AEE8;   // 0x0000000149E8AEE8
 extern int g_0000000149E8AEF4;   // 0x0000000149E8AEF4
 extern int g_00000001499762E4;   // 0x00000001499762E4
-extern char g_0000000145C75DD0[];   // 0x0000000145C75DD0
-extern char g_0000000145C75DF8[];   // 0x0000000145C75DF8
 extern char g_0000000149E8A050[];   // 0x0000000149E8A050
 extern int g_0000000149E8AEF0;   // 0x0000000149E8AEF0
 
@@ -439,79 +435,71 @@ static int sub_00000001406C53B0();
 static void sub_00000001406C53E0();
 static int sub_00000001406C54A0();
 static int sub_00000001406C5680(Object_1406C5680* pArg1, int nArg2);
-static void* sSoundChannelFindFree(Object_140604A30* pArg1, int nArg2);
-static void sLogSoundFailure(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5);
+static TSOUNDCHANNEL* sSoundChannelFindFree(TSOUNDINST* pArg1, unsigned long nArg2);
+static void sLogSoundFailure(unsigned long long pArg1, const char* pArg2, const char* pArg3, const char* pArg4, SoundDebug::SoundFailureCause::Cause nArg5);
 static bool sub_00000001406C59D0(Sound_1406C59D0* pSound);
 static float sub_00000001406C8040(void* pArg1, unsigned char nArg2);
 static void* sub_00000001406C80D0(void* pArg1, Object_1406C80D0* pArg2, Object_1406C80D0_1* pArg3);
 
 
 // 0x00000001406C3ED0
-void* SoundChannelPlay(Object_140604A30* pArg1)
+TSOUNDCHANNEL* SoundChannelPlay(TSOUNDINST* pArg1)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75E20, 1);
+#line 431 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp"
+    ZoneScoped;
     unsigned char nLocal2 = 0;
-    Object_140421580* pLocal3 = (Object_140421580*)sub_0000000140421DC0(pArg1->n04, &nLocal2, 0);
-    if (!(pArg1->n44 & 1))
-        pArg1->n04 = SoundSelectRandom(pArg1->n04, 0);
+    Object_140421580* pLocal3 = (Object_140421580*)sub_0000000140421DC0(((Object_140604A30*)pArg1)->n04, &nLocal2, 0);
+    if (!(((Object_140604A30*)pArg1)->n44 & 1))
+        ((Object_140604A30*)pArg1)->n04 = SoundSelectRandom((ESOUND)(((Object_140604A30*)pArg1)->n04), (ForceRedirectType)0);
     else if (!nLocal2)
     {
         int nLocal4 = pLocal3->nC7;
-        int nLocal5 = pArg1->n04 - nLocal4;
+        int nLocal5 = ((Object_140604A30*)pArg1)->n04 - nLocal4;
         unsigned char nLocal6 = 0;
         short* pLocal7 = (short*)sub_0000000140421DC0(nLocal4, &nLocal6, 0);
         if (nLocal6)
-            pArg1->n04 = *pLocal7 + nLocal5;
+            ((Object_140604A30*)pArg1)->n04 = *pLocal7 + nLocal5;
     }
-    if (!((bool(*)(void*))sub_00000001406C59D0)(pArg1))
+    if (!((bool(*)(void*))sub_00000001406C59D0)((Object_140604A30*)pArg1))
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal3->n02, &pLocal3->szFilename, &pLocal3->nD4, 0);
-        void* pLocal8 = nullptr;
-        ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
-        return pLocal8;
+        sLogSoundFailure((unsigned long long)((Object_140604A30*)pArg1)->p6A, (const char*)&pLocal3->n02, (const char*)&pLocal3->szFilename, (const char*)&pLocal3->nD4, (SoundDebug::SoundFailureCause::Cause)0);
+        return nullptr;
     }
-    Object_140421580* pLocal9 = (Object_140421580*)sub_0000000140421DC0(pArg1->n04, nullptr, 0);
+    Object_140421580* pLocal9 = (Object_140421580*)sub_0000000140421DC0(((Object_140604A30*)pArg1)->n04, nullptr, 0);
     if (!pLocal9)
     {
         Buffer tLocal10;
-        void* pLocal11 = c_str(sub_000000014376F6D0(&tLocal10, pArg1->n04));
-        void* pLocal12 = pArg1->p6A;
-        sLogSoundFailure(pLocal12, &pLocal3->n02, pLocal11, g_0000000145C74DAD, 1);
+        void* pLocal11 = c_str(sub_000000014376F6D0(&tLocal10, ((Object_140604A30*)pArg1)->n04));
+        void* pLocal12 = ((Object_140604A30*)pArg1)->p6A;
+        sLogSoundFailure((unsigned long long)pLocal12, (const char*)&pLocal3->n02, (const char*)pLocal11, (const char*)g_0000000145C74DAD, (SoundDebug::SoundFailureCause::Cause)1);
         FreeBuffer(tLocal10);
-        void* pLocal13 = nullptr;
-        ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
-        return pLocal13;
+        return nullptr;
     }
-    int nLocal14 = pArg1->n04;
+    int nLocal14 = ((Object_140604A30*)pArg1)->n04;
     int nLocal15 = sub_0000000140425250(sub_0000000140421DC0(0, nullptr, 1), pLocal3);
     sub_0000000140AE0BC0(nLocal15, nLocal14);
     int nLocal16 = 0;
     if (!(pLocal9->aAF[1] & gdwBitMasks[0]))
         nLocal16 |= 6;
-    Object_1406C4840* pLocal17 = (Object_1406C4840*)sSoundChannelFindFree(pArg1, nLocal16);
+    Object_1406C4840* pLocal17 = (Object_1406C4840*)sSoundChannelFindFree((TSOUNDINST*)((Object_140604A30*)pArg1), nLocal16);
     if (!pLocal17)
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->szFilename, &pLocal9->nD4, 2);
-        void* pLocal18 = nullptr;
-        ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
-        return pLocal18;
+        sLogSoundFailure((unsigned long long)((Object_140604A30*)pArg1)->p6A, (const char*)&pLocal9->n02, (const char*)&pLocal9->szFilename, (const char*)&pLocal9->nD4, (SoundDebug::SoundFailureCause::Cause)2);
+        return nullptr;
     }
     Object_1406C3ED0_3 tLocal19;
-    sub_0000000140421F20(pArg1->n04, &tLocal19, 155);
+    sub_0000000140421F20(((Object_140604A30*)pArg1)->n04, &tLocal19, 155);
     bool bLocal20 = (pLocal9->aAF[0] & gdwBitMasks[5]) != 0;
     int nLocal21 = pLocal9->nBF;
     void* pLocal22 = &pLocal9->n02;
-    UNIT* pLocal23 = pArg1->p2C ? *pArg1->p2C : nullptr;
+    UNIT* pLocal23 = ((Object_140604A30*)pArg1)->p2C ? *((Object_140604A30*)pArg1)->p2C : nullptr;
     if (pLocal23 == UnitGetControl(UnitGetControlIndex()) && (((const char*(*)(const char*, const char*))bcStrStr)((char const*)pLocal22, (char const*)"_run_") || ((const char*(*)(const char*, const char*))bcStrStr)((char const*)pLocal22, (char const*)"_walk_")))
         nLocal21 = 0x8F403157;
     unsigned char nLocal24 = pLocal9->nA2;
     if (!D2SoundSampleInit(&pLocal17->n00, &tLocal19, nLocal16 & 2 ? true : false, bLocal20, nLocal21, nLocal24))
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->szFilename, &pLocal9->nD4, 4);
-        void* pLocal26 = nullptr;
-        ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
-        return pLocal26;
+        sLogSoundFailure((unsigned long long)((Object_140604A30*)pArg1)->p6A, (const char*)&pLocal9->n02, (const char*)&pLocal9->szFilename, (const char*)&pLocal9->nD4, (SoundDebug::SoundFailureCause::Cause)4);
+        return nullptr;
     }
     sub_00000001415679B0(&pLocal17->n00, pLocal9->aAF[1] & gdwBitMasks[4] ? true : false);
     if (!bLocal20 && pLocal9->nD3 == 1)
@@ -519,9 +507,9 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
         int nLocal27 = pLocal9->aA3[0];
         sub_0000000141567A80(&pLocal17->n00, nLocal27, 1);
     }
-    (*(Object_140604A30 **)&pLocal17->p14) = pArg1;
+    (*(Object_140604A30 **)&pLocal17->p14) = ((Object_140604A30*)pArg1);
     sub_0000000141567C70(&pLocal17->n00, (float)pLocal9->nC3 / 1e+02f);
-    sub_0000000141568520(&pLocal17->n00, pArg1->n4E);
+    sub_0000000141568520(&pLocal17->n00, ((Object_140604A30*)pArg1)->n4E);
     if (nLocal16 & 2)
         sub_0000000141567D50(&pLocal17->n00, (float)pLocal9->nC5);
     int nLocal28 = 100;
@@ -535,20 +523,18 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     ((void(*)(Object_1406C4840*, unsigned char))SoundChannelSetLocation)(pLocal17, 1);
     if (!D2SoundSampleStart(&pLocal17->n00))
     {
-        sLogSoundFailure(pArg1->p6A, &pLocal9->n02, &pLocal9->szFilename, &pLocal9->nD4, 6);
+        sLogSoundFailure((unsigned long long)((Object_140604A30*)pArg1)->p6A, (const char*)&pLocal9->n02, (const char*)&pLocal9->szFilename, (const char*)&pLocal9->nD4, (SoundDebug::SoundFailureCause::Cause)6);
         sub_00000001415663A0(&pLocal17->n00);
         (*(Object_140604A30 **)&pLocal17->p14) = nullptr;
-        void* pLocal29 = nullptr;
-        ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
-        return pLocal29;
+        return nullptr;
     }
     if (D2SoundGetAttenuationMode() == 1)
-        D2SoundSampleSetMinDistance(&pLocal17->n00, sub_0000000140422080(pArg1->n04));
+        D2SoundSampleSetMinDistance(&pLocal17->n00, sub_0000000140422080(((Object_140604A30*)pArg1)->n04));
     Object_1406C3ED0_5* pLocal30;
-    if (pArg1->p6A < sub_00000001406C9C20(sub_00000001406C7F40(g_0000000149E8A170)))
+    if (((Object_140604A30*)pArg1)->p6A < sub_00000001406C9C20(sub_00000001406C7F40(g_0000000149E8A170)))
     {
         void* pLocal31 = sub_00000001406C7F40(g_0000000149E8A170);
-        void* pLocal32 = pArg1->p6A;
+        void* pLocal32 = ((Object_140604A30*)pArg1)->p6A;
         pLocal30 = (Object_1406C3ED0_5*)sub_00000001406C8C20(pLocal31, pLocal32);
     }
     else
@@ -565,9 +551,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
     sub_000000014060AA00((Registry_1409A3300*)(&pLocal35->n18), &pLocal9->n02);
     sub_00000001406C7030((Registry_1409A3300*)(&pLocal35->n38), &pLocal9->szFilename);
     sub_000000014060AA00((Registry_1409A3300*)(&pLocal35->n68), &pLocal9->nD4);
-    Object_1406C4840* pLocal37 = pLocal17;
-    ((void(*)(void*))sub_000000014033AAB0)(&tLocal1);
-    return pLocal37;
+    return (TSOUNDCHANNEL*)pLocal17;
 }
 
 // 0x00000001406C4840
@@ -600,11 +584,11 @@ void sub_00000001406C48C0()
 }
 
 // 0x00000001406C4930
-void SoundChannelSetLocation(Object_1406C4930_1* pArg1, unsigned char nArg2)
+void SoundChannelSetLocation(TSOUNDCHANNEL* pArg1, bool nArg2)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75E48, 1);
-    Object_1406C4930_1* pLocal2 = pArg1;
+#line 650 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp"
+    ZoneScoped;
+    Object_1406C4930_1* pLocal2 = (Object_1406C4930_1*)pArg1;
     (void)(pLocal2->ptInst || (_wassert((wchar_t const*)L"ptChannel->ptInst", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp", 653), 0));
     Object_1406C4930_2* pLocal3 = pLocal2->ptInst;
     Object_140421580* pLocal4 = (Object_140421580*)sub_0000000140421DC0(pLocal3->n04, nullptr, 0);
@@ -618,7 +602,6 @@ void SoundChannelSetLocation(Object_1406C4930_1* pArg1, unsigned char nArg2)
         nLocal6 = nLocal6 * g_000000014996FB1C / 100;
     if (!nArg2 && nLocal6 == pLocal2->n28 && pLocal3->f28 == pLocal2->f30 && sub_0000000141567450(&pLocal2->n00) == nLocal6 && !memcmp((const void*)(&pLocal3->t14), (const void*)(&pLocal2->t1C), 12))
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     int nLocal7 = nLocal6 * pLocal2->n2C / 255;
@@ -656,7 +639,6 @@ void SoundChannelSetLocation(Object_1406C4930_1* pArg1, unsigned char nArg2)
     pLocal2->t1C = pLocal3->t14;
     pLocal2->n28 = nLocal6;
     pLocal2->f30 = pLocal3->f28;
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001406C4D90
@@ -679,8 +661,8 @@ bool sub_00000001406C4DD0(Object_1406C4DD0* pArg1)
 // 0x00000001406C4E20
 void SoundChannelHandling()
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75E70, 1);
+#line 775 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp"
+    ZoneScoped;
     if ((unsigned long long)sub_00000001406C9C40(g_0000000149E8A1D0) != (unsigned long long)(unsigned int)(unsigned short)sub_00000001406C53B0())
     {
         sub_00000001406C53E0();
@@ -696,19 +678,16 @@ void SoundChannelHandling()
             sub_00000001406C5EA0((Object_1406C4840*)pLocal3);
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001406C4F50
-void* SoundChannelFind(int nArg1)
+TSOUNDCHANNEL* SoundChannelFind(ESOUND nArg1)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75E98, 1);
+#line 1066 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp"
+    ZoneScoped;
     if (g_0000000149E8A1C8 == 0)
     {
-        void* pLocal2 = nullptr;
-        sub_000000014033AAB0(&tLocal1);
-        return pLocal2;
+        return nullptr;
     }
     Object_1406C4840* pLocal3 = nullptr;
     for (long long nLocal4 = 0; (unsigned long long)nLocal4 < (unsigned long long)sub_00000001406C9C40(g_0000000149E8A1D0); ++nLocal4)
@@ -721,9 +700,7 @@ void* SoundChannelFind(int nArg1)
         if (!pLocal3 || ((Object_1406C4F50_2 *)pLocal5->p14)->n40 < ((Object_1406C4F50_2 *)pLocal3->p14)->n40)
             pLocal3 = pLocal5;
     }
-    Object_1406C4840* pLocal6 = pLocal3;
-    sub_000000014033AAB0(&tLocal1);
-    return pLocal6;
+    return (TSOUNDCHANNEL*)pLocal3;
 }
 
 // 0x00000001406C5080
@@ -854,10 +831,10 @@ static int sub_00000001406C5680(Object_1406C5680* pArg1, int nArg2)
 }
 
 // 0x00000001406C56C0
-static void* sSoundChannelFindFree(Object_140604A30* pArg1, int nArg2)
+static TSOUNDCHANNEL* sSoundChannelFindFree(TSOUNDINST* pArg1, unsigned long nArg2)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75DD0, 1);
+#line 266 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp"
+    ZoneScoped;
     long long nLocal2 = 0;
     for (; (unsigned long long)nLocal2 < (unsigned long long)sub_00000001406C9C40(g_0000000149E8A1D0); ++nLocal2)
     {
@@ -869,9 +846,7 @@ static void* sSoundChannelFindFree(Object_140604A30* pArg1, int nArg2)
         if (sub_0000000141566E10(&pLocal3->n00))
             continue;
         sub_00000001415663A0(&pLocal3->n00);
-        Object_1406C4840* pLocal4 = pLocal3;
-        sub_000000014033AAB0(&tLocal1);
-        return pLocal4;
+        return (TSOUNDCHANNEL*)pLocal3;
     }
     Object_1406C4840* pLocal5 = nullptr;
     nLocal2 = 0;
@@ -885,42 +860,37 @@ static void* sSoundChannelFindFree(Object_140604A30* pArg1, int nArg2)
         if (!pLocal5 || sub_0000000140604A30(((Object_140604A30 *)pLocal5->p14), (Object_140604A30_1*)((Object_140604A30 *)pLocal6->p14), 1, 1))
             pLocal5 = pLocal6;
     }
-    if (pLocal5 && sub_0000000140604A30(pArg1, (Object_140604A30_1*)((Object_140604A30 *)pLocal5->p14), 0, 0))
+    if (pLocal5 && sub_0000000140604A30(((Object_140604A30*)pArg1), (Object_140604A30_1*)((Object_140604A30 *)pLocal5->p14), 0, 0))
     {
         sub_00000001406C4840((Object_1406C4840*)pLocal5);
-        Object_1406C4840* pLocal7 = pLocal5;
-        sub_000000014033AAB0(&tLocal1);
-        return pLocal7;
+        return (TSOUNDCHANNEL*)pLocal5;
     }
-    void* pLocal8 = nullptr;
-    sub_000000014033AAB0(&tLocal1);
-    return pLocal8;
+    return nullptr;
 }
 
 // 0x00000001406C58B0
-static void sLogSoundFailure(void* pArg1, void* pArg2, void* pArg3, void* pArg4, int nArg5)
+static void sLogSoundFailure(unsigned long long pArg1, const char* pArg2, const char* pArg3, const char* pArg4, SoundDebug::SoundFailureCause::Cause nArg5)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C75DF8, 1);
+#line 333 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundChan.cpp"
+    ZoneScoped;
     Object_1406C3ED0_5* pLocal2;
-    if (pArg1 < sub_00000001406C9C20(sub_00000001406C7F40(g_0000000149E8A170)))
+    if ((void*)pArg1 < sub_00000001406C9C20(sub_00000001406C7F40(g_0000000149E8A170)))
     {
         void* pLocal3 = sub_00000001406C7F40(g_0000000149E8A170);
-        pLocal2 = (Object_1406C3ED0_5*)sub_00000001406C8C20(pLocal3, pArg1);
+        pLocal2 = (Object_1406C3ED0_5*)sub_00000001406C8C20(pLocal3, (void*)pArg1);
     }
     else
     {
         Object_1406C58B0_2 tLocal4;
-        pLocal2 = ((Object_1406C3ED0_7*)sub_00000001406C3D80(&tLocal4, pArg2))->p08;
+        pLocal2 = ((Object_1406C3ED0_7*)sub_00000001406C3D80(&tLocal4, (void*)pArg2))->p08;
     }
     Object_1406C3ED0_5* pLocal5 = pLocal2;
     Object_1406C3ED0_5* pLocal6 = pLocal5;
     pLocal6->n00 = 2;
-    sub_000000014060AA00((Registry_1409A3300*)(&pLocal6->n18), pArg2);
-    sub_00000001406C7030((Registry_1409A3300*)(&pLocal6->n38), pArg3);
-    sub_000000014060AA00((Registry_1409A3300*)(&pLocal6->n68), pArg4);
+    sub_000000014060AA00((Registry_1409A3300*)(&pLocal6->n18), (void*)pArg2);
+    sub_00000001406C7030((Registry_1409A3300*)(&pLocal6->n38), (void*)pArg3);
+    sub_000000014060AA00((Registry_1409A3300*)(&pLocal6->n68), (void*)pArg4);
     pLocal6->n88 = nArg5;
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001406C59D0
@@ -928,7 +898,7 @@ static bool sub_00000001406C59D0(Sound_1406C59D0* pSound)
 {
     if (!(*(void**)&g_0000000149E8AEE8))
     {
-        Object_1406C4840* pChannel = ((Object_1406C4840*)SoundChannelFind(pSound->n04));
+        Object_1406C4840* pChannel = ((Object_1406C4840*)SoundChannelFind((ESOUND)pSound->n04));
         if (pChannel && ((Sound_1406C59D0 *)pChannel->p14)->n4A == 0 && pSound->n40 - ((Sound_1406C59D0 *)pChannel->p14)->n40 < 2 && ((Sound_1406C59D0 *)pChannel->p14)->n48 >= pSound->n48)
         {
             return false;

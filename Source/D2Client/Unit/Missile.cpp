@@ -1630,7 +1630,7 @@ void sub_000000014061CD20(void* pArg1, float fArg2)
     void* pLocal4 = UnitGetPath((UNIT*)pArg1);
     if (PATH_GetVelocity((D2DynamicPathStrc*)pLocal4))
     {
-        PathStepVisual((UNIT*)pArg1, fArg2, 1, 0);
+        PathStepVisual((UNIT*)pArg1, fArg2, true, false);
     }
 }
 

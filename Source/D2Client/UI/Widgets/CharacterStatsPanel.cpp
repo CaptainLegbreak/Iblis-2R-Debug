@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -23,7 +24,6 @@ struct Frame_143F79B20_1;
 struct Handler_1406013D0;
 struct Interface_143F77DE0;
 struct Interface_143F79B20;
-struct Object_14033A3B0;
 struct Object_140356B90;
 struct Object_14069E520;
 struct Object_14069E570;
@@ -491,7 +491,6 @@ struct sub_0000000143F7E0D0
 };
 
 extern char g_00000001489CEA53[];   // 0x00000001489CEA53
-extern char g_00000001489CFD20[];   // 0x00000001489CFD20
 extern char g_000000014ABD0140[];   // 0x000000014ABD0140
 // iblis: differs this file reads it as another type
 extern char g_00000001489CEA69[];   // 0x00000001489CEA69
@@ -515,18 +514,16 @@ Object_143F7E5A0* sub_0000000143F7E5A0(void* pOwner, void* pFirst, void* pSecond
 extern "C" unsigned long long strlen(const char*);
 
 // 0x0000000143F77DE0
-void CharacterStatsPanel_Draw(CharacterStatsPanel* pThis)
+void CharacterStatsPanel::Draw() const
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489CFD20, 1);
-    unsigned long long nLocal2 = strlen((const char*)c_str(&pThis->n8));
-    void* pLocal3 = c_str(&pThis->n8);
-    sub_000000014069E5D0((Object_140349500*)(&tLocal1), pLocal3, nLocal2);
+#line 62 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\CharacterStatsPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((CharacterStatsPanel*)this)->n8), strlen((const char*)c_str(&((CharacterStatsPanel*)this)->n8)));
     void* pLocal4 = UnitGetControl(UnitGetControlIndex());
     if (pLocal4)
     {
         int nLocal5 = STATLIST_GetUnitBaseStat((UNIT*)pLocal4, 4, 0);
-        void* pLocal6 = sub_00000001406994F0(pThis, (void*)"CombinedPointsInfo");
+        void* pLocal6 = sub_00000001406994F0(((CharacterStatsPanel*)this), (void*)"CombinedPointsInfo");
         if (pLocal6)
         {
             Object_143F77DE0_2 tLocal8;
@@ -542,16 +539,16 @@ void CharacterStatsPanel_Draw(CharacterStatsPanel* pThis)
             tLocal12 = *(Object_14040DB70*)sub_000000014069E520((TextBoxWidget*)pLocal6);
             if (nLocal5 > 0)
             {
-                *(D2RectStrc*)(&tLocal12.n08) = *(D2RectStrc*)(&pThis->m_statPointsRemainingActiveFontColor.r);
+                *(D2RectStrc*)(&tLocal12.n08) = *(D2RectStrc*)(&((CharacterStatsPanel*)this)->m_statPointsRemainingActiveFontColor.r);
             }
             else
             {
-                *(D2RectStrc*)(&tLocal12.n08) = *(D2RectStrc*)(&pThis->m_statPointsRemainingInactiveFontColor.r);
+                *(D2RectStrc*)(&tLocal12.n08) = *(D2RectStrc*)(&((CharacterStatsPanel*)this)->m_statPointsRemainingInactiveFontColor.r);
             }
             sub_000000014069E570((TextBoxWidget*)pLocal6, (Object_14040DB70*)(&tLocal12));
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal10));
         }
-        void* pLocal13 = sub_00000001415B16D0(pThis, (void*)"LevelUpInfo");
+        void* pLocal13 = sub_00000001415B16D0(((CharacterStatsPanel*)this), (void*)"LevelUpInfo");
         if (pLocal13)
         {
             if (nLocal5 || sub_0000000140512850() & 0x800000)
@@ -575,16 +572,15 @@ void CharacterStatsPanel_Draw(CharacterStatsPanel* pThis)
                 ((Interface_143F77DE0*)pLocal13)->vf10(0);
             }
         }
-        if (sub_0000000140363840(&pThis->n198) > (void*)0)
+        if (sub_0000000140363840(&((CharacterStatsPanel*)this)->n198) > (void*)0)
         {
             D2RectStrc tLocal18;
-            tLocal18 = *(D2RectStrc*)(&pThis->n238);
-            void* pLocal19 = c_str(&pThis->n198);
+            tLocal18 = *(D2RectStrc*)(&((CharacterStatsPanel*)this)->n238);
+            void* pLocal19 = c_str(&((CharacterStatsPanel*)this)->n198);
             ((void(*)(void*, D2RectStrc, void*, void*))sub_000000014158FB40)(pLocal19, tLocal18, g_000000014ABD0140, g_00000001489CEA53);
         }
     }
-    Draw_1415B0380(pThis);
-    sub_000000014033AAB0(&tLocal1);
+    ((CharacterStatsPanel*)this)->Draw_1415B0380();
 }
 
 // 0x0000000143F781E0

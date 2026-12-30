@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/UI share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -1033,7 +1034,7 @@ void* sub_00000001406B2C40(Object_1406A4CF0* pArg1, void* pArg2);   // 0x0000000
 // ui.cpp
 void sub_0000000140400960();   // 0x0000000140400960
 void sub_0000000140401D00();   // 0x0000000140401D00
-void UIDraw(void* pArg1);   // 0x0000000140403220
+void UIDraw(TVIEWDATA* pArg1);   // 0x0000000140403220
 unsigned char sub_00000001404032B0(int nIndex);   // 0x00000001404032B0
 void* sub_00000001404032D0(int nArg1);   // 0x00000001404032D0
 void sub_00000001404035B0(int nArg1, unsigned char nArg2);   // 0x00000001404035B0
@@ -1047,7 +1048,7 @@ void sub_00000001404038D0();   // 0x00000001404038D0
 void sub_0000000140403B20();   // 0x0000000140403B20
 bool sub_0000000140403D80();   // 0x0000000140403D80
 void sub_0000000140403DD0();   // 0x0000000140403DD0
-void UIDrawLoadScreen(unsigned char nArg1);   // 0x0000000140403F60
+void UIDrawLoadScreen(bool nArg1);   // 0x0000000140403F60
 void UICloseLoadScreen();   // 0x0000000140404190
 int INV_GetScreenHeightMinusPanel();   // 0x00000001404043B0
 void sub_00000001404043D0(void* pArg1);   // 0x00000001404043D0
@@ -1137,8 +1138,6 @@ bool sub_0000000140336790();   // 0x0000000140336790
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* InlineString16(void*);   // 0x0000000140339830
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014033AC50(void*, void*);   // 0x000000014033AC50
 void sub_000000014033CA50(void*, ...);   // 0x000000014033CA50
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
@@ -2028,8 +2027,6 @@ void* sub_00000001405E4700(void*, int);   // 0x00000001405E4700
 void* sub_00000001405E4770(void*, void*);   // 0x00000001405E4770
 bool bcIsWhitespace(int);   // 0x00000001405E4840
 void* sub_00000001405E48A0(void*);   // 0x00000001405E48A0
-void* GetInteractionTarget(TargetingController*, int);   // 0x00000001405E5630
-void* GetLootTarget(TargetingController*);   // 0x00000001405E5800
 void sub_00000001405E7AB0(Object_1405E7AB0*);   // 0x00000001405E7AB0
 void sub_00000001405E7AE0(Object_1405E7AB0*, int);   // 0x00000001405E7AE0
 unsigned char sub_00000001405EFA50(void*, UNIT*);   // 0x00000001405EFA50

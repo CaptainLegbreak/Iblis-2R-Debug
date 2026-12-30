@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 36 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
@@ -32,7 +33,6 @@ struct Object_1409EDA90;
 struct Object_140A35960;
 struct Object_140A35960_1;
 struct Object_140A651C0_2;
-struct Object_1409AC930;
 struct Object_140A655B0_1;
 struct Object_140A65620_1;
 struct Object_140A65690_1;
@@ -257,7 +257,6 @@ struct Object_140A67CD0_5
 };
 
 extern unsigned char g_0000000149947545;   // 0x0000000149947545
-extern char g_0000000145CE18F0[];   // 0x0000000145CE18F0
 extern D2FixedPointCoords g_0000000145CE11B8;   // 0x0000000145CE11B8
 // iblis: differs one merged record; the single source has its own placeholder of it
 extern unsigned short g_0000000145CE0E74;   // 0x0000000145CE0E74
@@ -359,20 +358,18 @@ L_A6544D:;
 }
 
 // 0x0000000140A65470
-void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char nArg4)
+void PathStepVisual(UNIT* pArg1, float fArg2, bool nArg3, bool nArg4)
 {
-    Object_1409AC930 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145CE18F0, 1);
+#line 1302 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Step.cpp"
+    ZoneScoped;
     D2DynamicPathStrc* pLocal2 = UnitGetPath(pArg1);
     if (!pLocal2 || !(pLocal2->dwFlags & 0x20) || pLocal2->nPathLength <= 0 || pLocal2->nVelocity == 0 || pLocal2->nPathCurr >= pLocal2->nPathLength)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_0000000140A67F60(pLocal2, fArg2);
     if (pLocal2->tVector.nXV == 0 && pLocal2->tVector.nYV == 0)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     void* pLocal3;
@@ -380,7 +377,6 @@ void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char
     sub_0000000140A66740(pLocal2, pLocal3, nullptr);
     if (nArg4 && pLocal2->eType != 4 && pLocal2->nPathCurr < pLocal2->nPathLength)
         sub_0000000140A65CD0(pLocal2, nArg3, nArg3);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140A655B0

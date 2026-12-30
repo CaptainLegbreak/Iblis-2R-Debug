@@ -2188,7 +2188,7 @@ static unsigned char sub_0000000140AD7370(void* pArg1, D2DynamicPathStrc* pArg2,
             float fLocal12 = 1.0f;
             unsigned char nLocal13 = 0;
             unsigned char nLocal14 = 1;
-            PathStepVisual((UNIT*)pArg1, 1.0f, 0, 1);
+            PathStepVisual((UNIT*)pArg1, 1.0f, false, true);
         }
         else
         {

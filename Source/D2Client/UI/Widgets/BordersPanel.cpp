@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 6 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -16,7 +17,6 @@ struct Interface_140896890;
 struct Interface_140896890_1;
 struct Interface_140896890_2;
 struct Interface_140896890_3;
-struct Object_14033A3B0;
 struct Object_14040DD50;
 struct Object_140896890_3;
 struct Object_140896890_4;
@@ -139,7 +139,6 @@ struct sub_0000000140897850
     void* _unk0x00[1];
 };
 
-extern char g_0000000145CA3538[];   // 0x0000000145CA3538
 extern char g_0000000145CA3280[];   // 0x0000000145CA3280
 
 
@@ -164,21 +163,19 @@ void sub_0000000140896730(BordersPanel* pThis)
 }
 
 // 0x0000000140896890
-void BordersPanel_Draw(BordersPanel* pThis)
+void BordersPanel::Draw() const
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145CA3538, 1);
-    unsigned long long nLocal2 = strlen((const char*)c_str(&pThis->n8));
-    void* pLocal3 = c_str(&pThis->n8);
-    sub_000000014069E5D0((Object_140349500*)(&tLocal1), pLocal3, nLocal2);
+#line 36 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BordersPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((BordersPanel*)this)->n8), strlen((const char*)c_str(&((BordersPanel*)this)->n8)));
     bool nLocal4 = sub_00000001403F2ED0() == 2 || sub_00000001403F2ED0() == 3;
     bool nLocal5 = sub_00000001403F2ED0() == 1 || sub_00000001403F2ED0() == 3;
-    if (pThis->m_leftBorderHD && pThis->m_rightBorderHD)
+    if (m_leftBorderHD && m_rightBorderHD)
     {
-        ((Interface_140896890*)pThis->m_leftBorderHD)->vf9((unsigned char)nLocal4);
-        ((Interface_140896890*)pThis->m_leftBorderHD)->vf10((unsigned char)nLocal4);
-        ((Interface_140896890_1*)pThis->m_rightBorderHD)->vf9((unsigned char)nLocal5);
-        ((Interface_140896890_1*)pThis->m_rightBorderHD)->vf10((unsigned char)nLocal5);
+        ((Interface_140896890*)m_leftBorderHD)->vf9((unsigned char)nLocal4);
+        ((Interface_140896890*)m_leftBorderHD)->vf10((unsigned char)nLocal4);
+        ((Interface_140896890_1*)m_rightBorderHD)->vf9((unsigned char)nLocal5);
+        ((Interface_140896890_1*)m_rightBorderHD)->vf10((unsigned char)nLocal5);
     }
     else
     {
@@ -188,43 +185,42 @@ void BordersPanel_Draw(BordersPanel* pThis)
             sub_000000014040DD50((Object_14040DD50*)(&tLocal6));
             if (nLocal4)
             {
-                tLocal6.n18 = pThis->m_leftStartFrame;
+                tLocal6.n18 = m_leftStartFrame;
                 Object_140896890_3 tLocal7;
-                sub_00000001408976B0(&tLocal7, &pThis->m_leftPositions, (void*)(long long)(int)pThis->m_leftPositionsCount);
+                sub_00000001408976B0(&tLocal7, &((BordersPanel*)this)->m_leftPositions, (void*)(long long)(int)m_leftPositionsCount);
                 for (Object_140896890_4& tLocal11 : tLocal7)
                 {
-                    void* pLocal12 = &pThis->n1F0;
+                    void* pLocal12 = &((BordersPanel*)this)->n1F0;
                     sub_00000001415B6B30((Object_1415B69A0*)pLocal12, (Object_1415B6B30_1*)(&tLocal11), (Object_1415B7510*)(&tLocal6), 1.0f);
                     ++tLocal6.n18;
                 }
             }
             if (nLocal5)
             {
-                tLocal6.n18 = pThis->m_rightStartFrame;
+                tLocal6.n18 = m_rightStartFrame;
                 Object_140896890_3 tLocal13;
-                sub_00000001408976B0(&tLocal13, &pThis->m_rightPositions, (void*)(long long)(int)pThis->m_rightPositionsCount);
+                sub_00000001408976B0(&tLocal13, &((BordersPanel*)this)->m_rightPositions, (void*)(long long)(int)m_rightPositionsCount);
                 for (Object_140896890_4& tLocal17 : tLocal13)
                 {
-                    void* pLocal18 = &pThis->n1F0;
+                    void* pLocal18 = &((BordersPanel*)this)->n1F0;
                     sub_00000001415B6B30((Object_1415B69A0*)pLocal18, (Object_1415B6B30_1*)(&tLocal17), (Object_1415B7510*)(&tLocal6), 1.0f);
                     ++tLocal6.n18;
                 }
             }
-            ((Interface_140896890_2*)pThis->m_leftClickCatcher)->vf9((unsigned char)nLocal4);
-            ((Interface_140896890_2*)pThis->m_leftClickCatcher)->vf10((unsigned char)nLocal4);
-            ((Interface_140896890_3*)pThis->m_rightClickCatcher)->vf9((unsigned char)nLocal5);
-            ((Interface_140896890_3*)pThis->m_rightClickCatcher)->vf10((unsigned char)nLocal5);
+            ((Interface_140896890_2*)m_leftClickCatcher)->vf9((unsigned char)nLocal4);
+            ((Interface_140896890_2*)m_leftClickCatcher)->vf10((unsigned char)nLocal4);
+            ((Interface_140896890_3*)m_rightClickCatcher)->vf9((unsigned char)nLocal5);
+            ((Interface_140896890_3*)m_rightClickCatcher)->vf10((unsigned char)nLocal5);
         }
         else
         {
-            ((Interface_140896890_2*)pThis->m_leftClickCatcher)->vf9(0);
-            ((Interface_140896890_2*)pThis->m_leftClickCatcher)->vf10(0);
-            ((Interface_140896890_3*)pThis->m_rightClickCatcher)->vf9(0);
-            ((Interface_140896890_3*)pThis->m_rightClickCatcher)->vf10(0);
+            ((Interface_140896890_2*)m_leftClickCatcher)->vf9(0);
+            ((Interface_140896890_2*)m_leftClickCatcher)->vf10(0);
+            ((Interface_140896890_3*)m_rightClickCatcher)->vf9(0);
+            ((Interface_140896890_3*)m_rightClickCatcher)->vf10(0);
         }
     }
-    Draw_1415B0380(pThis);
-    sub_000000014033AAB0(&tLocal1);
+    ((BordersPanel*)this)->Draw_1415B0380();
 }
 
 // 0x0000000140896F40

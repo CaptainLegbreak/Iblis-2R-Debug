@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 44 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <new>
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
@@ -22,14 +24,12 @@ struct CelFile;
 struct D2InventoryStrc;
 struct D2UIManagerStrc;
 struct Image_1405374B0;
-struct Object_14033A3B0;
 struct Object_14040DD50;
 struct Object_14041E4B0;
 struct Object_14041E610;
 struct Object_140535DD0;
 struct Object_140535DD0_1;
 struct Object_140536360_1;
-struct Object_140536540_1;
 struct Object_140536540_3;
 struct Object_140536CB0;
 struct Object_140536EA0_2;
@@ -141,11 +141,6 @@ struct Object_140535DD0_1
 struct Object_140536360_1
 {
     long long _unk0x00[24];
-};
-struct Object_140536540_1
-{
-    int _unk0x00;
-    int n04;                            // 0x04
 };
 struct Object_140536540_3
 {
@@ -290,22 +285,19 @@ extern char g_0000000149DC71B8[];   // 0x0000000149DC71B8
 extern unsigned char g_0000000149DC7166;   // 0x0000000149DC7166
 extern unsigned char g_0000000149DC7167;   // 0x0000000149DC7167
 extern unsigned char g_0000000149DC728C;   // 0x0000000149DC728C
-extern void* g_0000000149DC7280;   // 0x0000000149DC7280
+extern bcVec2i g_0000000149DC7280;   // 0x0000000149DC7280
+// iblis: differs it is what the three functions below take, and their signatures say bcVec2i
 extern char g_0000000149DC7284[];   // 0x0000000149DC7284
 extern UNIT* g_0000000149DC7290;   // 0x0000000149DC7290
 extern int g_0000000149DC729C;   // 0x0000000149DC729C
 extern unsigned char g_0000000149DC7165;   // 0x0000000149DC7165
 extern Object_140535DD0 g_aCursorAssets[12];   // 0x0000000149DC71C0
 // iblis: differs this file reads it as another type
-extern char g_0000000145C24750[];   // 0x0000000145C24750
 extern unsigned char g_0000000149DC7390;   // 0x0000000149DC7390
 extern unsigned char g_0000000145C23E81;   // 0x0000000145C23E81
-extern char g_0000000145C24778[];   // 0x0000000145C24778
-extern char g_0000000145C247A0[];   // 0x0000000145C247A0
 extern unsigned char g_0000000149965C51;   // 0x0000000149965C51
 extern void* g_0000000149DC72E0[];   // 0x0000000149DC72E0
 // iblis: differs this file has another name for it
-extern char g_0000000145C247C8[];   // 0x0000000145C247C8
 extern float g_0000000149DC72A0;   // 0x0000000149DC72A0
 extern char g_0000000149DC72C8[];   // 0x0000000149DC72C8
 // iblis: differs this file reads it as another type
@@ -318,7 +310,6 @@ extern void* g_aStaticCursors[10];   // 0x0000000149DC72E0
 // iblis: differs this file reads it as another type
 extern unsigned long long g_0000000145C23E88;   // 0x0000000145C23E88
 extern unsigned long long g_0000000145C23E90;   // 0x0000000145C23E90
-extern char g_0000000145C24728[];   // 0x0000000145C24728
 extern void* g_0000000149DC72B0;   // 0x0000000149DC72B0
 
 
@@ -509,36 +500,34 @@ void sub_0000000140536360()
 // 0x0000000140536540
 void CursorDraw()
 {
-    Object_140370600 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C24750, 1);
+#line 873 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
+    ZoneScoped;
     if (!sub_0000000140535FB0())
     {
         void* pLocal2 = sub_00000001416CC800();
         sub_00000001436EDCA0(pLocal2, 0);
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     if (!g_0000000149DC7290 || UnitGetType(g_0000000149DC7290) != 4 || g_0000000149DC7298 == 5 || g_0000000149DC7298 == 6 || sub_000000014054C700())
     {
-        Object_140536540_1 tLocal3;
-        *(long long*)((char*)&tLocal3 + 0) = (long long)g_0000000149DC7280;
+        bcVec2i tLocal3 = g_0000000149DC7280;
         void* pLocal4 = sub_0000000140348800();
         int nLocal5 = *(int*)((char*)&pLocal4 + 0) - 1;
         int nLocal6 = 0;
-        *(int*)((char*)&tLocal3 + 0) = ((Object_140578E70*)sub_0000000140352A80(&tLocal3, &nLocal6, &nLocal5))->n00;
+        tLocal3.x = ((Object_140578E70*)sub_0000000140352A80(&tLocal3.x, &nLocal6, &nLocal5))->n00;
         Object_140536540_3 tLocal7;
         tLocal7.p00 = sub_0000000140348800();
         int nLocal8 = *(int*)((char*)&tLocal7 + 4) - 1;
         int nLocal9 = 0;
-        tLocal3.n04 = ((Object_140578E70*)sub_0000000140352A80(&tLocal3.n04, &nLocal9, &nLocal8))->n00;
+        tLocal3.y = ((Object_140578E70*)sub_0000000140352A80(&tLocal3.y, &nLocal9, &nLocal8))->n00;
         switch (g_0000000149DC7298)
         {
         case 5:
         case 6:
-            CursorDrawIcon((void*)(*(long long*)((char*)&tLocal3 + 0)));
+            CursorDrawIcon(tLocal3);
             break;
         default:
-            CursorDrawHand((void*)(*(long long*)((char*)&tLocal3 + 0)));
+            CursorDrawHand(tLocal3);
         }
     }
     else
@@ -551,14 +540,13 @@ void CursorDraw()
         sub_0000000141002B60(*(int*)&g_0000000149DC7280 - 10, *(int*)g_0000000149DC7284, *(int*)&g_0000000149DC7280 + 10, *(int*)g_0000000149DC7284 + 1, 255, 5, 1);
     }
     CursorAnimate();
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140536740
-void CursorDrawItem(void* pArg1)
+void CursorDrawItem(bcVec2i pArg1)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C24778, 1);
+#line 919 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
+    ZoneScoped;
     void* pLocal2 = sub_00000001416CC800();
     sub_00000001436EDCA0(pLocal2, 0);
     if (UISystem::GetRenderingToHD())
@@ -574,7 +562,7 @@ void CursorDrawItem(void* pArg1)
             void* pLocal9 = sub_0000000140531CE0(&pLocal8, 2.0f);
             void* pLocal10 = sub_000000014040E7A0((Object_14040E7A0_1*)(&pLocal9), fLocal3);
             void* pLocal11 = sub_000000014040F410(&pLocal10);
-            void* pLocal12 = sub_0000000140357670(&pArg1, &pLocal11);
+            void* pLocal12 = sub_0000000140357670((void**)&pArg1, &pLocal11);
             Object_14040E680* pLocal13 = (Object_14040E680*)sub_00000001405393B0(pLocal5, g_0000000145C23E81);
             void* pLocal14 = pLocal12;
             void* pLocal15 = pLocal14;
@@ -584,15 +572,14 @@ void CursorDrawItem(void* pArg1)
         }
     }
     else
-        sub_000000014053AE40(g_0000000149DC7290, (int)pArg1, *(int*)((char*)&pArg1 + 4), 1);
-    sub_000000014033AAB0(&tLocal1);
+        sub_000000014053AE40(g_0000000149DC7290, pArg1.x, pArg1.y, 1);
 }
 
 // 0x0000000140536900
-void CursorDrawIcon(void* pArg1)
+void CursorDrawIcon(bcVec2i pArg1)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C247A0, 1);
+#line 950 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
+    ZoneScoped;
     int nLocal2 = g_0000000149DC729C;
     void* pLocal3 = sub_00000001416CC800();
     unsigned char nLocal4 = 1;
@@ -623,16 +610,15 @@ void CursorDrawIcon(void* pArg1)
         sub_000000014040DD50((Object_14040DD50*)(&tLocal5));
         tLocal5.n18 = nLocal2;
         void* pLocal6 = &((Object_140535DD0*)g_0000000149DC71C0)[((Object_1405371D0*)sub_00000001405371B0())->n00].handle;
-        sub_00000001415B6B30((Object_1415B69A0*)pLocal6, (Object_1415B6B30_1*)(&pArg1), (Object_1415B7510*)(&tLocal5), GetScale_14019F160());
+        sub_00000001415B6B30((Object_1415B69A0*)pLocal6, (Object_1415B6B30_1*)((void**)&pArg1), (Object_1415B7510*)(&tLocal5), GetScale_14019F160());
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140536A60
-void CursorDrawHand(void* pArg1)
+void CursorDrawHand(bcVec2i pArg1)
 {
-    Object_140370600 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C247C8, 1);
+#line 1013 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
+    ZoneScoped;
     void* pLocal2 = &((Object_140535DD0*)g_0000000149DC71C0)[((Object_1405371D0*)sub_00000001405371B0())->n00].handle;
     int nLocal3 = sub_00000001415B69A0((Object_1415B69A0*)pLocal2);
     float fLocal4 = g_0000000149DC72A0;
@@ -672,9 +658,8 @@ void CursorDrawHand(void* pArg1)
         int nLocal10 = (int)(fLocal4 * (float)nLocal3);
         tLocal7.n18 = ((Object_140578E70*)sub_0000000140352A80(&nLocal10, &nLocal9, &nLocal8))->n00;
         sub_00000001436EDCA0(pLocal5, 0);
-        sub_00000001415B6B30((Object_1415B69A0*)pLocal2, (Object_1415B6B30_1*)(&pArg1), (Object_1415B7510*)(&tLocal7), GetScale_14019F160());
+        sub_00000001415B6B30((Object_1415B69A0*)pLocal2, (Object_1415B6B30_1*)((void**)&pArg1), (Object_1415B7510*)(&tLocal7), GetScale_14019F160());
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140536CB0
@@ -685,8 +670,8 @@ void sub_0000000140536CB0(void* pArg1)
         void* pLocal1 = sub_0000000140536F60((Object_140536F60_2*)(&pArg1));
         pArg1 = pLocal1;
     }
-    g_0000000149DC7280 = pArg1;
-    void* pLocal2 = sub_0000000140348A60(g_0000000149DC7280);
+    *(void**)&g_0000000149DC7280 = pArg1;
+    void* pLocal2 = sub_0000000140348A60(*(void**)&g_0000000149DC7280);
     void* pLocal4;
     void* pLocal3 = &pLocal4;
     sub_00000001436F09A0(((Object_140536CB0*)sub_0000000140539230((Object_140539230*)pLocal3, *(int*)((char*)&pLocal2 + 0), *(int*)((char*)&pLocal2 + 4)))->p00);
@@ -715,7 +700,7 @@ void sub_0000000140536DD0(unsigned char nArg1)
     g_0000000149DC728C = nArg1;
     if (nArg1)
     {
-        sub_0000000140536CB0(g_0000000149DC7280);
+        sub_0000000140536CB0(*(void**)&g_0000000149DC7280);
         void* pLocal1 = sub_000000014158F8B0();
         sub_00000001415CD220(pLocal1, 1);
         return;
@@ -734,7 +719,7 @@ void* sub_0000000140536E30(D2RectStrc* pArg1)
 void sub_0000000140536E60(void* pArg1)
 {
     *(D2RectStrc*)g_0000000149DC72C8 = *(D2RectStrc*)pArg1;
-    sub_0000000140536CB0(g_0000000149DC7280);
+    sub_0000000140536CB0(*(void**)&g_0000000149DC7280);
 }
 
 // 0x0000000140536EA0
@@ -870,7 +855,7 @@ static void sub_0000000140537380()
     tLocal2.n00 = tLocal1.n00;
     tLocal2.n04 = tLocal1.n04;
     void* pLocal3 = sub_0000000140348910((void*)*(long long*)&tLocal2);
-    g_0000000149DC7280 = pLocal3;
+    *(void**)&g_0000000149DC7280 = pLocal3;
 }
 
 // 0x00000001405373D0
@@ -1032,8 +1017,8 @@ static float sub_00000001405382A0(void* pArg1)
 // 0x00000001405382F0
 static void CursorAnimate()
 {
-    Object_140370600 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C24728, 1);
+#line 777 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Cursor.cpp"
+    ZoneScoped;
     void* pLocal2 = (void*)TIME_GetNanoseconds();
     void* pLocal3 = pLocal2;
     void* pLocal4 = (void*)((char*)pLocal3 - (char*)g_0000000149DC72B0);
@@ -1071,7 +1056,6 @@ static void CursorAnimate()
     {
         sub_0000000140537250(1, 0.0f);
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140538F60

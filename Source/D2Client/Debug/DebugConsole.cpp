@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 137 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstdarg>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -24,7 +25,6 @@ struct Lines_1403BA4A0;
 struct Message_1403BB590;
 struct Node_140AA18E0;
 struct Object_140336000;
-struct Object_14033A3B0;
 struct Object_1403B5500;
 struct Object_1403B5F70;
 struct Object_1403B7FE0_1;
@@ -925,7 +925,6 @@ struct sub_00000001403C03E0_Pair
 };
 
 extern char g_0000000149D30580[];   // 0x0000000149D30580
-extern char g_0000000145BD9110[];   // 0x0000000145BD9110
 extern void* g_0000000149D30570;   // 0x0000000149D30570
 extern D2DynamicPathStrc* g_0000000149D32DA8;   // 0x0000000149D32DA8
 // iblis: differs the same type under the one name it has in these files
@@ -1135,18 +1134,16 @@ void sub_00000001403B8B90(void* pArg1, ...)
 // 0x00000001403B8CA0
 void ConsoleUpdateAndDraw()
 {
-    Object_140370600 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BD9110, 1);
+#line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugConsole.cpp"
+    ZoneScoped;
     Object_1403B8650* pLocal2 = (Object_1403B8650*)sub_00000001403C13A0();
     if (!pLocal2->n00 || !sub_00000001419E3D30(g_0000000149D32DB0))
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     pLocal2->nBC = (int)sub_000000014068CC60((sub_000000014068CC60_Object*)(&pLocal2->nC0));
     if (!pLocal2->nBC)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     int nLocal3 = 0;
@@ -1253,7 +1250,6 @@ void ConsoleUpdateAndDraw()
     }
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal28));
     sub_00000001403BFC10(&pLocal15);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001403B96E0

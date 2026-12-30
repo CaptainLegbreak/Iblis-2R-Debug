@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 17 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/SettingsPrivate.h"
@@ -439,8 +440,7 @@ void sub_00000001405882F0(void* pArg1, int nArg2)
 // 0x0000000140588440
 void sub_0000000140588440(void* pArg1, int nArg2)
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145C37A10, 1);
+    tracy::ScopedZone ___tracy_scoped_zone((const tracy::SourceLocationData*)g_0000000145C37A10);   // line 66; the record names a lambda
     if (!g_0000000149DCD834)
     {
         Object_140588440_1 tLocal2 = {};
@@ -469,7 +469,6 @@ void sub_0000000140588440(void* pArg1, int nArg2)
         sub_0000000143C5C190(sub_0000000140F4C340(nLocal3));
     }
     g_0000000149DCD834 = 1;
-    sub_000000014033AAB0(&tLocal1);
 }
 
 struct List_14058AEF0
@@ -498,8 +497,7 @@ void sub_00000001405886D0(void* pArg1, int nArg2)
 // 0x0000000140588BD0
 void sub_0000000140588BD0(void* pArg1, int nArg2)
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145C37BB0, 1);
+    tracy::ScopedZone ___tracy_scoped_zone((const tracy::SourceLocationData*)g_0000000145C37BB0);   // line 149; the record names a lambda
     int nLocal2 = sub_0000000140F4C2D0();
     bool bLocal3 = sub_0000000142A47E70(sub_00000001405803D0()) != nLocal2;
     if (bLocal3)
@@ -511,7 +509,6 @@ void sub_0000000140588BD0(void* pArg1, int nArg2)
         void* pLocal6 = sub_0000000140580310();
         sub_0000000142A48630(pLocal6, nLocal2);
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014058A410

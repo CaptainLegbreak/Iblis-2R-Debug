@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 44 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/GlobalInitParams.h"
 #include <xmmintrin.h>
 #include <cstdlib>
@@ -272,7 +273,6 @@ extern Object_140468C10* g_0000000149D4B880;   // 0x0000000149D4B880
 extern __m128 g_0000000145BEFC80;   // 0x0000000145BEFC80
 extern int g_0000000149D4B898;   // 0x0000000149D4B898
 extern int g_0000000149D4B89C;   // 0x0000000149D4B89C
-extern char g_0000000145BEFC58[];   // 0x0000000145BEFC58
 extern int g_0000000149D4B888;   // 0x0000000149D4B888
 extern int g_0000000149D4B88C;   // 0x0000000149D4B88C
 extern int g_0000000149D4B890;   // 0x0000000149D4B890
@@ -619,8 +619,8 @@ int sub_00000001404693D0(int nArg1, int nArg2)
 // 0x0000000140469450
 void dLightMapUpdate()
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BEFC58, 1);
+#line 1462 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dLightMap.cpp"
+    ZoneScoped;
     UNIT* pLocal2 = UnitGetControl(UnitGetControlIndex());
     int nLocal3 = UnitGetGameX(pLocal2);
     int nLocal4 = UnitGetGameY(pLocal2);
@@ -651,7 +651,6 @@ void dLightMapUpdate()
             sub_000000014046B990((Object_140468750*)pLocal13, nLocal12);
         pLocal13 = pLocal14;
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140469620

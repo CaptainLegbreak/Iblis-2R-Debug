@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2Client/EnginePrivate.h"
 #include "D2Client/Types.h"
 
@@ -12,7 +13,6 @@ struct Interface_143EC6F10_1;
 struct Interface_143EC7320;
 struct Interface_143EC7320_1;
 struct Interface_143EC7320_2;
-struct Object_14033A3B0;
 struct Object_1419A8F70_1;
 struct Object_143EC7240;
 struct Object_143EC7240_1;
@@ -23,6 +23,10 @@ struct Temp;
 struct sub_00000001419A91C0_Object;
 
 
+struct VideoReader
+{
+    void FlipBuffers(bool bAsync);          // 0x0000000143EC6F10
+};
 struct Object_143EC7240_1
 {
     void* p00;                              // 0x00
@@ -102,46 +106,44 @@ struct Temp
     void* p;                                // 0x00
 };
 
-extern char g_00000001489B0928[];   // 0x00000001489B0928
 extern char g_00000001489B0648[];   // 0x00000001489B0648
 extern char g_0000000145DD40A0[];   // 0x0000000145DD40A0
 
 
 // 0x0000000143EC6F10
-void VideoReader_FlipBuffers(D2VideoReaderStrc* pArg1, unsigned char nArg2)
+void VideoReader::FlipBuffers(bool nArg2)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489B0928, 1);
-    if (pArg1->p38)
+#line 71 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoReader.cpp"
+    ZoneScoped;
+    if (((D2VideoReaderStrc*)this)->p38)
     {
         int nLocal2;
-        ((Interface_143EC6F10*)pArg1->p08)->vf4(&nLocal2, *(Object_143EC6F10_2*)(&pArg1->p38));
+        ((Interface_143EC6F10*)((D2VideoReaderStrc*)this)->p08)->vf4(&nLocal2, *(Object_143EC6F10_2*)(&((D2VideoReaderStrc*)this)->p38));
     }
-    sub_0000000143EC7B50(&pArg1->p28, &pArg1->n18);
-    if (!pArg1->p28)
+    sub_0000000143EC7B50(&((D2VideoReaderStrc*)this)->p28, &((D2VideoReaderStrc*)this)->n18);
+    if (!((D2VideoReaderStrc*)this)->p28)
     {
         void* pLocal3 = FOG_GetAllocator();
-        pArg1->p28 = ((Interface_143EC6F10_1*)pLocal3)->vf1(0x20000, 16);
+        ((D2VideoReaderStrc*)this)->p28 = ((Interface_143EC6F10_1*)pLocal3)->vf1(0x20000, 16);
     }
-    int nLocal4 = (int)(long long)((char*)((Interface_143EC6F10*)pArg1->p08)->vf6() - (char*)((Interface_143EC6F10*)pArg1->p08)->vf5());
+    int nLocal4 = (int)(long long)((char*)((Interface_143EC6F10*)((D2VideoReaderStrc*)this)->p08)->vf6() - (char*)((Interface_143EC6F10*)((D2VideoReaderStrc*)this)->p08)->vf5());
     if (!nLocal4)
     {
-        sub_00000001419A91F0((Object_1419A91F0*)pArg1->p08, 0);
-        nLocal4 = pArg1->n10;
+        sub_00000001419A91F0((Object_1419A91F0*)((D2VideoReaderStrc*)this)->p08, 0);
+        nLocal4 = ((D2VideoReaderStrc*)this)->n10;
     }
-    pArg1->n30 = (int)((Interface_143EC6F10*)pArg1->p08)->vf5();
-    pArg1->n34 = (*(unsigned int*)&((Object_1403426F0_3*)Min(g_00000001489B0648, &nLocal4))->n00);
+    ((D2VideoReaderStrc*)this)->n30 = (int)((Interface_143EC6F10*)((D2VideoReaderStrc*)this)->p08)->vf5();
+    ((D2VideoReaderStrc*)this)->n34 = (*(unsigned int*)&((Object_1403426F0_3*)Min(g_00000001489B0648, &nLocal4))->n00);
     if (nArg2)
     {
         Object_143EC6F10_2 tLocal5 = {};
-        *(Object_143EC6F10_2*)(&pArg1->p38) = *(Object_143EC6F10_2*)(&tLocal5);
-        FReadFile((Object_1419A8F70_1*)pArg1->p08, pArg1->p28, (void*)(unsigned long long)pArg1->n34, 0);
+        *(Object_143EC6F10_2*)(&((D2VideoReaderStrc*)this)->p38) = *(Object_143EC6F10_2*)(&tLocal5);
+        FReadFile((Object_1419A8F70_1*)((D2VideoReaderStrc*)this)->p08, ((D2VideoReaderStrc*)this)->p28, (void*)(unsigned long long)((D2VideoReaderStrc*)this)->n34, 0);
     }
     else
     {
-        *(Object_143EC6F10_2*)(&pArg1->p38) = sub_00000001419A9070((Object_1419A91F0*)pArg1->p08, pArg1->p28, (void*)(unsigned long long)pArg1->n34, 2, 0);
+        *(Object_143EC6F10_2*)(&((D2VideoReaderStrc*)this)->p38) = sub_00000001419A9070((Object_1419A91F0*)((D2VideoReaderStrc*)this)->p08, ((D2VideoReaderStrc*)this)->p28, (void*)(unsigned long long)((D2VideoReaderStrc*)this)->n34, 2, 0);
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000143EC7200
@@ -169,8 +171,8 @@ unsigned char sub_0000000143EC7240(D2VideoReaderStrc* pArg1, void* pArg2)
     tLocal2.n08 = 0;
     tLocal2.n0C = 0;
     (*(Object_143EC7240_1*)&pArg1->n18) = tLocal2;
-    VideoReader_FlipBuffers((D2VideoReaderStrc*)pArg1, 1);
-    VideoReader_FlipBuffers((D2VideoReaderStrc*)pArg1, 0);
+    ((VideoReader*)pArg1)->FlipBuffers(true);
+    ((VideoReader*)pArg1)->FlipBuffers(false);
     return 1;
 }
 

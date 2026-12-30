@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 42 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
 #include <cstring>
 #include "bc/assert.h"
 #include "D2R/TableRows.h"
@@ -46,7 +47,7 @@ struct TargetingController
 
 
     static bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
-    bool SkillCanTarget(int);   // 0x00000001405E5950
+    bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
 };
 
 extern Fn_14070D040 g_0000000149978310[];   // 0x0000000149978310
@@ -75,7 +76,7 @@ int sub_000000014070C7A0(UNIT* pArg1, void* pArg2)
         return nLocal1;
     TargetingController* pLocal2;
     int nLocal3;
-    if (sub_0000000140336790() && !(pLocal2 = (TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0()), (nLocal3 = sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp", 0x6C4), pLocal2->SkillCanTarget(nLocal3))))
+    if (sub_0000000140336790() && !(pLocal2 = (TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0()), (nLocal3 = sub_00000001409D54B0(pArg2, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\PlrSkills.cpp", 0x6C4), pLocal2->SkillCanTarget((SKILL_TYPE)nLocal3))))
         return 9;
     if (!sub_00000001407105C0(pArg1, (Object_1407105C0**)pArg2))
         return 9;

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 88 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include <new>
 #include "D2R/TableRows.h"
@@ -385,7 +386,6 @@ extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 extern Object_1404A13E0 g_0000000149956C70[];   // 0x0000000149956C70
 // iblis: differs the same type under the one name it has in these files
 extern unsigned char g_0000000149947544;   // 0x0000000149947544
-extern char g_0000000145BFC8D0[];   // 0x0000000145BFC8D0
 extern Object_1404A3AF0 g_0000000149956D68[];   // 0x0000000149956D68
 extern int g_0000000149D5E1C4;   // 0x0000000149D5E1C4
 extern int g_0000000149D5E1C8;   // 0x0000000149D5E1C8
@@ -1059,8 +1059,8 @@ bool sub_00000001404A13E0(UNIT* pArg1)
 // 0x00000001404A1460
 void UnitProcessPlayerModeSimulation(UNIT* pArg1)
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BFC8D0, 1);
+#line 648 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"
+    ZoneScoped;
     int nLocal2 = 0;
     void* pLocal3 = UnitGetPath(pArg1);
     if (((Object_1404A13E0*)g_0000000149956C70)[(*(unsigned int*)&pArg1->dwAnimMode)].n00 == 1)
@@ -1185,7 +1185,6 @@ void UnitProcessPlayerModeSimulation(UNIT* pArg1)
         ITEM_RefreshUnitEquipment(pArg1);
         UNITS_SetFlag(pArg1, 0x200000, 0);
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404A1940

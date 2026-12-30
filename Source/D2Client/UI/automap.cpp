@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 133 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -1074,7 +1075,6 @@ extern char g_0000000149D3B338[];   // 0x0000000149D3B338
 extern unsigned int g_0000000149D3D4F8;   // 0x0000000149D3D4F8
 extern long long g_0000000149D3D4D0;   // 0x0000000149D3D4D0
 extern int g_0000000149D3B2D0;   // 0x0000000149D3B2D0
-extern char g_0000000145BE8618[];   // 0x0000000145BE8618
 extern int g_0000000149D3D4D8;   // 0x0000000149D3D4D8
 extern int g_0000000149D3DBD4;   // 0x0000000149D3DBD4
 extern int g_0000000149D3DBD8;   // 0x0000000149D3DBD8
@@ -1500,17 +1500,15 @@ int sub_0000000140412200(int nArg1)
 // 0x0000000140412310
 void AutoMapUpdate()
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BE8618, 1);
+#line 1639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\automap.cpp"
+    ZoneScoped;
     if (sub_0000000140404390())
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     if (g_0000000149D3D4D8 != 0)
     {
         --g_0000000149D3D4D8;
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     UNIT* pLocal2 = UnitGetControl(UnitGetControlIndex());
@@ -1543,7 +1541,6 @@ void AutoMapUpdate()
             }
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140412560

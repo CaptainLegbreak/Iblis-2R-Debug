@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/Environment share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -17,7 +18,7 @@ struct D2DrlgActStrc;
 struct Object_1403B12F0;
 
 // Env.cpp
-int EnvironmentProcess(unsigned char nArg1, void* pArg2, ROOM* pArg3, float fArg4);   // 0x0000000140A09C40
+int EnvironmentProcess(GameVersion nArg1, ACT* pArg2, ROOM* pArg3, const float fArg4);   // 0x0000000140A09C40
 int sub_0000000140A09D70(void* pArg1, int nArg2);   // 0x0000000140A09D70
 void sub_0000000140A09E70(void* pArg1, float* pArg2, float* pArg3, float* pArg4, int* pArg5);   // 0x0000000140A09E70
 void sub_0000000140A09F10(void* pArg1, unsigned char* pArg2, unsigned char* pArg3, unsigned char* pArg4);   // 0x0000000140A09F10
@@ -39,8 +40,6 @@ void* sub_0000000140A0C1A0(void* pArg1);   // 0x0000000140A0C1A0
 void* sub_0000000140A0CC20(Object_1403B12F0* pArg1);   // 0x0000000140A0CC20
 
 // outside the folder
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_000000014057FC10(void*, void*);   // 0x000000014057FC10
 int RoomGetLevelID(ROOM*);   // 0x000000014090C630
 void* sub_000000014090D9B0(void*);   // 0x000000014090D9B0

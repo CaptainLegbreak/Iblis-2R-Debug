@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 35 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include "D2UI/UISystem.h"
 #include "D2R/TableRows.h"
@@ -155,7 +156,6 @@ extern unsigned char g_0000000149DCCFC2;   // 0x0000000149DCCFC2
 extern unsigned char g_0000000149DCCFE9;   // 0x0000000149DCCFE9
 extern int g_0000000149DCCFF4;   // 0x0000000149DCCFF4
 extern int g_0000000149DCCFB4;   // 0x0000000149DCCFB4
-extern char g_0000000145C37340[];   // 0x0000000145C37340
 extern int g_0000000149967A00;   // 0x0000000149967A00
 extern int g_0000000149967A04;   // 0x0000000149967A04
 extern int g_0000000149DCCFB8;   // 0x0000000149DCCFB8
@@ -271,8 +271,8 @@ void sub_000000014057BE70(void* pArg1)
 // 0x000000014057BEE0
 void QuestUpdateFX(float fArg1)
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145C37340, 1);
+#line 1020 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Quest\\QuestsFX.cpp"
+    ZoneScoped;
     if (g_0000000149DCCFB8 != 0)
         sub_000000014057CAE0();
     if (g_0000000149DCCFB4 == 0 && g_0000000149967A00 != -1)
@@ -321,7 +321,6 @@ void QuestUpdateFX(float fArg1)
                 sub_000000014057C860();
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014057C070

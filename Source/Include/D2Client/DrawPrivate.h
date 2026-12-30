@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Draw share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -86,8 +87,8 @@ void sub_00000001404ED300(Registry_1409A3300* pArg1, void* pArg2);   // 0x000000
 void* sub_00000001404EF020(Object_1404EF020* pArg1, Object_1404EF020* pArg2, Object_1404EF020_1* pArg3, float fArg4);   // 0x00000001404EF020
 
 // dFloor.cpp
-void dFloorDraw(void* pArg1);   // 0x00000001407143F0
-void dRoofDraw(void* pArg1);   // 0x0000000140714440
+void dFloorDraw(TVIEWDATA* pArg1);   // 0x00000001407143F0
+void dRoofDraw(TVIEWDATA* pArg1);   // 0x0000000140714440
 void sub_0000000140714910(Object_140715020_2* pArg1, Object_140714910* pArg2);   // 0x0000000140714910
 void sub_0000000140715020(Object_140715020_2* pArg1, Object_140715020* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, int nArg7);   // 0x0000000140715020
 void sub_0000000140715350(Object_140715350* pArg1, int nArg2, int nArg3);   // 0x0000000140715350
@@ -130,15 +131,13 @@ void dSceneTransitionDraw();   // 0x000000014065C7B0
 
 // dWall.cpp
 void sub_0000000140716760(Object_140716760* pArg1);   // 0x0000000140716760
-void dWallPass(Object_14048DE90* pArg1);   // 0x0000000140716820
-void dShadowPass(void* pArg1);   // 0x00000001407169D0
-void dInitWallDraw(unsigned char nArg1);   // 0x0000000140716BD0
+void dWallPass(TVIEWDATA* pArg1);   // 0x0000000140716820
+void dShadowPass(TVIEWDATA* pArg1);   // 0x00000001407169D0
+void dInitWallDraw(GameVersion nArg1);   // 0x0000000140716BD0
 
 // outside the folder
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
-void* ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void sub_000000014033CA50(void*, ...);   // 0x000000014033CA50
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* c_str(void*);   // 0x000000014033DC20

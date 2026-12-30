@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 72 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/IdleOperation.h"
+#include "tracy/Tracy.hpp"
 #include <intrin.h>
 #include <new>
 #include "bc/assert.h"
@@ -432,10 +434,6 @@ struct sub_0000000140385C90
     sub_0000000140385C90();   // 0x0000000140385C90
 };
 
-extern char g_0000000145BDCE68[];   // 0x0000000145BDCE68
-extern char g_0000000145BDCE90[];   // 0x0000000145BDCE90
-extern char g_0000000145BDCEB8[];   // 0x0000000145BDCEB8
-extern char g_0000000145BDCEE0[];   // 0x0000000145BDCEE0
 extern int g_000000014994E96C;   // 0x000000014994E96C
 extern int gnGameType;   // 0x0000000149D2BB1C
 extern char g_0000000149D35310[];   // 0x0000000149D35310
@@ -443,9 +441,6 @@ extern char g_0000000149D35314[];   // 0x0000000149D35314
 extern int g_0000000149D35D48;   // 0x0000000149D35D48
 extern int g_0000000149D35D4C;   // 0x0000000149D35D4C
 extern unsigned char g_0000000149D35D51;   // 0x0000000149D35D51
-extern char g_0000000145BDCDF0[];   // 0x0000000145BDCDF0
-extern char g_0000000145BDCE18[];   // 0x0000000145BDCE18
-extern char g_0000000145BDCE40[];   // 0x0000000145BDCE40
 extern unsigned char g_0000000149D35318;   // 0x0000000149D35318
 extern char g_0000000149D35D38[];   // 0x0000000149D35D38
 extern char g_0000000145BDC2F3[];   // 0x0000000145BDC2F3
@@ -589,49 +584,42 @@ void sub_00000001403E7730(Object_1403E7730* pArg1)
 }
 
 // 0x00000001403E7770
-void* EventSystemUpdate(void* pArg1, int* pArg2)
+IdleOperation EventSystemUpdate(IdleOperation tOperation)
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BDCE68, 1);
+#line 272 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+    ZoneScoped;
     do
     {
-        Object_1403E74B0* p = (Object_1403E74B0*)sub_00000001403E8CC0(*pArg2);
+        Object_1403E74B0* p = (Object_1403E74B0*)sub_00000001403E8CC0(*(int*)&tOperation);
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
         BC_ASSERT(p != nullptr);
         unsigned char nLocal2 = !p->n2C ? true : false;
         if (sub_00000001403EB5F0((Object_14034CA90_2*)(&p->n2C), &nLocal2))
             break;
         Object_1403E74B0* pLocal3 = p;
-        int nLocal4;
-        void* pLocal5 = &nLocal4;
-        int nLocal6;
-        void* pLocal7 = sub_00000001403ED150(pLocal3, &nLocal6, sub_0000000140355A00((Object_140355A00*)pLocal5, (Object_1403D44C0*)(sub_0000000140381F60(pArg2))));
-        sub_0000000140387E10(pArg2, pLocal7);
-        sub_0000000140356B70(&nLocal6);
-    } while (sub_00000001403EC890(pArg2, nullptr));
+        tOperation = (*(IdleCallback*)pLocal3)(blz::move(tOperation));
+    } while (tOperation != nullptr);
     if (g_000000014994E96C == 0 && gnGameType != 5 && gnGameType != 7)
     {
-        Object_140349500 tLocal8;
-        sub_000000014033A3B0(&tLocal8, g_0000000145BDCE90, 1);
+#line 289 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+        ZoneScopedN("Background Sleep");
         sub_0000000143706BB0(10);
-        sub_000000014033AAB0(&tLocal8);
     }
-    Object_140349500 tLocal9;
-    sub_000000014033A3B0(&tLocal9, g_0000000145BDCEB8, 1);
-    UpdateFileWatch();
-    sub_000000014033AAB0(&tLocal9);
+    {
+#line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+        ZoneScopedN("Filewatch update");
+        UpdateFileWatch();
+    }
     Process();
     if (GetGlobalInitParams().memmon)
         sub_0000000143700290();
-    Object_140349500 tLocal10;
-    sub_000000014033A3B0(&tLocal10, g_0000000145BDCEE0, 1);
-    void* pLocal11 = Get();
-    sub_00000001419D0370(pLocal11, 0);
-    sub_000000014033AAB0(&tLocal10);
-    sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)pArg2);
-    sub_000000014033AAB0(&tLocal1);
-    sub_0000000140356B70(pArg2);
-    return pArg1;
+    {
+#line 308 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+        ZoneScopedN("SaveSystem::Update");
+        void* pLocal11 = Get();
+        sub_00000001419D0370(pLocal11, 0);
+    }
+    return tOperation;
 }
 
 // 0x00000001403E7990
@@ -751,9 +739,7 @@ bool sub_00000001403E7F20(int nArg1, void* pArg2, void* pArg3, void* pArg4, void
     switch ((unsigned int)nArg1)
     {
     case 0:
-        int nLocal2;
-        sub_0000000140387E10(g_0000000149D35310, ((void*(*)(void*, Object_140355A00))EventSystemUpdate)(&nLocal2, Object_140355A00((Object_1403D44C0*)((void*(*)(Object_1403E75A0*, Object_140355A00))sub_00000001403E75A0)((Object_1403E75A0*)g_0000000149D35314, Object_140355A00((Object_1403D44C0*)sub_0000000140381F60(g_0000000149D35310))))));
-        sub_0000000140356B70(&nLocal2);
+        *(IdleOperation*)g_0000000149D35310 = EventSystemUpdate(((IdleOperation*)g_0000000149D35314)->Then(blz::move(*(IdleOperation*)g_0000000149D35310)));
         break;
     case 2:
     case 8:
@@ -920,25 +906,27 @@ void sub_00000001403E8680(void* pArg1)
 }
 
 // 0x00000001403E8700
-void EventSystemRun(void* pArg1)
+void EventSystemRun(IdleOperation tOperation)
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BDCDF0, 1);
+#line 221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+    ZoneScoped;
     Process();
-    sub_0000000140387E10(g_0000000149D35310, sub_0000000140381F60(pArg1));
-    while (sub_00000001403EC890((int*)g_0000000149D35310, nullptr))
+    *(IdleOperation*)g_0000000149D35310 = blz::move(tOperation);
+    while (*(IdleOperation*)g_0000000149D35310 != nullptr)
     {
         sub_00000001403ED5A0(nullptr);
         if (0)
             sub_00000001403EAB10(g_0000000149D35D38);
-        Object_140349500 tLocal2;
-        sub_000000014033A3B0(&tLocal2, g_0000000145BDCE18, 1);
-        sub_00000001436F0410();
-        sub_000000014033AAB0(&tLocal2);
-        Object_140349500 tLocal3;
-        sub_000000014033A3B0(&tLocal3, g_0000000145BDCE40, 1);
-        OsControllerUpdate(sub_00000001416CC800());
-        sub_000000014033AAB0(&tLocal3);
+        {
+#line 232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+            ZoneScopedN("OsInputProcessEvents");
+            sub_00000001436F0410();
+        }
+        {
+#line 237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
+            ZoneScopedN("OsControllerUpdate");
+            OsControllerUpdate(sub_00000001416CC800());
+        }
         ((ControllerInputHandler*)sub_0000000140512880())->Update();
         void* pLocal4;
         sub_0000000143829200(&pLocal4);
@@ -959,16 +947,8 @@ void EventSystemRun(void* pArg1)
         }
         if (sub_00000001403C4C80())
             sub_00000001403C4D30();
-        int nLocal9;
-        void* pLocal10 = &nLocal9;
-        int nLocal11;
-        void* pLocal12 = &nLocal11;
-        int nLocal13;
-        sub_0000000140387E10(g_0000000149D35310, EventSystemUpdate(&nLocal13, (int*)(sub_0000000140355A00((Object_140355A00*)pLocal10, (Object_1403D44C0*)(sub_00000001403E75A0((Object_1403E75A0*)g_0000000149D35314, (Object_1403E75A0_3*)(sub_0000000140355A00((Object_140355A00*)pLocal12, (Object_1403D44C0*)(sub_0000000140381F60(g_0000000149D35310))))))))));
-        sub_0000000140356B70(&nLocal13);
+        *(IdleOperation*)g_0000000149D35310 = EventSystemUpdate(((IdleOperation*)g_0000000149D35314)->Then(blz::move(*(IdleOperation*)g_0000000149D35310)));
     }
-    sub_000000014033AAB0(&tLocal1);
-    sub_0000000140356B70(pArg1);
 }
 
 // 0x00000001403E8A00

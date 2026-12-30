@@ -2,6 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 261 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/IdleOperation.h"
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include <initializer_list>
 #include <new>
@@ -1388,8 +1391,6 @@ extern int g_0000000149D566EC;   // 0x0000000149D566EC
 extern void* const g_0000000145B96070[];   // 0x0000000145B96070
 extern int g_0000000149945170;   // 0x0000000149945170
 extern int g_0000000149945174;   // 0x0000000149945174
-extern char g_0000000145B96228[];   // 0x0000000145B96228
-extern char g_0000000145B96250[];   // 0x0000000145B96250
 extern char g_0000000149945180[];   // 0x0000000149945180
 extern void* g_0000000149D2B808;   // 0x0000000149D2B808
 extern void* g_0000000145B95D08[];   // 0x0000000145B95D08
@@ -1422,7 +1423,7 @@ static void* sub_0000000140348D30(void* pArg1, Object_140349E90* pArg2);
 static int sub_0000000140348EF0(int nArg1, void* pArg2);
 static void sub_0000000140349160();
 static void sub_0000000140349330();
-bool sUserLogin(Object_140349500_2* pArg1);
+bool sUserLogin(D2EventParams* pArg1);
 static void* sub_0000000140349810();
 unsigned char sub_0000000140349870(void* pArg1);
 unsigned char sub_00000001403498C0(Object_1403498C0* pArg1);
@@ -1476,7 +1477,6 @@ namespace bcDebugArgs {
 void Truncate(Object_143777E80*);   // 0x0000000143777E80
 }
 void operator delete(void*, unsigned long long);   // 0x00000001437D55F0
-extern int g_0000000141C814A4;
 extern Selection_14047D860 g_0000000141D26548;
 extern Selection_14047D860 g_0000000141D26570;
 extern void** g_0000000141D26558;
@@ -1926,22 +1926,23 @@ void sub_00000001403494C0()
 }
 
 // 0x0000000140349500
-bool sUserLogin(Object_140349500_2* pArg1)
+bool sUserLogin(D2EventParams* pArg1)
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145B96228, 1);
+#line 703 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\WinMain.cpp"
+    ZoneScoped;
     sub_000000014199A3D0((void*)sub_00000001403494C0);
     void* pLocal2 = Get();
-    Object_140349500 tLocal3;
-    sub_000000014033A3B0(&tLocal3, g_0000000145B96250, 1);
-    while (!sub_00000001419D0650(pLocal2, (unsigned int)(UnitGetControlIndex())))
     {
-        sub_00000001419983E0(sub_0000000141998340());
-        void* pLocal4 = sub_00000001403622E0((void*)1);
-        sub_000000014378FC30(pLocal4);
+#line 713 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\WinMain.cpp"
+        ZoneScopedNC("Wait for SaveData containers", 0xEE0000);
+        while (!sub_00000001419D0650(pLocal2, (unsigned int)(UnitGetControlIndex())))
+        {
+            sub_00000001419983E0(sub_0000000141998340());
+            void* pLocal4 = sub_00000001403622E0((void*)1);
+            sub_000000014378FC30(pLocal4);
+        }
     }
-    sub_000000014033AAB0(&tLocal3);
-    if (pArg1->n0C == UnitGetControlIndex())
+    if (((Object_140349500_2*)pArg1)->n0C == UnitGetControlIndex())
     {
         Object_140349500_3 tLocal5;
         Object_140349500_3* pLocal6 = &tLocal5;
@@ -2002,9 +2003,7 @@ bool sUserLogin(Object_140349500_2* pArg1)
             sub_00000001403AC830();
         }
     }
-    bool bLocal26 = true;
-    sub_000000014033AAB0(&tLocal1);
-    return bLocal26;
+    return true;
 }
 
 // 0x0000000140349810
@@ -2167,7 +2166,7 @@ static int sub_0000000140349E90(Object_140349E90* pArg1)
     sub_0000000140F444C0();
     sub_0000000140923D30();
     sub_00000001404211E0();
-    DataTablesInitAll(0);
+    DataTablesInitAll(false);
     sub_000000014095EEC0();
     sub_0000000140923E00(0);
     sub_0000000140F44AC0();
@@ -2304,7 +2303,7 @@ int sub_0000000140349F90(int nArg1, void* pArg2, Object_140349E90* pArg3)
     sub_000000014034BFD0((Object_14034BFD0*)(&tLocal22), tLocal21.n00);
     sub_0000000143C5C8E0(&tLocal22);
     ((sub_0000000140064930_Slot*)(&tLocal22))->sub_0000000140064930_Slot::~sub_0000000140064930_Slot();
-    DataTablesInitAll(0);
+    DataTablesInitAll(false);
     sub_000000014102D010(sub_000000014102CF90());
     sub_0000000143E313D0(0);
     sub_0000000143E312C0();
@@ -2319,9 +2318,7 @@ int sub_0000000140349F90(int nArg1, void* pArg2, Object_140349E90* pArg3)
     sub_0000000140349BB0();
     sub_00000001403A9750(sub_00000001403A96D0());
     sub_000000014035CB50((Object_140355120*)(&nLocal9));
-    int nLocal25;
-    void* pLocal24 = &nLocal25;
-    EventSystemRun(sub_0000000140348450(pLocal24, nLocal23, pArg3));
+    EventSystemRun(((IdleOperation(*)(int, void*))sub_0000000140348450)(nLocal23, pArg3));
     LogWrite("Main", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\WinMain.cpp", 0x51B, "Shutting down...");
     sub_00000001403A9760((Object_1403A9760*)sub_00000001403A96D0());
     sub_000000014102D080((Object_14102D080*)sub_000000014102CF90());

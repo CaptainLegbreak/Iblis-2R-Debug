@@ -1586,7 +1586,7 @@ void sub_0000000140483FE0(int nArg1, int nArg2)
     for (int nLocal1 = 0; nLocal1 < 8; ++nLocal1)
     {
         sub_0000000140482E00(nArg1 + nLocal1, nArg2);
-        UIDrawLoadScreen(0);
+        UIDrawLoadScreen(false);
     }
 }
 

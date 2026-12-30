@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 101 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include <stdarg.h>
 #include <intrin.h>
@@ -513,20 +515,12 @@ struct sub_000000014040D9D0
 {
     sub_000000014040D9D0();   // 0x000000014040D9D0
 };
-class tracy
-{
-public:
-    static float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-};
 
 extern char g_0000000149D3B130[32];   // 0x0000000149D3B130
 // iblis: differs this file reads it as another type
-extern char g_0000000145BE67F0[];   // 0x0000000145BE67F0
 extern char g_0000000145BE4690[];   // 0x0000000145BE4690
 extern int g_0000000149D2BB14;   // 0x0000000149D2BB14
 extern int g_0000000149D3AD28;   // 0x0000000149D3AD28
-extern char g_0000000145BE68F8[];   // 0x0000000145BE68F8
-extern char g_0000000145BE6920[];   // 0x0000000145BE6920
 extern int g_0000000149D2BAE4;   // 0x0000000149D2BAE4
 extern unsigned char g_0000000149D3B150;   // 0x0000000149D3B150
 extern char g_0000000145BDF7B6[];   // 0x0000000145BDF7B6
@@ -866,13 +860,12 @@ void sub_0000000140401D00()
 }
 
 // 0x0000000140403220
-void UIDraw(void* pArg1)
+void UIDraw(TVIEWDATA* pArg1)
 {
-    Object_140349500 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_0000000145BE67F0, 1);
+#line 1413 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
+    ZoneScoped;
     if (sub_00000001404032B0(17))
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_0000000140407630();
@@ -882,7 +875,6 @@ void UIDraw(void* pArg1)
         sub_00000001404B7D40();
     sub_00000001405F9F40(pArg1);
     sub_0000000140408E40();
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404032B0
@@ -1099,10 +1091,10 @@ void sub_0000000140403DD0()
 }
 
 // 0x0000000140403F60
-void UIDrawLoadScreen(unsigned char nArg1)
+void UIDrawLoadScreen(bool nArg1)
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BE68F8, 1);
+#line 3221 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
+    ZoneScoped;
     sub_0000000141003050();
     CursorDraw();
     sub_00000001403691A0();
@@ -1111,7 +1103,6 @@ void UIDrawLoadScreen(unsigned char nArg1)
     {
         if (nArg1)
             ++g_0000000149D3AD28;
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_0000000141003C90();
@@ -1143,14 +1134,13 @@ void UIDrawLoadScreen(unsigned char nArg1)
     sub_0000000143E32EA0();
     sub_000000014036ADF0();
     sub_000000014036AE60();
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140404190
 void UICloseLoadScreen()
 {
-    Object_140349500 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BE6920, 1);
+#line 3327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"
+    ZoneScoped;
     if (sub_0000000140404390())
     {
         LogWrite((void*)((char const*)"Warp"), 1, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ui.cpp"), 0xD03, (void*)((char const*)"Deactivating load screen!"));
@@ -1176,7 +1166,6 @@ void UICloseLoadScreen()
             }
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404043B0

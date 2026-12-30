@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 60 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
@@ -524,6 +526,8 @@ struct TargetingBestArray
 };
 struct TargetingController
 {
+    enum UNIT_TARGET_TYPE : int;
+
     char _unk0x000[0xC20];
     unsigned char nC20;                     // 0xC20
     char _unk0xC21[0x8F];
@@ -533,10 +537,11 @@ struct TargetingController
     char _unk0x1761[0x37];
     unsigned char n1798;                    // 0x1798
 
-    void* GetSelectedTargetForSkill(int);   // 0x00000001405E5080
-    void* GetInteractionTarget(int);        // 0x00000001405E5630
-    bool SkillCanTarget(int);               // 0x00000001405E5950
-    int GetUnitTargetType(void*, void*);    // 0x00000001405E9E40
+    UNIT* GetSelectedTargetForSkill(SKILL_TYPE);   // 0x00000001405E5080
+    UNIT* GetInteractionTarget(unsigned int);   // 0x00000001405E5630
+    bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
+    UNIT* GetLootTarget();                  // 0x00000001405E5800
+    UNIT_TARGET_TYPE GetUnitTargetType(UNIT*, UNIT*);   // 0x00000001405E9E40
     static void LookupSkillTarget(void*, void*, unsigned char, Object_1405E5BD0_3*, Object_1405E5BD0_4*);   // 0x00000001405E5BD0
     static bool UnitTestSelect(Object_1405E6090_3*, void*, UNIT*);   // 0x00000001405E6090
 };
@@ -551,14 +556,9 @@ struct sub_00000001403FF9C0_Value
     void* _unk0x00[1];
 };
 
-extern char g_0000000145C3F7D8[];   // 0x0000000145C3F7D8
-extern char g_0000000145C3F820[];   // 0x0000000145C3F820
 extern unsigned char g_0000000149965150;   // 0x0000000149965150
-extern char g_0000000145C3F848[];   // 0x0000000145C3F848
-extern char g_0000000145C3F870[];   // 0x0000000145C3F870
 extern int g_00000001499557E0;   // 0x00000001499557E0
 extern int g_00000001499557E4;   // 0x00000001499557E4
-extern char g_0000000145C3F9D0[];   // 0x0000000145C3F9D0
 extern char g_000000014996A450[];   // 0x000000014996A450
 
 namespace By_E7BC0
@@ -710,108 +710,100 @@ void* sub_00000001405E4FF0(TargetingController* pArg1, int nArg2)
     {
         Object_1403A8960* pLocal1 = (Object_1403A8960*)sub_000000014051D4C0();
         if (sub_000000014051FFE0((Object_1403A8960*)pLocal1, (unsigned int)nArg2) != -1 && sub_0000000140520030(pLocal1, nArg2) != -1)
-            return GetSelectedTargetForSkill(pArg1, sub_0000000140520030(pLocal1, nArg2));
+            return pArg1->GetSelectedTargetForSkill((SKILL_TYPE)sub_0000000140520030(pLocal1, nArg2));
     }
     void* pLocal2 = sub_0000000140488E00(nArg2);
     return pLocal2;
 }
 
 // 0x00000001405E5080
-void* GetSelectedTargetForSkill(TargetingController* pArg1, int nArg2)
+UNIT* TargetingController::GetSelectedTargetForSkill(SKILL_TYPE nArg2)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C3F7D8, 1);
+#line 223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
     UNIT* playerUnit = UnitGetControl(UnitGetControlIndex());
     if (nArg2 == -1 || !playerUnit)
     {
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
         BC_ASSERT(playerUnit);
-        void* pLocal2 = nullptr;
-        sub_000000014033AAB0(&tLocal1);
-        return pLocal2;
+        return nullptr;
     }
     if (nArg2 == 370 && !sub_0000000140A71480(playerUnit))
     {
-        void* pLocal3 = nullptr;
-        sub_000000014033AAB0(&tLocal1);
-        return pLocal3;
+        return nullptr;
     }
     void* pLocal4 = sub_000000014051D4C0();
     int nLocal5 = nArg2;
     Object_1405E8020* pLocal6 = (Object_1405E8020*)sub_000000014051FF10((Object_1403A8960*)pLocal4, nLocal5);
     if (pLocal6->n18)
     {
-        void* pLocal7 = nullptr;
-        sub_000000014033AAB0(&tLocal1);
-        return pLocal7;
+        return nullptr;
     }
     void* pLocal8 = nullptr;
     float fLocal9 = -1.0f;
     Object_1405EDEB0 tLocal10;
-    sub_00000001405EDEB0((Object_1405EDEB0*)(&tLocal10), &fLocal9, &nArg2, &playerUnit, &pLocal8, pArg1, &pLocal6);
+    sub_00000001405EDEB0((Object_1405EDEB0*)(&tLocal10), &fLocal9, &nArg2, &playerUnit, &pLocal8, this, &pLocal6);
     unsigned char nLocal11 = DungeonTestRoomTown((ROOM*)UnitGetRoom(UnitGetControl(UnitGetControlIndex()))) ? true : false;
     if (pLocal6->n04 != -1)
     {
         void* pLocal12;
-        if (((Object_1405E5080_3*)(pLocal12 = &pArg1->n1798, sub_00000001405EE350(pLocal12, (void*)(long long)pLocal6->n04)))->n04 > 0)
+        if (((Object_1405E5080_3*)(pLocal12 = &this->n1798, sub_00000001405EE350(pLocal12, (void*)(long long)pLocal6->n04)))->n04 > 0)
         {
             for (int nLocal13 = 0; nLocal13 < 12; ++nLocal13)
             {
-                Object_1405EE2F0* pLocal14 = (Object_1405EE2F0*)(&pArg1->nC20);
+                Object_1405EE2F0* pLocal14 = (Object_1405EE2F0*)(&this->nC20);
                 int nLocal15 = ((Object_1405E5080_4*)pLocal14->operator[]((void*)(long long)nLocal13))->n04;
-                Object_1405EE2F0* pLocal16 = (Object_1405EE2F0*)(&pArg1->nC20);
+                Object_1405EE2F0* pLocal16 = (Object_1405EE2F0*)(&this->nC20);
                 int nLocal17 = *(int*)pLocal16->operator[]((void*)(long long)nLocal13);
                 UNIT* pLocal18 = (UNIT*)UnitGetFromId(nLocal17, nLocal15);
                 if (nArg2 != 357 && nLocal13 == 10 && nLocal11 && pLocal18 && DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal18)))
                     pLocal18 = nullptr;
                 void* pLocal19;
-                if (pLocal18 && ((Object_1405E5080_3*)(pLocal19 = &pArg1->n1798, sub_00000001405EE350(pLocal19, (void*)(long long)pLocal6->n04)))->n04 & 1 << nLocal13)
+                if (pLocal18 && ((Object_1405E5080_3*)(pLocal19 = &this->n1798, sub_00000001405EE350(pLocal19, (void*)(long long)pLocal6->n04)))->n04 & 1 << nLocal13)
                 {
-                    Object_1405EE2F0* pLocal20 = (Object_1405EE2F0*)(&pArg1->nC20);
+                    Object_1405EE2F0* pLocal20 = (Object_1405EE2F0*)(&this->nC20);
                     sub_00000001405EE7B0((Object_1405EDEB0*)(&tLocal10), pLocal18, ((Object_1405E5080_6*)pLocal20->operator[]((void*)(long long)nLocal13))->f08, nLocal13);
                 }
             }
         }
-        void* pLocal21 = &pArg1->n1798;
+        void* pLocal21 = &this->n1798;
         if (((Object_1405E5080_3*)sub_00000001405EE350(pLocal21, (void*)(long long)pLocal6->n04))->n06 > 0)
         {
             for (int nLocal22 = 0; nLocal22 < 12; ++nLocal22)
             {
-                Object_1405EE2F0* pLocal23 = (Object_1405EE2F0*)(&pArg1->nCB0);
+                Object_1405EE2F0* pLocal23 = (Object_1405EE2F0*)(&this->nCB0);
                 int nLocal24 = ((Object_1405E5080_8*)pLocal23->operator[]((void*)(long long)nLocal22))->n04;
-                Object_1405EE2F0* pLocal25 = (Object_1405EE2F0*)(&pArg1->nCB0);
+                Object_1405EE2F0* pLocal25 = (Object_1405EE2F0*)(&this->nCB0);
                 int nLocal26 = *(int*)pLocal25->operator[]((void*)(long long)nLocal22);
                 UNIT* pLocal27 = (UNIT*)UnitGetFromId(nLocal26, nLocal24);
                 if (nArg2 != 357 && nLocal22 == 10 && nLocal11 && pLocal27 && DungeonTestRoomTown((ROOM*)UnitGetRoom(pLocal27)))
                     pLocal27 = nullptr;
-                void* pLocal28 = &pArg1->n1798;
-                if (((Object_1405E5080_3*)sub_00000001405EE350(pLocal28, (void*)(long long)pLocal6->n04))->n06 & 1 << nLocal22 && pLocal27 && sub_00000001405E6C70(pArg1, pLocal27, nArg2))
+                void* pLocal28 = &this->n1798;
+                if (((Object_1405E5080_3*)sub_00000001405EE350(pLocal28, (void*)(long long)pLocal6->n04))->n06 & 1 << nLocal22 && pLocal27 && sub_00000001405E6C70(this, pLocal27, nArg2))
                 {
-                    Object_1405EE2F0* pLocal29 = (Object_1405EE2F0*)(&pArg1->nCB0);
+                    Object_1405EE2F0* pLocal29 = (Object_1405EE2F0*)(&this->nCB0);
                     sub_00000001405EE7B0((Object_1405EDEB0*)(&tLocal10), pLocal27, ((Object_1405E5080_10*)pLocal29->operator[]((void*)(long long)nLocal22))->f08, nLocal22);
                 }
             }
         }
     }
-    void* pLocal30 = pLocal8;
-    sub_000000014033AAB0(&tLocal1);
-    return pLocal30;
+    return (UNIT*)pLocal8;
 }
 
 // 0x00000001405E5630
-void* GetInteractionTarget(TargetingController* pArg1, int nArg2)
+UNIT* TargetingController::GetInteractionTarget(unsigned int nArg2)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C3F820, 1);
+#line 352 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
     UNIT* pLocal2 = UnitGetControl(nArg2);
-    UNIT* pLocal3 = (UNIT*)pArg1->GetSelectedTargetForSkill(357);
+    UNIT* pLocal3 = (UNIT*)this->GetSelectedTargetForSkill((SKILL_TYPE)357);
     int nLocal4 = sub_00000001404D1570(sub_0000000140533390());
     if (g_0000000149965150 && nLocal4 != 357)
     {
         unsigned char nLocal5 = 0;
         if (pLocal3)
         {
-            int nLocal6 = pArg1->GetUnitTargetType(pLocal2, pLocal3);
+            int nLocal6 = this->GetUnitTargetType(pLocal2, pLocal3);
             if (nLocal6 == 9)
                 nLocal5 = 1;
             else if (nLocal6 == 2)
@@ -824,39 +816,31 @@ void* GetInteractionTarget(TargetingController* pArg1, int nArg2)
             else if (nLocal6 == 4)
                 nLocal5 = 1;
         }
-        UNIT* pLocal9 = (UNIT*)pArg1->GetSelectedTargetForSkill(nLocal4);
+        UNIT* pLocal9 = (UNIT*)this->GetSelectedTargetForSkill((SKILL_TYPE)nLocal4);
         if (!nLocal5 && pLocal9 && (UNITS_IsInMeleeRange(pLocal2, pLocal9, 0, nullptr) || COMPOSITIsRangedAttack(pLocal2)))
             pLocal3 = nullptr;
     }
-    UNIT* pLocal10 = pLocal3;
-    sub_000000014033AAB0(&tLocal1);
-    return pLocal10;
+    return (UNIT*)pLocal3;
 }
 
 // 0x00000001405E5800
-void* GetLootTarget(TargetingController* pArg1)
+UNIT* TargetingController::GetLootTarget()
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C3F848, 1);
+#line 437 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
     for (int nLocal2 = 0; nLocal2 < 16; ++nLocal2)
     {
         int nLocal3 = sub_00000001404D1570(nLocal2);
         if (nLocal3 == 358)
         {
-            void* pLocal4 = pArg1->GetSelectedTargetForSkill(358);
-            sub_000000014033AAB0(&tLocal1);
-            return pLocal4;
+            return this->GetSelectedTargetForSkill((SKILL_TYPE)358);
         }
         else if (nLocal3 == 370)
         {
-            void* pLocal5 = pArg1->GetSelectedTargetForSkill(370);
-            sub_000000014033AAB0(&tLocal1);
-            return pLocal5;
+            return this->GetSelectedTargetForSkill((SKILL_TYPE)370);
         }
     }
-    void* pLocal6 = nullptr;
-    sub_000000014033AAB0(&tLocal1);
-    return pLocal6;
+    return nullptr;
 }
 
 // 0x00000001405E58D0
@@ -870,28 +854,26 @@ void* sub_00000001405E58D0(Object_1405E58D0* pArg1, int nArg2)
 }
 
 // 0x00000001405E5950
-bool SkillCanTarget(TargetingController* pArg1, int nArg2)
+bool TargetingController::SkillCanTarget(SKILL_TYPE nArg2)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C3F870, 1);
+#line 463 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
     bool bLocal2 = true;
     void* pLocal3 = sub_000000014051D4C0();
     Object_1405E8020* pLocal4 = (Object_1405E8020*)sub_000000014051FF10((Object_1403A8960*)pLocal3, nArg2);
-    if (!pArg1->GetSelectedTargetForSkill(nArg2) && pLocal4->n04 >= 0)
+    if (!this->GetSelectedTargetForSkill((SKILL_TYPE)nArg2) && pLocal4->n04 >= 0)
     {
         void* pLocal5;
-        bool bLocal6 = *(int*)(pLocal5 = &pArg1->n1798, sub_00000001405EE350(pLocal5, (void*)(long long)pLocal4->n04)) == 0;
-        void* pLocal7 = &pArg1->n1798;
+        bool bLocal6 = *(int*)(pLocal5 = &this->n1798, sub_00000001405EE350(pLocal5, (void*)(long long)pLocal4->n04)) == 0;
+        void* pLocal7 = &this->n1798;
         bool bLocal8 = *(int*)sub_00000001405EE350(pLocal7, (void*)(long long)pLocal4->n04) == 8;
-        void* pLocal9 = &pArg1->n1798;
+        void* pLocal9 = &this->n1798;
         void* pLocal10;
-        bool bLocal11 = ((Object_1405E5080_3*)sub_00000001405EE350(pLocal9, (void*)(long long)pLocal4->n04))->n04 & 0x800 || ((Object_1405E5080_3*)(pLocal10 = &pArg1->n1798, sub_00000001405EE350(pLocal10, (void*)(long long)pLocal4->n04)))->n06 & 0x800;
+        bool bLocal11 = ((Object_1405E5080_3*)sub_00000001405EE350(pLocal9, (void*)(long long)pLocal4->n04))->n04 & 0x800 || ((Object_1405E5080_3*)(pLocal10 = &this->n1798, sub_00000001405EE350(pLocal10, (void*)(long long)pLocal4->n04)))->n06 & 0x800;
         if (!bLocal6 && !bLocal8 && !bLocal11)
             bLocal2 = false;
     }
-    bool bLocal12 = bLocal2;
-    sub_000000014033AAB0(&tLocal1);
-    return bLocal12;
+    return bLocal2;
 }
 
 // 0x00000001405E5B30
@@ -902,7 +884,7 @@ unsigned char sub_00000001405E5B30(TargetingController* pArg1, int nArg2)
         return 0;
     UNIT* pLocal2 = UnitGetControl(nArg2);
     int nLocal3 = sub_00000001404D1570(sub_0000000140533390());
-    int nLocal4 = pArg1->GetUnitTargetType(pLocal2, pLocal1);
+    int nLocal4 = pArg1->GetUnitTargetType((UNIT*)pLocal2, (UNIT*)pLocal1);
     switch (nLocal4)
     {
     case 3:
@@ -920,7 +902,7 @@ float sub_00000001405E6020(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3,
 {
     void* pLocal1;
     sub_0000000140391BE0(pArg3, (D2ScreenPosStrc*)(&pLocal1));
-    int nLocal2 = pArg1->GetUnitTargetType(pArg2, pArg3);
+    int nLocal2 = pArg1->GetUnitTargetType((UNIT*)pArg2, (UNIT*)pArg3);
     return sub_00000001405E9990((Object_14040F760*)pArg1, pArg2, &pLocal1, nLocal2, nArg4);
 }
 
@@ -945,7 +927,7 @@ void sub_00000001405E6D20(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3)
         fLocal1 = sub_00000001405EAAC0(pArg1, pArg2, pArg3);
     if (fLocal1 != -1.0f)
     {
-        int nLocal2 = pArg1->GetUnitTargetType(pArg2, pArg3);
+        int nLocal2 = pArg1->GetUnitTargetType((UNIT*)pArg2, (UNIT*)pArg3);
         Object_1405EE2F0* pLocal3 = (Object_1405EE2F0*)(&pArg1->nCB0);
         int nLocal4 = ((Object_1405E6D20*)pLocal3->operator[]((void*)(long long)nLocal2))->n04;
         Object_1405EE2F0* pLocal5 = (Object_1405EE2F0*)(&pArg1->nCB0);
@@ -982,7 +964,7 @@ bool sub_00000001405E6F40(TargetingController* pController, UNIT* pPlayer, UNIT*
         }
     }
 
-    const int nType = pController->GetUnitTargetType(pPlayer, pTarget);
+    const int nType = pController->GetUnitTargetType((UNIT*)pPlayer, (UNIT*)pTarget);
     if (fScore != -1.0f && (nType != 2 || sub_00000001409FF940(pPlayer, pTarget)))
     {
         UNIT* pBest = UnitGetFromId((*(TargetingBestArray*)&pController->nC20)[nType].nUnitId, (*(TargetingBestArray*)&pController->nC20)[nType].nUnitType);
@@ -1823,23 +1805,19 @@ float sub_00000001405E9990(Object_14040F760* pArg1, void* pArg2, void* pArg3, in
 }
 
 // 0x00000001405E9E40
-int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
+TargetingController::UNIT_TARGET_TYPE TargetingController::GetUnitTargetType(UNIT* pArg2, UNIT* pArg3)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C3F9D0, 1);
+#line 1140 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
     if (((UNIT*)pArg3)->eType == 1)
     {
         if (CUNIT_IsUnitDead((UNIT*)pArg3))
         {
-            int nLocal2 = 6;
-            sub_000000014033AAB0(&tLocal1);
-            return nLocal2;
+            return (UNIT_TARGET_TYPE)(6);
         }
         else if (!sub_00000001409F4750(pArg3) && sub_00000001409F46F0(pArg3))
         {
-            int nLocal3 = 5;
-            sub_000000014033AAB0(&tLocal1);
-            return nLocal3;
+            return (UNIT_TARGET_TYPE)(5);
         }
     }
     if (((UNIT*)pArg3)->eType == 0 || ((UNIT*)pArg3)->eType == 1)
@@ -1849,38 +1827,28 @@ int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
             nLocal4 = ROSTERPETS_FindRosterIndex(nLocal4);
         else if (CUNIT_IsUnitDead((UNIT*)pArg3))
         {
-            int nLocal5 = 9;
-            sub_000000014033AAB0(&tLocal1);
-            return nLocal5;
+            return (UNIT_TARGET_TYPE)(9);
         }
         if (nLocal4 == UnitGetIdEx((UNIT*)pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"), 0x48E))
         {
             if (ROSTER_GetPetType(UnitGetIdEx((UNIT*)pArg3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"), 0x490)) == 7)
             {
-                int nLocal6 = 8;
-                sub_000000014033AAB0(&tLocal1);
-                return nLocal6;
+                return (UNIT_TARGET_TYPE)(8);
             }
             else
             {
-                int nLocal7 = 7;
-                sub_000000014033AAB0(&tLocal1);
-                return nLocal7;
+                return (UNIT_TARGET_TYPE)(7);
             }
         }
         if (nLocal4 != -1)
         {
             if (ROSTER_IsSameParty(UnitGetIdEx((UNIT*)pArg2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"), 0x49E), nLocal4))
             {
-                int nLocal8 = 8;
-                sub_000000014033AAB0(&tLocal1);
-                return nLocal8;
+                return (UNIT_TARGET_TYPE)(8);
             }
             else if (sub_00000001409F4750(pArg3) && CUNIT_IsHostileTo((UNIT*)(UnitGetControl(UnitGetControlIndex())), (UNIT*)pArg3, -1))
             {
-                int nLocal9 = 10;
-                sub_000000014033AAB0(&tLocal1);
-                return nLocal9;
+                return (UNIT_TARGET_TYPE)(10);
             }
         }
     }
@@ -1892,33 +1860,21 @@ int GetUnitTargetType(TargetingController* pArg1, void* pArg2, void* pArg3)
     switch (((UNIT*)pArg3)->eType)
     {
     case 0:
-        nLocal14 = 0;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal14;
+      return (UNIT_TARGET_TYPE)(0);
         break;
     case 1:
-        nLocal13 = 1;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal13;
+      return (UNIT_TARGET_TYPE)(1);
         break;
     case 2:
-        nLocal12 = 2;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal12;
+      return (UNIT_TARGET_TYPE)(2);
         break;
     case 4:
-        nLocal11 = 3;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal11;
+      return (UNIT_TARGET_TYPE)(3);
         break;
     case 5:
-        nLocal10 = 4;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal10;
+      return (UNIT_TARGET_TYPE)(4);
     }
-    int nLocal15 = -1;
-    sub_000000014033AAB0(&tLocal1);
-    return nLocal15;
+    return (UNIT_TARGET_TYPE)(-1);
 }
 
 // 0x00000001405EA160

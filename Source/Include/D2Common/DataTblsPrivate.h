@@ -52,7 +52,6 @@ struct Element_140B13A40;
 struct Element_140B2E0A0;
 struct Element_140B594A0;
 struct JobSystem_141974FF0;
-struct Object_14033A3B0;
 struct Object_1403558F0;
 struct Object_140933080_2;
 struct Object_140937150;
@@ -579,7 +578,7 @@ void* sub_0000000140923BE0(unsigned char nArg1, UNIT* pArg2);   // 0x00000001409
 bool sub_0000000140923CC0(void* pArg1);   // 0x0000000140923CC0
 void sub_0000000140923D30();   // 0x0000000140923D30
 void sub_0000000140923E00(unsigned char nArg1);   // 0x0000000140923E00
-void DataTablesInitAll(unsigned char nArg1);   // 0x0000000140924160
+void DataTablesInitAll(bool nArg1);   // 0x0000000140924160
 void* sub_0000000140924630(void* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140924630
 void* sub_00000001409246E0(unsigned char nArg1);   // 0x00000001409246E0
 void* sub_0000000140924710(unsigned char nArg1);   // 0x0000000140924710
@@ -1511,8 +1510,6 @@ void* sub_0000000140335370(void*);   // 0x0000000140335370
 void sub_00000001403353E0(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 int SStrCmpI(void*, void*);   // 0x0000000140335800
-void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 bool sub_000000014033AD00(void*);   // 0x000000014033AD00
 void* sub_000000014033DC20(void*);   // 0x000000014033DC20
 int sub_0000000140340B00(void*, void*, ...);   // 0x0000000140340B00

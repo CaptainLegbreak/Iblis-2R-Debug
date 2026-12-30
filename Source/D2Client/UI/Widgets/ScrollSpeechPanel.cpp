@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "bc/assert.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -11,7 +13,6 @@
 
 struct Buffer;
 struct D2UIWidgetStrc;
-struct Object_14033A3B0;
 struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_1408C77A0_3;
@@ -90,34 +91,15 @@ struct Object_143F8B790_2
     int n114;                               // 0x114
     int n118;                               // 0x118
 };
+struct Object_143F8B790_3
+{
+    char _unk0x00[0x38];
+    int n38;                            // 0x38
+    char _unk0x3C[0x224];
+};
 struct Object_143F8B790
 {
-    char _unk0x00[0x4];
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    char _unk0x0C[0x4];
-    unsigned long long n10;             // 0x10
-    void* p18;                          // 0x18
-    void* p20;                          // 0x20
-    void* p28;                          // 0x28
-    void* p30;                          // 0x30
-    void* p38;                          // 0x38
-    void* p40;                          // 0x40
-    void* p48;                          // 0x48
-    unsigned char n50;                  // 0x50
-    char _unk0x51[0xF];
-    unsigned char n60;                  // 0x60
-    char _unk0x61[0xF];
-    unsigned char n70;                  // 0x70
-    char _unk0x71[0xF];
-    unsigned char n80;                  // 0x80
-    char _unk0x81[0xF];
-    unsigned char n90;                  // 0x90
-    char _unk0x91[0x2F];
-    unsigned char nC0;                  // 0xC0
-    char _unk0xC1[0x37];
-    int nF8;                            // 0xF8
-    char _unk0xFC[0x224];
+    char _unk0x00[0x30];
 };
 struct Object_143F8BD00_4
 {
@@ -149,7 +131,6 @@ struct Widget_in8BD00
 };
 
 extern char g_00000001489D2E42[];   // 0x00000001489D2E42
-extern char g_00000001489D35D0[];   // 0x00000001489D35D0
 extern char g_00000001489D3318[];   // 0x00000001489D3318
 
 
@@ -236,39 +217,36 @@ void sub_0000000143F8B5C0(ScrollSpeechPanel* pThis, Object_14069B370* pArg2)
 }
 
 // 0x0000000143F8B790
-void ScrollSpeechPanel_Draw(ScrollSpeechPanel* pThis)
+void ScrollSpeechPanel::Draw() const
 {
-    Object_143F8B790 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1.n50), g_00000001489D35D0, 1);
-    tLocal1.n10 = strlen((const char*)c_str(&pThis->n8));
-    tLocal1.p18 = c_str(&pThis->n8);
-    sub_000000014069E5D0((Object_140349500*)(&tLocal1.n50), tLocal1.p18, tLocal1.n10);
-    if (!sub_0000000143F8BB10(pThis))
+#line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ScrollSpeechPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((ScrollSpeechPanel*)this)->n8), strlen((const char*)c_str(&((ScrollSpeechPanel*)this)->n8)));
+    if (!sub_0000000143F8BB10(((ScrollSpeechPanel*)this)))
     {
-        sub_000000014033AAB0(&tLocal1.n50);
         return;
     }
-    if ((Object_143F8B790_2*)pThis->p170 && ((Object_143F8B790_2*)pThis->p170)->n10)
+    if ((Object_143F8B790_2*)p170 && ((Object_143F8B790_2*)p170)->n10)
     {
-        tLocal1.p20 = sub_0000000140335370(&tLocal1);
-        tLocal1.p28 = &((Object_143F8B790_2*)pThis->p170)->n11;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal1.n90, tLocal1.p28, (unsigned long long)tLocal1.p20);
-        sub_000000014033DA40(&tLocal1.n90, (void*)"\nSpeech %d / %d\nPixel scroll rate: %d", ((Object_143F8B790_2*)pThis->p170)->n114 + 1, ((Object_143F8B790_2*)pThis->p170)->n118, pThis->n180);
-        sub_000000014040DFB0((Object_14040DFB0*)(&tLocal1.nC0));
-        tLocal1.nF8 = 1;
-        tLocal1.p40 = &tLocal1.n80;
-        tLocal1.p30 = sub_0000000140348800();
-        tLocal1.p38 = sub_0000000140357790((D2PointStrc*)(&tLocal1.p30), 2);
-        tLocal1.n04 = 0;
-        tLocal1.n08 = 0;
-        *(D2RectStrc*)(&tLocal1.n60) = *(D2RectStrc*)sub_000000014040D670((D2RectStrc*)tLocal1.p40, tLocal1.p38, (void*)(*(long long*)((char*)&tLocal1 + 4)));
-        tLocal1.p48 = c_str(&tLocal1.n90);
-        *(D2RectStrc*)(&tLocal1.n70) = *(D2RectStrc*)(&tLocal1.n60);
-        sub_000000014158FB40(tLocal1.p48, &tLocal1.n70, &tLocal1.nC0, g_00000001489D2E42);
-        ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1.n90));
+        Object_143F8B790 tText;
+        unsigned char nAllocator;
+        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tText, &((Object_143F8B790_2*)p170)->n11, (unsigned long long)sub_0000000140335370(&nAllocator));
+        sub_000000014033DA40(&tText, (void*)"\nSpeech %d / %d\nPixel scroll rate: %d", ((Object_143F8B790_2*)p170)->n114 + 1, ((Object_143F8B790_2*)p170)->n118, n180);
+        Object_143F8B790_3 tOptions;
+        sub_000000014040DFB0((Object_14040DFB0*)(&tOptions));
+        tOptions.n38 = 1;
+        D2RectStrc tRect;
+        D2RectStrc tScreen;
+        void* pLocal1 = &tScreen;
+        void* pLocal2 = sub_0000000140348800();
+        void* pLocal3 = sub_0000000140357790((D2PointStrc*)(&pLocal2), 2);
+        tRect = *(D2RectStrc*)((void*(*)(D2RectStrc*, void*, bcVec2i))sub_000000014040D670)((D2RectStrc*)pLocal1, pLocal3, bcVec2i{ 0, 0 });
+        void* pLocal4 = c_str(&tText);
+        D2RectStrc tArea = tRect;
+        sub_000000014158FB40(pLocal4, &tArea, &tOptions, g_00000001489D2E42);
+        ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tText));
     }
-    Draw_1415B0380(pThis);
-    sub_000000014033AAB0(&tLocal1.n50);
+    ((ScrollSpeechPanel*)this)->Draw_1415B0380();
 }
 
 // 0x0000000143F8BB10

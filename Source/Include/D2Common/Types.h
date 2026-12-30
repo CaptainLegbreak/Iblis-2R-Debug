@@ -81,7 +81,6 @@ struct Object_1409A75F0;
 struct Object_1409A9540;
 struct Object_1409A9540_1;
 struct Object_1409A9540_2;
-struct Object_1409AC930;
 struct Object_1409AF590;
 struct Object_1409B58F0;
 struct Object_1409BA470;
@@ -611,11 +610,6 @@ struct Object_140906EB0
 struct Object_140924FB0
 {
     void* _unk0x00[3];
-};
-
-struct Object_1409AC930
-{
-    void* _unk0x00[2];
 };
 
 

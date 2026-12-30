@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 119 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
@@ -1020,7 +1022,6 @@ extern void* g_000000014996FB30;   // 0x000000014996FB30
 // iblis: differs this file reads it as another type
 extern char g_0000000145C4CB01[];   // 0x0000000145C4CB01
 extern char g_0000000145C4CB02[];   // 0x0000000145C4CB02
-extern char g_0000000145C4DFE0[];   // 0x0000000145C4DFE0
 extern int g_000000014996FB18;   // 0x000000014996FB18
 extern int g_000000014996FB1C;   // 0x000000014996FB1C
 extern int gfGameRunning;   // 0x0000000149D2BB08
@@ -1060,7 +1061,6 @@ static void* sub_000000014060B380(Object_140605CF0* pArg1, void** pArg2, void** 
 unsigned char sub_000000014060C830(Object_14060C830_1* pArg1, Object_14060C830* pArg2);
 
 extern "C" unsigned long long strlen(const char*);
-extern const void* g_000000014170CE20[];
 void SystemError_140B46CB0(Object_143FAE2F0* pThis, ErrorCode_1412C7280 tCode, const String_00000001407529B0& tMessage);
 
 // 0x0000000140601530
@@ -1831,13 +1831,12 @@ struct List_14060E560__6
 };
 
 // 0x0000000140603D90
-void SoundInstHandling(unsigned int nArg1)
+void SoundInstHandling(unsigned long nArg1)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145C4DFE0, 1);
+#line 1232 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundInst.cpp"
+    ZoneScoped;
     if (g_0000000149E87500 == 0)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_0000000140605660(nArg1);
@@ -1974,7 +1973,7 @@ void SoundInstHandling(unsigned int nArg1)
                 sub_00000001406059E0((Object_1406059E0*)pLocal17);
                 continue;
             }
-            SoundChannelSetLocation(pLocal17->hChannel, 0);
+            SoundChannelSetLocation((TSOUNDCHANNEL*)pLocal17->hChannel, false);
         }
     }
     for (void* pLocal43 : tLocal2)
@@ -2005,7 +2004,6 @@ void SoundInstHandling(unsigned int nArg1)
     }
     g_0000000149E87508 = nArg1;
     sub_000000014060C0A0(&tLocal2);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001406049E0
@@ -2157,7 +2155,7 @@ void sub_0000000140604E10()
         pLocal6->f30 = 0.0f;
         Object_140604E10_7 tLocal25 = {};
         pLocal6->t1C = tLocal25;
-        SoundChannelSetLocation(pLocal6, 1);
+        SoundChannelSetLocation((TSOUNDCHANNEL*)pLocal6, true);
         if (nLocal11)
             sub_0000000141568520(&pLocal6->n00, nLocal7);
         if (!D2SoundSampleStart(&pLocal6->n00))
@@ -2561,7 +2559,7 @@ static bool sub_0000000140606410(Object_140605AE0* instance, void* pArg2, unsign
         nLocal7 = pLocal1->n97;
         ((Object_140605AE0_in06410*)instance)->n24 = 0;
     }
-    void* pLocal8 = SoundChannelPlay((Object_140604A30*)((Object_140605AE0_in06410*)instance));
+    void* pLocal8 = SoundChannelPlay((TSOUNDINST*)((Object_140605AE0_in06410*)instance));
     ((Object_140605AE0_in06410*)instance)->hChannel = pLocal8;
     if (((Object_140605AE0_in06410*)instance)->hChannel)
         ((Object_140605AE0_in06410*)instance)->n3C = 1;

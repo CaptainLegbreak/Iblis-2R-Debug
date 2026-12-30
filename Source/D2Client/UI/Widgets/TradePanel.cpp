@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -79,22 +80,18 @@ struct sub_00000001408F6AC0
     void* _unk0x00[1];
 };
 
-extern char g_0000000145CB72C0[];   // 0x0000000145CB72C0
 extern char g_0000000145CB7150[];   // 0x0000000145CB7150
 
 
 // 0x00000001408F5140
-void Draw(TradePanel* pThis)
+void TradePanel::Draw() const
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145CB72C0, 1);
-    void* pLocal2 = (void*)strlen((const char*)c_str(&pThis->n8));
-    void* pLocal3 = c_str(&pThis->n8);
-    ((void(*)(void*, void*, void*))sub_000000014069E5D0)(&tLocal1, pLocal3, pLocal2);
+#line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\TradePanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((TradePanel*)this)->n8), strlen((const char*)c_str(&((TradePanel*)this)->n8)));
     PropertyStore* pLocal4 = UISystem::GetPropertyStore();
     if (sub_000000014040C970(pLocal4, (void*)0x58A6C9ACC4942E9C))
-        pThis->Draw_1415B0380();
-    sub_000000014033AAB0(&tLocal1);
+        ((TradePanel*)this)->Draw_1415B0380();
 }
 
 // 0x00000001408F51F0

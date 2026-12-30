@@ -101,9 +101,9 @@ void sub_0000000140536180(int nArg1, UNIT* item);   // 0x0000000140536180
 void CURSOR_SetCursorItemState(UNIT* item);   // 0x0000000140536270
 void sub_0000000140536360();   // 0x0000000140536360
 void CursorDraw();   // 0x0000000140536540
-void CursorDrawItem(void* pArg1);   // 0x0000000140536740
-void CursorDrawIcon(void* pArg1);   // 0x0000000140536900
-void CursorDrawHand(void* pArg1);   // 0x0000000140536A60
+void CursorDrawItem(bcVec2i pArg1);   // 0x0000000140536740
+void CursorDrawIcon(bcVec2i pArg1);   // 0x0000000140536900
+void CursorDrawHand(bcVec2i pArg1);   // 0x0000000140536A60
 void sub_0000000140536CB0(void* pArg1);   // 0x0000000140536CB0
 void sub_0000000140536D50();   // 0x0000000140536D50
 void sub_0000000140536DD0(unsigned char nArg1);   // 0x0000000140536DD0
@@ -297,13 +297,10 @@ void* sub_00000001405F2C20(Object_14046CBB0* pArg1, void* pArg2, int nArg3, int 
 
 // VideoDecoder.cpp
 void* sub_0000000143F983F0(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000143F983F0
-void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F98490_2* image);   // 0x0000000143F98490
 void sub_0000000143F996D0(Object_143F996D0* pArg1);   // 0x0000000143F996D0
 unsigned char sub_0000000143F997B0(Object_143F997B0* pArg1, void* pArg2, unsigned char nArg3, void* pArg4);   // 0x0000000143F997B0
-bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000143F998C0
 
 // VideoReader.cpp
-void VideoReader_FlipBuffers(D2VideoReaderStrc* pArg1, unsigned char nArg2);   // 0x0000000143EC6F10
 void sub_0000000143EC7200(Object_14103D930* pArg1);   // 0x0000000143EC7200
 unsigned char sub_0000000143EC7240(D2VideoReaderStrc* pArg1, void* pArg2);   // 0x0000000143EC7240
 void sub_0000000143EC7320(Object_14103D930* pArg1);   // 0x0000000143EC7320
@@ -341,8 +338,6 @@ void FreeBuffer(Buffer&);   // 0x0000000140335510
 bool sub_0000000140336690();   // 0x0000000140336690
 bool sub_0000000140336790();   // 0x0000000140336790
 void* InlineString16(void*);   // 0x0000000140339830
-void* ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 bool sub_000000014033AD00(void*);   // 0x000000014033AD00
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* c_str(void*);   // 0x000000014033DC20
@@ -397,7 +392,7 @@ void* sub_00000001403EFA10(void*, void*);   // 0x00000001403EFA10
 int sub_00000001403F2ED0();   // 0x00000001403F2ED0
 int sub_00000001403F3050();   // 0x00000001403F3050
 int sub_00000001403F3070();   // 0x00000001403F3070
-void UIDrawLoadScreen(unsigned char);   // 0x0000000140403F60
+void UIDrawLoadScreen(bool);   // 0x0000000140403F60
 bool sub_0000000140404390();   // 0x0000000140404390
 void* sub_0000000140405A10(void*, UNIT*);   // 0x0000000140405A10
 void sub_0000000140405F00(void*, void*, void*, float, Object_14040E680*);   // 0x0000000140405F00

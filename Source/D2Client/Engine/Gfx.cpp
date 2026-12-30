@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 134 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
@@ -30,7 +31,6 @@ struct Interface_14053E7C0;
 struct Interface_14053EBF0;
 struct Interface_14053EBF0_1;
 struct Interface_14053EBF0_2;
-struct Object_14033A3B0;
 struct Object_1403558F0;
 struct Object_140468C10;
 struct Object_14053A070;
@@ -805,16 +805,10 @@ struct Vector_1403B01F0
     Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
     void* _unk0x00[1];
 };
-class tracy
-{
-public:
-    static float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-};
 
 extern char g_0000000149DC74F0[];   // 0x0000000149DC74F0
 extern int g_00000001499557E0;   // 0x00000001499557E0
 extern int g_0000000149965F80;   // 0x0000000149965F80
-extern char g_0000000145C2B8D0[];   // 0x0000000145C2B8D0
 extern int g_0000000149DC75B0;   // 0x0000000149DC75B0
 extern int g_0000000149DC75C0;   // 0x0000000149DC75C0
 extern char g_0000000149DC7448[];   // 0x0000000149DC7448
@@ -831,9 +825,6 @@ extern int g_0000000149DC8B00;   // 0x0000000149DC8B00
 extern char g_0000000149DC7440[];   // 0x0000000149DC7440
 extern char g_0000000149DC73A0[];   // 0x0000000149DC73A0
 extern char g_0000000149DC7590[];   // 0x0000000149DC7590
-extern char g_0000000145C2B650[];   // 0x0000000145C2B650
-extern char g_0000000145C2B880[];   // 0x0000000145C2B880
-extern char g_0000000145C2B8A8[];   // 0x0000000145C2B8A8
 extern Object_140541F50 g_0000000149DC75D0[];   // 0x0000000149DC75D0
 extern unsigned int g_0000000149965F84;   // 0x0000000149965F84
 extern int g_0000000149965F88[];   // 0x0000000149965F88
@@ -871,7 +862,7 @@ static void sub_00000001405415A0(void* pArg1, unsigned char nArg2);
 static void GFX_FreeOverlays(void* pArg1, Object_14053A070* pArg2);
 static int sub_0000000140541700(void* pArg1, int nArg2, int nArg3);
 static void sub_0000000140541C30(UNIT* pArg1, int nArg2, int nArg3);
-static void sProcessMonsterUnit(void* pArg1, int nArg2);
+static void sProcessMonsterUnit(UNIT* pArg1, int nArg2);
 static void sub_0000000140541F50(UNIT* pArg1, int nArg2, int nArg3);
 static void sub_0000000140542110(void* pArg1, int nArg2);
 static void sub_0000000140542170(int nArg1);
@@ -1445,15 +1436,14 @@ void GFX_FillGfxEntries(void* pArg1, unsigned char nArg2)
 // 0x000000014053BB40
 void GFXProcessGameGfxLists(int nArg1)
 {
-    Object_140370600 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_0000000145C2B8D0, 1);
+#line 3292 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
+    ZoneScoped;
     nArg1 = nArg1 == 0 && sub_0000000140FFCA80() ? 0 : 1;
     if (g_0000000149DC75C0 != 0 || (unsigned int)sub_0000000143701630() >= g_0000000149DC75B0 + 600)
     {
         sub_0000000140542170(nArg1);
         g_0000000149DC75B0 = sub_0000000143701630();
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014053BBD0
@@ -2150,7 +2140,7 @@ void sub_000000014053DD30(void* pArg1)
             {
                 nLocal8 = 0;
             }
-            sProcessMonsterUnit(pArg1, nLocal8);
+            sProcessMonsterUnit((UNIT*)pArg1, nLocal8);
         }
     }
     }
@@ -2431,7 +2421,8 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
         return;
     }
     {
-        ProfileZone tLocal1(g_0000000145C2B650, 1);
+#line 481 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
+        ZoneScopedNC("sGFXLoadCofDataFile", 0xEE0000);
         StreamedFilePtr tLocal2(nullptr);
         void* pLocal3 = 0;
         void* pLocal4 = 0;
@@ -3373,33 +3364,32 @@ static void sub_0000000140541C30(UNIT* pArg1, int nArg2, int nArg3)
 }
 
 // 0x0000000140541DF0
-static void sProcessMonsterUnit(void* pArg1, int nArg2)
+static void sProcessMonsterUnit(UNIT* pArg1, int nArg2)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped(&tLocal1, g_0000000145C2B880, 1);
+#line 2135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
+    ZoneScoped;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
-    int nLocal3 = sub_000000014054A220((UNIT*)pArg1);
+    int nLocal3 = sub_000000014054A220(pArg1);
     D2MonStatsExTxt* pLocal4 = (D2MonStatsExTxt*)((void*)sub_00000001403A83B0(nLocal2, nLocal3));
     if (!pLocal4)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
-    Object_140349500 tLocal5;
-    ZoneScoped(&tLocal5, g_0000000145C2B8A8, 1);
-    int nLocal6 = UnitGetMode((UNIT const*)pArg1);
-    unsigned int nLocal7 = 0;
-    for (; nLocal7 < (unsigned int)g_0000000149965FE4; ++nLocal7)
     {
-        int nLocal8 = ((int*)g_0000000149965FA8)[nLocal7];
-        if (pLocal4->flagsF0[nLocal8 >> 3] & ((int*)gdwBitMasks)[nLocal8 & 7])
+#line 2148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
+        ZoneScopedN("sLoadMonsterMode");
+        int nLocal6 = UnitGetMode((UNIT const*)pArg1);
+        unsigned int nLocal7 = 0;
+        for (; nLocal7 < (unsigned int)g_0000000149965FE4; ++nLocal7)
         {
-            bool nLocal9 = nArg2 || nLocal8 != nLocal6 || !sub_0000000140FFCA80();
-            sub_0000000140541C30((UNIT*)pArg1, nLocal8, nLocal9);
+            int nLocal8 = ((int*)g_0000000149965FA8)[nLocal7];
+            if (pLocal4->flagsF0[nLocal8 >> 3] & ((int*)gdwBitMasks)[nLocal8 & 7])
+            {
+                bool nLocal9 = nArg2 || nLocal8 != nLocal6 || !sub_0000000140FFCA80();
+                sub_0000000140541C30(pArg1, nLocal8, nLocal9);
+            }
         }
     }
-    sub_000000014033AAB0(&tLocal5);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140541F50
@@ -3460,7 +3450,7 @@ static void sub_0000000140542170(int nArg1)
             int nLocal8 = nLocal6 % 32;
             ++nLocal6;
             if (nLocal8 != 0)
-                UIDrawLoadScreen(1);
+                UIDrawLoadScreen(true);
         }
         if (g_0000000149DC75C0 == 0 && (unsigned int)sub_0000000143E935E0() >= 30)
             break;
@@ -3479,7 +3469,7 @@ static void sub_0000000140542170(int nArg1)
                     if (nLocal12 == 12 && ((int*)sub_0000000140548E50((Object_140541C30**)g_0000000149DC7440, (void*)(long long)nLocal11))[12] != 0)
                         nLocal13 = 0;
                     if (nLocal13 != 0)
-                        sProcessMonsterUnit(pLocal9, nArg1);
+                        sProcessMonsterUnit((UNIT*)pLocal9, nArg1);
                 }
             }
             else if (nLocal10 == 0)

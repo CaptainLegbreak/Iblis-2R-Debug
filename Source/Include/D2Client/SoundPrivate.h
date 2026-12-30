@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Sound share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -144,14 +145,14 @@ struct Streamer;
 struct Text_140335510;
 
 // SoundChan.cpp
-void* SoundChannelPlay(Object_140604A30* pArg1);   // 0x00000001406C3ED0
+TSOUNDCHANNEL* SoundChannelPlay(TSOUNDINST* pArg1);   // 0x00000001406C3ED0
 void sub_00000001406C4840(Object_1406C4840* pArg1);   // 0x00000001406C4840
 void sub_00000001406C48C0();   // 0x00000001406C48C0
-void SoundChannelSetLocation(Object_1406C4930_1* pArg1, unsigned char nArg2);   // 0x00000001406C4930
+void SoundChannelSetLocation(TSOUNDCHANNEL* pArg1, bool nArg2);   // 0x00000001406C4930
 int sub_00000001406C4D90(Object_1406C4D90* pArg1);   // 0x00000001406C4D90
 bool sub_00000001406C4DD0(Object_1406C4DD0* pArg1);   // 0x00000001406C4DD0
 void SoundChannelHandling();   // 0x00000001406C4E20
-void* SoundChannelFind(int nArg1);   // 0x00000001406C4F50
+TSOUNDCHANNEL* SoundChannelFind(ESOUND nArg1);   // 0x00000001406C4F50
 void sub_00000001406C5080();   // 0x00000001406C5080
 void sub_00000001406C5220(int nValue);   // 0x00000001406C5220
 void sub_00000001406C5270(int nArg1, unsigned char nArg2);   // 0x00000001406C5270
@@ -292,10 +293,10 @@ void sub_00000001406ED430(Object_1406ED430_1* pArg1, void* pArg2);   // 0x000000
 void sub_00000001404210C0(int nArg1);   // 0x00000001404210C0
 void sub_00000001404211E0();   // 0x00000001404211E0
 Item_140CB4170* FindSelected();   // 0x00000001404212A0
-void SoundProcessTick(unsigned int nArg1);   // 0x00000001404212E0
+void SoundProcessTick(unsigned long nArg1);   // 0x00000001404212E0
 int sub_0000000140421580(int nArg1);   // 0x0000000140421580
 int sub_00000001404215C0(int nArg1);   // 0x00000001404215C0
-int SoundSelectRandom(int nArg1, int nArg2);   // 0x0000000140421640
+ESOUND SoundSelectRandom(ESOUND nArg1, ForceRedirectType nArg2);   // 0x0000000140421640
 void sub_00000001404218D0(int nArg1);   // 0x00000001404218D0
 int sub_0000000140421910();   // 0x0000000140421910
 int sub_0000000140421A40(void* pArg1);   // 0x0000000140421A40
@@ -370,7 +371,7 @@ void sub_0000000140603360(int nArg1, unsigned char nArg2);   // 0x00000001406033
 float sub_0000000140603BC0(int nArg1);   // 0x0000000140603BC0
 void sub_0000000140603D00();   // 0x0000000140603D00
 void sub_0000000140603D30();   // 0x0000000140603D30
-void SoundInstHandling(unsigned int nArg1);   // 0x0000000140603D90
+void SoundInstHandling(unsigned long nArg1);   // 0x0000000140603D90
 void* sub_00000001406049E0();   // 0x00000001406049E0
 int sub_0000000140604A30(Object_140604A30* pArg1, Object_140604A30_1* pArg2, int nArg3, int nArg4);   // 0x0000000140604A30
 void sub_0000000140604BC0(int nArg1, int nArg2);   // 0x0000000140604BC0
@@ -441,8 +442,6 @@ void* sub_0000000140335370(void*);   // 0x0000000140335370
 void String_143E5C680(void*, const void*, unsigned long long);   // 0x00000001403353E0
 void FreeBuffer(Buffer&);   // 0x0000000140335510
 void* InlineString16(void*);   // 0x0000000140339830
-void* sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-int sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* c_str(void*);   // 0x000000014033DC20
 int sub_0000000140348780();   // 0x0000000140348780
 int sub_00000001403487C0();   // 0x00000001403487C0

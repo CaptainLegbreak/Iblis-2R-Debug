@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/ProgramTypes.h"
 #include "D2R/SharedPointers.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/Drlg share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -139,7 +140,7 @@ struct Streamer;
 struct sub_0000000143EAE510_Object;
 
 // Activate.cpp
-void DrlgTilingUpdate(unsigned char nArg1, DRLG* pArg2);   // 0x00000001409AC930
+void DrlgTilingUpdate(GameVersion nArg1, DRLG* pArg2);   // 0x00000001409AC930
 void sub_00000001409ACBE0(unsigned char nArg1, void* pArg2, void* pArg3);   // 0x00000001409ACBE0
 int sub_00000001409ACC60(unsigned char nArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409ACC60
 void sub_00000001409ACD20(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, int nArg5, DRLG_ROOM* pArg6);   // 0x00000001409ACD20
@@ -477,8 +478,6 @@ void sub_0000000140B75D30(Object_140B75D30* pArg1);   // 0x0000000140B75D30
 // outside the folder
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-void* ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 int sub_0000000140343AD0(void*, int);   // 0x0000000140343AD0

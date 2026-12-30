@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 30 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
 #include <initializer_list>
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
@@ -370,7 +371,7 @@ struct SharedRef_1407E4300
 };
 struct TargetingController
 {
-    bool SkillCanTarget(int);   // 0x00000001405E5950
+    bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
 };
 struct TypeField
 {
@@ -940,7 +941,7 @@ void sub_0000000140741020(SkillSelectButtonWidget* pArg1, int nArg2)
     }
     TargetingController* pLocal11 = (TargetingController*)sub_00000001403A8AB0(sub_000000014051D4C0());
     Object_140741020 tLocal12;
-    if (!pLocal11->SkillCanTarget(nArg2) || bLocal8)
+    if (!pLocal11->SkillCanTarget((SKILL_TYPE)nArg2) || bLocal8)
     {
         tLocal12 = (*(Object_140741020*)&(pArg1)->m_invalidTint.r);
         (pArg1)->nC14 = 1;

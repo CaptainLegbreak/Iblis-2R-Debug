@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 43 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include "bc/assert.h"
 #include "D2R/Records.h"
@@ -19,7 +20,6 @@ struct Group_140489D40_4;
 struct Group_140489D40_6;
 struct Group_140489D40_7;
 struct Obj1400E9810;
-struct Object_14033A3B0;
 struct Object_140488B70;
 struct Object_140488E00;
 struct Object_140488EC0;
@@ -156,7 +156,6 @@ struct sub_000000014048CB30_Pair
 extern char g_0000000149D56C50[];   // 0x0000000149D56C50
 extern void* g_0000000149D2BAB0;   // 0x0000000149D2BAB0
 extern int g_00000001499557E0;   // 0x00000001499557E0
-extern char g_0000000145BF2A98[];   // 0x0000000145BF2A98
 extern char g_0000000149955A88[];   // 0x0000000149955A88
 extern char g_0000000149D56CEC[];   // 0x0000000149D56CEC
 extern void* g_0000000149D56CF0;   // 0x0000000149D56CF0
@@ -666,10 +665,10 @@ static int sub_0000000140489ED0(int nArg1, int nArg2, UNIT* pArg3)
 }
 
 // 0x0000000140489F30
-void SelectUpdate(int nArg1)
+void SelectUpdate(unsigned int nArg1)
 {
-    Object_140370600 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BF2A98, 1);
+#line 536 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Select.cpp"
+    ZoneScoped;
     unsigned char nLocal2 = 1;
     Object_140489F30_1* pLocal3 = (Object_140489F30_1*)&((Array_14048CD30*)g_0000000149D56C50)->operator[]((unsigned long long)(unsigned int)nArg1);
     if (pLocal3->n01)
@@ -698,13 +697,11 @@ void SelectUpdate(int nArg1)
     void* pLocal10 = UnitGetControl(nArg1);
     if (!pLocal10)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     void* pLocal11 = UnitGetRoom((UNIT*)pLocal10);
     if (!pLocal11)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     if (g_0000000149D56CF0 != pLocal11)
@@ -875,7 +872,6 @@ void SelectUpdate(int nArg1)
     {
         SELECT_SetHoverUnit((unsigned int)nArg1, pLocal14);
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014048A660

@@ -249,7 +249,7 @@ int sub_0000000140B7EA10(int nArg1, D2PathCoordStrc* pArg2, Object_140B7EA10_1* 
 
 // Step.cpp
 int sub_0000000140A651C0(UNIT* pArg1, float fArg2, unsigned char nArg3);   // 0x0000000140A651C0
-void PathStepVisual(UNIT* pArg1, float fArg2, unsigned char nArg3, unsigned char nArg4);   // 0x0000000140A65470
+void PathStepVisual(UNIT* pArg1, float fArg2, bool nArg3, bool nArg4);   // 0x0000000140A65470
 int sub_0000000140A65700(D2DynamicPathStrc* pArg1, UNIT* hUnit, ROOM* pArg3, int nArg4, int nArg5);   // 0x0000000140A65700
 void D2Common_10235_PATH_UpdateRiderPath(void* pArg1, void* pArg2);   // 0x0000000140A65970
 int sub_0000000140A65AC0(UNIT* pArg1);   // 0x0000000140A65AC0
@@ -262,8 +262,6 @@ void* sub_0000000140A68390(UNIT* pArg1);   // 0x0000000140A68390
 float sub_0000000140A69DF0(float* pArg1, float* pArg2, float* pArg3, float fArg4, float fArg5);   // 0x0000000140A69DF0
 
 // outside the folder
-float sub_000000014033A3B0(void*, void*, unsigned char);   // 0x000000014033A3B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_0000000140343850(void*, void*);   // 0x0000000140343850
 int sub_0000000140367DA0();   // 0x0000000140367DA0
 void* sub_0000000140388AC0(float, Object_140388AC0_1*);   // 0x0000000140388AC0

@@ -2,6 +2,9 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 429 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/IdleOperation.h"
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2UI/Widgets.h"
 #include <cstring>
 #include <initializer_list>
@@ -63,7 +66,6 @@ struct Msg2;
 struct Msg;
 struct Object_140077640;
 struct Object_140336000;
-struct Object_14033A3B0;
 struct Object_140355A00;
 struct Object_140356B90;
 struct Object_140367E40;
@@ -151,7 +153,6 @@ struct Object_140371310_7;
 struct Object_1403719D0_1;
 struct Object_1403719D0_5;
 struct Object_1403719D0_8;
-struct Object_140372140_4;
 struct Object_140372EB0_1;
 struct Object_140372EB0_2;
 struct Object_140372EB0_3;
@@ -365,6 +366,10 @@ enum
 };
 
 typedef void (*Fn_14036CC60)(void*, void*);
+struct ControllerInputHandler
+{
+    void Update();                          // 0x0000000140512AE0
+};
 struct Allocator_140335370
 {
     Allocator_140335370();   // 0x0000000140335370
@@ -1196,11 +1201,6 @@ struct Object_140371310_7
 {
     long long _unk0x00[5];
 };
-struct Object_140372140_4
-{
-    Object_140372140_4() = default; Object_140372140_4(int);
-    int _unk0x00, _unk0x04, _unk0x08;
-};
 struct Object_140372EB0_1
 {
     char _unk0x00[0x1460];
@@ -1481,7 +1481,8 @@ struct Object_140384160_GameIdle
 {
     Object_140384160_GameIdle(void*);   // 0x0000000140384160
     Object_140384160_GameIdle(const Object_140384160_GameIdle&);
-    int _unk0x00[3];
+    const char* szText;                     // 0x00
+    unsigned long long nLength;             // 0x08
 };
 struct Object_1403841B0
 {
@@ -2160,7 +2161,6 @@ extern int g_0000000149D2BB14;   // 0x0000000149D2BB14
 extern int g_0000000149D2BB18;   // 0x0000000149D2BB18
 extern int g_0000000149D2C144;   // 0x0000000149D2C144
 extern unsigned char g_0000000149D2C141;   // 0x0000000149D2C141
-extern char g_0000000145BCF1B0[];   // 0x0000000145BCF1B0
 extern int g_0000000149947F74;   // 0x0000000149947F74
 extern int g_0000000149947F78;   // 0x0000000149947F78
 extern int g_0000000149D2BA90;   // 0x0000000149D2BA90
@@ -2192,17 +2192,7 @@ extern unsigned char g_0000000149D2C6A4;   // 0x0000000149D2C6A4
 extern int g_0000000149D2C54C;   // 0x0000000149D2C54C
 extern char g_0000000145B9C576[];   // 0x0000000145B9C576
 extern char g_0000000149D2BB58[];   // 0x0000000149D2BB58
-extern char g_0000000145BCF0B8[];   // 0x0000000145BCF0B8
-extern char g_0000000145BCF0E0[];   // 0x0000000145BCF0E0
-extern char g_0000000145BCF108[];   // 0x0000000145BCF108
-extern char g_0000000145BCF130[];   // 0x0000000145BCF130
 extern short g_0000000149947BC0[];   // 0x0000000149947BC0
-extern char g_0000000145BCF360[];   // 0x0000000145BCF360
-extern char g_0000000145BCF388[];   // 0x0000000145BCF388
-extern char g_0000000145BCF3F8[];   // 0x0000000145BCF3F8
-extern char g_0000000145BCF420[];   // 0x0000000145BCF420
-extern char g_0000000145BCF448[];   // 0x0000000145BCF448
-extern char g_0000000145BCF470[];   // 0x0000000145BCF470
 extern int g_0000000149947548;   // 0x0000000149947548
 extern unsigned int g_000000014994754C;   // 0x000000014994754C
 extern int g_000000014994817C;   // 0x000000014994817C
@@ -2302,7 +2292,7 @@ static unsigned char SrvProcess(int nArg1);
 static void sProcessClientMsgs();
 static void sTestConnection();
 static void sPopulateClientUnits();
-static unsigned char sProcessClientGame(unsigned int nArg1);
+static bool sProcessClientGame(unsigned long nArg1);
 static int GAME_GetLevelBlankScreen();
 static void* sub_0000000140371C70(void* pArg1, void* pArg2);
 static unsigned char sub_00000001403720C0();
@@ -2657,7 +2647,7 @@ void* sub_0000000140368650(void* pArg1)
     Object_140368650_1 tLocal11 = {};
     int nLocal9;
     void* pLocal8 = sub_000000014037EE30(&nLocal6, sub_00000001403827B0(&nLocal9, &nLocal2));
-    void* pLocal10 = sub_000000014037ED10(pLocal8, (void*)((void(*)(void*, void*))GameIdle));
+    void* pLocal10 = sub_000000014037ED10(pLocal8, (void*)GameIdle);
     sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)sub_000000014037ED70(pLocal10, &tLocal11));
     sub_0000000140356B70(&nLocal6);
     return pArg1;
@@ -3966,7 +3956,7 @@ void sub_000000014036C280(unsigned char nArg1, unsigned char nArg2, int nArg3, i
     g_0000000149D2C19F = 0;
     unsigned char nLocal5 = nArg2;
     sub_0000000140404170(nLocal5);
-    UIDrawLoadScreen(1);
+    UIDrawLoadScreen(true);
     memset(g_0000000149D2BAA0, 0, 8);
     ((Object_14036C280*)g_0000000149D2BAA0)->n00 = nArg3;
     ((Object_14036C280*)g_0000000149D2BAA0)->n04 = nArg4;
@@ -4018,7 +4008,7 @@ void sub_000000014036C4E0()
         g_0000000149D2BAB0 = sub_000000014048DB20();
     }
     sub_0000000140403DD0();
-    UIDrawLoadScreen(1);
+    UIDrawLoadScreen(true);
     if (!gnGameType || gnGameType == 6 || gnGameType == 8 || gnGameType == 5 || gnGameType == 7)
     {
         sub_0000000140483680(1);
@@ -4297,8 +4287,8 @@ static void sub_000000014036D1D0(unsigned char nArg1, unsigned char nArg2)
 // 0x000000014036D2F0
 static void sDrawGameScreen(int nArg1)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BCF1B0, 1);
+#line 2755 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+    ZoneScoped;
     unsigned char nLocal2 = (unsigned char)sub_0000000140404390();
     UICloseLoadScreen();
     if (!nLocal2)
@@ -4326,12 +4316,11 @@ static void sDrawGameScreen(int nArg1)
         sub_0000000141000C00((unsigned char)nLocal9, nLocal10, nLocal11);
         if (!PrismStartDraw(GAME_GetLevelBlankScreen(), 0, 0, 0))
         {
-            sub_000000014033AAB0(&tLocal1);
             return;
         }
         sub_00000001416D3F50();
         sub_00000001403F3230();
-        ViewDraw2((Object_140716760*)g_0000000149D2BAB0);
+        ViewDraw2((TVIEWDATA*)g_0000000149D2BAB0);
         if (g_0000000149D2BAB9)
         {
             if (sub_00000001403F3340())
@@ -4352,7 +4341,7 @@ static void sDrawGameScreen(int nArg1)
             sub_000000014051DE20((Object_1403A8960*)pLocal12, nLocal14, pLocal13);
         }
         sub_0000000141003C90();
-        UIDraw(g_0000000149D2BAB0);
+        UIDraw((TVIEWDATA*)g_0000000149D2BAB0);
         D2WinDrawAll();
         if (g_0000000149D2BAB9)
         {
@@ -4492,7 +4481,6 @@ static void sDrawGameScreen(int nArg1)
         PrismEndDraw();
         sub_0000000143E32EA0();
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014036DB00
@@ -5368,8 +5356,8 @@ static unsigned char SrvProcess(int nArg1)
 // 0x0000000140370300
 static void sProcessClientMsgs()
 {
-    Object_140349500 tLocal1;
-    ((void*(*)(Object_14033A3B0*, void*, unsigned char))ZoneScoped)((Object_14033A3B0*)(&tLocal1), g_0000000145BCF0B8, 1);
+#line 1536 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+    ZoneScoped;
     Object_140370300_1 tMain;
     for (void* pLocal2 = 0; Msg tLocal4 = ((Interface_140370300*)sub_0000000140FC3E90())->vf0(&pLocal2);)
     {
@@ -5410,14 +5398,13 @@ static void sProcessClientMsgs()
     }
     FreeBuffer(*(Buffer*)(&tMain.n68));
     sub_0000000140356AD0(&tMain.n38);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140370600
 static void sTestConnection()
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BCF0E0, 1);
+#line 1590 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+    ZoneScoped;
     Object_140370600_1* pLocal2 = (Object_140370600_1*)sub_0000000140FC3E80();
     pLocal2->Slot7();
     int nLocal3 = sub_0000000143701630();
@@ -5440,17 +5427,15 @@ static void sTestConnection()
             GAME_ShowLoadingMessage(7);
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140370770
 static void sPopulateClientUnits()
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BCF108, 1);
+#line 1639 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+    ZoneScoped;
     if (g_0000000149947550 == 0)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     void* pLocal2 = DUNGEON_GetRoomFromAct(gpGlobal_007A0634);
@@ -5465,7 +5450,6 @@ static void sPopulateClientUnits()
         }
         pLocal2 = sub_000000014090DF40(pLocal2);
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140370820
@@ -5481,10 +5465,10 @@ bool sub_0000000140370860(unsigned char nArg1)
 }
 
 // 0x00000001403708C0
-static unsigned char sProcessClientGame(unsigned int nArg1)
+static bool sProcessClientGame(unsigned long nArg1)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BCF130, 1);
+#line 1848 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+    ZoneScoped;
     unsigned char performSimulationUpdate = nArg1 >= sgpGame->dwCurrSimulationTick + 40 ? true : false;
 #line 1851 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     BC_ASSERT(performSimulationUpdate || !sgpGame->newLocalServerTick);
@@ -5500,9 +5484,7 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
             UnitsApplyVisualOffset();
             sgpGame->rTimeScale = fLocal3;
         }
-        unsigned char nLocal4 = 0;
-        sub_000000014033AAB0(&tLocal1);
-        return (unsigned char)nLocal4;
+        return 0;
     }
     sPopulateClientUnits();
     unsigned int nLocal5 = sgpGame->dwCurrVisualTick;
@@ -5554,19 +5536,19 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
     }
     float fLocal16 = sub_0000000140369130();
     void* pLocal17 = UnitGetCenterRoom();
-    DungeonAnimateTiles((Object_14090DC40_1*)pLocal17, fLocal16);
+    DungeonAnimateTiles((ROOM*)pLocal17, fLocal16);
     QuestUpdateFX(sub_0000000140369130());
     GFXProcessGameGfxLists(1);
     float fLocal18 = sub_0000000140369130();
     void* pLocal19 = UnitGetCenterRoom();
     void* pLocal20 = gpGlobal_007A0634;
     unsigned char nLocal21 = GetGlobalInitParams().gameVersion;
-    if (EnvironmentProcess(nLocal21, pLocal20, (ROOM*)pLocal19, fLocal18))
+    if (EnvironmentProcess((GameVersion)nLocal21, (ACT*)pLocal20, (ROOM*)pLocal19, fLocal18))
     {
         sub_000000014039C260();
     }
     void* pLocal22 = sub_000000014090D430((Object_14090D430*)gpGlobal_007A0634);
-    DrlgTilingUpdate(GetGlobalInitParams().gameVersion, (DRLG*)pLocal22);
+    DrlgTilingUpdate((GameVersion)GetGlobalInitParams().gameVersion, (DRLG*)pLocal22);
     AutoMapUpdate();
     Object_1403708C0_6* pLocal23 = (Object_1403708C0_6*)(&sgpGame->dwFrameCount);
     ++pLocal23->n00;
@@ -5574,7 +5556,7 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
     {
         void* pLocal24 = gpGlobal_007A0634;
         unsigned char nLocal25 = GetGlobalInitParams().gameVersion;
-        DungeonRemovePastLevels(nLocal25, pLocal24);
+        DungeonRemovePastLevels((GameVersion)nLocal25, (ACT*)pLocal24);
     }
     sub_000000014049F800();
     sub_0000000140488AE0();
@@ -5583,9 +5565,7 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
     sub_00000001403903D0(pLocal26, &tLocal27);
     sub_0000000143E32EC0();
     sub_0000000143E312C0();
-    unsigned char nLocal28 = 1;
-    sub_000000014033AAB0(&tLocal1);
-    return (unsigned char)nLocal28;
+    return 1;
 }
 
 // 0x0000000140370EC0
@@ -5844,10 +5824,10 @@ static unsigned char sub_00000001403720C0()
 }
 
 // 0x0000000140372140
-void* GameIdle(void* pArg1, void* pArg2)
+IdleOperation GameIdle(IdleOperation tOperation)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BCF360, 1);
+#line 3411 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+    ZoneScoped;
     void* pLocal2 = (void*)TIME_GetNanoseconds();
     static void* s_t149D2C550 = pLocal2;
     void* pLocal3 = sub_00000001403622E0((void*)240);
@@ -5866,7 +5846,7 @@ void* GameIdle(void* pArg1, void* pArg2)
         g_0000000149D2C560 = 1;
     }
     sub_00000001404D1950();
-    ControllerInputHandler_Update(sub_0000000140512880());
+    ((ControllerInputHandler*)sub_0000000140512880())->Update();
     Update_14051DCC0((D2AutomapTilesetStrc*)sub_000000014051D4C0());
     int nLocal6 = UnitGetCenterRoom() && sub_000000014036B460(1);
     void* pLocal7 = sub_0000000142B78350();
@@ -5903,21 +5883,16 @@ void* GameIdle(void* pArg1, void* pArg2)
             sub_0000000141566270();
         }
         UnitsCopyFromSimulationState();
-        Object_140372140_4 tLocal11;
-        ZoneScoped((Object_14033A3B0*)(&tLocal11), g_0000000145BCF388, 1);
-        sub_000000014197A010();
-        sub_000000014033AAB0(&tLocal11);
+        {
+#line 3501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+            ZoneScopedN("PlatformServices::UpdatePlatformServices");
+            sub_000000014197A010();
+        }
         if (sub_00000001403720C0())
         {
-            sub_00000001403E76A0((int*)pArg2, pArg1);
-            sub_000000014033AAB0(&tLocal1);
-            sub_0000000140356B70(pArg2);
-            return pArg1;
+            return tOperation.Next();
         }
-        sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)pArg2);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation;
     }
     sub_000000014038C1E0(sgpGame.operator->(), pLocal5);
     unsigned int dwCurrTick = (unsigned int)(long long)sub_0000000140396220((void*)sgpGame->nTime);
@@ -6024,7 +5999,7 @@ void* GameIdle(void* pArg1, void* pArg2)
     }
     if (sub_0000000140404390() && !sub_000000014036B460(1))
     {
-        UIDrawLoadScreen(1);
+        UIDrawLoadScreen(true);
     }
     if (GetGlobalInitParams().smoketest)
     {
@@ -6032,8 +6007,8 @@ void* GameIdle(void* pArg1, void* pArg2)
     }
     if (GetGlobalInitParams().perftest)
     {
-        Object_140349500 tLocal32;
-        ZoneScoped((Object_14033A3B0*)(&tLocal32), g_0000000145BCF3F8, 1);
+#line 3675 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+        ZoneScopedN("Perftest Processing Work");
         switch (GetGlobalInitParams().perftesttype)
         {
         case 0:
@@ -6048,7 +6023,6 @@ void* GameIdle(void* pArg1, void* pArg2)
         case 3:
             sub_0000000140598330();
         }
-        sub_000000014033AAB0(&tLocal32);
     }
     else
     {
@@ -6059,10 +6033,9 @@ void* GameIdle(void* pArg1, void* pArg2)
     }
     if (GetGlobalInitParams().animcapture)
     {
-        Object_140349500 tLocal33;
-        ZoneScoped((Object_14033A3B0*)(&tLocal33), g_0000000145BCF420, 1);
+#line 3702 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+        ZoneScopedN("Capturing Animations");
         sub_000000014036E5A0();
-        sub_000000014033AAB0(&tLocal33);
     }
     if (gfGameRunning)
     {
@@ -6084,9 +6057,7 @@ void* GameIdle(void* pArg1, void* pArg2)
                 {
                     D2WidgetMessageStrc tLocal34;
                     sub_0000000140385CB0((D2WidgetMessageStrc*)(&tLocal34));
-                    void* pLocal35 = ((void*(*)(Object_140384160_GameIdle))StrGetStringByKey)(Object_140384160_GameIdle((void*)"strOk"));
-                    void* pLocal36 = ((void*(*)(Object_140384160_GameIdle))StrGetStringByKey)(Object_140384160_GameIdle((void*)"strgamefailjoin"));
-                    sub_0000000141590370(pLocal36, pLocal35, &tLocal34, 0);
+                    sub_0000000141590370(((void*(*)(Object_140384160_GameIdle))StrGetStringByKey)(Object_140384160_GameIdle((void*)"strgamefailjoin")), ((void*(*)(Object_140384160_GameIdle))StrGetStringByKey)(Object_140384160_GameIdle((void*)"strOk")), &tLocal34, 0);
                     sub_0000000140356B90((Object_140356B90*)(&tLocal34));
                     sub_0000000143C64A80();
                 }
@@ -6125,16 +6096,18 @@ void* GameIdle(void* pArg1, void* pArg2)
             WaitForAsyncVfxAttributesJob();
             WaitForAsyncTileTerrainJob();
         }
-        Object_140349500 tLocal38;
-        ZoneScoped((Object_14033A3B0*)(&tLocal38), g_0000000145BCF448, 1);
-        sub_000000014197A010();
-        sub_000000014033AAB0(&tLocal38);
-        Object_140349500 tLocal39;
-        ZoneScoped((Object_14033A3B0*)(&tLocal39), g_0000000145BCF470, 1);
-        float fLocal40 = sub_00000001419EA920();
-        void* pLocal41 = sub_0000000140390B90((Object_140390B90*)sub_0000000140A2E750());
-        sub_0000000140390050((Object_140390050_1*)pLocal41, &fLocal40);
-        sub_000000014033AAB0(&tLocal39);
+        {
+#line 3791 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+            ZoneScopedN("PlatformServices::UpdatePlatformServices");
+            sub_000000014197A010();
+        }
+        {
+#line 3798 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
+            ZoneScopedN("OnClientEndFrame");
+            float fLocal40 = sub_00000001419EA920();
+            void* pLocal41 = sub_0000000140390B90((Object_140390B90*)sub_0000000140A2E750());
+            sub_0000000140390050((Object_140390050_1*)pLocal41, &fLocal40);
+        }
         UnitsCopyFromSimulationState();
         sub_000000014036A9D0();
     }
@@ -6146,20 +6119,14 @@ void* GameIdle(void* pArg1, void* pArg2)
     }
     if (sub_00000001403720C0())
     {
-        sub_00000001403E76A0((int*)pArg2, pArg1);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation.Next();
     }
     if (nLocal6 && gfGameRunning && !g_0000000149D2C141)
     {
         g_0000000149D2C141 = 1;
         sub_0000000140390CB0((Object_140390CB0*)sub_0000000140372E60());
     }
-    sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)pArg2);
-    sub_000000014033AAB0(&tLocal1);
-    sub_0000000140356B70(pArg2);
-    return pArg1;
+    return tOperation;
 }
 
 // 0x0000000140372E90

@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 24 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2Common/CmnRand.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
@@ -118,7 +120,6 @@ extern int g_00000001499557E0;   // 0x00000001499557E0
 extern int g_00000001499557E4;   // 0x00000001499557E4
 extern int g_00000001499557F0;   // 0x00000001499557F0
 extern unsigned char g_0000000149D59E00;   // 0x0000000149D59E00
-extern char g_0000000145BF4858[];   // 0x0000000145BF4858
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_0000000149D59EA0;   // 0x0000000149D59EA0
 extern unsigned int g_0000000149D59EA4;   // 0x0000000149D59EA4
@@ -347,14 +348,13 @@ void sub_000000014048E240(Object_14048DE90* pArg1, int nArg2)
 }
 
 // 0x000000014048E2F0
-void ViewDraw2(Object_140716760* pArg1)
+void ViewDraw2(TVIEWDATA* pArg1)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BF4858, 1);
-    Object_140716760* pLocal2 = pArg1;
+#line 720 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\View.cpp"
+    ZoneScoped;
+    Object_140716760* pLocal2 = (Object_140716760*)pArg1;
     if (pLocal2->n0C == 0 && pLocal2->n10 == 0)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     if (sub_00000001416CC9D0())
@@ -381,7 +381,7 @@ void ViewDraw2(Object_140716760* pArg1)
         dLightMapUpdate();
     }
     UNIT* pLocal9 = UnitGetControl(UnitGetControlIndex());
-    dInitWallDraw(UnitGetGameVersion((UNIT const*)pLocal9));
+    dInitWallDraw((GameVersion)(UnitGetGameVersion((UNIT const*)pLocal9)));
     ROOM* pLocal10 = UnitGetRoom(pLocal9);
     if (RoomGetLevelID(pLocal10) == 74)
         sub_000000014048EE20();
@@ -390,7 +390,7 @@ void ViewDraw2(Object_140716760* pArg1)
     else
         sub_000000014048ECB0();
     if (pLocal2->n48 & gdwBitMasks[0])
-        sub_0000000140716760(pArg1);
+        sub_0000000140716760((Object_140716760*)pArg1);
     dFloorDraw(pArg1);
     sub_00000001404924E0();
     if (pLocal2->n48 & gdwBitMasks[3])
@@ -400,7 +400,6 @@ void ViewDraw2(Object_140716760* pArg1)
         dRoofDraw(pArg1);
     sub_00000001404922F0();
     dSceneTransitionDraw();
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014048E560

@@ -89,6 +89,9 @@ Add to this file when something new explains more than one function. One lesson,
   Debug keeps one per type. `match.py` says `DestroyHeld is marked 0x1403B6270 but the original uses 0x1403B62A0`: give each member its own type, with its own
   destructor at the address the brief lists for that call (0x1403B6300, 0x1403AAF30).
 
+- **`tracy::ZoneScoped` at the top of a function** (`0x14033A3B0`, `0x14033AAB0` at the end) is Blizzard's `ZoneScoped;`. The record it is given holds the function's whole signature, its name, file and line;
+  `docs/notes/claude.md` (2026-12-30) says how to read it. With `tracy/Tracy.hpp`, the `#line` and the right parameter types the record comes out equal, so the check proves the signature.
+
 ## Asserts
 
 - A carried-over source that doesn't compile on an assert's name (`'m_pointer': undeclared identifier`): rename the member or parameter to what the assert says.

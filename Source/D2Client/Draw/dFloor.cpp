@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 13 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DrawPrivate.h"
@@ -9,7 +11,6 @@
 
 
 struct D2DrlgActStrc;
-struct Object_14033A3B0;
 struct Object_140714440_2;
 struct Object_140714440_3;
 struct Object_140714440_4;
@@ -147,15 +148,8 @@ struct Object_140715F30
     int n08;                                // 0x08
     int n0C;                                // 0x0C
 };
-class tracy
-{
-public:
-    static float ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
-};
 
-extern char g_0000000145C7EC28[];   // 0x0000000145C7EC28
 extern char g_0000000149E8D680[];   // 0x0000000149E8D680
-extern char g_0000000145C7EC50[];   // 0x0000000145C7EC50
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 extern int g_00000001499557E0;   // 0x00000001499557E0
 
@@ -169,19 +163,18 @@ static int sub_0000000140715F30(Object_140715F30* pArg1, int nArg2, int nArg3);
 
 
 // 0x00000001407143F0
-void dFloorDraw(void* pArg1)
+void dFloorDraw(TVIEWDATA* pArg1)
 {
-    Object_140349500 tLocal1;
-    tracy::ZoneScoped(&tLocal1, g_0000000145C7EC28, 1);
+#line 87 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dFloor.cpp"
+    ZoneScoped;
     sub_0000000140714910((Object_140715020_2*)g_0000000149E8D680, (Object_140714910*)pArg1);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140714440
-void dRoofDraw(void* pArg1)
+void dRoofDraw(TVIEWDATA* pArg1)
 {
-    Object_140370600 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C7EC50, 1);
+#line 392 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dFloor.cpp"
+    ZoneScoped;
     unsigned char nLocal2;
     sub_0000000140490C70(&nLocal2, (void*)"dRoofDraw");
     void* pLocal3 = sub_0000000143701610();
@@ -260,7 +253,6 @@ void dRoofDraw(void* pArg1)
         }
     }
     sub_0000000140490D60(&nLocal2);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140714910

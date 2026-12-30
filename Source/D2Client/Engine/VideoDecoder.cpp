@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <new>
 #include "bc/assert.h"
 #include "intrin.h"
@@ -14,7 +16,6 @@ struct D2VideoDecoderStrc;
 struct Interface_143F98490;
 struct Interface_143F98490_1;
 struct Interface_143F98490_2;
-struct Object_14033A3B0;
 struct Object_142EC00B0;
 struct Object_143F98490_1;
 struct Object_143F98490_3;
@@ -43,6 +44,15 @@ struct TempA;
 struct sub_0000000142E707A0_Record;
 
 
+struct VideoDecoder
+{
+    void DecodeYCbCrBuffer420(vpx_image* image);   // 0x0000000143F98490
+    bool DecodeFrame(const unsigned char* pData, unsigned long long nSize, const unsigned char* pAlpha, unsigned long long nAlphaSize);   // 0x0000000143F998C0
+    static void DecodeYCbCrBuffer420A(Object_143F98AA0_1*, vpx_image*, vpx_image*);   // 0x0000000143F98AA0
+    // iblis: differs the same type under the one name it has in these files
+    static void DecodeYCbCrBuffer444(Object_143F99340_1*, vpx_image*);   // 0x0000000143F99340
+    // iblis: differs the same type under the one name it has in these files
+};
 struct D2VideoDecoderStrc
 {
     char _unk0x00[0x8];
@@ -236,19 +246,8 @@ struct sub_0000000142E707A0_Record
     unsigned char n348;                     // 0x348
 };
 
-extern char g_00000001489D73B0[];   // 0x00000001489D73B0
-extern char g_00000001489D7608[];   // 0x00000001489D7608
-extern char g_00000001489D7630[];   // 0x00000001489D7630
 extern char g_00000001489D7428[];   // 0x00000001489D7428
 
-namespace VideoDecoder { 
-void DecodeYCbCrBuffer420A(Object_143F98AA0_1*, Object_143F98490_2*, Object_143F98490_2*);   // 0x0000000143F98AA0
-// iblis: differs the same type under the one name it has in these files
-}
-namespace VideoDecoder { 
-void DecodeYCbCrBuffer444(Object_143F99340_1*, Object_143F98490_2*);   // 0x0000000143F99340
-// iblis: differs the same type under the one name it has in these files
-}
 
 
 static void sub_0000000143F99A90(void* pArg1);
@@ -283,13 +282,12 @@ void* sub_0000000143F983F0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000143F98490
-void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F98490_2* image)
+void VideoDecoder::DecodeYCbCrBuffer420(vpx_image* image)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489D73B0, 1);
-    if (!pArg1->p80)
+#line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
+    ZoneScoped;
+    if (!((Object_143F98490_1*)this)->p80)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
@@ -298,16 +296,16 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
     BC_ASSERT_TEXT(image->fmt == 258, "image->fmt == VPX_IMG_FMT_I420");
     int nLocal2 = 4;
     unsigned int nLocal3 = image->n18 * 4 + 1023 & 0xFFFFFC00;
-    pArg1->p80->n20 = nLocal3;
-    void* pLocal4 = sub_00000001409A1AB0(&pArg1->p80->n08);
+    ((Object_143F98490_1*)this)->p80->n20 = nLocal3;
+    void* pLocal4 = sub_00000001409A1AB0(&((Object_143F98490_1*)this)->p80->n08);
     if (false)
     {
         sub_00000001403EAB10(&pLocal4);
     }
-    void* pLocal5 = &pArg1->p80->n08;
+    void* pLocal5 = &((Object_143F98490_1*)this)->p80->n08;
     sub_000000014099EA70(pLocal5, (void*)(unsigned long long)(nLocal3 * image->n1C / 4));
-    void* pLocal6 = GetData(&pArg1->p80->n08);
-    if (pLocal4 != sub_00000001409A1AB0(&pArg1->p80->n08) || !pArg1->p80->p00)
+    void* pLocal6 = GetData(&((Object_143F98490_1*)this)->p80->n08);
+    if (pLocal4 != sub_00000001409A1AB0(&((Object_143F98490_1*)this)->p80->n08) || !((Object_143F98490_1*)this)->p80->p00)
     {
         Object_143F98490_4 tLocal7;
         tLocal7.n00 = 0;
@@ -317,20 +315,20 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
         tLocal7.n10 = 0;
         __stosb((unsigned char*)(&tLocal7.n18), 0, 8);
         sub_000000014101D1C0(&tLocal7.n18);
-        tLocal7.n0C = ((int(*)(void*))sub_00000001403D26B0)((void*)((long long)sub_00000001409A1AB0(&pArg1->p80->n08) << 2));
+        tLocal7.n0C = ((int(*)(void*))sub_00000001403D26B0)((void*)((long long)sub_00000001409A1AB0(&((Object_143F98490_1*)this)->p80->n08) << 2));
         sub_000000014101EE10(&tLocal7.n18, (void*)"Cutscene upload");
-        if (pArg1->p80->p00)
+        if (((Object_143F98490_1*)this)->p80->p00)
         {
             void* pLocal8 = &((Object_1404EA4F0_1*)sub_0000000142B782F0())->n348;
-            void* pLocal9 = pArg1->p80->p00;
+            void* pLocal9 = ((Object_143F98490_1*)this)->p80->p00;
             sub_0000000142EC00B0((Object_142EC00B0*)pLocal8, pLocal9);
         }
         void* pLocal10 = ((Object_1404EA4F0_1*)sub_0000000142B782F0())->p10;
         void* pLocal11;
-        ((Interface_143F98490*)pLocal10)->vf2(&pLocal11, &tLocal7, 9, Temp{ pArg1->p80 });
+        ((Interface_143F98490*)pLocal10)->vf2(&pLocal11, &tLocal7, 9, Temp{ ((Object_143F98490_1*)this)->p80 });
     }
     void* pLocal12 = ((Object_1404EA4F0_1*)sub_0000000142B782F0())->p10;
-    pLocal6 = ((Interface_143F98490_1*)pLocal12)->vf13(TempA{ pArg1->p80->p00 }, 0, 0);
+    pLocal6 = ((Interface_143F98490_1*)pLocal12)->vf13(TempA{ ((Object_143F98490_1*)this)->p80->p00 }, 0, 0);
     unsigned int nLocal13 = image->n18;
     int nLocal14 = nLocal13 / 2;
     unsigned int nLocal15 = image->n1C;
@@ -370,8 +368,7 @@ void VideoDecoder_DecodeYCbCrBuffer420(Object_143F98490_1* pArg1, Object_143F984
         sub_000000014378FC10();
     }
     void* pLocal32 = ((Object_1404EA4F0_1*)sub_0000000142B782F0())->p10;
-    ((Interface_143F98490_2*)pLocal32)->vf14(Temp{ pArg1->p80->p00 });
-    sub_000000014033AAB0(&tLocal1);
+    ((Interface_143F98490_2*)pLocal32)->vf14(Temp{ ((Object_143F98490_1*)this)->p80->p00 });
 }
 
 // 0x0000000143F996D0
@@ -416,45 +413,40 @@ unsigned char sub_0000000143F997B0(Object_143F997B0* pArg1, void* pArg2, unsigne
 }
 
 // 0x0000000143F998C0
-bool DecodeFrame(D2VideoDecoderStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
+bool VideoDecoder::DecodeFrame(const unsigned char* pArg2, unsigned long long pArg3, const unsigned char* pArg4, unsigned long long pArg5)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_00000001489D7608, 1);
-    if (!pArg1->p80)
+#line 466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
+    ZoneScoped;
+    if (!((D2VideoDecoderStrc*)this)->p80)
     {
-        bool bLocal2 = false;
-        sub_000000014033AAB0(&tLocal1);
-        return bLocal2;
+        return false;
     }
     void* pLocal3 = nullptr;
-    Object_143F98490_2* pLocal4 = nullptr;
-    Object_140349500 tLocal5;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal5, g_00000001489D7630, 1);
-    if (pArg4)
-        pLocal3 = sub_0000000143F983F0(pArg4, pArg5, &pArg1->n40);
-    pLocal4 = (Object_143F98490_2*)sub_0000000143F983F0(pArg2, pArg3, &pArg1->n08);
-    sub_000000014033AAB0(&tLocal5);
+    vpx_image* pLocal4 = nullptr;
+    {
+#line 476 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoDecoder.cpp"
+        ZoneScopedN("libvpx decoding");
+        if (pArg4)
+            pLocal3 = sub_0000000143F983F0((void*)pArg4, (void*)pArg5, &((D2VideoDecoderStrc*)this)->n40);
+        pLocal4 = (vpx_image*)sub_0000000143F983F0((void*)pArg2, (void*)pArg3, &((D2VideoDecoderStrc*)this)->n08);
+    }
     if (!pLocal4)
     {
-        bool bLocal6 = false;
-        sub_000000014033AAB0(&tLocal1);
-        return bLocal6;
+        return false;
     }
-    pArg1->p80->n24 = (*(int*)&pLocal4->n18);
-    pArg1->p80->n28 = (*(int*)&pLocal4->n1C);
+    ((D2VideoDecoderStrc*)this)->p80->n24 = (*(int*)&pLocal4->n18);
+    ((D2VideoDecoderStrc*)this)->p80->n28 = (*(int*)&pLocal4->n1C);
     int nLocal7 = pLocal4->fmt;
     if (nLocal7 == 258)
     {
-        if (pArg1->n78 && pLocal3)
-            VideoDecoder::DecodeYCbCrBuffer420A((Object_143F98AA0_1*)pArg1, (Object_143F98490_2*)pLocal4, (Object_143F98490_2*)pLocal3);
+        if (((D2VideoDecoderStrc*)this)->n78 && pLocal3)
+            VideoDecoder::DecodeYCbCrBuffer420A((Object_143F98AA0_1*)this, (vpx_image*)pLocal4, (vpx_image*)pLocal3);
         else
-            VideoDecoder_DecodeYCbCrBuffer420((Object_143F98490_1*)pArg1, (Object_143F98490_2*)pLocal4);
+            DecodeYCbCrBuffer420((vpx_image*)pLocal4);
     }
     else if (nLocal7 == 262)
-        VideoDecoder::DecodeYCbCrBuffer444((Object_143F99340_1*)pArg1, (Object_143F98490_2*)pLocal4);
-    bool bLocal8 = true;
-    sub_000000014033AAB0(&tLocal1);
-    return bLocal8;
+        VideoDecoder::DecodeYCbCrBuffer444((Object_143F99340_1*)this, (vpx_image*)pLocal4);
+    return true;
 }
 
 // 0x0000000143F99A90
@@ -536,8 +528,7 @@ unsigned char sub_0000000143F9A870(Object_143F9A870* pArg1, unsigned char nArg2)
 // 0x0000000143F9AAC0
 static void sub_0000000143F9AAC0(Object_143F9A6B0* pArg1, unsigned int nArg2, unsigned int nArg3)
 {
-    Object_140370600 tLocal1;
-    ZoneScoped(&tLocal1, g_00000001489D7428, 1);
+    tracy::ScopedZone ___tracy_scoped_zone((const tracy::SourceLocationData*)g_00000001489D7428);   // line 114; the record names a lambda
     unsigned int nLocal2 = nArg2;
     for (; nLocal2 < nArg3; ++nLocal2)
     {
@@ -597,7 +588,6 @@ static void sub_0000000143F9AAC0(Object_143F9A6B0* pArg1, unsigned int nArg2, un
             pLocal4 = (Object_143F9AAC0_8*)(&pLocal4->n04);
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000143F9B260

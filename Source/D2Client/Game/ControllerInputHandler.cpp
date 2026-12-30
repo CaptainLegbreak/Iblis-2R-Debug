@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 51 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <intrin.h>
 #include "D2UI/UISystem.h"
 #include "D2Client/GamePrivate.h"
@@ -11,7 +12,6 @@
 struct Array_140518B70;
 struct Frame_140517F50_1;
 struct Group_140517F50_6;
-struct Object_14033A3B0;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_140512AE0_3;
@@ -70,6 +70,10 @@ struct Object_14073D6A0;
 struct sub_000000014033A950_Object_in14120;
 
 
+struct ControllerInputHandler
+{
+    void Update();                          // 0x0000000140512AE0
+};
 struct Array_140518B70
 {
     Object_140512D20& operator[](unsigned long long);   // 0x0000000140518B70
@@ -444,7 +448,6 @@ struct sub_000000014033A950_Object_in14120
     void* _unk0x00[2];
 };
 
-extern char g_0000000145C212B0[];   // 0x0000000145C212B0
 extern char g_0000000149D80A48[];   // 0x0000000149D80A48
 extern char g_0000000149964D30[];   // 0x0000000149964D30
 extern int g_0000000149964DDC;   // 0x0000000149964DDC
@@ -474,19 +477,18 @@ struct List_14051AAF0
 };
 
 // 0x0000000140512AE0
-void ControllerInputHandler_Update(void* pArg1)
+void ControllerInputHandler::Update()
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C212B0, 1);
+#line 93 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerInputHandler.cpp"
+    ZoneScoped;
     if (!sub_0000000140336790())
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     void* pLocal2;
     sub_0000000140339D20(&pLocal2, g_0000000149D80A48);
     void* pLocal3 = (void*)TIME_GetNanoseconds();
-    for (Object_140512D20& tLocal7 : *(List_14051AAF0*)pArg1)
+    for (Object_140512D20& tLocal7 : *(List_14051AAF0*)this)
     {
         void* pLocal8 = &tLocal7.n38;
         ((void (*)(void*, void*))(*(Object_140512AE0_3 **)&tLocal7.n38)->p00)(pLocal8, pLocal3);
@@ -500,7 +502,6 @@ void ControllerInputHandler_Update(void* pArg1)
         sub_0000000140736470(pLocal12, pLocal3);
     }
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140512CB0

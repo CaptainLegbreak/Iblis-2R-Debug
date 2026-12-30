@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 189 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/GlobalInitParams.h"
 #include <initializer_list>
 #include <new>
@@ -26,10 +27,8 @@ struct Class_140597370;
 struct Element_1403883C0;
 struct Element_140949CD0;
 struct Joined_tLocal2_tLocal1;
-struct Object_14033A3B0;
 struct Object_140923BE0;
 struct Object_140923CC0;
-struct Object_1409AC930;
 struct Object_140924630;
 struct Object_140924630_1;
 struct Object_140924AD0_1;
@@ -1339,7 +1338,6 @@ struct Array_140949B90
 };
 extern Array_140949B90 g_0000000149E90AD0;   // 0x0000000149E90AD0
 // iblis: differs the four shared pointers themselves; the single sources only take its address
-extern char g_0000000145CC5660[];   // 0x0000000145CC5660
 extern char g_0000000145CC5058[];   // 0x0000000145CC5058
 extern char g_0000000145CC5080[];   // 0x0000000145CC5080
 extern unsigned short g_0000000145CC024C;   // 0x0000000145CC024C
@@ -1374,7 +1372,6 @@ extern char g_0000000145CC02EF[];   // 0x0000000145CC02EF
 extern char g_0000000145CC043A[];   // 0x0000000145CC043A
 extern char g_0000000145CC043B[];   // 0x0000000145CC043B
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern char g_0000000145CC58F8[];   // 0x0000000145CC58F8
 extern char g_0000000149992928[];   // 0x0000000149992928
 extern char g_0000000149992CA8[];   // 0x0000000149992CA8
 extern char g_0000000149992968[];   // 0x0000000149992968
@@ -1529,7 +1526,7 @@ void sub_0000000140923E00(unsigned char nArg1)
 }
 
 // 0x0000000140924160
-void DataTablesInitAll(unsigned char server)
+void DataTablesInitAll(bool server)
 {
     unsigned char nLocal1 = (unsigned char)sub_0000000140388CA0(1);
     for (; nLocal1 < sub_0000000140388CA0(4); ++nLocal1)
@@ -1543,74 +1540,75 @@ void DataTablesInitAll(unsigned char server)
     {
         unsigned char nLocal5;
         sub_0000000140947140(&nLocal5, (void*)"DataTables", (void*)"DataTables");
-        Object_1409AC930 tLocal6;
-        ZoneScoped((Object_14033A3B0*)(&tLocal6), g_0000000145CC5660, 1);
-        D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal4);
+        {
+#line 2156 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
+            ZoneScoped;
+            D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal4);
 #line 2161 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp"
-        BC_ASSERT_NAMED(pLocal7, "dataTable != nullptr", "\"Invalid data tables initialization\"\0server\0", "Invalid data tables initialization", *(bool const*)&server);
-        DATATBLS_LoadSomeTxts(nLocal4);
-        if (server)
-        {
-            sub_0000000140ADF6E0(pLocal7);
-            sub_0000000140AE0180(pLocal7);
+            BC_ASSERT_NAMED(pLocal7, "dataTable != nullptr", "\"Invalid data tables initialization\"\0server\0", "Invalid data tables initialization", *(bool const*)&server);
+            DATATBLS_LoadSomeTxts(nLocal4);
+            if (server)
+            {
+                sub_0000000140ADF6E0(pLocal7);
+                sub_0000000140AE0180(pLocal7);
+            }
+            sub_000000014096C840(nLocal4);
+            sub_000000014096CC50(nLocal4);
+            DATATBLS_LoadItemTypesTxt(nLocal4);
+            sub_0000000140A8EFA0(nLocal4);
+            DATATBLS_LoadPetTypeTxt(nLocal4);
+            sub_0000000140B2BEA0(nLocal4);
+            DATATBLS_LoadItemStatCostTxt(nLocal4);
+            DATATBLS_LoadPropertiesTxt(nLocal4);
+            sub_0000000140B02020(nLocal4);
+            DATATBLS_LoadStatesTxt(nLocal4);
+            DATATBLS_LoadSkills_SkillDescTxt(nLocal4);
+            DATATBLS_LoadCharStatsTxt(nLocal4);
+            sub_000000014095EF90(nLocal4);
+            sub_00000001409624A0(nLocal4);
+            DATATBLS_LoadRareSuffix_PrefixTxt(nLocal4);
+            DATATBLS_LoadUniqueItemsTxt(nLocal4);
+            DATATBLS_LoadSets_SetItemsTxt(nLocal4);
+            DATATBLS_LoadGemsTxt(nLocal4);
+            DATATBLS_LoadBooksTxt(nLocal4);
+            DATATBLS_LoadQualityItemsTxt(nLocal4);
+            DATATBLS_LoadLowQualityItemsTxt(nLocal4);
+            DATATBLS_LoadRunesTxt(nLocal4, server);
+            DATATBLS_LoadItemRatioTxt(nLocal4);
+            DATATBLS_LoadGambleTxt(nLocal4);
+            sub_0000000140B09F20(nLocal4);
+            sub_0000000140B0A190(nLocal4);
+            sub_0000000140B0A2F0(nLocal4);
+            sub_0000000140B0A580(nLocal4);
+            sub_0000000140B0A6B0(nLocal4);
+            DATATBLS_LoadExperienceTxt(nLocal4);
+            pLocal7->p14D8 = sub_0000000140B53280(nLocal4);
+            sub_0000000140A8ED80(nLocal4);
+            sub_00000001409AFE00(nLocal4);
+            sub_00000001409B01A0(nLocal4);
+            DATATBLS_LoadLevelDefsBin(nLocal4);
+            DATATBLS_LoadLevelTypesTxt(nLocal4);
+            sub_0000000140926B40(nLocal4);
+            if (!GetGlobalInitParams().buildbins)
+            {
+                sub_00000001409B5A50(nLocal4);
+            }
+            sub_0000000140A829B0(nLocal4);
+            sub_0000000140B3F3D0(nLocal4);
+            sub_00000001409B3F10(nLocal4, server);
+            sub_00000001409B4810(nLocal4);
+            DATATBLS_LoadLvlMazeTxt(nLocal4);
+            DATATBLS_LoadLvlSubTxt(nLocal4);
+            DATATBLS_LoadAutomapTxt(nLocal4);
+            sub_0000000140A84E20(nLocal4);
+            sub_0000000140A854D0(nLocal4);
+            sub_0000000140B0CF10(nLocal4);
+            sub_0000000140B52430(nLocal4);
+            sub_0000000140B10AE0(nLocal4);
+            sub_0000000140B54070(nLocal4, server);
+            sub_000000014096E880(nLocal4);
+            DATATBLS_LoadDifficultyLevelsTxt(nLocal4);
         }
-        sub_000000014096C840(nLocal4);
-        sub_000000014096CC50(nLocal4);
-        DATATBLS_LoadItemTypesTxt(nLocal4);
-        sub_0000000140A8EFA0(nLocal4);
-        DATATBLS_LoadPetTypeTxt(nLocal4);
-        sub_0000000140B2BEA0(nLocal4);
-        DATATBLS_LoadItemStatCostTxt(nLocal4);
-        DATATBLS_LoadPropertiesTxt(nLocal4);
-        sub_0000000140B02020(nLocal4);
-        DATATBLS_LoadStatesTxt(nLocal4);
-        DATATBLS_LoadSkills_SkillDescTxt(nLocal4);
-        DATATBLS_LoadCharStatsTxt(nLocal4);
-        sub_000000014095EF90(nLocal4);
-        sub_00000001409624A0(nLocal4);
-        DATATBLS_LoadRareSuffix_PrefixTxt(nLocal4);
-        DATATBLS_LoadUniqueItemsTxt(nLocal4);
-        DATATBLS_LoadSets_SetItemsTxt(nLocal4);
-        DATATBLS_LoadGemsTxt(nLocal4);
-        DATATBLS_LoadBooksTxt(nLocal4);
-        DATATBLS_LoadQualityItemsTxt(nLocal4);
-        DATATBLS_LoadLowQualityItemsTxt(nLocal4);
-        DATATBLS_LoadRunesTxt(nLocal4, server);
-        DATATBLS_LoadItemRatioTxt(nLocal4);
-        DATATBLS_LoadGambleTxt(nLocal4);
-        sub_0000000140B09F20(nLocal4);
-        sub_0000000140B0A190(nLocal4);
-        sub_0000000140B0A2F0(nLocal4);
-        sub_0000000140B0A580(nLocal4);
-        sub_0000000140B0A6B0(nLocal4);
-        DATATBLS_LoadExperienceTxt(nLocal4);
-        pLocal7->p14D8 = sub_0000000140B53280(nLocal4);
-        sub_0000000140A8ED80(nLocal4);
-        sub_00000001409AFE00(nLocal4);
-        sub_00000001409B01A0(nLocal4);
-        DATATBLS_LoadLevelDefsBin(nLocal4);
-        DATATBLS_LoadLevelTypesTxt(nLocal4);
-        sub_0000000140926B40(nLocal4);
-        if (!GetGlobalInitParams().buildbins)
-        {
-            sub_00000001409B5A50(nLocal4);
-        }
-        sub_0000000140A829B0(nLocal4);
-        sub_0000000140B3F3D0(nLocal4);
-        sub_00000001409B3F10(nLocal4, server);
-        sub_00000001409B4810(nLocal4);
-        DATATBLS_LoadLvlMazeTxt(nLocal4);
-        DATATBLS_LoadLvlSubTxt(nLocal4);
-        DATATBLS_LoadAutomapTxt(nLocal4);
-        sub_0000000140A84E20(nLocal4);
-        sub_0000000140A854D0(nLocal4);
-        sub_0000000140B0CF10(nLocal4);
-        sub_0000000140B52430(nLocal4);
-        sub_0000000140B10AE0(nLocal4);
-        sub_0000000140B54070(nLocal4, server);
-        sub_000000014096E880(nLocal4);
-        DATATBLS_LoadDifficultyLevelsTxt(nLocal4);
-        sub_000000014033AAB0(&tLocal6);
         sub_0000000140948F80(&nLocal5);
     }
     if (GetGlobalInitParams().generatedocs)

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 37 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/GlobalInitParams.h"
 #include <cstring>
 #include <new>
@@ -44,7 +45,6 @@ struct Interface_143ED4DB0;
 struct LootFilterString;
 struct Message_143ED5940;
 struct Object_140339790;
-struct Object_14033A3B0;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_1403576C0_1;
@@ -627,7 +627,6 @@ struct sub_0000000143ED8E30
 };
 
 extern unsigned char g_000000014B842FC8;   // 0x000000014B842FC8
-extern char g_00000001489B26F8[];   // 0x00000001489B26F8
 extern int g_0000000149E80F1C;   // 0x0000000149E80F1C
 extern char g_00000001489B18CF[];   // 0x00000001489B18CF
 extern char g_000000014ABD0140[];   // 0x000000014ABD0140
@@ -809,46 +808,43 @@ struct List_143500820
 };
 
 // 0x0000000143ED20C0
-void PartyPanel_Draw(PartyPanel* pThis)
+void PartyPanel::Draw() const
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489B26F8, 1);
-    unsigned long long nLocal2 = strlen((const char*)c_str(&pThis->n8));
-    void* pLocal3 = c_str(&pThis->n8);
-    sub_000000014069E5D0((Object_140349500*)(&tLocal1), pLocal3, nLocal2);
-    Draw_1415B0380(pThis);
-    for (Object_143ED20C0_2& tLocal7 : *(List_143500820*)&pThis->n1F0)
+#line 164 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PartyPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((PartyPanel*)this)->n8), strlen((const char*)c_str(&((PartyPanel*)this)->n8)));
+    ((PartyPanel*)this)->Draw_1415B0380();
+    for (Object_143ED20C0_2& tLocal7 : *(List_143500820*)&((PartyPanel*)this)->n1F0)
     {
         if (!UISystem::GetRenderingToHD())
         {
-            void* pLocal8 = pThis->m_listContainer;
+            void* pLocal8 = m_listContainer;
             void* pLocal9 = sub_00000001407BC9C0((ListWidget*)pLocal8, tLocal7.n04);
             if (pLocal9)
             {
                 D2RectStrc tLocal10;
                 sub_000000014069E3F0(pLocal9, &tLocal10);
-                if (sub_00000001415B6E30((Object_1415B69A0*)(&pThis->n198)))
+                if (sub_00000001415B6E30((Object_1415B69A0*)(&((PartyPanel*)this)->n198)))
                 {
                     void* pLocal11;
                     *(int*)((char*)&pLocal11 + 0) = sub_000000014041E520(&tLocal10);
                     *(int*)((char*)&pLocal11 + 4) = sub_000000014041E4B0((Object_14041E4B0*)(&tLocal10));
                     void* pLocal12 = pLocal11;
-                    void* pLocal13 = sub_00000001403576C0((Object_1403576C0_1*)(&pLocal12), (Object_1403576C0_2*)(&pThis->m_partyBarOffset.x));
+                    void* pLocal13 = sub_00000001403576C0((Object_1403576C0_1*)(&pLocal12), (Object_1403576C0_2*)(&((PartyPanel*)this)->m_partyBarOffset.x));
                     Object_140405F00 tLocal14;
                     sub_000000014040DD50((Object_14040DD50*)(&tLocal14));
                     tLocal14.n18 = 0;
-                    void* pLocal15 = &pThis->n198;
+                    void* pLocal15 = &((PartyPanel*)this)->n198;
                     sub_00000001415B6B30((Object_1415B69A0*)pLocal15, (Object_1415B6B30_1*)(&pLocal13), (Object_1415B7510*)(&tLocal14), 1.0f);
                     tLocal14.n18 = 1;
-                    void* pLocal16 = &pThis->n198;
+                    void* pLocal16 = &((PartyPanel*)this)->n198;
                     *(int*)((char*)&pLocal13 + 0) += sub_000000014087AF20(pLocal16, 0);
-                    void* pLocal17 = &pThis->n198;
+                    void* pLocal17 = &((PartyPanel*)this)->n198;
                     sub_00000001415B6B30((Object_1415B69A0*)pLocal17, (Object_1415B6B30_1*)(&pLocal13), (Object_1415B7510*)(&tLocal14), 1.0f);
                 }
             }
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000143ED2370

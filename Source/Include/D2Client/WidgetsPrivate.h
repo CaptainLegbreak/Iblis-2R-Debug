@@ -468,7 +468,6 @@ void* sub_0000000143F50BD0(AttributeBallWidget* pThis);   // 0x0000000143F50BD0
 void sub_0000000143F74790(AutoMapPanel* pThis);   // 0x0000000143F74790
 void sub_0000000143F74AB0(AutoMapPanel* pThis, Object_143F74AB0* pArg2);   // 0x0000000143F74AB0
 void sub_0000000143F74CC0(AutoMapPanel* pThis);   // 0x0000000143F74CC0
-void AutoMapPanel_Draw(AutoMapPanel* pThis);   // 0x0000000143F74D00
 void* sub_0000000143F74FE0();   // 0x0000000143F74FE0
 void sub_0000000143F75A00(AutoMapPanel* pThis, unsigned char nArg2);   // 0x0000000143F75A00
 void* sub_0000000143F76280(AutoMapPanel* pArg1, void* pArg2, void* pArg3);   // 0x0000000143F76280
@@ -576,7 +575,6 @@ void* sub_0000000140727C70(D2PointStrc* pArg1, float fArg2);   // 0x000000014072
 
 // BordersPanel.cpp
 void sub_0000000140896730(BordersPanel* pThis);   // 0x0000000140896730
-void BordersPanel_Draw(BordersPanel* pThis);   // 0x0000000140896890
 void* sub_0000000140896F40();   // 0x0000000140896F40
 void* sub_00000001408976F0(BordersPanel* pArg1, void* pArg2, void* pArg3);   // 0x00000001408976F0
 void sub_00000001408978B0(BordersPanel* pThis);   // 0x00000001408978B0
@@ -596,7 +594,6 @@ void sub_0000000143F82650(CharacterStatLevelUpButtonWidget* pThis);   // 0x00000
 void* sub_0000000143F82E70(CharacterStatLevelUpButtonWidget* pThis, void* pArg2, void* pArg3);   // 0x0000000143F82E70
 
 // CharacterStatsPanel.cpp
-void CharacterStatsPanel_Draw(CharacterStatsPanel* pThis);   // 0x0000000143F77DE0
 void sub_0000000143F781E0(CharacterStatsPanel* pThis, Object_143F781E0* pArg2);   // 0x0000000143F781E0
 void sub_0000000143F784F0(CharacterStatsPanel* pThis);   // 0x0000000143F784F0
 void* sub_0000000143F78770();   // 0x0000000143F78770
@@ -1854,7 +1851,6 @@ void sub_0000000143ED1710(PartyPanel* pThis);   // 0x0000000143ED1710
 float sub_0000000143ED1950(PartyPanel* pThis);   // 0x0000000143ED1950
 void sub_0000000143ED1D50(PartyPanel* pThis);   // 0x0000000143ED1D50
 void sub_0000000143ED1E90(PartyPanel* pThis);   // 0x0000000143ED1E90
-void PartyPanel_Draw(PartyPanel* pThis);   // 0x0000000143ED20C0
 void sub_0000000143ED2370(PartyPanel* pThis, void* pArg2);   // 0x0000000143ED2370
 void* sub_0000000143ED2490();   // 0x0000000143ED2490
 void sub_0000000143ED2B60(PartyPanel* pThis, Object_14069B370* pArg2);   // 0x0000000143ED2B60
@@ -1995,7 +1991,6 @@ void sub_0000000143F8B320(ScrollSpeechPanel* pThis);   // 0x0000000143F8B320
 void sub_0000000143F8B400(ScrollSpeechPanel* pThis);   // 0x0000000143F8B400
 void sub_0000000143F8B560(ScrollSpeechPanel* pThis);   // 0x0000000143F8B560
 void sub_0000000143F8B5C0(ScrollSpeechPanel* pThis, Object_14069B370* pArg2);   // 0x0000000143F8B5C0
-void ScrollSpeechPanel_Draw(ScrollSpeechPanel* pThis);   // 0x0000000143F8B790
 bool sub_0000000143F8BB10(ScrollSpeechPanel* pThis);   // 0x0000000143F8BB10
 void sub_0000000143F8BB60(ScrollSpeechPanel* pThis);   // 0x0000000143F8BB60
 void sub_0000000143F8BD00(ScrollSpeechPanel* pThis, Object_14069B370* pArg2);   // 0x0000000143F8BD00
@@ -2087,7 +2082,6 @@ void* sub_0000000143F68A70(SkillSelectPanel* pArg1, void* pArg2, void* pArg3);  
 void sub_0000000143F68D50(Object_143F68D50* pArg1);   // 0x0000000143F68D50
 
 // SkillsTreePanel.cpp
-void SkillsTreePanel_Draw(SkillsTreePanel* pThis);   // 0x0000000143F44670
 void sub_0000000143F44A80(SkillsTreePanel* pThis, Object_143F44A80* pArg2);   // 0x0000000143F44A80
 void sub_0000000143F44E00(SkillsTreePanel* pThis);   // 0x0000000143F44E00
 void* sub_0000000143F44E70();   // 0x0000000143F44E70
@@ -2120,7 +2114,6 @@ void* sub_0000000143F51F90();   // 0x0000000143F51F90
 void* sub_0000000143F52650(StaminaBarWidget* pThis, void* pArg2, void* pArg3);   // 0x0000000143F52650
 
 // TradePanel.cpp
-void Draw(TradePanel* pThis);   // 0x00000001408F5140
 void sub_00000001408F51F0(TradePanel* pThis, Object_14069B370* pArg2);   // 0x00000001408F51F0
 void* sub_00000001408F52A0();   // 0x00000001408F52A0
 void sub_00000001408F54F0(TradePanel* pThis);   // 0x00000001408F54F0
@@ -2262,9 +2255,7 @@ void* sub_00000001403380C0(void*, void*);   // 0x00000001403380C0
 void* D2Value1414FAA90Strc(void*, void*);   // 0x0000000140339790
 void* sub_0000000140339830(void*);   // 0x0000000140339830
 void* sub_0000000140339D20(void*, void*);   // 0x0000000140339D20
-void* ZoneScoped(void*, void*, unsigned char);   // 0x000000014033A3B0
 float sub_000000014033A5B0(void*);   // 0x000000014033A5B0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 void* sub_000000014033BD10(Object_14033BD10*);   // 0x000000014033BD10
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0
 void* sub_000000014033DA40(void*, void*, ...);   // 0x000000014033DA40

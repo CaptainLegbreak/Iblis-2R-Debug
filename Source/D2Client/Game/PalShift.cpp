@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 18 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/SharedPointers.h"
 #include <cstring>
 #include "bc/assert.h"
@@ -16,7 +17,6 @@ struct Buffer;
 struct IAllocator_415AEB00;
 struct Interface_140499150;
 struct Interface_14049A890;
-struct Object_14033A3B0;
 struct Object_1403558F0;
 struct Object_140498730;
 struct Object_1404989E0;
@@ -185,7 +185,6 @@ extern Object_14049A650* g_0000000149D5BB60;   // 0x0000000149D5BB60
 extern int g_0000000149D5BB68;   // 0x0000000149D5BB68
 extern char g_0000000149D5BB70[];   // 0x0000000149D5BB70
 extern char g_0000000149D5BAB0[];   // 0x0000000149D5BAB0
-extern char g_0000000145BF58A8[];   // 0x0000000145BF58A8
 extern int g_0000000149D5BB6C;   // 0x0000000149D5BB6C
 extern unsigned char* g_0000000149D5D970;   // 0x0000000149D5D970
 extern char g_00000001499564B0[];   // 0x00000001499564B0
@@ -329,7 +328,8 @@ void* PalShiftGetMonsterTable(void* pArg1)
     Object_1404989E0* pLocal3 = &((Object_1404989E0*)g_0000000149D5BAB8)[(unsigned int)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\PalShift.cpp", 336)];
     if (pLocal3->n00)
     {
-        ProfileZone tLocal4(g_0000000145BF58A8, 1);
+#line 340 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\PalShift.cpp"
+        ZoneScopedNC("PalShiftGetMonsterTable blocking", 0xEE0000);
         do
         {
             sub_000000014049ACD0((Object_1403AB0E0*)(&tLocal1));

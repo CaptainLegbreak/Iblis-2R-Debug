@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 72 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
 #include <new>
 #include "D2R/Game.h"
 #include "D2R/TableRows.h"
@@ -976,7 +977,7 @@ void UNITSND_PlayPlayerSpeech(void* pArg1, unsigned short nArg2)
         sub_0000000140354F20(&tLocal7, g_0000000145BFCC9B, Allocator_143E5C680(&nLocal8));
         if (nLocal3 <= 33)
         {
-            nLocal4 = SoundSelectRandom(nLocal4, 1);
+            nLocal4 = SoundSelectRandom((ESOUND)nLocal4, (ForceRedirectType)1);
             if (!sub_0000000140602320(pArg1))
             {
                 SOUNDINST_PlaySound(nLocal4, (UNIT*)pLocal6, nLocal5, 1, 1);
@@ -1242,7 +1243,7 @@ void UNITSND_PlayPlayerSpeech(void* pArg1, unsigned short nArg2)
     }
     if (nLocal4)
     {
-        nLocal4 = SoundSelectRandom(nLocal4, 1);
+        nLocal4 = SoundSelectRandom((ESOUND)nLocal4, (ForceRedirectType)1);
         SOUNDINST_PlaySound(nLocal4, (UNIT*)pLocal6, nLocal5, 1, 0);
     }
 }
@@ -1353,7 +1354,7 @@ void UNITSND_PlayEventSound(int nArg1, unsigned char nArg2, unsigned short nArg3
     {
         if (UNITSND_GetUnitSndType((UNIT*)pLocal1) == 1)
         {
-            int nLocal9 = SoundSelectRandom(UNITSND_GetTauntSound(pLocal1), 1);
+            int nLocal9 = SoundSelectRandom((ESOUND)UNITSND_GetTauntSound(pLocal1), (ForceRedirectType)1);
             SOUNDINST_PlaySound(nLocal9, (UNIT*)pLocal1, 0, 1, 0);
         }
         return;

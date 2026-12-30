@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 11 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/IdleOperation.h"
+#include "tracy/Tracy.hpp"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
 
@@ -12,7 +14,6 @@ struct Interface_1403EFDB0_2;
 struct Interface_1403F0110;
 struct Interface_1403F0110_1;
 struct Msg;
-struct Object_14033A3B0;
 struct Object_140355A00;
 struct Object_1403889E0;
 struct Object_1403EFA50;
@@ -126,14 +127,12 @@ extern char g_0000000149D2BB28[];   // 0x0000000149D2BB28
 extern char g_0000000149D2BB40[];   // 0x0000000149D2BB40
 extern int g_0000000149D35D58;   // 0x0000000149D35D58
 extern int g_0000000149D35D60;   // 0x0000000149D35D60
-extern char g_0000000145BDD5B0[];   // 0x0000000145BDD5B0
 extern int g_0000000149D35D54;   // 0x0000000149D35D54
 extern int g_0000000149D35D5C;   // 0x0000000149D35D5C
-extern char g_0000000145BDD5D8[];   // 0x0000000145BDD5D8
 
 
-static void* AttachIdle(void* pArg1, void* pArg2);
-static void* NetInitIdle(void* pArg1, void* pArg2);
+static IdleOperation AttachIdle(IdleOperation tOperation);
+static IdleOperation NetInitIdle(IdleOperation tOperation);
 static void* sub_00000001403F00C0(void* pArg1, int nArg2, void* pArg3, unsigned short nArg4);
 static void* sub_00000001403F0110(void* pArg1, void* pArg2);
 void* sub_00000001403F2370(void* pArg1, void* pArg2, void* pArg3);
@@ -184,7 +183,7 @@ void* sub_00000001403EFA50(void* pArg1)
     Object_1403EFA50_4 tLocal12 = {};
     Object_1403EFA50_5 tLocal13 = {};
     void* pLocal14 = sub_00000001403F1B10(&nLocal1, &tLocal12);
-    void* pLocal15 = sub_000000014037ED10(pLocal14, (void*)((void(*)(void*, void*))AttachIdle));
+    void* pLocal15 = sub_000000014037ED10(pLocal14, (void*)AttachIdle);
     sub_0000000140355A00(pArg1, sub_00000001403F1B70(pLocal15, &tLocal13));
     sub_0000000140356B70(&nLocal1);
     return pArg1;
@@ -212,27 +211,21 @@ int sub_00000001403EFD50()
 }
 
 // 0x00000001403EFDB0
-static void* AttachIdle(void* pArg1, void* pArg2)
+static IdleOperation AttachIdle(IdleOperation tOperation)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BDD5B0, 1);
+#line 33 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Net.cpp"
+    ZoneScoped;
     if ((unsigned int)(sub_0000000143701630() - g_0000000149D35D54) > 0x2710)
     {
         GAME_ShowLoadingMessage(7);
         g_0000000149D35D5C = 1;
         g_0000000149D2BB10 = 0;
-        sub_00000001403E76A0((int*)pArg2, pArg1);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation.Next();
     }
     void* pLocal2 = sub_0000000140FC3E90();
     if (((Interface_1403EFDB0*)pLocal2)->vf8())
     {
-        sub_00000001403E76A0((int*)pArg2, pArg1);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation.Next();
     }
     void* pLocal3 = sub_0000000140FC3E90();
     if (((Interface_1403EFDB0_1*)pLocal3)->vf7())
@@ -245,44 +238,29 @@ static void* AttachIdle(void* pArg1, void* pArg2)
     }
     if (g_0000000149D2BB10)
     {
-        sub_00000001403E76A0((int*)pArg2, pArg1);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation.Next();
     }
-    sub_0000000140355A00((Object_140355A00*)pArg1, (Object_1403D44C0*)pArg2);
-    sub_000000014033AAB0(&tLocal1);
-    sub_0000000140356B70(pArg2);
-    return pArg1;
+    return tOperation;
 }
 
 // 0x00000001403EFFE0
-static void* NetInitIdle(void* pArg1, void* pArg2)
+static IdleOperation NetInitIdle(IdleOperation tOperation)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145BDD5D8, 1);
+#line 97 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Net.cpp"
+    ZoneScoped;
     int nLocal2 = sub_0000000140FFC750();
     if (nLocal2 == 0)
     {
         GAME_ShowLoadingMessage(7);
         g_0000000149D35D5C = 1;
         g_0000000149D2BB10 = 0;
-        sub_00000001403E76A0(pArg2, pArg1);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation.Next();
     }
     if (nLocal2 == 2)
     {
-        sub_00000001403E76A0(pArg2, pArg1);
-        sub_000000014033AAB0(&tLocal1);
-        sub_0000000140356B70(pArg2);
-        return pArg1;
+        return tOperation.Next();
     }
-    sub_0000000140355A00(pArg1, pArg2);
-    sub_000000014033AAB0(&tLocal1);
-    sub_0000000140356B70(pArg2);
-    return pArg1;
+    return tOperation;
 }
 
 // 0x00000001403F00C0

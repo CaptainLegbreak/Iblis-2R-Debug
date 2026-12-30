@@ -48,7 +48,6 @@ struct Object_140079380;
 struct Object_140335E50;
 struct Object_140335E50_1;
 struct Object_140336000;
-struct Object_14033A3B0;
 struct Object_1403419D0;
 struct Object_1403419D0_1;
 struct Object_140341B30;
@@ -1305,10 +1304,8 @@ void* InlineString16(void*);   // 0x0000000140339830
 void* sub_0000000140339C50(void*, void*, void*);   // 0x0000000140339C50
 void* sub_0000000140339E70(void*, void*);   // 0x0000000140339E70
 void sub_0000000140339ED0(void*, void*, void*);   // 0x0000000140339ED0
-void* ZoneScoped(Object_14033A3B0*, void*, unsigned char);   // 0x000000014033A3B0
 float sub_000000014033A980(void*);   // 0x000000014033A980
 void sub_000000014033A9C0(void*);   // 0x000000014033A9C0
-void sub_000000014033AAB0(void*);   // 0x000000014033AAB0
 bool sub_000000014033ABD0(void*, unsigned char);   // 0x000000014033ABD0
 bool sub_000000014033AD00(void*);   // 0x000000014033AD00
 void* sub_000000014033D8E0(void*, void*);   // 0x000000014033D8E0

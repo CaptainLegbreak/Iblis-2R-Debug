@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 177 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cstdarg>
 #include <cstring>
 #include <string.h>
@@ -52,7 +54,6 @@ struct ROOM;
 struct Object_140A1A010;
 struct Object_140A1A010_1;
 struct Object_140A3EBC0;
-struct Object_1409AC930;
 struct D2GameStrc;
 struct Object_140B97BE0;
 struct Object_140B97F80_1;
@@ -669,7 +670,6 @@ extern short g_00000001499BFA20;   // 0x00000001499BFA20
 extern int g_0000000149E9303C;   // 0x0000000149E9303C
 extern void* sgptGameDataTbl;   // 0x0000000149E93040
 // iblis: differs this file reads it as another type
-extern char g_0000000145D04CE0[];   // 0x0000000145D04CE0
 extern void* g_0000000145D03D30;   // 0x0000000145D03D30
 extern char g_0000000149E93010[];   // 0x0000000149E93010
 // iblis: differs this file reads it as another type
@@ -746,17 +746,6 @@ struct D2MessageCallback
 };
 void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const D2MessageCallback& pfnRetry);   // 0x0000000140DA6910
 // iblis: differs its classes are written out here
-namespace tracy {
-struct SourceLocationData;
-struct ScopedZone
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    ScopedZone(const SourceLocationData* ptLocation, bool bActive);   // 0x000000014033A3B0
-    ~ScopedZone();   // 0x000000014033AAB0
-};
-}
-extern const tracy::SourceLocationData g_0000000145D04CA0;   // 0x0000000145D04CA0
 struct D2StringView
 {
     const char* szText;                     // 0x00
@@ -925,7 +914,8 @@ void sub_0000000140B96760(void* pArg1)
 // 0x0000000140B967B0
 void SrvProcessMsgs()
 {
-    tracy::ScopedZone tZone(&g_0000000145D04CA0, true);
+#line 1806 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
+    ZoneScoped;
     unsigned char abBuffer[528];
     for (unsigned long long nPosition = 0; D2QueuedMsg tMessage = sub_0000000140FC3E80()->GetSystemMessage(nPosition);)
     {
@@ -963,10 +953,10 @@ void SrvProcessMsgs()
 }
 
 // 0x0000000140B96C00
-int SrvProcessAllGames(int nArg1)
+int SrvProcessAllGames(unsigned long nArg1)
 {
-    Object_1409AC930 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145D04CE0, 1);
+#line 2558 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp"
+    ZoneScoped;
     int nLocal2 = 0;
     if (g_0000000149E93038 <= nArg1)
     {
@@ -984,9 +974,7 @@ int SrvProcessAllGames(int nArg1)
         }
         g_0000000149E93038 += 40;
     }
-    int nLocal6 = nLocal2;
-    sub_000000014033AAB0(&tLocal1);
-    return nLocal6;
+    return nLocal2;
 }
 
 // 0x0000000140B96CF0
@@ -2573,7 +2561,7 @@ static void GAME_FreeInactiveRooms(D2GameStrc* pArg1)
             D2GameActs& tActs2 = pArg1->tActs;
             void* pLocal4 = tActs2[nLocal1];
             unsigned char nLocal5 = pArg1->gameVersion;
-            DungeonRemovePastLevels(nLocal5, pLocal4);
+            DungeonRemovePastLevels((GameVersion)nLocal5, (ACT*)pLocal4);
         }
     }
 }

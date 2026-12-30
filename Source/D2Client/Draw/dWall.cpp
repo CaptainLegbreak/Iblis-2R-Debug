@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DrawPrivate.h"
@@ -157,10 +159,7 @@ struct Object_1407170F0_2
     long long n40;                      // 0x40
 };
 
-extern char g_0000000145C7F6F8[];   // 0x0000000145C7F6F8
-extern char g_0000000145C7F720[];   // 0x0000000145C7F720
 extern unsigned char g_0000000149978DF0;   // 0x0000000149978DF0
-extern char g_0000000145C7F6D0[];   // 0x0000000145C7F6D0
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 extern unsigned char g_0000000149E8D6E9;   // 0x0000000149E8D6E9
 extern unsigned char g_0000000149E8D6EA;   // 0x0000000149E8D6EA
@@ -194,14 +193,14 @@ void sub_0000000140716760(Object_140716760* pArg1)
 }
 
 // 0x0000000140716820
-void dWallPass(Object_14048DE90* pArg1)
+void dWallPass(TVIEWDATA* pArg1)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C7F6F8, 1);
+#line 348 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp"
+    ZoneScoped;
     unsigned char nLocal2;
     sub_0000000140490C70(&nLocal2, (void*)"dWallPass");
-    (void)(pArg1 || (_wassert((wchar_t const*)L"hView", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp", 351), 0));
-    Object_14048DE90* pLocal3 = pArg1;
+    (void)(((Object_14048DE90*)pArg1) || (_wassert((wchar_t const*)L"hView", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp", 351), 0));
+    Object_14048DE90* pLocal3 = (Object_14048DE90*)pArg1;
     Object_140716820_2* pLocal4 = (Object_140716820_2*)(&pLocal3->n48);
     int nLocal5 = pLocal4->n17724;
     int nLocal6 = nLocal5 * nLocal5;
@@ -223,14 +222,13 @@ void dWallPass(Object_14048DE90* pArg1)
         ++pLocal7;
     }
     sub_0000000140490D60(&nLocal2);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001407169D0
-void dShadowPass(void* pArg1)
+void dShadowPass(TVIEWDATA* pArg1)
 {
-    Object_140349500 tLocal1;
-    ZoneScoped(&tLocal1, g_0000000145C7F720, 1);
+#line 457 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp"
+    ZoneScoped;
     unsigned char nLocal2;
     sub_0000000140490C70(&nLocal2, (void*)"dShadowPass");
     pArg1 || (_wassert(L"hView", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp", 460), 0);
@@ -272,14 +270,13 @@ void dShadowPass(void* pArg1)
         pLocal7 = pLocal7 + 1;
     }
     sub_0000000140490D60(&nLocal2);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140716BD0
-void dInitWallDraw(unsigned char nArg1)
+void dInitWallDraw(GameVersion nArg1)
 {
-    Object_140370600 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C7F6D0, 1);
+#line 32 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dWall.cpp"
+    ZoneScoped;
     sub_0000000140A09F10(gpGlobal_007A0634, &g_0000000149E8D6E9, &g_0000000149E8D6EA, &g_0000000149E8D6EB);
     g_0000000149E8D6EC = sub_0000000140A09C00(gpGlobal_007A0634);
     UNIT* pLocal2 = UnitGetControl(UnitGetControlIndex());
@@ -292,7 +289,7 @@ void dInitWallDraw(unsigned char nArg1)
             unsigned char nLocal5;
             unsigned char nLocal6;
             unsigned char nLocal7;
-            sub_000000014090B7B0(nArg1, pLocal3, &bLocal4, &nLocal7, &nLocal6, &nLocal5);
+            sub_000000014090B7B0((unsigned char)nArg1, pLocal3, &bLocal4, &nLocal7, &nLocal6, &nLocal5);
             if (nLocal7 || nLocal6 || nLocal5)
             {
                 g_0000000149E8D6EC = bLocal4;
@@ -302,7 +299,6 @@ void dInitWallDraw(unsigned char nArg1)
             }
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140716D00

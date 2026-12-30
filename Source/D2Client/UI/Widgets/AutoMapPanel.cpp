@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Client/WidgetsPrivate.h"
@@ -11,7 +12,6 @@
 #define TYPE_OF(text) ((false ? [] {}() : (void)0), sub_00000001415A73B0((void*)text))
 #define TYPE_NONE(value) ((false ? [] {}() : (void)0), value)
 
-struct Object_14033A3B0;
 struct Object_14069E330;
 struct Object_143F74790_1;
 struct Object_143F74790_2;
@@ -102,7 +102,6 @@ struct sub_0000000143F76520
     void* _unk0x00[1];
 };
 
-extern char g_00000001489CE570[];   // 0x00000001489CE570
 extern char g_00000001489CE3B8[];   // 0x00000001489CE3B8
 
 namespace StringSets_140C3E810
@@ -213,10 +212,10 @@ void sub_0000000143F74CC0(AutoMapPanel* pThis)
 }
 
 // 0x0000000143F74D00
-void AutoMapPanel_Draw(AutoMapPanel* pThis)
+void AutoMapPanel::Draw() const
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_00000001489CE570, 1);
+#line 142 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\AutoMapPanel.cpp"
+    ZoneScoped;
     float fLocal2 = 1.0f;
     float fLocal3 = 0.0f;
     float fLocal4 = (float)sub_0000000142A47E70((Object_14044F180*)AutomapFadeAllOpacity()) / 100.0f;
@@ -224,10 +223,10 @@ void AutoMapPanel_Draw(AutoMapPanel* pThis)
     if (sub_0000000140412B80() == 1)
     {
         D2RectStrc tLocal6;
-        sub_000000014069E3F0(pThis, &tLocal6);
+        sub_000000014069E3F0(((AutoMapPanel*)this), &tLocal6);
         void* pLocal7;
         sub_000000014069F900((D2RectStrc*)(&tLocal6), (Object_14069F900*)(&pLocal7));
-        float aLocal8[] = { sub_000000014069E380((Object_14069E330*)pThis) * pThis->m_miniTileScale, pThis->m_maxOpacity, pThis->m_highOpacity, pThis->m_lowOpacity, pThis->m_minOpacity, fLocal5 };
+        float aLocal8[] = { sub_000000014069E380((Object_14069E330*)this) * m_miniTileScale, m_maxOpacity, m_highOpacity, m_lowOpacity, m_minOpacity, fLocal5 };
         sub_0000000140411890(&tLocal6, &pLocal7, aLocal8);
     }
     else
@@ -246,11 +245,10 @@ void AutoMapPanel_Draw(AutoMapPanel* pThis)
         case 2:
             tLocal12.n00 += sub_0000000140348780() / 4;
         }
-        float aLocal13[] = { sub_000000014069E380((Object_14069E330*)pThis) * pThis->m_tileScale, pThis->m_maxOpacity, pThis->m_highOpacity, pThis->m_lowOpacity, pThis->m_minOpacity, fLocal5 };
+        float aLocal13[] = { sub_000000014069E380((Object_14069E330*)this) * m_tileScale, m_maxOpacity, m_highOpacity, m_lowOpacity, m_minOpacity, fLocal5 };
         sub_0000000140411890(&tLocal11, &tLocal12, aLocal13);
     }
-    Draw_1415B0380(pThis);
-    sub_000000014033AAB0(&tLocal1);
+    ((AutoMapPanel*)this)->Draw_1415B0380();
 }
 
 // 0x0000000143F74FE0

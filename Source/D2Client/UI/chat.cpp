@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 13 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/GlobalInitParams.h"
 #include <cstring>
 #include "D2UI/UISystem.h"
@@ -144,7 +145,6 @@ extern int g_0000000149E80F18;   // 0x0000000149E80F18
 extern int g_0000000149E80F1C;   // 0x0000000149E80F1C
 extern char g_0000000149E81030[];   // 0x0000000149E81030
 extern int g_0000000149E81480;   // 0x0000000149E81480
-extern char g_0000000145C3DC68[];   // 0x0000000145C3DC68
 
 
 void sub_00000001405E0460();   // 0x00000001405E0460
@@ -1253,12 +1253,10 @@ void CHAT_HandleChatCommand(void* pArg1, void* pArg2, void* pArg3, int nArg4)
 // 0x00000001405E3460
 int ProcessBNETMsgs()
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145C3DC68, 1);
+#line 1282 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\chat.cpp"
+    ZoneScoped;
     sub_00000001415BB810((Object_14055F7C0*)sub_00000001415BA5F0());
-    int nLocal2 = 1;
-    sub_000000014033AAB0(&tLocal1);
-    return nLocal2;
+    return 1;
 }
 
 // 0x00000001405E4360

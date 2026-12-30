@@ -223,7 +223,7 @@ struct Object_143ECAE90_4
 };
 struct VideoDecoder
 {
-    bool DecodeFrame(void*, void*, void*, void*);   // 0x0000000143F998C0
+    bool DecodeFrame(const unsigned char*, unsigned long long, const unsigned char*, unsigned long long);   // 0x0000000143F998C0
 };
 
 extern char g_00000001489B0B18[];   // 0x00000001489B0B18
@@ -300,14 +300,14 @@ int sub_0000000143EC8380(Object_143EC8070* pArg1, void* pArg2)
             void* pLocal6 = sub_0000000140396860(pLocal3);
             void* pLocal7 = sub_000000014039A0F0(pLocal2);
             void* pLocal8 = sub_0000000140396860(pLocal2);
-            bLocal1 = pLocal4->DecodeFrame(pLocal8, pLocal7, pLocal6, pLocal5);
+            bLocal1 = pLocal4->DecodeFrame((const unsigned char*)pLocal8, (unsigned long long)pLocal7, (const unsigned char*)pLocal6, (unsigned long long)pLocal5);
         }
         else
         {
             VideoDecoder* pLocal9 = (VideoDecoder*)(&pArg1->n50);
             void* pLocal10 = sub_000000014039A0F0(pLocal2);
             void* pLocal11 = sub_0000000140396860(pLocal2);
-            bLocal1 = pLocal9->DecodeFrame(pLocal11, pLocal10, nullptr, nullptr);
+            bLocal1 = pLocal9->DecodeFrame((const unsigned char*)pLocal11, (unsigned long long)pLocal10, nullptr, 0);
         }
         void* pLocal12;
         void* pLocal13 = sub_00000001403EF270(&pLocal12);

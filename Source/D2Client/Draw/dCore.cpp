@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 38 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
@@ -15,7 +16,6 @@ struct Buffer;
 struct Channels_1404EBFE0;
 struct Class_1404EFD00;
 struct Key_140384160;
-struct Object_14033A3B0;
 struct Object_140384160_DrawUpdateFPS;
 struct Object_14040D610;
 struct Object_14041E630_1;
@@ -26,7 +26,6 @@ struct Object_1404EA4F0_4;
 struct Object_1404EA4F0_5;
 struct Object_1404EACA0_1;
 struct Object_1404EACA0_3;
-struct Object_1404EB310;
 struct Object_1404EB310_1;
 struct Object_1404EB310_2;
 struct Object_1404EB310_3;
@@ -176,22 +175,17 @@ struct Object_1404EACA0_3
 {
     long long _unk0x00[4];
 };
-struct Object_1404EB310
-{
-    Object_1404EB310() = default; Object_1404EB310(int);
-    int _unk0x00, _unk0x04, _unk0x08;
-};
 struct Object_1404EB310_1
 {
-    void* _unk0x00[7];
+    char _unk0x00[0x32];
 };
 struct Object_1404EB310_2
 {
-    long long _unk0x00[7];
+    char _unk0x00[0x32];
 };
 struct Object_1404EB310_3
 {
-    void* _unk0x00[2];
+    char _unk0x00[0x10];
 };
 struct Object_1404EB840
 {
@@ -356,7 +350,6 @@ struct sub_00000001404EE390_Ring
     unsigned long long nHead;               // 0x00
 };
 
-extern char g_0000000145C11A98[];   // 0x0000000145C11A98
 extern unsigned int g_0000000149D67750;   // 0x0000000149D67750
 extern int g_0000000149D67788;   // 0x0000000149D67788
 extern unsigned int g_0000000149D6778C;   // 0x0000000149D6778C
@@ -386,7 +379,6 @@ extern char g_0000000145C11AF0[];   // 0x0000000145C11AF0
 extern int g_0000000149D677AC;   // 0x0000000149D677AC
 extern int g_0000000149D677B0;   // 0x0000000149D677B0
 extern int g_0000000149D677B8[];   // 0x0000000149D677B8
-extern char g_0000000145C11B10[];   // 0x0000000145C11B10
 extern int g_0000000149D677A0;   // 0x0000000149D677A0
 extern int g_0000000149D677A4;   // 0x0000000149D677A4
 extern int g_0000000149D677A8;   // 0x0000000149D677A8
@@ -398,7 +390,6 @@ extern int g_0000000149D68140;   // 0x0000000149D68140
 extern unsigned char g_0000000145C105CC;   // 0x0000000145C105CC
 extern unsigned char g_0000000145C105CD;   // 0x0000000145C105CD
 extern unsigned char g_0000000145C105CE;   // 0x0000000145C105CE
-extern char g_0000000145C11B38[];   // 0x0000000145C11B38
 extern unsigned int g_000000014996220C;   // 0x000000014996220C
 extern int g_0000000149D677B4;   // 0x0000000149D677B4
 extern int g_0000000149D677D0;   // 0x0000000149D677D0
@@ -453,8 +444,8 @@ extern "C" unsigned long long strlen(const char*);
 // 0x00000001404E9A30
 void DrawUpdateFPS()
 {
-    Object_140349500 tLocal1;
-    ((void*(*)(Object_14033A3B0*, void*, unsigned char))ZoneScoped)((Object_14033A3B0*)(&tLocal1), g_0000000145C11A98, 1);
+#line 154 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dCore.cpp"
+    ZoneScoped;
     int nLocal2 = sub_0000000143701630();
     unsigned int nLocal3 = nLocal2 - g_0000000149D67788;
     if (g_0000000149D67798 && !g_0000000149D67794)
@@ -477,7 +468,6 @@ void DrawUpdateFPS()
     if (!g_0000000149D67798)
     {
         g_0000000149D67794 = 0;
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     D2StringStrc aLocal4;
@@ -515,7 +505,6 @@ void DrawUpdateFPS()
         void* pLocal18 = c_str(&aLocal4);
         sub_00000001416D2B40(pLocal18, (Object_14041E630_1*)(&tLocal17), &tLocal6, fLocal16);
         FreeBuffer(*(Buffer*)&aLocal4);
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     if (g_0000000149D6779B)
@@ -529,7 +518,6 @@ void DrawUpdateFPS()
     {
         sub_00000001404EA4F0();
         FreeBuffer(*(Buffer*)&aLocal4);
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     sub_000000014033D8E0(&aLocal4, pLocal5);
@@ -581,7 +569,6 @@ void DrawUpdateFPS()
     void* pLocal42 = c_str(&aLocal4);
     sub_00000001416D2B40(pLocal42, (Object_14041E630_1*)(&tLocal41), &tLocal6, fLocal40);
     FreeBuffer(*(Buffer*)&aLocal4);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404EA340
@@ -724,8 +711,8 @@ void sub_00000001404EAC50()
 // 0x00000001404EACA0
 void DrawUpdatePingometer()
 {
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C11B10, 1);
+#line 729 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dCore.cpp"
+    ZoneScoped;
     int nLocal3;
     if ((unsigned int)(sub_0000000143701630() - g_0000000149D677A8) > 0x3A98)
     {
@@ -745,7 +732,6 @@ void DrawUpdatePingometer()
     }
     if (!g_0000000149D677A0)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     int nLocal4 = 70;
@@ -804,7 +790,6 @@ void DrawUpdatePingometer()
         }
     }
     sub_00000001416D0C20(nLocal14);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404EB2B0
@@ -823,8 +808,8 @@ void sub_00000001404EB2B0()
 // 0x00000001404EB310
 void DrawUpdateFPSometer()
 {
-    Object_1404EB310 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C11B38, 1);
+#line 903 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dCore.cpp"
+    ZoneScoped;
     int nLocal2 = sub_0000000143701630();
     unsigned int nLocal3 = g_0000000149D67750;
     if ((unsigned int)(nLocal2 - g_0000000149D677DC) > 1000)
@@ -858,7 +843,6 @@ void DrawUpdateFPSometer()
     }
     if (!g_0000000149D677B4)
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     int nLocal6 = sub_00000001416D0C20(6);
@@ -904,7 +888,6 @@ void DrawUpdateFPSometer()
         }
     }
     sub_00000001416D0C20(nLocal6);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404EB840

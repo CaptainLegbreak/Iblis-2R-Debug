@@ -2,13 +2,13 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 1 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2Client/DrawPrivate.h"
 #include "D2Client/Types.h"
 
 
 
 
-extern char g_0000000145C65F20[];   // 0x0000000145C65F20
 extern int g_00000001499557E0;   // 0x00000001499557E0
 extern int g_00000001499557E4;   // 0x00000001499557E4
 extern int g_00000001499557F0;   // 0x00000001499557F0
@@ -18,8 +18,8 @@ extern int g_0000000149E8891C;   // 0x0000000149E8891C
 // 0x000000014065C7B0
 void dSceneTransitionDraw()
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))ZoneScoped)(&tLocal1, g_0000000145C65F20, 1);
+#line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Draw\\dTransition.cpp"
+    ZoneScoped;
     if (g_0000000149E8891C != 0)
     {
         unsigned int nLocal2 = sub_0000000143701630();
@@ -44,6 +44,5 @@ void dSceneTransitionDraw()
             sub_0000000141002D00(nLocal4, nLocal6, nLocal5, nLocal7, 0, nLocal8);
         }
     }
-    sub_000000014033AAB0(&tLocal1);
 }
 

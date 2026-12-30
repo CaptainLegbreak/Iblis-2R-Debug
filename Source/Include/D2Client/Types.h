@@ -71,7 +71,6 @@ struct Object_14036C4E0_3;
 struct Object_14036CC60;
 struct Object_14036DB00;
 struct Object_14036E5A0_9;
-struct Object_140370600;
 struct Object_1403719D0_4;
 struct Object_1403735C0;
 struct Object_140377130;
@@ -768,7 +767,7 @@ struct Object_143F76A00;
 struct Object_143F777A0;
 struct Object_143F790A0_2;
 struct Object_143F8E460;
-struct Object_143F98490_2;
+struct vpx_image;
 struct Object_143F9CD40;
 struct Object_143F9D0F0_2;
 struct Object_143F9D0F0_3;
@@ -1898,11 +1897,6 @@ struct Object_140662800_2
     unsigned char n00;                      // 0x00
     char _unk0x01[0x27];
     unsigned char n28;                      // 0x28
-};
-
-struct Object_140370600
-{
-    void* _unk0x00[3];
 };
 
 struct Object_140349500
@@ -5330,7 +5324,7 @@ struct Object_143EC8940_1
     long long n18;                          // 0x18
 };
 
-struct Object_143F98490_2
+struct vpx_image
 {
     int fmt;                                // 0x00
     char _unk0x04[0x14];

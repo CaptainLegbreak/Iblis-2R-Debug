@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 70 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
@@ -18,7 +20,6 @@ struct D2RLoadingStrc;
 struct D2UIWidgetStrc;
 struct Group_1404211E0_1;
 struct Item_140CB4170;
-struct Object_14033A3B0;
 struct Object_140421640_2;
 struct Object_140421A40_1;
 struct Object_140421A40_2;
@@ -308,12 +309,10 @@ struct sub_0000000149D3DCB0_Static
 
 extern unsigned char g_0000000149D3DC00;   // 0x0000000149D3DC00
 extern unsigned int g_0000000149D3DC70;   // 0x0000000149D3DC70
-extern char g_0000000145BE9650[];   // 0x0000000145BE9650
 extern unsigned char g_00000001499524E0;   // 0x00000001499524E0
 extern unsigned char g_00000001499524E1;   // 0x00000001499524E1
 extern long long g_0000000149D3DC08;   // 0x0000000149D3DC08
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern char g_0000000145BE9678[];   // 0x0000000145BE9678
 extern int g_0000000149D3DC74;   // 0x0000000149D3DC74
 extern int g_00000001499524DC;   // 0x00000001499524DC
 extern char g_0000000149D3DC10[];   // 0x0000000149D3DC10
@@ -407,10 +406,10 @@ Item_140CB4170* FindSelected()
 }
 
 // 0x00000001404212E0
-void SoundProcessTick(unsigned int nArg1)
+void SoundProcessTick(unsigned long nArg1)
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0((Object_14033A3B0*)(&tLocal1), g_0000000145BE9650, 1);
+#line 523 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHdr.cpp"
+    ZoneScoped;
     sub_0000000140422810();
     static unsigned int s_t149D3DC94 = nArg1;
     unsigned int nLocal2 = 0;
@@ -442,7 +441,6 @@ void SoundProcessTick(unsigned int nArg1)
     {
         if (!sub_00000001406C4DC0())
         {
-            sub_000000014033AAB0(&tLocal1);
             return;
         }
         sub_00000001415624E0();
@@ -476,7 +474,6 @@ void SoundProcessTick(unsigned int nArg1)
         ++g_0000000149D3DC70;
     }
     sub_0000000141566270();
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140421580
@@ -500,23 +497,19 @@ int sub_00000001404215C0(int nArg1)
 }
 
 // 0x0000000140421640
-int SoundSelectRandom(int nArg1, int nArg2)
+ESOUND SoundSelectRandom(ESOUND nArg1, ForceRedirectType nArg2)
 {
-    Object_140349500 tLocal1;
-    ((float(*)(void*, void*, unsigned char))sub_000000014033A3B0)(&tLocal1, g_0000000145BE9678, 1);
+#line 731 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Sound\\SoundHdr.cpp"
+    ZoneScoped;
     if (!sub_0000000140ADF5A0())
     {
-        int nLocal2 = nArg1;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal2;
+        return (ESOUND)nArg1;
     }
     Object_140421580* pLocal3 = (Object_140421580*)sub_0000000140421DC0(nArg1, nullptr, nArg2);
-    nArg1 = sub_0000000140425250(sub_0000000140421DC0(0, nullptr, 1), pLocal3);
+    nArg1 = (ESOUND)(sub_0000000140425250(sub_0000000140421DC0(0, nullptr, 1), pLocal3));
     if (pLocal3->n96 <= 1)
     {
-        int nLocal4 = nArg1;
-        sub_000000014033AAB0(&tLocal1);
-        return nLocal4;
+        return (ESOUND)nArg1;
     }
     unsigned int nLocal5 = sub_0000000140422C70(pLocal3->n96);
     if (sub_00000001406C5070())
@@ -526,9 +519,7 @@ int SoundSelectRandom(int nArg1, int nArg2)
         int nLocal8 = sub_0000000140424B10(nLocal7, nLocal6);
         if (sub_00000001404271D0(&nLocal8, &nLocal6))
         {
-            int nLocal9 = *(int*)sub_00000001404275E0(&nLocal8);
-            sub_000000014033AAB0(&tLocal1);
-            return nLocal9;
+            return (ESOUND)(*(int*)sub_00000001404275E0(&nLocal8));
         }
     }
     int nLocal10 = nLocal5 - 1 < 2 ? nLocal5 - 1 : 2;
@@ -551,12 +542,9 @@ int SoundSelectRandom(int nArg1, int nArg2)
         }
         if (nLocal11 == 0)
         {
-            int nLocal15 = nLocal12;
-            sub_000000014033AAB0(&tLocal1);
-            return nLocal15;
+            return (ESOUND)nLocal12;
         }
     }
-    return sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x00000001404218D0
@@ -659,7 +647,7 @@ int sub_0000000140421D60()
     void* pLocal1 = sub_00000001404269A0(&pLocal2, 0, 2);
     void* pLocal3 = sub_0000000140422BC0();
     int nLocal4 = sub_0000000140424110(pLocal1, pLocal3);
-    return SoundSelectRandom(((int*)g_0000000145BE9760)[nLocal4], 0);
+    return SoundSelectRandom((ESOUND)(((int*)g_0000000145BE9760)[nLocal4]), (ForceRedirectType)0);
 }
 
 // 0x0000000140421DC0
@@ -743,7 +731,7 @@ int sub_00000001404221E0(int nArg1, void* pArg2, int nArg3)
 {
     if (sub_000000014042A200(pArg2))
     {
-        return SoundSelectRandom(nArg1, 0);
+        return SoundSelectRandom((ESOUND)nArg1, (ForceRedirectType)0);
     }
     if (!sub_0000000140ADF5A0())
     {

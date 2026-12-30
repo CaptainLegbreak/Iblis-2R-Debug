@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 203 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
 #include "D2R/SharedPointers.h"
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -1606,6 +1607,8 @@ struct Result_140366EE0
 };
 struct TargetingController
 {
+    enum UNIT_TARGET_TYPE : int;
+
     char _unk0x000[0xC20];
     unsigned char nC20;                     // 0xC20
     char _unk0xC21[0x8F];
@@ -1615,10 +1618,10 @@ struct TargetingController
     char _unk0x1761[0x37];
     unsigned char n1798;                    // 0x1798
 
-    void* GetSelectedTargetForSkill(int);   // 0x00000001405E5080
-    void* GetInteractionTarget(int);        // 0x00000001405E5630
-    bool SkillCanTarget(int);               // 0x00000001405E5950
-    int GetUnitTargetType(void*, void*);    // 0x00000001405E9E40
+    UNIT* GetSelectedTargetForSkill(SKILL_TYPE);   // 0x00000001405E5080
+    UNIT* GetInteractionTarget(unsigned int);   // 0x00000001405E5630
+    bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
+    UNIT_TARGET_TYPE GetUnitTargetType(UNIT*, UNIT*);   // 0x00000001405E9E40
     static void LookupSkillTarget(void*, void*, unsigned char, Object_1405E5BD0_3*, Object_1405E5BD0_4*);   // 0x00000001405E5BD0
     static bool UnitTestSelect(Object_1405E6090_3*, void*, UNIT*);   // 0x00000001405E6090
 };

@@ -2,6 +2,8 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 136 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
+#include "tracy/Tracy.hpp"
 #include <cstring>
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
@@ -352,7 +354,7 @@ struct TargetingController
 
 
     static bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
-    bool SkillCanTarget(int);   // 0x00000001405E5950
+    bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
 };
 struct Temp { void* p; };   // eight bytes passed as an object
 
@@ -365,28 +367,7 @@ extern char g_0000000149D2DF00[];   // 0x0000000149D2DF00
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
 extern char g_0000000149D2C6E0[];   // 0x0000000149D2C6E0
 extern int g_0000000149949B38;   // 0x0000000149949B38
-extern char g_0000000145BD5BB8[];   // 0x0000000145BD5BB8
-extern char g_0000000145BD5BE0[];   // 0x0000000145BD5BE0
-extern char g_0000000145BD5C08[];   // 0x0000000145BD5C08
-extern char g_0000000145BD5C30[];   // 0x0000000145BD5C30
-extern char g_0000000145BD5C58[];   // 0x0000000145BD5C58
-extern char g_0000000145BD5C80[];   // 0x0000000145BD5C80
-extern char g_0000000145BD5CA8[];   // 0x0000000145BD5CA8
-extern char g_0000000145BD5CD0[];   // 0x0000000145BD5CD0
-extern char g_0000000145BD5CF8[];   // 0x0000000145BD5CF8
-extern char g_0000000145BD5D20[];   // 0x0000000145BD5D20
-extern char g_0000000145BD5D48[];   // 0x0000000145BD5D48
-extern char g_0000000145BD5D70[];   // 0x0000000145BD5D70
-extern char g_0000000145BD5D98[];   // 0x0000000145BD5D98
-extern char g_0000000145BD5DE8[];   // 0x0000000145BD5DE8
-extern char g_0000000145BD5E10[];   // 0x0000000145BD5E10
-extern char g_0000000145BD5E38[];   // 0x0000000145BD5E38
-extern char g_0000000145BD5E60[];   // 0x0000000145BD5E60
-extern char g_0000000145BD5DC0[];   // 0x0000000145BD5DC0
-extern char g_0000000145BD5E88[];   // 0x0000000145BD5E88
 extern int gnGameType;   // 0x0000000149D2BB1C
-extern char g_0000000145BD5EB0[];   // 0x0000000145BD5EB0
-extern char g_0000000145BD5ED8[];   // 0x0000000145BD5ED8
 extern int g_0000000149D300CC;   // 0x0000000149D300CC
 extern char g_0000000145BD5B98[];   // 0x0000000145BD5B98
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -825,50 +806,58 @@ void sub_000000014039B6C0(void* pArg1, unsigned char nArg2, unsigned char nArg3)
 // 0x000000014039B760
 void UnitsProcessSimulation()
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BD5BB8, 1);
+#line 1355 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
     sub_000000014061BFB0();
     void* pLocal2 = nullptr;
-    Object_140349500 tLocal3;
-    sub_000000014033A3B0(&tLocal3, g_0000000145BD5BE0, 1);
-    pLocal2 = sub_00000001403A13D0(3);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
-    sub_000000014033AAB0(&tLocal3);
-    Object_140349500 tLocal4;
-    sub_000000014033A3B0(&tLocal4, g_0000000145BD5C08, 1);
-    pLocal2 = sub_00000001403A1400(3);
-    sub_00000001403A2490((UNIT**)pLocal2);
-    sub_000000014033AAB0(&tLocal4);
-    Object_140349500 tLocal5;
-    sub_000000014033A3B0(&tLocal5, g_0000000145BD5C30, 1);
-    pLocal2 = sub_00000001403A1400(2);
-    sub_00000001403A2490((UNIT**)pLocal2);
-    sub_000000014033AAB0(&tLocal5);
-    Object_140349500 tLocal6;
-    sub_000000014033A3B0(&tLocal6, g_0000000145BD5C58, 1);
-    pLocal2 = sub_00000001403A13D0(0);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
-    sub_000000014033AAB0(&tLocal6);
-    Object_140349500 tLocal7;
-    sub_000000014033A3B0(&tLocal7, g_0000000145BD5C80, 1);
-    pLocal2 = sub_00000001403A13D0(1);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
-    sub_000000014033AAB0(&tLocal7);
-    Object_140349500 tLocal8;
-    sub_000000014033A3B0(&tLocal8, g_0000000145BD5CA8, 1);
-    pLocal2 = sub_00000001403A13D0(2);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
-    sub_000000014033AAB0(&tLocal8);
-    Object_140349500 tLocal9;
-    sub_000000014033A3B0(&tLocal9, g_0000000145BD5CD0, 1);
-    pLocal2 = sub_00000001403A13D0(4);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
-    sub_000000014033AAB0(&tLocal9);
-    Object_140349500 tLocal10;
-    sub_000000014033A3B0(&tLocal10, g_0000000145BD5CF8, 1);
-    pLocal2 = sub_00000001403A1400(1);
-    sub_00000001403A2490((UNIT**)pLocal2);
-    sub_000000014033AAB0(&tLocal10);
+    {
+#line 1364 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeSimulation - Missile");
+        pLocal2 = sub_00000001403A13D0(3);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
+    }
+    {
+#line 1370 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("sUnitsProcessClientTypeSimulation - Missile");
+        pLocal2 = sub_00000001403A1400(3);
+        sub_00000001403A2490((UNIT**)pLocal2);
+    }
+    {
+#line 1376 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("sUnitsProcessClientTypeSimulation - Object");
+        pLocal2 = sub_00000001403A1400(2);
+        sub_00000001403A2490((UNIT**)pLocal2);
+    }
+    {
+#line 1382 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeSimulation - Player");
+        pLocal2 = sub_00000001403A13D0(0);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
+    }
+    {
+#line 1388 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeSimulation - Monster");
+        pLocal2 = sub_00000001403A13D0(1);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
+    }
+    {
+#line 1394 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeSimulation - Object");
+        pLocal2 = sub_00000001403A13D0(2);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
+    }
+    {
+#line 1400 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeSimulation - Item");
+        pLocal2 = sub_00000001403A13D0(4);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_000000014049B390);
+    }
+    {
+#line 1406 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("sUnitsProcessClientTypeSimulation - Monster");
+        pLocal2 = sub_00000001403A1400(1);
+        sub_00000001403A2490((UNIT**)pLocal2);
+    }
     pLocal2 = sub_00000001403A1400(1);
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A2590);
     pLocal2 = sub_00000001403A13D0(4);
@@ -884,81 +873,85 @@ void UnitsProcessSimulation()
     pLocal2 = sub_00000001403A13D0(0);
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A25A0);
     ProcessServerMissiles();
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014039BA70
 void UnitsProcessVisual()
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BD5D20, 1);
+#line 1437 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
     void* pLocal2 = nullptr;
-    Object_140349500 tLocal3;
-    sub_000000014033A3B0(&tLocal3, g_0000000145BD5D48, 1);
-    pLocal2 = sub_00000001403A13D0(3);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal3);
-    Object_140349500 tLocal4;
-    sub_000000014033A3B0(&tLocal4, g_0000000145BD5D70, 1);
-    pLocal2 = sub_00000001403A1400(3);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal4);
-    Object_140349500 tLocal5;
-    sub_000000014033A3B0(&tLocal5, g_0000000145BD5D98, 1);
-    pLocal2 = sub_00000001403A1400(2);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal5);
-    Object_140349500 tLocal6;
-    sub_000000014033A3B0(&tLocal6, g_0000000145BD5DC0, 1);
-    pLocal2 = sub_00000001403A13D0(0);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal6);
-    Object_140349500 tLocal7;
-    sub_000000014033A3B0(&tLocal7, g_0000000145BD5DE8, 1);
-    pLocal2 = sub_00000001403A13D0(1);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal7);
-    Object_140349500 tLocal8;
-    sub_000000014033A3B0(&tLocal8, g_0000000145BD5E10, 1);
-    pLocal2 = sub_00000001403A13D0(2);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal8);
-    Object_140349500 tLocal9;
-    sub_000000014033A3B0(&tLocal9, g_0000000145BD5E38, 1);
-    pLocal2 = sub_00000001403A13D0(4);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal9);
-    Object_140349500 tLocal10;
-    sub_000000014033A3B0(&tLocal10, g_0000000145BD5E60, 1);
-    pLocal2 = sub_00000001403A1400(1);
-    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
-    sub_000000014033AAB0(&tLocal10);
-    sub_000000014033AAB0(&tLocal1);
+    {
+#line 1442 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Missile");
+        pLocal2 = sub_00000001403A13D0(3);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1448 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Missile (Client)");
+        pLocal2 = sub_00000001403A1400(3);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1454 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Object (Client)");
+        pLocal2 = sub_00000001403A1400(2);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1460 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Player");
+        pLocal2 = sub_00000001403A13D0(0);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1466 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Monster");
+        pLocal2 = sub_00000001403A13D0(1);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1472 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Object");
+        pLocal2 = sub_00000001403A13D0(2);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1478 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Item");
+        pLocal2 = sub_00000001403A13D0(4);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
+    {
+#line 1484 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+        ZoneScopedN("UnitProcessModeVisual - Monster (Client)");
+        pLocal2 = sub_00000001403A1400(1);
+        ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)((void(*)(void*))sub_000000014049B5D0));
+    }
 }
 
 // 0x000000014039BCB0
 void UnitsSinglePlayerSyncToServerState()
 {
     !gnGameType || (_wassert(L"gnGameType == GT_SINGLE_PLAYER", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp", 0x5D4), 0);
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BD5E88, 1);
+#line 1493 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
     void* pLocal2 = sub_00000001403A13D0(0);
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)CUNIT_SyncFromServerUnit);
     pLocal2 = sub_00000001403A13D0(1);
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)CUNIT_SyncFromServerUnit);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014039BD40
 void UnitsForceSyncToServerState()
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BD5EB0, 1);
+#line 1504 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
     void* pLocal2 = sub_00000001403A13D0(0);
     sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A1070));
     pLocal2 = sub_00000001403A13D0(1);
     sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A1070));
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014039BDB0
@@ -982,8 +975,8 @@ int sub_000000014039BDB0()
 // 0x000000014039BE40
 void UnitsCopyToSimulationState()
 {
-    Object_140370600 tLocal1;
-    sub_000000014033A3B0(&tLocal1, g_0000000145BD5ED8, 1);
+#line 1532 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
     void* pLocal2 = sub_00000001403A13D0(0);
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A10D0);
     pLocal2 = sub_00000001403A13D0(1);
@@ -1000,7 +993,6 @@ void UnitsCopyToSimulationState()
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A10D0);
     pLocal2 = sub_00000001403A1400(3);
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A10D0);
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x000000014039C260
@@ -1863,7 +1855,7 @@ void sub_000000014039E770(void* pArg1, int nX, int nY, int nArg4)
             unsigned char nLocal12 = !hDest ? (unsigned char)0 : (unsigned char)((bool(*)(void*, void*))sub_00000001410A3B40)(pLocal11, hDest);
             if (!nLocal12)
             {
-                UIDrawLoadScreen(1);
+                UIDrawLoadScreen(true);
             }
         }
     }
