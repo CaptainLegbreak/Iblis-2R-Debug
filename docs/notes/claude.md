@@ -467,3 +467,14 @@
 - Where a function indexed, counted or cleared one of them through a cast, it now reads `tActs[nAct]`, `.size()`, `.clear()`. The names are ours unless an assert says them.
 - Not known: `t9C8` and `t730` of a client, which nothing but the constructor and destructor touches; what `t08` in `tB8` is for; the members of a terror zone's two records; the value type of `tHirelingCache` beyond its 20 bytes.
 - `tEvents` is a list with a Post() for each kind of call, so each file keeps its own small version of it, and of the clock in `eventTable`.
+
+**2026-12-29: the terror zones** (owner's yes in chat, 18:57 Pacific)
+
+- `D2R/DesecratedZones.h` is new: the config (`D2DesecrateConfigStrc`, 0x298) with its zones, zone groups, warnings and difficulties, and what a game, a monster region and a queued level carry of it. No member is a placeholder.
+- The names are the program's own: the config reader's keys, the debug reader's labels ("DesecrateDiff#BoundMin") and the asserts. Where both name one, the label won. Not from the program: `minionRules`, `apWeights`, `nPeriodSeconds`, `level`, and the names of the types.
+- The sizes close everywhere: 3 modifier boosts of 12 and 8 herald tiers of 0xD0 fill the difficulty's 0x6F8; 15 levels of 0x38 fill a zone's 0x3E8; two versions of 3 difficulties of 0x58 fill the config up to `warnings`.
+- What the step before called 55 "zones" and 40 "levels" are both levels: the active ones and those that wait because the level already is a terror zone of another type (`activeLevels`, `queuedLevels`, after the debug reader's counts).
+- `heraldTokens` (0x14DA0) and `alwaysUniqueMod` (0x14DA8, drawn once for a game) complete the game's part. A monster region's `tDesecratedData` runs from 0x2E8 to the region's end, 0x9F0.
+- A region is made with `new (...) D2MonsterRegionStrc()`; the compiler writes its constructor and the terror zone data's, so two hand-written functions went (0x140D8B390, 0x140D8B3C0) and the real files hold 17,395.
+  `sub_0000000140C8F930`, which makes a level a terror zone, builds its records with `= {}` now instead of member by member at offsets into its frame.
+- Left: the client's own list of terror zones (D2Client/Game/Game.cpp, elements of 0x1C), the enum behind `type` (only Invalid is named, 1 is the schedule or a quest, 2 an item), and the JSON reader's helpers, whose types are templates.

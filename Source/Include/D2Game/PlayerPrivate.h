@@ -81,7 +81,7 @@ struct Object_140600F40;
 struct Object_14090CB40;
 struct TStats;
 struct Object_1409D4600;
-struct Object_140A0D9D0_1;
+struct D2ZoneLevelStrc;
 struct Object_140A71E90;
 struct Object_140A71E90_3;
 struct Object_140A72100_1;
@@ -101,8 +101,8 @@ struct Object_140BC1680;
 struct Object_140BC1680_1;
 struct Object_140BC1770;
 struct Object_140BC19B0;
-struct Object_140BC19F0;
-struct Object_140BB52B0_3;
+struct D2LevelDifficultyStrc;
+struct D2DesecrateDifficultyStrc;
 struct Object_140B33AC0;
 struct Object_140BC3AF0;
 struct Object_140BAE000;
@@ -443,7 +443,7 @@ void* sub_0000000140BC1640(Object_140BC1640* pArg1, void* pArg2);   // 0x0000000
 void* sub_0000000140BC1680(Object_140BC1680* pArg1, Object_140BC1680_1* pArg2);   // 0x0000000140BC1680
 void* sub_0000000140BC1770(Object_140BC1770* pArg1);   // 0x0000000140BC1770
 void sub_0000000140BC19B0(Object_140BC19B0* pArg1);   // 0x0000000140BC19B0
-void* sub_0000000140BC19F0(Object_140BC19F0* pArg1, Object_140BB52B0_3* pArg2);   // 0x0000000140BC19F0
+void* sub_0000000140BC19F0(D2LevelDifficultyStrc* pArg1, D2DesecrateDifficultyStrc* pArg2);   // 0x0000000140BC19F0
 void* sub_0000000140BC1B40(Object_140B33AC0* pArg1, void* pArg2);   // 0x0000000140BC1B40
 void sub_0000000140BC3240(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140BC3240
 void StatsSetCurrentStat(UNIT* pArg1, int nArg2, int nArg3);   // 0x0000000140BC3370
@@ -980,10 +980,10 @@ void* sub_0000000140A09B20(void*);   // 0x0000000140A09B20
 int sub_0000000140A0D6C0(unsigned char, int);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
 void* sub_0000000140A0D740(void*, unsigned char, int, void*);   // 0x0000000140A0D740
-void* sub_0000000140A0D9D0(Object_140A0D9D0_1*, unsigned char, int);   // 0x0000000140A0D9D0
+void* sub_0000000140A0D9D0(D2ZoneLevelStrc*, unsigned char, int);   // 0x0000000140A0D9D0
 void* sub_0000000140A0DEF0(unsigned char, int);   // 0x0000000140A0DEF0
 void* sub_0000000140A16A80(void*);   // 0x0000000140A16A80
-void* D2DesecratedModsStrc(void*);   // 0x0000000140A19250
+void* sub_0000000140A19250(void*);   // 0x0000000140A19250
 void* Array_140A194A0(void*);   // 0x0000000140A194A0
 void* sub_0000000140A1B3C0(void*, void*);   // 0x0000000140A1B3C0
 void* sub_0000000140A1B430(void*, void*);   // 0x0000000140A1B430

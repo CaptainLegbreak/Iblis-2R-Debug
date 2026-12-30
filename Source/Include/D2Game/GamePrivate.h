@@ -59,7 +59,7 @@ struct ROOM;
 struct Object_1409156D0_2;
 struct Object_1409D5AE0;
 struct Object_140A04F50;
-struct Object_140A0D9D0_1;
+struct D2ZoneLevelStrc;
 struct Object_140A18BF0;
 struct Object_140A1A010;
 struct Object_140A1A010_1;
@@ -96,13 +96,12 @@ struct Object_140BA8790;
 struct Object_140BA93D0;
 struct Object_140BA9EE0;
 struct Object_140BAA210;
-struct Object_140BC19F0;
-struct Object_140BB52B0_3;
+struct D2LevelDifficultyStrc;
+struct D2DesecrateDifficultyStrc;
 struct Object_140BAA550;
 struct Object_140C7A630_1;
 struct Object_140C7C2D0;
 struct Object_140C80D30;
-struct Object_140C92890;
 struct SCLIENT;
 struct Object_140C834B0;
 struct Object_140C83610;
@@ -130,14 +129,12 @@ struct Object_140C8C170_1;
 struct Object_140C8C1E0;
 struct Object_140C8C1E0_1;
 struct Object_140C8F6E0;
-struct Object_140C900A0_3;
+struct D2DesecratedZoneStrc;
 struct Object_140C926F0;
 struct Object_140C92770;
 struct Object_140C92770_1;
-struct Object_140C92980;
 struct Object_140C94090;
-struct D2DesecratedLevelStrc;
-struct Object_140C942D0_2;
+struct D2QueuedLevelStrc;
 struct D2MonsterRegionStrc;
 struct Object_140D9DFB0_1;
 struct Object_140DA5BB0;
@@ -461,7 +458,7 @@ bool sub_0000000140C8F930(D2GameStrc* pArg1, E8 nArg2, void* pArg3, int nArg4, i
 bool sub_0000000140C8FED0(D2GameStrc* pArg1, int nArg2);   // 0x0000000140C8FED0
 bool sub_0000000140C8FFD0(D2GameStrc* pArg1);   // 0x0000000140C8FFD0
 bool sub_0000000140C90050(D2GameStrc* pArg1);   // 0x0000000140C90050
-void sub_0000000140C900A0(D2GameStrc* pArg1, Object_140C900A0_3* pArg2, E8 nArg3);   // 0x0000000140C900A0
+void sub_0000000140C900A0(D2GameStrc* pArg1, D2DesecratedZoneStrc* pArg2, E8 nArg3);   // 0x0000000140C900A0
 void sub_0000000140C903A0(D2GameStrc* pArg1);   // 0x0000000140C903A0
 void sub_0000000140C90480(D2GameStrc* pArg1, unsigned char nArg2);   // 0x0000000140C90480
 bool sub_0000000140C905A0(void* pArg1);   // 0x0000000140C905A0
@@ -481,15 +478,15 @@ void sub_0000000140C91190(void* pArg1, SCLIENT* pArg2);   // 0x0000000140C91190
 void sub_0000000140C91630(void* pArg1, void* hRoom, void* pArg3);   // 0x0000000140C91630
 void* sub_0000000140C926F0(Object_140C926F0* pArg1, void* pArg2, Object_140C926F0* pArg3, unsigned char nArg4);   // 0x0000000140C926F0
 void* sub_0000000140C92770(Object_140C92770_1* pArg1, void* pArg2, Object_140C92770* pArg3, unsigned char nArg4);   // 0x0000000140C92770
-void* sub_0000000140C92890(Object_140C92890* pArg1, void* pArg2);   // 0x0000000140C92890
-void* sub_0000000140C92980(Object_140C92980* pArg1, void* pArg2);   // 0x0000000140C92980
+void* sub_0000000140C92890(D2DesecratedZonesDataStrc* pArg1, void* pArg2);   // 0x0000000140C92890
+void* sub_0000000140C92980(D2QueuedLevels* pArg1, void* pArg2);   // 0x0000000140C92980
 void* sub_0000000140C92BB0(void*, void*, void*);   // 0x0000000140C92BB0
 void* sub_0000000140C92C30(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140C92C30
 void* sub_0000000140C93370(Object_14093F4F0* pArg1, Object_14093F4F0* pArg2);   // 0x0000000140C93370
 void* sub_0000000140C93440(void*, void*);   // 0x0000000140C93440
 void sub_0000000140C94090(Object_140C94090* pArg1, void* pArg2);   // 0x0000000140C94090
-void* sub_0000000140C941A0(Object_140C92980* pArg1);   // 0x0000000140C941A0
-void* sub_0000000140C942D0(Object_140C942D0_2* pArg1, D2DesecratedLevelStrc* pArg2);   // 0x0000000140C942D0
+void* sub_0000000140C941A0(D2QueuedLevels* pArg1);   // 0x0000000140C941A0
+void* sub_0000000140C942D0(D2QueuedLevels* pArg1, D2QueuedLevelStrc* pArg2);   // 0x0000000140C942D0
 void* sub_0000000140C943B0(void* pArg1);   // 0x0000000140C943B0
 
 // SCmd.cpp
@@ -662,7 +659,7 @@ void* sub_0000000140C80D30(Object_140C80D30* pArg1);   // 0x0000000140C80D30
 void sub_0000000140C81CF0(void* pArg1, unsigned int nArg2);   // 0x0000000140C81CF0
 void sub_0000000140C81E60(void* pArg1, unsigned short nArg2);   // 0x0000000140C81E60
 bool sub_0000000140C81F40(unsigned char nArg1);   // 0x0000000140C81F40
-void* sub_0000000140C82090(Object_140C92890* pArg1);   // 0x0000000140C82090
+void* sub_0000000140C82090(D2DesecratedZonesDataStrc* pArg1);   // 0x0000000140C82090
 
 // Targets.cpp
 void GAME_ManageClients(D2GameStrc* ptGame, UNIT* hUnit, int nArg3);   // 0x0000000140E7F300
@@ -857,10 +854,10 @@ void sub_0000000140A0A630(void*, void*, void*, void*);   // 0x0000000140A0A630
 bool sub_0000000140A0AA70(void*);   // 0x0000000140A0AA70
 void* DesecrateGetCurrentScheduledZone(void*);   // 0x0000000140A0CEC0
 void* sub_0000000140A0D740(void*, unsigned char, int, void*);   // 0x0000000140A0D740
-void* sub_0000000140A0D9D0(Object_140A0D9D0_1*, unsigned char, int);   // 0x0000000140A0D9D0
+void* sub_0000000140A0D9D0(D2ZoneLevelStrc*, unsigned char, int);   // 0x0000000140A0D9D0
 bool sub_0000000140A0DB40(unsigned char, int, unsigned char);   // 0x0000000140A0DB40
 void* sub_0000000140A18BF0(Object_140A18BF0*);   // 0x0000000140A18BF0
-void* D2DesecratedModsStrc(void*);   // 0x0000000140A19250
+void* sub_0000000140A19250(void*);   // 0x0000000140A19250
 void* Array_140A194A0(void*);   // 0x0000000140A194A0
 void* sub_0000000140A197F0(void*, unsigned char);   // 0x0000000140A197F0
 void* sub_0000000140A1A010(Object_140A1A010*, Object_140A1A010_1*);   // 0x0000000140A1A010
@@ -1030,7 +1027,7 @@ void sub_0000000140BAA1D0(void*, void*);   // 0x0000000140BAA1D0
 void sub_0000000140BAA1E0(void*, void*);   // 0x0000000140BAA1E0
 void sub_0000000140BAA200(void*, void*);   // 0x0000000140BAA200
 void* sub_0000000140BC1730(void*);   // 0x0000000140BC1730
-void* sub_0000000140BC19F0(Object_140BC19F0*, Object_140BB52B0_3*);   // 0x0000000140BC19F0
+void* sub_0000000140BC19F0(D2LevelDifficultyStrc*, D2DesecrateDifficultyStrc*);   // 0x0000000140BC19F0
 void* sub_0000000140BC4160(void*);   // 0x0000000140BC4160
 void* sub_0000000140BC4450(void*);   // 0x0000000140BC4450
 bool sub_0000000140BC4500(void*);   // 0x0000000140BC4500

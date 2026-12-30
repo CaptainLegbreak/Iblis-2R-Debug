@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/DesecratedZones.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/Levels share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -30,10 +31,10 @@ struct Object_14035E5A0;
 struct Object_1403852F0;
 struct Object_1403852F0_1;
 struct Object_1403DC950;
-struct Object_140A0D9D0_1;
-struct Object_140A0E740;
-struct Object_140A0D460;
-struct Object_140A116B0;
+struct D2ZoneLevelStrc;
+struct D2DesecrateScheduleStrc;
+struct D2DesecrateConfigStrc;
+struct D2ZoneGroupStrc;
 struct Object_140A14910;
 struct Object_140A14990;
 struct Object_140A14A50;
@@ -102,7 +103,7 @@ void* DesecrateGetUpcomingBreakStartTime(void* pArg1);   // 0x0000000140A0D5A0
 int sub_0000000140A0D6C0(unsigned char nArg1, int nArg2);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char nArg1, int nArg2);   // 0x0000000140A0D700
 void* sub_0000000140A0D740(void* pArg1, unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
-void* sub_0000000140A0D9D0(Object_140A0D9D0_1* pArg1, unsigned char nArg2, int difficultyLevel);   // 0x0000000140A0D9D0
+void* sub_0000000140A0D9D0(D2ZoneLevelStrc* pArg1, unsigned char nArg2, int difficultyLevel);   // 0x0000000140A0D9D0
 bool sub_0000000140A0DB40(unsigned char nArg1, int nArg2, unsigned char nArg3);   // 0x0000000140A0DB40
 bool sub_0000000140A0DBC0(int nArg1, void* pArg2, void* pArg3);   // 0x0000000140A0DBC0
 void* DesecrateGetWarnings(void* pArg1);   // 0x0000000140A0DDB0
@@ -111,8 +112,8 @@ void* sub_0000000140A0DEF0(unsigned char nArg1, int nArg2);   // 0x0000000140A0D
 void sub_0000000140A0E1A0();   // 0x0000000140A0E1A0
 void sub_0000000140A0E1F0(int nArg1, int nArg2);   // 0x0000000140A0E1F0
 void sub_0000000140A0E290(int nArg1, int nArg2);   // 0x0000000140A0E290
-int sub_0000000140A0E740(Object_140A0E740* pArg1, Object_140A0D460* pArg2, int nArg3);   // 0x0000000140A0E740
-void sub_0000000140A0EE00(Object_140A0E740* pArg1, Object_140A0D460* pArg2);   // 0x0000000140A0EE00
+int sub_0000000140A0E740(D2DesecrateScheduleStrc* pArg1, D2DesecrateConfigStrc* pArg2, int nArg3);   // 0x0000000140A0E740
+void sub_0000000140A0EE00(D2DesecrateScheduleStrc* pArg1, D2DesecrateConfigStrc* pArg2);   // 0x0000000140A0EE00
 long long sub_0000000140A10B90(void* pArg1, void* pArg2);   // 0x0000000140A10B90
 long long sub_0000000140A10D60(void* pArg1, void* pArg2);   // 0x0000000140A10D60
 void* sub_0000000140A119F0(long long nArg1, long long nArg2);   // 0x0000000140A119F0
@@ -254,7 +255,7 @@ bool sub_0000000140A11060(bcErrorRecord*, const char*, const int&);   // 0x00000
 bool sub_0000000140A111A0(bcErrorRecord*, const char*, ...);   // 0x0000000140A111A0
 bool sub_0000000140A112F0(bcErrorRecord*, const char*, const int&);   // 0x0000000140A112F0
 bool sub_0000000140A11470(void*, void*, void*, void*);   // 0x0000000140A11470
-bool sub_0000000140A116B0(int*, Object_140A116B0*);   // 0x0000000140A116B0
+bool sub_0000000140A116B0(int*, D2ZoneGroupStrc*);   // 0x0000000140A116B0
 void sub_0000000140A11E60(void*, void*, Object_140A1EC10_7);   // 0x0000000140A11E60
 void sub_0000000140A11FE0(void*, void*, void*);   // 0x0000000140A11FE0
 void sub_0000000140A12160(void*, void*, void*);   // 0x0000000140A12160
@@ -330,7 +331,7 @@ void* sub_0000000140A18FD0(void*, void*);   // 0x0000000140A18FD0
 void* sub_0000000140A19030(void*);   // 0x0000000140A19030
 void* Array_140A19140(void*);   // 0x0000000140A19140
 void* sub_0000000140A19170(void*, void*);   // 0x0000000140A19170
-void* D2DesecratedModsStrc(void*);   // 0x0000000140A19250
+void* sub_0000000140A19250(void*);   // 0x0000000140A19250
 void* sub_0000000140A19390(void*);   // 0x0000000140A19390
 void* sub_0000000140A193C0(void*, void*);   // 0x0000000140A193C0
 void* Array_140A194A0(void*);   // 0x0000000140A194A0

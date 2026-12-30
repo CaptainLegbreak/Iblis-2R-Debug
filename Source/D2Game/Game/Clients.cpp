@@ -1484,7 +1484,7 @@ int ClientAddPlayerToGame(SCLIENT* pArg1, D2GameStrc* ptGame)
     void* pLocal10;
     if (!nLocal4 && sub_0000000140D9B350(ptGame) && (pLocal10 = DesecrateGetCurrentScheduledZone(0), pLocal10))
     {
-        sub_0000000140C900A0(ptGame, (Object_140C900A0_3*)pLocal10, (E8)1);
+        sub_0000000140C900A0(ptGame, (D2DesecratedZoneStrc*)pLocal10, (E8)1);
     }
     sub_0000000140E96DC0(ptGame);
     ClientSend_SCMD_UNITCTRL(pArg1, pLocal2);

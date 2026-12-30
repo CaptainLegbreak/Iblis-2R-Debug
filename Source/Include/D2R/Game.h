@@ -2,6 +2,7 @@
 // The running game and a connected client, joined from every verified source that reads one: over 1,200 and 500 of them. Names are the ones most sources
 // use, placeholders where nobody knows; void* where the sources only have a placeholder for what is pointed at. Which
 // containers stand where, both sizes and every first value come from the constructors (0x140BA2DD0, 0x140C8B6A0). Offsets in comments are Debug's.
+#include "D2R/DesecratedZones.h"
 #include "D2R/Seed.h"
 enum class GameType : unsigned char { Local = 0 };
 struct UNIT;
@@ -13,8 +14,6 @@ struct D2QuestInfoStrc;
 struct D2DrlgActStrc;
 struct D2InventoryStrc;
 struct D2InactiveNodeStrc;
-struct D2DesecratedZoneStrc;
-struct D2DesecratedLevelStrc;
 
 // The containers a game and a client hold: Blizzard's vector (the elements, their number, the capacity) and map. Every instantiation has a constructor of
 // its own, so each is its own type here, and the functions that fill them say what they hold.
@@ -86,26 +85,6 @@ struct D2GameEvents
     void* ap00[3];                          // 0x00
     D2GameEvents();   // 0x0000000140BA2080
 };
-struct D2DesecratedZones
-{
-    D2DesecratedZoneStrc* pData;            // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[55 * 0x90];                // 0x18  55 of them
-    D2DesecratedZones();   // 0x0000000140BA1F80
-    unsigned long long size() const;   // 0x0000000140C820E0
-    D2DesecratedZoneStrc& operator[](unsigned long long nIndex);   // 0x0000000140C933D0
-};
-struct D2DesecratedLevels
-{
-    D2DesecratedLevelStrc* pData;           // 0x00
-    unsigned long long nSize;               // 0x08
-    unsigned long long nCapacity;           // 0x10
-    char aInline[40 * 0x790];               // 0x18  40 of them
-    D2DesecratedLevels();   // 0x0000000140BA1FB0
-    unsigned long long size() const;   // 0x0000000140C94550
-    D2DesecratedLevelStrc& operator[](unsigned long long nIndex);   // 0x0000000140C93440
-};
 struct D2NoValue
 {
     unsigned char n00;                      // 0x00
@@ -120,11 +99,11 @@ struct D2GameOptional
 // The terror zones' part of a game. Its start and size are the game's constructor's; the name is Blizzard's (game->desecratedZonesData.heraldTier).
 struct D2DesecratedZonesDataStrc
 {
-    D2DesecratedZones tZones;                  // 0x00000
-    D2DesecratedLevels tLevels;                      // 0x01F08
-    int n14DA0 = 0;                         // 0x14DA0
+    D2ActiveLevels activeLevels;            // 0x00000  (the debug reader calls them active and queued)
+    D2QueuedLevels queuedLevels;            // 0x01F08
+    unsigned int heraldTokens = 0;          // 0x14DA0
     int heraldTier = 1;                     // 0x14DA4
-    D2GameOptional t14DA8 = g_0000000145D01E7E;// 0x14DA8
+    D2GameOptional alwaysUniqueMod = g_0000000145D01E7E;// 0x14DA8  drawn once for a game (0x140A0D740)
     D2DesecratedZonesDataStrc& operator=(D2DesecratedZonesDataStrc&& tOther);   // 0x0000000140BA37D0
     ~D2DesecratedZonesDataStrc();   // 0x00000001403876A0
 };

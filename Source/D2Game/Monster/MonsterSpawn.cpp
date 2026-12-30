@@ -1045,7 +1045,7 @@ static UNIT* D2GAME_SpawnNormalMonster(D2SpawnStrc* ptSpawn)
             if (!(wFlags & 2))
                 MONSTERSPAWN_SetupNormalMods(ptSpawn, hUnit);
             MONSTERSPAWN_SetupBossMods(ptSpawn, hUnit);
-            if (hRoom && (*(unsigned int*)&ptSpawn->ptGame->desecratedZonesData.n14DA0) > 0 && sub_0000000140CAA690(hUnit, tMonster.wFlags))
+            if (hRoom && (*(unsigned int*)&ptSpawn->ptGame->desecratedZonesData.heraldTokens) > 0 && sub_0000000140CAA690(hUnit, tMonster.wFlags))
             {
                 int nLevelId = RoomGetLevelID(hRoom);
                 if (nLevelId)

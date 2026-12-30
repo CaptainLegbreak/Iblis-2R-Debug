@@ -24,7 +24,6 @@ struct UNIT;
 struct D2GameStrc;
 struct TStats;
 struct Object_140ADBD30;
-struct Object_140C92980;
 struct Object_140923CC0;
 struct Object_140E67040;
 struct Object_140E67040_1;
@@ -34,10 +33,10 @@ struct Object_140E684D0;
 struct Object_140E687B0_1;
 struct Object_140E68AD0_1;
 struct Object_140E6AA60;
-struct Object_140949200;
+struct D2DesecratedLevelStrc;
 struct Object_140E6AF40_2;
 struct Object_140E6AF40_3;
-struct Object_140C941A0;
+struct D2QueuedLevelStrc;
 struct Object_140E70020;
 struct Object_140E6B0C0_2;
 struct Object_140E6B220_1;
@@ -1373,22 +1372,22 @@ static void sub_0000000140E6AF40(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     sub_0000000140E6FDC0(pArg3);
     sub_0000000140E71000(pArg3, sub_0000000140C820E0(&pArg1->desecratedZonesData));
     void* pLocal1 = &pArg1->desecratedZonesData;
-    Object_140949200* pLocal2 = (Object_140949200*)sub_0000000140C94130(pLocal1);
-    for (Object_140949200* pLocal3 = (Object_140949200*)sub_0000000140C94170(pLocal1); pLocal2 != pLocal3; ++pLocal2)
+    D2DesecratedLevelStrc* pLocal2 = (D2DesecratedLevelStrc*)sub_0000000140C94130(pLocal1);
+    for (D2DesecratedLevelStrc* pLocal3 = (D2DesecratedLevelStrc*)sub_0000000140C94170(pLocal1); pLocal2 != pLocal3; ++pLocal2)
     {
-        Object_140949200* pLocal4 = pLocal2;
+        D2DesecratedLevelStrc* pLocal4 = pLocal2;
         Object_140E6AF40_2 tLocal5;
-        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal5, &pLocal4->n08);
+        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal5, &pLocal4->zoneId);
         Object_140E6AF40_3 tLocal6;
-        sub_0000000140E702C0(pArg3, &tLocal6, &pLocal4->n00);
+        sub_0000000140E702C0(pArg3, &tLocal6, &pLocal4->levelId);
     }
-    Object_140C92980* pLocal7 = (Object_140C92980*)&pArg1->desecratedZonesData.tLevels;
-    Object_140C941A0* pLocal8 = (Object_140C941A0*)sub_0000000140C94150(pLocal7);
-    for (Object_140C941A0* pLocal9 = (Object_140C941A0*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    D2QueuedLevels* pLocal7 = (D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels;
+    D2QueuedLevelStrc* pLocal8 = (D2QueuedLevelStrc*)sub_0000000140C94150(pLocal7);
+    for (D2QueuedLevelStrc* pLocal9 = (D2QueuedLevelStrc*)sub_0000000140C941A0(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
-        Object_140C941A0* pLocal10 = pLocal8;
+        D2QueuedLevelStrc* pLocal10 = pLocal8;
         Object_140E6AF40_2 tLocal11;
-        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal11, &pLocal10->n08);
+        sub_0000000140E70020((Object_140E70020*)pArg2, &tLocal11, &pLocal10->level.zoneId);
     }
 }
 

@@ -475,18 +475,7 @@ struct D2MonsterRegionStrc
     int nMonsterLevel;                      // 0x2DC
     int n2E0;                               // 0x2E0
     int _unk0x2E4;
-    bool tDesecratedData;                   // 0x2E8
-    int n2EC;                               // 0x2EC
-    unsigned char n2F0;                     // 0x2F0
-    char _unk0x2F1[0xB];
-    int n2FC;                               // 0x2FC
-    int n300;                               // 0x300
-    float f304;                             // 0x304
-    float f308;                             // 0x308
-    char _unk0x30C[0x4];
-    unsigned char n310;                     // 0x310
-    char _unk0x311[0x6D7];
-    int n9E8;                               // 0x9E8
+    D2DesecratedDataStrc tDesecratedData;   // 0x2E8  to the end
 };
 
 // Where an item is or goes: its mode (0 stored, 1 worn, 2 in the belt, 4 on the cursor), the inventory page, the cell and the body location.

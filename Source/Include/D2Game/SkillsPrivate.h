@@ -68,7 +68,6 @@ struct Object_140C027E0;
 struct Object_140C02C80_1;
 struct Object_140C04E50;
 struct SCLIENT;
-struct Object_140C92980;
 struct Object_140CC5260_1;
 struct Object_140DDE210_2;
 struct Object_140DDFAB0;
@@ -1138,7 +1137,7 @@ void sub_0000000140C900A0(void*, void*, unsigned char);   // 0x0000000140C900A0
 void* sub_0000000140C94130(void*);   // 0x0000000140C94130
 void* sub_0000000140C94150(void*);   // 0x0000000140C94150
 void* sub_0000000140C94170(void*);   // 0x0000000140C94170
-void* sub_0000000140C941A0(Object_140C92980*);   // 0x0000000140C941A0
+void* sub_0000000140C941A0(D2QueuedLevels*);   // 0x0000000140C941A0
 void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x0000000140C94570
 void EVENT_SetEvent(D2GameStrc*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950

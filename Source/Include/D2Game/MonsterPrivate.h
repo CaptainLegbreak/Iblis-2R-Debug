@@ -185,8 +185,6 @@ void sub_0000000140D8A830(D2MonsterRegionStrc* pArg1, int nArg2, void* pArg3);  
 void MONSTERREGION_ClearDesecrated(D2MonsterRegionStrc* region);   // 0x0000000140D8A880
 int sub_0000000140D8A990(D2MonsterRegionStrc* pArg1);   // 0x0000000140D8A990
 D2MonsterRegionStrc* D2MonsterRegionStrc_ctor(void* pArg1);   // 0x0000000140D8B300
-void* sub_0000000140D8B390(D2MonsterRegionStrc* pArg1);   // 0x0000000140D8B390
-void* sub_0000000140D8B3C0(void* pArg1);   // 0x0000000140D8B3C0
 void sub_0000000140D8B4A0(Object_140D8B4A0* pArg1);   // 0x0000000140D8B4A0
 
 // MonsterSkill.cpp

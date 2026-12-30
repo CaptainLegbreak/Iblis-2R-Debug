@@ -27,7 +27,7 @@ struct D2StatEntryStrc;
 struct Object_14038C1A0;
 struct Object_140877F30;
 struct Object_14090BC00;
-struct Object_140A0D9D0_1;
+struct D2ZoneLevelStrc;
 struct Object_140B14680;
 struct Object_140B159B0_3;
 struct Object_140BC19B0;
@@ -39,7 +39,6 @@ struct Object_140BC8C10;
 struct Object_140BC8C10_2;
 struct Object_140BC9B00_1;
 struct Object_140BC9B00_2;
-struct Object_140C92980;
 struct Object_140DAA7F0_3;
 struct Object_14091DE30;
 struct Object_140DAD600;
@@ -151,7 +150,7 @@ D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
 D2InventoryStrc* UNITS_GetInventory(UNIT*, const char*, int);   // 0x00000001409F4B40
 int sub_0000000140A0D6C0(unsigned char, int);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
-void* sub_0000000140A0D9D0(Object_140A0D9D0_1*, unsigned char, int);   // 0x0000000140A0D9D0
+void* sub_0000000140A0D9D0(D2ZoneLevelStrc*, unsigned char, int);   // 0x0000000140A0D9D0
 void* sub_0000000140A0DEF0(unsigned char, int);   // 0x0000000140A0DEF0
 int sub_0000000140A16380(int);   // 0x0000000140A16380
 int sub_0000000140A16390(int);   // 0x0000000140A16390
@@ -204,7 +203,7 @@ void* ClientGetPlayerName(void*);   // 0x0000000140C831A0
 void* sub_0000000140C94130(void*);   // 0x0000000140C94130
 void* sub_0000000140C94150(void*);   // 0x0000000140C94150
 void* sub_0000000140C94170(void*);   // 0x0000000140C94170
-void* sub_0000000140C941A0(Object_140C92980*);   // 0x0000000140C941A0
+void* sub_0000000140C941A0(D2QueuedLevels*);   // 0x0000000140C941A0
 SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910
 void* SUNIT_GetNextUnitFromList(UNIT*);   // 0x0000000140C99A20
 UNIT* SUNIT_GetServerUnit(D2GameStrc*, int, int);   // 0x0000000140C99C80

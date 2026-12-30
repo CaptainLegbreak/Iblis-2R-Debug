@@ -24,23 +24,22 @@ struct D2MinionFunction;
 struct D2PetDebugData;
 struct D2StatArray;
 struct D2StatEntryStrc;
-struct D2SubstTxt;
+struct D2DesecratedLevelStrc;
 struct D2WriteMinion;
 struct D2WriteStats;
-struct Object_140A0D9D0_1;
+struct D2ZoneLevelStrc;
 struct Object_140B14680;
 struct Object_140B159B0_3;
-struct Object_140C92980;
 struct Object_140DAA7F0;
 struct Object_140DAA7F0_2;
 struct Object_140DAA7F0_3;
 struct Object_140DAAA40;
 struct Object_140DAB720;
 struct D2GameStrc;
-struct Object_140C941A0;
+struct D2QueuedLevelStrc;
 struct Object_140DABC20;
-struct Object_140BB52B0_3;
-struct Object_140CB4550;
+struct D2DesecrateDifficultyStrc;
+struct D2HeraldTierStrc;
 struct Object_140DABE70;
 struct Object_140DABE70_2;
 struct Object_140DABE70_3;
@@ -58,10 +57,10 @@ struct Object_140DADCE0_2;
 struct Object_140DADCE0_3;
 struct Object_140DAE070;
 struct Object_140DAE210;
-struct Object_140CAAA80_4;
-struct Object_140DAE210_2;
+struct D2LevelDifficultyStrc;
+struct D2UniqueModBoostStrc;
 struct Object_140DAE210_4;
-struct Object_140DAE210_5;
+struct D2HeraldMinionStrc;
 struct Object_140DAF190;
 struct Object_140DAF190_2;
 struct Object_140DAF190_3;
@@ -130,15 +129,6 @@ struct D2StatArray
     D2StatEntryStrc* data();   // 0x0000000140DAFAA0
     D2StatEntryStrc& operator[](unsigned long long nIndex);   // 0x0000000140DAD8B0
 };
-struct D2SubstTxt
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    unsigned char n0C;                      // 0x0C
-    char _unk0x0D[0x7F];
-    unsigned char n8C;                      // 0x8C
-};
 struct D2WriteMinion
 {
     D2DebugWriter* ptWriter;                // 0x00
@@ -180,12 +170,6 @@ struct alignas(8) Object_140DAA7F0
 struct Object_140DADCE0
 {
     long long _unk0x00[12];
-};
-struct Object_140DAE210_2
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
 };
 struct Object_140DAE210_4
 {
@@ -332,10 +316,10 @@ static void sub_0000000140DABC20(Object_140DABC20* pArg1, void* pArg2, int nArg3
 static void DebugData_PopulateTreasure(Object_140DABC20* pArg1, void* pArg2, void* pArg3);
 static void sub_0000000140DAC1E0(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5);
 static void sub_0000000140DAC260(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6);
-static void sub_0000000140DADAC0(void** pArg1, D2SubstTxt* pArg2, int nArg3);
+static void sub_0000000140DADAC0(void** pArg1, D2DesecratedLevelStrc* pArg2, int nArg3);
 bool sub_0000000140DADCE0(Object_140DADCE0_3* pArg1, void* pArg2, void* pArg3, int nArg4);
 void sub_0000000140DAE070(Object_140DAE070* pArg1, UNIT* pArg2);
-static void sub_0000000140DAE210(Object_140DAE210* pArg1, Object_140CAAA80_4* pArg2);
+static void sub_0000000140DAE210(Object_140DAE210* pArg1, D2LevelDifficultyStrc* pArg2);
 static void sub_0000000140DAF190(Object_140DAB720* pArg1, void* pArg2, Object_140DAF190_5* pArg3);
 
 extern "C" void* memset(void*, int, unsigned long long);
@@ -558,19 +542,19 @@ static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
     bool bLocal5 = nArg4 == 1;
     int nLocal6 = 0;
     void* pLocal7 = &pArg1->desecratedZonesData;
-    D2SubstTxt* pLocal8 = (D2SubstTxt*)sub_0000000140C94130(pLocal7);
-    for (D2SubstTxt* pLocal9 = (D2SubstTxt*)sub_0000000140C94170(pLocal7); pLocal8 != pLocal9; ++pLocal8)
+    D2DesecratedLevelStrc* pLocal8 = (D2DesecratedLevelStrc*)sub_0000000140C94130(pLocal7);
+    for (D2DesecratedLevelStrc* pLocal9 = (D2DesecratedLevelStrc*)sub_0000000140C94170(pLocal7); pLocal8 != pLocal9; ++pLocal8)
     {
-        D2SubstTxt* pLocal10 = pLocal8;
+        D2DesecratedLevelStrc* pLocal10 = pLocal8;
         sub_0000000140DADAC0(&pLocal1, pLocal10, nLocal3);
-        if (nLocal4 == pLocal10->n00 && !bLocal5)
+        if (nLocal4 == pLocal10->levelId && !bLocal5)
         {
-            D2MonsterRegionStrc* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&(*(void *(*)[1])&pArg1->aptMonsterRegions)[0]), pLocal10->n00);
+            D2MonsterRegionStrc* pLocal11 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&(*(void *(*)[1])&pArg1->aptMonsterRegions)[0]), pLocal10->levelId);
             if (pLocal11)
             {
-                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#BaseLevel", pLocal11->n2EC, -1);
-                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#AdjustedLevel", sub_0000000140D8A3C0(pArg1, pLocal10->n00, pArg1->bDifficultyLevel, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0), -1);
-                sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (Object_140CAAA80_4*)(&pLocal11->n2F0));
+                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#BaseLevel", pLocal11->tDesecratedData.baseLevel, -1);
+                sub_0000000140B15870(pArg2, (void*)"DesecrateDiff#AdjustedLevel", sub_0000000140D8A3C0(pArg1, pLocal10->levelId, pArg1->bDifficultyLevel, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0), -1);
+                sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (D2LevelDifficultyStrc*)(&pLocal11->tDesecratedData.difficulty));
             }
         }
         ++nLocal6;
@@ -578,19 +562,19 @@ static void sub_0000000140DAB820(D2GameStrc* pArg1, void* pArg2, int nArg3, int 
     }
     sub_0000000140B15870(pArg2, (void*)"Desecrate#ActiveLevelsCount", nLocal6, -1);
     nLocal6 = 0;
-    Object_140C92980* pLocal12 = (Object_140C92980*)&pArg1->desecratedZonesData.tLevels;
-    Object_140C941A0* pLocal13 = (Object_140C941A0*)sub_0000000140C94150(pLocal12);
-    for (Object_140C941A0* pLocal14 = (Object_140C941A0*)sub_0000000140C941A0(pLocal12); pLocal13 != pLocal14; ++pLocal13)
+    D2QueuedLevels* pLocal12 = (D2QueuedLevels*)&pArg1->desecratedZonesData.queuedLevels;
+    D2QueuedLevelStrc* pLocal13 = (D2QueuedLevelStrc*)sub_0000000140C94150(pLocal12);
+    for (D2QueuedLevelStrc* pLocal14 = (D2QueuedLevelStrc*)sub_0000000140C941A0(pLocal12); pLocal13 != pLocal14; ++pLocal13)
     {
-        Object_140C941A0* pLocal15 = pLocal13;
-        sub_0000000140DADAC0(&pLocal1, (D2SubstTxt*)(&pLocal15->n00), nLocal3);
-        if (nLocal4 == pLocal15->n00 && bLocal5 == true)
-            sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (Object_140CAAA80_4*)(&pLocal15->n90));
+        D2QueuedLevelStrc* pLocal15 = pLocal13;
+        sub_0000000140DADAC0(&pLocal1, (D2DesecratedLevelStrc*)(&pLocal15->level.levelId), nLocal3);
+        if (nLocal4 == pLocal15->level.levelId && bLocal5 == true)
+            sub_0000000140DAE210((Object_140DAE210*)(&pLocal2), (D2LevelDifficultyStrc*)(&pLocal15->difficulty));
         ++nLocal6;
         ++nLocal3;
     }
     sub_0000000140B15870(pArg2, (void*)"Desecrate#QueuedLevelsCount", nLocal6, -1);
-    sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTokens", pArg1->desecratedZonesData.n14DA0, -1);
+    sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTokens", pArg1->desecratedZonesData.heraldTokens, -1);
     sub_0000000140B15870(pArg2, (void*)"Desecrate#MaxHeraldTokens", sub_0000000140A0D6C0(pArg1->gameVersion, pArg1->bDifficultyLevel), -1);
     sub_0000000140B15870(pArg2, (void*)"Desecrate#HeraldTier", pArg1->desecratedZonesData.heraldTier, -1);
     sub_0000000140B15870(pArg2, (void*)"Desecrate#MaxHeraldTiers", sub_0000000140A0D700(pArg1->gameVersion, pArg1->bDifficultyLevel), -1);
@@ -601,32 +585,32 @@ static void sub_0000000140DABC20(Object_140DABC20* pArg1, void* pArg2, int nArg3
 {
     sub_0000000140B15870(pArg2, (void*)"TreasureData#MaxHeraldTiers", sub_0000000140A0D700(pArg1->n106, nArg3), -1);
     unsigned char nLocal1 = pArg1->n106;
-    Object_140A0D9D0_1* pLocal2 = nullptr;
+    D2ZoneLevelStrc* pLocal2 = nullptr;
     if (nArg4 > 0 && nArg4 < DataTablesGetNumLevels(nLocal1))
-        pLocal2 = (Object_140A0D9D0_1*)sub_0000000140A0DEF0(nLocal1, nArg4);
+        pLocal2 = (D2ZoneLevelStrc*)sub_0000000140A0DEF0(nLocal1, nArg4);
     else
     {
         for (int nLocal3 = 1; nLocal3 < DataTablesGetNumLevels(nLocal1); ++nLocal3)
         {
             int nLocal4 = nLocal3;
-            pLocal2 = (Object_140A0D9D0_1*)sub_0000000140A0DEF0(nLocal1, nLocal4);
+            pLocal2 = (D2ZoneLevelStrc*)sub_0000000140A0DEF0(nLocal1, nLocal4);
             if (pLocal2)
                 break;
         }
     }
     if (pLocal2)
     {
-        Object_140BB52B0_3* pLocal5 = (Object_140BB52B0_3*)sub_0000000140A0D9D0(pLocal2, pArg1->n106, nArg3);
-        sub_0000000140B15870(pArg2, (void*)"TreasureData#BoostLevel", pLocal5->n08, -1);
-        sub_0000000140B15870(pArg2, (void*)"TreasureData#BoundInclusiveMin", pLocal5->n00, -1);
-        sub_0000000140B15870(pArg2, (void*)"TreasureData#BoundInclusiveMax", pLocal5->n04, -1);
-        sub_0000000140B15870(pArg2, (void*)"TreasureData#CountHeraldTiers", (int)sub_0000000140CBFC40(&pLocal5->n60), -1);
-        for (long long nLocal6 = 1; (unsigned long long)nLocal6 <= (unsigned long long)sub_0000000140CBFC40(&pLocal5->n60); ++nLocal6)
+        D2DesecrateDifficultyStrc* pLocal5 = (D2DesecrateDifficultyStrc*)sub_0000000140A0D9D0(pLocal2, pArg1->n106, nArg3);
+        sub_0000000140B15870(pArg2, (void*)"TreasureData#BoostLevel", pLocal5->boostLevel, -1);
+        sub_0000000140B15870(pArg2, (void*)"TreasureData#BoundInclusiveMin", pLocal5->boundMin, -1);
+        sub_0000000140B15870(pArg2, (void*)"TreasureData#BoundInclusiveMax", pLocal5->boundMax, -1);
+        sub_0000000140B15870(pArg2, (void*)"TreasureData#CountHeraldTiers", (int)sub_0000000140CBFC40(&pLocal5->heraldTiers), -1);
+        for (long long nLocal6 = 1; (unsigned long long)nLocal6 <= (unsigned long long)sub_0000000140CBFC40(&pLocal5->heraldTiers); ++nLocal6)
         {
-            void* pLocal7 = &pLocal5->n60;
-            Object_140CB4550* pLocal8 = (Object_140CB4550*)sub_0000000140CBBF60(pLocal7, (void*)(nLocal6 - 1));
-            sub_0000000140B15870(pArg2, (void*)"TreasureData#HeraldTreasureClassLevelBoost", pLocal8->n08, (int)nLocal6);
-            sub_0000000140B15870(pArg2, (void*)"TreasureData#HeraldMinionTreasureClassLevelBoost", pLocal8->n14, (int)nLocal6);
+            void* pLocal7 = &pLocal5->heraldTiers;
+            D2HeraldTierStrc* pLocal8 = (D2HeraldTierStrc*)sub_0000000140CBBF60(pLocal7, (void*)(nLocal6 - 1));
+            sub_0000000140B15870(pArg2, (void*)"TreasureData#HeraldTreasureClassLevelBoost", pLocal8->heraldTreasureClassLevelBoost, (int)nLocal6);
+            sub_0000000140B15870(pArg2, (void*)"TreasureData#HeraldMinionTreasureClassLevelBoost", pLocal8->minionTreasureClassLevelBoost, (int)nLocal6);
         }
     }
 }
@@ -744,18 +728,18 @@ int sub_0000000140DAD7F0(Object_140DAD7F0* pArg1)
 }
 
 // 0x0000000140DADAC0
-static void sub_0000000140DADAC0(void** pArg1, D2SubstTxt* pArg2, int nArg3)
+static void sub_0000000140DADAC0(void** pArg1, D2DesecratedLevelStrc* pArg2, int nArg3)
 {
     void* pLocal1 = *pArg1;
-    sub_0000000140B15870(pLocal1, (void*)"Desecrate#LevelId", pArg2->n00, nArg3);
+    sub_0000000140B15870(pLocal1, (void*)"Desecrate#LevelId", pArg2->levelId, nArg3);
     void* pLocal2 = *pArg1;
-    sub_0000000140B15870(pLocal2, (void*)"Desecrate#WaypointLevelId", pArg2->n04, nArg3);
+    sub_0000000140B15870(pLocal2, (void*)"Desecrate#WaypointLevelId", pArg2->waypointLevelId, nArg3);
     void* pLocal3 = *pArg1;
-    sub_0000000140B157D0(pLocal3, (void*)"Desecrate#Type", pArg2->n8C, nArg3);
+    sub_0000000140B157D0(pLocal3, (void*)"Desecrate#Type", pArg2->type, nArg3);
     void* pLocal4 = *pArg1;
-    sub_0000000140B15960(pLocal4, (void*)"Desecrate#ZoneIdStr", &pArg2->n0C, nArg3);
+    sub_0000000140B15960(pLocal4, (void*)"Desecrate#ZoneIdStr", &pArg2->zoneId.szId, nArg3);
     void* pLocal5 = *pArg1;
-    sub_0000000140B15870(pLocal5, (void*)"Desecrate#ZoneId", pArg2->n08, nArg3);
+    sub_0000000140B15870(pLocal5, (void*)"Desecrate#ZoneId", (*(int*)&pArg2->zoneId.nHash), nArg3);
 }
 
 // 0x0000000140DADC00
@@ -823,41 +807,41 @@ void sub_0000000140DAE070(Object_140DAE070* pArg1, UNIT* pArg2)
 }
 
 // 0x0000000140DAE210
-static void sub_0000000140DAE210(Object_140DAE210* pArg1, Object_140CAAA80_4* pArg2)
+static void sub_0000000140DAE210(Object_140DAE210* pArg1, D2LevelDifficultyStrc* pArg2)
 {
     void* pLocal1 = pArg1->p00;
-    sub_0000000140B15870(pLocal1, (void*)"DesecrateDiff#BoundMin", pArg2->n00, -1);
+    sub_0000000140B15870(pLocal1, (void*)"DesecrateDiff#BoundMin", pArg2->boundMin, -1);
     void* pLocal2 = pArg1->p00;
-    sub_0000000140B15870(pLocal2, (void*)"DesecrateDiff#BoundMax", pArg2->n04, -1);
+    sub_0000000140B15870(pLocal2, (void*)"DesecrateDiff#BoundMax", pArg2->boundMax, -1);
     void* pLocal3 = pArg1->p00;
-    sub_0000000140B15870(pLocal3, (void*)"DesecrateDiff#BoostLevel", pArg2->n08, -1);
+    sub_0000000140B15870(pLocal3, (void*)"DesecrateDiff#BoostLevel", pArg2->boostLevel, -1);
     void* pLocal4 = pArg1->p00;
-    sub_0000000140B15870(pLocal4, (void*)"DesecrateDiff#DifficultyScale", pArg2->n0C, -1);
+    sub_0000000140B15870(pLocal4, (void*)"DesecrateDiff#DifficultyScale", pArg2->difficultyScale, -1);
     void* pLocal5 = pArg1->p00;
-    sub_0000000140B15870(pLocal5, (void*)"DesecrateDiff#ExperienceBoost", pArg2->n10, -1);
+    sub_0000000140B15870(pLocal5, (void*)"DesecrateDiff#ExperienceBoost", pArg2->experienceBoost, -1);
     void* pLocal6 = pArg1->p00;
-    sub_0000000140B15910(pLocal6, (void*)"DesecrateDiff#HeraldTokenChance", pArg2->f14, -1);
+    sub_0000000140B15910(pLocal6, (void*)"DesecrateDiff#HeraldTokenChance", pArg2->heraldTokenChance, -1);
     void* pLocal7 = pArg1->p00;
-    sub_0000000140B15910(pLocal7, (void*)"DesecrateDiff#HeraldConvertChance", pArg2->f18, -1);
+    sub_0000000140B15910(pLocal7, (void*)"DesecrateDiff#HeraldConvertChance", pArg2->heraldConvertChance, -1);
     void* pLocal8 = pArg1->p00;
-    sub_0000000140B15870(pLocal8, (void*)"DesecrateDiff#AlwaysUniqueMod", pArg2->n6F8, -1);
+    sub_0000000140B15870(pLocal8, (void*)"DesecrateDiff#AlwaysUniqueMod", pArg2->alwaysUniqueMod, -1);
     void* pLocal9 = pArg1->p00;
-    int nLocal10 = (int)(long long)sub_0000000140CBFC60(&pArg2->n20);
+    int nLocal10 = (int)(long long)sub_0000000140CBFC60(&pArg2->uniqueModBoosts);
     sub_0000000140B15870(pLocal9, (void*)"DesecrateDiff#UniqueModBoostsCount", nLocal10, -1);
     int nLocal11 = 1;
-    for (; nLocal11 <= (int)(long long)sub_0000000140CBFC60(&pArg2->n20); ++nLocal11)
+    for (; nLocal11 <= (int)(long long)sub_0000000140CBFC60(&pArg2->uniqueModBoosts); ++nLocal11)
     {
-        void* pLocal12 = &pArg2->n20;
-        Object_140DAE210_2* pLocal13 = (Object_140DAE210_2*)sub_0000000140DAD970(pLocal12, (void*)((long long)nLocal11 - 1));
+        void* pLocal12 = &pArg2->uniqueModBoosts;
+        D2UniqueModBoostStrc* pLocal13 = (D2UniqueModBoostStrc*)sub_0000000140DAD970(pLocal12, (void*)((long long)nLocal11 - 1));
         void* pLocal14 = pArg1->p00;
-        sub_0000000140B15870(pLocal14, (void*)"DesecrateDiff#UniqueModBoostMod", pLocal13->n00, nLocal11);
+        sub_0000000140B15870(pLocal14, (void*)"DesecrateDiff#UniqueModBoostMod", pLocal13->uniqueMod, nLocal11);
         void* pLocal15 = pArg1->p00;
-        int nLocal16 = sub_0000000140A163A0(pLocal13->n08);
+        int nLocal16 = sub_0000000140A163A0(pLocal13->behavior);
         sub_0000000140B15870(pLocal15, (void*)"DesecrateDiff#UniqueModBoostBehavior", nLocal16, nLocal11);
-        if (!pLocal13->n08)
+        if (!pLocal13->behavior)
         {
             void* pLocal17 = pArg1->p00;
-            sub_0000000140B15870(pLocal17, (void*)"DesecrateDiff#UniqueModBoostBoost", pLocal13->n04, nLocal11);
+            sub_0000000140B15870(pLocal17, (void*)"DesecrateDiff#UniqueModBoostBoost", pLocal13->boost, nLocal11);
         }
     }
     void* pLocal18 = pArg1->p00;
@@ -867,109 +851,109 @@ static void sub_0000000140DAE210(Object_140DAE210* pArg1, Object_140CAAA80_4* pA
     for (; nLocal20 <= (int)(long long)sub_0000000140CBFC40(&pArg2->heraldTiers); ++nLocal20)
     {
         void* pLocal21 = &pArg2->heraldTiers;
-        Object_140CB4550* pLocal22 = (Object_140CB4550*)sub_0000000140CBBF60(pLocal21, (void*)((long long)nLocal20 - 1));
+        D2HeraldTierStrc* pLocal22 = (D2HeraldTierStrc*)sub_0000000140CBBF60(pLocal21, (void*)((long long)nLocal20 - 1));
         void* pLocal23 = pArg1->p00;
-        sub_0000000140B15870(pLocal23, (void*)"DesecrateDiff#HTHeraldHealthBoostPercent", pLocal22->n00, nLocal20);
+        sub_0000000140B15870(pLocal23, (void*)"DesecrateDiff#HTHeraldHealthBoostPercent", pLocal22->heraldHealthBoostPercent, nLocal20);
         void* pLocal24 = pArg1->p00;
-        sub_0000000140B15870(pLocal24, (void*)"DesecrateDiff#HTHeraldDamageBoostPercent", pLocal22->n04, nLocal20);
+        sub_0000000140B15870(pLocal24, (void*)"DesecrateDiff#HTHeraldDamageBoostPercent", pLocal22->heraldDamageBoostPercent, nLocal20);
         void* pLocal25 = pArg1->p00;
-        sub_0000000140B15870(pLocal25, (void*)"DesecrateDiff#HTHeraldTreasureClassLevelBoost", pLocal22->n08, nLocal20);
+        sub_0000000140B15870(pLocal25, (void*)"DesecrateDiff#HTHeraldTreasureClassLevelBoost", pLocal22->heraldTreasureClassLevelBoost, nLocal20);
         void* pLocal26 = pArg1->p00;
-        sub_0000000140B15870(pLocal26, (void*)"DesecrateDiff#HTMinionHealthBoostPercent", pLocal22->n0C, nLocal20);
+        sub_0000000140B15870(pLocal26, (void*)"DesecrateDiff#HTMinionHealthBoostPercent", pLocal22->minionHealthBoostPercent, nLocal20);
         void* pLocal27 = pArg1->p00;
-        sub_0000000140B15870(pLocal27, (void*)"DesecrateDiff#HTMinionDamageBoostPercent", pLocal22->n10, nLocal20);
+        sub_0000000140B15870(pLocal27, (void*)"DesecrateDiff#HTMinionDamageBoostPercent", pLocal22->minionDamageBoostPercent, nLocal20);
         void* pLocal28 = pArg1->p00;
-        sub_0000000140B15870(pLocal28, (void*)"DesecrateDiff#HTMinionTreasureClassLevelBoost", pLocal22->n14, nLocal20);
+        sub_0000000140B15870(pLocal28, (void*)"DesecrateDiff#HTMinionTreasureClassLevelBoost", pLocal22->minionTreasureClassLevelBoost, nLocal20);
         void* pLocal29 = pArg1->p00;
-        int nLocal30 = sub_0000000140A16380((*(int*)&pLocal22->n18));
+        int nLocal30 = sub_0000000140A16380((*(int*)&pLocal22->minionRules));
         sub_0000000140B15870(pLocal29, (void*)"DesecrateDiff#HTMinionBehavior", nLocal30, nLocal20);
         void* pLocal31 = pArg1->p00;
-        sub_0000000140B15870(pLocal31, (void*)"DesecrateDiff#HTMinMinions", pLocal22->n1C, nLocal20);
+        sub_0000000140B15870(pLocal31, (void*)"DesecrateDiff#HTMinMinions", pLocal22->minionRules.minMinions, nLocal20);
         void* pLocal32 = pArg1->p00;
-        sub_0000000140B15870(pLocal32, (void*)"DesecrateDiff#HTMaxMinions", pLocal22->n20, nLocal20);
+        sub_0000000140B15870(pLocal32, (void*)"DesecrateDiff#HTMaxMinions", pLocal22->minionRules.maxMinions, nLocal20);
         void* pLocal33 = pArg1->p00;
-        sub_0000000140B15870(pLocal33, (void*)"DesecrateDiff#HTMinUniqueMods", pLocal22->n88, nLocal20);
+        sub_0000000140B15870(pLocal33, (void*)"DesecrateDiff#HTMinUniqueMods", pLocal22->minUniqueMods, nLocal20);
         void* pLocal34 = pArg1->p00;
-        sub_0000000140B15870(pLocal34, (void*)"DesecrateDiff#HTMaxUniqueMods", pLocal22->n8C, nLocal20);
+        sub_0000000140B15870(pLocal34, (void*)"DesecrateDiff#HTMaxUniqueMods", pLocal22->maxUniqueMods, nLocal20);
         void* pLocal35 = pArg1->p00;
-        int nLocal36 = (int)(long long)sub_0000000140CBFC20(&pLocal22->n28);
+        int nLocal36 = (int)(long long)sub_0000000140CBFC20(&pLocal22->minionRules.minions);
         sub_0000000140B15870(pLocal35, (void*)"DesecrateDiff#HTMinionsCount", nLocal36, nLocal20);
         int nLocal37 = 1;
-        for (; nLocal37 <= (int)(long long)sub_0000000140CBFC20(&pLocal22->n28); ++nLocal37)
+        for (; nLocal37 <= (int)(long long)sub_0000000140CBFC20(&pLocal22->minionRules.minions); ++nLocal37)
         {
-            void* pLocal38 = &pLocal22->n28;
-            Object_140DAE210_5* pLocal39 = (Object_140DAE210_5*)sub_0000000140CBBEF0(pLocal38, (void*)((long long)nLocal37 - 1));
+            void* pLocal38 = &pLocal22->minionRules.minions;
+            D2HeraldMinionStrc* pLocal39 = (D2HeraldMinionStrc*)sub_0000000140CBBEF0(pLocal38, (void*)((long long)nLocal37 - 1));
             unsigned char nLocal41;
             Object_140DAE210_4 tLocal40;
             sub_0000000140DAD310(&tLocal40, gszEmptyAssertText, Allocator_143E5C680(&nLocal41));
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionType%d", nLocal37);
             void* pLocal42 = pArg1->p00;
-            int nLocal43 = sub_0000000140A16390(pLocal39->n00);
+            int nLocal43 = sub_0000000140A16390(pLocal39->type);
             void* pLocal44 = sub_000000014033DC20(&tLocal40);
             sub_0000000140B15870(pLocal42, pLocal44, nLocal43, nLocal20);
-            if (!pLocal39->n00)
+            if (!pLocal39->type)
             {
                 sub_00000001403965F0(&tLocal40);
                 sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionMonster%d", nLocal37);
                 void* pLocal45 = pArg1->p00;
-                int nLocal46 = pLocal39->n08;
+                int nLocal46 = pLocal39->monster;
                 void* pLocal47 = sub_000000014033DC20(&tLocal40);
                 sub_0000000140B15870(pLocal45, pLocal47, nLocal46, nLocal20);
             }
             sub_00000001403965F0(&tLocal40);
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTAlwaysInclude%d", nLocal37);
             void* pLocal48 = pArg1->p00;
-            unsigned char nLocal49 = pLocal39->n04;
+            unsigned char nLocal49 = (*(unsigned char*)&pLocal39->alwaysInclude);
             void* pLocal50 = sub_000000014033DC20(&tLocal40);
             sub_0000000140B157D0(pLocal48, pLocal50, nLocal49, nLocal20);
-            if (!pLocal39->n04)
+            if (!(*(unsigned char*)&pLocal39->alwaysInclude))
             {
                 sub_00000001403965F0(&tLocal40);
                 sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionChance%d", nLocal37);
                 void* pLocal51 = pArg1->p00;
-                int nLocal52 = pLocal39->n0C;
+                int nLocal52 = pLocal39->chance;
                 void* pLocal53 = sub_000000014033DC20(&tLocal40);
                 sub_0000000140B15870(pLocal51, pLocal53, nLocal52, nLocal20);
             }
             sub_00000001403965F0(&tLocal40);
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionMin%d", nLocal37);
             void* pLocal54 = pArg1->p00;
-            int nLocal55 = pLocal39->n10;
+            int nLocal55 = pLocal39->min;
             void* pLocal56 = sub_000000014033DC20(&tLocal40);
             sub_0000000140B15870(pLocal54, pLocal56, nLocal55, nLocal20);
             sub_00000001403965F0(&tLocal40);
             sub_00000001404109E0(&tLocal40, (void*)"DesecrateDiff#HTMinionMax%d", nLocal37);
             void* pLocal57 = pArg1->p00;
-            int nLocal58 = pLocal39->n14;
+            int nLocal58 = pLocal39->max;
             void* pLocal59 = sub_000000014033DC20(&tLocal40);
             sub_0000000140B15870(pLocal57, pLocal59, nLocal58, nLocal20);
             sub_0000000140DAD660(&tLocal40);
         }
         void* pLocal60 = pArg1->p00;
-        int nLocal61 = (int)(long long)sub_0000000140CBFC60(&pLocal22->n90);
+        int nLocal61 = (int)(long long)sub_0000000140CBFC60(&pLocal22->uniqueModBoosts);
         sub_0000000140B15870(pLocal60, (void*)"DesecrateDiff#HTUniqueModBoostsCount", nLocal61, nLocal20);
         int nLocal62 = 1;
-        for (; nLocal62 <= (int)(long long)sub_0000000140CBFC60(&pLocal22->n90); ++nLocal62)
+        for (; nLocal62 <= (int)(long long)sub_0000000140CBFC60(&pLocal22->uniqueModBoosts); ++nLocal62)
         {
-            void* pLocal63 = &pLocal22->n90;
-            Object_140DAE210_2* pLocal64 = (Object_140DAE210_2*)sub_0000000140DAD970(pLocal63, (void*)((long long)nLocal62 - 1));
+            void* pLocal63 = &pLocal22->uniqueModBoosts;
+            D2UniqueModBoostStrc* pLocal64 = (D2UniqueModBoostStrc*)sub_0000000140DAD970(pLocal63, (void*)((long long)nLocal62 - 1));
             Object_140DAE210_4 tLocal65;
             unsigned char nLocal66;
             sub_0000000140DAD310(&tLocal65, gszEmptyAssertText, Allocator_143E5C680(&nLocal66));
             sub_00000001404109E0(&tLocal65, (void*)"DesecrateDiff#HTUniqueModBoostMod%d", nLocal62);
             void* pLocal67 = pArg1->p00;
-            int nLocal68 = pLocal64->n00;
+            int nLocal68 = pLocal64->uniqueMod;
             void* pLocal69 = sub_000000014033DC20(&tLocal65);
             sub_0000000140B15870(pLocal67, pLocal69, nLocal68, nLocal20);
             void* pLocal70 = pArg1->p00;
-            int nLocal71 = sub_0000000140A163A0(pLocal64->n08);
+            int nLocal71 = sub_0000000140A163A0(pLocal64->behavior);
             sub_0000000140B15870(pLocal70, (void*)"DesecrateDiff#HTUniqueModBoostBehavior%d", nLocal71, nLocal20);
-            if (!pLocal64->n08)
+            if (!pLocal64->behavior)
             {
                 sub_00000001403965F0(&tLocal65);
                 sub_00000001404109E0(&tLocal65, (void*)"DesecrateDiff#HTUniqueModBoostBoost%d", nLocal62);
                 void* pLocal72 = pArg1->p00;
-                int nLocal73 = pLocal64->n04;
+                int nLocal73 = pLocal64->boost;
                 void* pLocal74 = sub_000000014033DC20(&tLocal65);
                 sub_0000000140B15870(pLocal72, pLocal74, nLocal73, nLocal20);
             }

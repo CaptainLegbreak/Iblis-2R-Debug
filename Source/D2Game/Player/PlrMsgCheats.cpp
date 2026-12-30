@@ -62,7 +62,7 @@ struct Object_14090CB40;
 struct TStats;
 struct Object_14095E090_1;
 struct Object_1409F7650_1;
-struct Object_140A0D9D0_1;
+struct D2ZoneLevelStrc;
 struct Object_140A40BB0;
 struct Object_140A6A010;
 struct Object_140B2EC70;
@@ -138,13 +138,12 @@ struct Object_140BB4400_1;
 struct Object_140BB4E90_1;
 struct Object_140BB4F50;
 struct Object_140BB50A0;
-struct Object_140BC19F0;
+struct D2LevelDifficultyStrc;
 struct Object_140BB52B0_2;
-struct Object_140BB52B0_3;
+struct D2DesecrateDifficultyStrc;
 struct Object_140BB52B0_4;
 struct Object_140BB52B0_5;
-struct Object_140BB52B0_6;
-struct Object_140A1E470;
+struct D2HeraldMinionStrc;
 struct Object_140BB5FD0;
 struct Object_140B32E40;
 struct Object_140BB6300;
@@ -779,23 +778,6 @@ struct Object_140BB52B0_2
 struct Object_140BB52B0_5
 {
     long long _unk0x00[8];
-};
-struct Object_140BB52B0_6
-{
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    char _unk0x14[0x4];
-    int n18;                            // 0x18
-    int n1C;                            // 0x1C
-    int n20;                            // 0x20
-    char _unk0x24[0x4];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x5F];
-    int n88;                            // 0x88
-    int n8C;                            // 0x8C
 };
 struct Object_140BB5FD0
 {
@@ -4634,90 +4616,79 @@ static int sub_0000000140BB52B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
         unsigned char nLocal11 = 0;
         if (!GameLevelIsDesecrated(pArg1, nLocal4))
         {
-            Object_140BC19F0 tLocal12;
-            tLocal12.n00 = 1;
-            tLocal12.n04 = 1;
-            tLocal12.n08 = 0;
-            tLocal12.n0C = 1;
-            tLocal12.n10 = 0;
-            tLocal12.f14 = 0.0f;
-            tLocal12.f18 = 0.0f;
-            Array_140A194A0(&tLocal12.n20);
-            D2DesecratedModsStrc(&tLocal12.n60);
-            tLocal12.n6F8 = 0;
+            D2LevelDifficultyStrc tLocal12 = {};
             void* pLocal13 = sub_0000000140A0DEF0((unsigned char)(*(E8*)&pArg1->gameVersion), nLocal4);
             if (pLocal13)
             {
-                Object_140BB52B0_3* pLocal14 = (Object_140BB52B0_3*)sub_0000000140A0D9D0((Object_140A0D9D0_1*)pLocal13, (unsigned char)(*(E8*)&pArg1->gameVersion), pArg1->bDifficultyLevel);
-                if (!sub_0000000140BC4500(&pArg1->desecratedZonesData.t14DA8))
+                D2DesecrateDifficultyStrc* pLocal14 = (D2DesecrateDifficultyStrc*)sub_0000000140A0D9D0((D2ZoneLevelStrc*)pLocal13, (unsigned char)(*(E8*)&pArg1->gameVersion), pArg1->bDifficultyLevel);
+                if (!sub_0000000140BC4500(&pArg1->desecratedZonesData.alwaysUniqueMod))
                 {
                     void* pLocal15 = sub_0000000140BA5230(pArg1);
                     int nLocal16 = pArg1->bDifficultyLevel;
                     unsigned char nLocal17 = (unsigned char)(*(E8*)&pArg1->gameVersion);
                     Object_140BB52B0_2 tLocal18;
-                    sub_0000000140BA3300(&pArg1->desecratedZonesData.t14DA8, sub_0000000140A0D740(&tLocal18, nLocal17, nLocal16, pLocal15));
+                    sub_0000000140BA3300(&pArg1->desecratedZonesData.alwaysUniqueMod, sub_0000000140A0D740(&tLocal18, nLocal17, nLocal16, pLocal15));
                     sub_0000000140386F30(&tLocal18);
                 }
                 void* pLocal19 = &tLocal12;
-                sub_0000000140BC19F0((Object_140BC19F0*)pLocal19, pLocal14);
-                tLocal12.n08 = nLocal5 < 0 ? pLocal14->n08 : nLocal5;
-                tLocal12.n10 = nLocal6 < 0 ? pLocal14->n10 : nLocal6;
-                tLocal12.n0C = nLocal7 < 0 ? pLocal14->n0C : nLocal7;
-                tLocal12.n00 = nLocal8 < 0 ? pLocal14->n00 : nLocal8;
-                tLocal12.n04 = nLocal9 < 0 ? pLocal14->n04 : nLocal9;
-                tLocal12.n6F8 = ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->desecratedZonesData.t14DA8))->n00;
+                sub_0000000140BC19F0((D2LevelDifficultyStrc*)pLocal19, pLocal14);
+                tLocal12.boostLevel = nLocal5 < 0 ? pLocal14->boostLevel : nLocal5;
+                tLocal12.experienceBoost = nLocal6 < 0 ? pLocal14->experienceBoost : nLocal6;
+                tLocal12.difficultyScale = nLocal7 < 0 ? pLocal14->difficultyScale : nLocal7;
+                tLocal12.boundMin = nLocal8 < 0 ? pLocal14->boundMin : nLocal8;
+                tLocal12.boundMax = nLocal9 < 0 ? pLocal14->boundMax : nLocal9;
+                tLocal12.alwaysUniqueMod = ((Object_140BB52B0_4*)sub_0000000140BC4C00(&pArg1->desecratedZonesData.alwaysUniqueMod))->n00;
             }
             else
             {
                 int aLocal20[] = { 2, 2, 2 };
-                tLocal12.n08 = nLocal5 < 0 ? aLocal20[(unsigned int)pArg1->bDifficultyLevel] : nLocal5;
+                tLocal12.boostLevel = nLocal5 < 0 ? aLocal20[(unsigned int)pArg1->bDifficultyLevel] : nLocal5;
                 int aLocal21[] = { 25, 25, 25 };
-                tLocal12.n10 = nLocal6 < 0 ? aLocal21[(unsigned int)pArg1->bDifficultyLevel] : nLocal6;
+                tLocal12.experienceBoost = nLocal6 < 0 ? aLocal21[(unsigned int)pArg1->bDifficultyLevel] : nLocal6;
                 int aLocal22[] = { 1, 1, 1 };
-                tLocal12.n0C = nLocal7 < 0 ? aLocal22[(unsigned int)pArg1->bDifficultyLevel] : nLocal7;
+                tLocal12.difficultyScale = nLocal7 < 0 ? aLocal22[(unsigned int)pArg1->bDifficultyLevel] : nLocal7;
                 int aLocal23[] = { 3, 40, 70 };
-                tLocal12.n00 = nLocal8 < 0 ? aLocal23[(unsigned int)pArg1->bDifficultyLevel] : nLocal8;
+                tLocal12.boundMin = nLocal8 < 0 ? aLocal23[(unsigned int)pArg1->bDifficultyLevel] : nLocal8;
                 int aLocal24[] = { 45, 71, 96 };
-                tLocal12.n04 = nLocal9 < 0 ? aLocal24[(unsigned int)pArg1->bDifficultyLevel] : nLocal9;
+                tLocal12.boundMax = nLocal9 < 0 ? aLocal24[(unsigned int)pArg1->bDifficultyLevel] : nLocal9;
                 float aLocal25[] = { 25.0f, 25.0f, 25.0f };
-                tLocal12.f14 = aLocal25[(unsigned int)pArg1->bDifficultyLevel];
+                tLocal12.heraldTokenChance = aLocal25[(unsigned int)pArg1->bDifficultyLevel];
                 float aLocal26[] = { 5.0f, 5.0f, 5.0f };
-                tLocal12.f18 = aLocal26[(unsigned int)pArg1->bDifficultyLevel];
+                tLocal12.heraldConvertChance = aLocal26[(unsigned int)pArg1->bDifficultyLevel];
                 Object_140BB52B0_5 tLocal27;
                 Range_140BC1360 tRange;
                 sub_0000000140BC1360(&tLocal27, List_140BC1450(&tRange, (tRange.n00 = 30, tRange.n04 = 50, tRange.n08 = 0, &tRange + 1)), Extra2_140BC1360());
                 sub_0000000140A1B430((char*)&tLocal12 + 32, &tLocal27);
                 int aLocal28[] = { 6, 6, 6 };
-                tLocal12.n6F8 = aLocal28[(unsigned int)pArg1->bDifficultyLevel];
+                tLocal12.alwaysUniqueMod = aLocal28[(unsigned int)pArg1->bDifficultyLevel];
                 int nLocal29 = sub_0000000140A0D700((unsigned char)(*(E8*)&pArg1->gameVersion), pArg1->bDifficultyLevel);
                 int nLocal30 = 1;
                 for (; nLocal30 <= nLocal29; ++nLocal30)
                 {
-                    Object_140BB52B0_6* pLocal31 = (Object_140BB52B0_6*)&((Vector_14088DDD0*)((char*)&tLocal12 + 96))->EmplaceBack();
+                    D2HeraldTierStrc* pLocal31 = (D2HeraldTierStrc*)&((Vector_14088DDD0*)((char*)&tLocal12 + 96))->EmplaceBack();
                     int aLocal32[] = { 100, 100, 100 };
-                    pLocal31->n00 = aLocal32[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
+                    pLocal31->heraldHealthBoostPercent = aLocal32[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
                     int aLocal33[] = { 10, 10, 10 };
-                    pLocal31->n04 = aLocal33[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
+                    pLocal31->heraldDamageBoostPercent = aLocal33[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
                     int aLocal34[] = { 3, 3, 3 };
-                    pLocal31->n08 = aLocal34[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
+                    pLocal31->heraldTreasureClassLevelBoost = aLocal34[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
                     int aLocal35[] = { 50, 50, 50 };
-                    pLocal31->n0C = aLocal35[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
+                    pLocal31->minionHealthBoostPercent = aLocal35[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
                     int aLocal36[] = { 5, 5, 5 };
-                    pLocal31->n10 = aLocal36[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
-                    pLocal31->n88 = pArg1->bDifficultyLevel + 1;
-                    pLocal31->n8C = pArg1->bDifficultyLevel + 1;
-                    pLocal31->n18 = 0;
-                    pLocal31->n1C = nLocal30;
-                    pLocal31->n20 = nLocal30;
-                    Object_140A1E470* pLocal37 = (Object_140A1E470*)sub_0000000140A16A80(&pLocal31->n28);
-                    pLocal37->n00 = 1;
-                    pLocal37->n0C = 1;
+                    pLocal31->minionDamageBoostPercent = aLocal36[(unsigned int)pArg1->bDifficultyLevel] * nLocal30;
+                    pLocal31->minUniqueMods = pArg1->bDifficultyLevel + 1;
+                    pLocal31->maxUniqueMods = pArg1->bDifficultyLevel + 1;
+                    pLocal31->minionRules.behavior = 0;
+                    pLocal31->minionRules.minMinions = nLocal30;
+                    pLocal31->minionRules.maxMinions = nLocal30;
+                    D2HeraldMinionStrc* pLocal37 = (D2HeraldMinionStrc*)sub_0000000140A16A80(&pLocal31->minionRules.minions);
+                    pLocal37->type = 1;
+                    pLocal37->chance = 1;
                 }
                 ((RawArray_140078550*)(&tLocal27))->RawArray_140078550::~RawArray_140078550();
             }
             sub_0000000140C903A0(pArg1);
             nLocal11 = (unsigned char)sub_0000000140C8F930(pArg1, (E8)2, &s_t149E9F210, nLocal4, nLocal10, &tLocal12);
-            sub_0000000140387680(&tLocal12);
         }
         else
         {
@@ -4934,11 +4905,11 @@ int sub_0000000140BB68B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
     unsigned int nLocal2 = sub_0000000143A6B4B0((char const*)pArg3);
     int nLocal3 = 0;
     nLocal2 = *(unsigned int*)sub_0000000140BA0710(&nLocal2, &nLocal3, &nLocal1);
-    if (nLocal2 < (*(unsigned int*)&pArg1->desecratedZonesData.n14DA0))
-        (*(unsigned int*)&pArg1->desecratedZonesData.n14DA0) = nLocal2;
+    if (nLocal2 < (*(unsigned int*)&pArg1->desecratedZonesData.heraldTokens))
+        (*(unsigned int*)&pArg1->desecratedZonesData.heraldTokens) = nLocal2;
     else if (nLocal1 > 0)
     {
-        (*(unsigned int*)&pArg1->desecratedZonesData.n14DA0) = nLocal2 - 1;
+        (*(unsigned int*)&pArg1->desecratedZonesData.heraldTokens) = nLocal2 - 1;
         sub_0000000140CAA5B0(pArg1);
     }
     return 1;
@@ -6367,17 +6338,17 @@ void sub_0000000140BC19B0(Object_140BC19B0* pArg1)
 }
 
 // 0x0000000140BC19F0
-void* sub_0000000140BC19F0(Object_140BC19F0* pArg1, Object_140BB52B0_3* pArg2)
+void* sub_0000000140BC19F0(D2LevelDifficultyStrc* pArg1, D2DesecrateDifficultyStrc* pArg2)
 {
-    pArg1->n00 = pArg2->n00;
-    pArg1->n04 = pArg2->n04;
-    pArg1->n08 = pArg2->n08;
-    pArg1->n0C = pArg2->n0C;
-    pArg1->n10 = pArg2->n10;
-    pArg1->f14 = pArg2->f14;
-    pArg1->f18 = pArg2->f18;
-    sub_0000000140A1B430(&pArg1->n20, &pArg2->n20);
-    sub_0000000140A1B3C0(&pArg1->n60, &pArg2->n60);
+    pArg1->boundMin = pArg2->boundMin;
+    pArg1->boundMax = pArg2->boundMax;
+    pArg1->boostLevel = pArg2->boostLevel;
+    pArg1->difficultyScale = pArg2->difficultyScale;
+    pArg1->experienceBoost = pArg2->experienceBoost;
+    pArg1->heraldTokenChance = pArg2->heraldTokenChance;
+    pArg1->heraldConvertChance = pArg2->heraldConvertChance;
+    sub_0000000140A1B430(&pArg1->uniqueModBoosts, &pArg2->uniqueModBoosts);
+    sub_0000000140A1B3C0(&pArg1->heraldTiers, &pArg2->heraldTiers);
     return pArg1;
 }
 

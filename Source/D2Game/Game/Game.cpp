@@ -1565,8 +1565,8 @@ void sub_0000000140B98A60_NotifyGames(int eKind, int nArg, const char* szMessage
                 if (ptZone)
                 {
                     if (bChanged)
-                        sub_00000001403999F0(&ptGame->desecratedZonesData.t14DA8);
-                    sub_0000000140C900A0(ptGame, (Object_140C900A0_3*)ptZone, (E8)1);
+                        sub_00000001403999F0(&ptGame->desecratedZonesData.alwaysUniqueMod);
+                    sub_0000000140C900A0(ptGame, (D2DesecratedZoneStrc*)ptZone, (E8)1);
                 }
                 sub_0000000140CCBC20(ptGame);
             }

@@ -15,56 +15,20 @@
 #include "D2Common/Types.h"
 
 
-struct D2DesecratedDataStrc;
-struct D2DesecratedModsStrc;
-struct D2DesecratedMonstersStrc;
 struct D2LevelMonstersStrc;
 struct D2MonsterRegionStrc;
 struct D2RegionMonstersStrc;
 struct IAllocator;
 struct D2GameStrc;
 struct Object_140D8A420_1;
-struct Object_140CAAA80_4;
+struct D2LevelDifficultyStrc;
 struct D2MonsterRegionListStrc;
 struct Object_140D8B300;
 struct Object_140A04810_1;
-struct Object_140D8B3C0;
 struct Object_140D8B4A0;
 
 enum class Byte : unsigned char {};
 
-struct D2DesecratedMonstersStrc
-{
-    void* ap00[8];                          // 0x00
-
-    D2DesecratedMonstersStrc();   // 0x0000000140A194A0
-};
-struct D2DesecratedModsStrc
-{
-    void* ap000[2];                         // 0x000
-    char _unk0x010[0x688];
-
-    D2DesecratedModsStrc();   // 0x0000000140A19250
-};
-struct D2DesecratedDataStrc
-{
-    bool desecrated = false;                // 0x00
-    int n04 = -1;                           // 0x04
-    int n08 = 1;                            // 0x08
-    int n0C = 1;                            // 0x0C
-    int n10 = 0;                            // 0x10
-    int n14 = 1;                            // 0x14
-    int n18 = 0;                            // 0x18
-    float f1C = 0.0f;                       // 0x1C
-    float f20 = 0.0f;                       // 0x20
-    D2DesecratedMonstersStrc t28;           // 0x28
-    D2DesecratedModsStrc t68;               // 0x68
-    int n700 = 0;                           // 0x700
-
-    D2DesecratedDataStrc& operator=(D2DesecratedDataStrc&& tOther);   // 0x0000000140D8B500
-    // iblis: differs its name in the tree is a guess from a function with the same code; it moves this record
-    ~D2DesecratedDataStrc();   // 0x0000000140D8B4D0
-};
 struct D2LevelMonstersStrc
 {
     char _unk0x00[0x39];
@@ -91,25 +55,6 @@ struct Object_140D8B300
 {
     char _unk0x00[0x8];
     void* p08;                          // 0x08
-};
-struct Object_140D8B3C0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    float f1C;                              // 0x1C
-    float f20;                              // 0x20
-    char _unk0x24[0x4];
-    unsigned char n28;                      // 0x28
-    char _unk0x29[0x3F];
-    unsigned char n68;                      // 0x68
-    char _unk0x69[0x697];
-    int n700;                               // 0x700
 };
 struct Object_140D8B4A0
 {
@@ -152,7 +97,7 @@ void MonsterRegion_InitActRegions(unsigned char nVersion, D2MonsterRegionStrc** 
             ptRegion->nMonsterLevel = ptLevel->MonLvl[nDifficulty];
             ptRegion->n2E0 = ptLevel->MonLvl[nDifficulty];
         }
-        (*(D2DesecratedDataStrc*)&ptRegion->tDesecratedData) = D2DesecratedDataStrc{};
+        (*(D2DesecratedDataStrc*)&ptRegion->tDesecratedData.desecrated) = D2DesecratedDataStrc{};
         MONSTERREGION_PickMonsters(nVersion, (D2LevelMonstersStrc*)ptLevel, (D2RegionMonstersStrc*)ptRegion, ptSeed, nDifficulty > 0 ? 1 : 0);
         D2RegionMonsterStrc* ptMonster = ((D2RegionMonsterStrc*)&ptRegion->atMonsters);
         for (int j = 0; j < ptRegion->nMonsters; ++j)
@@ -324,7 +269,7 @@ void GAME_InitDRLG(D2GameStrc* pArg1)
 // 0x0000000140D8A3A0
 bool MonsterRegionIsDesecrated(D2MonsterRegionStrc* pArg1)
 {
-    return pArg1->tDesecratedData;
+    return pArg1->tDesecratedData.desecrated;
 }
 
 // 0x0000000140D8A3C0
@@ -352,9 +297,9 @@ int MonsterRegion_AdjustMonsterLevel(D2GameStrc* pArg1, int nArg2, int nArg3)
             LogWrite("\"Desecrate\"", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp", 478, "MonsterRegionAdjustMonsterLevel Could not find region %d", nArg2);
             return nArg3;
         }
-        int nLocal2 = region->n2EC;
-        Object_140CAAA80_4* pLocal3 = (Object_140CAAA80_4*)(&region->n2F0);
-        return sub_0000000140A0DE30(nLocal2, nArg3, pLocal3->n08, pLocal3->n00, pLocal3->n04);
+        int nLocal2 = region->tDesecratedData.baseLevel;
+        D2LevelDifficultyStrc* pLocal3 = (D2LevelDifficultyStrc*)(&region->tDesecratedData.difficulty);
+        return sub_0000000140A0DE30(nLocal2, nArg3, pLocal3->boostLevel, pLocal3->boundMin, pLocal3->boundMax);
     }
     else
     {
@@ -368,7 +313,7 @@ int sub_0000000140D8A590(D2GameStrc* pArg1, int nArg2)
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
         D2MonsterRegionStrc* pLocal1 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
-        return pLocal1->n300;
+        return pLocal1->tDesecratedData.difficulty.experienceBoost;
     }
     else
         return 0;
@@ -380,7 +325,7 @@ int sub_0000000140D8A600(D2GameStrc* pArg1, int nArg2)
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
         D2MonsterRegionStrc* pLocal1 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
-        return pLocal1->n2FC;
+        return pLocal1->tDesecratedData.difficulty.difficultyScale;
     }
     else
         return sub_0000000140BE24C0(pArg1);
@@ -392,7 +337,7 @@ float sub_0000000140D8A670(D2GameStrc* pArg1, int nArg2)
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
         D2MonsterRegionStrc* pLocal1 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
-        return pLocal1->f304;
+        return pLocal1->tDesecratedData.difficulty.heraldTokenChance;
     }
     else
         return 0.0f;
@@ -404,7 +349,7 @@ float sub_0000000140D8A6E0(D2GameStrc* pArg1, int nArg2)
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
         D2MonsterRegionStrc* pLocal1 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((D2MonsterRegionListStrc*)&pArg1->aptMonsterRegions)[0]), nArg2);
-        return pLocal1->f308;
+        return pLocal1->tDesecratedData.difficulty.heraldConvertChance;
     }
     else
     {
@@ -418,7 +363,7 @@ void* sub_0000000140D8A750(D2GameStrc* pArg1, int nArg2)
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
         D2MonsterRegionStrc* pLocal1 = MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((void**)&pArg1->aptMonsterRegions)[0]), nArg2);
-        return &pLocal1->n310;
+        return &pLocal1->tDesecratedData.difficulty.uniqueModBoosts;
     }
     else
         return nullptr;
@@ -430,7 +375,7 @@ int sub_0000000140D8A7C0(D2GameStrc* pArg1, int nArg2)
     if (GameLevelIsDesecrated(pArg1, nArg2))
     {
         D2MonsterRegionStrc* pLocal1 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((D2MonsterRegionListStrc*)&pArg1->aptMonsterRegions)[0]), nArg2);
-        return pLocal1->n9E8;
+        return pLocal1->tDesecratedData.difficulty.alwaysUniqueMod;
     }
     else
     {
@@ -441,23 +386,23 @@ int sub_0000000140D8A7C0(D2GameStrc* pArg1, int nArg2)
 // 0x0000000140D8A830
 void sub_0000000140D8A830(D2MonsterRegionStrc* pArg1, int nArg2, void* pArg3)
 {
-    (*(unsigned char*)&pArg1->tDesecratedData) = 1;
-    pArg1->n2EC = nArg2;
-    sub_0000000140C93320(&pArg1->n2F0, pArg3);
+    (*(unsigned char*)&pArg1->tDesecratedData.desecrated) = 1;
+    pArg1->tDesecratedData.baseLevel = nArg2;
+    sub_0000000140C93320(&pArg1->tDesecratedData.difficulty, pArg3);
 }
 
 // 0x0000000140D8A880
 void MONSTERREGION_ClearDesecrated(D2MonsterRegionStrc* region)
 {
-    (*(D2DesecratedDataStrc*)&(region)->tDesecratedData) = D2DesecratedDataStrc{};
+    (*(D2DesecratedDataStrc*)&region->tDesecratedData.desecrated) = D2DesecratedDataStrc{};
 #line 603 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterRegion.cpp"
-    BC_ASSERT_TEXT((*(D2DesecratedDataStrc*)&((D2MonsterRegionStrc*)region)->tDesecratedData).desecrated == false, "region->tDesecratedData.desecrated == false");
+    BC_ASSERT_TEXT((*(D2DesecratedDataStrc*)&region->tDesecratedData.desecrated).desecrated == false, "region->tDesecratedData.desecrated == false");
 }
 
 // 0x0000000140D8A990
 int sub_0000000140D8A990(D2MonsterRegionStrc* pArg1)
 {
-    return pArg1->n2EC == -1 ? 1 : 0;
+    return pArg1->tDesecratedData.baseLevel == -1 ? 1 : 0;
 }
 
 // 0x0000000140D8A9D0
@@ -519,35 +464,8 @@ static void MONSTERREGION_PickMonsters(unsigned char nVersion, D2LevelMonstersSt
 D2MonsterRegionStrc* D2MonsterRegionStrc_ctor(void* pArg1)
 {
     Object_140A04810_1* pLocal2 = (Object_140A04810_1*)sub_0000000141A00430();
-    void* pLocal4 = operator new(2544, ((void* (*)(void*, int, int))((Object_140D8B300 *)pLocal2->p00)->p08)(pLocal2, 0x9F0, 16));
-    __stosb((unsigned char*)pLocal4, 0, 2544);
-    void* pLocal1 = sub_0000000140D8B390((D2MonsterRegionStrc*)pLocal4);
-    return (D2MonsterRegionStrc*)(pLocal1);
-}
-
-// 0x0000000140D8B390
-void* sub_0000000140D8B390(D2MonsterRegionStrc* pArg1)
-{
-    sub_0000000140D8B3C0(&pArg1->tDesecratedData);
-    return pArg1;
-}
-
-// 0x0000000140D8B3C0
-void* sub_0000000140D8B3C0(void* pArg1)
-{
-    ((Object_140D8B3C0*)pArg1)->n00 = 0;
-    ((Object_140D8B3C0*)pArg1)->n04 = -1;
-    ((Object_140D8B3C0*)pArg1)->n08 = 1;
-    ((Object_140D8B3C0*)pArg1)->n0C = 1;
-    ((Object_140D8B3C0*)pArg1)->n10 = 0;
-    ((Object_140D8B3C0*)pArg1)->n14 = 1;
-    ((Object_140D8B3C0*)pArg1)->n18 = 0;
-    ((Object_140D8B3C0*)pArg1)->f1C = 0.0f;
-    ((Object_140D8B3C0*)pArg1)->f20 = 0.0f;
-    Array_140A194A0(&((Object_140D8B3C0*)pArg1)->n28);
-    sub_0000000140A19250(&((Object_140D8B3C0*)pArg1)->n68);
-    ((Object_140D8B3C0*)pArg1)->n700 = 0;
-    return pArg1;
+    D2MonsterRegionStrc* pLocal1 = new (((void* (*)(void*, int, int))((Object_140D8B300 *)pLocal2->p00)->p08)(pLocal2, sizeof(D2MonsterRegionStrc), 16)) D2MonsterRegionStrc();
+    return pLocal1;
 }
 
 // 0x0000000140D8B4A0
@@ -556,4 +474,4 @@ void sub_0000000140D8B4A0(Object_140D8B4A0* pArg1)
     sub_0000000140D8B4D0(&pArg1->n2E8);
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140D8B500
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140D8B390, 0x0000000140D8B3C0, 0x0000000140D8B500
