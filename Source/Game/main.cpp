@@ -1,4 +1,4 @@
-// Source/D2GameStrc/main.cpp
+// Source/Game/main.cpp
 // D2R 91923 Debug - 14 functions, 2,347 bytes
 //
 // STATUS: stub - addresses and sizes only, no reconstruction yet

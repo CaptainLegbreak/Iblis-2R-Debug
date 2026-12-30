@@ -1,5 +1,5 @@
 #pragma once
-// What the files of D2Game/D2InventoryStrc share: the functions they call in each other, and those they call outside the folder. One prototype
+// What the files of D2Game/Inventory share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"

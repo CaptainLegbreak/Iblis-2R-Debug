@@ -12,6 +12,7 @@
 #include "intrin.h"
 #include "D2Client/UnitPrivate.h"
 #include "D2Client/Types.h"
+#include "D2Client/GameData.h"
 
 
 struct Buffer;
@@ -79,7 +80,6 @@ struct Object_1409D4600;
 struct Object_1409D5AE0;
 struct String_140BBDA90;
 struct TargetingController;
-struct sub_0000000140388900_UniquePtr;
 
 enum class Byte : unsigned char {};
 enum
@@ -374,18 +374,12 @@ struct Object_1404ACA50_1
     Object_1404ACA50* p00;                  // 0x00
     long long n08;                          // 0x08
 };
-struct sub_0000000140388900_UniquePtr
-{
-    void* operator->();   // 0x0000000140388900
-    void* _unk0x00[1];
-};
 
 extern int g_0000000149D5E174;   // 0x0000000149D5E174
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern unsigned char g_0000000149956D60;   // 0x0000000149956D60
 extern int g_0000000149D5E170;   // 0x0000000149D5E170
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
-extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern Object_1404A13E0 g_0000000149956C70[];   // 0x0000000149956C70
 // iblis: differs the same type under the one name it has in these files
@@ -1018,7 +1012,7 @@ void PLAYER_FreeClientPlayer(UNIT* pArg1)
 // 0x00000001404A1230
 void sub_00000001404A1230(UNIT* playerUnit)
 {
-    if (sub_00000001406A5C40() || ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState)
+    if (sub_00000001406A5C40() || sgpGame->deferredOperateTp.state)
     {
         return;
     }

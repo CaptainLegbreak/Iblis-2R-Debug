@@ -1,4 +1,4 @@
-// Source/D2Common/D2InventoryStrc/D2InventoryStrc.cpp
+// Source/D2Common/Inventory/Inventory.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 145 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17

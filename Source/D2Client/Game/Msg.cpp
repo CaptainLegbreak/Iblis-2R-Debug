@@ -1,4 +1,4 @@
-// Source/D2Client/D2GameStrc/Msg.cpp
+// Source/D2Client/Game/Msg.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 60 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -10,6 +10,7 @@
 #include "D2R/Records.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
+#include "D2Client/GameData.h"
 
 
 struct Entry_140482AE0;
@@ -104,7 +105,6 @@ struct Object_1404861C0_2;
 struct Object_1404863D0;
 struct D2DynamicPathStrc;
 struct Registry_1409A3300;
-struct sub_0000000140388900_UniquePtr;
 struct sub_0000000140481B90_Message;
 struct sub_0000000140481BD0_Packet;
 struct sub_0000000140481C20_Packet;
@@ -783,11 +783,6 @@ struct Object_1404863D0
     void* p00;                          // 0x00
     unsigned long long n08;             // 0x08
 };
-struct sub_0000000140388900_UniquePtr
-{
-    void* operator->();   // 0x0000000140388900
-    void* _unk0x00[1];
-};
 #pragma pack(push, 1)
 struct sub_0000000140481B90_Message
 {
@@ -826,7 +821,6 @@ extern int gfGameRunning;   // 0x0000000149D2BB08
 extern int g_0000000149D2BB10;   // 0x0000000149D2BB10
 extern int gnGameType;   // 0x0000000149D2BB1C
 extern char g_0000000140000000[];   // 0x0000000140000000
-extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char g_0000000149D568B0[];   // 0x0000000149D568B0
 extern int g_0000000149D56B18;   // 0x0000000149D56B18
@@ -1461,9 +1455,9 @@ void sub_0000000140483680(int nArg1)
 // 0x0000000140483840
 void sub_0000000140483840()
 {
-    int nLocal1 = ((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[5] * 0x470E31C1;
-    int nLocal2 = ((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[6] * 0x470E31C1;
-    Object_140483840_1* pLocal3 = (Object_140483840_1*)(unsigned long long)(unsigned int)(((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[7] * 0x470E31C1);
+    int nLocal1 = sgpGame->anPong[5] * 0x470E31C1;
+    int nLocal2 = sgpGame->anPong[6] * 0x470E31C1;
+    Object_140483840_1* pLocal3 = (Object_140483840_1*)(unsigned long long)(unsigned int)(sgpGame->anPong[7] * 0x470E31C1);
     unsigned char aLocal4[9];
     *(int*)&aLocal4[0] = nLocal1;
     *(int*)&aLocal4[4] = nLocal2;

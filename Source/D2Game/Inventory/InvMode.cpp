@@ -1,4 +1,4 @@
-// Source/D2Game/D2InventoryStrc/InvMode.cpp
+// Source/D2Game/Inventory/InvMode.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17

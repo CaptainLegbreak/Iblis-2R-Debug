@@ -66,7 +66,6 @@ struct Object_140365B90;
 struct Object_1403673C0;
 struct Object_140367C30;
 struct Object_1403684A0_2;
-struct GAMEDATA;
 struct Object_14036C280;
 struct Object_14036C4E0_3;
 struct Object_14036CC60;
@@ -92,7 +91,7 @@ struct Object_14037FFF0;
 struct Object_14037FFF0_2;
 struct Object_140381530_1;
 struct Object_140381DA0;
-struct Object_140382190;
+struct D2ClientDesecratedLevelStrc;
 struct Object_1403823E0;
 struct Object_1403837F0;
 struct Object_1403851E0;
@@ -104,7 +103,7 @@ struct Object_140390B90;
 struct Object_140393830;
 struct Object_140393B40;
 struct Object_140395660;
-struct Object_140397840_1;
+struct D2ClientDesecratedLevels;
 struct Object_140398240;
 struct Object_140398920;
 struct Object_140399F60;
@@ -2078,46 +2077,7 @@ struct Object_1403D5840
 };
 
 
-struct GAMEDATA
-{
-    void* p00;                              // 0x00
-    unsigned int n08;                       // 0x08
-    unsigned int dwCurrSimulationTick;                       // 0x0C
-    unsigned char newLocalServerTick;                      // 0x10
-    unsigned int n14;                       // 0x14
-    float rTimeScale;                              // 0x18
-    unsigned int n1C;                       // 0x1C
-    unsigned int n20;                       // 0x20
-    int n24;                                // 0x24
-    char _unk0x28[0x4];
-    unsigned int n2C;                       // 0x2C
-    int n30;                                // 0x30
-    char tMember130;                        // 0x34
-    char _unk0x35[0x1F];
-    int n54;                                // 0x54
-    int n58;                                // 0x58
-    unsigned char n5C;                      // 0x5C
-    int n60;                                // 0x60
-    int n64;                                // 0x64
-    int n68;                                // 0x68
-    unsigned char deferredOperateTpState;                      // 0x6C
-    int n70;                                // 0x70
-    unsigned char n74;                      // 0x74
-    char _unk0x75[0x7];
-    int n7C;                                // 0x7C
-    unsigned char n80;                      // 0x80
-    char _unk0x81[0x467];
-    unsigned char queuedDesecratedLevels;                     // 0x4E8
-};
 
-struct Object_140382190
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    unsigned char n08;                      // 0x08
-    int n0C;                                // 0x0C
-    char _unk0x10[0x4];
-};
 
 struct Object_14037FF70
 {
@@ -2322,7 +2282,7 @@ struct Object_14072F020
 
 struct Object_140393830
 {
-    Object_140382190* pData;                // 0x00
+    D2ClientDesecratedLevelStrc* pData;                // 0x00
     unsigned long long nSize;               // 0x08
 };
 
@@ -2447,11 +2407,6 @@ struct Object_14036CC60
     int n138;                               // 0x138
 };
 
-struct Object_140397840_1
-{
-    Object_140382190* p00;                  // 0x00
-    long long n08;                          // 0x08
-};
 
 struct Object_1403823E0
 {

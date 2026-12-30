@@ -1,7 +1,7 @@
 #pragma once
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
-// What the files of D2Game/D2GameStrc share: the functions they call in each other, and those they call outside the folder. One prototype
+// What the files of D2Game/Game share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
 #include "D2Common/CmnAccess.h"
@@ -311,7 +311,7 @@ void sub_0000000140C95120(D2GameStrc* pArg1);   // 0x0000000140C95120
 void* sub_0000000140C97B70(void* pArg1);   // 0x0000000140C97B70
 void* sub_0000000140C97C00(void* pArg1);   // 0x0000000140C97C00
 
-// D2GameStrc.cpp
+// Game.cpp
 void sub_0000000140B965E0(int nArg1, void* pArg2, ...);   // 0x0000000140B965E0
 int sub_0000000140B966C0();   // 0x0000000140B966C0
 int sub_0000000140B96720();   // 0x0000000140B96720

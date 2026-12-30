@@ -1,4 +1,4 @@
-// Source/D2Game/D2GameStrc/D2GameStrc.cpp
+// Source/D2Game/Game/Game.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 177 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17

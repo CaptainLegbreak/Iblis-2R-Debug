@@ -1,4 +1,4 @@
-// Source/D2Client/D2GameStrc/SCmd.cpp
+// Source/D2Client/Game/SCmd.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 227 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -16,6 +16,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
 #include "D2R/Path.h"
+#include "D2Client/GameData.h"
 
 
 struct Array_140507E50;
@@ -94,8 +95,7 @@ struct Object_1404F41E0;
 struct Object_1404F4320;
 struct Object_1404F4460;
 struct Object_1404F4460_1;
-struct Object_1404F4820_10;
-struct Object_1404F4820_11;
+struct D2DesecratedLevelPacketStrc;
 struct Object_1404F4820_2;
 struct Object_1404F4820_5;
 struct Object_1404F4820_6;
@@ -287,7 +287,6 @@ struct ROOM;
 struct String_140753620;
 struct Temp;
 struct Vector_1405054B0;
-struct sub_0000000140388900_UniquePtr;
 
 enum class Byte : unsigned char {};
 
@@ -310,14 +309,6 @@ struct Object_140502BD0
     char _unk0x00[0x2];
     short n02;                              // 0x02
     char _unk0x04[0x4];
-};
-struct Object_1404F4820_11
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    short n02;                              // 0x02
-    short n04;                              // 0x04
-    short n06;                              // 0x06
 };
 #pragma pack(push, 1)
 struct Object_1404F65B0
@@ -946,10 +937,6 @@ struct Object_1404F4460_1
     char _unk0x1C[0xC];
     void* p28;                              // 0x28
     char _unk0x30[0x8];
-};
-struct Object_1404F4820_10
-{
-    int n00;                            // 0x00
 };
 struct Object_1404F4820_2
 {
@@ -2258,11 +2245,6 @@ struct Vector_1405054B0
     Element_1405054B0& operator[](unsigned long long);   // 0x00000001405054B0
     void* _unk0x00[1];
 };
-struct sub_0000000140388900_UniquePtr
-{
-    void* operator->();   // 0x0000000140388900
-    void* _unk0x00[1];
-};
 class tracy
 {
 public:
@@ -2287,7 +2269,6 @@ extern int g_0000000149D2BB14;   // 0x0000000149D2BB14
 extern int g_0000000149D2BB18;   // 0x0000000149D2BB18
 extern int gnGameType;   // 0x0000000149D2BB1C
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
-extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char g_0000000149D6D198[];   // 0x0000000149D6D198
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
@@ -2494,7 +2475,7 @@ void sub_0000000140503280(void* pArg1, void* pArg2, unsigned char nArg3);
 static void* sub_0000000140503870(void* pArg1, Object_140503870* pArg2, void* pArg3, unsigned char nArg4);
 static void* sub_0000000140503E00(Object_140503C60* pArg1, Object_140503C60* pArg2, int nArg3);
 static String_140753620* sub_0000000140503F00(String_140753620* pString, unsigned long long nCount, char c);
-static void* sub_0000000140504270(Object_140382190* pArg1, Object_140382190* pArg2);
+static void* sub_0000000140504270(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2);
 static bool sub_0000000140505840(Object_140505840* pArg1, Object_140502BD0* pArg2);
 void sub_00000001405058D0(Object_1405058D0_1* pArg1, Object_141999910* pArg2);
 void sub_0000000140505B70(Object_140505B70* pArg1, void* pArg2);
@@ -3482,46 +3463,38 @@ static void sub_00000001404F4820()
     Object_1404F4820_2 tLocal4 = {};
     unsigned char nLocal3 = tLocal4.n00;
     unsigned char nLocal5 = nLocal3;
-    void* pLocal6 = sub_0000000140509330(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
-    void* pLocal7 = sub_0000000140508EE0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+    void* pLocal6 = sgpGame->queuedDesecratedLevels.end();
+    void* pLocal7 = sgpGame->queuedDesecratedLevels.begin();
     sub_0000000140503F00((String_140753620*)pLocal7, (unsigned long long)pLocal6, (char)nLocal5);
-    void* pLocal8 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-    Object_140382190* pLocal9 = (Object_140382190*)sub_00000001403963E0(pLocal8);
-    void* pLocal10 = sub_0000000140397840((Object_140397840_1*)pLocal8);
-    for (; pLocal9 != pLocal10; pLocal9 = pLocal9 + 1)
+    for (D2ClientDesecratedLevelStrc& tLevel : sgpGame->desecratedLevels)
     {
-        Object_140382190* pLocal11 = (Object_140382190*)pLocal9;
         Object_1404F4820_5 tLocal13;
         Object_1404F4820_6 tLocal12;
-        tLocal13 = *(Object_1404F4820_5*)sub_0000000140504270((Object_140382190*)(&tLocal12), (Object_140382190*)pLocal11);
+        tLocal13 = *(Object_1404F4820_5*)sub_0000000140504270((D2ClientDesecratedLevelStrc*)(&tLocal12), (D2ClientDesecratedLevelStrc*)&tLevel);
         Object_1404F4820_5 tLocal14;
         tLocal14 = tLocal13;
-        void* pLocal15 = sub_0000000140509330(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
-        void* pLocal16 = sub_0000000140508EE0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+        void* pLocal15 = sgpGame->queuedDesecratedLevels.end();
+        void* pLocal16 = sgpGame->queuedDesecratedLevels.begin();
         unsigned char nLocal17 = (unsigned char)((bool(*)(Object_140502BD0*, void*, Object_1404F4820_5))sub_0000000140502BD0)((Object_140502BD0*)pLocal16, pLocal15, tLocal14);
         if (!nLocal17)
         {
-            sub_0000000140398420(&tLocal1, &pLocal11->n00);
+            sub_0000000140398420(&tLocal1, &tLevel.levelId);
         }
     }
-    int nLocal18 = (int)(long long)sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) - 1;
+    int nLocal18 = (int)sgpGame->desecratedLevels.size() - 1;
     for (; nLocal18 >= 0; --nLocal18)
     {
-        void* pLocal19 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-        int nLocal20 = ((Object_1404F4820_10*)&((Vector_1405054B0*)pLocal19)->operator[]((long long)nLocal18))->n00;
+        void* pLocal19 = &sgpGame->desecratedLevels;
+        int nLocal20 = (*(D2ClientDesecratedLevels*)pLocal19)[(long long)nLocal18].levelId;
         sub_000000014036B8E0(nLocal20);
     }
-    void* pLocal21 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels;
-    Object_1404F4820_11* pLocal22 = (Object_1404F4820_11*)sub_0000000140508EE0(pLocal21);
-    void* pLocal23 = sub_0000000140509330(pLocal21);
-    for (; pLocal22 != pLocal23; pLocal22 = pLocal22 + 1)
+    for (D2DesecratedLevelPacketStrc& tLevel : sgpGame->queuedDesecratedLevels)
     {
-        Object_1404F4820_11* pLocal24 = (Object_1404F4820_11*)pLocal22;
-        int nLocal25 = pLocal24->n02;
-        int nLocal26 = pLocal24->n04;
-        int nLocal27 = pLocal24->n06;
-        unsigned char nLocal28 = pLocal24->n00;
-        int nLocal29 = pLocal24->n01;
+        int nLocal25 = tLevel.levelId;
+        int nLocal26 = tLevel.waypointLevelId;
+        int nLocal27 = tLevel.monsterLevel;
+        unsigned char nLocal28 = tLevel.type;
+        int nLocal29 = tLevel.experienceBoost;
         sub_000000014036B840(nLocal25, nLocal26, nLocal27, nLocal28, nLocal29);
         sub_0000000140398420(&tLocal2, &nLocal25);
     }
@@ -3532,7 +3505,7 @@ static void sub_00000001404F4820()
         void* pLocal32 = sub_000000014050A820(&tLocal1);
         sub_0000000143C5DAF0(pLocal32, pLocal31, pLocal30);
     }
-    if (sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) > (void*)0)
+    if (sgpGame->desecratedLevels.size() > 0)
     {
         void* pLocal33 = StrGetStringByKey(blz::string_view("BaseDesecratedFormat"));
         void* pLocal34 = sub_00000001403963A0(&tLocal2);
@@ -3541,7 +3514,7 @@ static void sub_00000001404F4820()
     }
     sub_000000014036B560();
     sub_0000000143C5DD50();
-    sub_0000000140508FA0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+    sgpGame->queuedDesecratedLevels.clear();
     sub_0000000140505140(&tLocal2);
     sub_0000000140505140(&tLocal1);
 }
@@ -3553,15 +3526,15 @@ void Handle_SCMD_DESECRATE_UPDATE(void* pArg1)
     if (pLocal1->n02 == 1)
     {
 #line 1980 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
-        BC_ASSERT_TEXT(!sub_000000014050A840(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels), "sgpGame->queuedDesecratedLevels.size() == 0", "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
-        sub_0000000140508FA0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+        BC_ASSERT_TEXT(sgpGame->queuedDesecratedLevels.size() == 0, "sgpGame->queuedDesecratedLevels.size() == 0", "sSCmd_DesecrateUpdate. Did not recieve all queued desecrated levels before a new queue was started.");
+        sgpGame->queuedDesecratedLevels.clear();
     }
     if (pLocal1->n01 > 0)
     {
-        void* pLocal2 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels;
+        void* pLocal2 = &sgpGame->queuedDesecratedLevels;
         void* pLocal3 = sub_0000000140503DD0(&pLocal1->n06, (void*)(unsigned long long)(unsigned int)pLocal1->n01);
         void* pLocal4 = sub_00000001405032E0(&pLocal1->n06);
-        void* pLocal5 = sub_0000000140509330(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->queuedDesecratedLevels);
+        void* pLocal5 = sgpGame->queuedDesecratedLevels.end();
         sub_00000001405039B0(pLocal2, pLocal5, pLocal4, pLocal3);
     }
     if (pLocal1->n02 == pLocal1->n04)
@@ -3602,9 +3575,9 @@ void Handle_SCMD_WARP_XY(void* pArg1)
     }
 #line 2039 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\SCmd.cpp"
     BC_ASSERT_TEXT((!UnitGetType((UNIT*)pLocal7) || UnitGetType((UNIT*)pLocal7) == 1), "UnitGetType(hUnit) == UNIT_PLAYER || UnitGetType(hUnit) == UNIT_MONSTER");
-    if (pLocal7 == UnitGetControl(UnitGetControlIndex()) && ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState)
+    if (pLocal7 == UnitGetControl(UnitGetControlIndex()) && sgpGame->deferredOperateTp.state)
     {
-        if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState == 2 && (unsigned int)sub_000000014036AD40() >= (*(unsigned int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70))
+        if (sgpGame->deferredOperateTp.state == GAMEDATA::DeferredOperateTownPortal::Operating && (unsigned int)sub_000000014036AD40() >= sgpGame->deferredOperateTp.dwStartTick)
         {
             void* pLocal8 = sub_000000014039A910(nLocal3, nLocal4);
             if (pLocal8 && DungeonTestRoomTown((ROOM*)pLocal8))
@@ -6663,7 +6636,7 @@ void* sub_0000000140504140(Object_140504140* pArg1, Object_140504140* pArg2, Obj
 }
 
 // 0x0000000140504270
-static void* sub_0000000140504270(Object_140382190* pArg1, Object_140382190* pArg2)
+static void* sub_0000000140504270(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2)
 {
     *pArg1 = *pArg2;
     return pArg1;

@@ -8,6 +8,7 @@
 #include "D2R/Records.h"
 #include "D2Client/UnitPrivate.h"
 #include "D2Client/Types.h"
+#include "D2Client/GameData.h"
 
 
 struct D2DrlgActStrc;
@@ -23,7 +24,6 @@ struct Object_14049D850;
 struct Object_14049D850_1;
 struct Object_14090BC00;
 struct Object_1409D5AE0;
-struct sub_0000000140388900_UniquePtr;
 
 
 struct Object_14049B0E0
@@ -65,13 +65,7 @@ struct Object_14049D850_1
 {
     void* _unk0x00[2];
 };
-struct sub_0000000140388900_UniquePtr
-{
-    void* operator->();   // 0x0000000140388900
-    void* _unk0x00[1];
-};
 
-extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern Object_14049CDE0 g_0000000145BF65A0[];   // 0x0000000145BF65A0
 extern D2DrlgActStrc* gpGlobal_007A0634;   // 0x0000000149D2BA98
@@ -223,7 +217,7 @@ bool sub_000000014049B330(UNIT* pArg1)
 void sub_000000014049B390(void* pArg1)
 {
 #line 450 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale == 1.0f, "sgpGame->rTimeScale == 1.0f");
+    BC_ASSERT(sgpGame->rTimeScale == 1.0f);
     UNIT* pLocal1 = (UNIT*)pArg1;
     void* pLocal2 = UnitGetControl(UnitGetControlIndex());
     if (pLocal2 != pArg1 && sub_00000001409F4400(pLocal1))
@@ -283,7 +277,7 @@ void sub_000000014049B390(void* pArg1)
 void sub_000000014049B5D0(UNIT* pArg1)
 {
 #line 530 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
-    BC_ASSERT_TEXT(1.0f > ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale, "sgpGame->rTimeScale < 1.0f");
+    BC_ASSERT(sgpGame->rTimeScale < 1.0f);
 #line 531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\UnitMode.cpp"
     BC_ASSERT_TEXT(pArg1->tSimulationStateCopy.bInitialized, "hUnit->tSimulationStateCopy.bInitialized");
     sub_00000001405F1D90(pArg1, sub_0000000140369130());

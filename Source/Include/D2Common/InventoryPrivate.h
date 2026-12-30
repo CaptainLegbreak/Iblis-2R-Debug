@@ -1,6 +1,6 @@
 #pragma once
 #include "D2Common/Types.h"
-// What the files of D2Common/D2InventoryStrc share: the functions they call in each other, and those they call outside the folder. One prototype
+// What the files of D2Common/Inventory share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -36,7 +36,7 @@ struct Object_140A7FFC0;
 struct Object_140AEF0E0;
 struct UNIT;
 
-// D2InventoryStrc.cpp
+// Inventory.cpp
 void* sub_0000000140A6A5A0(UNIT* pArg1);   // 0x0000000140A6A5A0
 void* sub_0000000140A6A660();   // 0x0000000140A6A660
 void sub_0000000140A6A6A0(D2InventoryStrc* pArg1);   // 0x0000000140A6A6A0

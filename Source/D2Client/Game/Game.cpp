@@ -1,4 +1,4 @@
-// Source/D2Client/D2GameStrc/D2GameStrc.cpp
+// Source/D2Client/Game/Game.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 429 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
@@ -6,6 +6,7 @@
 #include <cstring>
 #include <initializer_list>
 #include <new>
+void* operator new(size_t nSize);   // 0x00000001437D54F0
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
 #include <stdarg.h>
@@ -21,6 +22,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2Client/Types.h"
 #include "D2R/Game.h"
 #include "D2R/Drlg.h"
+#include "D2Client/GameData.h"
 
 
 struct Allocator_140335370;
@@ -37,8 +39,6 @@ struct D2Point;
 struct D2Record14005F300Strc;
 struct D2Record14135F000Strc;
 struct D2Record141450780Strc;
-struct D2SubstTxt;
-struct D2TerrorZoneTableStrc;
 struct Element_140377AF0;
 struct EntitySystem;
 struct Frame_140368350_1;
@@ -89,7 +89,7 @@ struct Object_14036ACF0_1;
 struct Object_14036AD70;
 struct Object_14036AED0;
 struct Object_14036B570;
-struct Object_14036B840;
+struct D2ClientDesecratedLevelStrc;
 struct Object_14036B8E0_1;
 struct Object_14036BC60;
 struct Object_14036BC60_2;
@@ -193,7 +193,6 @@ struct Object_14037DBE0;
 struct Object_14037E710;
 struct Object_14037F090;
 struct Object_14037F190;
-struct Object_14037F3F0;
 struct Object_14037F9C0;
 struct Object_14037FAC0;
 struct Object_14037FCB0;
@@ -235,8 +234,6 @@ struct Object_140385400_1;
 struct Object_1403854E0;
 struct Object_140385920;
 struct Object_140385960;
-struct Object_140385990;
-struct Object_140385A70;
 struct Object_140385C00;
 struct Object_140385D30;
 struct Object_140385D30_1;
@@ -329,7 +326,7 @@ struct Object_140397920;
 struct Object_140397920_1;
 struct Object_140397B00;
 struct Object_140397B00_1;
-struct Object_140398550;
+struct D2ClientDesecratedLevels;
 struct Object_140398680;
 struct Object_1403998F0;
 struct Object_140399930;
@@ -361,7 +358,6 @@ struct Type_140378310;
 struct Type_140378420;
 struct sub_0000000140383FB0_Arg;
 struct sub_0000000140385C90_in893F0;
-struct sub_0000000140388900_UniquePtr;
 struct sub_00000001403966E0_Vector;
 struct sub_0000000140FC3E90_Object;
 struct sub_0000000140FC3E90_Object_sTestConnection;
@@ -500,28 +496,6 @@ struct D2Record141450780Strc
 {
     unsigned char pad0x00[0x18];        // 0x00
     unsigned char nField;               // 0x18
-};
-struct D2SubstTxt
-{
-    char _unk0x00[0x14];
-};
-struct D2TerrorZoneTableStrc
-{
-    char _unk0x00[0x8];
-    int n8;                                 // 0x08
-    int nC;                                 // 0x0C
-    int _unk0x10;
-    int n14;                                // 0x14
-    float f18;                              // 0x18
-    char _unk0x1C[0x8];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int _unk0x2C;
-    int n30;                                // 0x30
-    char _unk0x34[0x28];
-    unsigned char b5C;                      // 0x5C
-    char _unk0x5D[0x7];
-    int n64;                                // 0x64
 };
 struct Element_140377AF0
 {
@@ -912,18 +886,6 @@ struct Object_14036AED0
 struct Object_14036B570
 {
     int n00;                            // 0x00
-};
-struct Object_14036B840
-{
-    Object_14036B840() = default; Object_14036B840(int);
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-    int n0C;                            // 0x0C
-    unsigned char n10;                  // 0x10
-    unsigned char _unk0x11;
-    unsigned short _unk0x12;
-    int _unk0x14;
 };
 struct Object_14036B8E0_1
 {
@@ -1420,10 +1382,6 @@ struct Object_14037F190
 {
     char _unk0x00[0x60];
 };
-struct Object_14037F3F0
-{
-    char _unk0x00[0x14];
-};
 struct Object_14037F9C0
 {
     char _unk0x00[0x8];
@@ -1616,43 +1574,6 @@ struct Object_140385960
 {
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
-};
-struct Object_140385990
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    char _unk0x08[0x8];
-    int n10;                                // 0x10
-};
-struct Object_140385A70
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x3];
-    int n14;                                // 0x14
-    float f18;                              // 0x18
-    int n1C;                                // 0x1C
-    int n20;                                // 0x20
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    int n2C;                                // 0x2C
-    int n30;                                // 0x30
-    unsigned char n34;                      // 0x34
-    char _unk0x35[0x1F];
-    int n54;                                // 0x54
-    int n58;                                // 0x58
-    unsigned char n5C;                      // 0x5C
-    char _unk0x5D[0x3];
-    int n60;                                // 0x60
-    int n64;                                // 0x64
-    int n68;                                // 0x68
-    unsigned char n6C;                      // 0x6C
-    char _unk0x6D[0x13];
-    unsigned char n80;                      // 0x80
-    char _unk0x81[0x467];
-    unsigned char n4E8;                     // 0x4E8
 };
 struct Object_140385C00
 {
@@ -2093,12 +2014,6 @@ struct Object_140397B00_1
     Object_140397B00* p00;                  // 0x00
     long long n08;                          // 0x08
 };
-struct Object_140398550
-{
-    Object_14037F3F0* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-};
 struct Object_140398680
 {
     Object_14037FAC0* p00;                  // 0x00
@@ -2178,11 +2093,6 @@ struct sub_0000000140385C90_in893F0
 {
     sub_0000000140385C90_in893F0();   // 0x0000000140385C90
 };
-struct sub_0000000140388900_UniquePtr
-{
-    void* operator->();   // 0x0000000140388900
-    void* _unk0x00[1];
-};
 struct sub_00000001403966E0_Vector
 {
     void sub_00000001403966E0();   // 0x00000001403966E0
@@ -2207,7 +2117,6 @@ struct sub_0000000140FC3E90_Object_sTestConnection
     virtual bool Slot8();
 };
 
-extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char g_0000000145B9C56B[];   // 0x0000000145B9C56B
 extern int g_0000000149D2C15C;   // 0x0000000149D2C15C
@@ -2339,7 +2248,6 @@ extern void* g_0000000149D2C568;   // 0x0000000149D2C568
 extern int g_0000000149D2C574;   // 0x0000000149D2C574
 extern unsigned char g_0000000149D2C5B8;   // 0x0000000149D2C5B8
 extern char g_0000000145BCF978[];   // 0x0000000145BCF978
-extern void* g_0000000145BB3240;   // 0x0000000145BB3240
 extern char g_0000000145B9C572[];   // 0x0000000145B9C572
 extern char g_0000000149948500[];   // 0x0000000149948500
 extern char g_0000000149948AC0[];   // 0x0000000149948AC0
@@ -2348,13 +2256,6 @@ extern char g_0000000149D2C598[];   // 0x0000000149D2C598
 extern char g_0000000149948480[];   // 0x0000000149948480
 extern char g_00000001499485C0[];   // 0x00000001499485C0
 
-template <typename T>
-struct TerrorZoneUniquePtr
-{
-    T* m_pointer;
-
-    T* operator->() const;   // 0x0000000140388900
-};
 template <typename T>
 struct UniquePtr
 {
@@ -2439,9 +2340,9 @@ static bool sub_000000014037AA50(int* pArg1, int* pArg2);
 void sub_000000014037BF20(void* pArg1, void* pArg2);
 void* sub_000000014037DBE0(void* pArg1);
 void sub_000000014037E710(Object_14037E710* pArg1, void* pArg2);
-static bool sub_00000001403802C0(D2SubstTxt* pArg1, void* pArg2, int nArg3);
+static bool sub_00000001403802C0(D2ClientDesecratedLevelStrc* pArg1, void* pArg2, int nArg3);
 static void* sub_0000000140381BE0(void* pArg1);
-static void* sub_00000001403822A0(D2SubstTxt* pArg1, D2SubstTxt* pArg2, int nArg3);
+static void* sub_00000001403822A0(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, int nArg3);
 static void* sub_00000001403824F0(void** pArg1, unsigned char* pArg2, unsigned char* pArg3, void* pArg4, void* pArg5);
 static void* sub_00000001403826B0(int* pArg1, int* pArg2);
 static void* sub_00000001403828A0(Object_1403828A0* pArg1, Object_1403828A0* pArg2);
@@ -2507,7 +2408,7 @@ void* sub_0000000140367C30(void* pArg1)
 // 0x0000000140367DA0
 int sub_0000000140367DA0()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->nC;
+    return sgpGame->dwCurrSimulationTick;
 }
 
 // 0x0000000140367DC0
@@ -2761,7 +2662,7 @@ void* sub_0000000140368650(void* pArg1)
         }
     }
     void* pLocal4;
-    sub_0000000140387CF0(sgpGame, sub_0000000140381D20(&pLocal4));
+    sub_0000000140387CF0(&sgpGame, sub_0000000140381D20(&pLocal4));
     sub_0000000140387050(&pLocal4);
     sub_000000014036C4E0();
     if (nLocal3)
@@ -3006,89 +2907,89 @@ void sub_0000000140368F60()
 // 0x00000001403690C0
 int sub_00000001403690C0()
 {
-    return ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick / 40;
+    return sgpGame->dwCurrSimulationTick / 40;
 }
 
 // 0x00000001403690F0
 int GameGetFrameCount()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n14;
+    return sgpGame->dwFrameCount;
 }
 
 // 0x0000000140369110
 int sub_0000000140369110()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n8;
+    return sgpGame->dwCurrVisualTick;
 }
 
 // 0x0000000140369130
 float sub_0000000140369130()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->f18;
+    return sgpGame->rTimeScale;
 }
 
 // 0x0000000140369150
 int sub_0000000140369150()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n28;
+    return sgpGame->dwNextSelectTick;
 }
 
 // 0x0000000140369170
 void sub_0000000140369170(int nValue)
 {
-    (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n28 = nValue;
+    sgpGame->dwNextSelectTick = nValue;
 }
 
 // 0x00000001403691A0
 void sub_00000001403691A0()
 {
     unsigned int nLocal1 = sub_0000000143701630();
-    if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n1C < nLocal1)
+    if (sgpGame->dwNextPingTick < nLocal1)
     {
-        if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n54)
+        if (sgpGame->bAwaitingPong)
         {
             LogWrite("\"Heartbeat\"", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0xC97, "Heartbeat timeout, disconnecting...");
-            ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n58 = 1;
+            sgpGame->bTimedOut = 1;
         }
         sub_0000000140483840();
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n54 = 1;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n20 = nLocal1;
+        sgpGame->bAwaitingPong = 1;
+        sgpGame->dwLastPingTick = nLocal1;
         if (GetGlobalInitParams().saveFlags & 4)
         {
             unsigned int nLocal2 = nLocal1 + 0x1388;
-            ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n1C = nLocal2;
+            sgpGame->dwNextPingTick = nLocal2;
             return;
         }
         unsigned int nLocal3 = nLocal1 + 0x1388;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n1C = nLocal3;
+        sgpGame->dwNextPingTick = nLocal3;
     }
 }
 
 // 0x00000001403692A0
 void sub_00000001403692A0(void* pArg1)
 {
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n54 = 0;
+    sgpGame->bAwaitingPong = 0;
     Object_1403692A0_1* pLocal1 = (Object_1403692A0_1*)pArg1;
     int nLocal2 = 0;
     for (; nLocal2 < 8; ++nLocal2)
     {
         int nLocal3 = pLocal1->a01[nLocal2];
-        ((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[nLocal2] = nLocal3;
+        sgpGame->anPong[nLocal2] = nLocal3;
     }
     int nLocal4 = sub_0000000143701630();
-    ((int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->tMember130)[4] = nLocal4;
-    int nLocal5 = sub_0000000143701630() - (*(int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n20);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n24 = nLocal5;
-    if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n2C < 10)
+    sgpGame->anPong[4] = nLocal4;
+    int nLocal5 = sub_0000000143701630() - sgpGame->dwLastPingTick;
+    sgpGame->nPing = nLocal5;
+    if (sgpGame->nPingCount < 10)
     {
-        GAMEDATA* pLocal6 = (GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->();
-        int nLocal7 = pLocal6->n30 * ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n2C;
-        Object_1403692A0_3* pLocal8 = (Object_1403692A0_3*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n2C);
+        GAMEDATA* pLocal6 = (GAMEDATA*)sgpGame.operator->();
+        int nLocal7 = pLocal6->nAveragePing * sgpGame->nPingCount;
+        Object_1403692A0_3* pLocal8 = (Object_1403692A0_3*)(&sgpGame->nPingCount);
         ++pLocal8->n00;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n30 = (unsigned int)(nLocal7 + ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n24) / (unsigned int)((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n2C;
+        sgpGame->nAveragePing = (unsigned int)(nLocal7 + sgpGame->nPing) / (unsigned int)sgpGame->nPingCount;
     }
-    int nLocal11 = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n30;
-    int nLocal12 = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n24;
+    int nLocal11 = sgpGame->nAveragePing;
+    int nLocal12 = sgpGame->nPing;
     sub_0000000140A26260(1, 2, 1, 16, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0xCB9, (void*)"Ping Processing Function:\tPing:\t%u\tAverage ping:\t%u", nLocal12, nLocal11);
     sub_00000001405CEF10(sub_00000001403694D0());
 }
@@ -3096,25 +2997,25 @@ void sub_00000001403692A0(void* pArg1)
 // 0x00000001403694D0
 int sub_00000001403694D0()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n24;
+    return sgpGame->nPing;
 }
 
 // 0x00000001403694F0
 int sub_00000001403694F0()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n30;
+    return sgpGame->nAveragePing;
 }
 
 // 0x0000000140369510
 char* sub_0000000140369510()
 {
-    return &(*(UniquePtr<GAMEDATA>*)sgpGame)->tMember130;
+    return (char*)sgpGame->anPong;
 }
 
 // 0x0000000140369530
 bool sub_0000000140369530()
 {
-    return ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n58 ? true : false;
+    return sgpGame->bTimedOut ? true : false;
 }
 
 // 0x0000000140369580
@@ -3428,7 +3329,7 @@ void sub_000000014036A370()
     void* pLocal2 = 0;
     int nLocal3 = 0;
     RoomGetClientRooms((ROOM*)((ROOM*)UnitGetRoom((UNIT*)pLocal1)), (ROOM***)(&pLocal2), &nLocal3);
-    Object_14036A370_1* pLocal4 = (Object_14036A370_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n74);
+    Object_14036A370_1* pLocal4 = (Object_14036A370_1*)(&sgpGame->deferredOperateTp.tCoord);
     unsigned char nLocal5 = 1;
     int nLocal6 = pLocal4->n04;
     int nLocal7 = pLocal4->n00;
@@ -3457,11 +3358,11 @@ void sub_000000014036A520(int nArg1)
     void* tpOperateUnit = UnitGetFromId(nArg1, 2);
 #line 3136 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
     BC_ASSERT(tpOperateUnit);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState = 1;
-    int nLocal3 = (*(int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70 = nLocal3;
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n7C = nArg1;
-    UNITS_GetCoords((UNIT*)pLocal1, (D2CoordStrc*)((Object_1409F7650_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n74)));
+    sgpGame->deferredOperateTp.state = GAMEDATA::DeferredOperateTownPortal::Waiting;
+    int nLocal3 = sgpGame->dwCurrSimulationTick;
+    sgpGame->deferredOperateTp.dwStartTick = nLocal3;
+    sgpGame->deferredOperateTp.nPortalId = nArg1;
+    UNITS_GetCoords((UNIT*)pLocal1, (D2CoordStrc*)((Object_1409F7650_1*)(&sgpGame->deferredOperateTp.tCoord)));
     sub_000000014036A0A0((UNIT*)tpOperateUnit);
 }
 
@@ -3469,16 +3370,16 @@ void sub_000000014036A520(int nArg1)
 void sub_000000014036A600()
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    void* pLocal2 = UnitGetFromId(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n7C, 2);
+    void* pLocal2 = UnitGetFromId(sgpGame->deferredOperateTp.nPortalId, 2);
     if (!pLocal2)
     {
         sub_000000014036A740();
         return;
     }
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState = 2;
-    int nLocal3 = (*(int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70 = nLocal3;
-    UNITMODE_InteractWithUnit(2, ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n7C);
+    sgpGame->deferredOperateTp.state = GAMEDATA::DeferredOperateTownPortal::Operating;
+    int nLocal3 = sgpGame->dwCurrSimulationTick;
+    sgpGame->deferredOperateTp.dwStartTick = nLocal3;
+    UNITMODE_InteractWithUnit(2, sgpGame->deferredOperateTp.nPortalId);
     int nLocal4 = UnitGetIdEx((UNIT*)pLocal1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0xC5C);
     int nLocal5 = UnitGetType((UNIT*)pLocal1);
     MSG_SendTwoDwords(67, nLocal5, nLocal4);
@@ -3487,32 +3388,32 @@ void sub_000000014036A600()
 // 0x000000014036A6E0
 void sub_000000014036A6E0()
 {
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState = 0;
-    int nLocal1 = (*(int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70 = nLocal1;
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n7C = 0;
+    sgpGame->deferredOperateTp.state = GAMEDATA::DeferredOperateTownPortal::Inactive;
+    int nLocal1 = sgpGame->dwCurrSimulationTick;
+    sgpGame->deferredOperateTp.dwStartTick = nLocal1;
+    sgpGame->deferredOperateTp.nPortalId = 0;
 }
 
 // 0x000000014036A740
 void sub_000000014036A740()
 {
 #line 3176 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
-    BC_ASSERT_TEXT(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState, "sgpGame->deferredOperateTp.state != GAMEDATA::DeferredOperateTownPortal::Inactive");
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState = 0;
-    int nLocal1 = (*(int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70 = nLocal1;
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n7C = 0;
+    BC_ASSERT(sgpGame->deferredOperateTp.state != GAMEDATA::DeferredOperateTownPortal::Inactive);
+    sgpGame->deferredOperateTp.state = GAMEDATA::DeferredOperateTownPortal::Inactive;
+    int nLocal1 = sgpGame->dwCurrSimulationTick;
+    sgpGame->deferredOperateTp.dwStartTick = nLocal1;
+    sgpGame->deferredOperateTp.nPortalId = 0;
     sub_000000014036A370();
 }
 
 // 0x000000014036A7E0
 void sub_000000014036A7E0()
 {
-    switch (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState)
+    switch (sgpGame->deferredOperateTp.state)
     {
     case 1:
     {
-        if (((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick > (*(unsigned int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70))
+        if (sgpGame->dwCurrSimulationTick > sgpGame->deferredOperateTp.dwStartTick)
         {
             if (sub_000000014036B460(1))
                 sub_000000014036A600();
@@ -3522,9 +3423,9 @@ void sub_000000014036A7E0()
     case 2:
     {
         int nLocal4 = 1000;
-        int nLocal5 = (*(unsigned int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n70);
+        int nLocal5 = sgpGame->deferredOperateTp.dwStartTick;
         int* pLocal6 = &nLocal5;
-        if ((unsigned int)((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick > (unsigned int)(*pLocal6 + 1000))
+        if ((unsigned int)sgpGame->dwCurrSimulationTick > (unsigned int)(*pLocal6 + 1000))
             sub_000000014036A740();
         break;
     }
@@ -3545,7 +3446,7 @@ void sub_000000014036A8A0(void* pArg1)
 // 0x000000014036A970
 void sub_000000014036A970(void* pArg1)
 {
-    if (UISystem::InFrontEnd() || sub_000000014037A490(sgpGame, 0) || sub_0000000140404390())
+    if (UISystem::InFrontEnd() || sub_000000014037A490(&sgpGame, 0) || sub_0000000140404390())
     {
         return;
     }
@@ -3702,19 +3603,19 @@ void sub_000000014036AF80()
 void sub_000000014036AFD0(E8 nArg1)
 {
     nArg1 >= (E8)1 && nArg1 <= (E8)3 || (_wassert(L"ver >= GameVersion::First && ver <= GameVersion::Last", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp", 0x115F), 0);
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n5C = (unsigned char)nArg1;
+    sgpGame->gameVersion = (unsigned char)nArg1;
 }
 
 // 0x000000014036B020
 unsigned char GameGetVersion()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->b5C;
+    return sgpGame->gameVersion;
 }
 
 // 0x000000014036B040
 bool sub_000000014036B040()
 {
-    if (sub_000000014037A5C0(sgpGame, 0))
+    if (sub_000000014037A5C0(&sgpGame, 0))
     {
         return (E8)GameGetVersion() == (E8)1;
     }
@@ -3732,8 +3633,8 @@ bool sub_000000014036B0B0()
 // 0x000000014036B130
 void sub_000000014036B130(int nArg1, int nArg2)
 {
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n60 = nArg1;
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n64 = nArg2;
+    sgpGame->bLadder = nArg1;
+    sgpGame->n64 = nArg2;
 }
 
 // 0x000000014036B170
@@ -3743,7 +3644,7 @@ int sub_000000014036B170()
     {
     case 1:
     case 2:
-        return ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n60;
+        return sgpGame->bLadder;
     default:
         return 1;
     }
@@ -3752,7 +3653,7 @@ int sub_000000014036B170()
 // 0x000000014036B1B0
 int sub_000000014036B1B0()
 {
-    return (*(TerrorZoneUniquePtr<D2TerrorZoneTableStrc>*)sgpGame)->n64;
+    return sgpGame->n64;
 }
 
 // 0x000000014036B1D0
@@ -3764,23 +3665,23 @@ bool sub_000000014036B1D0()
 // 0x000000014036B240
 int sub_000000014036B240()
 {
-    if (!sub_0000000140388880(sgpGame))
+    if (!sgpGame)
     {
         return -1;
     }
-    int nLocal1 = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n68 + 1;
+    int nLocal1 = sgpGame->nLastCastId + 1;
     if (nLocal1 == 0x7FFFFFFF)
     {
         nLocal1 = 1;
     }
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n68 = nLocal1;
+    sgpGame->nLastCastId = nLocal1;
     return nLocal1;
 }
 
 // 0x000000014036B2B0
 bool sub_000000014036B2B0()
 {
-    return sub_0000000140388880(sgpGame) && (*(E8*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n5C) == (E8)3;
+    return sgpGame && (*(E8*)&sgpGame->gameVersion) == (E8)3;
 }
 
 // 0x000000014036B300
@@ -3794,7 +3695,7 @@ bool sub_000000014036B300()
     {
         return true;
     }
-    return sub_0000000140388880(sgpGame) && ((*(E8*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n5C) == (E8)1 || (*(E8*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n5C) == (E8)2);
+    return sgpGame && ((*(E8*)&sgpGame->gameVersion) == (E8)1 || (*(E8*)&sgpGame->gameVersion) == (E8)2);
 }
 
 // 0x000000014036B3A0
@@ -3835,24 +3736,20 @@ bool sub_000000014036B570(int nArg1)
     int nLocal2;
     int nLocal1 = ((Object_14036B570*)sub_0000000140382FF0(&nLocal2, &nArg1))->n00;
     int nLocal3 = nLocal1;
-    void* pLocal4 = sub_0000000140397840((Object_140397840_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
-    void* pLocal5 = sub_00000001403963E0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80);
-    unsigned char nLocal6 = (unsigned char)sub_00000001403802C0((D2SubstTxt*)pLocal5, pLocal4, nLocal3);
+    void* pLocal4 = sgpGame->desecratedLevels.end();
+    void* pLocal5 = sgpGame->desecratedLevels.begin();
+    unsigned char nLocal6 = (unsigned char)sub_00000001403802C0((D2ClientDesecratedLevelStrc*)pLocal5, pLocal4, nLocal3);
     return *(bool*)&nLocal6;
 }
 
 // 0x000000014036B600
 void* sub_000000014036B600(void* pArg1, int nArg2)
 {
-    void* pLocal1 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-    Object_140382190* pLocal2 = (Object_140382190*)sub_00000001403963E0(pLocal1);
-    void* pLocal3 = sub_0000000140397840((Object_140397840_1*)pLocal1);
-    for (; pLocal2 != pLocal3; pLocal2 = pLocal2 + 1)
+    for (D2ClientDesecratedLevelStrc& tLevel : sgpGame->desecratedLevels)
     {
-        Object_140382190* pLocal4 = (Object_140382190*)pLocal2;
-        if (pLocal4->n00 == nArg2)
+        if (tLevel.levelId == nArg2)
         {
-            sub_00000001403851E0((Object_1403851E0*)pArg1, (Object_1403851E0_2*)(&pLocal4->n08));
+            sub_00000001403851E0((Object_1403851E0*)pArg1, (Object_1403851E0_2*)(&tLevel.monsterLevel));
             return pArg1;
         }
     }
@@ -3864,19 +3761,15 @@ void* sub_000000014036B600(void* pArg1, int nArg2)
 Result_14036B6C0 sub_000000014036B6C0(int nArg2)
 {
     int nLocal1 = 0;
-    void* pLocal2 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-    Object_140382190* pLocal3 = (Object_140382190*)sub_00000001403963E0(pLocal2);
-    void* pLocal4 = sub_0000000140397840((Object_140397840_1*)pLocal2);
-    for (; pLocal3 != pLocal4; pLocal3 = pLocal3 + 1)
+    for (D2ClientDesecratedLevelStrc& tLevel : sgpGame->desecratedLevels)
     {
-        Object_140382190* pLocal5 = (Object_140382190*)pLocal3;
-        if (pLocal5->n00 == nArg2)
+        if (tLevel.levelId == nArg2)
         {
-            return Result_14036B6C0{ (Type_140378310*)(&pLocal5->n08), &pLocal5->n0C };
+            return Result_14036B6C0{ (Type_140378310*)(&tLevel.monsterLevel), &tLevel.experienceBoost };
         }
-        if (!nLocal1 && pLocal5->n0C)
+        if (!nLocal1 && tLevel.experienceBoost)
         {
-            nLocal1 = pLocal5->n0C;
+            nLocal1 = tLevel.experienceBoost;
         }
     }
     return Result_14036B6C0((Type_140378420*)(&g_0000000145B9C56A), &nLocal1);
@@ -3885,13 +3778,9 @@ Result_14036B6C0 sub_000000014036B6C0(int nArg2)
 // 0x000000014036B7B0
 bool sub_000000014036B7B0(int nArg1)
 {
-    void* pLocal1 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-    Object_140382190* pLocal2 = (Object_140382190*)sub_00000001403963E0(pLocal1);
-    void* pLocal3 = sub_0000000140397840((Object_140397840_1*)pLocal1);
-    for (; pLocal2 != pLocal3; pLocal2 = pLocal2 + 1)
+    for (D2ClientDesecratedLevelStrc& tLevel : sgpGame->desecratedLevels)
     {
-        Object_140382190* pLocal4 = (Object_140382190*)pLocal2;
-        if (pLocal4->n04 == nArg1)
+        if (tLevel.waypointLevelId == nArg1)
         {
             return true;
         }
@@ -3903,38 +3792,33 @@ bool sub_000000014036B7B0(int nArg1)
 bool sub_000000014036B840(int nArg1, int nArg2, int nArg3, unsigned char nArg4, int nArg5)
 {
     sub_000000014036B8E0(nArg1);
-    Object_14036B840 tLocal1;
-    tLocal1.n00 = 0;
-    tLocal1.n04 = 0;
-    tLocal1.n08 = 0;
-    tLocal1.n0C = 0;
-    tLocal1.n10 = 0;
-    tLocal1.n00 = nArg1;
-    tLocal1.n04 = nArg2;
-    tLocal1.n08 = nArg3;
-    tLocal1.n10 = nArg4;
-    tLocal1.n0C = nArg5;
-    void* pLocal2 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-    sub_0000000140398550((Object_140398550*)pLocal2, (Object_14037F3F0*)(&tLocal1));
+    D2ClientDesecratedLevelStrc tLocal1 = {};
+    tLocal1.levelId = nArg1;
+    tLocal1.waypointLevelId = nArg2;
+    tLocal1.monsterLevel = nArg3;
+    tLocal1.type = nArg4;
+    tLocal1.experienceBoost = nArg5;
+    void* pLocal2 = &sgpGame->desecratedLevels;
+    sub_0000000140398550((D2ClientDesecratedLevels*)pLocal2, (D2ClientDesecratedLevelStrc*)(&tLocal1));
     return true;
 }
 
 // 0x000000014036B8E0
 bool sub_000000014036B8E0(int nArg1)
 {
-    if (sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) <= (void*)0)
+    if (sgpGame->desecratedLevels.size() <= 0)
     {
         return false;
     }
-    void* pLocal1 = &((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80;
-    void* pLocal2 = sub_0000000140397840((Object_140397840_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
+    void* pLocal1 = &sgpGame->desecratedLevels;
+    void* pLocal2 = sgpGame->desecratedLevels.end();
     int nLocal4;
     int nLocal3 = ((Object_14036B8E0_1*)sub_00000001403826B0(&nLocal4, &nArg1))->n00;
     int nLocal5 = nLocal3;
-    void* pLocal6 = sub_0000000140397840((Object_140397840_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
-    void* pLocal7 = sub_00000001403963E0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80);
-    void* pLocal8 = sub_00000001403822A0((D2SubstTxt*)pLocal7, (D2SubstTxt*)pLocal6, nLocal5);
-    sub_0000000140397CE0((Object_140397840_1*)pLocal1, pLocal8, pLocal2);
+    void* pLocal6 = sgpGame->desecratedLevels.end();
+    void* pLocal7 = sgpGame->desecratedLevels.begin();
+    void* pLocal8 = sub_00000001403822A0((D2ClientDesecratedLevelStrc*)pLocal7, (D2ClientDesecratedLevelStrc*)pLocal6, nLocal5);
+    sub_0000000140397CE0((D2ClientDesecratedLevels*)pLocal1, pLocal8, pLocal2);
     return true;
 }
 
@@ -4181,7 +4065,7 @@ void sub_000000014036C4E0()
     sub_000000014038F3C0(sub_00000001403EFD80() ? true : false);
     g_0000000149D2BB18 = sub_0000000143701630();
     g_0000000149D2C144 = sub_0000000143701630();
-    (*(int*)&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n14) = 0;
+    sgpGame->dwFrameCount = 0;
     sub_000000014048DFB0(g_0000000149D2BAB0, 0, 0);
     sub_00000001403F2EE0(0);
     sub_00000001404AD4A0();
@@ -5632,9 +5516,9 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
 {
     Object_140349500 tLocal1;
     ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145BCF130, 1);
-    unsigned char performSimulationUpdate = nArg1 >= ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick + 40 ? true : false;
+    unsigned char performSimulationUpdate = nArg1 >= sgpGame->dwCurrSimulationTick + 40 ? true : false;
 #line 1851 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
-    BC_ASSERT_TEXT((performSimulationUpdate || !((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->newLocalServerTick), "performSimulationUpdate || !sgpGame->newLocalServerTick");
+    BC_ASSERT(performSimulationUpdate || !sgpGame->newLocalServerTick);
     if (sub_0000000140370820() && !performSimulationUpdate)
     {
         sub_000000014049F800();
@@ -5642,42 +5526,42 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
         UnitsCopyToSimulationState();
         if (sub_00000001403708B0())
         {
-            float fLocal3 = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale;
-            ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale = 0.0f;
+            float fLocal3 = sgpGame->rTimeScale;
+            sgpGame->rTimeScale = 0.0f;
             UnitsApplyVisualOffset();
-            ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale = fLocal3;
+            sgpGame->rTimeScale = fLocal3;
         }
         unsigned char nLocal4 = 0;
         sub_000000014033AAB0(&tLocal1);
         return (unsigned char)nLocal4;
     }
     sPopulateClientUnits();
-    unsigned int nLocal5 = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n08;
-    if ((*(int*)&((GAMEDATA*)((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->()))->n08) != ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick)
+    unsigned int nLocal5 = sgpGame->dwCurrVisualTick;
+    if (sgpGame->dwCurrVisualTick != sgpGame->dwCurrSimulationTick)
     {
-        float fLocal8 = (float)((*(int*)&((GAMEDATA*)((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->()))->n08) - ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick) / 40.0f;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale = fLocal8;
+        float fLocal8 = (float)(sgpGame->dwCurrVisualTick - sgpGame->dwCurrSimulationTick) / 40.0f;
+        sgpGame->rTimeScale = fLocal8;
         UnitsDetectChangesSinceVisualUpdate();
     }
-    if ((nArg1 - ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick) / 40 > 6)
+    if ((nArg1 - sgpGame->dwCurrSimulationTick) / 40 > 6)
     {
-        int nLocal9 = (nArg1 - ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick) % 40;
+        int nLocal9 = (nArg1 - sgpGame->dwCurrSimulationTick) % 40;
         unsigned int nLocal10 = nArg1 - (nLocal9 + 240);
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick = nLocal10;
+        sgpGame->dwCurrSimulationTick = nLocal10;
     }
-    while (nArg1 >= ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick + 40)
+    while (nArg1 >= sgpGame->dwCurrSimulationTick + 40)
     {
-        Object_1403708C0_4* pLocal11 = (Object_1403708C0_4*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick);
+        Object_1403708C0_4* pLocal11 = (Object_1403708C0_4*)(&sgpGame->dwCurrSimulationTick);
         pLocal11->n00 += 40;
-        unsigned int nLocal12 = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n08 = nLocal12;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale = 1.0f;
+        unsigned int nLocal12 = sgpGame->dwCurrSimulationTick;
+        sgpGame->dwCurrVisualTick = nLocal12;
+        sgpGame->rTimeScale = 1.0f;
         int nLocal13 = sub_00000001403690C0();
         void* pLocal14 = sub_000000014036B3B0();
         sub_00000001409A2380(pLocal14, nLocal13);
         UnitsProcessSimulation();
     }
-    if (sub_0000000140370860(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->newLocalServerTick))
+    if (sub_0000000140370860(sgpGame->newLocalServerTick))
     {
         UnitsSinglePlayerSyncToServerState();
     }
@@ -5687,14 +5571,14 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
         sub_000000014049BFA0(UnitGetControl(UnitGetControlIndex()));
     }
     UnitsCopyToSimulationState();
-    if (!sub_0000000140370820() && nArg1 > ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick)
+    if (!sub_0000000140370820() && nArg1 > sgpGame->dwCurrSimulationTick)
     {
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n08 = nArg1;
-        float fLocal15 = (float)(nArg1 - ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick) / 40.0f;
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale = fLocal15;
+        sgpGame->dwCurrVisualTick = nArg1;
+        float fLocal15 = (float)(nArg1 - sgpGame->dwCurrSimulationTick) / 40.0f;
+        sgpGame->rTimeScale = fLocal15;
         UnitsProcessVisual();
     }
-    ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->rTimeScale = ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n08 > nLocal5 ? (float)(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n08 - nLocal5) / 40.0f : 1.0f;
+    sgpGame->rTimeScale = sgpGame->dwCurrVisualTick > nLocal5 ? (float)(sgpGame->dwCurrVisualTick - nLocal5) / 40.0f : 1.0f;
     if (sub_00000001403708B0())
     {
         UnitsApplyVisualOffset();
@@ -5715,9 +5599,9 @@ static unsigned char sProcessClientGame(unsigned int nArg1)
     void* pLocal22 = sub_000000014090D430((Object_14090D430*)gpGlobal_007A0634);
     DrlgTilingUpdate(GetGlobalInitParams().gameVersion, (DRLG*)pLocal22);
     AutoMapUpdate();
-    Object_1403708C0_6* pLocal23 = (Object_1403708C0_6*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n14);
+    Object_1403708C0_6* pLocal23 = (Object_1403708C0_6*)(&sgpGame->dwFrameCount);
     ++pLocal23->n00;
-    if (!(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n14 % 13))
+    if (!(sgpGame->dwFrameCount % 13))
     {
         void* pLocal24 = gpGlobal_007A0634;
         unsigned char nLocal25 = GetGlobalInitParams().gameVersion;
@@ -6066,10 +5950,10 @@ void* GameIdle(void* pArg1, void* pArg2)
         sub_0000000140356B70(pArg2);
         return pArg1;
     }
-    sub_000000014038C1E0(((sub_0000000140388900_UniquePtr*)sgpGame)->operator->(), pLocal5);
-    unsigned int dwCurrTick = (unsigned int)(long long)sub_0000000140396220(((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->p00);
+    sub_000000014038C1E0(sgpGame.operator->(), pLocal5);
+    unsigned int dwCurrTick = (unsigned int)(long long)sub_0000000140396220((void*)sgpGame->nTime);
 #line 3515 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\Game.cpp"
-    BC_ASSERT_TEXT(dwCurrTick >= ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->dwCurrSimulationTick, "dwCurrTick >= sgpGame->dwCurrSimulationTick");
+    BC_ASSERT(dwCurrTick >= sgpGame->dwCurrSimulationTick);
     if (nLocal6 && (gnGameType == 5 || gnGameType == 7) && g_0000000149D2BB10)
     {
         int nLocal13 = sub_0000000140B984F0(1);
@@ -6139,7 +6023,7 @@ void* GameIdle(void* pArg1, void* pArg2)
     }
     if (SrvProcess(dwCurrTick))
     {
-        ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->newLocalServerTick = 1;
+        sgpGame->newLocalServerTick = 1;
     }
     unsigned char nLocal26 = 1;
     void* pLocal29;
@@ -6215,7 +6099,7 @@ void* GameIdle(void* pArg1, void* pArg2)
     {
         if (((bool(*)(int))sProcessClientGame)(dwCurrTick))
         {
-            ((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->newLocalServerTick = 0;
+            sgpGame->newLocalServerTick = 0;
         }
         Update_14054C4A0((Object_14054C700*)sub_000000014054C390());
         sub_000000014050E0D0();
@@ -6252,7 +6136,7 @@ void* GameIdle(void* pArg1, void* pArg2)
         {
             sub_00000001404866F0(0);
         }
-        bool nLocal37 = !((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->deferredOperateTpState;
+        bool nLocal37 = !sgpGame->deferredOperateTp.state;
         if (UnitGetCenterRoom() && sub_000000014036B460(1) && nLocal37 && !sub_0000000140368DA0() && !sub_0000000140368E30() && !PrismCutsceneIsPlaying())
         {
             sub_00000001419EA830(1.0f);
@@ -7024,7 +6908,7 @@ void sub_000000014037F3C0(int* pArg1, int* pArg2, unsigned char nArg3)
 }
 
 // 0x000000014037F3F0
-void sub_000000014037F3F0(Object_14037F3F0* pArg1, Object_14037F3F0* pArg2, unsigned char nArg3)
+void sub_000000014037F3F0(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, unsigned char nArg3)
 {
     *pArg1 = *pArg2;
 }
@@ -7156,7 +7040,7 @@ void* sub_000000014037FF70(Object_14037FF70* pArg1, void* pArg2, Object_14037FF7
 {
     for (; pArg1 != pArg2; pArg3 = (Object_14037FF70*)(&pArg3->n14), pArg1 = (Object_14037FF70*)(&pArg1->n14))
     {
-        *(Object_140382190*)pArg3 = *(Object_140382190*)pArg1;
+        *(D2ClientDesecratedLevelStrc*)pArg3 = *(D2ClientDesecratedLevelStrc*)pArg1;
     }
     return pArg3;
 }
@@ -7172,7 +7056,7 @@ void* sub_000000014037FFF0(Object_14037FFF0* pArg1, void* pArg2, Object_14037FFF
 }
 
 // 0x00000001403802C0
-static bool sub_00000001403802C0(D2SubstTxt* pArg1, void* pArg2, int nArg3)
+static bool sub_00000001403802C0(D2ClientDesecratedLevelStrc* pArg1, void* pArg2, int nArg3)
 {
     for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
     {
@@ -7409,16 +7293,7 @@ void* sub_0000000140381CB0(void* pArg1, void* pArg2, void* pArg3)
 // 0x0000000140381D20
 void* sub_0000000140381D20(void* pArg1)
 {
-    void* pLocal1 = sub_00000001437D54F0(0x6B8);
-    void* pLocal2;
-    if (pLocal1)
-    {
-        __stosb((unsigned char*)pLocal1, 0, 1720);
-        pLocal2 = sub_0000000140385A70((Object_140385A70*)pLocal1);
-    }
-    else
-        pLocal2 = nullptr;
-    sub_0000000140376F20((void**)pArg1, pLocal2);
+    sub_0000000140376F20((void**)pArg1, new GAMEDATA());
     return pArg1;
 }
 
@@ -7430,7 +7305,7 @@ void* sub_0000000140381DA0(Object_140381DA0* pArg1, Object_140381DA0* pArg2)
 }
 
 // 0x0000000140382190
-void* sub_0000000140382190(Object_140382190* pArg1, Object_140382190* pArg2, Object_140382190* pArg3)
+void* sub_0000000140382190(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, D2ClientDesecratedLevelStrc* pArg3)
 {
     long long nLocal1 = pArg2 - pArg1;
     memcpy(pArg3, (const void*)pArg1, nLocal1 * 20);
@@ -7438,7 +7313,7 @@ void* sub_0000000140382190(Object_140382190* pArg1, Object_140382190* pArg2, Obj
 }
 
 // 0x00000001403822A0
-static void* sub_00000001403822A0(D2SubstTxt* pArg1, D2SubstTxt* pArg2, int nArg3)
+static void* sub_00000001403822A0(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, int nArg3)
 {
     for (;;)
     {
@@ -7448,12 +7323,12 @@ static void* sub_00000001403822A0(D2SubstTxt* pArg1, D2SubstTxt* pArg2, int nArg
             break;
         ++pArg1;
     }
-    D2SubstTxt* pLocal1 = pArg1;
+    D2ClientDesecratedLevelStrc* pLocal1 = pArg1;
     while ((++pArg1) != pArg2)
     {
         if (!sub_000000014037AA50(&nArg3, (int*)pArg1))
         {
-            *pLocal1 = *(D2SubstTxt*)sub_0000000140381E60(pArg1);
+            *pLocal1 = *(D2ClientDesecratedLevelStrc*)sub_0000000140381E60(pArg1);
             ++pLocal1;
         }
     }
@@ -7784,42 +7659,6 @@ void* sub_0000000140385670(void* pArg1, void* pArg2, void* pArg3)
 void* sub_0000000140385960(Object_140385960* pArg1)
 {
     InlineString16(&pArg1->n08);
-    return pArg1;
-}
-
-// 0x0000000140385990
-void* sub_0000000140385990(Object_140385990* pArg1)
-{
-    pArg1->n04 = 0;
-    pArg1->n10 = 0;
-    return pArg1;
-}
-
-// 0x0000000140385A70
-void* sub_0000000140385A70(Object_140385A70* pArg1)
-{
-    pArg1->p00 = g_0000000145BB3240;
-    pArg1->n08 = 0;
-    pArg1->n0C = 0;
-    pArg1->n10 = 0;
-    pArg1->n14 = 0;
-    pArg1->f18 = 1.0f;
-    pArg1->n1C = 0;
-    pArg1->n20 = 0;
-    pArg1->n24 = 0;
-    pArg1->n28 = 0;
-    pArg1->n2C = 0;
-    pArg1->n30 = 0;
-    __stosb((unsigned char*)(&pArg1->n34), 0, 32);
-    pArg1->n54 = 0;
-    pArg1->n58 = 0;
-    pArg1->n5C = 1;
-    pArg1->n60 = 0;
-    pArg1->n64 = 0;
-    pArg1->n68 = 0;
-    sub_0000000140385990((Object_140385990*)(&pArg1->n6C));
-    sub_0000000140384E10(&pArg1->n80);
-    sub_0000000140384E40(&pArg1->n4E8);
     return pArg1;
 }
 
@@ -8183,7 +8022,7 @@ void* sub_0000000140389FB0(Object_140389FB0* pArg1, void* pArg2, void* pArg3)
 {
     DebugTrace("game close start %u\n", sub_0000000143701630());
     sub_000000014036CC60();
-    sub_0000000140387D50(sgpGame, 0);
+    sub_0000000140387D50(&sgpGame, 0);
     DebugTrace("game close end %u\n", sub_0000000143701630());
     sub_000000014048D7C0();
     sub_0000000140535F00();
@@ -8798,7 +8637,7 @@ void sub_0000000140392330(Object_140395660* pArg1, Object_140392330* pArg2)
 void sub_0000000140393830(Object_140393830* pArg1)
 {
     unsigned char nLocal1;
-    sub_000000014037F6C0(pArg1->pData, (Object_140382190*)pArg1->pData + (pArg1->nSize), nLocal1);
+    sub_000000014037F6C0(pArg1->pData, (D2ClientDesecratedLevelStrc*)pArg1->pData + (pArg1->nSize), nLocal1);
     sub_0000000140392EE0(pArg1);
 }
 
@@ -8996,9 +8835,9 @@ void sub_0000000140397500(Object_140397500* pArg1)
 }
 
 // 0x0000000140397840
-void* sub_0000000140397840(Object_140397840_1* pArg1)
+void* sub_0000000140397840(D2ClientDesecratedLevels* pArg1)
 {
-    return &pArg1->p00[(long long)(*(void **)&pArg1->n08)];
+    return &pArg1->pData[(long long)(*(void **)&pArg1->nSize)];
 }
 
 // 0x0000000140397920
@@ -9030,16 +8869,16 @@ void* sub_0000000140397B00(Object_140397B00_1* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140397CE0
-void* sub_0000000140397CE0(Object_140397840_1* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140397CE0(D2ClientDesecratedLevels* pArg1, void* pArg2, void* pArg3)
 {
     if (pArg2 == pArg3)
         return pArg3;
     void* pLocal1 = pArg2;
     void* pLocal2 = pArg3;
-    Object_140382190* pLocal3 = (Object_140382190*)sub_0000000140382190((Object_140382190*)pLocal2, (Object_140382190*)(&pArg1->p00[pArg1->n08]), (Object_140382190*)pLocal1);
+    D2ClientDesecratedLevelStrc* pLocal3 = (D2ClientDesecratedLevelStrc*)sub_0000000140382190((D2ClientDesecratedLevelStrc*)pLocal2, (D2ClientDesecratedLevelStrc*)(&pArg1->pData[pArg1->nSize]), (D2ClientDesecratedLevelStrc*)pLocal1);
     unsigned char nLocal4;
-    sub_000000014037F6C0(pLocal3, &pArg1->p00[pArg1->n08], nLocal4);
-    pArg1->n08 = pLocal3 - pArg1->p00;
+    sub_000000014037F6C0(pLocal3, &pArg1->pData[pArg1->nSize], nLocal4);
+    pArg1->nSize = pLocal3 - pArg1->pData;
     return pLocal1;
 }
 
@@ -9122,23 +8961,23 @@ void sub_00000001403982C0(Object_1403735C0* pArg1, void* pArg2)
 }
 
 // 0x0000000140398550
-void sub_0000000140398550(Object_140398550* pArg1, Object_14037F3F0* pArg2)
+void sub_0000000140398550(D2ClientDesecratedLevels* pArg1, D2ClientDesecratedLevelStrc* pArg2)
 {
-    unsigned long long nLocal1 = (Object_14037F3F0*)sub_0000000140380210(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140399530(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_14037F3F0* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
+    unsigned long long nLocal1 = (D2ClientDesecratedLevelStrc*)sub_0000000140380210(pArg2) - pArg1->pData;
+    if (pArg1->nSize == (pArg1->nCapacity & 0x7FFFFFFFFFFFFFFF))
+        sub_0000000140399530(pArg1, (void*)((pArg1->nCapacity & 0x7FFFFFFFFFFFFFFF) + 1));
+    D2ClientDesecratedLevelStrc* pLocal2 = &pArg1->pData[pArg1->nSize];
+    if (nLocal1 < pArg1->nSize)
     {
         unsigned char nLocal3;
-        sub_000000014037F3F0(pLocal2, &pArg1->p00[nLocal1], nLocal3);
+        sub_000000014037F3F0(pLocal2, &pArg1->pData[nLocal1], nLocal3);
     }
     else
     {
         unsigned char nLocal4;
         sub_000000014037F3F0(pLocal2, pArg2, nLocal4);
     }
-    ++pArg1->n08;
+    ++pArg1->nSize;
 }
 
 // 0x0000000140398680
@@ -9236,4 +9075,4 @@ void sub_000000014039A020(Object_140399F60* pArg1)
     pArg1->a10[0] |= 32;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140385990, 0x0000000140385A70, 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20

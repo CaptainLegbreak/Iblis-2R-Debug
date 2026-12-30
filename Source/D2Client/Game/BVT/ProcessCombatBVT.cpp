@@ -1,4 +1,4 @@
-// Source/D2Client/D2GameStrc/BVT/ProcessCombatBVT.cpp
+// Source/D2Client/Game/BVT/ProcessCombatBVT.cpp
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 20 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17

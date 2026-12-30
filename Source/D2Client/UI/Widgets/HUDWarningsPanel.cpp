@@ -8,6 +8,7 @@
 #include "blz/string_view.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/Types.h"
+#include "D2Client/GameData.h"
 
 
 struct Both_143EDAC30;
@@ -44,7 +45,6 @@ struct Object_143EDB670;
 struct Object_143EDB670_3;
 struct Object_143EDC1E0;
 struct Object_143EDC1E0_1;
-struct sub_0000000140388900_UniquePtr;
 struct sub_00000001403C03E0_Pair;
 
 
@@ -222,11 +222,6 @@ struct Object_143EDC1E0_1
 {
     char _unk0x00[0x120];
 };
-struct sub_0000000140388900_UniquePtr
-{
-    void* operator->();   // 0x0000000140388900
-    void* _unk0x00[1];
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -238,13 +233,12 @@ extern unsigned char g_000000014B843070;   // 0x000000014B843070
 extern char g_0000000149C8A3DC[];   // 0x0000000149C8A3DC
 extern char g_000000014B843130[];   // 0x000000014B843130
 extern void* g_0000000149D2BAA0;   // 0x0000000149D2BAA0
-extern char sgpGame[];   // 0x0000000149D2C138
 // iblis: differs this file reads it as another type
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 extern char g_00000001489B2C20[];   // 0x00000001489B2C20
 
 
-static void* sub_0000000143EDBE50(Object_140382190* pArg1, Object_140382190* pArg2, int* pArg3, unsigned char nArg4);
+static void* sub_0000000143EDBE50(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, int* pArg3, unsigned char nArg4);
 static void sub_0000000143EDC1E0(unsigned char* pArg1, int nArg2, void* pArg3);
 
 
@@ -453,24 +447,24 @@ void sub_0000000143EDAC30(HUDWarningsPanel* pThis)
             }
             else
             {
-                if (!sub_000000014036B570(nLocal4) && sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80) > (void*)0 && sub_0000000142A47E70((Object_14044F180*)sub_00000001404517D0()))
+                if (!sub_000000014036B570(nLocal4) && sgpGame->desecratedLevels.size() > 0 && sub_0000000142A47E70((Object_14044F180*)sub_00000001404517D0()))
                 {
                     void* pLocal15 = (void*)3;
                     char aLocal27[1536] = "";
                     Object_1404F4820 tLocal16;
                     sub_0000000140504A10(&tLocal16);
-                    ((Object_140958DA0*)(&tLocal16))->sub_000000014095BB20((unsigned long long)sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
+                    ((Object_140958DA0*)(&tLocal16))->sub_000000014095BB20(sgpGame->desecratedLevels.size());
                     Object_143EDAC30_8 tLocal18 = {};
                     unsigned char nLocal17 = tLocal18.n00;
                     unsigned char nLocal19 = nLocal17;
                     unsigned char nLocal20 = nLocal19;
                     void* pLocal21 = sub_00000001403963A0(&tLocal16);
-                    void* pLocal22 = sub_0000000140397840((Object_140397840_1*)(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80));
-                    void* pLocal23 = sub_00000001403963E0(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80);
-                    sub_0000000143EDBE50((Object_140382190*)pLocal23, (Object_140382190*)pLocal22, (int*)pLocal21, nLocal20);
+                    void* pLocal22 = sgpGame->desecratedLevels.end();
+                    void* pLocal23 = sgpGame->desecratedLevels.begin();
+                    sub_0000000143EDBE50((D2ClientDesecratedLevelStrc*)pLocal23, (D2ClientDesecratedLevelStrc*)pLocal22, (int*)pLocal21, nLocal20);
                     int nLocal24 = 15;
                     void* pLocal25 = sub_00000001403963A0(&tLocal16);
-                    void* pLocal26 = sub_000000014039A130(&((GAMEDATA*)((sub_0000000140388900_UniquePtr*)sgpGame)->operator->())->n80);
+                    void* pLocal26 = (void*)sgpGame->desecratedLevels.size();
                     sub_0000000143C5DA80(pLocal26, pLocal25, (void*)"%s\n", (void*)1536, aLocal27, 15);
                     sub_0000000143EDC1E0(&nLocal7, pLocal10->n00, &pThis->n1E8);
                     void* pLocal28 = &pThis->n1E8;
@@ -580,7 +574,7 @@ void sub_0000000143EDB670(HUDWarningsPanel* pThis)
 }
 
 // 0x0000000143EDBE50
-static void* sub_0000000143EDBE50(Object_140382190* pArg1, Object_140382190* pArg2, int* pArg3, unsigned char nArg4)
+static void* sub_0000000143EDBE50(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, int* pArg3, unsigned char nArg4)
 {
     for (; pArg1 != pArg2; ++pArg3, ++pArg1)
     {

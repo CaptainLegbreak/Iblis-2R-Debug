@@ -478,3 +478,13 @@
 - A region is made with `new (...) D2MonsterRegionStrc()`; the compiler writes its constructor and the terror zone data's, so two hand-written functions went (0x140D8B390, 0x140D8B3C0) and the real files hold 17,395.
   `sub_0000000140C8F930`, which makes a level a terror zone, builds its records with `= {}` now instead of member by member at offsets into its frame.
 - Left: the client's own list of terror zones (D2Client/Game/Game.cpp, elements of 0x1C), the enum behind `type` (only Invalid is named, 1 is the schedule or a quest, 2 an item), and the JSON reader's helpers, whose types are templates.
+
+**2026-12-29: the client's own game record** (owner's yes in chat, 20:16 Pacific)
+
+- `D2Client/GameData.h` is new: `GAMEDATA`, 0x6B8 bytes, and `sgpGame`, the pointer that owns it. Code reads `sgpGame->rTimeScale` now, not a cast of a char array, and five asserts are Blizzard's own words.
+- Every first value is the constructor's. `new GAMEDATA()` makes it, so the compiler writes that constructor and the deferred town portal's; two hand-written functions went (0x140385A70, 0x140385990) and the real files hold 17,393.
+- Blizzard's names: GAMEDATA, `dwCurrSimulationTick`, `newLocalServerTick`, `rTimeScale`, `queuedDesecratedLevels`, `deferredOperateTp` with `state` and `GAMEDATA::DeferredOperateTownPortal::Inactive`. The rest is ours, from use.
+- Both lists of terror zone levels have room for 55, as the game's has. `queuedDesecratedLevels` keeps the 8-byte entries of the server's packet (0x140C76590) until the last one is there; `desecratedLevels` is what the interface reads.
+- Loops over the two lists are `for (... : ...)` again: Debug keeps the range, the begin and the end in locals, in that order, which is how to tell one.
+- `n64` is always 0. That `bLadder` is the ladder flag is read from its uses (bit 0x200000 of the character's flags, the skill descriptions).
+- Repaired: the step of 14:11 had renamed `Game` in the first comment line of the files under Game folders to D2GameStrc, and a few lines the same way to D2InventoryStrc.
