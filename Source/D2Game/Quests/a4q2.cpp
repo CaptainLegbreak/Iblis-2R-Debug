@@ -7,6 +7,7 @@
 #include "D2R/Quest.h"
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/QuestsPrivate.h"
 #include "D2Game/Types.h"

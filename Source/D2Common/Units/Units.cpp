@@ -7,11 +7,11 @@
 #include <cstdlib>
 #include <intrin.h>
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Seed.h"
 #include "intrin.h"
 #include "D2Common/UnitsPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2R/Unit.h"
 #include "D2Common/Types.h"
 #include "D2R/Path.h"

@@ -6,11 +6,11 @@
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/SkillsPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 
@@ -1411,7 +1411,7 @@ int sub_00000001409D6050(UNIT* pArg1, void* pArg2)
     int nLocal1 = 0;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal2);
-    for (short nLocal7 : *((Object_140420460*)(&pLocal3->tChargeStates)))
+    for (short nLocal7 : pLocal3->tChargeStates)
     {
         if (!StatsGetState(pArg1, nLocal7))
             continue;
@@ -1978,7 +1978,7 @@ void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : *(List_14070C780*)((unsigned char*)&pLocal2->tbl0468))
+    for (short nLocal6 : pLocal2->tbl0468)
     {
         if (!StatsGetState((UNIT*)pArg1, nLocal6))
         {
@@ -2936,7 +2936,7 @@ int SKILLS_RemoveTransformStatesFromShapeshiftedUnit(UNIT* pArg1)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : *((Object_140420460*)((unsigned char*)&pLocal2->tbl0468)))
+    for (short nLocal6 : pLocal2->tbl0468)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;
@@ -2999,7 +2999,7 @@ unsigned char sub_00000001409DA2F0(UNIT* pArg1)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : *((Object_140420460*)(&pLocal2->n480)))
+    for (short nLocal6 : pLocal2->tbl0480)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;
@@ -3021,14 +3021,14 @@ int SKILLS_GetClassSkillId(unsigned char ver, int nClass, int nIdx)
     BC_ASSERT(nClass >= 0 && nClass < DataTablesGetNumPlayerClass(ver));
     if (nClass < 0 || nClass >= DataTablesGetNumPlayerClass(ver))
         return -1;
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(ver);
     void* pLocal2;
 #line 4757 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Skills\\Skills.cpp"
-    BC_ASSERT_TEXT(nIdx >= 0 && nIdx < *(int*)(pLocal2 = (unsigned char*)&pLocal1->numSkillsByClass, sub_0000000140597370(pLocal2, (void*)(long long)nClass)), "nIdx >= 0 && nIdx < dataTable->numSkillsByClass[nClass]");
+    BC_ASSERT(nIdx >= 0 && nIdx < dataTable->numSkillsByClass[nClass]);
     void* pLocal3;
-    if (nIdx < 0 || nIdx >= *(int*)(pLocal3 = (unsigned char*)&pLocal1->numSkillsByClass, sub_0000000140597370(pLocal3, (void*)(long long)nClass)))
+    if (nIdx < 0 || nIdx >= *(int*)(pLocal3 = (unsigned char*)&dataTable->numSkillsByClass, sub_0000000140597370(pLocal3, (void*)(long long)nClass)))
         return -1;
-    return *(short*)((void*)&pLocal1->tbl11F0[(long long)(nClass * pLocal1->nMaxSkillsForAnyClass + nIdx)]);
+    return *(short*)((void*)&dataTable->tbl11F0[(long long)(nClass * dataTable->nMaxSkillsForAnyClass + nIdx)]);
 }
 
 // 0x00000001409DA550
@@ -5242,12 +5242,12 @@ int sub_00000001409E5DE0(unsigned char nArg1)
 // 0x00000001409E5E20
 short sub_00000001409E5E20(unsigned char nArg1, int idx)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1520 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(idx >= 0 && (unsigned long long)(long long)idx < (unsigned long long)((void*)pLocal1->passiveSkills.size()), "idx >= 0 && size_t(idx) < dataTable->passiveSkills.size()");
-    if (idx < 0 || (unsigned long long)(long long)idx >= (unsigned long long)((void*)pLocal1->passiveSkills.size()))
+    BC_ASSERT(idx >= 0 && size_t(idx) < dataTable->passiveSkills.size());
+    if (idx < 0 || (unsigned long long)(long long)idx >= (unsigned long long)((void*)dataTable->passiveSkills.size()))
         return -1;
-    return *(unsigned short*)((void*)&pLocal1->passiveSkills[idx]);
+    return *(unsigned short*)((void*)&dataTable->passiveSkills[idx]);
 }
 
 // 0x00000001409E6060
@@ -5273,7 +5273,7 @@ int sub_00000001409E60C0(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->anParam[10] + (nArg3 - 1) * pLocal1->anParam[11];
+    return pLocal1->Param[10] + (nArg3 - 1) * pLocal1->Param[11];
 }
 
 // 0x00000001409E6160
@@ -5310,7 +5310,7 @@ int sub_00000001409E6220(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->anParam[6] + (nArg3 - 1) * pLocal1->anParam[7];
+    return pLocal1->Param[6] + (nArg3 - 1) * pLocal1->Param[7];
 }
 
 // 0x00000001409E62C0
@@ -5325,7 +5325,7 @@ int sub_00000001409E62C0(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->anParam[8] + (nArg3 - 1) * pLocal1->anParam[9];
+    return pLocal1->Param[8] + (nArg3 - 1) * pLocal1->Param[9];
 }
 
 // 0x00000001409E71A0

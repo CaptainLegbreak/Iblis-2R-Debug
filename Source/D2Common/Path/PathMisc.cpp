@@ -5,6 +5,7 @@
 #include <cmath>
 #include <initializer_list>
 #include <cstring>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"

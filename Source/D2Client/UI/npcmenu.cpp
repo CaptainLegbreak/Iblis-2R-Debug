@@ -9,6 +9,7 @@
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "intrin.h"
@@ -4709,11 +4710,11 @@ void sub_00000001404C9870(Object_1404C9870* pArg1, void* pArg2)
 // 0x00000001404C9EF0
 void* sub_00000001404C9EF0(unsigned char nArg1, int nArg2)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->customNpcStats.size()) || (_wassert((wchar_t const*)L"nIndex >= 0 && size_t(nIndex) < dataTable->customNpcStats.size()", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h", 0x84B), 0));
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->customNpcStats.size()))
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)dataTable->customNpcStats.size()) || (_wassert((wchar_t const*)L"nIndex >= 0 && size_t(nIndex) < dataTable->customNpcStats.size()", (wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h", 0x84B), 0));
+    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)dataTable->customNpcStats.size()))
         return nullptr;
-    return ((void*)&pLocal1->customNpcStats[nArg2]);
+    return ((void*)&dataTable->customNpcStats[nArg2]);
 }
 
 // 0x00000001404CA190

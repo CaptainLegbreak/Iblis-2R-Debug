@@ -7,11 +7,11 @@
 #include <new>
 #include <intrin.h>
 #include "D2HaltAssert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/DrlgPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2R/DataTables.h"
 #include "D2R/Drlg.h"
 #include "D2Common/Types.h"
@@ -2096,7 +2096,7 @@ void sub_0000000140B3F3D0(unsigned char nArg1)
     {
         {"Index", 8, 0, 0, nullptr},
         {"Act", 8, 0, 4, nullptr},
-        {"ObjectClass", 21, 0, 8, &pLocal1->n288},
+        {"ObjectClass", 21, 0, 8, &pLocal1->p288},
         {"end", 0, 0, 0, nullptr}
     };
     Object_140B3F3D0_1 tLocal2;
@@ -2138,7 +2138,7 @@ int sub_0000000140B3F690(unsigned char nArg1, int nArg2, int nArg3)
 void sub_0000000140B3F760(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_0000000140B4C820((unsigned char*)&pLocal1->tbl1A70);
+    pLocal1->tbl1A70.clear();
 }
 
 // 0x0000000140B3F7A0

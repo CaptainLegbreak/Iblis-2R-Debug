@@ -5,6 +5,7 @@
 #include <cstring>
 #include <new>
 #include <intrin.h>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "bc/assert.h"
@@ -2154,16 +2155,16 @@ void sub_000000014053D9E0(unsigned char nArg1, unsigned char nArg2)
     {
         LogWrite("COF", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF18, "GFXCreateCommonActCofHash: DataTablesGetGameModeTable returned null");
     }
-    if ((void*)(unsigned long long)(unsigned int)nArg2 >= ((void*)pLocal1->tbl0100.size()))
+    if ((void*)(unsigned long long)(unsigned int)nArg2 >= ((void*)pLocal1->actInfoTbl.size()))
     {
-        LogWrite("COF", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF1E, "GFXCreateCommonActCofHash: bAct (%u) is out of bounds for actDataTbl (size: %u)", (unsigned char)nArg2, (int)(long long)((void*)pLocal1->tbl0100.size()));
+        LogWrite("COF", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF1E, "GFXCreateCommonActCofHash: bAct (%u) is out of bounds for actDataTbl (size: %u)", (unsigned char)nArg2, (int)(long long)((void*)pLocal1->actInfoTbl.size()));
     }
-    void* pLocal2 = (unsigned char*)&pLocal1->tbl0100;
+    void* pLocal2 = (unsigned char*)&pLocal1->actInfoTbl;
     if (!(char)((Object_14053D9E0_1*)&((Vector_1403B01F0*)pLocal2)->operator[]((unsigned long long)(unsigned int)nArg2))->a28[0])
     {
         LogWrite("COF", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 0xF23, "GFXCreateCommonActCofHash: commonActCof is empty for bAct %u", nArg2);
     }
-    void* pLocal3 = (unsigned char*)&pLocal1->tbl0100;
+    void* pLocal3 = (unsigned char*)&pLocal1->actInfoTbl;
     Object_14053D9E0_2 tLocal4;
     sub_0000000140495C10((char*)(&tLocal4), "%s\\%s.d2", (void*)"data\\global", ((Object_14053D9E0_1*)&((Vector_1403B01F0*)pLocal3)->operator[]((unsigned long long)(unsigned int)nArg2))->a28);
     sGFXLoadCofDataFile((Object_14053EBF0*)g_0000000149DC7AD0, &tLocal4);

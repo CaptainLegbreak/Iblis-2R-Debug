@@ -7,10 +7,10 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Game.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2Game/AiPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Game/Types.h"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))

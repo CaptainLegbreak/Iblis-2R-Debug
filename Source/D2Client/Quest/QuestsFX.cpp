@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cstring>
 #include "D2UI/UISystem.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"

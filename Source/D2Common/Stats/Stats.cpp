@@ -4,12 +4,12 @@
 // iblis: std:c++17
 #include <new>
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
 #include "D2Common/StatsPrivate.h"
 #include "D2R/Records.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 #define STATS_UNITSTATS_FLAG 31

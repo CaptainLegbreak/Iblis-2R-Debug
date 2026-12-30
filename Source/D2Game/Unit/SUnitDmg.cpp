@@ -7,12 +7,12 @@
 #include "D2R/Records.h"
 #include "D2Game/Damage.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
 #include "D2Game/UnitPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 

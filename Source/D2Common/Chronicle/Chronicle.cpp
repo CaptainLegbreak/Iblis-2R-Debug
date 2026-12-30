@@ -8,9 +8,9 @@
 #include <intrin.h>
 #include "bc/assert.h"
 #include "Fog/NarrowCast.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ChroniclePrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 
@@ -934,15 +934,15 @@ int sub_0000000140B300D0()
     }
     sub_0000000140B39420(g_0000000149E92B10);
     sub_0000000140B378C0(g_0000000149E92B70);
-    sub_0000000140B38E60(g_0000000149E92B70, ((void*)pLocal1->tbl1300.size()));
+    sub_0000000140B38E60(g_0000000149E92B70, ((void*)pLocal1->itemUICategoryTbl.size()));
     int nLocal9 = 0;
-    for (; (void*)(long long)nLocal9 < ((void*)pLocal1->tbl1300.size()); ++nLocal9)
+    for (; (void*)(long long)nLocal9 < ((void*)pLocal1->itemUICategoryTbl.size()); ++nLocal9)
     {
-        if (!((Object_140B300D0_3*)((void*)&pLocal1->tbl1300[nLocal9]))->n08)
+        if (!((Object_140B300D0_3*)((void*)&pLocal1->itemUICategoryTbl[nLocal9]))->n08)
         {
             continue;
         }
-        short nLocal12 = (short)((Object_140B300D0_3*)((void*)&pLocal1->tbl1300[nLocal9]))->n00;
+        short nLocal12 = (short)((Object_140B300D0_3*)((void*)&pLocal1->itemUICategoryTbl[nLocal9]))->n00;
         int nLocal14;
         Group_140B300D0_13 tGroup13;
         tGroup13.nLocal13 = ((Object_140B300D0_4*)sub_0000000140B33FA0((short*)(&nLocal14), &nLocal12))->n00;
@@ -954,7 +954,7 @@ int sub_0000000140B300D0()
         {
             continue;
         }
-        void* pLocal20 = ((void*)&pLocal1->tbl1300[nLocal9]);
+        void* pLocal20 = ((void*)&pLocal1->itemUICategoryTbl[nLocal9]);
         sub_0000000140B331A0(g_0000000149E92B70, &pLocal20);
     }
     sub_0000000140B392E0(g_0000000149E92B70);
@@ -1015,7 +1015,7 @@ int sub_0000000140B30640()
     sub_0000000140B37A40(g_0000000149E92B28);
     sub_0000000140B39220(g_0000000149E92B28, (char*)((void*)pLocal1->setsTbl.size()) + (long long)((void*)pLocal1->setItemsTbl.size()));
     int nLocal2 = 0;
-    for (Object_140B30640_1& tLocal6 : *(List_14086F030*)((unsigned char*)&pLocal1->setsTbl))
+    for (D2SetsTxt& tLocal6 : pLocal1->setsTbl)
     {
         Object_140B30640_2 tLocal8 = {};
         unsigned char nLocal7 = tLocal8.n00;

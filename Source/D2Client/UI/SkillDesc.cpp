@@ -5,6 +5,7 @@
 #include <cstring>
 #include <stdarg.h>
 #include <new>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
@@ -2243,7 +2244,7 @@ static int SKILLDESC_SumProgressiveBonus()
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pLocal1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal2);
     int nLocal4 = 0;
-    for (short nLocal8 : *((Object_140420460*)(&pLocal3->tChargeStates)))
+    for (short nLocal8 : pLocal3->tChargeStates)
     {
         if (!StatsGetState(pLocal1, nLocal8))
             continue;
@@ -2280,7 +2281,7 @@ static void SKILLDESC_AddProgressiveDamage(UNIT* pArg1, int* pArg2, int* pArg3, 
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : *((Object_140420460*)(&pLocal2->tChargeStates)))
+    for (short nLocal6 : pLocal2->tChargeStates)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;

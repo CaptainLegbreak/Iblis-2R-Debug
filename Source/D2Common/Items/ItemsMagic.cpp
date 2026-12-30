@@ -3,9 +3,9 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/ItemsPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 
@@ -127,10 +127,10 @@ int sub_0000000140B2AB00(UNIT* hUnit, UNIT* pArg2, int nArg3)
     if (!pLocal3)
         return 0;
     int nSet = pLocal3->set;
-    D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
 #line 199 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\ItemsMagic.cpp"
-    BC_ASSERT_TEXT(nSet >= 0 && (unsigned long long)(long long)nSet < (unsigned long long)((void*)pLocal5->setsTbl.size()), "nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size()");
-    if (nSet < 0 || (unsigned long long)(long long)nSet >= (unsigned long long)((void*)pLocal5->setsTbl.size()))
+    BC_ASSERT(nSet >= 0 && size_t(nSet) < dataTable->setsTbl.size());
+    if (nSet < 0 || (unsigned long long)(long long)nSet >= (unsigned long long)((void*)dataTable->setsTbl.size()))
         return 0;
     unsigned char nLocal6 = UnitGetGameVersion((UNIT const*)hUnit);
     TStats* pLocal7 = nullptr;

@@ -6,6 +6,7 @@
 #include <string.h>
 #include <new>
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
@@ -75,7 +76,6 @@ struct Object_140DB5450;
 struct Object_140DB5450_19;
 struct Object_140DB5450_1;
 struct Object_140DB5450_6;
-struct Object_140DB5450_21;
 struct Object_140DB5450_2;
 struct Object_140DB5450_3;
 struct Object_140DB6A40;
@@ -656,11 +656,6 @@ struct Object_140DB5450_2
     unsigned short n04;                 // 0x04
     unsigned char n06;                  // 0x06
     unsigned char n07;                  // 0x07
-};
-struct Object_140DB5450_21
-{
-    char _unk0x00[0x220];
-    void* p220;                         // 0x220
 };
 struct Object_140DB5450_3
 {
@@ -2633,7 +2628,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                         if ((*(unsigned int*)&pLocal11->ubercode) != 0x20202020)
                         {
                             unsigned int nLocal41 = (*(unsigned int*)&pLocal11->ubercode);
-                            void* pLocal42 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
+                            void* pLocal42 = ((D2DataTablesStrc*)DataTablesGetInstance((unsigned char)pArg1->n106))->hItemIdx;
                             int nLocal43 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)pLocal42, nLocal41, 0);
                             if (nLocal43 >= 0)
                             {
@@ -2650,7 +2645,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                         if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->ultracode) != 0x20202020)
                         {
                             unsigned int nLocal45 = (*(unsigned int*)&pLocal11->ultracode);
-                            void* pLocal46 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
+                            void* pLocal46 = ((D2DataTablesStrc*)DataTablesGetInstance((unsigned char)pArg1->n106))->hItemIdx;
                             int nLocal47 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)pLocal46, nLocal45, 0);
                             if (nLocal47 >= 0)
                             {
@@ -2674,7 +2669,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                             if ((*(unsigned int*)&pLocal11->ubercode) != 0x20202020)
                             {
                                 unsigned int nLocal49 = (*(unsigned int*)&pLocal11->ubercode);
-                                void* pLocal50 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
+                                void* pLocal50 = ((D2DataTablesStrc*)DataTablesGetInstance((unsigned char)pArg1->n106))->hItemIdx;
                                 int nLocal51 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)pLocal50, nLocal49, 0);
                                 if (nLocal51 >= 0)
                                 {
@@ -2691,7 +2686,7 @@ int PLRTRADE_CheckCubeInput(Object_140DB5450_3* pArg1, void* pArg2, Object_140DB
                             if (pLocal39->n04 & 256 && (*(unsigned int*)&pLocal11->ultracode) != 0x20202020)
                             {
                                 unsigned int nLocal53 = (*(unsigned int*)&pLocal11->ultracode);
-                                void* pLocal54 = ((Object_140DB5450_21*)DataTablesGetInstance((unsigned char)pArg1->n106))->p220;
+                                void* pLocal54 = ((D2DataTablesStrc*)DataTablesGetInstance((unsigned char)pArg1->n106))->hItemIdx;
                                 int nLocal55 = FOG_GetLinkIndexByCode((Object_1419D8AB0*)pLocal54, nLocal53, 0);
                                 if (nLocal55 >= 0)
                                 {

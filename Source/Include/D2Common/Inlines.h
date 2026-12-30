@@ -3,6 +3,7 @@
 // Small functions the optimizer always folds into their callers: Blizzard has them in headers (Debug keeps one copy of each, among the first files
 // that use it). Which headers isn't known, so they stand together here. tools/file_check.py --headers compares every one with Debug.
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Drlg.h"
@@ -964,7 +965,7 @@ inline int MISSILE_GetSkillMissileRange(unsigned char nArg1, int nArg2, int nArg
     {
         return 0;
     }
-    return pLocal1->anParam[2] + (nArg3 - 1) * pLocal1->anParam[3];
+    return pLocal1->Param[2] + (nArg3 - 1) * pLocal1->Param[3];
 }
 
 // 0x0000000140680250
@@ -1042,7 +1043,7 @@ inline int sub_00000001408AC130(unsigned char nArg1, int nArg2, int nArg3)
     {
         return 0;
     }
-    return pLocal1->anParam[4] + (nArg3 - 1) * pLocal1->anParam[5];
+    return pLocal1->Param[4] + (nArg3 - 1) * pLocal1->Param[5];
 }
 
 // 0x0000000140956B70

@@ -8,6 +8,7 @@
 #include "D2R/Records.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
@@ -1083,8 +1084,8 @@ void* sub_00000001406A1E30()
     Object_1406A1E30 tLocal3 = {};
     unsigned char nLocal4 = tLocal3.n00;
     unsigned char nLocal5 = nLocal4;
-    void* pLocal6 = sub_00000001406A4270((unsigned char*)&pLocal2->tbl0100);
-    void* pLocal7 = ((void*)pLocal2->tbl0100.data());
+    void* pLocal6 = pLocal2->actInfoTbl.end();
+    void* pLocal7 = ((void*)pLocal2->actInfoTbl.data());
     int nLocal8;
     return sub_00000001406A3000(&nLocal8, (Object_1406A3000*)pLocal7, pLocal6, nLocal5);
 }

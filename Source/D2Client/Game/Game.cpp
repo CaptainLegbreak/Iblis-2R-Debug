@@ -16,6 +16,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Client/GamePrivate.h"
@@ -5244,7 +5245,7 @@ static void sub_000000014036FAB0()
     {
         return;
     }
-    Object_14036FAB0_1* pLocal2 = (Object_14036FAB0_1*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)tLocal1.p10));
+    D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)tLocal1.p10));
     tLocal1.n28 = RoomGetLevelID((ROOM*)(tLocal1.p30));
     int nLocal3 = UnitGetGameX((UNIT*)tLocal1.p10);
     tLocal1.n00 = UnitGetGameY((UNIT*)tLocal1.p10);
@@ -8258,12 +8259,12 @@ void* sub_000000014038E6C0(unsigned char nArg1, int nArg2)
     if (!pLocal1)
         return nullptr;
     int nDesc = pLocal1->skilldesc;
-    D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1092 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(nDesc >= 0 && (unsigned long long)(long long)nDesc < (unsigned long long)((void*)pLocal3->skillDescTbl.size()), "nDesc >= 0 && size_t(nDesc) < dataTable->skillDescTbl.size()");
-    if (nDesc < 0 || (unsigned long long)(long long)nDesc >= (unsigned long long)((void*)pLocal3->skillDescTbl.size()))
+    BC_ASSERT(nDesc >= 0 && size_t(nDesc) < dataTable->skillDescTbl.size());
+    if (nDesc < 0 || (unsigned long long)(long long)nDesc >= (unsigned long long)((void*)dataTable->skillDescTbl.size()))
         return nullptr;
-    return ((void*)&pLocal3->skillDescTbl[nDesc]);
+    return ((void*)&dataTable->skillDescTbl[nDesc]);
 }
 
 // 0x000000014038E800

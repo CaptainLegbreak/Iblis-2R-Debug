@@ -4,10 +4,10 @@
 // iblis: std:c++17
 #include <cstdlib>
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UnitPrivate.h"
 #include "D2Client/Types.h"
-#include "D2R/TableRows.h"
 
 
 extern unsigned char g_0000000149971A49;   // 0x0000000149971A49

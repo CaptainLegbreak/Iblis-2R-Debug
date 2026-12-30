@@ -3,6 +3,7 @@
 // What the files of D2Common/DataTbls share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"
@@ -475,7 +476,6 @@ struct Object_140ABFC00;
 struct Object_140AC87D0_1;
 struct Object_140ADF620;
 struct Object_140ADF680;
-struct Object_140ADF6E0;
 struct Object_140AE25B0;
 struct Object_140AE2970;
 struct Object_140AE80B0;
@@ -1493,8 +1493,8 @@ int sub_0000000140AED680(Object_140AED680* pArg1, unsigned char nArg2, int nArg3
 int sub_0000000140AED730(Object_140AED730* pArg1, unsigned char nArg2, int nArg3);   // 0x0000000140AED730
 
 // SoundTbls.cpp
-void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1);   // 0x0000000140ADF6E0
-void sub_0000000140AE0180(Object_140ADF6E0* pArg1);   // 0x0000000140AE0180
+void sub_0000000140ADF6E0(D2DataTablesStrc* pArg1);   // 0x0000000140ADF6E0
+void sub_0000000140AE0180(D2DataTablesStrc* pArg1);   // 0x0000000140AE0180
 void* sub_0000000140AE0B60(int nArg1);   // 0x0000000140AE0B60
 void sub_0000000140AE0BC0(int nArg1, int nArg2);   // 0x0000000140AE0BC0
 int sub_0000000140AE0C90(int nArg1);   // 0x0000000140AE0C90

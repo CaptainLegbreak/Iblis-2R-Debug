@@ -22,7 +22,17 @@ struct vector
     T* begin() const { return m_data; }
     T* cbegin() const { return m_data; }
     T* cdata() const { return m_data; }
-    const T& operator[](unsigned long long n) const
+    T* end() const { return m_data + m_size; }
+    bool empty() const { return m_size == 0; }
+    T& back() const { return m_data[m_size - 1]; }
+    // declared only; the names are the standard library's, read from what the functions do
+    vector() = default;
+    vector(const vector&) = default;
+    ~vector();
+    vector& operator=(vector&& other);
+    void clear();
+    void shrink_to_fit();
+    T& operator[](unsigned long long n) const
     {
 #line 459 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
         BC_ASSERT(n < m_size, n, m_size);

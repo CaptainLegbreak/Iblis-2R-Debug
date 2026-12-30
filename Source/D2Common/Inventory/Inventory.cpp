@@ -6,11 +6,11 @@
 #include <cstring>
 #include <new>
 #include <intrin.h>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "intrin.h"
 #include "D2Common/InventoryPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2R/Records.h"
 #include "D2Common/Types.h"
 #include "D2R/Inventory.h"

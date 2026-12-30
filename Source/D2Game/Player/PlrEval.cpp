@@ -4,9 +4,9 @@
 // iblis: std:c++17
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/PlayerPrivate.h"
-#include "D2R/TableRows.h"
 
 
 struct D2GameStrc;

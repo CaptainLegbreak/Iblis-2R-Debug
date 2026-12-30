@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/Damage.h"
 #include "D2Game/SkillsPrivate.h"
@@ -1440,7 +1441,7 @@ void sub_0000000140E4CD60(D2GameStrc* pArg1, UNIT* pArg2, D2DamageStrc* pArg3)
     if (!pArg3 || !(pArg3->wResultFlags & 1))
         return;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    for (short nLocal5 : *((Object_140420460*)(&pLocal1->tChargeStates)))
+    for (short nLocal5 : pLocal1->tChargeStates)
     {
         if (!StatsGetState(pArg2, nLocal5))
             continue;

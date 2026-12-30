@@ -499,3 +499,17 @@
 - 0x140560C10 is a map's begin (it skips the empty buckets). One single source calls it `operator[]`; the two places in LootFilterParser.cpp carry an `iblis: differs`.
 - In LootFilterViewModel.cpp two maps have an end type of its own, because sub_0000000143FAC1D0's frame only comes out right that way. Why is open.
 - Still by hand: three loops whose element is used inside a larger expression (DebugPanel.cpp, trade.cpp, Stats.cpp), one whose iterator is read after it, and two that copy each element with its own constructor (DebugOnline.cpp, VideoOptionsPanel.cpp).
+
+**2026-12-29: the data tables record's lists have their real types** (owner's yes in chat, 22:05 Pacific)
+
+- `D2DataTablesStrc` holds 117 typed lists; it had 94. The other 23 were raw bytes. 74 say which file they are loaded from. Read from the program: which functions work on the same offset, and the size each steps by.
+- 37 more rows are whole in `D2R/TableRows.h` (64 now), with the column names of the program's own lists. `cubemain` and `sounds` are packed, their columns lie on odd addresses. A few small tables have no column list we can read; those stay `D2Table<offset>`.
+- A file that includes `TableRows.h` first gets rows with members, everything else gets rows of the right size (`D2R_TABLE_ROWS`). The single sources are the reason: many define their own `D2SkillsTxt`.
+- `blz::vector` has `end`, `empty`, `back`, `clear`, `shrink_to_fit`, the move assignment and the destructor. The names are the standard library's, given by what the functions do. An address marked `data` that loops use is `begin` now; three had both the wrong way round.
+- 70 loads are `pTables->x = DATATBLS_Load<Row>(version, "file", columns)`: the temporary, the assignment and its destructor were three statements by hand. `DATATBLS_Load` is our name.
+- Asserts gave: `hirelingStats`, `subsFiles` (0x1938, not known before), `pwSuperUniqueLookup`, `magicItemModsDataTblDesc.itemMods`, `runeWordsTblDesc.runeWords`, and `nId`, `wNameFirst`, `wNameLast` in the hireling row. 35 functions call their local `dataTable`, as the asserts do; 21 asserts are Blizzard's own words again.
+- Types the code corrected: `rarity` in UniqueItems is an int, `version` in hireling and Sets and `Version` in itemratio are unsigned.
+- The other member names (`levelGroupsTbl`, `gemsTbl`, ...) are ours, after the file. The header says so.
+- The checker's `instance:` lines don't cover `operator=` and destructors, so those stand as explicit specializations with their address.
+- Loops through a cast: 172, from 199. The rest are lists outside this record.
+- Open: whether 0x2B0, 0x1368 and 0x1420 hold ints or an enum; the block at 0xDA8; the lookups (`p1498` and the like) between the tables.

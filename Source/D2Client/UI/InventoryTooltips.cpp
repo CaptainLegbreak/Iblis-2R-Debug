@@ -6,6 +6,7 @@
 #include "D2R/Records.h"
 #include "bc/assert.h"
 #include "intrin.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"

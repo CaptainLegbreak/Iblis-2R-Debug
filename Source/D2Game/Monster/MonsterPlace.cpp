@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
@@ -567,7 +568,7 @@ void MONSTERPLACE_PopulateRoom(D2GameStrc* ptGame, ROOM* hRoom)
     if (nAct >= ((int(*)(unsigned char))DataTablesGetNumActs)(ptGame->gameVersion))
         return;
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
-    Vector_1403B01F0& tActs = (*(Vector_1403B01F0*)&ptDataTables->tbl0100);
+    Vector_1403B01F0& tActs = (*(Vector_1403B01F0*)&ptDataTables->actInfoTbl);
     int nChance = tActs[nAct].nChance;
     D2SeedStrc* ptSeed = (D2SeedStrc*)sub_000000014090DF90(hRoom);
 #line 1146 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterPlace.cpp"
@@ -922,16 +923,16 @@ static void sub_0000000140D8DF40(D2GameStrc* pArg1, void* pArg2, D2MonsterRegion
         return;
     }
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    void* pLocal3 = (unsigned char*)&pLocal2->tbl0100;
+    void* pLocal3 = (unsigned char*)&pLocal2->actInfoTbl;
     int nLocal4 = ((Object_140D8DF40_3*)&((Vector_1403B01F0_in8DF40*)pLocal3)->operator[]((unsigned long long)(unsigned int)nLocal1))->n14;
-    void* pLocal5 = (unsigned char*)&pLocal2->tbl0100;
+    void* pLocal5 = (unsigned char*)&pLocal2->actInfoTbl;
     int nLocal6 = ((Object_140D8DF40_3*)&((Vector_1403B01F0_in8DF40*)pLocal5)->operator[]((unsigned long long)(unsigned int)nLocal1))->n18;
     if (!nLocal6)
     {
         return;
     }
     int nLocal7 = sub_0000000140491090((D2SeedStrc*)sub_000000014090DF90((ROOM*)pArg2), nLocal6);
-    short nLocal9 = (short)((Object_140D8DF40_4*)((void*)&pLocal2->tbl1060[(long long)(nLocal4 + nLocal7)]))->n00;
+    short nLocal9 = (short)((Object_140D8DF40_4*)((void*)&pLocal2->wanderingMonTbl[(long long)(nLocal4 + nLocal7)]))->n00;
     int nLocal11;
     int nLocal10;
     if (!sub_0000000140D8C3A0(pArg1, (ROOM*)pArg2, 0, nLocal9, &nLocal10, &nLocal11, 0))
@@ -957,10 +958,10 @@ static void sub_0000000140D8E140(D2GameStrc* pArg1, ROOM* pArg2, int nArg3, D2Le
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
     int nLocal3 = sub_0000000140491090((D2SeedStrc*)sub_000000014090DF90(pArg2), 100);
     void* pLocal4;
-    if (nLocal3 < ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)(pLocal4 = (unsigned char*)&pLocal2->tbl0100))->operator[]((unsigned long long)(unsigned int)nLocal1))->n1C)
+    if (nLocal3 < ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)(pLocal4 = (unsigned char*)&pLocal2->actInfoTbl))->operator[]((unsigned long long)(unsigned int)nLocal1))->n1C)
     {
         D2MonsterRegionStrc* pLocal5 = (D2MonsterRegionStrc*)MonsterRegion_GetByLevelId((D2MonsterRegionListStrc*)(&((D2MonsterRegionListStrc*)&pArg1->aptMonsterRegions)[0]), nArg3);
-        void* pLocal6 = (unsigned char*)&pLocal2->tbl0100;
+        void* pLocal6 = (unsigned char*)&pLocal2->actInfoTbl;
         if (pLocal5->n2C4 >= ((Object_140D8E140_2*)&((Vector_1403B01F0_in8DF40*)pLocal6)->operator[]((unsigned long long)(unsigned int)nLocal1))->n20)
         {
             return;

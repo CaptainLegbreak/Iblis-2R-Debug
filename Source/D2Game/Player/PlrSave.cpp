@@ -8,6 +8,7 @@
 #include <string.h>
 #include "bc/assert.h"
 #include "D2R/Game.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
@@ -5198,10 +5199,10 @@ static int PLRSAVE_ReadLegacyMerc(D2GameStrc* pArg1, void* pArg2, Object_140BD4A
         {
             pLocal4->n0E = PLRSAVE_ConvertLegacyHirelingExperience(pArg1, pLocal4->n0C, pLocal4->n0E);
         }
-        pLocal4->n0A = (unsigned short)(pLocal4->n0A + ptMercStats->n14C);
-        if (pLocal4->n0A > ptMercStats->n14E)
+        pLocal4->n0A = (unsigned short)(pLocal4->n0A + ptMercStats->wNameFirst);
+        if (pLocal4->n0A > ptMercStats->wNameLast)
         {
-            pLocal4->n0A = ptMercStats->n14C;
+            pLocal4->n0A = ptMercStats->wNameFirst;
         }
         void* pLocal8 = D2GAME_MERCS_Create(pArg1, (UNIT*)pArg2, pLocal4->n0A, pLocal4->n06, pLocal4->n0C, (*(unsigned int*)&ptMercStats->class_), nLocal5);
         if (!pLocal8)

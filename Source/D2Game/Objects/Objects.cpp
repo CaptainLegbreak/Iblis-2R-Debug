@@ -9,10 +9,10 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/ObjectsPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 

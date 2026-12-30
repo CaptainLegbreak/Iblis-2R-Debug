@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <string.h>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "Fog/NarrowCast.h"
@@ -17,9 +18,7 @@ struct Element_14040E610;
 struct Element_140B594A0;
 struct Object_14095E090_1;
 struct D2DataTablesStrc;
-struct Object_140B54070;
 struct Object_140B582A0;
-struct Object_140B55A70;
 struct Object_140B55BE0;
 struct Object_140B55BE0_1;
 struct Object_140B55C80;
@@ -60,18 +59,6 @@ struct BinField
 struct Element_140B594A0
 {
     char aData[0x158];
-};
-struct Object_140B54070
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                  // 0x18
-    char _unk0x19[0x1557];
-    unsigned char n1570;                // 0x1570
-};
-struct Object_140B55A70
-{
-    char _unk0x00[0x1570];
-    unsigned char n1570;                // 0x1570
 };
 struct Object_140B55BE0
 {
@@ -194,12 +181,12 @@ extern "C" unsigned long long strlen(const char*);
 extern "C" int strcmp(const char*, const char*);
 
 // 0x0000000140B53F90
-void sub_0000000140B53F90(unsigned char nArg1, int nArg2)
+void sub_0000000140B53F90(unsigned char nArg1, int nIndex)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 762 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\HoradricCube.cpp"
-    BC_ASSERT_TEXT((void*)(long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->cubeRecipes.size()), "size_t(nIndex) < dataTable->cubeRecipes.size()");
-    ((int)(long long)&(pLocal1)->cubeRecipes[nArg2]);
+    BC_ASSERT(size_t(nIndex) < dataTable->cubeRecipes.size());
+    ((int)(long long)&(dataTable)->cubeRecipes[nIndex]);
 }
 
 // 0x0000000140B54030
@@ -212,7 +199,7 @@ int sub_0000000140B54030(unsigned char nArg1)
 // 0x0000000140B54070
 void sub_0000000140B54070(unsigned char nArg1, unsigned char nArg2)
 {
-    Object_140B54070* pLocal1 = (Object_140B54070*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"enabled", 4, 0, 0, nullptr},
@@ -222,7 +209,7 @@ void sub_0000000140B54070(unsigned char nArg1, unsigned char nArg2)
         {"op", 4, 0, 3, nullptr},
         {"param", 2, 0, 4, (void*)sub_0000000140B56F60},
         {"value", 2, 0, 8, nullptr},
-        {"class", 13, 0, 2, &pLocal1->n18},
+        {"class", 13, 0, 2, &pLocal1->hPlayerClassCodeIdx},
         {"numinputs", 4, 0, 12, nullptr},
         {"version", 3, 0, 14, nullptr},
         {"input 1", 26, 0, 0, (void*)sub_0000000140B56E40},
@@ -321,17 +308,15 @@ void sub_0000000140B54070(unsigned char nArg1, unsigned char nArg2)
         {"c mod 5 max", 3, 0, 339, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_140B582A0 tLocal2;
-    sub_0000000140B58F20(&pLocal1->n1570, sub_0000000140B58230(&tLocal2, nArg1, nArg2 ? (void*)"cubeserver" : (void*)"cubemain", aLocal3));
-    sub_0000000140947B70(&tLocal2);
+    pLocal1->cubeRecipes = DATATBLS_Load<D2CubemainTxtRow>(nArg1, nArg2 ? "cubeserver" : "cubemain", aLocal3);
 }
 
 // 0x0000000140B55A70
 void sub_0000000140B55A70(unsigned char nArg1)
 {
-    Object_140B55A70* pLocal1 = (Object_140B55A70*)DataTablesGetInstance(nArg1);
-    ((sub_0000000140B59900_Vector*)(&pLocal1->n1570))->sub_0000000140B59900();
-    sub_0000000140B59E30(&pLocal1->n1570);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    pLocal1->cubeRecipes.clear();
+    pLocal1->cubeRecipes.shrink_to_fit();
 }
 
 // 0x0000000140B55B40

@@ -4,6 +4,8 @@
 // Columns numbered in a row are an array, single members, or both, as the program's code reads them. "no column" marks what the game fills in itself.
 // Offsets are Debug's.
 
+#define D2R_TABLE_ROWS
+
 struct D2CharStatsTxt                 // charstats.txt
 {
     char _unk0x00[0x20];
@@ -135,9 +137,9 @@ static_assert(sizeof(D2DifficultyLevelsTxt) == 0x84, "D2DifficultyLevelsTxt");
 
 struct D2HirelingTxt                 // hireling.txt
 {
-    short version;                          // 0x00
+    unsigned short version;                 // 0x00
     char _unk0x02[0x2];
-    int id;                                 // 0x04
+    int nId;                                // 0x04
     int class_;                             // 0x08
     int act;                                // 0x0C
     int difficulty;                         // 0x10
@@ -182,8 +184,8 @@ struct D2HirelingTxt                 // hireling.txt
     short hiredesc;                         // 0xEA
     char namefirst[48];                     // 0xEC
     char namelast[48];                      // 0x11C
-    unsigned short n14C;                    // 0x14C  no column
-    unsigned short n14E;                    // 0x14E  no column
+    unsigned short wNameFirst;              // 0x14C  no column
+    unsigned short wNameLast;               // 0x14E  no column
 };
 static_assert(sizeof(D2HirelingTxt) == 0x150, "D2HirelingTxt");
 
@@ -1448,7 +1450,7 @@ struct D2SetsTxt                 // Sets.txt
 {
     short index;                            // 0x00
     short name;                             // 0x02
-    short version;                          // 0x04
+    unsigned short version;                 // 0x04
     char _unk0x06[0x6];
     int n0C;                                // 0x0C  no column
     unsigned char uiclass;                  // 0x10
@@ -1839,8 +1841,7 @@ struct D2UniqueItemsTxt                 // UniqueItems.txt
         struct { unsigned char flags0, flags1, flags2, flags3; };
     };
     int carry1;                             // 0x30
-    short rarity;                           // 0x34
-    char _unk0x36[0x2];
+    int rarity;                             // 0x34
     short lvl;                              // 0x38
     short lvlReq;                           // 0x3A
     char chrtransform;                      // 0x3C
@@ -2013,3 +2014,1003 @@ struct D2SkillDescTxt                 // skilldesc.txt
     char _unk0x12B[0x1];
 };
 static_assert(sizeof(D2SkillDescTxt) == 0x12C, "D2SkillDescTxt");
+
+struct D2PlayerClassTxt              // PlayerClass.txt
+{
+    char PlayerClass[48];                   // 0x00
+    unsigned int code;                      // 0x30
+};
+static_assert(sizeof(D2PlayerClassTxt) == 0x34, "D2PlayerClassTxt");
+
+struct D2CodeTxt                     // one code: bodylocs.txt, colors.txt and nine more
+{
+    unsigned int code;                      // 0x00
+};
+static_assert(sizeof(D2CodeTxt) == 0x4, "D2CodeTxt");
+
+struct D2ActinfoTxt                  // actinfo.txt
+{
+    int town;                               // 0x00
+    int start;                              // 0x04
+    int maxnpcitemlevel;                    // 0x08
+    short classlevelrangestart;             // 0x0C
+    char _unk0x0E[0x2];
+    short classlevelrangeend;               // 0x10
+    char _unk0x12[0x2];
+    int wanderingnpcstart;                  // 0x14
+    int wanderingnpcrange;                  // 0x18
+    int wanderingMonsterPopulateChance;     // 0x1C
+    int wanderingMonsterRegionTotal;        // 0x20
+    int wanderingPopulateRandomChance;      // 0x24
+    char commonactcof[64];                  // 0x28
+    int waypoint[9];                        // 0x68  waypoint1 to waypoint9
+};
+static_assert(sizeof(D2ActinfoTxt) == 0x8C, "D2ActinfoTxt");
+
+struct D2IdTxt                       // one id: events.txt, monai.txt, MonPlace.txt, skills.txt
+{
+    short id;                               // 0x00
+};
+static_assert(sizeof(D2IdTxt) == 0x2, "D2IdTxt");
+
+struct D2PropertiesTxt               // Properties.txt
+{
+    short code;                             // 0x00
+    unsigned char set[7];                   // 0x02  set1 to set7
+    char _unk0x09[0x1];
+    short val[7];                           // 0x0A  val1 to val7
+    unsigned char func[7];                  // 0x18  func1 to func7
+    char _unk0x1F[0x1];
+    short stat[7];                          // 0x20  stat1 to stat7
+    short uiRangeType;                      // 0x2E
+};
+static_assert(sizeof(D2PropertiesTxt) == 0x30, "D2PropertiesTxt");
+
+struct D2PropertyGroupsTxt           // PropertyGroups.txt
+{
+    int code;                               // 0x00
+    unsigned char pickmode;                 // 0x04
+    char _unk0x05[0x3];
+    int prop1;                              // 0x08
+    int parMin1;                            // 0x0C
+    int parMax1;                            // 0x10
+    int modMin1;                            // 0x14
+    int modMax1;                            // 0x18
+    int chance1;                            // 0x1C
+    int prop2;                              // 0x20
+    int parMin2;                            // 0x24
+    int parMax2;                            // 0x28
+    int modMin2;                            // 0x2C
+    int modMax2;                            // 0x30
+    int chance2;                            // 0x34
+    int prop3;                              // 0x38
+    int parMin3;                            // 0x3C
+    int parMax3;                            // 0x40
+    int modMin3;                            // 0x44
+    int modMax3;                            // 0x48
+    int chance3;                            // 0x4C
+    int prop4;                              // 0x50
+    int parMin4;                            // 0x54
+    int parMax4;                            // 0x58
+    int modMin4;                            // 0x5C
+    int modMax4;                            // 0x60
+    int chance4;                            // 0x64
+    int prop5;                              // 0x68
+    int parMin5;                            // 0x6C
+    int parMax5;                            // 0x70
+    int modMin5;                            // 0x74
+    int modMax5;                            // 0x78
+    int chance5;                            // 0x7C
+    int prop6;                              // 0x80
+    int parMin6;                            // 0x84
+    int parMax6;                            // 0x88
+    int modMin6;                            // 0x8C
+    int modMax6;                            // 0x90
+    int chance6;                            // 0x94
+    int prop7;                              // 0x98
+    int parMin7;                            // 0x9C
+    int parMax7;                            // 0xA0
+    int modMin7;                            // 0xA4
+    int modMax7;                            // 0xA8
+    int chance7;                            // 0xAC
+    int prop8;                              // 0xB0
+    int parMin8;                            // 0xB4
+    int parMax8;                            // 0xB8
+    int modMin8;                            // 0xBC
+    int modMax8;                            // 0xC0
+    int chance8;                            // 0xC4
+};
+static_assert(sizeof(D2PropertyGroupsTxt) == 0xC8, "D2PropertyGroupsTxt");
+
+struct D2Table02B0                   // no column list found
+{
+    char _unk0x00[0x4];
+};
+
+#pragma pack(push, 1)
+struct D2SoundsTxt                   // sounds.txt
+{
+    short Sound;                            // 0x00
+    char _unk0x02[0x30];
+    char Filename[100];                     // 0x32
+    unsigned char GroupSize;                // 0x96
+    unsigned char FadeIn;                   // 0x97
+    unsigned char FadeOut;                  // 0x98
+    unsigned char Delay;                    // 0x99
+    short Duration;                         // 0x9A
+    short Compound;                         // 0x9C
+    int Falloff;                            // 0x9E
+    unsigned char Priority;                 // 0xA2
+    int Block[3];                           // 0xA3  Block 1 to Block 3
+    unsigned char flags[4];                 // 0xAF  bits: 0 IsMusic, 1 IsLocal, 2 IsAmbientScene, 3 IsAmbientEvent, 4 IsUI, 5 Stream, 6 Defer Inst, 7 Stop Inst, 8 Is2D, 9 Tracking, 10 Solo, 11 Music Vol, 12 Loop, 13 HDOptOut
+    unsigned char GroupWeight;              // 0xB3
+    char _unk0xB4[0x1];
+    unsigned char VolumeMin;                // 0xB5
+    unsigned char VolumeMax;                // 0xB6
+    short PitchMin;                         // 0xB7
+    short PitchMax;                         // 0xB9
+    int Redirect;                           // 0xBB
+    char _unk0xBF[0x4];
+    short LFEMix;                           // 0xC3
+    short n3dSpread;                        // 0xC5
+    char _unk0xC7[0xD];
+    char Channel[100];                      // 0xD4
+};
+static_assert(sizeof(D2SoundsTxt) == 0x138, "D2SoundsTxt");
+#pragma pack(pop)
+
+struct D2SoundenvironTxt             // soundenviron.txt
+{
+    short Handle;                           // 0x00
+    char _unk0x02[0x32];
+    int Song;                               // 0x34
+    unsigned char Indoors;                  // 0x38
+    char _unk0x39[0x3];
+    int DayAmbience;                        // 0x3C
+    int NightAmbience;                      // 0x40
+    int DayEvent;                           // 0x44
+    int NightEvent;                         // 0x48
+    int EventDelay;                         // 0x4C
+    int Material[2];                        // 0x50  Material 1 to Material 2
+    int HDDayAmbience;                      // 0x58
+    int HDNightAmbience;                    // 0x5C
+    int HDDayEvent;                         // 0x60
+    int HDNightEvent;                       // 0x64
+    int HDEventDelay;                       // 0x68
+    int HDMaterial[2];                      // 0x6C  HD Material 1 to HD Material 2
+    int SFXEAXEnviron;                      // 0x74
+    int SFXEAXRoomVol;                      // 0x78
+    int SFXEAXRoomHF;                       // 0x7C
+    int SFXEAXDecayTime;                    // 0x80
+    int SFXEAXDecayHF;                      // 0x84
+    int SFXEAXReflect;                      // 0x88
+    int SFXEAXReflectDelay;                 // 0x8C
+    int SFXEAXReverb;                       // 0x90
+    int SFXEAXRevDelay;                     // 0x94
+    int VOXEAXEnviron;                      // 0x98
+    int VOXEAXRoomVol;                      // 0x9C
+    int VOXEAXRoomHF;                       // 0xA0
+    int VOXEAXDecayTime;                    // 0xA4
+    int VOXEAXDecayHF;                      // 0xA8
+    int VOXEAXReflect;                      // 0xAC
+    int VOXEAXReflectDelay;                 // 0xB0
+    int VOXEAXReverb;                       // 0xB4
+    int VOXEAXRevDelay;                     // 0xB8
+    int InheritEnvrionment;                 // 0xBC
+};
+static_assert(sizeof(D2SoundenvironTxt) == 0xC0, "D2SoundenvironTxt");
+
+struct D2NpcTxt                      // npc.txt
+{
+    int npc;                                // 0x00
+    int sellMult;                           // 0x04
+    int buyMult;                            // 0x08
+    int repMult;                            // 0x0C
+    int questflagA;                         // 0x10
+    int questflagB;                         // 0x14
+    int questflagC;                         // 0x18
+    int questsellmultA;                     // 0x1C
+    int questsellmultB;                     // 0x20
+    int questsellmultC;                     // 0x24
+    int questbuymultA;                      // 0x28
+    int questbuymultB;                      // 0x2C
+    int questbuymultC;                      // 0x30
+    int questrepmultA;                      // 0x34
+    int questrepmultB;                      // 0x38
+    int questrepmultC;                      // 0x3C
+    int maxBuy[3];                          // 0x40  max buy to max buy (H)
+};
+static_assert(sizeof(D2NpcTxt) == 0x4C, "D2NpcTxt");
+
+struct D2Table0D78                    // a treasure class, made from TreasureClassEx.txt
+{
+    short n00;                              // 0x00
+    short n02;                              // 0x02
+    char _unk0x04[0x34];
+    unsigned char n38;                      // 0x38  the list of its entries
+    char _unk0x39[0x117];
+};
+
+struct D2MonsoundsTxt                // monsounds.txt
+{
+    short Id;                               // 0x00
+    char _unk0x02[0x2];
+    int Attack1;                            // 0x04
+    int Att1Del;                            // 0x08
+    int Att1Prb;                            // 0x0C
+    int Weapon1;                            // 0x10
+    int Wea1Del;                            // 0x14
+    int Wea1Vol;                            // 0x18
+    int Attack2;                            // 0x1C
+    int Att2Del;                            // 0x20
+    int Att2Prb;                            // 0x24
+    int Weapon2;                            // 0x28
+    int Wea2Del;                            // 0x2C
+    int Wea2Vol;                            // 0x30
+    int HitSound;                           // 0x34
+    int HitDelay;                           // 0x38
+    int DeathSound;                         // 0x3C
+    int DeaDelay;                           // 0x40
+    int Skill[4];                           // 0x44  Skill1 to Skill4
+    int Footstep;                           // 0x54
+    int FootstepLayer;                      // 0x58
+    int FsCnt;                              // 0x5C
+    int FsOff;                              // 0x60
+    int FsPrb;                              // 0x64
+    int Neutral;                            // 0x68
+    int NeuTime;                            // 0x6C
+    int Init;                               // 0x70
+    int Taunt;                              // 0x74
+    int Flee;                               // 0x78
+    unsigned char CvtMo1;                   // 0x7C
+    unsigned char CvtTgt1;                  // 0x7D
+    char _unk0x7E[0x2];
+    int CvtSk1;                             // 0x80
+    unsigned char CvtMo2;                   // 0x84
+    unsigned char CvtTgt2;                  // 0x85
+    char _unk0x86[0x2];
+    int CvtSk2;                             // 0x88
+    unsigned char CvtMo3;                   // 0x8C
+    unsigned char CvtTgt3;                  // 0x8D
+    char _unk0x8E[0x2];
+    int CvtSk3;                             // 0x90
+};
+static_assert(sizeof(D2MonsoundsTxt) == 0x94, "D2MonsoundsTxt");
+
+struct D2MonPresetTxt                // MonPreset.txt
+{
+    unsigned char Act;                      // 0x00
+    char _unk0x01[0x3];
+};
+static_assert(sizeof(D2MonPresetTxt) == 0x4, "D2MonPresetTxt");
+
+struct D2Table0FF0                   // no column list found
+{
+    char _unk0x00[0x8];
+};
+
+struct D2WanderingMonTxt             // wanderingmon.txt
+{
+    short class_;                           // 0x00
+};
+static_assert(sizeof(D2WanderingMonTxt) == 0x2, "D2WanderingMonTxt");
+
+struct D2MonseqTxt                   // monseq.txt
+{
+    short sequence;                         // 0x00
+    unsigned char mode;                     // 0x02
+    unsigned char frame;                    // 0x03
+    unsigned char dir;                      // 0x04
+    unsigned char event;                    // 0x05
+};
+static_assert(sizeof(D2MonseqTxt) == 0x6, "D2MonseqTxt");
+
+struct D2Table1178                   // no column list found
+{
+    char _unk0x00[0x18];
+};
+
+struct D2MonPetTxt                   // MonPet.txt
+{
+    int monster;                            // 0x00
+    unsigned char flags[4];                 // 0x04  bits: 0 hirelingAlternateVoice
+    short consumestat[5];                   // 0x08  consumestat1 to consumestat5
+    char _unk0x12[0x2];
+    int consumepar[5];                      // 0x14  consumepar1 to consumepar5
+    int consumecalc[5];                     // 0x28  consumecalc1 to consumecalc5
+    int numunderlingcalc;                   // 0x3C
+    int bindchancecalc;                     // 0x40
+};
+static_assert(sizeof(D2MonPetTxt) == 0x44, "D2MonPetTxt");
+
+struct D2ItemUICategoriesTxt         // ItemUICategories.txt
+{
+    short Name;                             // 0x00
+    char _unk0x02[0x6];
+    unsigned char isEquipment;              // 0x08
+    unsigned char ParentCategory;           // 0x09
+    unsigned char QualityFilter;            // 0x0A
+    unsigned char NumColumns;               // 0x0B
+};
+static_assert(sizeof(D2ItemUICategoriesTxt) == 0xC, "D2ItemUICategoriesTxt");
+
+struct D2RunewordUICategoriesTxt     // RunewordUICategories.txt
+{
+    short Name;                             // 0x00
+    char _unk0x02[0x6];
+};
+static_assert(sizeof(D2RunewordUICategoriesTxt) == 0x8, "D2RunewordUICategoriesTxt");
+
+struct D2MonTypeTxt                  // MonType.txt
+{
+    short type;                             // 0x00
+    short equiv[3];                         // 0x02  equiv1 to equiv3
+    short strplur;                          // 0x08
+    unsigned char element;                  // 0x0A
+    char _unk0x0B[0x1];
+};
+static_assert(sizeof(D2MonTypeTxt) == 0xC, "D2MonTypeTxt");
+
+struct D2LevelGroupsTxt              // LevelGroups.txt
+{
+    int LevelGroupId;                       // 0x00
+    int ParentLevelGroupId;                 // 0x04
+    int CompleteThreshold;                  // 0x08
+    int Effect;                             // 0x0C
+    short NameString;                       // 0x10
+    char _unk0x12[0x6];
+};
+static_assert(sizeof(D2LevelGroupsTxt) == 0x18, "D2LevelGroupsTxt");
+
+struct D2LvlPrestTxt                 // LvlPrest.txt
+{
+    int Def;                                // 0x00
+    int LevelId;                            // 0x04
+    int Populate;                           // 0x08
+    int Logicals;                           // 0x0C
+    int Outdoors;                           // 0x10
+    int Animate;                            // 0x14
+    int KillEdge;                           // 0x18
+    int FillBlanks;                         // 0x1C
+    char _unk0x20[0x4];
+    int SizeX;                              // 0x24
+    int SizeY;                              // 0x28
+    int AutoMap;                            // 0x2C
+    int Scan;                               // 0x30
+    int Pops;                               // 0x34
+    int PopPad;                             // 0x38
+    int Files;                              // 0x3C
+    char File1[60];                         // 0x40
+    char File2[60];                         // 0x7C
+    char File3[60];                         // 0xB8
+    char File4[60];                         // 0xF4
+    char File5[60];                         // 0x130
+    char File6[60];                         // 0x16C
+    int Dt1Mask;                            // 0x1A8
+};
+static_assert(sizeof(D2LvlPrestTxt) == 0x1AC, "D2LvlPrestTxt");
+
+struct D2ExperienceTxt               // experience.txt
+{
+    int Amazon;                             // 0x00
+    int Sorceress;                          // 0x04
+    int Necromancer;                        // 0x08
+    int Paladin;                            // 0x0C
+    int Barbarian;                          // 0x10
+    int Druid;                              // 0x14
+    int Assassin;                           // 0x18
+    int Warlock;                            // 0x1C
+    int ExpRatio;                           // 0x20
+};
+static_assert(sizeof(D2ExperienceTxt) == 0x24, "D2ExperienceTxt");
+
+struct D2CustomnpcsTxt               // customnpcs.txt
+{
+    short class_;                           // 0x00
+    unsigned char shouldtalk;               // 0x02
+    unsigned char talkact;                  // 0x03
+    char talkfile[260];                     // 0x04
+    unsigned char talkplayerread;           // 0x108
+    unsigned char talkwelcomegreeting;      // 0x109
+    unsigned char talktransporter;          // 0x10A
+    unsigned char talknointro;              // 0x10B
+    unsigned char talkgreetthistime;        // 0x10C
+    char _unk0x10D[0x1];
+};
+static_assert(sizeof(D2CustomnpcsTxt) == 0x10E, "D2CustomnpcsTxt");
+
+struct D2ObjgroupTxt                 // objgroup.txt
+{
+    int ID[8];                              // 0x00  ID0 to ID7
+    unsigned char DENSITY[8];               // 0x20  DENSITY0 to DENSITY7
+    unsigned char PROB[8];                  // 0x28  PROB0 to PROB7
+};
+static_assert(sizeof(D2ObjgroupTxt) == 0x30, "D2ObjgroupTxt");
+
+struct D2BeltsTxt                    // belts.txt
+{
+    char _unk0x00[0x4];
+    unsigned char numboxes;                 // 0x04
+    char _unk0x05[0x3];
+    int box1left;                           // 0x08
+    int box1right;                          // 0x0C
+    int box1top;                            // 0x10
+    int box1bottom;                         // 0x14
+    int box2left;                           // 0x18
+    int box2right;                          // 0x1C
+    int box2top;                            // 0x20
+    int box2bottom;                         // 0x24
+    int box3left;                           // 0x28
+    int box3right;                          // 0x2C
+    int box3top;                            // 0x30
+    int box3bottom;                         // 0x34
+    int box4left;                           // 0x38
+    int box4right;                          // 0x3C
+    int box4top;                            // 0x40
+    int box4bottom;                         // 0x44
+    int box5left;                           // 0x48
+    int box5right;                          // 0x4C
+    int box5top;                            // 0x50
+    int box5bottom;                         // 0x54
+    int box6left;                           // 0x58
+    int box6right;                          // 0x5C
+    int box6top;                            // 0x60
+    int box6bottom;                         // 0x64
+    int box7left;                           // 0x68
+    int box7right;                          // 0x6C
+    int box7top;                            // 0x70
+    int box7bottom;                         // 0x74
+    int box8left;                           // 0x78
+    int box8right;                          // 0x7C
+    int box8top;                            // 0x80
+    int box8bottom;                         // 0x84
+    int box9left;                           // 0x88
+    int box9right;                          // 0x8C
+    int box9top;                            // 0x90
+    int box9bottom;                         // 0x94
+    int box10left;                          // 0x98
+    int box10right;                         // 0x9C
+    int box10top;                           // 0xA0
+    int box10bottom;                        // 0xA4
+    int box11left;                          // 0xA8
+    int box11right;                         // 0xAC
+    int box11top;                           // 0xB0
+    int box11bottom;                        // 0xB4
+    int box12left;                          // 0xB8
+    int box12right;                         // 0xBC
+    int box12top;                           // 0xC0
+    int box12bottom;                        // 0xC4
+    int box13left;                          // 0xC8
+    int box13right;                         // 0xCC
+    int box13top;                           // 0xD0
+    int box13bottom;                        // 0xD4
+    int box14left;                          // 0xD8
+    int box14right;                         // 0xDC
+    int box14top;                           // 0xE0
+    int box14bottom;                        // 0xE4
+    int box15left;                          // 0xE8
+    int box15right;                         // 0xEC
+    int box15top;                           // 0xF0
+    int box15bottom;                        // 0xF4
+    int box16left;                          // 0xF8
+    int box16right;                         // 0xFC
+    int box16top;                           // 0x100
+    int box16bottom;                        // 0x104
+    unsigned int defaultItemCodeCol[4];     // 0x108  defaultItemCodeCol1 to defaultItemCodeCol4
+    short defaultItemTypeCol[4];            // 0x118  defaultItemTypeCol1 to defaultItemTypeCol4
+};
+static_assert(sizeof(D2BeltsTxt) == 0x120, "D2BeltsTxt");
+
+#pragma pack(push, 1)
+struct D2CubemainTxt                 // cubemain.txt
+{
+    unsigned char enabled;                  // 0x00
+    unsigned char minDiff;                  // 0x01
+    unsigned char class_;                   // 0x02
+    unsigned char op;                       // 0x03
+    int param;                              // 0x04
+    int value;                              // 0x08
+    unsigned char numinputs;                // 0x0C
+    char _unk0x0D[0x1];
+    short version;                          // 0x0E
+    short firstLadderSeason;                // 0x10
+    short lastLadderSeason;                 // 0x12
+    char _unk0x14[0x46];
+    unsigned char lvl;                      // 0x5A
+    unsigned char plvl;                     // 0x5B
+    unsigned char ilvl;                     // 0x5C
+    char _unk0x5D[0xC];
+    int mod1;                               // 0x69
+    short mod1Param;                        // 0x6D
+    short mod1Min;                          // 0x6F
+    short mod1Max;                          // 0x71
+    unsigned char mod1Chance;               // 0x73
+    char _unk0x74[0x1];
+    int mod2;                               // 0x75
+    short mod2Param;                        // 0x79
+    short mod2Min;                          // 0x7B
+    short mod2Max;                          // 0x7D
+    unsigned char mod2Chance;               // 0x7F
+    char _unk0x80[0x1];
+    int mod3;                               // 0x81
+    short mod3Param;                        // 0x85
+    short mod3Min;                          // 0x87
+    short mod3Max;                          // 0x89
+    unsigned char mod3Chance;               // 0x8B
+    char _unk0x8C[0x1];
+    int mod4;                               // 0x8D
+    short mod4Param;                        // 0x91
+    short mod4Min;                          // 0x93
+    short mod4Max;                          // 0x95
+    unsigned char mod4Chance;               // 0x97
+    char _unk0x98[0x1];
+    int mod5;                               // 0x99
+    short mod5Param;                        // 0x9D
+    short mod5Min;                          // 0x9F
+    short mod5Max;                          // 0xA1
+    unsigned char mod5Chance;               // 0xA3
+    char _unk0xA4[0xF];
+    unsigned char bLvl;                     // 0xB3
+    unsigned char bPlvl;                    // 0xB4
+    unsigned char bIlvl;                    // 0xB5
+    char _unk0xB6[0xC];
+    int bMod1;                              // 0xC2
+    short bMod1Param;                       // 0xC6
+    short bMod1Min;                         // 0xC8
+    short bMod1Max;                         // 0xCA
+    unsigned char bMod1Chance;              // 0xCC
+    char _unk0xCD[0x1];
+    int bMod2;                              // 0xCE
+    short bMod2Param;                       // 0xD2
+    short bMod2Min;                         // 0xD4
+    short bMod2Max;                         // 0xD6
+    unsigned char bMod2Chance;              // 0xD8
+    char _unk0xD9[0x1];
+    int bMod3;                              // 0xDA
+    short bMod3Param;                       // 0xDE
+    short bMod3Min;                         // 0xE0
+    short bMod3Max;                         // 0xE2
+    unsigned char bMod3Chance;              // 0xE4
+    char _unk0xE5[0x1];
+    int bMod4;                              // 0xE6
+    short bMod4Param;                       // 0xEA
+    short bMod4Min;                         // 0xEC
+    short bMod4Max;                         // 0xEE
+    unsigned char bMod4Chance;              // 0xF0
+    char _unk0xF1[0x1];
+    int bMod5;                              // 0xF2
+    short bMod5Param;                       // 0xF6
+    short bMod5Min;                         // 0xF8
+    short bMod5Max;                         // 0xFA
+    unsigned char bMod5Chance;              // 0xFC
+    char _unk0xFD[0xF];
+    unsigned char cLvl;                     // 0x10C
+    unsigned char cPlvl;                    // 0x10D
+    unsigned char cIlvl;                    // 0x10E
+    char _unk0x10F[0xC];
+    int cMod1;                              // 0x11B
+    short cMod1Param;                       // 0x11F
+    short cMod1Min;                         // 0x121
+    short cMod1Max;                         // 0x123
+    unsigned char cMod1Chance;              // 0x125
+    char _unk0x126[0x1];
+    int cMod2;                              // 0x127
+    short cMod2Param;                       // 0x12B
+    short cMod2Min;                         // 0x12D
+    short cMod2Max;                         // 0x12F
+    unsigned char cMod2Chance;              // 0x131
+    char _unk0x132[0x1];
+    int cMod3;                              // 0x133
+    short cMod3Param;                       // 0x137
+    short cMod3Min;                         // 0x139
+    short cMod3Max;                         // 0x13B
+    unsigned char cMod3Chance;              // 0x13D
+    char _unk0x13E[0x1];
+    int cMod4;                              // 0x13F
+    short cMod4Param;                       // 0x143
+    short cMod4Min;                         // 0x145
+    short cMod4Max;                         // 0x147
+    unsigned char cMod4Chance;              // 0x149
+    char _unk0x14A[0x1];
+    int cMod5;                              // 0x14B
+    short cMod5Param;                       // 0x14F
+    short cMod5Min;                         // 0x151
+    short cMod5Max;                         // 0x153
+    unsigned char cMod5Chance;              // 0x155
+    char _unk0x156[0x2];
+};
+static_assert(sizeof(D2CubemainTxt) == 0x158, "D2CubemainTxt");
+#pragma pack(pop)
+
+struct D2InventoryTxt                // inventory.txt
+{
+    int invLeft;                            // 0x00
+    int invRight;                           // 0x04
+    int invTop;                             // 0x08
+    int invBottom;                          // 0x0C
+    unsigned char gridX;                    // 0x10
+    unsigned char gridY;                    // 0x11
+    char _unk0x12[0x2];
+    int gridLeft;                           // 0x14
+    int gridRight;                          // 0x18
+    int gridTop;                            // 0x1C
+    int gridBottom;                         // 0x20
+    unsigned char gridBoxWidth;             // 0x24
+    unsigned char gridBoxHeight;            // 0x25
+    char _unk0x26[0x2];
+    int rArmLeft;                           // 0x28
+    int rArmRight;                          // 0x2C
+    int rArmTop;                            // 0x30
+    int rArmBottom;                         // 0x34
+    unsigned char rArmWidth;                // 0x38
+    unsigned char rArmHeight;               // 0x39
+    char _unk0x3A[0x2];
+    int torsoLeft;                          // 0x3C
+    int torsoRight;                         // 0x40
+    int torsoTop;                           // 0x44
+    int torsoBottom;                        // 0x48
+    unsigned char torsoWidth;               // 0x4C
+    unsigned char torsoHeight;              // 0x4D
+    char _unk0x4E[0x2];
+    int lArmLeft;                           // 0x50
+    int lArmRight;                          // 0x54
+    int lArmTop;                            // 0x58
+    int lArmBottom;                         // 0x5C
+    unsigned char lArmWidth;                // 0x60
+    unsigned char lArmHeight;               // 0x61
+    char _unk0x62[0x2];
+    int headLeft;                           // 0x64
+    int headRight;                          // 0x68
+    int headTop;                            // 0x6C
+    int headBottom;                         // 0x70
+    unsigned char headWidth;                // 0x74
+    unsigned char headHeight;               // 0x75
+    char _unk0x76[0x2];
+    int neckLeft;                           // 0x78
+    int neckRight;                          // 0x7C
+    int neckTop;                            // 0x80
+    int neckBottom;                         // 0x84
+    unsigned char neckWidth;                // 0x88
+    unsigned char neckHeight;               // 0x89
+    char _unk0x8A[0x2];
+    int rHandLeft;                          // 0x8C
+    int rHandRight;                         // 0x90
+    int rHandTop;                           // 0x94
+    int rHandBottom;                        // 0x98
+    unsigned char rHandWidth;               // 0x9C
+    unsigned char rHandHeight;              // 0x9D
+    char _unk0x9E[0x2];
+    int lHandLeft;                          // 0xA0
+    int lHandRight;                         // 0xA4
+    int lHandTop;                           // 0xA8
+    int lHandBottom;                        // 0xAC
+    unsigned char lHandWidth;               // 0xB0
+    unsigned char lHandHeight;              // 0xB1
+    char _unk0xB2[0x2];
+    int beltLeft;                           // 0xB4
+    int beltRight;                          // 0xB8
+    int beltTop;                            // 0xBC
+    int beltBottom;                         // 0xC0
+    unsigned char beltWidth;                // 0xC4
+    unsigned char beltHeight;               // 0xC5
+    char _unk0xC6[0x2];
+    int feetLeft;                           // 0xC8
+    int feetRight;                          // 0xCC
+    int feetTop;                            // 0xD0
+    int feetBottom;                         // 0xD4
+    unsigned char feetWidth;                // 0xD8
+    unsigned char feetHeight;               // 0xD9
+    char _unk0xDA[0x2];
+    int glovesLeft;                         // 0xDC
+    int glovesRight;                        // 0xE0
+    int glovesTop;                          // 0xE4
+    int glovesBottom;                       // 0xE8
+    unsigned char glovesWidth;              // 0xEC
+    unsigned char glovesHeight;             // 0xED
+    char _unk0xEE[0x2];
+};
+static_assert(sizeof(D2InventoryTxt) == 0xF0, "D2InventoryTxt");
+
+struct D2Table15D0                   // no column list found
+{
+    char _unk0x00[0x2];
+};
+
+struct D2MagicAffixTxt               // MagicSuffix.txt
+{
+    char name[32];                          // 0x00
+    char _unk0x20[0x2];
+    short version;                          // 0x22
+    int mod1code;                           // 0x24
+    int mod1param;                          // 0x28
+    int mod1min;                            // 0x2C
+    int mod1max;                            // 0x30
+    int mod2code;                           // 0x34
+    int mod2param;                          // 0x38
+    int mod2min;                            // 0x3C
+    int mod2max;                            // 0x40
+    int mod3code;                           // 0x44
+    int mod3param;                          // 0x48
+    int mod3min;                            // 0x4C
+    int mod3max;                            // 0x50
+    unsigned char spawnable;                // 0x54
+    char _unk0x55[0x1];
+    unsigned char transformcolor;           // 0x56
+    char _unk0x57[0x1];
+    int level;                              // 0x58
+    int group;                              // 0x5C
+    int maxlevel;                           // 0x60
+    unsigned char rare;                     // 0x64
+    unsigned char levelreq;                 // 0x65
+    unsigned char classspecific;            // 0x66
+    unsigned char class_;                   // 0x67
+    unsigned char classlevelreq;            // 0x68
+    char _unk0x69[0x1];
+    short itype[7];                         // 0x6A  itype1 to itype7
+    short etype[5];                         // 0x78  etype1 to etype5
+    unsigned char frequency;                // 0x82
+    char _unk0x83[0x1];
+    int multiply;                           // 0x84
+    int add;                                // 0x88
+};
+static_assert(sizeof(D2MagicAffixTxt) == 0x8C, "D2MagicAffixTxt");
+
+struct D2RareAffixTxt                // RareSuffix.txt
+{
+    char _unk0x00[0xE];
+    short version;                          // 0x0E
+    short itype[7];                         // 0x10  itype1 to itype7
+    short etype[4];                         // 0x1E  etype1 to etype4
+    char name[32];                          // 0x26
+    char _unk0x46[0x2];
+};
+static_assert(sizeof(D2RareAffixTxt) == 0x48, "D2RareAffixTxt");
+
+struct D2QualityitemsTxt             // qualityitems.txt
+{
+    unsigned char armor;                    // 0x00
+    unsigned char weapon;                   // 0x01
+    unsigned char shield;                   // 0x02
+    unsigned char scepter;                  // 0x03
+    unsigned char wand;                     // 0x04
+    unsigned char staff;                    // 0x05
+    unsigned char bow;                      // 0x06
+    unsigned char boots;                    // 0x07
+    unsigned char gloves;                   // 0x08
+    unsigned char belt;                     // 0x09
+    char _unk0x0A[0x2];
+    int mod1code;                           // 0x0C
+    int mod1param;                          // 0x10
+    int mod1min;                            // 0x14
+    int mod1max;                            // 0x18
+    int mod2code;                           // 0x1C
+    int mod2param;                          // 0x20
+    int mod2min;                            // 0x24
+    int mod2max;                            // 0x28
+};
+static_assert(sizeof(D2QualityitemsTxt) == 0x2C, "D2QualityitemsTxt");
+
+struct D2GemsTxt                     // gems.txt
+{
+    char name[32];                          // 0x00
+    char letter[6];                         // 0x20
+    char _unk0x26[0x2];
+    unsigned int code;                      // 0x28
+    char _unk0x2C[0x3];
+    unsigned char transform;                // 0x2F
+    int weaponmod1code;                     // 0x30
+    int weaponmod1param;                    // 0x34
+    int weaponmod1min;                      // 0x38
+    int weaponmod1max;                      // 0x3C
+    int weaponmod2code;                     // 0x40
+    int weaponmod2param;                    // 0x44
+    int weaponmod2min;                      // 0x48
+    int weaponmod2max;                      // 0x4C
+    int weaponmod3code;                     // 0x50
+    int weaponmod3param;                    // 0x54
+    int weaponmod3min;                      // 0x58
+    int weaponmod3max;                      // 0x5C
+    int helmmod1code;                       // 0x60
+    int helmmod1param;                      // 0x64
+    int helmmod1min;                        // 0x68
+    int helmmod1max;                        // 0x6C
+    int helmmod2code;                       // 0x70
+    int helmmod2param;                      // 0x74
+    int helmmod2min;                        // 0x78
+    int helmmod2max;                        // 0x7C
+    int helmmod3code;                       // 0x80
+    int helmmod3param;                      // 0x84
+    int helmmod3min;                        // 0x88
+    int helmmod3max;                        // 0x8C
+    int shieldmod1code;                     // 0x90
+    int shieldmod1param;                    // 0x94
+    int shieldmod1min;                      // 0x98
+    int shieldmod1max;                      // 0x9C
+    int shieldmod2code;                     // 0xA0
+    int shieldmod2param;                    // 0xA4
+    int shieldmod2min;                      // 0xA8
+    int shieldmod2max;                      // 0xAC
+    int shieldmod3code;                     // 0xB0
+    int shieldmod3param;                    // 0xB4
+    int shieldmod3min;                      // 0xB8
+    int shieldmod3max;                      // 0xBC
+};
+static_assert(sizeof(D2GemsTxt) == 0xC0, "D2GemsTxt");
+
+struct D2BooksTxt                    // books.txt
+{
+    short name;                             // 0x00
+    unsigned char spellicon;                // 0x02
+    char _unk0x03[0x1];
+    int pSpell;                             // 0x04
+    int scrollskill;                        // 0x08
+    int bookskill;                          // 0x0C
+    int basecost;                           // 0x10
+    int costpercharge;                      // 0x14
+    unsigned int scrollspellcode;           // 0x18
+    unsigned int bookspellcode;             // 0x1C
+};
+static_assert(sizeof(D2BooksTxt) == 0x20, "D2BooksTxt");
+
+struct D2LowqualityitemsTxt          // lowqualityitems.txt
+{
+    char Name[32];                          // 0x00
+    unsigned short n20;                     // 0x20  no column
+};
+static_assert(sizeof(D2LowqualityitemsTxt) == 0x22, "D2LowqualityitemsTxt");
+
+struct D2ItemratioTxt                // itemratio.txt
+{
+    int Unique;                             // 0x00
+    int UniqueDivisor;                      // 0x04
+    int UniqueMin;                          // 0x08
+    int Rare;                               // 0x0C
+    int RareDivisor;                        // 0x10
+    int RareMin;                            // 0x14
+    int Set;                                // 0x18
+    int SetDivisor;                         // 0x1C
+    int SetMin;                             // 0x20
+    int Magic;                              // 0x24
+    int MagicDivisor;                       // 0x28
+    int MagicMin;                           // 0x2C
+    int HiQuality;                          // 0x30
+    int HiQualityDivisor;                   // 0x34
+    int Normal;                             // 0x38
+    int NormalDivisor;                      // 0x3C
+    unsigned short Version;                 // 0x40
+    unsigned char Uber;                     // 0x42
+    unsigned char ClassSpecific;            // 0x43
+};
+static_assert(sizeof(D2ItemratioTxt) == 0x44, "D2ItemratioTxt");
+
+struct D2Table16B8                   // no column list found
+{
+    char _unk0x00[0x4];
+};
+
+struct D2LvlTypesTxt                 // LvlTypes.txt
+{
+    char File1[60];                         // 0x00
+    char File2[60];                         // 0x3C
+    char File3[60];                         // 0x78
+    char File4[60];                         // 0xB4
+    char File5[60];                         // 0xF0
+    char File6[60];                         // 0x12C
+    char File7[60];                         // 0x168
+    char File8[60];                         // 0x1A4
+    char File9[60];                         // 0x1E0
+    char File10[60];                        // 0x21C
+    char File11[60];                        // 0x258
+    char File12[60];                        // 0x294
+    char File13[60];                        // 0x2D0
+    char File14[60];                        // 0x30C
+    char File15[60];                        // 0x348
+    char File16[60];                        // 0x384
+    char File17[60];                        // 0x3C0
+    char File18[60];                        // 0x3FC
+    char File19[60];                        // 0x438
+    char File20[60];                        // 0x474
+    char File21[60];                        // 0x4B0
+    char File22[60];                        // 0x4EC
+    char File23[60];                        // 0x528
+    char File24[60];                        // 0x564
+    char File25[60];                        // 0x5A0
+    char File26[60];                        // 0x5DC
+    char File27[60];                        // 0x618
+    char File28[60];                        // 0x654
+    char File29[60];                        // 0x690
+    char File30[60];                        // 0x6CC
+    char File31[60];                        // 0x708
+    char File32[60];                        // 0x744
+    unsigned char Act;                      // 0x780
+};
+static_assert(sizeof(D2LvlTypesTxt) == 0x781, "D2LvlTypesTxt");
+
+struct D2LvlWarpTxt                  // LvlWarp.txt
+{
+    char Name[40];                          // 0x00
+    int UniqueId;                           // 0x28
+    int Id;                                 // 0x2C
+    int SelectX;                            // 0x30
+    int SelectY;                            // 0x34
+    int SelectDX;                           // 0x38
+    int SelectDY;                           // 0x3C
+    int ExitWalkX;                          // 0x40
+    int ExitWalkY;                          // 0x44
+    int OffsetX;                            // 0x48
+    int OffsetY;                            // 0x4C
+    int LitVersion;                         // 0x50
+    int Tiles;                              // 0x54
+    int NoInteract;                         // 0x58
+    char Direction[2];                      // 0x5C
+    char _unk0x5E[0x2];
+};
+static_assert(sizeof(D2LvlWarpTxt) == 0x60, "D2LvlWarpTxt");
+
+struct D2AutoMapTxt                  // AutoMap.txt
+{
+    char LevelName[16];                     // 0x00
+    char TileName[8];                       // 0x10
+    unsigned char Style;                    // 0x18
+    unsigned char StartSequence;            // 0x19
+    unsigned char EndSequence;              // 0x1A
+    char _unk0x1B[0x1];
+    int Cel[4];                             // 0x1C  Cel1 to Cel4
+};
+static_assert(sizeof(D2AutoMapTxt) == 0x2C, "D2AutoMapTxt");
+
+struct D2LvlMazeTxt                  // LvlMaze.txt
+{
+    int Level;                              // 0x00
+    int Rooms[3];                           // 0x04  Rooms to Rooms(H)
+    int SizeX;                              // 0x10
+    int SizeY;                              // 0x14
+    int Merge;                              // 0x18
+};
+static_assert(sizeof(D2LvlMazeTxt) == 0x1C, "D2LvlMazeTxt");
+
+struct D2LvlSubTxt                   // LvlSub.txt
+{
+    int Type;                               // 0x00
+    char File[60];                          // 0x04
+    int CheckAll;                           // 0x40
+    int BordType;                           // 0x44
+    int Dt1Mask;                            // 0x48
+    int GridSize;                           // 0x4C
+    char _unk0x50[0xCC];
+    int Prob[5];                            // 0x11C  Prob0 to Prob4
+    int Trials[5];                          // 0x130  Trials0 to Trials4
+    int Max[5];                             // 0x144  Max0 to Max4
+    char _unk0x158[0x198];
+};
+static_assert(sizeof(D2LvlSubTxt) == 0x2F0, "D2LvlSubTxt");
+
+struct D2Table18F0                   // no column list found
+{
+    char _unk0x00[0x8];
+};
+
+struct D2Table1908                   // no column list found
+{
+    char _unk0x00[0x100];
+};
+
+struct D2Table1920                    // points at a preset file (LvlSub)
+{
+    void* p00;                              // 0x00
+};
+
+struct D2Table1998                   // no column list found
+{
+    char _unk0x00[0x30];
+};
+
+struct D2Table1A40                   // no column list found
+{
+    char _unk0x00[0x24];
+};
+
+struct D2Table1A70                   // no column list found
+{
+    char _unk0x00[0x270];
+};

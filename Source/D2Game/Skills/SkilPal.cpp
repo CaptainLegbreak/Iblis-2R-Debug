@@ -8,6 +8,7 @@
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
@@ -1038,7 +1039,7 @@ static int sub_0000000140E3A410(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     int nLocal1 = 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    for (short nLocal6 : *((Object_140420460*)(&pLocal2->n450)))
+    for (short nLocal6 : pLocal2->tbl0450)
     {
         if (StatsGetState(pArg2, nLocal6))
         {

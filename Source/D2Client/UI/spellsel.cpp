@@ -9,6 +9,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "intrin.h"
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/UIPrivate.h"
 #include "D2Client/Types.h"

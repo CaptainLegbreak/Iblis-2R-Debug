@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <cctype>
 #include "Fog/NarrowCast.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"

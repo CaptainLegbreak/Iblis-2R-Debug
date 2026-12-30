@@ -6,6 +6,7 @@
 #include "intrin.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
 #include "D2Client/UIPrivate.h"
@@ -539,8 +540,8 @@ void* sub_0000000140735C00(unsigned char nArg1, int nArg2)
     int nLocal2;
     int nLocal3 = *(int*)sub_0000000140734DB0(&nLocal2, &nArg2);
     int nLocal4 = nLocal3;
-    void* pLocal5 = sub_0000000140735FF0((Object_140735FF0_1*)((unsigned char*)&pLocal1->runeWords));
-    void* pLocal6 = ((void*)pLocal1->runeWords.data());
+    void* pLocal5 = pLocal1->runeWordsTblDesc.runeWords.end();
+    void* pLocal6 = ((void*)pLocal1->runeWordsTblDesc.runeWords.begin());
     return sub_0000000140734C80((Object_140734C80*)pLocal6, (Object_140734C80*)pLocal5, nLocal4);
 }
 

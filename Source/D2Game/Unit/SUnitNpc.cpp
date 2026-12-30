@@ -7,6 +7,7 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/UnitPrivate.h"
@@ -30,7 +31,7 @@ struct D2HireStatsStrc;
 struct D2HirelingDataStrc;
 struct D2InventoryGridInfoStrc;
 struct D2InventoryStrc;
-struct D2NpcTxt;
+struct D2NpcVendorStrc;
 struct D2PetInfoStrc;
 struct D2SameKindStrc;
 struct D2SearchStrc;
@@ -212,7 +213,7 @@ struct D2InventoryGridInfoStrc
     unsigned char nHeight;                  // 0x01
     char _unk0x02[0x16];
 };
-struct D2NpcTxt
+struct D2NpcVendorStrc
 {
     char _unk0x00[0x8];
     unsigned char bSells;                   // 0x08
@@ -753,7 +754,7 @@ int SUNITNPC_BuyItem(D2GameStrc* ptGame, UNIT* player, UNIT* hNpc, int nItemGUID
     if (!hNpc)
         return 1;
 #line 1096 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
-    D2NpcTxt* ptNpcTxt = ((D2NpcTxt*)sub_0000000140A8D100((unsigned char)(*(GameVersion*)&ptGame->gameVersion), UnitGetClassEx(hNpc, __FILE__, __LINE__)));
+    D2NpcVendorStrc* ptNpcTxt = ((D2NpcVendorStrc*)sub_0000000140A8D100((unsigned char)(*(GameVersion*)&ptGame->gameVersion), UnitGetClassEx(hNpc, __FILE__, __LINE__)));
     if (!ptNpcTxt || (!ptNpcTxt->bSells && !bGamble) || (!ptNpcTxt->bGambles && bGamble))
         return 2;
 #line 1101 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
@@ -1590,11 +1591,11 @@ void* D2GAME_MERCS_Create(D2GameStrc* pArg1, UNIT* pArg2, unsigned short nArg3, 
 #line 1028 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnitNpc.cpp"
     BC_ASSERT(ptHireStats);
     short nLocal7 = (*(short*)&ptHireStats->seller);
-    int nLocal8 = ptHireStats->n14C;
+    int nLocal8 = ptHireStats->wNameFirst;
     if (nArg6 == 0)
         nArg6 = (*(unsigned int*)&ptHireStats->class_);
-    if (nArg3 < ptHireStats->n14C || nArg3 > ptHireStats->n14E)
-        nArg3 = ptHireStats->n14C;
+    if (nArg3 < ptHireStats->wNameFirst || nArg3 > ptHireStats->wNameLast)
+        nArg3 = ptHireStats->wNameFirst;
     short nLocal9 = (short)nArg6;
     void* pLocal10;
     D2NpcRecordStrc* pLocal11 = (D2NpcRecordStrc*)SUNITPROXY_GetNpcRecordFromClassId(pArg1, nLocal7, &pLocal10);
@@ -1749,7 +1750,7 @@ bool sub_0000000140DF90D0(UNIT* pArg1)
     TStats* pLocal1 = nullptr;
     bool bLocal2 = false;
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    for (short nLocal7 : *((Object_140420460*)(&pLocal3->n450)))
+    for (short nLocal7 : pLocal3->tbl0450)
     {
         if (StatsGetState(pArg1, nLocal7))
         {

@@ -1,10 +1,10 @@
 #pragma once
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
-#include "D2R/TableRows.h"
 // What the files of D2Game/Unit share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/Inlines.h"

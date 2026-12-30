@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include "intrin.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DrawPrivate.h"
 #include "D2Client/Types.h"

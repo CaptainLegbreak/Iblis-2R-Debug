@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/DebugPrivate.h"
 #include "D2Client/Types.h"

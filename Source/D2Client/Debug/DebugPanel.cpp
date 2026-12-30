@@ -9,6 +9,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include <intrin.h>
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "intrin.h"
@@ -7200,7 +7201,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
         bool nLocal12 = g_0000000149E896B0 == 1 && pArg2->n152 == g_0000000149E896B4;
         if (nLocal11 || nLocal12)
         {
-            Object_14067D6A0_22* pLocal13 = (Object_14067D6A0_22*)DataTablesGetInstance(pArg1->p00->n00);
+            D2DataTablesStrc* pLocal13 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->p00->n00);
             sub_000000014060AA00((Registry_1409A3300*)aLocal6, StrGetStringById(pArg2->nFC));
             nLocal3 = 0;
             nLocal4 = 0;
@@ -7236,7 +7237,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
             tLocal26 = *(Object_1406716E0_1*)(&tLocal8);
             Object_1406716E0_1 tLocal27;
             tLocal27 = tLocal26;
-            void* pLocal28 = sub_000000014068AE20((Object_14068AE20_1*)(&pLocal13->n13C8));
+            void* pLocal28 = pLocal13->uniqueItemsTbl.end();
             void* pLocal29 = ((void*)((D2DataTablesStrc*)pLocal13)->uniqueItemsTbl.data());
             Object_1406716E0_1 tLocal30;
             tLocal30 = tLocal27;
@@ -7248,7 +7249,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
             tLocal32 = *(Object_1406716E0_1*)(&tLocal9);
             Object_1406716E0_1 tLocal33;
             tLocal33 = tLocal32;
-            void* pLocal34 = sub_000000014068ADF0((Object_14068ADF0_1*)(&pLocal13->n13A8));
+            void* pLocal34 = pLocal13->setItemsTbl.end();
             void* pLocal35 = ((void*)((D2DataTablesStrc*)pLocal13)->setItemsTbl.data());
             Object_1406716E0_1 tLocal36;
             tLocal36 = tLocal33;
@@ -7282,7 +7283,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
             ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal45));
             if (nLocal44)
             {
-                Object_14067D6A0_22* pLocal46 = (Object_14067D6A0_22*)DataTablesGetInstance(pArg1->p00->n00);
+                D2DataTablesStrc* pLocal46 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->p00->n00);
                 unsigned int nLocal47 = 0;
                 for (; nLocal47 < 21; ++nLocal47)
                 {
@@ -7321,7 +7322,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
                     tLocal60 = *(Object_1406716E0_1*)(&tLocal8);
                     Object_1406716E0_1 tLocal61;
                     tLocal61 = tLocal60;
-                    void* pLocal62 = sub_000000014068AE20((Object_14068AE20_1*)(&pLocal46->n13C8));
+                    void* pLocal62 = pLocal46->uniqueItemsTbl.end();
                     void* pLocal63 = ((void*)((D2DataTablesStrc*)pLocal46)->uniqueItemsTbl.data());
                     Object_1406716E0_1 tLocal64;
                     tLocal64 = tLocal61;
@@ -7333,7 +7334,7 @@ static void sub_000000014067D6A0(Object_14067D6A0_2* pArg1, Object_1406717E0* pA
                     tLocal66 = *(Object_1406716E0_1*)(&tLocal9);
                     Object_1406716E0_1 tLocal67;
                     tLocal67 = tLocal66;
-                    void* pLocal68 = sub_000000014068ADF0((Object_14068ADF0_1*)(&pLocal46->n13A8));
+                    void* pLocal68 = pLocal46->setItemsTbl.end();
                     void* pLocal69 = ((void*)((D2DataTablesStrc*)pLocal46)->setItemsTbl.data());
                     Object_1406716E0_1 tLocal70;
                     tLocal70 = tLocal67;
@@ -7478,11 +7479,11 @@ void sub_0000000140680100(Object_140680100* pArg1, void* pArg2)
 // 0x0000000140680160
 D2ItemTypesTxt* DATATBLS_GetItemTypesTxtRecord(unsigned char nArg1, int nArg2)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)pLocal1->itemTypes.size()) || (_wassert((void*)((wchar_t const*)L"nIndex >= 0 && size_t(nIndex) < dataTable->itemTypes.size()"), (void*)((wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"), 0x717), 0));
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)pLocal1->itemTypes.size()))
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    (void)(nArg2 >= 0 && (unsigned long long)(long long)nArg2 < (unsigned long long)((void*)dataTable->itemTypes.size()) || (_wassert((void*)((wchar_t const*)L"nIndex >= 0 && size_t(nIndex) < dataTable->itemTypes.size()"), (void*)((wchar_t const*)L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"), 0x717), 0));
+    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= (unsigned long long)((void*)dataTable->itemTypes.size()))
         return nullptr;
-    return (D2ItemTypesTxt*)((void*)&pLocal1->itemTypes[nArg2]);
+    return (D2ItemTypesTxt*)((void*)&dataTable->itemTypes[nArg2]);
 }
 
 // 0x00000001406803E0

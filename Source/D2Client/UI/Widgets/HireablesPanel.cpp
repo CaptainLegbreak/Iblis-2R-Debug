@@ -5,6 +5,7 @@
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"

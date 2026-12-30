@@ -2,11 +2,11 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 37 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/CmnRand.h"
 #include "D2Common/MonstersPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 

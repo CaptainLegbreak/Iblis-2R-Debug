@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <cstring>
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "bc/assert.h"
@@ -2108,7 +2109,7 @@ void sub_000000014056B730(Object_140568570* pArg1, void* pArg2, void* pArg3)
         }
         sub_000000014295CC70();
         int nLocal18 = tLocal10.n08;
-        void* pLocal19 = ((Object_14056B730_8*)DataTablesGetInstance(pArg1->n400))->p12F0;
+        void* pLocal19 = ((D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400))->p12F0;
         sub_000000014294E2D0((void*)"%s", sub_00000001419D95A0(pLocal19, nLocal18, 0));
         sub_000000014295CC70();
         sub_000000014294E2D0((void*)"%s/%s", tLocal10.n0E ? (void*)"Yes" : (void*)"No", tLocal10.n0F ? (void*)"Yes" : (void*)"No");

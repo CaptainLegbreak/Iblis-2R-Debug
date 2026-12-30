@@ -7,6 +7,7 @@
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
@@ -458,7 +459,7 @@ void sub_0000000143F7F590(AdvancedStatsPanel* pArg1)
     sub_0000000140999340(&pArg1->n178);
     sub_0000000140999340(&pArg1->n190);
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(GetGlobalInitParams().gameVersion);
-    for (D2ItemStatCostTxt& tLocal5 : *((Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl)))
+    for (D2ItemStatCostTxt& tLocal5 : pLocal1->statsTbl)
     {
         if (tLocal5.advdisplay == 1)
         {
@@ -468,7 +469,7 @@ void sub_0000000143F7F590(AdvancedStatsPanel* pArg1)
         }
     }
     sub_000000014059C2D0(&pArg1->n1C0);
-    for (D2ItemStatCostTxt& tLocal10 : *((Object_140999B30_1*)((unsigned char*)&pLocal1->statsTbl)))
+    for (D2ItemStatCostTxt& tLocal10 : pLocal1->statsTbl)
     {
         if (tLocal10.advdisplay == 2)
         {

@@ -6,6 +6,7 @@
 #include <stdarg.h>
 #include <new>
 #include "intrin.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2UI/UISystem.h"
 #include "D2R/GlobalInitParams.h"

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
@@ -12,14 +13,12 @@
 
 struct BinField;
 struct Element_140AE3E00;
-struct Object_140ADF6E0;
 struct Object_140ADF6E0_2;
 struct Object_140ADF6E0_3;
 struct Object_140ADF6E0_4;
 struct Object_140ADF6E0_5;
 struct Object_140AE0180_1;
 struct D2DataTablesStrc;
-struct Object_140AE0BC0;
 struct Object_140AE0BC0_1;
 struct Object_140AE0BC0_2;
 struct Object_140AE1930;
@@ -80,11 +79,6 @@ struct Object_140AE0180_1
 {
     void* _unk0x00[4];
 };
-struct Object_140AE0BC0
-{
-    char _unk0x00[0x4E0];
-    unsigned char n4E0;                 // 0x4E0
-};
 struct Object_140AE0BC0_1
 {
     char _unk0x00[0xCB];
@@ -124,18 +118,18 @@ static void* sub_0000000140AE30B0(Object_140ADF6E0_4* pArg1, Object_140AE1930* p
 
 
 // 0x0000000140ADF6E0
-void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
+void sub_0000000140ADF6E0(D2DataTablesStrc* pArg1)
 {
     BinField aLocal4[] = 
     {
-        {"Sound", 19, 47, 0, (void **)&pArg1->n4F8},
+        {"Sound", 19, 47, 0, (void **)&pArg1->p4F8},
         {"Filename", 1, 99, 50, nullptr},
         {"Volume Min", 4, 0, 181, nullptr},
         {"Volume Max", 4, 0, 182, nullptr},
         {"Group Weight", 4, 0, 179, nullptr},
         {"Pitch Min", 3, 0, 183, nullptr},
         {"Pitch Max", 3, 0, 185, nullptr},
-        {"Redirect", 21, 0, 187, (void **)&pArg1->n4F8},
+        {"Redirect", 21, 0, 187, (void **)&pArg1->p4F8},
         {"Channel", 1, 99, 212, nullptr},
         {"IsMusic", 29, 0, 175, nullptr},
         {"IsLocal", 29, 1, 175, nullptr},
@@ -166,13 +160,13 @@ void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
         {"Delay", 4, 0, 153, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    sub_0000000140AE5120(&pArg1->n4E0);
-    sub_00000001419D8B70((*(void **)&pArg1->n4F8));
+    sub_0000000140AE5120(&pArg1->soundsTbl);
+    sub_00000001419D8B70((*(void **)&pArg1->p4F8));
     void* pLocal1 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SoundTbls.cpp", 95);
-    (*(void **)&pArg1->n4F8) = pLocal1;
+    (*(void **)&pArg1->p4F8) = pLocal1;
     Object_140ADF6E0_2 tLocal3;
     void* pLocal2 = sub_0000000140AE2120(&tLocal3, 3, (void*)"sounds", aLocal4);
-    sub_0000000140AE3D30(&pArg1->n4E0, pLocal2);
+    sub_0000000140AE3D30(&pArg1->soundsTbl, pLocal2);
     sub_00000001409482F0(&tLocal3);
     if (!sub_0000000140ADF5A0())
     {
@@ -184,8 +178,8 @@ void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
     Object_140ADF6E0_2 tA;
     tA = *(Object_140ADF6E0_2*)sub_0000000140AE36A0(&tLocal7, &pArg1, &nLocal5, &nLocal6);
     Object_140ADF6E0_2 tB = tA;
-    void* pLocal8 = sub_0000000140AE3070(&pArg1->n4E0);
-    void* pLocal9 = sub_0000000140AE3290(sub_0000000140AE2F20(&pArg1->n4E0), (void*)1);
+    void* pLocal8 = sub_0000000140AE3070(&pArg1->soundsTbl);
+    void* pLocal9 = sub_0000000140AE3290(sub_0000000140AE2F20(&pArg1->soundsTbl), (void*)1);
     Object_140ADF6E0_5 tC;
     (Object_140ADF6E0_2&)tC = tB;
     Object_140ADF6E0_4 tLocal10;
@@ -193,24 +187,24 @@ void sub_0000000140ADF6E0(Object_140ADF6E0* pArg1)
 }
 
 // 0x0000000140AE0180
-void sub_0000000140AE0180(Object_140ADF6E0* pArg1)
+void sub_0000000140AE0180(D2DataTablesStrc* pArg1)
 {
     BinField aLocal2[] = 
     {
         {"Handle", 19, 47, 0, &pArg1->p518},
-        {"Song", 21, 0, 52, &pArg1->n4F8},
+        {"Song", 21, 0, 52, &pArg1->p4F8},
         {"Indoors", 4, 0, 56, nullptr},
-        {"Day Ambience", 21, 0, 60, &pArg1->n4F8},
-        {"Night Ambience", 21, 0, 64, &pArg1->n4F8},
-        {"Day Event", 21, 0, 68, &pArg1->n4F8},
-        {"Night Event", 21, 0, 72, &pArg1->n4F8},
+        {"Day Ambience", 21, 0, 60, &pArg1->p4F8},
+        {"Night Ambience", 21, 0, 64, &pArg1->p4F8},
+        {"Day Event", 21, 0, 68, &pArg1->p4F8},
+        {"Night Event", 21, 0, 72, &pArg1->p4F8},
         {"Event Delay", 2, 0, 76, nullptr},
         {"Material 1", 2, 0, 80, nullptr},
         {"Material 2", 2, 0, 84, nullptr},
-        {"HD Day Ambience", 21, 0, 88, &pArg1->n4F8},
-        {"HD Night Ambience", 21, 0, 92, &pArg1->n4F8},
-        {"HD Day Event", 21, 0, 96, &pArg1->n4F8},
-        {"HD Night Event", 21, 0, 100, &pArg1->n4F8},
+        {"HD Day Ambience", 21, 0, 88, &pArg1->p4F8},
+        {"HD Night Ambience", 21, 0, 92, &pArg1->p4F8},
+        {"HD Day Event", 21, 0, 96, &pArg1->p4F8},
+        {"HD Night Event", 21, 0, 100, &pArg1->p4F8},
         {"HD Event Delay", 2, 0, 104, nullptr},
         {"HD Material 1", 2, 0, 108, nullptr},
         {"HD Material 2", 2, 0, 112, nullptr},
@@ -235,11 +229,11 @@ void sub_0000000140AE0180(Object_140ADF6E0* pArg1)
         {"InheritEnvrionment", 2, 0, 188, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    sub_0000000140AE50C0(&pArg1->n500);
+    sub_0000000140AE50C0(&pArg1->soundEnvironTbl);
     sub_00000001419D8B70(pArg1->p518);
     pArg1->p518 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SoundTbls.cpp", 200);
     Object_140AE0180_1 tLocal1;
-    sub_0000000140AE3CD0(&pArg1->n500, sub_0000000140AE1E70(&tLocal1, 3, (void*)"soundenviron", aLocal2));
+    sub_0000000140AE3CD0(&pArg1->soundEnvironTbl, sub_0000000140AE1E70(&tLocal1, 3, (void*)"soundenviron", aLocal2));
     sub_00000001409482D0(&tLocal1);
 }
 
@@ -249,7 +243,7 @@ void* sub_0000000140AE0B60(int nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     if (nArg1 >= 0 && nArg1 < sub_0000000140ADF5A0())
     {
-        return ((void*)&(pLocal1)->tbl04E0[nArg1]);
+        return ((void*)&(pLocal1)->soundsTbl[nArg1]);
     }
     return 0;
 }
@@ -257,8 +251,8 @@ void* sub_0000000140AE0B60(int nArg1)
 // 0x0000000140AE0BC0
 void sub_0000000140AE0BC0(int nArg1, int nArg2)
 {
-    Object_140AE0BC0* pLocal1 = (Object_140AE0BC0*)DataTablesGetInstance(3);
-    void* pLocal2 = &pLocal1->n4E0;
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
+    void* pLocal2 = &pLocal1->soundsTbl;
     void* pLocal3 = &((Object_140AE0BC0_1*)&((Vector_140AE3E00*)pLocal2)->operator[]((long long)nArg1))->nCB;
     if (sub_0000000140AE2F40(pLocal3) != sub_0000000140AE3090(pLocal3))
     {
@@ -275,7 +269,7 @@ int sub_0000000140AE0C90(int nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(3);
     if (nArg1 >= 0 && nArg1 < SoundGetNumSoundEnviron())
     {
-        return ((int)(long long)&pLocal1->tbl0500[nArg1]);
+        return ((int)(long long)&pLocal1->soundEnvironTbl[nArg1]);
     }
 #line 228 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\SoundTbls.cpp"
     BC_ASSERT(!SoundGetNumSoundEnviron());

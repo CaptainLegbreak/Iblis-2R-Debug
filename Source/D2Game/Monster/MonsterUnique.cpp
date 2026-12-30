@@ -6,6 +6,7 @@
 #include <new>
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2R/Records.h"
@@ -4122,19 +4123,19 @@ int DataTablesGetMonsterUniqueCount(unsigned char nArg1)
 // 0x0000000140CBDCF0
 int sub_0000000140CBDCF0(unsigned char nArg1, UNIT* hUnit, int nType)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 2006 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
     BC_ASSERT(hUnit && UnitGetType(hUnit) == UNIT_MONSTER);
     if (!hUnit || UnitGetType(hUnit) != 1)
         return 0;
     D2MonStatsTxt* pLocal2 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(nArg1, UnitGetClassEx(hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h", 0x7DB));
-    if (!pLocal2 || pLocal2->MonType < 0 || (unsigned long long)(long long)pLocal2->MonType >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
+    if (!pLocal2 || pLocal2->MonType < 0 || (unsigned long long)(long long)pLocal2->MonType >= (unsigned long long)((void*)dataTable->monsterTypeTbl.size()))
         return 0;
 #line 2017 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(nType >= 0 && (unsigned long long)(long long)nType < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nType >= 0 && size_t(nType) < dataTable->monsterTypeTbl.size()");
-    if (nType < 0 || (unsigned long long)(long long)nType >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
+    BC_ASSERT(nType >= 0 && size_t(nType) < dataTable->monsterTypeTbl.size());
+    if (nType < 0 || (unsigned long long)(long long)nType >= (unsigned long long)((void*)dataTable->monsterTypeTbl.size()))
         return 0;
-    int* pLocal4 = (int*)((void*)&pLocal1->tbl1420[(long long)(nType * pLocal1->n1438)]);
+    int* pLocal4 = (int*)((void*)&dataTable->tbl1420[(long long)(nType * dataTable->n1438)]);
     return pLocal4[pLocal2->MonType >> 5] & gdwBitMasks[pLocal2->MonType & 0x1F];
 }
 

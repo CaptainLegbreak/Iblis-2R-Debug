@@ -5,6 +5,7 @@
 #include <cstring>
 #include <xmmintrin.h>
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"

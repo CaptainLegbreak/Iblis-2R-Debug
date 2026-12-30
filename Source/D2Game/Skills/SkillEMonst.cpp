@@ -5,6 +5,7 @@
 #include <cstring>
 #include "D2R/Records.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Game.h"
 #include "D2Game/Damage.h"

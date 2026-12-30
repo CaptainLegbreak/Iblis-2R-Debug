@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
 #include "D2Game/AiPrivate.h"

@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "intrin.h"
@@ -18,16 +19,7 @@ struct Element_140A8AAE0;
 struct Object_140A88BA0;
 struct IAllocator_415AEB00;
 struct D2DataTablesStrc;
-struct Object_140A829B0;
-struct Object_140A829B0_1;
 struct Object_140A8B7A0;
-struct Object_140A84DC0;
-struct Object_140A84E20;
-struct Object_140A84E20_1;
-struct Object_140A85480;
-struct Object_140A854D0;
-struct Object_140A854D0_1;
-struct Object_140A857B0;
 struct Object_140A87580;
 struct Object_140A87580_1;
 struct Object_140A87580_3;
@@ -77,52 +69,6 @@ struct Object_140A8B7A0
     char _unk0x00[0x98];
     int a98[1];                             // 0x98
     char _unk0x9C[0xCC];
-};
-struct Object_140A829B0
-{
-    char _unk0x00[0x288];
-    void* p288;                         // 0x288
-    char _unk0x290[0x1298];
-    unsigned char n1528;                // 0x1528
-};
-struct Object_140A829B0_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140A84DC0
-{
-    char _unk0x00[0x288];
-    void* p288;                         // 0x288
-    char _unk0x290[0x1298];
-    unsigned char n1528;                // 0x1528
-};
-struct Object_140A84E20
-{
-    char _unk0x00[0x1540];
-    unsigned char n1540;                // 0x1540
-};
-struct Object_140A84E20_1
-{
-    void* _unk0x00[3];
-};
-struct Object_140A85480
-{
-    char _unk0x00[0x1540];
-    unsigned char n1540;                    // 0x1540
-};
-struct Object_140A854D0
-{
-    char _unk0x00[0x19B0];
-    unsigned char n19B0;                // 0x19B0
-};
-struct Object_140A854D0_1
-{
-    void* _unk0x00[3];
-};
-struct Object_140A857B0
-{
-    char _unk0x00[0x19B0];
-    unsigned char n19B0;                // 0x19B0
 };
 struct Object_140A87580_1
 {
@@ -181,23 +127,23 @@ struct Object_140A8B8E0_1
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140A82780
-void* sub_0000000140A82780(unsigned char nArg1, unsigned int nArg2)
+void* sub_0000000140A82780(unsigned char nArg1, unsigned int nIndex)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp"
-    BC_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->objectData.size()), "nIndex < dataTable->objectData.size()");
-    return ((void*)&(pLocal1)->objectData[(unsigned long long)nArg2]);
+    BC_ASSERT(nIndex < dataTable->objectData.size());
+    return ((void*)&(dataTable)->objectData[(unsigned long long)nIndex]);
 }
 
 // 0x0000000140A82820
 int sub_0000000140A82820(unsigned char nArg1, unsigned int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg2 >= ((void*)(pLocal1)->tbl1540.size()))
+    if ((void*)(unsigned long long)nArg2 >= ((void*)(pLocal1)->objGroupTbl.size()))
     {
         return 0;
     }
-    return ((int)(long long)&(pLocal1)->tbl1540[(unsigned long long)nArg2]);
+    return ((int)(long long)&(pLocal1)->objGroupTbl[(unsigned long long)nArg2]);
 }
 
 // 0x0000000140A82890
@@ -208,12 +154,12 @@ int DataTablesGetNumObjects(unsigned char nArg1)
 }
 
 // 0x0000000140A828D0
-void* sub_0000000140A828D0(unsigned char nArg1, unsigned int nArg2)
+void* sub_0000000140A828D0(unsigned char nArg1, unsigned int nIndex)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 314 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp"
-    BC_ASSERT_TEXT((void*)(unsigned long long)nArg2 < ((void*)((D2DataTablesStrc*)pLocal1)->shrineDataTable.size()), "nIndex < dataTable->shrineDataTable.size()");
-    return ((void*)&(pLocal1)->shrineDataTable[(unsigned long long)nArg2]);
+    BC_ASSERT(nIndex < dataTable->shrineDataTable.size());
+    return ((void*)&(dataTable)->shrineDataTable[(unsigned long long)nIndex]);
 }
 
 // 0x0000000140A82970
@@ -232,7 +178,7 @@ struct List_140A8B5C0
 // 0x0000000140A829B0
 void sub_0000000140A829B0(unsigned char nArg1)
 {
-    Object_140A829B0* pLocal1 = (Object_140A829B0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Class", 19, 63, 0, &pLocal1->p288},
@@ -383,15 +329,13 @@ void sub_0000000140A829B0(unsigned char nArg1)
         {"end", 0, 0, 0, nullptr}
     };
     pLocal1->p288 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp", 187);
-    Object_140A829B0_1 tLocal2;
-    sub_0000000140A89920(&pLocal1->n1528, sub_0000000140A87510(&tLocal2, nArg1, (void*)"objects", aLocal3));
-    sub_0000000140947E30(&tLocal2);
-    for (Object_140A8B7A0& tLocal7 : *(List_140A8B5C0*)&pLocal1->n1528)
+    pLocal1->objectData = DATATBLS_Load<D2ObjectsTxtRow>(nArg1, "objects", aLocal3);
+    for (D2ObjectsTxt& tLocal7 : pLocal1->objectData)
     {
         int nLocal8 = 0;
         for (; nLocal8 < 8; ++nLocal8)
         {
-            tLocal7.a98[nLocal8] <<= 8;
+            tLocal7.FrameCnt[nLocal8] <<= 8;
         }
     }
 }
@@ -399,16 +343,16 @@ void sub_0000000140A829B0(unsigned char nArg1)
 // 0x0000000140A84DC0
 void sub_0000000140A84DC0(unsigned char nArg1)
 {
-    Object_140A84DC0* pLocal1 = (Object_140A84DC0*)DataTablesGetInstance(nArg1);
-    sub_0000000140A8B660(&pLocal1->n1528);
-    sub_0000000140A8C670(&pLocal1->n1528);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    pLocal1->objectData.clear();
+    pLocal1->objectData.shrink_to_fit();
     sub_00000001419D8B70(pLocal1->p288);
 }
 
 // 0x0000000140A84E20
 void sub_0000000140A84E20(unsigned char nArg1)
 {
-    Object_140A84E20* pLocal1 = (Object_140A84E20*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"ID0", 2, 0, 0, nullptr},
@@ -437,23 +381,21 @@ void sub_0000000140A84E20(unsigned char nArg1)
         {"PROB7", 4, 0, 47, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_140A84E20_1 tLocal2;
-    sub_0000000140A898C0(&pLocal1->n1540, sub_0000000140A87260(&tLocal2, nArg1, (void*)"objgroup", aLocal3));
-    sub_0000000140947E10(&tLocal2);
+    pLocal1->objGroupTbl = DATATBLS_Load<D2ObjgroupTxtRow>(nArg1, "objgroup", aLocal3);
 }
 
 // 0x0000000140A85480
 void sub_0000000140A85480(unsigned char nArg1)
 {
-    Object_140A85480* pLocal1 = (Object_140A85480*)DataTablesGetInstance(nArg1);
-    sub_0000000140A8B600(&pLocal1->n1540);
-    sub_0000000140A8C530(&pLocal1->n1540);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    pLocal1->objGroupTbl.clear();
+    pLocal1->objGroupTbl.shrink_to_fit();
 }
 
 // 0x0000000140A854D0
 void sub_0000000140A854D0(unsigned char nArg1)
 {
-    Object_140A854D0* pLocal1 = (Object_140A854D0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"Code", 4, 0, 0, nullptr},
@@ -467,17 +409,15 @@ void sub_0000000140A854D0(unsigned char nArg1)
         {"LevelMin", 2, 0, 24, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_140A854D0_1 tLocal2;
-    sub_0000000140A89980(&pLocal1->n19B0, sub_0000000140A877C0(&tLocal2, nArg1, (void*)"shrines", aLocal3));
-    sub_0000000140947ED0(&tLocal2);
+    pLocal1->shrineDataTable = DATATBLS_Load<D2ShrinesTxtRow>(nArg1, "shrines", aLocal3);
 }
 
 // 0x0000000140A857B0
 void sub_0000000140A857B0(unsigned char nArg1)
 {
-    Object_140A857B0* pLocal1 = (Object_140A857B0*)DataTablesGetInstance(nArg1);
-    sub_0000000140A8B6C0(&pLocal1->n19B0);
-    sub_0000000140A8C7B0(&pLocal1->n19B0);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    pLocal1->shrineDataTable.clear();
+    pLocal1->shrineDataTable.shrink_to_fit();
 }
 
 // 0x0000000140A86C60

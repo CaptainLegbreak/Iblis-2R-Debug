@@ -9,9 +9,9 @@
 #include "D2Common/CmnRand.h"
 #include "bc/assert.h"
 #include "intrin.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DrlgPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2R/Drlg.h"
 #include "D2Common/Types.h"
 
@@ -1385,7 +1385,7 @@ void sub_00000001409AB950(Object_1409AB950* pArg1, ...)
 // 0x00000001409ABEB0
 void* DataTablesGetNumActs(unsigned char nArg1)
 {
-    return ((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->tbl0100.size());
+    return ((void*)((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->actInfoTbl.size());
 }
 
 // Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x00000001409ABBC0

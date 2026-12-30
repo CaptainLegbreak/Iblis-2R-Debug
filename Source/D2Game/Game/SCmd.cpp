@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "Fog/NarrowCast.h"

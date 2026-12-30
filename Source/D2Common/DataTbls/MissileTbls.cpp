@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "bc/assert.h"
@@ -14,7 +15,6 @@
 
 struct BinField;
 struct D2DataTablesStrc;
-struct Object_140B02020_1;
 struct Object_140B02020_2;
 struct Object_140B04690;
 struct Object_1419DA690;
@@ -34,10 +34,6 @@ struct BinField
     int nLength;                            // 0x0C
     long long nOffset;                      // 0x10
     void* pLink;                            // 0x18
-};
-struct Object_140B02020_1
-{
-    void* _unk0x00[4];
 };
 struct Object_140B02020_2
 {
@@ -219,9 +215,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
     };
     void* pLocal2 = (void*)"Missiles";
     pLocal1->hMissileStatsIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MissileTbls.cpp", 279);
-    Object_140B02020_1 tLocal3;
-    sub_0000000140B06980(&pLocal1->missileStats, sub_0000000140B05BD0(&tLocal3, nArg1, pLocal2, aLocal4));
-    sub_0000000140947D50(&tLocal3);
+    pLocal1->missileStats = DATATBLS_Load<D2MissilesTxtRow>(nArg1, (const char*)pLocal2, aLocal4);
     Object_140B02020_2 tLocal5 = {};
     sub_0000000140B058C0(pLocal2, &pLocal1->missileStats, pLocal1->hMissileStatsIdx, tLocal5.n00);
     unsigned long long nLocal6 = 0;
@@ -237,10 +231,10 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
 void sub_0000000140B045E0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001404863D0((unsigned char*)&pLocal1->tbl0188);
-    sub_000000014095CA70((unsigned char*)&pLocal1->tbl0188);
-    sub_0000000140B073B0((unsigned char*)&pLocal1->missileStats);
-    sub_0000000140B07910((unsigned char*)&pLocal1->missileStats);
+    pLocal1->tbl0188.clear();
+    pLocal1->tbl0188.shrink_to_fit();
+    pLocal1->missileStats.clear();
+    pLocal1->missileStats.shrink_to_fit();
     if (pLocal1->hMissileStatsIdx)
         sub_00000001419D8B70(pLocal1->hMissileStatsIdx);
     sub_00000001419DA840(&pLocal1->n2700, (void*)"Missiles");

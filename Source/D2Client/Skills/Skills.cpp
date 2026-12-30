@@ -3,6 +3,7 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2R/Records.h"
@@ -576,7 +577,7 @@ void sub_00000001407042E0(UNIT* pArg1)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : *((Object_140420460*)(&pLocal2->n498)))
+    for (short nLocal6 : pLocal2->tbl0498)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;

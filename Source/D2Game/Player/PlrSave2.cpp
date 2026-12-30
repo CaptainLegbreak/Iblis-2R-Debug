@@ -11,6 +11,7 @@
 #include "intrin.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Game/PlayerPrivate.h"
 #include "D2Game/Types.h"
@@ -174,7 +175,6 @@ struct Object_140DD5F30;
 struct Object_140DD5F70;
 struct Object_140DD6130;
 struct Object_140DD6800;
-struct Object_140DD72C0;
 struct Object_140DD7310;
 struct Object_140DD7310_1;
 struct Object_140DD74D0;
@@ -1066,11 +1066,6 @@ struct Object_140DD6800
     void** p00;                             // 0x00
     void** p08;                             // 0x08
 };
-struct Object_140DD72C0
-{
-    char _unk0x00[0x11E8];
-    int n11E8;                              // 0x11E8
-};
 struct Object_140DD7310_1
 {
     unsigned char n00;                      // 0x00
@@ -1794,7 +1789,7 @@ void PLRSAVE2_WriteMercData(D2GameStrc* pArg1, UNIT* pArg2, Object_140DC8D10* pA
     pArg3->nA9 = (short)pLocal2->n08;
     pArg3->nAB = StatsGetCurrentStat(pLocal1, 13, 0);
     pArg3->n9F = 0;
-    pArg3->nA7 = (unsigned short)(pArg3->nA7 - pLocal7->n14C);
+    pArg3->nA7 = (unsigned short)(pArg3->nA7 - pLocal7->wNameFirst);
     if (UnitIsDead(pLocal1))
         pArg3->n9F |= 0x10000;
 }
@@ -3584,9 +3579,9 @@ void* PLRSAVE2_ReadMercData(D2GameStrc* pArg1, UNIT* pArg2, Object_140DCF540* pA
     D2HirelingTxt* pLocal3 = (D2HirelingTxt*)sub_0000000140A8CB10(pArg1->gameVersion, Byte(pArg1->gameVersion) != Byte(1) ? 1 : 0, pArg3->n0A, 1);
     if (!pLocal3)
         return nullptr;
-    pArg3->n08 = (unsigned short)(pArg3->n08 + pLocal3->n14C);
-    if (pArg3->n08 > pLocal3->n14E)
-        pArg3->n08 = pLocal3->n14C;
+    pArg3->n08 = (unsigned short)(pArg3->n08 + pLocal3->wNameFirst);
+    if (pArg3->n08 > pLocal3->wNameLast)
+        pArg3->n08 = pLocal3->wNameFirst;
     int nLocal4 = pArg3->n00 & 0x10000;
     UNIT* pLocal5 = (UNIT*)((void*(*)(void*, void*, unsigned short, int, unsigned short, unsigned int, int))D2GAME_MERCS_Create)(pArg1, pArg2, pArg3->n08, pArg3->n04, pArg3->n0A, pLocal3->class_, nLocal4);
     if (!pLocal5)
@@ -4432,7 +4427,7 @@ void sub_0000000140DD6800(Object_140DD6800* pArg1)
 // 0x0000000140DD72C0
 int sub_0000000140DD72C0(unsigned char nArg1)
 {
-    return ((Object_140DD72C0*)DataTablesGetInstance(nArg1))->n11E8;
+    return ((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->nMaxSkillsForAnyClass;
 }
 
 // 0x0000000140DD7310

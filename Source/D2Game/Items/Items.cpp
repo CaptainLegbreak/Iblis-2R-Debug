@@ -8,6 +8,7 @@
 #include "D2R/Game.h"
 #include "bc/assert.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/ItemData.h"
@@ -71,7 +72,6 @@ struct Object_140C0C860;
 struct Object_140C0C910;
 struct Object_140C0CA60_2;
 struct D2ItemCreateStrc;
-struct Object_140C0D7B0_3;
 struct Object_140C0D7B0_4;
 struct Object_140C14FE0;
 struct Object_140C0E900_2;
@@ -412,22 +412,6 @@ struct Object_140C0CA60_2
     unsigned char n00;                  // 0x00
     char _unk0x01[0x27];
     void* p28;                          // 0x28
-};
-struct Object_140C0D7B0_3
-{
-    char _unk0x00[0x24];
-    unsigned short n24;                     // 0x24
-    char _unk0x26[0x2];
-    int n28;                                // 0x28
-    unsigned char an2C[1];                  // 0x2C
-    char _unk0x2D[0x7];
-    int n34;                                // 0x34
-    short n38;                              // 0x38
-    char _unk0x3A[0x52];
-    short n8C;                              // 0x8C
-    short n8E;                              // 0x8E
-    int n90;                                // 0x90
-    char _unk0x94[0xC8];
 };
 struct Object_140C0D7B0_4
 {
@@ -2729,23 +2713,23 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
     else
     {
         D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-        Object_140C0D7B0_3* pLocal5 = (Object_140C0D7B0_3*)((void*)pLocal4->uniqueItemsTbl.begin());
+        D2UniqueItemsTxt* pLocal5 = (D2UniqueItemsTxt*)((void*)pLocal4->uniqueItemsTbl.begin());
         if (!wItemVersion)
         {
             for (long long nLocal6 = 0; (unsigned long long)nLocal6 < (unsigned long long)((void*)pLocal4->uniqueItemsTbl.size()); ++nLocal6)
             {
-                Object_140C0D7B0_3* pLocal7 = &pLocal5[nLocal6];
-                if (ptItemStats->code != pLocal7->n28)
+                D2UniqueItemsTxt* pLocal7 = &pLocal5[nLocal6];
+                if (ptItemStats->code != pLocal7->code)
                     continue;
-                if (pLocal7->n24 >= 100 && wItemVersion < 100)
+                if (pLocal7->wVersion >= 100 && wItemVersion < 100)
                     continue;
-                if (!sub_0000000140A45150(pLocal7->an2C))
+                if (!sub_0000000140A45150(pLocal7->flags))
                     continue;
-                if (!sub_0000000140B995C0(pArg1, pLocal7->n8C, pLocal7->n8E))
+                if (!sub_0000000140B995C0(pArg1, pLocal7->firstLadderSeason, pLocal7->lastLadderSeason))
                     continue;
-                if (!(pLocal7->an2C[0] & gdwBitMasks[0]))
+                if (!(pLocal7->flags[0] & gdwBitMasks[0]))
                     continue;
-                if (pLocal7->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal7->n90)))
+                if (pLocal7->DropConditionCalc != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal7->DropConditionCalc)))
                     continue;
                 if (!ITEMS_HasUniqueBeenDroppedAlready(pArg1, ((int(*)(void*))sub_0000000140382210)((void*)nLocal6)) || ptItemStats->quest)
                 {
@@ -2763,30 +2747,30 @@ static int ITEMS_RollUniqueItem(D2GameStrc* pArg1, UNIT* pArg2, D2ItemDropStrc* 
             int nLocal10 = -1;
             for (long long nLocal11 = 0; (unsigned long long)nLocal11 < (unsigned long long)((void*)pLocal4->uniqueItemsTbl.size()); ++nLocal11)
             {
-                Object_140C0D7B0_3* pLocal12 = &pLocal5[nLocal11];
-                if (ptItemStats->code != pLocal12->n28)
+                D2UniqueItemsTxt* pLocal12 = &pLocal5[nLocal11];
+                if (ptItemStats->code != pLocal12->code)
                     continue;
-                if (pLocal12->n24 >= 100 && wItemVersion < 100)
+                if (pLocal12->wVersion >= 100 && wItemVersion < 100)
                     continue;
-                if (!sub_0000000140A45150(pLocal12->an2C))
+                if (!sub_0000000140A45150(pLocal12->flags))
                     continue;
-                if (!sub_0000000140B995C0(pArg1, pLocal12->n8C, pLocal12->n8E))
+                if (!sub_0000000140B995C0(pArg1, pLocal12->firstLadderSeason, pLocal12->lastLadderSeason))
                     continue;
-                if (pLocal12->n38 > ItemGetItemLevel(pArg2))
+                if (pLocal12->lvl > ItemGetItemLevel(pArg2))
                     continue;
                 if ((*(unsigned int*)&pArg3->nItemIndex) > 0 && (long long)(int)((*(unsigned int*)&pArg3->nItemIndex) - 1) == nLocal11)
                 {
                     nLocal10 = ((int(*)(void*))sub_0000000140382210)((void*)nLocal11);
                     break;
                 }
-                if (!(pLocal12->an2C[0] & gdwBitMasks[0]))
+                if (!(pLocal12->flags[0] & gdwBitMasks[0]))
                     continue;
-                if (pLocal12->n90 != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal12->n90)))
+                if (pLocal12->DropConditionCalc != -1 && !sub_0000000140AE78B0(pArg1->gameVersion, (UNIT*)((*(void**)&pArg3->hUnit)), (unsigned int)(pLocal12->DropConditionCalc)))
                     continue;
                 g_0000000149E9FD00[nLocal8].n00 = ((int(*)(void*))sub_0000000140382210)((void*)nLocal11);
                 g_0000000149E9FD00[nLocal8].n04 = nLocal9;
                 ++nLocal8;
-                nLocal9 += pLocal12->n34 < 1 ? 1 : pLocal12->n34;
+                nLocal9 += pLocal12->rarity < 1 ? 1 : pLocal12->rarity;
             }
             int nLocal13;
             if (nLocal10 >= 0)

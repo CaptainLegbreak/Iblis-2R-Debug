@@ -6,6 +6,7 @@
 #include "bc/assert.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
@@ -167,7 +168,7 @@ void sub_00000001403ACCE0(unsigned char nArg1, int nArg2, unsigned short levelId
         int nLocal4 = 0;
         for (; nLocal4 < 9; ++nLocal4)
         {
-            void* pLocal5 = &((Object_1403ACCE0*)DataTablesGetInstance(nArg1))->n100;
+            void* pLocal5 = &((D2DataTablesStrc*)DataTablesGetInstance(nArg1))->actInfoTbl;
             int nLocal6 = ((Object_1403ACCE0_1*)&((Vector_1403B01F0*)pLocal5)->operator[]((long long)nLocal3))->a68[nLocal4];
             if (nLocal6 > 0 && nLocal6 < 138)
             {

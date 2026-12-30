@@ -8,6 +8,7 @@
 #include "bc/assert.h"
 #include "Fog/NarrowCast.h"
 #include "D2R/Game.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "D2Game/ItemsPrivate.h"
@@ -1472,12 +1473,12 @@ static int sub_0000000140E7CBE0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
     int nLocal8 = STATLIST_GetUnitBaseStat(pArg2, 73, 0);
     sub_00000001409127B0(pArg2, 72, nLocal7 << 1 < 255 ? nLocal7 << 1 : 255, 0);
     sub_00000001409127B0(pArg2, 73, nLocal8 << 1 < 255 ? nLocal8 << 1 : 255, 0);
-    Object_140E7CBE0_1* pLocal9 = (Object_140E7CBE0_1*)((void*)pLocal3->setsTbl.data());
+    D2SetsTxt* pLocal9 = (D2SetsTxt*)((void*)pLocal3->setsTbl.data());
     long long nLocal10 = 0;
     for (; (unsigned long long)nLocal10 < (unsigned long long)((void*)pLocal3->setsTbl.size()); ++nLocal10)
     {
-        Object_140E7CBE0_1* pLocal11;
-        if ((pLocal11 = &pLocal9[nLocal10])->n04 >= 100)
+        D2SetsTxt* pLocal11;
+        if ((pLocal11 = &pLocal9[nLocal10])->version >= 100)
             break;
     }
     long long nLocal12 = nLocal10;
@@ -1489,12 +1490,12 @@ static int sub_0000000140E7CBE0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3)
     for (; (unsigned long long)nLocal10 < nLocal12; ++nLocal10)
     {
         long long nLocal17 = ((unsigned long long)nLocal15 + nLocal10) % nLocal12;
-        Object_140E7CBE0_1* pLocal18 = &pLocal9[nLocal17];
-        if (pLocal18->n04 >= 100 && nLocal5 < 100)
+        D2SetsTxt* pLocal18 = &pLocal9[nLocal17];
+        if (pLocal18->version >= 100 && nLocal5 < 100)
             continue;
         for (int nLocal19 = 0; nLocal19 < pLocal18->n0C; ++nLocal19)
         {
-            Object_140E7CBE0_2* pLocal20 = pLocal18->ap130[nLocal19];
+            Object_140E7CBE0_2* pLocal20 = ((Object_140E7CBE0_1*)pLocal18)->ap130[nLocal19];
             if (ptItemStats->code != pLocal20->n28)
                 continue;
             if (!sub_0000000140A45150(pLocal20->an2C))

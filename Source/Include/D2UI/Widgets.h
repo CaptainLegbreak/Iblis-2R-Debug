@@ -3,6 +3,7 @@
 // the name, the type and the offset. The bases, the sizes (from the functions that make one) and those members are therefore Blizzard's; asserts show that the
 // member is the registered name with m_ in front. m_ names without a registration come from asserts. pXX, nXX, fXX and bXX are members nobody has named.
 // refs/widgets has the registrations and the values of the enums.
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 
 enum AttributeBallType : int;

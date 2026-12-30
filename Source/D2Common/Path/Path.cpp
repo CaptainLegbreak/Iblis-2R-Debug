@@ -8,10 +8,10 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <cmath>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/PathPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 #include "D2R/Path.h"
 

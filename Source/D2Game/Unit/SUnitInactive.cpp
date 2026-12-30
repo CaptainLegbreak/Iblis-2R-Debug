@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "D2R/Game.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2R/Records.h"

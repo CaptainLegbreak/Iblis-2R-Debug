@@ -5,6 +5,7 @@
 #include <new>
 #include <intrin.h>
 #include <cstring>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
@@ -16,8 +17,6 @@ struct Array_140B13A40;
 struct BinField;
 struct Element_140B13A40;
 struct D2DataTablesStrc;
-struct Object_140B10AE0_1;
-struct Object_140B11D80;
 struct Object_140B12840;
 struct Object_140B12840_1;
 struct Object_140B12840_3;
@@ -54,15 +53,6 @@ struct BinField
 struct Element_140B13A40
 {
     char aData[0x120];
-};
-struct Object_140B10AE0_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140B11D80
-{
-    char _unk0x00[0x1558];
-    unsigned char n1558;                    // 0x1558
 };
 struct Object_140B12840_1
 {
@@ -125,7 +115,7 @@ struct Object_140B13F50_1
 // 0x0000000140B10AE0
 void sub_0000000140B10AE0(unsigned char nArg1)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"numboxes", 4, 0, 4, nullptr},
@@ -193,29 +183,27 @@ void sub_0000000140B10AE0(unsigned char nArg1)
         {"box16right", 2, 0, 252, nullptr},
         {"box16top", 2, 0, 256, nullptr},
         {"box16bottom", 2, 0, 260, nullptr},
-        {"defaultItemTypeCol1", 15, 0, 280, (unsigned char*)&pLocal1->hItemTypesIdx},
-        {"defaultItemCodeCol1", 9, 0, 264, (unsigned char*)&pLocal1->hItemIdx},
-        {"defaultItemTypeCol2", 15, 0, 282, (unsigned char*)&pLocal1->hItemTypesIdx},
-        {"defaultItemCodeCol2", 9, 0, 268, (unsigned char*)&pLocal1->hItemIdx},
-        {"defaultItemTypeCol3", 15, 0, 284, (unsigned char*)&pLocal1->hItemTypesIdx},
-        {"defaultItemCodeCol3", 9, 0, 272, (unsigned char*)&pLocal1->hItemIdx},
-        {"defaultItemTypeCol4", 15, 0, 286, (unsigned char*)&pLocal1->hItemTypesIdx},
-        {"defaultItemCodeCol4", 9, 0, 276, (unsigned char*)&pLocal1->hItemIdx},
+        {"defaultItemTypeCol1", 15, 0, 280, (unsigned char*)&dataTable->hItemTypesIdx},
+        {"defaultItemCodeCol1", 9, 0, 264, (unsigned char*)&dataTable->hItemIdx},
+        {"defaultItemTypeCol2", 15, 0, 282, (unsigned char*)&dataTable->hItemTypesIdx},
+        {"defaultItemCodeCol2", 9, 0, 268, (unsigned char*)&dataTable->hItemIdx},
+        {"defaultItemTypeCol3", 15, 0, 284, (unsigned char*)&dataTable->hItemTypesIdx},
+        {"defaultItemCodeCol3", 9, 0, 272, (unsigned char*)&dataTable->hItemIdx},
+        {"defaultItemTypeCol4", 15, 0, 286, (unsigned char*)&dataTable->hItemTypesIdx},
+        {"defaultItemCodeCol4", 9, 0, 276, (unsigned char*)&dataTable->hItemIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    Object_140B10AE0_1 tLocal2;
-    sub_0000000140B134C0(&pLocal1->beltInitStats, sub_0000000140B127D0(&tLocal2, nArg1, (void*)"belts", aLocal3));
-    sub_0000000140947F50(&tLocal2);
+    dataTable->beltInitStats = DATATBLS_Load<D2BeltsTxtRow>(nArg1, "belts", aLocal3);
 #line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\BeltTbls.cpp"
-    BC_ASSERT_TEXT((unsigned long long)((void*)((D2DataTablesStrc*)pLocal1)->beltInitStats.size()) / 2 == 7, "dataTable->beltInitStats.size() / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS");
+    BC_ASSERT_TEXT((unsigned long long)((void*)((D2DataTablesStrc*)dataTable)->beltInitStats.size()) / 2 == 7, "dataTable->beltInitStats.size() / NUM_GAME_RESOLUTIONS == NUM_BELT_STATS");
 }
 
 // 0x0000000140B11D80
 void sub_0000000140B11D80(unsigned char nArg1)
 {
-    Object_140B11D80* pLocal1 = (Object_140B11D80*)DataTablesGetInstance(nArg1);
-    sub_0000000140B13EA0(&pLocal1->n1558);
-    sub_0000000140B143D0(&pLocal1->n1558);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    pLocal1->beltInitStats.clear();
+    pLocal1->beltInitStats.shrink_to_fit();
 }
 
 // 0x0000000140B12840

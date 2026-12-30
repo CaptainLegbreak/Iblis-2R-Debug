@@ -4,16 +4,15 @@
 // iblis: std:c++17
 #include <new>
 #include <intrin.h>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/DataTblsPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 
 struct Array_140B2E0A0;
 struct BinField;
 struct Element_140B2E0A0;
-struct Object_140B2BEA0;
 struct Object_140B2CFF0;
 struct D2OverlayTxt;
 struct Object_140B2CFF0_1;
@@ -52,14 +51,6 @@ struct BinField
 struct Element_140B2E0A0
 {
     char aData[0xE0];
-};
-struct Object_140B2BEA0
-{
-    char _unk0x00[0x4F8];
-    unsigned char n4F8;                 // 0x4F8
-    char _unk0x4F9[0xD27];
-    void* p1220;                        // 0x1220
-    unsigned char n1228;                // 0x1228
 };
 struct Object_140B2D7C0
 {
@@ -138,7 +129,7 @@ extern "C" void* memcpy(void*, const void*, unsigned long long);
 // 0x0000000140B2BEA0
 void sub_0000000140B2BEA0(unsigned char nArg1)
 {
-    Object_140B2BEA0* pLocal1 = (Object_140B2BEA0*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
         {"overlay", 19, 47, 0, &pLocal1->p1220},
@@ -165,13 +156,11 @@ void sub_0000000140B2BEA0(unsigned char nArg1)
         {"LocalBlood", 4, 0, 217, nullptr},
         {"WeaponStateFlags", 4, 0, 218, nullptr},
         {"WeaponStateGroup", 4, 0, 219, nullptr},
-        {"StartSound", 22, 0, 220, &pLocal1->n4F8},
+        {"StartSound", 22, 0, 220, &pLocal1->p4F8},
         {"end", 0, 0, 0, nullptr}
     };
     pLocal1->p1220 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\OverlayTbls.cpp", 50);
-    Object_140B2CFF0 tLocal2;
-    sub_0000000140B2DC30(&pLocal1->n1228, sub_0000000140B2CF80(&tLocal2, nArg1, (void*)"Overlay", aLocal3));
-    sub_0000000140947E50(&tLocal2);
+    pLocal1->overlayStats = DATATBLS_Load<D2OverlayTxtRow>(nArg1, "Overlay", aLocal3);
 }
 
 // 0x0000000140B2C570
@@ -179,8 +168,8 @@ void sub_0000000140B2C570(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     sub_00000001419D8B70(pLocal1->p1220);
-    ((sub_0000000140B2E500_Vector*)((unsigned char*)&pLocal1->overlayStats))->sub_0000000140B2E500();
-    sub_0000000140B2EA30((unsigned char*)&pLocal1->overlayStats);
+    pLocal1->overlayStats.clear();
+    pLocal1->overlayStats.shrink_to_fit();
 }
 
 // 0x0000000140B2C5D0

@@ -3,11 +3,11 @@
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/GlobalInitParams.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
 #include "D2Client/Types.h"
-#include "D2R/TableRows.h"
 
 
 struct Interface_143EEFA20;

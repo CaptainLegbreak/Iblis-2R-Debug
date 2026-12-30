@@ -4,6 +4,7 @@
 // iblis: std:c++17
 #include <new>
 #include <cstring>
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "intrin.h"
@@ -16,8 +17,6 @@ struct Array_140B0FD90;
 struct BinField;
 struct Element_140B0FD90;
 struct D2DataTablesStrc;
-struct Object_140B0CF10_1;
-struct Object_140B0E130;
 struct Object_140B0EB90;
 struct Object_140B0EB90_1;
 struct Object_140B0EB90_3;
@@ -55,15 +54,6 @@ struct BinField
 struct Element_140B0FD90
 {
     char aData[0xF0];
-};
-struct Object_140B0CF10_1
-{
-    void* _unk0x00[4];
-};
-struct Object_140B0E130
-{
-    char _unk0x00[0x1588];
-    unsigned char n1588;                    // 0x1588
 };
 struct Object_140B0EB90_1
 {
@@ -207,20 +197,18 @@ void sub_0000000140B0CF10(unsigned char nArg1)
         {"glovesHeight", 4, 0, 237, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    Object_140B0CF10_1 tLocal2;
-    sub_0000000140B0F810(&pLocal1->inventoryInitStats, sub_0000000140B0EB20(&tLocal2, nArg1, (void*)"inventory", aLocal3));
-    sub_0000000140948030(&tLocal2);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    dataTable->inventoryInitStats = DATATBLS_Load<D2InventoryTxtRow>(nArg1, "inventory", aLocal3);
 #line 103 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\InvTbls.cpp"
-    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)pLocal1)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
+    BC_ASSERT_TEXT(((void*)((D2DataTablesStrc*)dataTable)->inventoryInitStats.size()) == (void*)30, "dataTable->inventoryInitStats.size() == NUM_INVENTORY_PAGE_STATS * NUM_GAME_RESOLUTIONS", "Mismatched Inventory.txt data and inventory code, there should be 2 rows of inventory stats per inventory page");
 }
 
 // 0x0000000140B0E130
 void sub_0000000140B0E130(unsigned char nArg1)
 {
-    Object_140B0E130* pLocal1 = (Object_140B0E130*)DataTablesGetInstance(nArg1);
-    sub_0000000140B101F0(&pLocal1->n1588);
-    sub_0000000140B10720(&pLocal1->n1588);
+    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    pLocal1->inventoryInitStats.clear();
+    pLocal1->inventoryInitStats.shrink_to_fit();
 }
 
 // 0x0000000140B0E900

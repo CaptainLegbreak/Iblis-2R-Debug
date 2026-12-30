@@ -7,10 +7,10 @@
 #include <intrin.h>
 #include "bc/assert.h"
 #include "D2R/ItemData.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "D2Common/ItemsPrivate.h"
-#include "D2R/TableRows.h"
 #include "D2Common/Types.h"
 
 
@@ -41,7 +41,6 @@ struct Object_140A5FC50;
 struct Object_140B303F0;
 struct Object_140A485B0_2;
 struct Object_140A48A90;
-struct Object_140A49020;
 struct Object_140E7B020;
 struct Object_140A7B580;
 struct Object_140A49020_5;
@@ -52,7 +51,6 @@ struct Object_140A4AE40_2;
 struct Object_140A4B3E0;
 struct Object_140A4B3E0_1;
 struct Object_140A4B940_1;
-struct Object_140A4B940_2;
 struct Object_140A4BAB0_1;
 struct Object_140A4BC00;
 struct Object_140A4BC00_1;
@@ -205,11 +203,6 @@ struct Object_140A48A90
     unsigned short n04;                     // 0x04
     char _unk0x06[0x2];
 };
-struct Object_140A49020
-{
-    char _unk0x00[0x4B0];
-    unsigned char n4B0;                 // 0x4B0
-};
 struct Object_140A49020_5
 {
     unsigned char n00;                  // 0x00
@@ -234,13 +227,6 @@ struct Object_140A4AE40_1
 struct Object_140A4B940_1
 {
     void* p00;                          // 0x00
-};
-struct Object_140A4B940_2
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
-    char _unk0x21[0xD];
-    unsigned char n2E;                  // 0x2E
 };
 struct Object_140A4BAB0_1
 {
@@ -3673,8 +3659,8 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
     {
         if (pArg1)
         {
-            Object_140A49020* pLocal1 = (Object_140A49020*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-            for (short nLocal5 : *(List_14070C780*)&pLocal1->n4B0)
+            D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
+            for (short nLocal5 : pLocal1->tbl04B0)
             {
                 if (!StatsGetState(pArg1, nLocal5))
                 {
@@ -4476,11 +4462,11 @@ unsigned char sub_0000000140A4B940(unsigned char nArg1, ItemModifier nArg2, int 
     {
         return 0;
     }
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int idx = nArg2.nCode;
 #line 9074 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-    BC_ASSERT_TEXT(idx >= 0 && (void*)(long long)idx < ((void*)pLocal1->magicPropCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");
-    if (idx < 0 || (void*)(long long)idx >= ((void*)pLocal1->magicPropCodeTbl.size()))
+    BC_ASSERT(idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size());
+    if (idx < 0 || (void*)(long long)idx >= ((void*)dataTable->magicPropCodeTbl.size()))
     {
         return 0;
     }
@@ -4488,9 +4474,9 @@ unsigned char sub_0000000140A4B940(unsigned char nArg1, ItemModifier nArg2, int 
     {
         return 1;
     }
-    Object_140A4B940_2* pLocal4 = (Object_140A4B940_2*)((void*)&pLocal1->magicPropCodeTbl[idx]);
+    D2PropertiesTxt* pLocal4 = (D2PropertiesTxt*)((void*)&dataTable->magicPropCodeTbl[idx]);
     void* pLocal5;
-    return sub_0000000140A5F5E0((Object_140A5F5E0*)(&pLocal4->n20), (Object_140A5F5E0*)(&pLocal4->n2E), ((Object_140A4B940_1*)sub_0000000140A5FC20(&pLocal5, &nArg3))->p00);
+    return sub_0000000140A5F5E0((Object_140A5F5E0*)(pLocal4->stat), (Object_140A5F5E0*)(&pLocal4->uiRangeType), ((Object_140A4B940_1*)sub_0000000140A5FC20(&pLocal5, &nArg3))->p00);
 }
 
 // 0x0000000140A4BAB0
@@ -4500,20 +4486,20 @@ int sub_0000000140A4BAB0(unsigned char nArg1, Code nArg2)
     {
         return 4;
     }
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     int idx = (short)(*(unsigned short*)&nArg2);
 #line 9107 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp"
-    BC_ASSERT_TEXT(idx >= 0 && (void*)(long long)idx < ((void*)pLocal1->magicPropCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size()");
-    if (idx < 0 || (void*)(long long)idx >= ((void*)pLocal1->magicPropCodeTbl.size()))
+    BC_ASSERT(idx >= 0 && size_t(idx) < dataTable->magicPropCodeTbl.size());
+    if (idx < 0 || (void*)(long long)idx >= ((void*)dataTable->magicPropCodeTbl.size()))
     {
         return 4;
     }
     void* pLocal4;
-    if (((Object_140A4BAB0_1*)((void*)&pLocal1->magicPropCodeTbl[idx]))->n2E < 0 || (pLocal4 = (unsigned char*)&pLocal1->magicPropCodeTbl, ((Object_140A4BAB0_1*)sub_00000001408B8010(pLocal4, (void*)(long long)idx))->n2E >= 7))
+    if (((Object_140A4BAB0_1*)((void*)&dataTable->magicPropCodeTbl[idx]))->n2E < 0 || (pLocal4 = (unsigned char*)&dataTable->magicPropCodeTbl, ((Object_140A4BAB0_1*)sub_00000001408B8010(pLocal4, (void*)(long long)idx))->n2E >= 7))
     {
         return 4;
     }
-    return ((Object_140A4BAB0_1*)((void*)&pLocal1->magicPropCodeTbl[idx]))->n2E;
+    return ((Object_140A4BAB0_1*)((void*)&dataTable->magicPropCodeTbl[idx]))->n2E;
 }
 
 // 0x0000000140A4BC00

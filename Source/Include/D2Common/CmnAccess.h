@@ -107,7 +107,7 @@ inline int DataTablesGetNumMissileStats(unsigned char ver)
 // 0x00000001406460D0
 inline int DataTablesGetNumItemUICategories(unsigned char ver)
 {
-    return sub_0000000140382210(DataTablesGetInstance(ver)->tbl1300.size());
+    return sub_0000000140382210(DataTablesGetInstance(ver)->itemUICategoryTbl.size());
 }
 
 // 0x000000014069E2F0
@@ -209,7 +209,7 @@ inline const D2MonStatsExTxt* sub_00000001403A83B0(unsigned char ver, int nClass
     BC_ASSERT(nClass >= 0 && size_t(nClass) < dataTable->monsterStats.size());
     if (nClass < 0 || size_t(nClass) >= dataTable->monsterStats.size())
         return nullptr;
-    int nIndex = dataTable->monsterStats[nClass].nMonStatsEx;
+    int nIndex = dataTable->monsterStats[nClass].MonStatsEx;
     return sub_00000001403A82B0(ver, nIndex);
 }
 
@@ -572,7 +572,7 @@ inline int sub_000000014049F0B0(unsigned char ver, int nClass, int nFlag)
     BC_ASSERT(ptStatsEx);
     if (!ptStatsEx)
         return 0;
-    return ptStatsEx->anF0[nFlag >> 3] & gdwBitMasks[nFlag & 7];
+    return ptStatsEx->flagsF0[nFlag >> 3] & gdwBitMasks[nFlag & 7];
 }
 
 // 0x00000001403A84D0
@@ -585,7 +585,7 @@ inline int sub_00000001403A84D0(unsigned char ver, int nClass)
     {
         return nClass;
     }
-    return ptStats->n32;
+    return ptStats->BaseId;
 }
 
 // 0x0000000140ADEB60
@@ -596,11 +596,11 @@ inline int sub_0000000140ADEB60(unsigned char ver, int nClass, int nStep)
     BC_ASSERT(ptStats);
     if (!ptStats)
         return -1;
-    nClass = ptStats->n32;
+    nClass = ptStats->BaseId;
     int ii = 0;
     while (ii < nStep)
     {
-        nClass = ptStats->n34;
+        nClass = ptStats->NextInClass;
         ptStats = (const D2MonStatsTxtRow*)DATATBLS_GetMonStatsTxtRecord(ver, nClass);
 #line 881 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
         BC_ASSERT(ptStats);
@@ -631,7 +631,7 @@ inline int MonsterClassTestFlag(unsigned char ver, int nClass, int nFlag)
     BC_ASSERT(ptStats);
     if (!ptStats)
         return 0;
-    return ptStats->an3C[nFlag >> 3] & gdwBitMasks[nFlag & 7];
+    return ptStats->pdwFlags[nFlag >> 3] & gdwBitMasks[nFlag & 7];
 }
 
 // 0x00000001403A8D60
@@ -642,7 +642,7 @@ inline int sub_00000001403A8D60(unsigned char ver, int nClass, int nFlag)
     BC_ASSERT(ptStats);
     if (!ptStats)
         return 0;
-    return ptStats->an04[nFlag >> 3] & gdwBitMasks[nFlag & 7];
+    return ptStats->flags4[nFlag >> 3] & gdwBitMasks[nFlag & 7];
 }
 
 // 0x0000000140CBE030
@@ -653,7 +653,7 @@ inline int sub_0000000140CBE030(unsigned char ver, int nIdx)
     BC_ASSERT(nIdx >= 0 && size_t(nIdx) < dataTable->superUniqueTbl.size());
     if (nIdx < 0 || size_t(nIdx) >= dataTable->superUniqueTbl.size())
         return -1;
-    return dataTable->superUniqueTbl[nIdx].n0C;
+    return dataTable->superUniqueTbl[nIdx].hcIdx;
 }
 
 // 0x0000000140ADECE0
@@ -710,7 +710,7 @@ inline int DataTablesGetSkillMax(unsigned char ver, int nSkill)
     BC_ASSERT(nSkill >= 0 && size_t(nSkill) < dataTable->skillDataTbl.size());
     if (nSkill < 0 || size_t(nSkill) >= dataTable->skillDataTbl.size())
         return 20;
-    int nMax = dataTable->skillDataTbl[nSkill].nMaxLevel;
+    int nMax = dataTable->skillDataTbl[nSkill].maxlvl;
     if (nMax <= 0)
         return 20;
     return nMax;
@@ -745,7 +745,7 @@ inline int sub_00000001409E6360(unsigned char ver, int nSkill, int nLevel, int M
     {
         return 0;
     }
-    return ptSkill->anParam[nFirst] + (nLevel - 1) * ptSkill->anParam[nSecond];
+    return ptSkill->Param[nFirst] + (nLevel - 1) * ptSkill->Param[nSecond];
 }
 
 // 0x000000014070C680

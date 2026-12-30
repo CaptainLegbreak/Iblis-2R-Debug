@@ -6,6 +6,7 @@
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
+#include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
 #include "blz/string_view.h"
@@ -1426,7 +1427,7 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
     void* pLocal4 = StrGetStringByKey(blz::string_view("KeyComma"));
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     bool nLocal6 = pArg8 && sub_00000001406011D0(pArg9);
-    for (short nLocal10 : *(List_14070C780*)((unsigned char*)&pLocal5->tbl1278))
+    for (short nLocal10 : pLocal5->tbl1278)
     {
         if (nLocal10 < 0 || nLocal10 >= DataTablesGetNumStats(nArg1))
         {
@@ -3161,30 +3162,30 @@ void sub_00000001408EC6D0(unsigned char nArg1, void* pArg2, void* pArg3, void* p
 // 0x00000001408ED270
 void* sub_00000001408ED270(unsigned char nArg1, int nArg2)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (*(E16*)&*(unsigned short*)((char*)&nArg2 + 2) != (E16)1)
     {
         return 0;
     }
     int idx = (short)(*(unsigned short*)&nArg2);
 #line 1686 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(idx >= 0 && (void*)(long long)idx < ((void*)pLocal1->magicPropGroupCodeTbl.size()), "idx >= 0 && size_t(idx) < dataTable->magicPropGroupCodeTbl.size()");
-    if (idx < 0 || (void*)(long long)idx >= ((void*)pLocal1->magicPropGroupCodeTbl.size()))
+    BC_ASSERT(idx >= 0 && size_t(idx) < dataTable->magicPropGroupCodeTbl.size());
+    if (idx < 0 || (void*)(long long)idx >= ((void*)dataTable->magicPropGroupCodeTbl.size()))
     {
         return 0;
     }
-    return ((void*)&pLocal1->magicPropGroupCodeTbl[idx]);
+    return ((void*)&dataTable->magicPropGroupCodeTbl[idx]);
 }
 
 // 0x00000001408ED390
 void* sub_00000001408ED390(unsigned char nArg1, int nIndex)
 {
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
+    D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 1913 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\include\\D2Common\\CmnAccess.h"
-    BC_ASSERT_TEXT(nIndex >= 0 && (unsigned long long)(long long)nIndex < (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()), "nIndex >= 0 && size_t(nIndex) < dataTable->monsterTypeTbl.size()");
-    if (nIndex < 0 || (unsigned long long)(long long)nIndex >= (unsigned long long)((void*)pLocal1->monsterTypeTbl.size()))
-        return ((void*)pLocal1->monsterTypeTbl.data());
-    return ((void*)&pLocal1->monsterTypeTbl[nIndex]);
+    BC_ASSERT(nIndex >= 0 && size_t(nIndex) < dataTable->monsterTypeTbl.size());
+    if (nIndex < 0 || (unsigned long long)(long long)nIndex >= (unsigned long long)((void*)dataTable->monsterTypeTbl.size()))
+        return ((void*)dataTable->monsterTypeTbl.data());
+    return ((void*)&dataTable->monsterTypeTbl[nIndex]);
 }
 
 // 0x00000001408ED4A0
