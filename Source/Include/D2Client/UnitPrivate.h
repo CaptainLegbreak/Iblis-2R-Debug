@@ -1006,7 +1006,6 @@ unsigned char sub_00000001405E7730(void*);   // 0x00000001405E7730
 unsigned char sub_00000001405E7820(void*, int);   // 0x00000001405E7820
 unsigned char sub_00000001405E78F0(void*);   // 0x00000001405E78F0
 unsigned char sub_00000001405E79E0(void*, int);   // 0x00000001405E79E0
-unsigned char AutoGoldManager_UnitTestSelect(void*, void*, UNIT*);   // 0x00000001405EF3B0
 void* sub_00000001405EFB30(void*);   // 0x00000001405EFB30
 void sub_00000001405F0EB0(void*);   // 0x00000001405F0EB0
 void sub_00000001405F0F70(UNIT*);   // 0x00000001405F0F70

@@ -46,8 +46,8 @@ struct TargetingController
 {
 
 
-    static bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
     bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
+    bool UnitTestSelect(UNIT*, UNIT*);     // 0x00000001405E6090
 };
 
 extern Fn_14070D040 g_0000000149978310[];   // 0x0000000149978310

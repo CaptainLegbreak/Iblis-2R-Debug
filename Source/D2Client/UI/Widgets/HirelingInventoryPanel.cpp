@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 17 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <intrin.h>
 #include "bc/assert.h"
 #include "D2R/TableRows.h"
@@ -507,6 +508,45 @@ Object_143F84AC0_11 sub_00000001416D5F80(int, int);   // 0x00000001416D5F80
 
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 
+
+struct ZoneScope_143F83E70
+{
+    void* p00;
+    void* p08;
+};
+struct Object_14158FB40_Arg2
+{
+    void* p00;
+    void* p08;
+};
+struct Object_1416144C0_1;
+struct Object_143F83E70
+{
+    unsigned char _unk0x00[8];
+    unsigned char n08;                      // 0x08
+    unsigned char _unk0x09[0x27F];
+    unsigned char n288;                     // 0x288
+    unsigned char _unk0x289[0x27];
+    unsigned char n2B0;                     // 0x2B0
+};
+extern char g_00000001489D0E8B[];   // 0x00000001489D0E8B
+extern Object_1416144C0_1 g_000000014ABD0140;   // 0x000000014ABD0140
+
+// 0x0000000143F83E70
+void HirelingInventoryPanel::Draw() const
+{
+    unsigned long long nLocal1;
+    void* pLocal2;
+    void* pLocal5;
+    Object_14158FB40_Arg2 tLocal4;
+#line 63 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HirelingInventoryPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_143F83E70*)this)->n08), strlen((const char*)c_str(&((Object_143F83E70*)this)->n08)));
+    tLocal4 = *(Object_14158FB40_Arg2*)(&((Object_143F83E70*)this)->n2B0);
+    pLocal5 = c_str(&((Object_143F83E70*)this)->n288);
+    ((void(*)(void*, Object_14158FB40_Arg2, void*, void*))sub_000000014158FB40)(pLocal5, tLocal4, (void*)&g_000000014ABD0140, g_00000001489D0E8B);
+    ((HirelingInventoryPanel*)this)->Draw_1415B0380();
+}
 
 // 0x0000000143F83F70
 void sub_0000000143F83F70(HirelingInventoryPanel* pThis, Object_14069B370* pArg2)
@@ -1385,4 +1425,4 @@ float sub_0000000143F88500(HirelingInventoryPanel* pThis)
     return sub_00000001415B5CC0(pThis);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F83E70
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "bc/assert.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
@@ -103,6 +104,102 @@ struct sub_0000000143F4D8D0
 
 extern char g_00000001489C6E60[];   // 0x00000001489C6E60
 
+
+struct Object_14040DD50;
+struct Object_1415B6E30;
+struct Object_143F4C430
+{
+    union
+    {
+        struct
+        {
+            int n00;                    // 0x00
+            int n04;                    // 0x04
+            int n08;                    // 0x08
+            int n0C;                    // 0x0C
+        };
+        void* _unk0x00[2];
+    };
+};
+struct Object_143F4C430_3
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+};
+struct Object_143F4C430_4
+{
+    char _unk0x00[0x18];
+    int n18;                            // 0x18
+    char _unk0x1C[0x94];
+};
+struct Object_143F4C430_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                  // 0x08
+    char _unk0x09[0x187];
+    unsigned char n190;                 // 0x190
+    char _unk0x191[0x27];
+    int n1B8;                           // 0x1B8
+    char _unk0x1BC[0x2C];
+    unsigned char n1E8;                 // 0x1E8
+    char _unk0x1E9[0x27];
+    int n210;                           // 0x210
+    unsigned char n214;                 // 0x214
+    char _unk0x215[0xF];
+    int n224;                           // 0x224
+    char _unk0x228[0x18];
+    unsigned char n240;                 // 0x240
+    char _unk0x241[0x7];
+    unsigned char n248;                 // 0x248
+};
+struct Object_143F4C430_2
+{
+    long long _unk0x00[2];
+};
+
+// 0x0000000143F4C430
+void SDHeadsUpPanel::Draw() const
+{
+    Object_143F4C430 tRect;
+    void* pLocal1;
+    void* pLocal5;
+    Object_143F4C430_3 tPoint;
+    Object_143F4C430_4 tOptions;
+#line 116 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\SDHeadsUpPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_143F4C430_1*)this)->n08), strlen((const char*)c_str(&((Object_143F4C430_1*)this)->n08)));
+    sub_000000014069E3F0((void*)this, &tRect);
+    if (((Object_143F4C430_1*)this)->n224 > 0)
+    {
+        unsigned char nLocal2 = (unsigned char)((bool(*)(Object_143F4C430_2))sub_00000001416D3C60)(*(Object_143F4C430_2*)&((Object_143F4C430_1*)this)->n214);
+        sub_0000000141002B60(tRect.n00, tRect.n04 + tRect.n0C - ((Object_143F4C430_1*)this)->n224, tRect.n00 + tRect.n08, tRect.n04 + tRect.n0C, nLocal2, 5, 1);
+    }
+    if (sub_00000001415B6E30((Object_1415B6E30*)(&((Object_143F4C430_1*)this)->n248)))
+    {
+        int nLocal3;
+        if (((Object_143F4C430_1*)this)->n240)
+        {
+            pLocal1 = &((Object_143F4C430_1*)this)->n1E8;
+            nLocal3 = ((Object_143F4C430_1*)this)->n210;
+        }
+        else
+        {
+            pLocal1 = &((Object_143F4C430_1*)this)->n190;
+            nLocal3 = ((Object_143F4C430_1*)this)->n1B8;
+        }
+        sub_000000014040DD50((Object_14040DD50*)(&tOptions));
+        int nLocal4 = 0;
+        for (; nLocal4 < nLocal3; ++nLocal4)
+        {
+            tOptions.n18 = nLocal4;
+            pLocal5 = &((Object_143F4C430_1*)this)->n248;
+            tPoint.n00 = tRect.n00 + ((int*)pLocal1)[nLocal4];
+            tPoint.n04 = tRect.n04;
+            sub_00000001415B6B30((Object_1415B69A0*)pLocal5, (Object_1415B6B30_1*)(&tPoint), (Object_1415B7510*)(&tOptions), 1.0f);
+        }
+    }
+    ((SDHeadsUpPanel*)this)->Draw_1415B0380();
+}
 
 // 0x0000000143F4C6C0
 void* sub_0000000143F4C6C0()
@@ -248,4 +345,4 @@ float sub_0000000143F4D930(SDHeadsUpPanel* pThis)
     return sub_00000001415B5CC0(pThis);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F4C430
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

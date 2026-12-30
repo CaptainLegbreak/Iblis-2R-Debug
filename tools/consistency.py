@@ -501,10 +501,15 @@ _BLIZZARD = None
 
 def blizzard_names():
     """address -> the names Blizzard's own generated sources give it (build/proto_names.json: messages, functions and the
-    files' own variables). They outrank what verified units guessed: a declaration by one of them is right as it is."""
+    files' own variables) and the records of its profiler zones (refs/profiler/zones.csv: the function's own __FUNCTION__). They outrank what verified units guessed: a declaration by one of them is right as it is."""
     global _BLIZZARD
     if _BLIZZARD is None:
         _BLIZZARD = collections.defaultdict(set)
+        import zones
+        for va, rows in zones.load().items():
+            n = rows[0]['function'].split('::')[-1]
+            if IDENT_NAME.match(n):
+                _BLIZZARD[va].add(n)
         try:
             d = json.load(open(os.path.join(ROOT, 'build', 'proto_names.json')))
         except (OSError, ValueError):

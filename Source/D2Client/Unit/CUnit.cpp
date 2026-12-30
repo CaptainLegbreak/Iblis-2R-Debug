@@ -78,6 +78,10 @@ struct Object_143EACD00;
 struct TargetingController;
 struct Temp;
 struct Unit;
+struct AutoGoldManager
+{
+    bool UnitTestSelect(UNIT*, UNIT*);     // 0x00000001405EF3B0
+};
 
 typedef char* va_list_140084AD0;
 
@@ -353,8 +357,8 @@ struct TargetingController
 {
 
 
-    static bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
     bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
+    bool UnitTestSelect(UNIT*, UNIT*);     // 0x00000001405E6090
 };
 struct Temp { void* p; };   // eight bytes passed as an object
 
@@ -420,6 +424,8 @@ bool sub_00000001403A7AD0(Object_1403A7AD0* pArg1, int nArg2);
 extern "C" unsigned long long strlen(const char*);
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 extern "C" void __cdecl __va_start(va_list_140084AD0*, ...);
+
+void sub_00000001409EDA90(UNIT* pArg1);   // 0x00000001409EDA90
 
 // 0x000000014039A590
 static void* sub_000000014039A590(UNIT* pArg1)
@@ -995,6 +1001,73 @@ void UnitsCopyToSimulationState()
     ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A10D0);
 }
 
+// 0x000000014039BF70
+void UnitsCopyFromSimulationState()
+{
+#line 1561 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
+    void* pLocal2 = sub_00000001403A13D0(0);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A13D0(1);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A13D0(2);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A13D0(3);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A13D0(4);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A1400(1);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A1400(2);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+    pLocal2 = sub_00000001403A1400(3);
+    ((void(*)(void*, void*))sub_00000001403A2370)(pLocal2, (void*)sub_00000001403A11C0);
+}
+
+// 0x000000014039C0A0
+void UnitsCopyVisualState()
+{
+#line 1590 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
+    void* pLocal2 = sub_00000001403A13D0(0);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A12F0));
+    pLocal2 = sub_00000001403A13D0(1);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A12F0));
+}
+
+// 0x000000014039C110
+void UnitsDetectChangesSinceVisualUpdate()
+{
+#line 1601 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
+    void* pLocal2 = sub_00000001403A13D0(0);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A1320));
+    pLocal2 = sub_00000001403A13D0(1);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A1320));
+}
+
+// 0x000000014039C180
+void UnitsApplyVisualOffset()
+{
+#line 1612 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
+    void* pLocal2 = sub_00000001403A13D0(0);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A1380));
+    pLocal2 = sub_00000001403A13D0(1);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001403A1380));
+}
+
+// 0x000000014039C1F0
+void UnitsApplyDisplayCoordinate()
+{
+#line 1623 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\CUnit.cpp"
+    ZoneScoped;
+    void* pLocal2 = sub_00000001403A13D0(0);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001409EDA90));
+    pLocal2 = sub_00000001403A13D0(1);
+    sub_00000001403A2370((Object_1403A2370**)pLocal2, (Fn_1403A2370)((void(*)(void*))sub_00000001409EDA90));
+}
+
 // 0x000000014039C260
 void sub_000000014039C260()
 {
@@ -1444,7 +1517,7 @@ int CUNIT_IsUnitSelectable(void* pArg1, int nArg2, int nArg3, int nArg4, int nAr
     if (nLocal3 == 4 && ITEMSGetType(pArg1) == 4)
     {
         tLocal5.p28 = sub_00000001403A8960((Object_1403A8960*)sub_000000014051D4C0());
-        if (!AutoGoldManager_UnitTestSelect(tLocal5.p28, pLocal1, (UNIT*)pArg1))
+        if (!((AutoGoldManager*)tLocal5.p28)->UnitTestSelect((UNIT*)pLocal1, (UNIT*)pArg1))
         {
             return 0;
         }
@@ -1454,7 +1527,7 @@ int CUNIT_IsUnitSelectable(void* pArg1, int nArg2, int nArg3, int nArg4, int nAr
         if (sub_0000000140336790())
         {
             tLocal5.p30 = sub_00000001403A8AB0(sub_000000014051D4C0());
-            return TargetingController::UnitTestSelect(tLocal5.p30, pLocal1, pArg1);
+            return ((TargetingController*)tLocal5.p30)->UnitTestSelect((UNIT*)pLocal1, (UNIT*)pArg1);
         }
     }
     else

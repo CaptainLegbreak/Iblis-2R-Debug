@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 28 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/ProgramTypes.h"
 #include <new>
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
@@ -193,7 +194,7 @@ struct TargetingController
 {
     UNIT* GetInteractionTarget(unsigned int);   // 0x00000001405E5630
     UNIT* GetLootTarget();                  // 0x00000001405E5800
-    static bool UnitTestSelect(void*, void*, void*);   // 0x00000001405E6090
+    bool UnitTestSelect(UNIT*, UNIT*);     // 0x00000001405E6090
 };
 struct Vector_143FC6DB0
 {
@@ -338,7 +339,7 @@ void sub_0000000143FC4110(Object_143FC4110* pArg1)
                 else
                 {
                     void* pLocal41 = sub_00000001403A8AB0(sub_000000014051D4C0());
-                    nLocal39 = (unsigned char)TargetingController::UnitTestSelect(pLocal41, pLocal2, pLocal36);
+                    nLocal39 = (unsigned char)((TargetingController*)pLocal41)->UnitTestSelect((UNIT*)pLocal2, (UNIT*)pLocal36);
                 }
             }
             if (!nLocal4 && !nLocal38 && !nLocal39)

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 30 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
@@ -436,6 +437,58 @@ void sub_00000001437D55F0(void*, size_t);   // 0x00000001437D55F0
 void operator delete(void*, unsigned long long);   // 0x00000001437D55F0
 extern "C" void* memcpy(void*, const void*, unsigned long long);
 
+struct Object_14069A5F0_2;
+struct Object_14069A5F0_3;
+struct Object_140384160_in9A5F0
+{
+    Object_140384160_in9A5F0(void*);   // 0x0000000140384160
+    Object_140384160_in9A5F0(const Object_140384160_in9A5F0&);
+    void* _unk0x00[2];
+};
+#pragma pack(push, 1)
+struct Object_14069A5F0_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                  // 0x08
+    char _unk0x09[0x18B];
+    void* p194;                         // 0x194
+    char _unk0x19C[0x4];
+    int n1A0;                           // 0x1A0
+    char _unk0x1A4[0x24];
+    void* p1C8;                         // 0x1C8
+    char _unk0x1D0[0x4];
+    int n1D4;                           // 0x1D4
+};
+#pragma pack(pop)
+struct Object_14069A5F0_2
+{
+    long long _unk0x00[6];
+};
+#pragma pack(push, 1)
+struct Object_14069A5F0_3
+{
+    char _unk0x00[0xD0];
+    unsigned char nD0;                  // 0xD0
+    char _unk0xD1[0x6B];
+    unsigned long long n13C;            // 0x13C
+    char _unk0x144[0x11C];
+};
+#pragma pack(pop)
+struct Object_14069A5F0_4
+{
+    void* _unk0x00[2];
+};
+struct Object_14069A5F0_5
+{
+    void* _unk0x00[2];
+};
+extern char g_0000000145C6DC3A[];   // 0x0000000145C6DC3A
+struct Group_14069A5F0_5
+{
+    Object_14069A5F0_2 tLocal5;
+    Object_14069A5F0_3 tLocal6;
+};
+
 // 0x0000000140699B60
 float sub_0000000140699B60(HireablesPanel* pThis)
 {
@@ -522,6 +575,40 @@ void sub_000000014069A200(HireablesPanel* pThis)
     {
         sub_00000001404035E0(18, 0);
     }
+}
+
+// 0x000000014069A5F0
+void HireablesPanel::Draw() const
+{
+#line 251 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_14069A5F0_1*)this)->n08), strlen((const char*)c_str(&((Object_14069A5F0_1*)this)->n08)));
+    if (((Object_14069A5F0_1*)this)->n1D4 && sub_0000000143701630() - ((Object_14069A5F0_1*)this)->n1D4 >= ((Object_14069A5F0_1*)this)->n1A0 && !INVENTORYGetHandItem((D2InventoryStrc*)UnitGetInventoryEx((UNIT*)UnitGetControl(UnitGetControlIndex()), (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireablesPanel.cpp", 254)))
+    {
+        void* pLocal4 = sub_00000001404D5BA0(54, 1);
+        if (pLocal4)
+        {
+            Object_14069A5F0_2 tText;
+            Object_14069A5F0_3 tOptions;
+            sub_0000000140339830(&tText);
+            sub_00000001404109E0(&tText, StrGetStringById(0x58A3), pLocal4);
+            sub_000000014033D8E0(&tText, ((void*(*)(Object_140384160_in9A5F0))StrGetStringByKey)(Object_140384160_in9A5F0((void*)"newline")));
+            sub_000000014033D8E0(&tText, StrGetStringById(0x58A2));
+            sub_000000014040DFB0((Object_14040DFB0*)(&tOptions));
+            tOptions.nD0 = 0;
+            tOptions.n13C = (unsigned long long)((Object_14069A5F0_1*)this)->p194;
+            void* pLocal7 = ((Object_14069A5F0_1*)this)->p1C8;
+            Object_14069A5F0_4 tLocal9;
+            Object_14069A5F0_5 tLocal8;
+            tLocal9 = *(Object_14069A5F0_4*)sub_000000014069E3F0(pLocal7, &tLocal8);
+            void* pLocal10 = c_str(&tText);
+            Object_14069A5F0_4 tLocal11;
+            tLocal11 = tLocal9;
+            sub_000000014158FB40(pLocal10, &tLocal11, &tOptions, g_0000000145C6DC3A);
+            ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tText));
+        }
+    }
+    ((HireablesPanel*)this)->Draw_1415B0380();
 }
 
 // 0x000000014069A870
@@ -1195,4 +1282,4 @@ void sub_000000014069E8A0(Object_14069E8A0* pArg1)
     pArg1->p10 = (void*)((long long)pArg1->p10 | 0x8000000000000000ULL);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140699C00, 0x000000014069A5F0, 0x000000014069E1C0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140699C00, 0x000000014069E1C0

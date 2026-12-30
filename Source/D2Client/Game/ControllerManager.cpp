@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 203 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/ProgramTypes.h"
 #include "D2R/SharedPointers.h"
 #include <new>
@@ -239,6 +240,16 @@ struct TargetingController;
 struct Temp_140335510;
 struct Vector_140531BC0;
 struct sub_00000001403FF9C0_Value;
+struct AutoGoldManager
+{
+    void UpdateAutoGold(UNIT*, unsigned long);   // 0x00000001405EF740
+};
+struct ControllerManager
+{
+    void Update();                         // 0x000000014051DCC0
+    void UpdateFreeTarget(unsigned long, UNIT*);   // 0x00000001405247A0
+    void UpdateSkillHold(unsigned int, unsigned long);   // 0x00000001405256A0
+};
 
 enum
 {
@@ -1622,8 +1633,8 @@ struct TargetingController
     UNIT* GetInteractionTarget(unsigned int);   // 0x00000001405E5630
     bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
     UNIT_TARGET_TYPE GetUnitTargetType(UNIT*, UNIT*);   // 0x00000001405E9E40
-    static void LookupSkillTarget(void*, void*, unsigned char, Object_1405E5BD0_3*, Object_1405E5BD0_4*);   // 0x00000001405E5BD0
-    static bool UnitTestSelect(Object_1405E6090_3*, void*, UNIT*);   // 0x00000001405E6090
+    void LookupSkillTarget(UNIT*, bool, float*, float*);   // 0x00000001405E5BD0
+    bool UnitTestSelect(UNIT*, UNIT*);     // 0x00000001405E6090
 };
 struct Temp_140335510
 {
@@ -1707,6 +1718,115 @@ static bool sub_00000001405325D0(Object_1405325D0* pArg1, ...);
 
 extern "C" float roundf(float);
 extern "C" float cosf(float);
+
+struct Element_1405319C0;
+struct Object_142A47E70;
+struct Object_14051DCC0_1
+{
+    char _unk0x00[0x1950];
+    unsigned char n1950;                // 0x1950
+    char _unk0x1951[0x5BF];
+    int n1F10;                          // 0x1F10
+};
+struct Object_14051DCC0_2
+{
+    char _unk0x00[0x18];
+    int n18;                            // 0x18
+    char _unk0x1C[0x70];
+    unsigned char n8C;                  // 0x8C
+};
+struct Array_1405319C0_in1DCC0
+{
+    Element_1405319C0& operator[](unsigned long long);   // 0x00000001405319C0
+    void* _unk0x00[1];
+};
+extern unsigned char g_0000000149965121;   // 0x0000000149965121
+
+struct Element_140531BC0;
+struct Object_1405247A0_3;
+struct Object_1405247A0_1
+{
+    char _unk0x00[0x1950];
+    unsigned char n1950;                // 0x1950
+    char _unk0x1951[0x647];
+    float f1F98;                        // 0x1F98
+    float f1F9C;                        // 0x1F9C
+    char _unk0x1FA0[0x748];
+    unsigned char n26E8;                // 0x26E8
+};
+struct Object_1405247A0_2
+{
+    float f00;                          // 0x00
+    float f04;                          // 0x04
+    Object_1405247A0_3* p08;            // 0x08
+    float f10;                          // 0x10
+    float f14;                          // 0x14
+    int n18;                            // 0x18
+    int n1C;                            // 0x1C
+    void* p20;                          // 0x20
+    float f28;                          // 0x28
+    float f2C;                          // 0x2C
+};
+struct Object_1405247A0_3
+{
+    char _unk0x00[0x4];
+    float f04;                          // 0x04
+    float f08;                          // 0x08
+    unsigned char n0C;                  // 0x0C
+    char _unk0x0D[0x17];
+    int n24;                            // 0x24
+    char _unk0x28[0x24];
+    int n4C;                            // 0x4C
+};
+struct Object_1405247A0_4
+{
+    char _unk0x00[0x31];
+    unsigned char n31;                  // 0x31
+};
+struct Array_1405319C0_in247A0
+{
+    Element_1405319C0& operator[](unsigned long long);   // 0x00000001405319C0
+    void* _unk0x00[1];
+};
+struct Vector_140531BC0_in247A0
+{
+    Element_140531BC0& operator[](unsigned long long);   // 0x0000000140531BC0
+    void* _unk0x00[1];
+};
+
+struct Object_1405256A0_1
+{
+    char _unk0x00[0x1950];
+    unsigned char n1950;                // 0x1950
+    char _unk0x1951[0xD97];
+    unsigned char n26E8;                // 0x26E8
+};
+struct Object_1405256A0_2
+{
+    int n00;                            // 0x00
+    char _unk0x04[0x14];
+    unsigned char n18;                  // 0x18
+    unsigned char n19;                  // 0x19
+};
+struct Object_1405256A0_3
+{
+    char _unk0x00[0x20];
+    unsigned char n20;                  // 0x20
+    char _unk0x21[0x3];
+    int n24;                            // 0x24
+    char _unk0x28[0x24];
+    int n4C;                            // 0x4C
+};
+struct Array_1405319C0_in256A0
+{
+    Element_1405319C0& operator[](unsigned long long);   // 0x00000001405319C0
+    void* _unk0x00[1];
+};
+struct Vector_140531BC0_in256A0
+{
+    Element_140531BC0& operator[](unsigned long long);   // 0x0000000140531BC0
+    void* _unk0x00[1];
+};
 
 // 0x000000014051D540
 void sub_000000014051D540(Object_14040F760* pArg1)
@@ -1823,6 +1943,40 @@ void sub_000000014051D8E0(Object_14040F760* pArg1)
     sub_0000000140530AA0(&tLocal4);
 }
 
+// 0x000000014051DCC0
+void ControllerManager::Update()
+{
+#line 672 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+    ZoneScoped;
+    if (g_0000000149965120)
+    {
+        sub_0000000140521380((Object_14040F760*)this);
+        sub_0000000140521920((Object_1405E48C0*)this);
+    }
+    if (g_0000000149965121)
+    {
+        sub_0000000140521AB0((Object_14040F760*)this);
+    }
+    int nLocal2 = sub_0000000140369110() - ((Object_14051DCC0_1*)this)->n1F10;
+    ((Object_14051DCC0_1*)this)->n1F10 = sub_0000000140369110();
+    int nLocal3 = 0;
+    for (; nLocal3 < 8; ++nLocal3)
+    {
+        if (sub_0000000140404390() || sub_00000001404032B0(3) || (!sub_0000000140336790() && !sub_0000000142A47E70((Object_142A47E70*)sub_0000000140452FF0())))
+        {
+            void* pLocal4 = &((Object_14051DCC0_1*)this)->n1950;
+            Object_14051DCC0_2* pLocal5 = (Object_14051DCC0_2*)&((Array_1405319C0_in1DCC0*)pLocal4)->operator[]((long long)nLocal3);
+            sub_0000000140521330((Object_140521330*)pLocal5);
+            pLocal5->n18 = -1;
+            sub_00000001405211E0((Object_1405211E0_1*)(&pLocal5->n8C));
+        }
+        if (UnitGetControl(nLocal3))
+        {
+            sub_0000000140524F40((Object_140524F40*)this, nLocal3, nLocal2);
+        }
+    }
+}
+
 // 0x000000014051DE20
 void sub_000000014051DE20(Object_1403A8960* pArg1, unsigned int nArg2, void* pArg3)
 {
@@ -1844,7 +1998,7 @@ void sub_000000014051DE20(Object_1403A8960* pArg1, unsigned int nArg2, void* pAr
             float fLocal7 = 0.0f;
             float fLocal8 = 0.0f;
             void* pLocal9 = pArg1;
-            TargetingController::LookupSkillTarget(pLocal9, pLocal5, 0, (Object_1405E5BD0_3*)(&fLocal7), (Object_1405E5BD0_4*)(&fLocal8));
+            ((TargetingController*)pLocal9)->LookupSkillTarget((UNIT*)pLocal5, false, &fLocal7, &fLocal8);
             void* pLocal10 = pArg1;
             unsigned char nLocal11 = (unsigned char)sub_00000001405E8020(pLocal10, nArg2, fLocal7, fLocal8);
             void* pLocal12 = &pArg1->n26E8;
@@ -3038,7 +3192,6 @@ struct Vector_140531BC0_in21AB0
     Object_14051EFF0& operator[](unsigned long long);   // 0x0000000140531BC0
     void* _unk0x00[1];
 };
-extern unsigned char g_0000000149965121;   // 0x0000000149965121
 extern void* g_0000000149965130;   // 0x0000000149965130
 void* View(Object_14035E5A0*, void*);   // 0x000000014035E6F0
 int DataTablesGetNumSkills(unsigned char);   // 0x00000001404D4850
@@ -3701,7 +3854,7 @@ void sub_0000000140523E10(Object_14040F760* pArg1, unsigned int nArg2, void* pAr
     float fLocal1 = 0.0f;
     float fLocal2 = 0.0f;
     void* pLocal3 = pArg1;
-    TargetingController::LookupSkillTarget(pLocal3, pArg3, 1, (Object_1405E5BD0_3*)&fLocal1, (Object_1405E5BD0_4*)&fLocal2);
+    ((TargetingController*)pLocal3)->LookupSkillTarget((UNIT*)pArg3, true, &fLocal1, &fLocal2);
     void* pLocal4 = &pArg1->n1950;
     Object_140523E10_2* pLocal5 = (Object_140523E10_2*)&((Array_1405319C0*)pLocal4)->operator[]((unsigned long long)nArg2);
     if (sub_0000000140336790())
@@ -3886,6 +4039,84 @@ void sub_0000000140524260(Object_14051F820* pArg1, unsigned int nArg2, unsigned 
     }
 }
 
+// 0x00000001405247A0
+void ControllerManager::UpdateFreeTarget(unsigned long nArg2, UNIT* pArg3)
+{
+#line 1943 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+    ZoneScoped;
+    int nLocal2 = sub_000000014039CF70(pArg3);
+    void* pLocal3 = &((Object_1405247A0_1*)this)->n1950;
+    Object_1405247A0_2 tLocal4;
+    tLocal4.p08 = (Object_1405247A0_3*)&((Array_1405319C0_in247A0*)pLocal3)->operator[]((unsigned long long)(unsigned int)nLocal2);
+    int nLocal5 = sub_000000014051F970((Object_1403A8960*)this, nLocal2);
+    if (nLocal5 > 0 && !tLocal4.p08->n4C)
+    {
+        tLocal4.f14 = 0.0f;
+        tLocal4.f10 = 0.0f;
+        void* pLocal6 = this;
+        ((TargetingController*)pLocal6)->LookupSkillTarget(pArg3, false, &tLocal4.f14, &tLocal4.f10);
+        void* pLocal7 = this;
+        sub_0000000140533B70((Object_140533B70*)pLocal7, tLocal4.f14, tLocal4.f10);
+        sub_00000001405259C0((Object_1403A8960*)this, nLocal2, 1);
+    }
+    if (tLocal4.p08->n4C == 1)
+    {
+        void* pLocal8 = this;
+        sub_0000000140533680((Object_140533680_1*)pLocal8, (Object_140533680*)(&tLocal4));
+        if (tLocal4.p08->f04 != 0.0f || tLocal4.p08->f08 != 0.0f)
+        {
+            tLocal4.n18 = (int)tLocal4.f00;
+            tLocal4.n1C = (int)tLocal4.f04;
+            sub_0000000140522B00(this, 0, &tLocal4.p08->n0C, (Object_140522B00_1*)&tLocal4.n18, (Object_140522B00_2*)&tLocal4.n1C);
+            tLocal4.f28 = (float)nArg2 * ((Object_1405247A0_1*)this)->f1F98 * ((float)tLocal4.n18 - tLocal4.f00) + tLocal4.f00;
+            tLocal4.f2C = (float)nArg2 * ((Object_1405247A0_1*)this)->f1F98 * ((float)tLocal4.n1C - tLocal4.f04) + tLocal4.f04;
+            void* pLocal9 = &((Object_1405247A0_1*)this)->n26E8;
+            if (((Object_1405247A0_4*)&((Vector_140531BC0_in247A0*)pLocal9)->operator[]((long long)tLocal4.p08->n24))->n31)
+            {
+                void* pLocal10 = this;
+                void* pLocal11 = sub_00000001405E4FF0((TargetingController*)pLocal10, nLocal2);
+                if (pLocal11)
+                {
+                    void* pLocal12;
+                    ((void(*)(UNIT*, Object_140391BE0*))sub_0000000140391BE0)((UNIT*)pLocal11, (Object_140391BE0*)(&pLocal12));
+                    tLocal4.p20 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal4.f28), (Object_140388C40_2*)(&pLocal12));
+                    float fLocal13 = ((float(*)(Object_140508E30*))sub_0000000140508E30)((Object_140508E30*)(&tLocal4.p20));
+                    void* pLocal14 = sub_0000000140534B10((Object_140534B10*)(&tLocal4.p20));
+                    tLocal4.p20 = pLocal14;
+                    void* pLocal15 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal4.f28), (Object_140388C40_2*)(&tLocal4));
+                    void* pLocal16 = sub_0000000140534B10((Object_140534B10*)(&pLocal15));
+                    if (0.0f > ((float(*)(Object_140508DE0*, Object_140508DE0_1*))sub_0000000140508DE0)((Object_140508DE0*)(&tLocal4.p20), (Object_140508DE0_1*)(&pLocal16)))
+                    {
+                        void* pLocal17 = sub_0000000140388AC0((float)nArg2 * fLocal13 * ((Object_1405247A0_1*)this)->f1F9C, (Object_140388AC0_1*)(&tLocal4.p20));
+                        sub_0000000140532D40((Object_140532D40*)&tLocal4.f28, (Object_140532D40_1*)&pLocal17);
+                    }
+                }
+            }
+            void* pLocal18 = this;
+            sub_00000001405E7BC0((Object_1405E7BC0_2*)pLocal18, nLocal2, (void*)(*(long long*)((char*)&tLocal4 + 40)));
+        }
+        else
+        {
+            void* pLocal19 = &((Object_1405247A0_1*)this)->n26E8;
+            if (((Object_1405247A0_4*)&((Vector_140531BC0_in247A0*)pLocal19)->operator[]((long long)tLocal4.p08->n24))->n31)
+            {
+                void* pLocal20 = this;
+                void* pLocal21 = sub_00000001405E4FF0((TargetingController*)pLocal20, nLocal2);
+                if (pLocal21)
+                {
+                    void* pLocal22;
+                    ((void(*)(UNIT*, Object_140391BE0*))sub_0000000140391BE0)((UNIT*)pLocal21, (Object_140391BE0*)(&pLocal22));
+                    void* pLocal23 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal4), (Object_140388C40_2*)(&pLocal22));
+                    void* pLocal24 = sub_0000000140388AC0((float)nArg2 * ((Object_1405247A0_1*)this)->f1F9C, (Object_140388AC0_1*)(&pLocal23));
+                    void* pLocal25 = sub_0000000140388C40((Object_140388C40_1*)(&tLocal4), (Object_140388C40_2*)(&pLocal24));
+                    void* pLocal26 = this;
+                    sub_00000001405E7BC0((Object_1405E7BC0_2*)pLocal26, nLocal2, pLocal25);
+                }
+            }
+        }
+    }
+}
+
 // 0x0000000140524C80
 bool sub_0000000140524C80(Object_1403A8960* pArg1, Object_140524C80* pArg2, UNIT* pArg3)
 {
@@ -3941,7 +4172,7 @@ void sub_0000000140524F40(Object_140524F40* pArg1, unsigned int nArg2, unsigned 
     {
         int nLocal5 = UnitGetMode((UNIT const*)pLocal3);
         void* pLocal6 = &pArg1->n1918;
-        UpdateAutoGold((Object_1405EF740_1*)pLocal6, pLocal3, pArg1->n1F10);
+        ((AutoGoldManager*)pLocal6)->UpdateAutoGold((UNIT*)pLocal3, pArg1->n1F10);
         Object_140522B00_2 tLocal8;
         if (sub_0000000140336790())
         {
@@ -4055,10 +4286,75 @@ void sub_0000000140524F40(Object_140524F40* pArg1, unsigned int nArg2, unsigned 
     }
     if (pLocal2->n1C != -1 && nLocal27 > 0 && nArg3 > 0)
     {
-        UpdateSkillHold((Object_1403A8960*)pArg1, nArg2, nArg3);
+        ((ControllerManager*)pArg1)->UpdateSkillHold(nArg2, nArg3);
     }
     sub_0000000140520240((Object_1403A8960*)pArg1, nArg2);
     RumbleManager::Update((Object_1419FC8B0_1*)(&pArg1->n39BE0));
+}
+
+// 0x00000001405256A0
+void ControllerManager::UpdateSkillHold(unsigned int nArg2, unsigned long nArg3)
+{
+#line 460 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
+    ZoneScoped;
+    void* pLocal2 = &((Object_1405256A0_1*)this)->n1950;
+    Object_1405256A0_3* pLocal3 = (Object_1405256A0_3*)&((Array_1405319C0_in256A0*)pLocal2)->operator[]((unsigned long long)(unsigned int)nArg2);
+    void* pLocal4 = UnitGetControl(nArg2);
+    if (pLocal4)
+    {
+        int nLocal5 = 0;
+        if (sub_0000000140336790())
+        {
+            void* pLocal6 = &((Object_1405256A0_1*)this)->n26E8;
+            nLocal5 = ((Object_1405256A0_2*)&((Vector_140531BC0_in256A0*)pLocal6)->operator[]((long long)pLocal3->n24))->n00;
+        }
+        switch (nLocal5)
+        {
+        case 2:
+            UpdateFreeTarget(nArg3, (UNIT*)pLocal4);
+            break;
+        case 0:
+        {
+            float fLocal7 = 0.0f;
+            float fLocal8 = 0.0f;
+            unsigned short nLocal9 = sub_00000001403682C0();
+            sub_0000000140525A80((Object_14040F760*)this, nArg2, (unsigned char*)(&nLocal9));
+            void* pLocal10 = this;
+            ((TargetingController*)pLocal10)->LookupSkillTarget((UNIT*)pLocal4, true, &fLocal7, &fLocal8);
+                void* pLocal12;
+                void* pLocal11;
+            if (sub_0000000140336790() && ((pLocal11 = &((Object_1405256A0_1*)this)->n26E8, ((Object_1405256A0_2*)&((Vector_140531BC0_in256A0*)pLocal11)->operator[]((long long)pLocal3->n24))->n18) || (pLocal12 = &((Object_1405256A0_1*)this)->n26E8, ((Object_1405256A0_2*)&((Vector_140531BC0_in256A0*)pLocal12)->operator[]((long long)pLocal3->n24))->n19)))
+            {
+                SELECT_ClearSelection(nArg2);
+            }
+            int nLocal13 = pLocal3->n20 ? 8 : 10;
+            if (!sub_0000000140336790())
+            {
+                nLocal13 = pLocal3->n20 ? 15 : 17;
+            }
+            if (sub_000000014051EE80(this, pLocal3->n24))
+            {
+                if (!*(unsigned char*)((char*)&nLocal9 + 0))
+                {
+                    ((void(*)(void*, int, int, int, unsigned short))sub_000000014049F820)(pLocal4, nLocal13, (int)fLocal7, (int)fLocal8, nLocal9);
+                }
+            }
+            else
+            {
+                ((void(*)(void*, int, int, int, unsigned short))sub_000000014049F820)(pLocal4, nLocal13, (int)fLocal7, (int)fLocal8, nLocal9);
+            }
+            break;
+        }
+        case 5:
+        {
+            int nLocal14 = sub_000000014051F970((Object_1403A8960*)this, nArg2);
+            if (nLocal14 > 0 && !pLocal3->n4C)
+            {
+                sub_00000001405259C0((Object_1403A8960*)this, nArg2, 3);
+            }
+        }
+        }
+    }
 }
 
 // 0x00000001405259C0
@@ -5675,4 +5971,4 @@ void sub_0000000140535770(Object_14051EFF0* pArg1, void* pArg2)
     ++pArg1->n08;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014051DCC0, 0x00000001405247A0, 0x00000001405256A0, 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0, 0x0000000140535250
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0, 0x0000000140535250

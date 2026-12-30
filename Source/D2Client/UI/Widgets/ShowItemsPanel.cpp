@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 3 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <intrin.h>
 #include "D2Client/WidgetsPrivate.h"
 #include "D2UI/Widgets.h"
@@ -19,6 +20,30 @@ struct Object_143F926B0
 };
 extern char g_00000001489D5670[];   // 0x00000001489D5670
 
+
+struct Object_143F924D0_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                  // 0x08
+};
+
+// 0x0000000143F924D0
+void ShowItemsPanel::Draw() const
+{
+#line 20 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ShowItemsPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_143F924D0_1*)this)->n08), strlen((const char*)c_str(&((Object_143F924D0_1*)this)->n08)));
+    if (sub_0000000140336790())
+    {
+        sub_0000000143FC3C70(sub_0000000143FC3BF0());
+    }
+    else
+    {
+        sub_0000000143FBF6E0(sub_0000000143FBF660());
+    }
+    sub_0000000140406AA0();
+    ((ShowItemsPanel*)this)->Draw_1415B0380();
+}
 
 // 0x0000000143F92590
 void sub_0000000143F92590(ShowItemsPanel* pThis)
@@ -84,4 +109,4 @@ void* sub_0000000143F92AD0(ShowItemsPanel* pThis, void* pArg2, void* pArg3)
     return pThis;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F924D0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

@@ -5324,14 +5324,21 @@ struct Object_143EC8940_1
     long long n18;                          // 0x18
 };
 
+// libvpx's (vpx/vpx_image.h); the names are its own
+enum vpx_img_fmt
+{
+    VPX_IMG_FMT_I420 = 0x102,
+    VPX_IMG_FMT_I444 = 0x106
+};
 struct vpx_image
 {
-    int fmt;                                // 0x00
+    vpx_img_fmt fmt;                        // 0x00
     char _unk0x04[0x14];
-    unsigned int n18;                       // 0x18
-    unsigned int n1C;                       // 0x1C
-    char _unk0x20[0x30];
-    int a50[1];                             // 0x50
+    unsigned int d_w;                       // 0x18
+    unsigned int d_h;                       // 0x1C
+    char _unk0x20[0x10];
+    unsigned char* planes[4];               // 0x30
+    int stride[4];                          // 0x50
 };
 
 struct Object_143FB35E0

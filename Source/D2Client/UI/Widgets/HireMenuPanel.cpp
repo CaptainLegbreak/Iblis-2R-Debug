@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2R/GlobalInitParams.h"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
@@ -189,6 +190,27 @@ extern char g_00000001489D3DB0[];   // 0x00000001489D3DB0
 int sub_000000014057A700(char (&)[300], const char*, ...);   // 0x000000014057A700
 // iblis: differs the caller's types
 
+
+struct Object_143F8D600_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                  // 0x08
+};
+
+// 0x0000000143F8D600
+void HireMenuPanel::Draw() const
+{
+#line 84 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\HireMenuPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_143F8D600_1*)this)->n08), strlen((const char*)c_str(&((Object_143F8D600_1*)this)->n08)));
+    void* pLocal4 = sub_0000000140512880();
+    unsigned int nLocal5 = UnitGetControlIndex();
+    if (sub_00000001408C2C60(pLocal4, nLocal5, 2))
+    {
+        sub_0000000143F8EB20((HireMenuPanel*)this);
+    }
+    ((HireMenuPanel*)this)->Draw_1415B0380();
+}
 
 // 0x0000000143F8D7B0
 void sub_0000000143F8D7B0(HireMenuPanel* pThis)
@@ -522,4 +544,4 @@ void* sub_0000000143F8F7A0(HireMenuPanel* pThis, void* pArg2, void* pArg3)
     return pThis;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143F8D600
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

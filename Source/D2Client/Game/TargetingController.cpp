@@ -526,7 +526,10 @@ struct TargetingBestArray
 };
 struct TargetingController
 {
-    enum UNIT_TARGET_TYPE : int;
+    enum UNIT_TARGET_TYPE : int
+    {
+        UNIT_TARGET_TYPE_INVALID = -1
+    };
 
     char _unk0x000[0xC20];
     unsigned char nC20;                     // 0xC20
@@ -542,8 +545,8 @@ struct TargetingController
     bool SkillCanTarget(SKILL_TYPE);   // 0x00000001405E5950
     UNIT* GetLootTarget();                  // 0x00000001405E5800
     UNIT_TARGET_TYPE GetUnitTargetType(UNIT*, UNIT*);   // 0x00000001405E9E40
-    static void LookupSkillTarget(void*, void*, unsigned char, Object_1405E5BD0_3*, Object_1405E5BD0_4*);   // 0x00000001405E5BD0
-    static bool UnitTestSelect(Object_1405E6090_3*, void*, UNIT*);   // 0x00000001405E6090
+    void LookupSkillTarget(UNIT*, bool, float*, float*);   // 0x00000001405E5BD0
+    bool UnitTestSelect(UNIT*, UNIT*);     // 0x00000001405E6090
 };
 struct Vec2_1405E81A0
 {
@@ -596,6 +599,109 @@ void sub_00000001405EEC60(Object_1405EEC60_1* pArg1, float fArg2);
 bool D2_ReportSizeComparison(bcErrorRecord* pSite, const Size* pValue, const Size* pSize);
 extern "C" float acosf(float);
 extern "C" void __stosb(unsigned char*, unsigned char, unsigned long long);
+
+struct Object_1405E5BD0_1
+{
+    double f00;                         // 0x00
+    void* p08;                          // 0x08
+    float f10;                          // 0x10
+    float f14;                          // 0x14
+    float f18;                          // 0x18
+    float f1C;                          // 0x1C
+    float f20;                          // 0x20
+    float f24;                          // 0x24
+    void* p28;                          // 0x28
+    float f30;                          // 0x30
+    int _unk0x34;
+};
+struct Object_1405E5BD0_2
+{
+    char _unk0x00[0xC];
+    float f0C;                          // 0x0C
+    char _unk0x10[0x8];
+    unsigned char n18;                  // 0x18
+    char _unk0x19[0x13];
+    float f2C;                          // 0x2C
+};
+struct Object_1405E5BD0_3
+{
+    float f00;                          // 0x00
+};
+struct Object_1405E5BD0_4
+{
+    float f00;                          // 0x00
+};
+struct Object_1405E5BD0_5
+{
+    float f00;                          // 0x00
+};
+struct Object_1405E5BD0_6
+{
+    void* _unk0x00[8];
+};
+struct Object_1405E5BD0_7
+{
+    float f00;                          // 0x00
+};
+
+struct Element_1405EE350;
+struct Object_1405E6090_1
+{
+    char _unk0x00[0x58];
+    int n58;                            // 0x58
+};
+struct Object_1405E6090_2
+{
+    char _unk0x00[0x4];
+    int n04;                            // 0x04
+};
+struct Object_1405E6090_3
+{
+    char _unk0x00[0xC];
+    unsigned char n0C;                  // 0x0C
+    char _unk0x0D[0xBFF];
+    int nC0C;                           // 0xC0C
+    char _unk0xC10[0x10];
+    unsigned char nC20;                 // 0xC20
+    char _unk0xC21[0xB77];
+    unsigned char n1798;                // 0x1798
+    char _unk0x1799[0xB3];
+    unsigned char n184C;                // 0x184C
+    char _unk0x184D[0x7];
+    float f1854;                        // 0x1854
+};
+struct Object_1405E6090_4
+{
+    char _unk0x00[0x4];
+    unsigned short n04;                 // 0x04
+    unsigned short n06;                 // 0x06
+};
+struct Object_1405E6090_5
+{
+    char _unk0x00[0x4];
+    int n04;                            // 0x04
+};
+struct Object_1405E6090_6
+{
+    void* p00;                          // 0x00
+    float f08;                          // 0x08
+};
+struct Object_1405E6090_7
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+};
+struct Object_1405E6090_8
+{
+    int n00;                            // 0x00
+    int n04;                            // 0x04
+    float f08;                          // 0x08
+};
+struct Array_1405EE350_inE6090
+{
+    Element_1405EE350& operator[](unsigned long long);   // 0x00000001405EE350
+    void* _unk0x00[1];
+};
 
 // 0x00000001405E48C0
 void sub_00000001405E48C0(Object_1405E48C0* pArg1, void* pArg2)
@@ -897,6 +1003,76 @@ unsigned char sub_00000001405E5B30(TargetingController* pArg1, int nArg2)
     return 1;
 }
 
+// 0x00000001405E5BD0
+void TargetingController::LookupSkillTarget(UNIT* pArg2, bool nArg3, float* pArg4, float* pArg5)
+{
+#line 1293 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
+    if (sub_0000000140336790())
+    {
+        void* pLocal2 = sub_000000014051D4C0();
+        int nLocal3 = sub_000000014039CF70(pArg2);
+        void* pLocal4;
+        Object_1405E5BD0_1 tLocal5;
+        sub_000000014051F820((Object_14051F820*)pLocal2, pArg2, (D2CoordFStrc*)(&pLocal4), (D2PointFStrc*)(&tLocal5.p28));
+        tLocal5.p08 = sub_00000001405E4FF0((TargetingController*)this, nLocal3);
+        Object_1405E5BD0_2* pLocal6 = (Object_1405E5BD0_2*)sub_000000014051FF90((Object_1403A8960*)pLocal2, nLocal3);
+        if (pLocal6)
+        {
+            if (tLocal5.p08 && !pLocal6->n18 && !sub_000000014051F970((Object_1403A8960*)pLocal2, nLocal3))
+            {
+                ((void(*)(UNIT*, Object_140391BE0*))sub_0000000140391BE0)((UNIT*)tLocal5.p08, (Object_140391BE0*)(&tLocal5.f10));
+                ((Object_1405E5BD0_3*)pArg4)->f00 = tLocal5.f10;
+                ((Object_1405E5BD0_4*)pArg5)->f00 = tLocal5.f14;
+            }
+            else
+            {
+                ((void(*)(void*, void*, void*, void*, void*))sub_00000001405EA340)(this, &tLocal5.f18, pArg2, pLocal4, tLocal5.p28);
+                ((Object_1405E5BD0_3*)pArg4)->f00 = tLocal5.f18;
+                ((Object_1405E5BD0_4*)pArg5)->f00 = tLocal5.f1C;
+            }
+        }
+        if (nArg3)
+        {
+            tLocal5.f20 = ((Object_1405E5BD0_3*)pArg4)->f00;
+            tLocal5.f24 = ((Object_1405E5BD0_4*)pArg5)->f00;
+            void* pLocal7;
+            float fLocal8;
+            ((void(*)(void*, void*, int, void*, void*, void*))sub_00000001405EA160)(this, &pLocal7, nLocal3, (void*)(*(long long*)((char*)&tLocal5 + 32)), pLocal4, &fLocal8);
+            *(void**)&tLocal5.f00 = pLocal7;
+            float fLocal9 = sub_000000014051FA70((Object_1403A8960*)pLocal2, pArg2, 0);
+            float fLocal10 = fLocal9 - pLocal6->f0C;
+            float fLocal11 = 0.0f;
+            float fLocal12 = ((Object_1405E5BD0_5*)sub_0000000140547790(&fLocal11, &fLocal10))->f00;
+            if (pLocal6 && pLocal6->f2C > 0.0f && fLocal12 > fLocal8)
+            {
+                float fLocal13 = 0.0872664675f;
+                tLocal5.f30 = 2.0f;
+                float fLocal14 = fLocal8 + 2.0f;
+                float fLocal15 = ((Object_1405E5BD0_5*)sub_0000000140547790(&fLocal12, &fLocal14))->f00;
+                Object_1405E5BD0_6 tLocal16;
+                sub_00000001405EE000((Object_1405EE000*)(&tLocal16), &tLocal5.p28, this, &pArg2, &pLocal4, &nLocal3, &fLocal15, &tLocal5);
+                float fLocal17 = ((Object_1405E5BD0_7*)sub_00000001405EDAB0(&fLocal13, &pLocal6->f2C))->f00;
+                for (; pLocal6->f2C >= fLocal17 && sub_000000014051FA70((Object_1403A8960*)pLocal2, pArg2, 0) > fLocal15; fLocal17 += 0.0872664675f)
+                {
+                    sub_00000001405EEC60((Object_1405EEC60_1*)&tLocal16, fLocal17);
+                    sub_00000001405EEC60((Object_1405EEC60_1*)&tLocal16, -fLocal17);
+                }
+            }
+            ((Object_1405E5BD0_3*)pArg4)->f00 = *(float*)&*(int*)((char*)&tLocal5 + 0);
+            ((Object_1405E5BD0_4*)pArg5)->f00 = *(float*)&*(int*)((char*)&tLocal5 + 4);
+        }
+    }
+    else
+    {
+        int nLocal18 = sub_0000000140536C90();
+        int nLocal19 = sub_0000000140536CA0();
+        ((void(*)(void*, void*))sub_0000000140368350)(&nLocal18, &nLocal19);
+        ((Object_1405E5BD0_3*)pArg4)->f00 = (float)nLocal18;
+        ((Object_1405E5BD0_4*)pArg5)->f00 = (float)nLocal19;
+    }
+}
+
 // 0x00000001405E6020
 float sub_00000001405E6020(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4)
 {
@@ -904,6 +1080,178 @@ float sub_00000001405E6020(TargetingController* pArg1, UNIT* pArg2, UNIT* pArg3,
     sub_0000000140391BE0(pArg3, (D2ScreenPosStrc*)(&pLocal1));
     int nLocal2 = pArg1->GetUnitTargetType((UNIT*)pArg2, (UNIT*)pArg3);
     return sub_00000001405E9990((Object_14040F760*)pArg1, pArg2, &pLocal1, nLocal2, nArg4);
+}
+
+// 0x00000001405E6090
+bool TargetingController::UnitTestSelect(UNIT* pArg2, UNIT* pArg3)
+{
+#line 483 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    ZoneScoped;
+    if (StatsGetState(pArg3, 146))
+    {
+        return false;
+    }
+    int nLocal3 = ((int(*)(UNIT*))UnitGetType)(pArg3);
+    if (nLocal3 != 5 && nLocal3 != 4 && !sub_000000014053D130(pArg3, UNITS_GetClientCoordX(pArg3) - sub_00000001403F3050(), UNITS_GetClientCoordY(pArg3) - sub_00000001403F3070(), 0, 0))
+    {
+        return false;
+    }
+    void* pLocal8 = (void*)sub_00000001405EEF90((char*)sub_000000014107FCD0());
+    if (!sub_0000000141422BB0(pLocal8, pArg3))
+    {
+        return false;
+    }
+    if (nLocal3 == 5)
+    {
+        Object_1405E6090_1* pLocal10 = (Object_1405E6090_1*)sub_000000014090B2D0((ROOM*)UnitGetRoom(pArg3), pArg3);
+        if (!pLocal10)
+        {
+            return false;
+        }
+        if (pLocal10->n58)
+        {
+            return false;
+        }
+    }
+    void* pLocal13 = sub_000000014051D4C0();
+    unsigned int nLocal14 = sub_000000014039CF70(pArg2);
+    float fLocal15 = sub_00000001405E6020((TargetingController*)this, pArg2, pArg3, 8);
+    UNIT_TARGET_TYPE targetType = GetUnitTargetType(pArg2, pArg3);
+#line 525 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp"
+    if (!BC_VERIFY(targetType != UNIT_TARGET_TYPE_INVALID, "The target type of the target is somehow invalid. This should never happen."))
+    {
+        return false;
+    }
+    if (sub_00000001405200D0((Object_1403A8960*)pLocal13, nLocal14) == 1)
+    {
+        Object_1405E6090_2* pLocal18 = (Object_1405E6090_2*)sub_000000014051FF90((Object_1403A8960*)pLocal13, nLocal14);
+        void* pLocal20;
+        void* pLocal19;
+        if (pLocal18 && (pLocal18->n04 == -1 || ((pLocal19 = &((Object_1405E6090_3*)this)->n1798, !(((Object_1405E6090_4*)&((Array_1405EE350_inE6090*)pLocal19)->operator[]((long long)pLocal18->n04))->n04 & 1 << targetType)) && (pLocal20 = &((Object_1405E6090_3*)this)->n1798, !(((Object_1405E6090_4*)&((Array_1405EE350_inE6090*)pLocal20)->operator[]((long long)pLocal18->n04))->n06 & 1 << targetType)))))
+        {
+            return false;
+        }
+        void* pLocal22;
+        ((void(*)(UNIT*, Object_140391BE0*))sub_0000000140391BE0)(pArg3, (Object_140391BE0*)(&pLocal22));
+        void* pLocal23 = sub_0000000140388C40((Object_140388C40_1*)(&pLocal22), (Object_140388C40_2*)(&((Object_1405E6090_3*)this)->n184C));
+        if (((float(*)(Object_140508E30*))sub_0000000140508E30)((Object_140508E30*)(&pLocal23)) > ((Object_1405E6090_3*)this)->f1854)
+        {
+            return false;
+        }
+    }
+    else
+    {
+        if (sub_00000001405200D0((Object_1403A8960*)pLocal13, nLocal14) == 3)
+        {
+            Object_1405E6090_5* pLocal25 = (Object_1405E6090_5*)sub_000000014051FF90((Object_1403A8960*)pLocal13, nLocal14);
+            if (pLocal25)
+            {
+                void* pLocal26;
+                void* pLocal27;
+                if (pLocal25->n04 == -1 || ((pLocal26 = &((Object_1405E6090_3*)this)->n1798, !(((Object_1405E6090_4*)&((Array_1405EE350_inE6090*)pLocal26)->operator[]((long long)pLocal25->n04))->n04 & 1 << targetType)) && (pLocal27 = &((Object_1405E6090_3*)this)->n1798, !(((Object_1405E6090_4*)&((Array_1405EE350_inE6090*)pLocal27)->operator[]((long long)pLocal25->n04))->n06 & 1 << targetType))))
+                {
+                    return false;
+                }
+                if (!sub_00000001405E6C70(this, pArg3, sub_0000000140520030((Object_1403A8960*)pLocal13, nLocal14)))
+                {
+                    return false;
+                }
+            }
+            fLocal15 = sub_00000001405E6020((TargetingController*)this, pArg2, pArg3, ((int(*)(UNIT*, const char*, int))UnitGetClassEx)(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 570));
+            int nLocal30;
+            if (fLocal15 == -1.0f && pLocal25 && (nLocal30 = sub_0000000140520030((Object_1403A8960*)pLocal13, nLocal14), nLocal30 != -1))
+            {
+                fLocal15 = sub_00000001405EAB80((TargetingController*)this, pArg2, pArg3, nLocal30);
+            }
+        }
+        else
+        {
+            int nLocal31 = -1;
+            if (((Object_1405E6090_3*)this)->nC0C < 256)
+            {
+                void* pLocal32;
+                ((void(*)(UNIT*, Object_140391BE0*))sub_0000000140391BE0)(pArg3, (Object_140391BE0*)(&pLocal32));
+                void* pLocal33 = pLocal32;
+                void* pLocal34 = &((Object_1405E6090_3*)this)->n0C;
+                ((Object_1405E6090_6*)&((Array_1405EE280*)pLocal34)->operator[]((long long)((Object_1405E6090_3*)this)->nC0C))->p00 = pLocal33;
+                void* pLocal35 = &((Object_1405E6090_3*)this)->n0C;
+                ((Object_1405E6090_6*)&((Array_1405EE280*)pLocal35)->operator[]((long long)((Object_1405E6090_3*)this)->nC0C))->f08 = fLocal15;
+                nLocal31 = ((Object_1405E6090_3*)this)->nC0C;
+                ++((Object_1405E6090_3*)this)->nC0C;
+            }
+            void* pLocal40;
+            void* pLocal39;
+            void* pLocal38;
+            void* pLocal41;
+            int nLocal36;
+            void* pLocal37;
+            if (fLocal15 == -1.0f && targetType == 2 && ((nLocal36 = ((int(*)(UNIT*, const char*, int))UnitGetClassEx)(pArg3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 601), nLocal36 == 194) || nLocal36 == 195 || nLocal36 == 547) && (pLocal37 = sub_000000014051D4C0(), sub_000000014051F820((Object_14051F820*)pLocal37, pArg2, (D2CoordFStrc*)(&pLocal38), (D2PointFStrc*)(&pLocal39)), ((void(*)(UNIT*, Object_140391BE0*))sub_0000000140391BE0)(pArg3, (Object_140391BE0*)(&pLocal40)), pLocal41 = sub_00000001405EF150((Object_1405EF150_2*)(&pLocal38), (D2PointFStrc*)(&pLocal40), 0.699999988f), pLocal40 = pLocal41, fLocal15 = sub_00000001405E9990((Object_14040F760*)this, pArg2, &pLocal40, targetType, 8), nLocal31 != -1))
+            {
+                void* pLocal42 = pLocal40;
+                void* pLocal43 = &((Object_1405E6090_3*)this)->n0C;
+                ((Object_1405E6090_6*)&((Array_1405EE280*)pLocal43)->operator[]((long long)nLocal31))->p00 = pLocal42;
+                void* pLocal44 = &((Object_1405E6090_3*)this)->n0C;
+                ((Object_1405E6090_6*)&((Array_1405EE280*)pLocal44)->operator[]((long long)nLocal31))->f08 = fLocal15;
+            }
+        }
+    }
+    if (fLocal15 != -1.0f)
+    {
+        if (targetType == 2 && sub_00000001409F8BB0(pArg3))
+        {
+            int nLocal45 = UnitGetMode(pArg3);
+            if (nLocal45 == 4)
+            {
+                return false;
+            }
+            else
+            {
+                if (nLocal45 == 5 || nLocal45 == 2)
+                {
+                    void* pLocal47 = UnitGetRoom(pArg3);
+                    Object_1405E6090_7 tLocal48;
+                    UNITS_GetCoords(pArg3, (D2CoordStrc*)(&tLocal48));
+                    int nLocal49 = GetCachedSizeX(pArg3);
+                    int nLocal50 = sub_00000001409F7240(pArg3);
+                    if (!COLLISION_CheckMaskWithSizeXY((ROOM*)pLocal47, tLocal48.n00, tLocal48.n04, nLocal49, nLocal50, 0x8180))
+                    {
+                        UNITS_ChangeAnimMode(pArg3, 2);
+                    }
+                    else
+                    {
+                        UNITS_ChangeAnimMode(pArg3, 5);
+                        return false;
+                    }
+                }
+            }
+        }
+        void* pLocal56;
+        int nLocal53;
+        void* pLocal54;
+        void* pLocal52;
+        int nLocal55;
+        if ((targetType != 2 || (targetType == 2 && sub_00000001409FF940(pArg2, pArg3))) && (pLocal52 = &((Object_1405E6090_3*)this)->nC20, nLocal53 = ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal52)->operator[]((long long)targetType))->n04, pLocal54 = &((Object_1405E6090_3*)this)->nC20, nLocal55 = ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal54)->operator[]((long long)targetType))->n00, pLocal56 = UnitGetFromId(nLocal55, nLocal53), !pLocal56))
+        {
+            int nLocal57 = UnitGetIdEx(pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\TargetingController.cpp", 673);
+            void* pLocal58 = &((Object_1405E6090_3*)this)->nC20;
+            ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal58)->operator[]((long long)targetType))->n00 = nLocal57;
+            int nLocal59 = pArg3->eType;
+            void* pLocal60 = &((Object_1405E6090_3*)this)->nC20;
+            ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal60)->operator[]((long long)targetType))->n04 = nLocal59;
+            void* pLocal61 = &((Object_1405E6090_3*)this)->nC20;
+            ((Object_1405E6090_8*)&((Array_1405EE2F0*)pLocal61)->operator[]((long long)targetType))->f08 = fLocal15;
+        }
+    }
+    sub_00000001405E6D20((TargetingController*)this, pArg2, pArg3);
+    if (nLocal3 == 2 && !sub_00000001409FF940(pArg2, pArg3))
+    {
+        return false;
+    }
+    if (fLocal15 == -1.0f)
+    {
+        return false;
+    }
+    return true;
 }
 
 // 0x00000001405E6C70
@@ -2419,4 +2767,4 @@ void sub_00000001405EEC60(Object_1405EEC60_1* pArg1, float fArg2)
     }
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001405E5BD0, 0x00000001405E6090, 0x00000001405EE1C0, 0x00000001405EE280, 0x00000001405EE2F0, 0x00000001405EE350, 0x00000001405EE3B0
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x00000001405EE1C0, 0x00000001405EE280, 0x00000001405EE2F0, 0x00000001405EE350, 0x00000001405EE3B0

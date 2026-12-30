@@ -414,7 +414,6 @@ void sub_00000001403B1960(Object_1403B1960_1* pArg1, void* pArg2);   // 0x000000
 void* sub_00000001403B1B50(Object_1403B1580* pArg1, Object_1403B0060* pArg2);   // 0x00000001403B1B50
 
 // AutoGoldManager.cpp
-void UpdateAutoGold(Object_1405EF740_1*, void*, unsigned int);   // 0x00000001405EF740
 unsigned char sub_00000001405EFA50(void* pArg1, UNIT* pArg2);   // 0x00000001405EFA50
 void* sub_00000001405F0440(Object_1405F0440* pArg1, Object_1405F0440_1* pArg2);   // 0x00000001405F0440
 void* sub_00000001405F0480(Object_1405F0480* pArg1);   // 0x00000001405F0480
@@ -528,7 +527,6 @@ void* sub_0000000140518B70(void*, void*);   // 0x0000000140518B70
 // ControllerManager.cpp
 void sub_000000014051D540(Object_14040F760* pArg1);   // 0x000000014051D540
 void sub_000000014051D8E0(Object_14040F760* pArg1);   // 0x000000014051D8E0
-void Update_14051DCC0(D2AutomapTilesetStrc*);   // 0x000000014051DCC0
 void sub_000000014051DE20(Object_1403A8960* pArg1, unsigned int nArg2, void* pArg3);   // 0x000000014051DE20
 void sub_000000014051E180(Object_1403A8960* pArg1, unsigned int nArg2);   // 0x000000014051E180
 void sub_000000014051E2A0(void* pArg1);   // 0x000000014051E2A0
@@ -608,7 +606,6 @@ void sub_0000000140524260(Object_14051F820* pArg1, unsigned int nArg2, unsigned 
 bool sub_0000000140524C80(Object_1403A8960* pArg1, Object_140524C80* pArg2, UNIT* pArg3);   // 0x0000000140524C80
 unsigned char sub_0000000140524D30(Object_1403A8960* pArg1, Object_140524C80* pArg2, void* pArg3);   // 0x0000000140524D30
 void sub_0000000140524F40(Object_140524F40* pArg1, unsigned int nArg2, unsigned int nArg3);   // 0x0000000140524F40
-void UpdateSkillHold(Object_1403A8960*, int, int);   // 0x00000001405256A0
 void sub_00000001405259C0(Object_1403A8960* pArg1, unsigned int nArg2, int nArg3);   // 0x00000001405259C0
 void sub_0000000140525A10(void* pArg1, Object_140525A10* pArg2);   // 0x0000000140525A10
 void sub_0000000140525A80(Object_14040F760* pArg1, int nArg2, unsigned char* pArg3);   // 0x0000000140525A80
@@ -2656,7 +2653,6 @@ int sub_000000014053E160();   // 0x000000014053E160
 int sub_000000014053E170();   // 0x000000014053E170
 void* sub_0000000140547790(float*, float*);   // 0x0000000140547790
 void* sub_000000014054C390();   // 0x000000014054C390
-void Update_14054C4A0(Object_14054C700*);   // 0x000000014054C4A0
 void sub_0000000140562AB0();   // 0x0000000140562AB0
 void sub_0000000140562AF0(Object_1404F8890*);   // 0x0000000140562AF0
 void sub_0000000140562B80(Object_1404F8920*);   // 0x0000000140562B80

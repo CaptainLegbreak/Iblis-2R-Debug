@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 25 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include "D2UI/UISystem.h"
 #include "D2UI/Widgets.h"
 #include "bc/assert.h"
@@ -202,6 +203,39 @@ struct List_14072C3C0
     Object_14072A050_1* end();   // 0x000000014072C3E0
 };
 
+struct Object_1407293F0
+{
+    void* _unk0x00[2];
+};
+struct Object_1407293F0_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                  // 0x08
+};
+struct Object_1407293F0_2
+{
+    long long _unk0x00[5];
+};
+struct Object_1407293F0_3
+{
+    void* _unk0x00[2];
+};
+struct Object_1407293F0_4
+{
+    void* _unk0x00[2];
+};
+struct Object_1407293F0_5
+{
+    void* _unk0x00[2];
+};
+struct Object_1407293F0_6
+{
+    void* _unk0x00[2];
+};
+extern char g_0000000145C818F2[];   // 0x0000000145C818F2
+extern char g_000000014ABD0140[];   // 0x000000014ABD0140
+// iblis: differs the others know what it is
+
 // 0x00000001407288A0
 void sub_00000001407288A0(PlayerInventoryPanel* pThis)
 {
@@ -386,6 +420,50 @@ void sub_00000001407288A0(PlayerInventoryPanel* pThis)
             }
         }
     }
+}
+
+// 0x00000001407293F0
+void PlayerInventoryPanel::Draw() const
+{
+    Object_1407293F0 tRect;
+#line 220 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\PlayerInventoryPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_1407293F0_1*)this)->n08), strlen((const char*)c_str(&((Object_1407293F0_1*)this)->n08)));
+    if (sub_00000001404032B0(22))
+    {
+        void* pLocal4 = UISystem::GetPropertyStore();
+        if (!sub_000000014040C970(pLocal4, (void*)0x58A6C9ACC4942E9CULL))
+        {
+            return;
+        }
+    }
+    void* pLocal5 = sub_000000014072A8C0((PlayerInventoryPanel*)this);
+    if (!pLocal5)
+    {
+        pLocal5 = sub_000000014072A9D0((PlayerInventoryPanel*)this);
+    }
+    if (pLocal5)
+    {
+        Object_1407293F0_2 tLocal6;
+        sub_0000000140339830(&tLocal6);
+        Object_1407293F0_3 tLocal8;
+        void* pLocal7 = &tLocal8;
+        sub_000000014033D8E0(&tLocal6, ((void*(*)(void*))StrGetStringByKey)(sub_0000000140384160((Object_140384160*)pLocal7, (void*)"Cfgswapweapons")));
+        void* pLocal9 = sub_00000001404D5BA0(44, 1);
+        if (pLocal9)
+        {
+            Object_1407293F0_4 tLocal11;
+            void* pLocal10 = &tLocal11;
+            void* pLocal12 = ((void*(*)(void*))StrGetStringByKey)(sub_0000000140384160((Object_140384160*)pLocal10, (void*)"minipanelspecial"));
+            sub_000000014033DA40(&tLocal6, pLocal12, pLocal9);
+        }
+        Object_1407293F0_6 tLocal13;
+        *(Object_1407293F0_5*)(&tRect) = *(Object_1407293F0_5*)sub_000000014069E3F0(pLocal5, &tLocal13);
+        void* pLocal14 = c_str(&tLocal6);
+        ((void(*)(void*, Object_1407293F0, const void*, const void*))sub_000000014158FB40)(pLocal14, tRect, g_000000014ABD0140, g_0000000145C818F2);
+        ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal6));
+    }
+    ((PlayerInventoryPanel*)this)->Draw_1415B0380();
 }
 
 // 0x0000000140729650
@@ -912,4 +990,4 @@ void* sub_000000014072C290(FocusableWidget* pArg1, void* pArg2)
     return Erase(&pArg1->m_buttonLegendString.pData, pArg2);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001407293F0, 0x000000014072C100
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x000000014072C100

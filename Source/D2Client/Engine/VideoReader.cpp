@@ -26,6 +26,7 @@ struct sub_00000001419A91C0_Object;
 struct VideoReader
 {
     void FlipBuffers(bool bAsync);          // 0x0000000143EC6F10
+    int Read(long long nOffset, long nSize, unsigned char* pBuffer);   // 0x0000000143EC7550
 };
 struct Object_143EC7240_1
 {
@@ -109,6 +110,33 @@ struct Temp
 extern char g_00000001489B0648[];   // 0x00000001489B0648
 extern char g_0000000145DD40A0[];   // 0x0000000145DD40A0
 
+
+struct Object_143EC7550_1
+{
+    char _unk0x00[0x8];
+    void* p08;                          // 0x08
+    unsigned int n10;                   // 0x10
+    char _unk0x14[0x4];
+    void* p18;                          // 0x18
+    int n20;                            // 0x20
+    int n24;                            // 0x24
+    unsigned char n28;                  // 0x28
+};
+struct Object_143EC7550_2
+{
+    unsigned int n00;                   // 0x00
+};
+struct Interface_143EC7550
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7(unsigned long long);
+};
 
 // 0x0000000143EC6F10
 void VideoReader::FlipBuffers(bool nArg2)
@@ -214,6 +242,56 @@ void sub_0000000143EC7320(Object_14103D930* pArg1)
     }
 }
 
+// 0x0000000143EC7550
+int VideoReader::Read(long long pArg2, long nArg3, unsigned char* pArg4)
+{
+#line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\VideoReader.cpp"
+    ZoneScoped;
+    if (!((Object_143EC7550_1*)this)->p08)
+    {
+        return -1;
+    }
+    if (pArg2 < 0 || pArg2 >= (long long)(unsigned long long)((Object_143EC7550_1*)this)->n10)
+    {
+        return -1;
+    }
+    if (nArg3 < 0)
+    {
+        return -1;
+    }
+    if (!nArg3)
+    {
+        return 0;
+    }
+    while (nArg3 > 0)
+    {
+        void* pLocal7 = &((Object_143EC7550_1*)this)->p18;
+        if (sub_0000000143EC7C00((Object_143EC7C00*)pLocal7, pArg2))
+        {
+            unsigned int nLocal8 = *(int*)&pArg2 - ((Object_143EC7550_1*)this)->n20;
+            int nLocal9 = ((Object_143EC7550_1*)this)->n24 - nLocal8;
+            int nLocal10 = nArg3;
+            unsigned int nLocal11 = ((Object_143EC7550_2*)Min(&nLocal10, &nLocal9))->n00;
+            nArg3 -= nLocal11;
+            memcpy(pArg4, (char*)((Object_143EC7550_1*)this)->p18 + nLocal8, (unsigned long long)nLocal11);
+            pArg4 += nLocal11;
+            pArg2 += nLocal11;
+        }
+        else
+        {
+            void* pLocal12 = &((Object_143EC7550_1*)this)->n28;
+            if (!sub_0000000143EC7C00((Object_143EC7C00*)pLocal12, pArg2))
+            {
+                unsigned int nLocal13 = (unsigned int)(*(int*)&pArg2) / 0x20000 * 0x20000;
+                ((Interface_143EC7550*)((Object_143EC7550_1*)this)->p08)->vf7((unsigned long long)nLocal13);
+                FlipBuffers(true);
+            }
+            FlipBuffers(false);
+        }
+    }
+    return 0;
+}
+
 // 0x0000000143EC7800
 int sub_0000000143EC7800(Holder* pHolder, unsigned long long* pSize, unsigned long long* pCapacity)
 {
@@ -232,4 +310,4 @@ int sub_0000000143EC7800(Holder* pHolder, unsigned long long* pSize, unsigned lo
     return 0;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000143EC7550
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 

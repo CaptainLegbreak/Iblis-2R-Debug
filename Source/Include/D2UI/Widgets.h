@@ -496,6 +496,8 @@ struct HireablesPanel : Panel
     int n1D4;                                       // 0x1D4
     void* p1D8;                                     // 0x1D8
     void* p1E0;                                     // 0x1E0
+
+    void Draw() const;   // 0x000000014069A5F0
 };
 
 struct WaypointsPanel : Panel
@@ -622,6 +624,8 @@ struct PlayerInventoryPanel : Panel
     D2WinFontColor m_inactiveWeaponSwapFontColor;   // 0x17C
     unsigned char n18C;                             // 0x18C
     char _unk0x18D[0xB];
+
+    void Draw() const;   // 0x00000001407293F0
 };
 
 struct TextBoxWidget : Widget
@@ -736,6 +740,8 @@ struct BankPanel : Panel
     void* m_horadricCube;                           // 0x2A0
     unsigned char n2A8;                             // 0x2A8
     char _unk0x2A9[0x7];
+
+    void Draw() const;   // 0x0000000140745C60
 };
 
 struct VendorPanel : Panel
@@ -2356,6 +2362,8 @@ struct SDHeadsUpPanel : Panel
     int n274;                                       // 0x274
     int n278;                                       // 0x278
     int n27C;                                       // 0x27C
+
+    void Draw() const;   // 0x0000000143F4C430
 };
 
 struct AttributeBallWidget : FocusableWidget
@@ -2762,6 +2770,8 @@ struct HirelingInventoryPanel : Panel
     char _unk0x289[0x27];
     unsigned char n2B0;                             // 0x2B0
     char _unk0x2B1[0xF];
+
+    void Draw() const;   // 0x0000000143F83E70
 };
 
 struct DropGoldModal : ConfirmationModal
@@ -2790,6 +2800,8 @@ struct HireMenuPanel : Panel
     void* p168;                                     // 0x168
     int n170;                                       // 0x170
     char _unk0x174[0x4];
+
+    void Draw() const;   // 0x0000000143F8D600
 };
 
 struct ChronicleRecyclingListWidget : RecyclingListWidget
@@ -2827,6 +2839,8 @@ struct ShowItemsPanel : Panel
     void* p170;                                     // 0x170
     int m_showDurationMilliseconds;                 // 0x178
     char _unk0x17C[0x4];
+
+    void Draw() const;   // 0x0000000143F924D0
 };
 
 struct EndScreenPanel : Panel

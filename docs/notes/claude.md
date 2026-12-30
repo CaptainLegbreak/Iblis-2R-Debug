@@ -557,3 +557,15 @@
 - Checked: all 981 functions with a zone that have a name agree with their record; the 111 zones in the real files are what the table says, but for the three in lambdas.
 - **18 functions of the client with a zone are not in their real file yet**, because they were set aside as class members: three of `ControllerManager`, `InventoryItemManager::Update`, two of `TargetingController`, two of `AutoGoldManager`, `VideoReader::Read`, two of `VideoDecoder`, and `Draw` of seven panels. Five of CUnit.cpp are missing because another function has the same code. All 23 have their signature.
 - `tools/history_test.py` fails, and did before this step.
+
+**2026-12-30: 23 functions of the client that were missing from their real files** (owner's "continue", 04:15 Pacific)
+
+- In now, each with the signature its zone records: `ControllerManager::Update`, `UpdateFreeTarget`, `UpdateSkillHold`; `InventoryItemManager::Update`; `TargetingController::LookupSkillTarget`, `UnitTestSelect`; `AutoGoldManager::UnitTestSelect`, `UpdateAutoGold`; `VideoReader::Read`; `VideoDecoder::DecodeYCbCrBuffer420A`, `DecodeYCbCrBuffer444`; `Draw() const` of HireablesPanel, PlayerInventoryPanel, BankPanel, SDHeadsUpPanel, HirelingInventoryPanel, HireMenuPanel, ShowItemsPanel. The real files hold 17,395 functions.
+- `LookupSkillTarget` and `UnitTestSelect` were static functions with a first argument in our files; they are ordinary members.
+- CUnit.cpp has the five that share their code with another function (`UnitsCopyFromSimulationState`, `UnitsCopyVisualState`, `UnitsDetectChangesSinceVisualUpdate`, `UnitsApplyVisualOffset`, `UnitsApplyDisplayCoordinate`): only one of each pair is a target, so the real files never got the others.
+- `vpx_image` is libvpx's: `fmt`, `d_w`, `d_h`, `planes`, `stride`, and the asserts are Blizzard's words again. `UNIT_TARGET_TYPE_INVALID` is -1 (an assert says it).
+- An object of 16 bytes or more that stands on 16 in the frame though its neighbours stand on 8 is an argument passed by value. A temporary that a call fills in and that is then copied whole into such a place is `f(*(T*)g(&tmp, ...))`.
+- `tools/consistency.py` takes the function names in `refs/profiler/zones.csv` as the program's own: a caller may declare a function by that name although its old single source had another.
+- Tried on purpose: a wrong name for a twin, `unsigned int` for `unsigned long`, another value for the enum. All three fail.
+- `tools/history_test.py` fails because it looks for four functions nobody has solved, and there are none left; the tool it tests is all right as far as that goes.
+- Open: the last lines of the real files name 518 more functions of their object that have only a single source; some 210 are templates or operators, 195 have an assert or a zone, so those are written in the file itself.

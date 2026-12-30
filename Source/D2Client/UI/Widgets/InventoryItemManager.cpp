@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 147 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <xmmintrin.h>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -142,6 +143,10 @@ struct PropertyStore;
 struct ROOM;
 struct S;
 struct sub_0000000140A6A0C0_Record;
+struct InventoryItemManager
+{
+    void Update();                         // 0x000000014054C4A0
+};
 
 
 typedef void (*Fn_14055F8F0)(void*, void*);
@@ -849,6 +854,76 @@ bool sub_000000014055ECF0(Object_14055ECF0* pArg1);
 void sub_000000014055EF10(void* pArg1);
 
 extern "C" void* memset(void*, int, unsigned long long);
+
+struct Object_14054C4A0_1
+{
+    unsigned char n00;                  // 0x00
+    char _unk0x01[0x7];
+    unsigned char n08;                  // 0x08
+};
+struct Object_14054C4A0_2
+{
+    void* _unk0x00[17];
+};
+struct Object_14054C4A0_3
+{
+    long long _unk0x00[18];
+};
+struct Object_14054C4A0_5
+{
+    long long _unk0x00[36];
+};
+struct Object_14054C4A0_6
+{
+    long long _unk0x00[6];
+};
+struct Function_1404461E0
+{
+    ~Function_1404461E0();   // 0x00000001404461E0
+    void* _unk0x00[1];
+};
+
+// 0x000000014054C4A0
+void InventoryItemManager::Update()
+{
+#line 74 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\InventoryItemManager.cpp"
+    ZoneScoped;
+    if (sub_0000000140336790())
+    {
+        if (GetItemInCursor() && sub_00000001405130C0((char*)sub_0000000140512880()) && !sub_000000014054C700() && !sub_000000014036ADE0())
+        {
+            if (((Object_14054C4A0_1*)this)->n00)
+            {
+                sub_000000014054CAE0();
+            }
+            else
+            {
+                Object_14054C4A0_3 tLocal2;
+                Object_14054C4A0_3 tLocal3;
+                Object_14054C4A0_5 tLocal5;
+                void* pLocal4 = ((void*(*)(void*, Object_14054C4A0_2, Object_14054C4A0_2))sub_0000000140355A80)(&tLocal5, *(Object_14054C4A0_2*)((void*(*)(void*, const char*, unsigned long long))sub_000000014035B680_Arg)(&tLocal3, "PanelManager", 12), *(Object_14054C4A0_2*)((void*(*)(void*, const char*, unsigned long long))sub_000000014035B680_Arg)(&tLocal2, "OpenPanel", 9));
+                UISystem::Broadcast(sub_0000000140390D80(pLocal4, (void*)"UISwitcher"));
+                ((void(*)(Object_140356B90*))sub_0000000140356B90)((Object_140356B90*)(&tLocal5));
+            }
+        }
+        else
+        {
+            ((Object_14054C4A0_1*)this)->n00 = 1;
+        }
+    }
+    if (!sub_0000000140561270(&((Object_14054C4A0_1*)this)->n08))
+    {
+        Object_14054C4A0_6 tLocal6;
+        sub_000000014055CDB0(&tLocal6, sub_00000001405617E0(&((Object_14054C4A0_1*)this)->n08));
+        if (sub_000000014055F040(&tLocal6))
+        {
+            sub_0000000140561C00(&((Object_14054C4A0_1*)this)->n08);
+            void* pLocal7 = sub_000000014158F8B0();
+            sub_00000001415CD220(pLocal7, 1);
+        }
+        ((Function_1404461E0*)(&tLocal6))->Function_1404461E0::~Function_1404461E0();
+    }
+}
 
 // 0x000000014054C6E0
 void sub_000000014054C6E0(unsigned char* pArg1)
@@ -4108,4 +4183,4 @@ void sub_00000001405626A0(Object_1405626A0* pArg1, Object_1405626A0* pArg2)
     }
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x000000014054C4A0, 0x000000014054CA80, 0x000000014055DCB0, 0x000000014055DD10
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x000000014054CA80, 0x000000014055DCB0, 0x000000014055DD10

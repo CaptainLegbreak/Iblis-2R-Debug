@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 60 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "tracy/Tracy.hpp"
 #include <stdarg.h>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -455,6 +456,35 @@ struct List_14074C5A0
     Object_14074B3F0* end();   // 0x000000014074C600
 };
 
+struct Object_140745C60_1
+{
+    char _unk0x00[0x8];
+    unsigned char n08;                  // 0x08
+};
+struct Object_140745C60_2
+{
+    void* _unk0x00[2];
+};
+struct Object_140745C60_3
+{
+    void* _unk0x00[2];
+};
+struct Interface_140745C60
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual bool vf8(void*);
+};
+extern char g_0000000145C84A1F[];   // 0x0000000145C84A1F
+extern char g_000000014ABD0140[];   // 0x000000014ABD0140
+// iblis: differs the others know what it is
+
 // 0x00000001407455E0
 void sub_00000001407455E0(BankPanel* pThis)
 {
@@ -572,6 +602,33 @@ void sub_00000001407459C0(BankPanel* pThis)
     sub_0000000140746DF0(pThis);
     sub_0000000140747A50(pThis);
     Update_1415B02A0(pThis);
+}
+
+// 0x0000000140745C60
+void BankPanel::Draw() const
+{
+#line 374 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\BankPanel.cpp"
+    ZoneScoped;
+    ZoneText((const char*)c_str(&((Object_140745C60_1*)this)->n08), strlen((const char*)c_str(&((Object_140745C60_1*)this)->n08)));
+    if (!sub_000000014069D660((void*)this, (void*)"gold_max"))
+    {
+        void* pLocal4 = sub_000000014069D660((void*)this, (void*)"gold_amount");
+        if (!sub_0000000140748EA0((BankPanel*)this) && pLocal4)
+        {
+            void* pLocal5 = sub_000000014158F4B0();
+            if (((Interface_140745C60*)pLocal4)->vf8(pLocal5))
+            {
+                Object_140745C60_3 tLocal6;
+                Object_140745C60_2 tLocal7;
+                tLocal7 = *(Object_140745C60_2*)sub_000000014069E3F0(pLocal4, &tLocal6);
+                void* pLocal8 = sub_0000000140749430((unsigned char)sub_0000000140748E60((void*)this));
+                Object_140745C60_2 tLocal9;
+                tLocal9 = tLocal7;
+                sub_000000014158FB40(pLocal8, &tLocal9, g_000000014ABD0140, g_0000000145C84A1F);
+            }
+        }
+    }
+    ((BankPanel*)this)->Draw_1415B0380();
 }
 
 // 0x0000000140745E00
@@ -1724,4 +1781,4 @@ void sub_000000014074C120(InventoryGridWidget* pArg1, unsigned char nArg2)
     pArg1->n633 = nArg2;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140745C60, 0x000000014074BB00, 0x000000014074BF40
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x000000014074BB00, 0x000000014074BF40

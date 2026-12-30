@@ -357,6 +357,14 @@ struct sub_0000000140385C90_in893F0;
 struct sub_00000001403966E0_Vector;
 struct sub_0000000140FC3E90_Object;
 struct sub_0000000140FC3E90_Object_sTestConnection;
+struct InventoryItemManager
+{
+    void Update();                         // 0x000000014054C4A0
+};
+struct ControllerManager
+{
+    void Update();                         // 0x000000014051DCC0
+};
 
 enum class Byte : unsigned char {};
 typedef char* va_list_140B36640;
@@ -5847,7 +5855,7 @@ IdleOperation GameIdle(IdleOperation tOperation)
     }
     sub_00000001404D1950();
     ((ControllerInputHandler*)sub_0000000140512880())->Update();
-    Update_14051DCC0((D2AutomapTilesetStrc*)sub_000000014051D4C0());
+    ((ControllerManager*)sub_000000014051D4C0())->Update();
     int nLocal6 = UnitGetCenterRoom() && sub_000000014036B460(1);
     void* pLocal7 = sub_0000000142B78350();
     sub_0000000142B81C80((Object_1403673C0*)pLocal7, !nLocal6 ? true : false);
@@ -5870,7 +5878,7 @@ IdleOperation GameIdle(IdleOperation tOperation)
         sub_00000001403903D0(pLocal9, &tLocal10);
         WaitForAsyncVfxAttributesJob();
         WaitForAsyncTileTerrainJob();
-        Update_14054C4A0((Object_14054C700*)sub_000000014054C390());
+        ((InventoryItemManager*)sub_000000014054C390())->Update();
         UISystem::Update();
         sDrawGameScreen(0);
         if (!PrismCutsceneIsPlaying())
@@ -6043,7 +6051,7 @@ IdleOperation GameIdle(IdleOperation tOperation)
         {
             sgpGame->newLocalServerTick = 0;
         }
-        Update_14054C4A0((Object_14054C700*)sub_000000014054C390());
+        ((InventoryItemManager*)sub_000000014054C390())->Update();
         sub_000000014050E0D0();
         if (sub_000000014036B460(1))
         {
