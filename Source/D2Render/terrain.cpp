@@ -11,12 +11,16 @@
 
 // 0x0000000142D55430
 // TerrainSystem::Render - 2216 bytes
+// void __cdecl TerrainSystem::Render(const struct RenderTask::Frame &,const struct FrameSettings *,enum RenderPass::PassId,class Camera *)
+//   line 1575 of terrain.cpp
 
 // 0x0000000142D55CE0
 // sub_0000000142D55CE0 - 95 bytes
 
 // 0x0000000142D55D50
 // TerrainSystem::Tick - 2253 bytes
+// void __cdecl TerrainSystem::Tick(const struct RenderTask::Frame &)
+//   line 1996 of terrain.cpp
 
 // 0x0000000142D56630
 // sub_0000000142D56630 - 454 bytes
@@ -77,6 +81,8 @@
 
 // 0x0000000142D571B0
 // TerrainSystem::Transition - 142 bytes
+// void __cdecl TerrainSystem::Transition(struct RenderTask::Frame &,enum pmTextureState)
+//   line 2407 of terrain.cpp
 
 // 0x0000000142D57250
 // sub_0000000142D57250 - 278 bytes
@@ -92,6 +98,8 @@
 
 // 0x0000000142D57A70
 // TerrainSystem::WaitForAsyncTileTerrainJob - 158 bytes
+// Blizzard: TerrainSystem::WaitForAsyncTileTerrainJob
+//   line 1335 of terrain.cpp: "Wait for terrain tiles"
 
 // 0x0000000142D57B20
 // sub_0000000142D57B20 - 1051 bytes
@@ -164,9 +172,13 @@
 
 // 0x0000000142D5A170
 // UpdateDecals - 418 bytes
+// void __cdecl UpdateDecals(const struct RenderTask::Frame &,struct TerrainDecalBin (&)[324])
+//   line 1692 of terrain.cpp
 
 // 0x0000000142D5A320
 // UpdateStamps - 404 bytes
+// void __cdecl UpdateStamps(const struct RenderTask::Frame &,struct TerrainStampBin (&)[324])
+//   line 1852 of terrain.cpp
 
 // 0x0000000142D5A4C0
 // sub_0000000142D5A4C0 - 61 bytes
@@ -407,9 +419,13 @@
 
 // 0x0000000142D6CCA0
 // BinCache::Update - 4296 bytes
+// void __cdecl BinCache::Update(const struct bcVec2i &,struct TerrainTileInfo [],struct TerrainStampBin [],struct TerrainDecalBin [])
+//   line 530 of terrain.cpp
 
 // 0x0000000142D6E1A0
 // BinCache::UpdateBinConstants - 425 bytes
+// void __cdecl BinCache::UpdateBinConstants(void)
+//   line 789 of terrain.cpp
 
 // 0x0000000142D6EB60
 // sub_0000000142D6EB60 - 91 bytes

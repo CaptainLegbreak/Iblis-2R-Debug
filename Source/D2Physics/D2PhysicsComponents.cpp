@@ -41,6 +41,8 @@
 
 // 0x00000001414EA4C0
 // PhysicsComponent::DeserializeComponent - 2563 bytes
+// void __cdecl PhysicsComponent::DeserializeComponent(class entt::basic_registry<enum entt::entity> *,enum entt::entity,class entt::meta_type,class rapidjson::GenericObject<1,class rapidjson::GenericValue<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator> > >)
+//   line 458 of D2PhysicsComponents.cpp
 
 // 0x00000001414EAED0
 // sub_00000001414EAED0 - 1494 bytes
@@ -56,9 +58,13 @@
 
 // 0x00000001414EB5F0
 // PhysicsPartialRagdollDefinitionComponent::DeserializeComponent - 1475 bytes
+// void __cdecl PhysicsPartialRagdollDefinitionComponent::DeserializeComponent(class entt::basic_registry<enum entt::entity> *,enum entt::entity,class entt::meta_type,class rapidjson::GenericObject<1,class rapidjson::GenericValue<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator> > >)
+//   line 688 of D2PhysicsComponents.cpp
 
 // 0x00000001414EBBC0
 // PhysicsPartialRagdollComponent::Destroy - 247 bytes
+// Blizzard: PhysicsPartialRagdollComponent::Destroy
+//   line 160 of D2PhysicsComponents.cpp: "Waiting for ragdoll update before destroying"
 
 // 0x00000001414EBCC0
 // sub_00000001414EBCC0 - 95 bytes
@@ -68,6 +74,8 @@
 
 // 0x00000001414EBDF0
 // PhysicsClothComponent::Destroy - 307 bytes
+// Blizzard: PhysicsClothComponent::Destroy
+//   line 116 of D2PhysicsComponents.cpp: "Waiting for cloth update before destroying"
 
 // 0x00000001414EBF30
 // sub_00000001414EBF30 - 131 bytes

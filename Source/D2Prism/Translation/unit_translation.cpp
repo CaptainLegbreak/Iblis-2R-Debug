@@ -8,9 +8,14 @@
 
 // 0x0000000141138F30
 // UnitTranslationLayer::SimulationTick - 644 bytes
+// void __cdecl UnitTranslationLayer::SimulationTick(void)
+//   line 9519 of unit_translation.cpp
+//   line 9527 of unit_translation.cpp: "ProcessAsyncUnitCreate"
 
 // 0x00000001411391C0
 // UnitTranslationLayer::RenderTick - 1813 bytes
+// void __cdecl UnitTranslationLayer::RenderTick(float)
+//   line 9717 of unit_translation.cpp
 
 // 0x00000001411398E0
 // sub_00000001411398E0 - 2600 bytes
@@ -146,60 +151,97 @@
 
 // 0x000000014113E860
 // UnitTranslationLayer::ProcessPendingCreations - 968 bytes
+// void __cdecl UnitTranslationLayer::ProcessPendingCreations(void)
+//   line 6512 of unit_translation.cpp
 
 // 0x000000014113EC30
 // UnitTranslationLayer::ProcessUnitMessages - 3964 bytes
+// void __cdecl UnitTranslationLayer::ProcessUnitMessages(void)
+//   line 6761 of unit_translation.cpp
 
 // 0x000000014113FBC0
 // sub_000000014113FBC0 - 429 bytes
 
 // 0x000000014113FD80
 // UnitTranslationLayer::UpdateControlUnitTag - 457 bytes
+// void __cdecl UnitTranslationLayer::UpdateControlUnitTag(void)
+//   line 9468 of unit_translation.cpp
 
 // 0x000000014113FF50
 // UnitTranslationLayer::ProcessPerUnitReinstancing - 206 bytes
+// Blizzard: UnitTranslationLayer::ProcessPerUnitReinstancing
+//   line 8912 of unit_translation.cpp: "Sort Group"
 
 // 0x0000000141140030
 // UnitTranslationLayer::ProcessPerUnitTransforms - 199 bytes
+// void __cdecl UnitTranslationLayer::ProcessPerUnitTransforms(void)
+//   line 8971 of unit_translation.cpp
 
 // 0x0000000141140100
 // UnitTranslationLayer::ProcessPerUnitWork - 151 bytes
+// void __cdecl UnitTranslationLayer::ProcessPerUnitWork(void)
+//   line 9056 of unit_translation.cpp
 
 // 0x00000001411401A0
 // sub_00000001411401A0 - 232 bytes
 
 // 0x0000000141140290
 // UnitTranslationLayer::UpdateUnitLights - 197 bytes
+// void __cdecl UnitTranslationLayer::UpdateUnitLights(void)
+//   line 1696 of unit_translation.cpp
 
 // 0x0000000141140360
 // UnitTranslationLayer::UpdateSelectionHighlight - 242 bytes
+// void __cdecl UnitTranslationLayer::UpdateSelectionHighlight(void)
+//   line 10471 of unit_translation.cpp
 
 // 0x0000000141140460
 // UnitTranslationLayer::UpdateWeapons - 171 bytes
+// void __cdecl UnitTranslationLayer::UpdateWeapons(void)
+//   line 10498 of unit_translation.cpp
 
 // 0x0000000141140520
 // UnitTranslationLayer::UpdateAnimation - 94 bytes
+// void __cdecl UnitTranslationLayer::UpdateAnimation(void)
+//   line 7296 of unit_translation.cpp
 
 // 0x0000000141140590
 // UnitTranslationLayer::UpdateTraversalAnimation - 179 bytes
+// void __cdecl UnitTranslationLayer::UpdateTraversalAnimation(void)
+//   line 7307 of unit_translation.cpp
 
 // 0x0000000141140650
 // UnitTranslationLayer::UpdateFidgetAnimation - 139 bytes
+// void __cdecl UnitTranslationLayer::UpdateFidgetAnimation(void)
+//   line 7597 of unit_translation.cpp
 
 // 0x00000001411406F0
 // UnitTranslationLayer::UpdateMoveAnimation - 179 bytes
+// void __cdecl UnitTranslationLayer::UpdateMoveAnimation(void)
+//   line 7618 of unit_translation.cpp
 
 // 0x00000001411407B0
 // UnitTranslationLayer::UpdateAnimationTransitions - 179 bytes
+// void __cdecl UnitTranslationLayer::UpdateAnimationTransitions(void)
+//   line 7670 of unit_translation.cpp
 
 // 0x0000000141140870
 // UnitTranslationLayer::UpdateAnimationLayers - 376 bytes
+// void __cdecl UnitTranslationLayer::UpdateAnimationLayers(void)
+//   line 7769 of unit_translation.cpp
+//   line 7774 of unit_translation.cpp: "LookAt"
+//   line 7792 of unit_translation.cpp: "POI"
+//   line 7814 of unit_translation.cpp: "AimLayers"
 
 // 0x00000001411409F0
 // UnitTranslationLayer::UpdateVFXMissiles - 194 bytes
+// void __cdecl UnitTranslationLayer::UpdateVFXMissiles(void)
+//   line 7845 of unit_translation.cpp
 
 // 0x0000000141140AC0
 // UnitTranslationLayer::UpdateVFXOverlays - 386 bytes
+// void __cdecl UnitTranslationLayer::UpdateVFXOverlays(void)
+//   line 7866 of unit_translation.cpp
 
 // 0x0000000141140C50
 // sub_0000000141140C50 - 368 bytes
@@ -209,9 +251,13 @@
 
 // 0x0000000141140F90
 // UnitTranslationLayer::UpdateUnitTerrainLayerIndexCache - 907 bytes
+// void __cdecl UnitTranslationLayer::UpdateUnitTerrainLayerIndexCache(void)
+//   line 6054 of unit_translation.cpp
 
 // 0x0000000141141330
 // UnitTranslationLayer::UpdateFootprintVfxEntities - 81 bytes
+// void __cdecl UnitTranslationLayer::UpdateFootprintVfxEntities(void)
+//   line 6113 of unit_translation.cpp
 
 // 0x0000000141141390
 // sub_0000000141141390 - 137 bytes
@@ -221,15 +267,21 @@
 
 // 0x00000001411414C0
 // UnitTranslationLayer::SpawnDeadUnitVFX - 1287 bytes
+// void __cdecl UnitTranslationLayer::SpawnDeadUnitVFX(struct UNIT *,class blz::shared_ptr<class UnitInstance> &)
+//   line 6173 of unit_translation.cpp
 
 // 0x00000001411419D0
 // UnitTranslationLayer::CleanupDeadUnitVFX - 316 bytes
+// void __cdecl UnitTranslationLayer::CleanupDeadUnitVFX(void)
+//   line 6255 of unit_translation.cpp
 
 // 0x0000000141141B20
 // sub_0000000141141B20 - 518 bytes
 
 // 0x0000000141141D30
 // UnitTranslationLayer::ReinstanceUnit - 2496 bytes
+// class blz::shared_ptr<class UnitInstance> __cdecl UnitTranslationLayer::ReinstanceUnit(struct UNIT *,class blz::shared_ptr<class UnitInstance>,struct UnitPartState)
+//   line 8039 of unit_translation.cpp
 
 // 0x0000000141142700
 // sub_0000000141142700 - 861 bytes
@@ -239,9 +291,15 @@
 
 // 0x0000000141142B90
 // UnitTranslationLayer::BeginCreateUnitInstance - 2862 bytes
+// class blz::shared_ptr<class UnitInstance> __cdecl UnitTranslationLayer::BeginCreateUnitInstance(const char *,struct bcVec3,struct bcQuat,struct UNIT *,enum UNIT_TYPE,struct UnitPartState,bool,struct NoAlloc::NoAllocFunction<void __cdecl(class blz::shared_ptr<class UnitInstance>),64> &)
+//   line 1850 of unit_translation.cpp
+//   line 1918 of unit_translation.cpp: "CreateUnitInstance - Load Def"
 
 // 0x00000001411436D0
 // UnitTranslationLayer::ProcessUnitCreation - 3515 bytes
+// class blz::shared_ptr<class UnitInstance> __cdecl UnitTranslationLayer::ProcessUnitCreation(const struct UnitCreationState &,const bool)
+//   line 1989 of unit_translation.cpp
+//   line 2090 of unit_translation.cpp: "CreateUnitInstance - Looping Over Children"
 
 // 0x00000001411444A0
 // sub_00000001411444A0 - 260 bytes
@@ -272,6 +330,8 @@
 
 // 0x0000000141146740
 // UnitTranslationLayer::DestroyUnitInstance - 1247 bytes
+// void __cdecl UnitTranslationLayer::DestroyUnitInstance(unsigned __int64,bool,bool)
+//   line 3481 of unit_translation.cpp
 
 // 0x0000000141146C30
 // sub_0000000141146C30 - 1444 bytes
@@ -356,6 +416,9 @@
 
 // 0x000000014114BDF0
 // UnitTranslationLayer::ProcessLevelInstantiated - 3063 bytes
+// void __cdecl UnitTranslationLayer::ProcessLevelInstantiated(const struct LevelInstantiatedMsgData &)
+//   line 5649 of unit_translation.cpp
+//   line 5860 of unit_translation.cpp: "Preload SD Monster Data"
 
 // 0x000000014114C9F0
 // sub_000000014114C9F0 - 350 bytes
@@ -365,18 +428,28 @@
 
 // 0x000000014114CD20
 // UnitTranslationLayer::BlockUntilStreamingComplete - 921 bytes
+// Blizzard: UnitTranslationLayer::BlockUntilStreamingComplete
+//   line 6349 of unit_translation.cpp: "BlockUntilStreamingComplete"
 
 // 0x000000014114D0C0
 // UnitTranslationLayer::BeginCreateOverlayInstance - 908 bytes
+// class blz::shared_ptr<class OverlayInstance> __cdecl UnitTranslationLayer::BeginCreateOverlayInstance(unsigned __int64,struct UNIT *,struct TOVERLAYNODE *)
+//   line 3366 of unit_translation.cpp
 
 // 0x000000014114D460
 // UnitTranslationLayer::FinalizeCreateOverlayInstance - 1646 bytes
+// class blz::shared_ptr<class OverlayInstance> __cdecl UnitTranslationLayer::FinalizeCreateOverlayInstance(const struct OverlayCreationState &)
+//   line 3404 of unit_translation.cpp
 
 // 0x000000014114DAE0
 // UnitTranslationLayer::DestroyOverlayInstance - 657 bytes
+// void __cdecl UnitTranslationLayer::DestroyOverlayInstance(unsigned int)
+//   line 3555 of unit_translation.cpp
 
 // 0x000000014114DD80
 // UnitTranslationLayer::RefreshAuraOverlayInstances - 760 bytes
+// void __cdecl UnitTranslationLayer::RefreshAuraOverlayInstances(unsigned __int64,struct TOVERLAYNODE *)
+//   line 3578 of unit_translation.cpp
 
 // 0x000000014114E080
 // sub_000000014114E080 - 621 bytes
@@ -419,6 +492,8 @@
 
 // 0x0000000141152230
 // UnitTranslationLayer::SetupDefaultCollision - 1116 bytes
+// void __cdecl UnitTranslationLayer::SetupDefaultCollision(class blz::shared_ptr<class UnitInstance> &,struct UNIT *,const struct bcVec3 &,const struct bcQuat &)
+//   line 10575 of unit_translation.cpp
 
 // 0x00000001411526A0
 // sub_00000001411526A0 - 64 bytes
@@ -452,6 +527,8 @@
 
 // 0x0000000141153CA0
 // sProcessPendingUnitVfxOperations - 764 bytes
+// void __cdecl sProcessPendingUnitVfxOperations(void)
+//   line 483 of unit_translation.cpp
 
 // 0x0000000141153FB0
 // sub_0000000141153FB0 - 206 bytes
@@ -506,12 +583,16 @@
 
 // 0x0000000141154F90
 // PreprocessMessageQueue - 1220 bytes
+// void __cdecl PreprocessMessageQueue(class blz::vector<struct UnitTranslationMsg,class blz::allocator<struct UnitTranslationMsg> > &)
+//   line 6562 of unit_translation.cpp
 
 // 0x0000000141155460
 // sub_0000000141155460 - 670 bytes
 
 // 0x0000000141155710
 // sHandleUninitializedMountPoints - 108 bytes
+// void __cdecl sHandleUninitializedMountPoints(class ReadOnlyEntityRegistry *)
+//   line 7064 of unit_translation.cpp
 
 // 0x0000000141155790
 // sub_0000000141155790 - 137 bytes
@@ -1769,6 +1850,8 @@
 
 // 0x00000001411AC250
 // sub_00000001411AC250 - 683 bytes
+// Blizzard: AssetCache<class PopcornAsset,1024,struct PopcornAssetCacheTraits>::FindOrLoadAsset
+//   line 266 of AssetCache.h: "Spinning for blocking load"
 
 // 0x00000001411AC5B0
 // sub_00000001411AC5B0 - 194 bytes
@@ -1778,6 +1861,11 @@
 
 // 0x00000001411AD4E0
 // sub_00000001411AD4E0 - 771 bytes
+// class blz::shared_ptr<class OverlayDefinition> __cdecl EntityContainerDefinition::GetOrLoadDefinition<class OverlayDefinition,>(struct Streamer::FileRequest,enum Streamer::RequestMode)
+//   line 461 of entity_container.h
+//   line 494 of entity_container.h: "GetOrLoadDefinition m_loaded"
+// the same code: 0x000000014104B380
+//   class blz::shared_ptr<class SceneDefinition> __cdecl EntityContainerDefinition::GetOrLoadDefinition<class SceneDefinition,>(struct Streamer::FileRequest,enum Streamer::RequestMode)
 
 // 0x00000001411AD8B0
 // sub_00000001411AD8B0 - 232 bytes
@@ -1796,18 +1884,35 @@
 
 // 0x00000001411AF1E0
 // sub_00000001411AF1E0 - 852 bytes
+// void __cdecl EntityContainerDefinition::LoadDefinitionFromFileHandle<class OverlayDefinition,>(class blz::shared_ptr<class OverlayDefinition>,const class blz::shared_ptr<class Streamer::StreamedFile> &)
+//   line 361 of entity_container.h
+//   line 374 of entity_container.h: "Resource fetch"
+// the same code: 0x000000014104C110
+//   void __cdecl EntityContainerDefinition::LoadDefinitionFromFileHandle<class SceneDefinition,>(class blz::shared_ptr<class SceneDefinition>,const class blz::shared_ptr<class Streamer::StreamedFile> &)
 
 // 0x00000001411AF610
 // sub_00000001411AF610 - 430 bytes
+// void __cdecl EntityContainerDefinition::LoadDefinitionFromStream<class OverlayDefinition,>(class blz::shared_ptr<class OverlayDefinition>,const struct Streamer::FileRequest &,const unsigned char *,unsigned __int64)
+//   line 397 of entity_container.h
+// the same code: 0x0000000142B2E230
+//   void __cdecl EntityContainerDefinition::LoadDefinitionFromStream<class SceneDefinition,>(class blz::shared_ptr<class SceneDefinition>,const struct Streamer::FileRequest &,const unsigned char *,unsigned __int64)
 
 // 0x00000001411AF830
 // sub_00000001411AF830 - 452 bytes
+// void __cdecl EntityContainerDefinition::LoadDefinitionFromStream<class UnitDefinition,enum UNIT_TYPE>(class blz::shared_ptr<class UnitDefinition>,const struct Streamer::FileRequest &,const unsigned char *,unsigned __int64,enum UNIT_TYPE)
+//   line 397 of entity_container.h
 
 // 0x00000001411AFA70
 // sub_00000001411AFA70 - 1425 bytes
+// class blz::shared_ptr<class OverlayDefinition> __cdecl ResourceManager::LoadPak<class OverlayDefinition,>(struct Streamer::FileRequest,enum Streamer::RequestMode)
+//   line 189 of resource_manager.h
+// the same code: 0x0000000142B2E450
+//   class blz::shared_ptr<class SceneDefinition> __cdecl ResourceManager::LoadPak<class SceneDefinition,>(struct Streamer::FileRequest,enum Streamer::RequestMode)
 
 // 0x00000001411B0170
 // sub_00000001411B0170 - 1477 bytes
+// class blz::shared_ptr<class UnitDefinition> __cdecl ResourceManager::LoadPak<class UnitDefinition,enum UNIT_TYPE>(struct Streamer::FileRequest,enum Streamer::RequestMode,enum UNIT_TYPE)
+//   line 189 of resource_manager.h
 
 // 0x00000001411B1930
 // sub_00000001411B1930 - 415 bytes
@@ -5981,6 +6086,8 @@
 
 // 0x00000001413886E0
 // sub_00000001413886E0 - 63 bytes
+// Blizzard: UnitTranslationLayer::SimulationTick::<lambda_e706c326f80fcece07dc0775b4e4d796>::()::<lambda_03a76645a08477cf542a282e95abe3e5>::operator ()
+//   line 9590 of unit_translation.cpp: "Unit Translation: Vfx Attributes"
 
 // 0x0000000141388A50
 // sub_0000000141388A50 - 959 bytes
@@ -6089,9 +6196,13 @@
 
 // 0x0000000141393920
 // sub_0000000141393920 - 573 bytes
+// Blizzard: ResourceManager::LoadPak::<lambda_68f832f1ff6d4a029de9f2b4e2307d2d>::operator ()
+//   line 239 of resource_manager.h: "Pak load callback"
 
 // 0x00000001413940C0
 // sub_00000001413940C0 - 131 bytes
+// Blizzard: UnitTranslationLayer::SimulationTick::<lambda_72b58686f36bc45c74f1de68b35244da>::operator ()
+//   line 9610 of unit_translation.cpp: "Unit Translation: Transforms"
 
 // 0x00000001413941B0
 // sub_00000001413941B0 - 263 bytes
@@ -6161,12 +6272,16 @@
 
 // 0x000000014139C670
 // sub_000000014139C670 - 83 bytes
+// Blizzard: UnitTranslationLayer::SimulationTick::<lambda_c43d4d44a8337e98f0c4e39dc0e1013b>::operator ()
+//   line 9601 of unit_translation.cpp: "Unit Translation: Fade, Colors, etc"
 
 // 0x000000014139C750
 // sub_000000014139C750 - 2893 bytes
 
 // 0x000000014139D690
 // sub_000000014139D690 - 122 bytes
+// Blizzard: UnitTranslationLayer::SimulationTick::<lambda_c688a73058543a7ab88d6bf08306e4f4>::operator ()
+//   line 9627 of unit_translation.cpp: "Unit Translation: Assorted Minor Work"
 
 // 0x000000014139D730
 // sub_000000014139D730 - 1431 bytes
@@ -6191,6 +6306,10 @@
 
 // 0x00000001413A08E0
 // sub_00000001413A08E0 - 535 bytes
+// Blizzard: ResourceManager::LoadPak::<lambda_eba47ebd7ba6babe942be3a38cdd8791>::operator ()
+//   line 239 of resource_manager.h: "Pak load callback"
+// the same code: 0x0000000142B42DA0
+//   Blizzard: ResourceManager::LoadPak::<lambda_6e3667eee94d7dcd369154006a52f0bd>::operator ()
 
 // 0x00000001413A0B80
 // sub_00000001413A0B80 - 92 bytes

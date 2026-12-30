@@ -5,12 +5,16 @@
 
 // 0x0000000142F64A50
 // VisualDataDefinition::PostDeserializationInitialize - 130 bytes
+// void __cdecl VisualDataDefinition::PostDeserializationInitialize(class rapidjson::GenericDocument<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator>,class FJSONUtils::RapidJsonAllocator> &,unsigned int)
+//   line 15 of visual_data.cpp
 
 // 0x0000000142F64AE0
 // sub_0000000142F64AE0 - 828 bytes
 
 // 0x0000000142F64E30
 // VisualDataDefinition::PlaceInstance - 327 bytes
+// class blz::shared_ptr<class VisualDataInstance> __cdecl VisualDataDefinition::PlaceInstance(class entt::basic_registry<enum entt::entity> *)
+//   line 60 of visual_data.cpp
 
 // 0x0000000142F65000
 // sub_0000000142F65000 - 71 bytes

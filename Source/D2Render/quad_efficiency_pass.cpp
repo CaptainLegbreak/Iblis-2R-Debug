@@ -5,6 +5,9 @@
 
 // 0x000000014312C2E0
 // QuadEfficiencyRenderPass::Render - 1066 bytes
+// void __cdecl QuadEfficiencyRenderPass::Render(class bcSpan<class bcSpan<struct DrawCall const > >,struct RenderTask::Frame &)
+//   line 41 of quad_efficiency_pass.cpp
+//   line 68 of quad_efficiency_pass.cpp: "Models"
 
 // 0x000000014312C780
 // sub_000000014312C780 - 142 bytes
@@ -20,6 +23,8 @@
 
 // 0x000000014312CC80
 // QuadEfficiencyDisplayRenderPass::Render - 156 bytes
+// void __cdecl QuadEfficiencyDisplayRenderPass::Render(struct RenderTask::Frame &)
+//   line 143 of quad_efficiency_pass.cpp
 
 // 0x000000014312CD30
 // sub_000000014312CD30 - 3157 bytes

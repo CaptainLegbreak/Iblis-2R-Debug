@@ -53,12 +53,16 @@
 
 // 0x0000000141963680
 // CleanBackupFiles - 260 bytes
+// void __cdecl `anonymous-namespace'::CleanBackupFiles(void)
+//   line 1216 of LogManager.cpp
 
 // 0x0000000141963790
 // sub_0000000141963790 - 171 bytes
 
 // 0x0000000141963850
 // FlushLogs - 645 bytes
+// void __cdecl `anonymous-namespace'::FlushLogs(void)
+//   line 1145 of LogManager.cpp
 
 // 0x0000000141963AE0
 // sub_0000000141963AE0 - 930 bytes
@@ -68,6 +72,10 @@
 
 // 0x0000000141964210
 // LogThread - 655 bytes
+// Blizzard: `anonymous-namespace'::LogThread
+//   line 634 of LogManager.cpp: "Logging"
+//   line 640 of LogManager.cpp: "Lock s_MessageListMutex"
+//   line 685 of LogManager.cpp: "Lock s_LogMutex"
 
 // 0x00000001419644B0
 // LOGMANAGER_OpenDatedLogFile - 449 bytes

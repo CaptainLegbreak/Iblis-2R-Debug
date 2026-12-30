@@ -74,6 +74,8 @@
 
 // 0x0000000142A488C0
 // Settings::LoadAndApplySettings - 132 bytes
+// void __cdecl Settings::LoadAndApplySettings(void)
+//   line 18 of Settings.cpp
 
 // 0x0000000142A48950
 // sub_0000000142A48950 - 118 bytes

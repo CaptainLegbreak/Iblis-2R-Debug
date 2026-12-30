@@ -95,6 +95,8 @@
 
 // 0x0000000142E77BF0
 // CreateDescriptorTable - 441 bytes
+// struct pmResult __cdecl CreateDescriptorTable(const char *,class pmDevice *,const struct pmDescriptorTableDesc &,struct pmDescriptorTable **)
+//   line 855 of renderer_utilities.cpp
 
 // 0x0000000142E77DB0
 // sub_0000000142E77DB0 - 296 bytes

@@ -26,15 +26,23 @@
 
 // 0x000000014319C130
 // PopcornLightPolicy::AllocBuffers - 3401 bytes
+// bool __cdecl PopcornLightPolicy::AllocBuffers(class PopcornFrameData &,const struct PopcornFX::SBuffersToAlloc &,const class PopcornFX::TMemoryView<struct PopcornFX::TSceneView<class PopcornViewData *> > &,enum PopcornFX::ERendererClass)
+//   line 241 of popcorn_light.cpp
 
 // 0x000000014319CE80
 // PopcornLightPolicy::LaunchCustomTasks - 1225 bytes
+// bool __cdecl PopcornLightPolicy::LaunchCustomTasks(class PopcornFrameData &,const class PopcornFX::TMemoryView<struct PopcornFX::Drawers::SLight_DrawRequest const * const>,class PopcornFX::Drawers::CBillboard_CPU *)
+//   line 351 of popcorn_light.cpp
 
 // 0x000000014319D350
 // PopcornLightPolicy::WaitForCustomTasks - 85 bytes
+// bool __cdecl PopcornLightPolicy::WaitForCustomTasks(class PopcornFrameData &)
+//   line 390 of popcorn_light.cpp
 
 // 0x000000014319D3B0
 // PopcornLightPolicy::DoEmitDrawCall - 4696 bytes
+// bool __cdecl PopcornLightPolicy::DoEmitDrawCall(class PopcornFrameData &,const class blz::unique_ptr<struct Fog::embedded_array<class PopcornBatchKey const *,10,struct D2Render::PopcornAllocator<class PopcornBatchKey const *> >,void (__cdecl*)(struct Fog::embedded_array<class PopcornBatchKey const *,10,struct D2Render::PopcornAllocator<class PopcornBatchKey const *> > *)> &,int,enum RenderPass::PassId,struct RenderTask::Frame &)
+//   line 397 of popcorn_light.cpp
 
 // 0x000000014319E610
 // sub_000000014319E610 - 292 bytes

@@ -38,6 +38,8 @@
 
 // 0x0000000142FF67D0
 // sub_0000000142FF67D0 - 587 bytes
+// Blizzard: AssetCache<class ModelAsset,2750,struct ModelAssetCacheTraits>::FindOrLoadAsset
+//   line 266 of AssetCache.h: "Spinning for blocking load"
 
 // 0x0000000142FF6AB0
 // sub_0000000142FF6AB0 - 130 bytes

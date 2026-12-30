@@ -56,6 +56,8 @@
 
 // 0x0000000141431840
 // UploadSprite - 1131 bytes
+// void __cdecl UploadSprite(struct SpriteSheet *,class CopyCmdList *,class pmUploadStream &,void *,unsigned __int64,unsigned int,unsigned int,unsigned int,unsigned int)
+//   line 81 of D2PrismSpriteCache.cpp
 
 // 0x0000000141431CC0
 // sub_0000000141431CC0 - 1191 bytes

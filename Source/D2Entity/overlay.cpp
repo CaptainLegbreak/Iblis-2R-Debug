@@ -8,6 +8,8 @@
 
 // 0x00000001417CEDF0
 // OverlayDefinition::PlaceInstance - 639 bytes
+// class blz::shared_ptr<class OverlayInstance> __cdecl OverlayDefinition::PlaceInstance(class entt::basic_registry<enum entt::entity> *,const struct OverlayCustomFilterState &)
+//   line 29 of overlay.cpp
 
 // 0x00000001417CF080
 // sub_00000001417CF080 - 120 bytes

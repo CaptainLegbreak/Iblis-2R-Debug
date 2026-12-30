@@ -20,12 +20,16 @@
 
 // 0x000000014315E0B0
 // Material::Create - 708 bytes
+// void __cdecl Material::Create(const char *,const class blz::vector<class blz::intrusive_ptr<struct TextureData>,class blz::allocator<class blz::intrusive_ptr<struct TextureData> > > &,const struct MaterialDesc &)
+//   line 362 of material.cpp
 
 // 0x000000014315E380
 // sub_000000014315E380 - 168 bytes
 
 // 0x000000014315E430
 // Material::Destroy - 277 bytes
+// void __cdecl Material::Destroy(void)
+//   line 419 of material.cpp
 
 // 0x000000014315E550
 // sub_000000014315E550 - 165 bytes
@@ -35,6 +39,8 @@
 
 // 0x000000014315E720
 // Material::CreateStandardMaterialConstants - 302 bytes
+// void __cdecl Material::CreateStandardMaterialConstants(const struct granny_material *)
+//   line 456 of material.cpp
 
 // 0x000000014315E860
 // sub_000000014315E860 - 47 bytes

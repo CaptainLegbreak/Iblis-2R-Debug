@@ -53,6 +53,8 @@
 
 // 0x0000000143034B40
 // Mesh::Destroy - 1125 bytes
+// void __cdecl Mesh::Destroy(void)
+//   line 3058 of mesh.cpp
 
 // 0x0000000143034FB0
 // sub_0000000143034FB0 - 53 bytes
@@ -65,6 +67,10 @@
 
 // 0x0000000143035030
 // Mesh::LoadGeometry - 5514 bytes
+// bool __cdecl Mesh::LoadGeometry(const char *,const struct granny_model *,struct granny_mesh *)
+//   line 3158 of mesh.cpp
+//   line 3229 of mesh.cpp: "UploadIndexBuffer"
+//   line 3316 of mesh.cpp: "UploadVertexBuffer"
 
 // 0x00000001430365C0
 // sub_00000001430365C0 - 399 bytes

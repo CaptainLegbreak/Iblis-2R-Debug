@@ -11,6 +11,8 @@
 
 // 0x0000000143105950
 // ColorMipsPass::Render - 484 bytes
+// void __cdecl ColorMipsPass::Render(struct RenderTask::Frame &)
+//   line 77 of color_mips_pass.cpp
 
 // 0x0000000143105B70
 // sub_0000000143105B70 - 71 bytes

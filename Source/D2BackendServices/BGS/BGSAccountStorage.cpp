@@ -101,6 +101,13 @@
 
 // 0x0000000143D1DB60
 // D2BackendServices::BGS::BGSAccountStorage::Update - 2508 bytes
+// void __cdecl D2BackendServices::BGS::BGSAccountStorage::Update(void)
+//   line 844 of BGSAccountStorage.cpp
+//   line 854 of BGSAccountStorage.cpp: "Shared Lock m_presenceCachesMutex"
+//   line 870 of BGSAccountStorage.cpp: "Put Unsubscribe Requests In Flight"
+//   line 907 of BGSAccountStorage.cpp: "Process Unsubscribe Requests"
+//   line 958 of BGSAccountStorage.cpp: "Put Subscribe Requests In Flight"
+//   line 998 of BGSAccountStorage.cpp: "Process Subscribe Requests"
 
 // 0x0000000143D1E540
 // sub_0000000143D1E540 - 513 bytes
@@ -596,9 +603,15 @@
 
 // 0x0000000143D432A0
 // sub_0000000143D432A0 - 1432 bytes
+// Blizzard: D2BackendServices::BGS::BGSAccountStorage::Update::<lambda_339d246796da088d1813d9d384c5acb4>::operator ()
+//   line 1009 of BGSAccountStorage.cpp: "Subscribe Callback"
+//   line 1018 of BGSAccountStorage.cpp: "Unique Lock m_presenceCachesMutex"
 
 // 0x0000000143D43E50
 // sub_0000000143D43E50 - 701 bytes
+// Blizzard: D2BackendServices::BGS::BGSAccountStorage::Update::<lambda_577b7e8eec6b6da0486d49cd7f6b66ca>::operator ()
+//   line 918 of BGSAccountStorage.cpp: "Unsubscribe Callback"
+//   line 927 of BGSAccountStorage.cpp: "Unique Lock m_presenceCachesMutex"
 
 // 0x0000000143D45F50
 // sub_0000000143D45F50 - 59 bytes

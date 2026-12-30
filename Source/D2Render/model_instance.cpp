@@ -74,6 +74,8 @@
 
 // 0x0000000142F68950
 // ModelInstance::UpdateLOD - 136 bytes
+// bool __cdecl ModelInstance::UpdateLOD(bool)
+//   line 612 of model_instance.cpp
 
 // 0x0000000142F689E0
 // sub_0000000142F689E0 - 124 bytes

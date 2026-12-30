@@ -17,6 +17,9 @@
 
 // 0x0000000143023CF0
 // CaptureRenderer::Render - 3277 bytes
+// void __cdecl CaptureRenderer::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 321 of capture_renderer.cpp
+//   line 349 of capture_renderer.cpp: "GatherModelDrawCalls"
 
 // 0x00000001430249D0
 // sub_00000001430249D0 - 208 bytes

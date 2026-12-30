@@ -5,6 +5,8 @@
 
 // 0x0000000141630830
 // BlockingPanel::Draw - 359 bytes
+// void __cdecl BlockingPanel::Draw(void) const
+//   line 57 of BlockingPanel.cpp
 
 // 0x00000001416309A0
 // sub_00000001416309A0 - 1894 bytes

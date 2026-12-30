@@ -17,6 +17,8 @@
 
 // 0x00000001419F5300
 // UpdateFileWatch - 1544 bytes
+// void __cdecl UpdateFileWatch(void)
+//   line 153 of FileWatch.cpp
 
 // 0x00000001419F5930
 // sub_00000001419F5930 - 129 bytes

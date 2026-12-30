@@ -5,6 +5,8 @@
 
 // 0x000000014483C1D0
 // bgs_client::CPresenceHandler::LocaleChanged - 503 bytes
+// void __cdecl bgs_client::CPresenceHandler::LocaleChanged(void)
+//   line 149 of CPresenceHandler.cpp
 
 // 0x000000014483C3D0
 // sub_000000014483C3D0 - 73 bytes

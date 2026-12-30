@@ -29,6 +29,8 @@
 
 // 0x0000000143C6C070
 // D2BackendServices::ClientChatService::ProcessMessages - 2948 bytes
+// void __cdecl D2BackendServices::ClientChatService::ProcessMessages(unsigned int)
+//   line 375 of ClientChatService.cpp
 
 // 0x0000000143C6CC00
 // sub_0000000143C6CC00 - 317 bytes

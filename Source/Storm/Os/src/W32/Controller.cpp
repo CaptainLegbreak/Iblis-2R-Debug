@@ -5,6 +5,8 @@
 
 // 0x0000000143709E10
 // OsControllerUpdate - 1972 bytes
+// bool __cdecl OsControllerUpdate(class OsWindow *)
+//   line 236 of Controller.cpp
 
 // 0x000000014370A5D0
 // sub_000000014370A5D0 - 6 bytes
@@ -14,6 +16,9 @@
 
 // 0x000000014370A6D0
 // OsControllerUpdateControllerMap - 1033 bytes
+// void __cdecl OsControllerUpdateControllerMap(void)
+//   line 112 of Controller.cpp
+//   line 132 of Controller.cpp: "XInputGetState"
 
 // 0x000000014370AB00
 // sub_000000014370AB00 - 40 bytes

@@ -5,9 +5,13 @@
 
 // 0x0000000143156080
 // SimInterfaceCallback_AllocateLight - 239 bytes
+// Blizzard: SimInterfaceCallback_AllocateLight
+//   line 88 of sim_light_handle_node.cpp: "SimInterfaceCallback_AllocateLight::339"
 
 // 0x0000000143156180
 // SimInterfaceCallback_UpdateLight - 247 bytes
+// Blizzard: SimInterfaceCallback_UpdateLight
+//   line 95 of sim_light_handle_node.cpp: "SimInterfaceCallback_UpdateLight::341"
 
 // 0x0000000143156280
 // sub_0000000143156280 - 776 bytes

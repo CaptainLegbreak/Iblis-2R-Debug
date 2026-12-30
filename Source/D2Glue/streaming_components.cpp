@@ -35,6 +35,10 @@
 
 // 0x0000000142A4D670
 // StreamingComponents::ProcessStreamingComponents - 704 bytes
+// void __cdecl StreamingComponents::ProcessStreamingComponents(class entt::basic_registry<enum entt::entity> *)
+//   line 753 of streaming_components.cpp
+//   line 759 of streaming_components.cpp: "Sort terrain"
+//   line 787 of streaming_components.cpp: "Sort streaming floor"
 
 // 0x0000000142A4D9B0
 // sub_0000000142A4D9B0 - 315 bytes
@@ -50,15 +54,21 @@
 
 // 0x0000000142A4E0F0
 // StreamingComponents::WaitForAllStreamingComponents - 307 bytes
+// void __cdecl StreamingComponents::WaitForAllStreamingComponents(class entt::basic_registry<enum entt::entity> *)
+//   line 293 of streaming_components.cpp
 
 // 0x0000000142A4E230
 // sub_0000000142A4E230 - 2393 bytes
 
 // 0x0000000142A4EB90
 // StreamingComponents::Internal::sConvertSingleModelComponent - 1455 bytes
+// bool __cdecl StreamingComponents::Internal::sConvertSingleModelComponent(class entt::basic_registry<enum entt::entity> *,enum entt::entity,struct ModelStreamComponent &)
+//   line 391 of streaming_components.cpp
 
 // 0x0000000142A4F150
 // StreamingComponents::Internal::sConvertSingleSkeleton - 328 bytes
+// bool __cdecl StreamingComponents::Internal::sConvertSingleSkeleton(class entt::basic_registry<enum entt::entity> *,enum entt::entity,struct SkeletonStreamComponent &)
+//   line 509 of streaming_components.cpp
 
 // 0x0000000142A4F2A0
 // sub_0000000142A4F2A0 - 144 bytes

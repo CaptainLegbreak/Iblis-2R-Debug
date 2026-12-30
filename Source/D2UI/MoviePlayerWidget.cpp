@@ -5,6 +5,8 @@
 
 // 0x00000001416A3D90
 // MoviePlayerWidget::Update - 1188 bytes
+// void __cdecl MoviePlayerWidget::Update(void)
+//   line 52 of MoviePlayerWidget.cpp
 
 // 0x00000001416A4240
 // oviePlayerWidget::Draw - 350 bytes

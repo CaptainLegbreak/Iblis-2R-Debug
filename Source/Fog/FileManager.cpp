@@ -26,12 +26,16 @@
 
 // 0x00000001419A8DC0
 // FOpenFile - 260 bytes
+// class classic::archive::File *__cdecl FOpenFile(const char *,bool)
+//   line 670 of FileManager.cpp
 
 // 0x00000001419A8ED0
 // sub_00000001419A8ED0 - 110 bytes
 
 // 0x00000001419A8F70
 // FReadFile - 250 bytes
+// bool __cdecl FReadFile(class classic::archive::File *,void *,unsigned __int64,unsigned __int64 *)
+//   line 706 of FileManager.cpp
 
 // 0x00000001419A9070
 // sub_00000001419A9070 - 152 bytes
@@ -482,6 +486,8 @@
 
 // 0x00000001419B6900
 // sub_00000001419B6900 - 84 bytes
+// Blizzard: sArchiveSubmitTask::<lambda_9e0f909fa6237d1bc57a68d7ce62c93f>::operator ()
+//   line 215 of FileManager.cpp: "tact Decode"
 
 // 0x00000001419B69B0
 // sub_00000001419B69B0 - 414 bytes

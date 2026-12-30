@@ -5,3 +5,5 @@
 
 // 0x00000001431E6570
 // SubmitDrawCalls - 197 bytes
+// void __cdecl SubmitDrawCalls(const struct RenderTask::Frame &,class bcSpan<struct DrawCall const >,enum RenderPass::PassId)
+//   line 149 of draw_call.cpp

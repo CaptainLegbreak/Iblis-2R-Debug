@@ -5,6 +5,8 @@
 
 // 0x00000001430BD590
 // AdditiveRenderPass::Render - 1686 bytes
+// void __cdecl AdditiveRenderPass::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 44 of additive_pass.cpp
 
 // 0x00000001430BDC30
 // sub_00000001430BDC30 - 143 bytes

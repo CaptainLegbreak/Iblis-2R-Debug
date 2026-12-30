@@ -14,6 +14,8 @@
 
 // 0x0000000140F4E2D0
 // MenuLoop - 236 bytes
+// void __cdecl MenuLoop(void)
+//   line 77 of MainMenus.cpp
 
 // 0x0000000140F4E3D0
 // sub_0000000140F4E3D0 - 169 bytes

@@ -5,6 +5,8 @@
 
 // 0x0000000143DA8C40
 // D2BackendServices::BGS::BGSInterface::Connect - 276 bytes
+// void __cdecl D2BackendServices::BGS::BGSInterface::Connect(void)
+//   line 264 of BGSInterface.cpp
 
 // 0x0000000143DA8D60
 // sub_0000000143DA8D60 - 98 bytes
@@ -23,6 +25,8 @@
 
 // 0x0000000143DA8F80
 // D2BackendServices::BGS::BGSInterface::ProcessThread - 1010 bytes
+// Blizzard: D2BackendServices::BGS::BGSInterface::ProcessThread
+//   line 316 of BGSInterface.cpp: "BGS Interface"
 
 // 0x0000000143DA9380
 // sub_0000000143DA9380 - 388 bytes
@@ -38,6 +42,8 @@
 
 // 0x0000000143DA9720
 // D2BackendServices::BGS::BGSInterface::TryAccountLogin - 379 bytes
+// void __cdecl D2BackendServices::BGS::BGSInterface::TryAccountLogin(void)
+//   line 432 of BGSInterface.cpp
 
 // 0x0000000143DA98B0
 // sub_0000000143DA98B0 - 61 bytes

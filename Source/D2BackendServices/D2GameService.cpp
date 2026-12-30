@@ -5,3 +5,7 @@
 
 // 0x0000000143C645F0
 // D2BackendServices::D2GameService::Update - 58 bytes
+// void __cdecl D2BackendServices::D2GameService::Update(void)
+//   line 31 of D2GameService.cpp
+// the same code: 0x0000000143C65530
+//   void __cdecl D2BackendServices::D2SchedulerService::Process(void)

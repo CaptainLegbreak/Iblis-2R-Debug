@@ -5,3 +5,5 @@
 
 // 0x00000001448B3890
 // bgs_client::Connection::Process - 365 bytes
+// void __cdecl bgs_client::Connection::Process(void)
+//   line 45 of Connection.cpp

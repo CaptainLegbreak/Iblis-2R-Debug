@@ -30,6 +30,7 @@ private:
     static constexpr tracy::SourceLocationData TracyConcat(__tracy_source_location, __LINE__){ name, __FUNCTION__, __FILE__, (unsigned int)__LINE__, color }; \
     tracy::ScopedZone varname(&TracyConcat(__tracy_source_location, __LINE__), active)
 #define ZoneScoped ZoneNamedNC(___tracy_scoped_zone, __FUNCSIG__, 0, true)
+#define ZoneScopedC(color) ZoneNamedNC(___tracy_scoped_zone, nullptr, color, true)
 #define ZoneScopedN(name) ZoneNamedNC(___tracy_scoped_zone, name, 0, true)
 #define ZoneScopedNC(name, color) ZoneNamedNC(___tracy_scoped_zone, name, color, true)
 #define ZoneText(txt, size) ___tracy_scoped_zone.Text(txt, size)

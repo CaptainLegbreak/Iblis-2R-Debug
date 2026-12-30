@@ -5,6 +5,8 @@
 
 // 0x00000001430E4F60
 // AtmosphereRenderPass::Render - 760 bytes
+// void __cdecl AtmosphereRenderPass::Render(struct RenderTask::Frame &)
+//   line 304 of atmosphere_pass.cpp
 
 // 0x00000001430E52A0
 // sub_00000001430E52A0 - 44 bytes

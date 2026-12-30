@@ -8,6 +8,8 @@
 
 // 0x00000001430BF0F0
 // D2UploadMip - 840 bytes
+// void __cdecl D2UploadMip(class pmDevice *,class pmUploadStream *,class pmCopyCmdListInterface *,struct pmTexture *,const void *,unsigned int,unsigned int,struct pmOffset3d,struct pmExtent3d)
+//   line 168 of textures.cpp
 
 // 0x00000001430BF440
 // sub_00000001430BF440 - 182 bytes

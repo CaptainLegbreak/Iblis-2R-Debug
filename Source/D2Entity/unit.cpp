@@ -5,18 +5,26 @@
 
 // 0x00000001417B0070
 // UnitDefinition::PostDeserializationInitialize - 661 bytes
+// void __cdecl UnitDefinition::PostDeserializationInitialize(class rapidjson::GenericDocument<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator>,class FJSONUtils::RapidJsonAllocator> &,enum UNIT_TYPE)
+//   line 130 of unit.cpp
 
 // 0x00000001417B0310
 // sub_00000001417B0310 - 215 bytes
 
 // 0x00000001417B03F0
 // UnitDefinition::DeserializeUnitRootComponent - 256 bytes
+// void __cdecl UnitDefinition::DeserializeUnitRootComponent(class entt::basic_registry<enum entt::entity> *,enum entt::entity,class entt::meta_type,class rapidjson::GenericObject<1,class rapidjson::GenericValue<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator> > >)
+//   line 236 of unit.cpp
 
 // 0x00000001417B0500
 // UnitDefinition::PlaceInstance - 2422 bytes
+// class blz::shared_ptr<class UnitInstance> __cdecl UnitDefinition::PlaceInstance(class entt::basic_registry<enum entt::entity> *,const struct UnitPartState &,const struct UnitCustomFilterState &,const struct bcVec3 &,const struct bcQuat &,const struct bcVec3 &,const bool)
+//   line 256 of unit.cpp
 
 // 0x00000001417B0E80
 // UnitDefinition::LoadPartData - 1122 bytes
+// void __cdecl UnitDefinition::LoadPartData(void)
+//   line 189 of unit.cpp
 
 // 0x00000001417B12F0
 // sub_00000001417B12F0 - 177 bytes

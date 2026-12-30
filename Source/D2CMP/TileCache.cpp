@@ -5,6 +5,8 @@
 
 // 0x0000000143EA79F0
 // TileLoadFileData - 610 bytes
+// Blizzard: TileLoadFileData
+//   line 207 of TileCache.cpp: "TileLoadFileData"
 
 // 0x0000000143EA7C60
 // sub_0000000143EA7C60 - 174 bytes

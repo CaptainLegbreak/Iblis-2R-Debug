@@ -5,6 +5,8 @@
 
 // 0x00000001415B9E20
 // FatalErrorPanel::Draw - 234 bytes
+// void __cdecl FatalErrorPanel::Draw(void) const
+//   line 16 of FatalErrorPanel.cpp
 
 // 0x00000001415B9F10
 // sub_00000001415B9F10 - 43 bytes

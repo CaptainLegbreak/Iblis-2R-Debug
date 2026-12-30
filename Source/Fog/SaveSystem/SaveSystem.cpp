@@ -14,6 +14,8 @@
 
 // 0x00000001419CFD30
 // SaveSystem::Controller::ReadLocalContainers - 1199 bytes
+// Blizzard: SaveSystem::Controller::ReadLocalContainers
+//   line 184 of SaveSystem.cpp: "Waiting to read settings"
 
 // 0x00000001419D01F0
 // sub_00000001419D01F0 - 365 bytes

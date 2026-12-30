@@ -11,6 +11,8 @@
 
 // 0x00000001430D08E0
 // ASSAORenderPass::Render - 599 bytes
+// void __cdecl ASSAORenderPass::Render(const struct bcMtx44 &,struct RenderTask::Frame &)
+//   line 91 of assao_pass.cpp
 
 // 0x00000001430D0B40
 // sub_00000001430D0B40 - 49 bytes

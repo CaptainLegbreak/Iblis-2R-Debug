@@ -17,6 +17,8 @@
 
 // 0x00000001431E3320
 // RenderGraphResourcePool::GetCmdList - 452 bytes
+// class CmdList *__cdecl RenderGraphResourcePool::GetCmdList(bool)
+//   line 160 of render_graph_resource_pool.cpp
 
 // 0x00000001431E34F0
 // sub_00000001431E34F0 - 347 bytes

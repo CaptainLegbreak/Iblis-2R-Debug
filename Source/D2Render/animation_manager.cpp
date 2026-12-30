@@ -14,9 +14,17 @@
 
 // 0x0000000142EC2A80
 // AnimationManager::UpdateAnimation - 753 bytes
+// void __cdecl AnimationManager::UpdateAnimation(void)
+//   line 127 of animation_manager.cpp
+//   line 136 of animation_manager.cpp: "Animation Controller Update"
+//   line 146 of animation_manager.cpp: "Animation Initialize IK"
+//   line 156 of animation_manager.cpp: "Apply UpdateBoundsTag"
 
 // 0x0000000142EC2D80
 // AnimationManager::WaitForPoseUpdate - 143 bytes
+// Blizzard: AnimationManager::WaitForPoseUpdate
+//   line 286 of animation_manager.cpp: "Wait for animation jobs"
+//   line 301 of animation_manager.cpp: "Updating animation event handler"
 
 // 0x0000000142EC2E20
 // sub_0000000142EC2E20 - 1262 bytes
@@ -41,6 +49,8 @@
 
 // 0x0000000142EC3600
 // AnimationManager::KickPoseUpdateJobs - 537 bytes
+// void __cdecl AnimationManager::KickPoseUpdateJobs(class ReadOnlyEntityRegistry *,float,float)
+//   line 197 of animation_manager.cpp
 
 // 0x0000000142EC61E0
 // sub_0000000142EC61E0 - 146 bytes
@@ -95,6 +105,8 @@
 
 // 0x0000000142ECC070
 // sub_0000000142ECC070 - 813 bytes
+// Blizzard: AnimationManager::KickPoseUpdateJobs::<lambda_7facae9f3b4e9c972f3ac65d43818441>::operator ()
+//   line 231 of animation_manager.cpp: "Chunk Animation Job"
 
 // 0x0000000142ECC8B0
 // sub_0000000142ECC8B0 - 87 bytes

@@ -5,6 +5,8 @@
 
 // 0x0000000143121090
 // OverdrawAccumulateRenderPass::Render - 1226 bytes
+// void __cdecl OverdrawAccumulateRenderPass::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 41 of overdraw_pass.cpp
 
 // 0x00000001431215D0
 // sub_00000001431215D0 - 119 bytes
@@ -23,6 +25,8 @@
 
 // 0x00000001431219F0
 // OverdrawDisplayRenderPass::Render - 168 bytes
+// void __cdecl OverdrawDisplayRenderPass::Render(struct RenderTask::Frame &)
+//   line 152 of overdraw_pass.cpp
 
 // 0x0000000143121AA0
 // sub_0000000143121AA0 - 753 bytes

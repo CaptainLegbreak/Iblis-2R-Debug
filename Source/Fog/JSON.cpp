@@ -8,6 +8,8 @@
 
 // 0x00000001419C9420
 // FJSONUtils::LoadDocument - 234 bytes
+// bool __cdecl FJSONUtils::LoadDocument(class rapidjson::GenericDocument<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator>,class FJSONUtils::RapidJsonAllocator> &,const char *,unsigned __int64,const char *)
+//   line 47 of JSON.cpp
 
 // 0x00000001419C9510
 // sub_00000001419C9510 - 306 bytes

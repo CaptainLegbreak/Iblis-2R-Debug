@@ -146,6 +146,8 @@
 
 // 0x000000014033BED0
 // FastLog::FlushInternal - 606 bytes
+// Blizzard: FastLog::FlushInternal
+//   line 153 of FastLog.h: "FastLog::FlushInternal"
 
 // 0x000000014033C370
 // sub_000000014033C370 - 123 bytes
@@ -164,6 +166,8 @@
 
 // 0x000000014033C750
 // FastLog::Log - 568 bytes
+// void __cdecl FastLog::Log(const char *,int,const char *,unsigned int,const char *)
+//   line 83 of FastLog.h
 
 // 0x000000014033CD30
 // sub_000000014033CD30 - 184 bytes

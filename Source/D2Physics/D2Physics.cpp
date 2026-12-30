@@ -26,15 +26,23 @@
 
 // 0x000000014149D990
 // D2PhysicsManager::KickEarlySimulationJobs - 659 bytes
+// void __cdecl D2PhysicsManager::KickEarlySimulationJobs(float)
+//   line 655 of D2Physics.cpp
 
 // 0x000000014149DC30
 // sub_000000014149DC30 - 218 bytes
 
 // 0x000000014149DD10
 // D2PhysicsManager::Tick - 374 bytes
+// void __cdecl D2PhysicsManager::Tick(float)
+//   line 731 of D2Physics.cpp
 
 // 0x000000014149DE90
 // D2PhysicsManager::WaitForSimulationJobs - 271 bytes
+// void __cdecl D2PhysicsManager::WaitForSimulationJobs(void)
+//   line 856 of D2Physics.cpp
+//   line 861 of D2Physics.cpp: "Wait for cloth simulation"
+//   line 882 of D2Physics.cpp: "Wait for ragdoll simulation"
 
 // 0x000000014149DFB0
 // sub_000000014149DFB0 - 6078 bytes
@@ -68,24 +76,38 @@
 
 // 0x000000014149FCA0
 // D2PhysicsManager::RayCastMouseClosest - 558 bytes
+// bool __cdecl D2PhysicsManager::RayCastMouseClosest(struct dmWorldRayCastOutput *,const struct dmQueryFilter &,struct bcVec2,enum EPhysicsWorld) const
+//   line 1602 of D2Physics.cpp
 
 // 0x000000014149FEE0
 // D2PhysicsManager::RayCastToFloor - 485 bytes
+// bool __cdecl D2PhysicsManager::RayCastToFloor(union __m128,union __m128 &) const
+//   line 1641 of D2Physics.cpp
 
 // 0x00000001414A00D0
 // D2PhysicsManager::RayCastClosestEntity - 236 bytes
+// enum entt::entity __cdecl D2PhysicsManager::RayCastClosestEntity(const struct dmWorldRayCastInput *,enum EPhysicsWorld) const
+//   line 1664 of D2Physics.cpp
 
 // 0x00000001414A01D0
 // D2PhysicsManager::RayCastMouseClosestEntity - 276 bytes
+// enum entt::entity __cdecl D2PhysicsManager::RayCastMouseClosestEntity(const struct dmQueryFilter &,struct bcVec2,enum EPhysicsWorld) const
+//   line 1686 of D2Physics.cpp
 
 // 0x00000001414A02F0
 // D2PhysicsManager::RayCast - 264 bytes
+// void __cdecl D2PhysicsManager::RayCast(class blz::embedded_vector<struct D2RayCastResult,16,class blz::allocator<struct D2RayCastResult> > &,struct dmWorldRayCastInput *,int,enum EPhysicsWorld) const
+//   line 1713 of D2Physics.cpp
 
 // 0x00000001414A0400
 // D2PhysicsManager::GetClosestPositionOnEntity - 341 bytes
+// bool __cdecl D2PhysicsManager::GetClosestPositionOnEntity(enum entt::entity,const union __m128 &,union __m128 &) const
+//   line 1755 of D2Physics.cpp
 
 // 0x00000001414A0560
 // D2PhysicsManager::RayCastEntity - 184 bytes
+// bool __cdecl D2PhysicsManager::RayCastEntity(struct dmWorldRayCastOutput *,const struct dmWorldRayCastInput *,enum entt::entity) const
+//   line 1791 of D2Physics.cpp
 
 // 0x00000001414A0620
 // sub_00000001414A0620 - 233 bytes
@@ -149,6 +171,8 @@
 
 // 0x00000001414A4180
 // D2PhysicsManager::StepWorld - 499 bytes
+// void __cdecl D2PhysicsManager::StepWorld(enum EPhysicsWorld,float)
+//   line 772 of D2Physics.cpp
 
 // 0x00000001414A4380
 // sub_00000001414A4380 - 211 bytes
@@ -725,6 +749,8 @@
 
 // 0x00000001414CC4B0
 // PopcornPhysics::RayTracePacket - 1608 bytes
+// void __cdecl PopcornPhysics::RayTracePacket(const struct PopcornFX::Colliders::STraceFilter &,const struct PopcornFX::Colliders::SRayPacket &,const struct PopcornFX::Colliders::STracePacket &)
+//   line 84 of D2Physics.cpp
 
 // 0x00000001414CCC90
 // sub_00000001414CCC90 - 171 bytes

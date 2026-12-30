@@ -11,6 +11,8 @@
 
 // 0x0000000142F18360
 // Renderer::DebugInterface - 2425 bytes
+// void __cdecl Renderer::DebugInterface(struct RenderTask::Frame &)
+//   line 425 of renderer_debug.cpp
 
 // 0x0000000142F18CE0
 // sub_0000000142F18CE0 - 4233 bytes

@@ -5,6 +5,8 @@
 
 // 0x00000001419C5820
 // FGlobalSettings::UpdateDocument - 390 bytes
+// Blizzard: FGlobalSettings::UpdateDocument
+//   line 58 of GlobalSettings.cpp: "GlobalSettings::UpdateDocument"
 
 // 0x00000001419C59B0
 // sub_00000001419C59B0 - 160 bytes

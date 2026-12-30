@@ -10,6 +10,7 @@ similar size. work/ is git-ignored: never commit a brief, it contains the game's
 """
 import argparse, csv, json, os, re, shutil, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import zones
 from common import *
 
 try:
@@ -282,16 +283,24 @@ def call_graph_section(vk):
 
 
 def zone(va):
-    """What the function's profiler zone says (refs/profiler/zones.csv): its row for the brief, or []."""
-    p = os.path.join(ROOT, 'refs', 'profiler', 'zones.csv')
-    if os.path.exists(p):
-        with open(p, newline='') as f:
-            for r in csv.DictReader(f):
-                if int(r['address'], 16) == va:
-                    return ['| profiler zone | %s, %s line %s%s |' % (
-                        r['function'].replace('|', '/'), r['file'], r['line'],
-                        '; ' + r['prototype or label'].replace('|', '/') if r['prototype or label'] else '')]
-    return []
+    """What the function's profiler zones say (refs/profiler/zones.csv): the row for the brief, or []."""
+    return ['| profiler zone | %s, %s line %s%s |' % (
+        r['function'].replace('|', '/'), r['file'], r['line'],
+        '; ' + r['prototype or label'].replace('|', '/') if r['prototype or label'] else '') for r in zones.load().get(va_key(va), [])]
+
+
+def zone_section(va):
+    """The zones ready to paste. Their record is compared, the signature in it too."""
+    rows = zones.load().get(va_key(va), [])
+    if not rows:
+        return []
+    sig = next((r['prototype or label'] for r in rows if zones.is_signature(r['prototype or label'])), None)
+    out = ['## Profiler zones', '', 'Blizzard wrote these at the top of the block each one times. The record is compared: its line, its file and the '
+           'function\'s own name' + (', and with `ZoneScoped` the whole signature, so the function has to be' if sig else '') + '.', '']
+    if sig:
+        out += ['    ' + sig, '']
+    out += ['```cpp', '#include "tracy/Tracy.hpp"'] + [l for r in rows for l in zones.macro(r)]
+    return out + ['```', '']
 
 
 def main():
@@ -398,6 +407,7 @@ def main():
             out += ['#line %d "%s"' % (line, f.replace('\\', '\\\\')), '    %s   // at %09X%s' % (
                 expr.replace('BC_ASSERT: ', 'D2_ASSERT(', 1) + ');', at, ', with the message %r: see Source/Include/D2Assert.h' % msg if msg else '')]
         out += ['```', '']
+    out += zone_section(va)
     if callees or globals_ or imports:
         out += ['## References', '']
         out += ['- %016X  %s' % (t, what(t)) for t in sorted(callees)]

@@ -5,3 +5,5 @@
 
 // 0x00000001430FA140
 // TransparentRenderPass::Render - 655 bytes
+// void __cdecl TransparentRenderPass::Render(const struct FrameSettings *,class bcSpan<class bcSpan<struct DrawCall const > >,struct RenderTask::Frame &,bool)
+//   line 59 of transparent_pass.cpp

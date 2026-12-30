@@ -11,6 +11,8 @@
 
 // 0x000000014302EFC0
 // UIRenderPass::Render - 2240 bytes
+// void __cdecl UIRenderPass::Render(const class blz::vector<unsigned int,class blz::allocator<unsigned int> > &,struct RenderTask::Frame &)
+//   line 460 of ui_pass.cpp
 
 // 0x000000014302F890
 // sub_000000014302F890 - 39 bytes

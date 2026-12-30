@@ -5,9 +5,13 @@
 
 // 0x0000000143EB06B0
 // CodecReadHeader - 730 bytes
+// int __cdecl CodecReadHeader(const void *,unsigned __int64,struct TCELDATA *)
+//   line 715 of Codec.cpp
 
 // 0x0000000143EB0990
 // CodecDecompressDirections - 5111 bytes
+// class blz::unique_ptr<unsigned char [0],struct blz::default_delete<unsigned char [0]> > __cdecl CodecDecompressDirections(const void *,unsigned __int64,const struct TCELDATA *,struct TGFXBLOCK *,int,int,unsigned long *,const char *)
+//   line 781 of Codec.cpp
 
 // 0x0000000143EB1DB0
 // sub_0000000143EB1DB0 - 167 bytes

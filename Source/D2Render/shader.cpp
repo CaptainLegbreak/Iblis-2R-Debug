@@ -5,21 +5,36 @@
 
 // 0x0000000142B63A60
 // ShaderManager::Destroy - 514 bytes
+// Blizzard: ShaderManager::Destroy
+//   line 144 of shader.cpp: "Lock m_shadersMutex"
+//   line 145 of shader.cpp: "Lock m_shaderFilesMutex"
 
 // 0x0000000142B63C70
 // ShaderManager::LoadShaderFile - 790 bytes
+// Blizzard: ShaderManager::LoadShaderFile
+//   line 431 of shader.cpp: "Lock m_shaderFilesMutex"
 
 // 0x0000000142B63F90
 // ShaderManager::LoadShader - 2738 bytes
+// class blz::shared_ptr<struct Shader> __cdecl ShaderManager::LoadShader(const char *,class std::initializer_list<struct ShaderManager::Implementation>,const char *,class std::initializer_list<struct ShaderManager::Implementation>,const char *,const char *)
+//   line 173 of shader.cpp
+//   line 234 of shader.cpp: "Lock m_shadersMutex"
 
 // 0x0000000142B64A50
 // sub_0000000142B64A50 - 159 bytes
 
 // 0x0000000142B64B00
 // ShaderManager::LoadShaderCompute - 905 bytes
+// Blizzard: ShaderManager::LoadShaderCompute
+//   line 324 of shader.cpp: "Lock m_shadersMutex"
 
 // 0x0000000142B64E90
 // ShaderManager::Update - 2317 bytes
+// void __cdecl ShaderManager::Update(class Renderer *)
+//   line 572 of shader.cpp
+//   line 576 of shader.cpp: "Lock m_shadersMutex"
+//   line 579 of shader.cpp: "Lock m_shaderFilesMutex"
+//   line 586 of shader.cpp: "Reloading Shader"
 
 // 0x0000000142B657B0
 // sub_0000000142B657B0 - 1516 bytes
@@ -65,12 +80,18 @@
 
 // 0x0000000142B66730
 // ShaderManager::UnloadShader - 931 bytes
+// Blizzard: ShaderManager::UnloadShader
+//   line 345 of shader.cpp: "Lock m_shadersMutex"
 
 // 0x0000000142B66AE0
 // ShaderManager::FindShader - 529 bytes
+// Blizzard: ShaderManager::FindShader
+//   line 470 of shader.cpp: "Lock m_shadersMutex"
 
 // 0x0000000142B66D00
 // ShaderManager::FindShaderCompute - 408 bytes
+// Blizzard: ShaderManager::FindShaderCompute
+//   line 497 of shader.cpp: "Lock m_shadersMutex"
 
 // 0x0000000142B66EA0
 // sub_0000000142B66EA0 - 704 bytes

@@ -17,9 +17,13 @@
 
 // 0x0000000142D9E5B0
 // PopcornDrawCallBuilder::UpdateThread_CreateRendererCache - 2062 bytes
+// Blizzard: PopcornDrawCallBuilder::UpdateThread_CreateRendererCache
+//   line 2669 of popcorn_manager.cpp: "Preload renderer"
 
 // 0x0000000142D9EDF0
 // PopcornDrawCallBuilder::CreateBillboardingBatch - 2251 bytes
+// Blizzard: PopcornDrawCallBuilder::CreateBillboardingBatch
+//   line 2756 of popcorn_manager.cpp: "Create new policy"
 
 // 0x0000000142D9F6D0
 // sub_0000000142D9F6D0 - 46 bytes
@@ -68,45 +72,81 @@
 
 // 0x0000000142DA08B0
 // PopcornManager::PhysicsSceneReady - 212 bytes
+// Blizzard: PopcornManager::PhysicsSceneReady
+//   line 1063 of popcorn_manager.cpp: "PopcornFX state set queue - physics"
+//   line 1072 of popcorn_manager.cpp: "PopcornFX state set - physics"
 
 // 0x0000000142DA0990
 // PopcornManager::XFormsReady - 176 bytes
+// Blizzard: PopcornManager::XFormsReady
+//   line 1094 of popcorn_manager.cpp: "PopcornFX state set - xforms"
 
 // 0x0000000142DA0A50
 // sub_0000000142DA0A50 - 38 bytes
 
 // 0x0000000142DA0A80
 // PopcornManager::UpdateView - 368 bytes
+// void __cdecl PopcornManager::UpdateView(class PopcornViewData *,const struct bcMtx44 &,const struct bcMtx44 &)
+//   line 1184 of popcorn_manager.cpp
 
 // 0x0000000142DA0C00
 // PopcornManager::StartStopInstances - 606 bytes
+// void __cdecl PopcornManager::StartStopInstances(float)
+//   line 1483 of popcorn_manager.cpp
+//   line 1492 of popcorn_manager.cpp: "Start instances"
+//   line 1505 of popcorn_manager.cpp: "Kill VfxComponents"
+//   line 1552 of popcorn_manager.cpp: "Kill VfxDeadBodyComponents"
 
 // 0x0000000142DA0E70
 // PopcornManager::PumpInstances - 730 bytes
+// void __cdecl PopcornManager::PumpInstances(class Renderer *,class entt::basic_registry<enum entt::entity> *,float,float)
+//   line 1576 of popcorn_manager.cpp
+//   line 1591 of popcorn_manager.cpp: "Update live instances"
+//   line 1632 of popcorn_manager.cpp: "Update SecondaryEntityAttachmentComponents"
+//   line 1663 of popcorn_manager.cpp: "Update VariantComponents"
+//   line 1713 of popcorn_manager.cpp: "Update VariantComponent&VfxComponents"
+//   line 1749 of popcorn_manager.cpp: "Update PopcornFX Effect SOA"
 
 // 0x0000000142DA1170
 // PopcornManager::StartUpdate - 517 bytes
+// void __cdecl PopcornManager::StartUpdate(float,bool)
+//   line 1829 of popcorn_manager.cpp
+//   line 1899 of popcorn_manager.cpp: "Start PopcornFX update"
 
 // 0x0000000142DA1380
 // PopcornManager::RunUpdateJobs - 421 bytes
+// void __cdecl PopcornManager::RunUpdateJobs(float,bool)
+//   line 1916 of popcorn_manager.cpp
 
 // 0x0000000142DA1530
 // PopcornManager::WaitForUpdateJobs - 277 bytes
+// void __cdecl PopcornManager::WaitForUpdateJobs(void)
+//   line 2027 of popcorn_manager.cpp
+//   line 2031 of popcorn_manager.cpp: "Waiting for update"
 
 // 0x0000000142DA1650
 // sub_0000000142DA1650 - 137 bytes
 
 // 0x0000000142DA1720
 // PopcornManager::CollectDrawCalls - 1073 bytes
+// void __cdecl PopcornManager::CollectDrawCalls(const struct FrameSettings *,class Camera *)
+//   line 2267 of popcorn_manager.cpp: "PopcornManager::CollectDrawCalls::419"
+//   line 2268 of popcorn_manager.cpp
+//   line 2297 of popcorn_manager.cpp: "Build New Frame"
+//   line 2304 of popcorn_manager.cpp: "Collect Draw Calls"
 
 // 0x0000000142DA1B60
 // PopcornManager::SubmitDrawCalls - 446 bytes
+// void __cdecl PopcornManager::SubmitDrawCalls(int,const class blz::function<bool __cdecl(class PopcornDrawPolicy *,class PopcornBatchKey const *)> &,enum RenderPass::PassId,struct RenderTask::Frame &)
+//   line 2319 of popcorn_manager.cpp
 
 // 0x0000000142DA1D30
 // sub_0000000142DA1D30 - 53 bytes
 
 // 0x0000000142DA1D70
 // PopcornManager::DoesHaveShadowCastingVFX - 202 bytes
+// bool __cdecl PopcornManager::DoesHaveShadowCastingVFX(int)
+//   line 2346 of popcorn_manager.cpp
 
 // 0x0000000142DA1E40
 // sub_0000000142DA1E40 - 127 bytes
@@ -389,54 +429,173 @@
 
 // 0x0000000142DB56E0
 // sub_0000000142DB56E0 - 3832 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_GenSlicesForView_SortedTris
+//   line 596 of rh_billboard_batch.inl: "_GenSlicesForView CPU billboarded particles (capsules+quads)"
+// the same code: 0x0000000142DB69A0
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_GenSlicesForView_SortedTris
 
 // 0x0000000142DB7C60
 // sub_0000000142DB7C60 - 3832 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_GenSlicesForView_SortedTris
+//   line 596 of rh_billboard_batch.inl: "_GenSlicesForView CPU billboarded particles (capsules+quads)"
 
 // 0x0000000142DB8F20
 // sub_0000000142DB8F20 - 3832 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_GenSlicesForView_SortedTris
+//   line 596 of rh_billboard_batch.inl: "_GenSlicesForView CPU billboarded particles (capsules+quads)"
 
 // 0x0000000142DBA1E0
 // sub_0000000142DBA1E0 - 3800 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_GenSlicesForView_SortedTris
+//   line 596 of rh_billboard_batch.inl: "_GenSlicesForView CPU billboarded particles (capsules+quads)"
+// the same code: 0x0000000142DBB470
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_GenSlicesForView_SortedTris
 
 // 0x0000000142DBC700
 // sub_0000000142DBC700 - 3800 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_GenSlicesForView_SortedTris
+//   line 596 of rh_billboard_batch.inl: "_GenSlicesForView CPU billboarded particles (capsules+quads)"
 
 // 0x0000000142DBD990
 // sub_0000000142DBD990 - 3800 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_GenSlicesForView_SortedTris
+//   line 596 of rh_billboard_batch.inl: "_GenSlicesForView CPU billboarded particles (capsules+quads)"
 
 // 0x0000000142DBEC20
 // sub_0000000142DBEC20 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornDefaultBillboardPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornDefaultBillboardPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
+// the same code: 0x0000000142DBF7D0
+//   Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornLiquidPolicy>::_GenerateDrawCalls
 
 // 0x0000000142DC0380
 // sub_0000000142DC0380 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornStencilPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornStencilPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC0F30
 // sub_0000000142DC0F30 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornUberPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SBillboard_DrawRequest,class PopcornUberPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC1AE0
 // sub_0000000142DC1AE0 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SLight_DrawRequest,class PopcornLightPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SLight_DrawRequest,class PopcornLightPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC2690
 // sub_0000000142DC2690 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornLiquidPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornLiquidPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC3240
 // sub_0000000142DC3240 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornMeshPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornMeshPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC3DF0
 // sub_0000000142DC3DF0 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornStandardMeshPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornStandardMeshPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC49A0
 // sub_0000000142DC49A0 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornStencilPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornStencilPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC5550
 // sub_0000000142DC5550 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornUberPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SMesh_DrawRequest,class PopcornUberPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC6100
 // sub_0000000142DC6100 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SRibbon_DrawRequest,class PopcornDefaultBillboardPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SRibbon_DrawRequest,class PopcornDefaultBillboardPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
+// the same code: 0x0000000142DC6CB0
+//   Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SRibbon_DrawRequest,class PopcornLiquidPolicy>::_GenerateDrawCalls
 
 // 0x0000000142DC7860
 // sub_0000000142DC7860 - 2387 bytes
+// Blizzard: PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SRibbon_DrawRequest,class PopcornUberPolicy>::_GenerateDrawCalls
+//   line 125 of rh_billboarding_batch_interface.h: "PopcornFX::TBillboardingBatchWithPolicy<class PopcornBatchTypes,struct PopcornFX::Drawers::SRibbon_DrawRequest,class PopcornUberPolicy>::_GenerateDrawCalls::93"
+//   line 130 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - AllocBuffers"
+//   line 140 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - MapBuffers"
+//   line 147 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - LaunchTasks"
+//   line 155 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - WaitTasks"
+//   line 163 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - EmitDrawCalls"
+//   line 168 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - ApplyCameraSortOffset"
+//   line 189 of rh_billboarding_batch_interface.h: "BatchWithPolicy::GenerateDrawCalls - UnmapBuffers"
 
 // 0x0000000142DC8410
 // sub_0000000142DC8410 - 960 bytes
@@ -1172,6 +1331,10 @@
 
 // 0x0000000142DEAB10
 // sub_0000000142DEAB10 - 361 bytes
+// Blizzard: PopcornManager::RunUpdateJobs::<lambda_42774fd3cced1c3b77f7239208383c3c>::operator ()
+//   line 1973 of popcorn_manager.cpp: "Update popcorn collection frame"
+//   line 1985 of popcorn_manager.cpp: "Waiting on simulation"
+//   line 1993 of popcorn_manager.cpp: "Walk collection"
 
 // 0x0000000142DEAF20
 // sub_0000000142DEAF20 - 96 bytes
@@ -1193,9 +1356,13 @@
 
 // 0x0000000142DEB440
 // sub_0000000142DEB440 - 98 bytes
+// Blizzard: PopcornManager::PhysicsSceneReady::<lambda_992e8bc2c59d766a038c632da126e11c>::operator ()
+//   line 1065 of popcorn_manager.cpp: "PopcornFX state set - physics"
 
 // 0x0000000142DEB560
 // sub_0000000142DEB560 - 98 bytes
+// Blizzard: PopcornManager::XFormsReady::<lambda_a2f5a9939a36b7a73a56a8e0c28e8858>::operator ()
+//   line 1085 of popcorn_manager.cpp: "PopcornFX state set - xforms"
 
 // 0x0000000142DEB640
 // sub_0000000142DEB640 - 388 bytes
@@ -1394,9 +1561,13 @@
 
 // 0x0000000142DF2570
 // sub_0000000142DF2570 - 231 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::BeginCollectingDrawCalls
+//   line 343 of rh_frame_collector.inl: "FrameCollector::BeginCollectingDrawCalls"
 
 // 0x0000000142DF2690
 // sub_0000000142DF2690 - 788 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::BuildNewFrame
+//   line 304 of rh_frame_collector.inl: "FrameCollector::BuildNewFrame"
 
 // 0x0000000142DF2A70
 // sub_0000000142DF2A70 - 67 bytes
@@ -1433,6 +1604,8 @@
 
 // 0x0000000142DF3770
 // sub_0000000142DF3770 - 548 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::Clean
+//   line 211 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::Clean"
 
 // 0x0000000142DF3A20
 // sub_0000000142DF3A20 - 141 bytes
@@ -1520,6 +1693,8 @@
 
 // 0x0000000142DF55D0
 // PopcornFX::SParticleCollectedFrameToRender::Clear - 479 bytes
+// Blizzard: PopcornFX::SParticleCollectedFrameToRender::Clear
+//   line 83 of rh_frame_data.h: "Clear previously collected frame"
 
 // 0x0000000142DF5830
 // sub_0000000142DF5830 - 138 bytes
@@ -1625,36 +1800,62 @@
 
 // 0x0000000142DF9590
 // sub_0000000142DF9590 - 558 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::EmitDrawCall
+//   line 70 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::EmitDrawCall::343"
+// the same code: 0x0000000142DF9850
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::EmitDrawCall
 
 // 0x0000000142DF9B10
 // sub_0000000142DF9B10 - 558 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::EmitDrawCall
+//   line 70 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::EmitDrawCall::343"
 
 // 0x0000000142DF9DD0
 // sub_0000000142DF9DD0 - 558 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::EmitDrawCall
+//   line 70 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::EmitDrawCall::343"
 
 // 0x0000000142DFA090
 // sub_0000000142DFA090 - 514 bytes
+// Blizzard: PopcornFX::TLightBatch<class PopcornBatchTypes,class PopcornLightPolicy>::EmitDrawCall
+//   line 50 of rh_light_batch.inl: "PopcornFX::TLightBatch<class PopcornBatchTypes,class PopcornLightPolicy>::EmitDrawCall::407"
 
 // 0x0000000142DFA320
 // sub_0000000142DFA320 - 555 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::EmitDrawCall
+//   line 52 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::EmitDrawCall::104"
 
 // 0x0000000142DFA5E0
 // sub_0000000142DFA5E0 - 555 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornMeshPolicy>::EmitDrawCall
+//   line 52 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornMeshPolicy>::EmitDrawCall::104"
 
 // 0x0000000142DFA8A0
 // sub_0000000142DFA8A0 - 555 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStandardMeshPolicy>::EmitDrawCall
+//   line 52 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStandardMeshPolicy>::EmitDrawCall::104"
 
 // 0x0000000142DFAB60
 // sub_0000000142DFAB60 - 555 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::EmitDrawCall
+//   line 52 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::EmitDrawCall::104"
 
 // 0x0000000142DFAE20
 // sub_0000000142DFAE20 - 555 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornUberPolicy>::EmitDrawCall
+//   line 52 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornUberPolicy>::EmitDrawCall::104"
 
 // 0x0000000142DFB0E0
 // sub_0000000142DFB0E0 - 536 bytes
+// Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::EmitDrawCall
+//   line 68 of rh_ribbon_batch.inl: "PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::EmitDrawCall::383"
+// the same code: 0x0000000142DFB380
+//   Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::EmitDrawCall
 
 // 0x0000000142DFB620
 // sub_0000000142DFB620 - 536 bytes
+// Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornUberPolicy>::EmitDrawCall
+//   line 68 of rh_ribbon_batch.inl: "PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornUberPolicy>::EmitDrawCall::383"
 
 // 0x0000000142DFBBC0
 // sub_0000000142DFBBC0 - 233 bytes
@@ -1742,12 +1943,16 @@
 
 // 0x0000000142DFE3B0
 // sub_0000000142DFE3B0 - 243 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::EndCollectingDrawCalls
+//   line 352 of rh_frame_collector.inl: "FrameCollector::EndCollectingDrawCalls"
 
 // 0x0000000142DFE4E0
 // sub_0000000142DFE4E0 - 153 bytes
 
 // 0x0000000142DFE8C0
 // sub_0000000142DFE8C0 - 834 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::FlushPendingDeleteCaches
+//   line 231 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::FlushPendingDeleteCaches"
 
 // 0x0000000142DFECE0
 // sub_0000000142DFECE0 - 40 bytes
@@ -1781,9 +1986,23 @@
 
 // 0x0000000142E02250
 // TBillboardingBatchesManager::GenerateDrawCalls - 3843 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::GenerateDrawCalls
+//   line 47 of rh_billboarding_batches_manager.inl: "CBillboardingBatchesManager_Default::GenerateDrawCalls"
+//   line 51 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Insert Drs"
+//   line 64 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Clear Dcs"
+//   line 72 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Copy views"
+//   line 79 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Batch steps"
+//   line 93 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Pull sync job"
+//   line 103 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Batches"
+//   line 117 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::GenerateDrawCalls - Push sync job"
 
 // 0x0000000142E03520
 // FrameCollector::GenerateDrawCalls - 2504 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::GenerateDrawCalls
+//   line 425 of rh_frame_collector.inl: "FrameCollector::GenerateDrawCalls - Lock"
+//   line 464 of rh_frame_collector.inl: "FrameCollector::GenerateDrawCalls - Tick & Clear"
+//   line 501 of rh_frame_collector.inl: "FrameCollector::GenerateDrawCalls - Batch steps"
+//   line 530 of rh_frame_collector.inl: "FrameCollector::GenerateDrawCalls - Unlock"
 
 // 0x0000000142E047E0
 // sub_0000000142E047E0 - 96 bytes
@@ -1925,15 +2144,29 @@
 
 // 0x0000000142E0E8F0
 // sub_0000000142E0E8F0 - 1827 bytes
+// Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataBillboard,struct PopcornFX::Drawers::SBillboard_DrawRequest> >::LockAndLoadAsync
+//   line 317 of rh_draw_requests.h: "1-Dr Insert"
 
 // 0x0000000142E0F1E0
 // sub_0000000142E0F1E0 - 1827 bytes
+// Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataDecal,struct PopcornFX::Drawers::SDecal_DrawRequest> >::LockAndLoadAsync
+//   line 317 of rh_draw_requests.h: "1-Dr Insert"
+// the same code: 0x0000000142E0FAD0
+//   Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataLight,struct PopcornFX::Drawers::SLight_DrawRequest> >::LockAndLoadAsync
 
 // 0x0000000142E103C0
 // sub_0000000142E103C0 - 1827 bytes
+// Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataMesh,struct PopcornFX::Drawers::SMesh_DrawRequest> >::LockAndLoadAsync
+//   line 317 of rh_draw_requests.h: "1-Dr Insert"
+// the same code: 0x0000000142E115A0
+//   Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataSound,struct PopcornFX::Drawers::SSound_DrawRequest> >::LockAndLoadAsync
 
 // 0x0000000142E10CB0
 // sub_0000000142E10CB0 - 1827 bytes
+// Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataRibbon,struct PopcornFX::Drawers::SRibbon_DrawRequest> >::LockAndLoadAsync
+//   line 317 of rh_draw_requests.h: "1-Dr Insert"
+// the same code: 0x0000000142E11E90
+//   Blizzard: PopcornFX::Drawers::TDrawRequests<class PopcornFX::Drawers::TDrawRequests_DefaultPolicy<class PopcornFX::CRendererDataTriangle,struct PopcornFX::Drawers::STriangle_DrawRequest> >::LockAndLoadAsync
 
 // 0x0000000142E127D0
 // sub_0000000142E127D0 - 260 bytes
@@ -1970,6 +2203,8 @@
 
 // 0x0000000142E140F0
 // sub_0000000142E140F0 - 1506 bytes
+// Blizzard: PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes>::MergeDrawCalls
+//   line 582 of rh_billboarding_batches_manager.inl: "CBillboardingBatchesManager_Default::MergeDrawCalls"
 
 // 0x0000000142E14860
 // sub_0000000142E14860 - 19 bytes
@@ -2048,24 +2283,38 @@
 
 // 0x0000000142E181C0
 // sub_0000000142E181C0 - 805 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 588 of rh_frame_collector.inl: "FrameCollector::Walk billboards"
 
 // 0x0000000142E185B0
 // sub_0000000142E185B0 - 832 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 693 of rh_frame_collector.inl: "FrameCollector::Walk decals"
 
 // 0x0000000142E189C0
 // sub_0000000142E189C0 - 817 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 720 of rh_frame_collector.inl: "FrameCollector::Walk lights"
 
 // 0x0000000142E18DC0
 // sub_0000000142E18DC0 - 817 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 640 of rh_frame_collector.inl: "FrameCollector::Walk meshes"
 
 // 0x0000000142E191C0
 // sub_0000000142E191C0 - 817 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 614 of rh_frame_collector.inl: "FrameCollector::Walk ribbons"
 
 // 0x0000000142E195C0
 // sub_0000000142E195C0 - 817 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 746 of rh_frame_collector.inl: "FrameCollector::Walk sounds"
 
 // 0x0000000142E199C0
 // sub_0000000142E199C0 - 832 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::RenderersWalk
+//   line 666 of rh_frame_collector.inl: "FrameCollector::Walk triangles"
 
 // 0x0000000142E19DD0
 // sub_0000000142E19DD0 - 55 bytes
@@ -2129,6 +2378,9 @@
 
 // 0x0000000142E1E4A0
 // sub_0000000142E1E4A0 - 1340 bytes
+// Blizzard: PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes>::SortViewDrawCalls
+//   line 547 of rh_billboarding_batches_manager.inl: "CBillboardingBatchesManager_Default::BuildDrawCallsSortKeys"
+//   line 570 of rh_billboarding_batches_manager.inl: "CBillboardingBatchesManager_Default::QuickSortDrawCalls"
 
 // 0x0000000142E1EB30
 // sub_0000000142E1EB30 - 15 bytes
@@ -2183,12 +2435,18 @@
 
 // 0x0000000142E1FD60
 // PopcornThreadPool::TryPopJob - 442 bytes
+// Blizzard: PopcornThreadPool::TryPopJob
+//   line 214 of popcorn_manager.cpp: "Popcorn Job"
 
 // 0x0000000142E1FFB0
 // sub_0000000142E1FFB0 - 1096 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::UpdateThread_BeginCollectFrame
+//   line 214 of rh_frame_collector.inl: "FrameCollector::UpdateThread_BeginCollectFrame"
 
 // 0x0000000142E20510
 // sub_0000000142E20510 - 498 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::UpdateThread_CollectFrame
+//   line 241 of rh_frame_collector.inl: "FrameCollector::UpdateThread_CollectFrame"
 
 // 0x0000000142E20780
 // sub_0000000142E20780 - 450 bytes
@@ -2252,36 +2510,60 @@
 
 // 0x0000000142E22D90
 // sub_0000000142E22D90 - 2988 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_AllocBuffers
+//   line 143 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_AllocBuffers::345"
+// the same code: 0x0000000142E23C30
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_AllocBuffers
 
 // 0x0000000142E24AD0
 // sub_0000000142E24AD0 - 2988 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_AllocBuffers
+//   line 143 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_AllocBuffers::345"
 
 // 0x0000000142E25970
 // sub_0000000142E25970 - 2988 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_AllocBuffers
+//   line 143 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_AllocBuffers::345"
 
 // 0x0000000142E26810
 // sub_0000000142E26810 - 1015 bytes
 
 // 0x0000000142E26D10
 // sub_0000000142E26D10 - 1677 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_AllocBuffers
+//   line 99 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_AllocBuffers::106"
 
 // 0x0000000142E27540
 // sub_0000000142E27540 - 1677 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornMeshPolicy>::_AllocBuffers
+//   line 99 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornMeshPolicy>::_AllocBuffers::106"
 
 // 0x0000000142E27D70
 // sub_0000000142E27D70 - 1677 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStandardMeshPolicy>::_AllocBuffers
+//   line 99 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStandardMeshPolicy>::_AllocBuffers::106"
 
 // 0x0000000142E285A0
 // sub_0000000142E285A0 - 1677 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_AllocBuffers
+//   line 99 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_AllocBuffers::106"
 
 // 0x0000000142E28DD0
 // sub_0000000142E28DD0 - 1677 bytes
+// Blizzard: PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_AllocBuffers
+//   line 99 of rh_mesh_batch.inl: "PopcornFX::TMeshBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_AllocBuffers::106"
 
 // 0x0000000142E29600
 // sub_0000000142E29600 - 1758 bytes
+// Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_AllocBuffers
+//   line 125 of rh_ribbon_batch.inl: "PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_AllocBuffers::385"
+// the same code: 0x0000000142E29EA0
+//   Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_AllocBuffers
 
 // 0x0000000142E2A740
 // sub_0000000142E2A740 - 1758 bytes
+// Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_AllocBuffers
+//   line 125 of rh_ribbon_batch.inl: "PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_AllocBuffers::385"
 
 // 0x0000000142E2B8A0
 // sub_0000000142E2B8A0 - 60 bytes
@@ -2333,6 +2615,8 @@
 
 // 0x0000000142E2DBD0
 // sub_0000000142E2DBD0 - 906 bytes
+// Blizzard: PopcornFX::TFrameCollector<class PopcornBatchTypes,class PopcornFX::CBillboardingBatchesManager_Default<class PopcornBatchTypes> >::_CreateRendererCache
+//   line 95 of rh_frame_collector.inl: "FrameCollector::CreateRendererCache"
 
 // 0x0000000142E2E690
 // sub_0000000142E2E690 - 50 bytes
@@ -2375,12 +2659,20 @@
 
 // 0x0000000142E31EA0
 // sub_0000000142E31EA0 - 4390 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_GenSlicesForView_SortedPoints
+//   line 711 of rh_billboard_batch.inl: "_GenSlicesForView (sorted positions)"
+// the same code: 0x0000000142E33410
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_GenSlicesForView_SortedPoints
 
 // 0x0000000142E34980
 // sub_0000000142E34980 - 4390 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_GenSlicesForView_SortedPoints
+//   line 711 of rh_billboard_batch.inl: "_GenSlicesForView (sorted positions)"
 
 // 0x0000000142E35EF0
 // sub_0000000142E35EF0 - 4390 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_GenSlicesForView_SortedPoints
+//   line 711 of rh_billboard_batch.inl: "_GenSlicesForView (sorted positions)"
 
 // 0x0000000142E37460
 // sub_0000000142E37460 - 1220 bytes
@@ -2393,12 +2685,20 @@
 
 // 0x0000000142E38C60
 // sub_0000000142E38C60 - 1496 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_GenSlices_GPUBillboarding
+//   line 884 of rh_billboard_batch.inl: "_GenSlices_GPUBillboarding::View"
+// the same code: 0x0000000142E393B0
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_GenSlices_GPUBillboarding
 
 // 0x0000000142E39B00
 // sub_0000000142E39B00 - 1496 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_GenSlices_GPUBillboarding
+//   line 884 of rh_billboard_batch.inl: "_GenSlices_GPUBillboarding::View"
 
 // 0x0000000142E3A250
 // sub_0000000142E3A250 - 1496 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_GenSlices_GPUBillboarding
+//   line 884 of rh_billboard_batch.inl: "_GenSlices_GPUBillboarding::View"
 
 // 0x0000000142E3C140
 // sub_0000000142E3C140 - 375 bytes
@@ -2444,6 +2744,10 @@
 
 // 0x0000000142E3F640
 // sub_0000000142E3F640 - 2149 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::_InsertDrawRequest
+//   line 300 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::_InsertDrawRequest"
+//   line 332 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::Create new batch"
+//   line 341 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::Insert new batch"
 
 // 0x0000000142E400C0
 // sub_0000000142E400C0 - 100 bytes
@@ -2456,6 +2760,8 @@
 
 // 0x0000000142E40C10
 // sub_0000000142E40C10 - 665 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::_LateCullDrawRequest
+//   line 357 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::LateCull Dr"
 
 // 0x0000000142E40F50
 // sub_0000000142E40F50 - 998 bytes
@@ -2624,6 +2930,8 @@
 
 // 0x0000000142E5F500
 // sub_0000000142E5F500 - 314 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::_ResetDrawnRendererCacheBatch
+//   line 179 of rh_billboarding_batches_manager.inl: "TBillboardingBatchesManager::_ResetDrawnRendererCacheBatch"
 
 // 0x0000000142E5FDB0
 // sub_0000000142E5FDB0 - 285 bytes
@@ -2642,6 +2950,8 @@
 
 // 0x0000000142E607C0
 // sub_0000000142E607C0 - 2327 bytes
+// Blizzard: PopcornFX::TBillboardingBatchesManager<class PopcornBatchTypes>::_SortAndEmitDrawCalls
+//   line 402 of rh_billboarding_batches_manager.inl: "CBillboardingBatchesManager_Default::SortAndEmitDrawCalls"
 
 // 0x0000000142E61320
 // sub_0000000142E61320 - 175 bytes
@@ -2657,12 +2967,20 @@
 
 // 0x0000000142E61E80
 // sub_0000000142E61E80 - 790 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_WaitForBillboardingTasks
+//   line 549 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_WaitForBillboardingTasks::364"
+// the same code: 0x0000000142E62260
+//   Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_WaitForBillboardingTasks
 
 // 0x0000000142E62640
 // sub_0000000142E62640 - 790 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_WaitForBillboardingTasks
+//   line 549 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornStencilPolicy>::_WaitForBillboardingTasks::364"
 
 // 0x0000000142E62A20
 // sub_0000000142E62A20 - 790 bytes
+// Blizzard: PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_WaitForBillboardingTasks
+//   line 549 of rh_billboard_batch.inl: "PopcornFX::TBillboardBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_WaitForBillboardingTasks::364"
 
 // 0x0000000142E62E00
 // sub_0000000142E62E00 - 175 bytes
@@ -2684,9 +3002,15 @@
 
 // 0x0000000142E63480
 // sub_0000000142E63480 - 403 bytes
+// Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_WaitForBillboardingTasks
+//   line 392 of rh_ribbon_batch.inl: "PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornDefaultBillboardPolicy>::_WaitForBillboardingTasks::397"
+// the same code: 0x0000000142E63680
+//   Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornLiquidPolicy>::_WaitForBillboardingTasks
 
 // 0x0000000142E63880
 // sub_0000000142E63880 - 403 bytes
+// Blizzard: PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_WaitForBillboardingTasks
+//   line 392 of rh_ribbon_batch.inl: "PopcornFX::TRibbonBatch<class PopcornBatchTypes,class PopcornUberPolicy>::_WaitForBillboardingTasks::397"
 
 // 0x0000000142E63DB0
 // sub_0000000142E63DB0 - 378 bytes

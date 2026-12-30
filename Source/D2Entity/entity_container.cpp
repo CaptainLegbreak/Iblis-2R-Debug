@@ -29,6 +29,9 @@
 
 // 0x00000001416FE8D0
 // EntityContainerDefinition::AddInstance - 480 bytes
+// void __cdecl EntityContainerDefinition::AddInstance(class blz::shared_ptr<class EntityContainerInstance>,bool (__cdecl *)(class entt::basic_registry<enum entt::entity> *,enum entt::entity,void *),void *,unsigned long)
+//   line 535 of entity_container.cpp
+//   line 539 of entity_container.cpp: "Waiting for EntityContainerDefinition"
 
 // 0x00000001416FEAC0
 // sub_00000001416FEAC0 - 184 bytes
@@ -41,6 +44,8 @@
 
 // 0x0000000141701510
 // EntityContainerDefinition::RemoveWeakInstance - 217 bytes
+// void __cdecl EntityContainerDefinition::RemoveWeakInstance(class EntityContainerInstance *)
+//   line 347 of entity_container.cpp
 
 // 0x00000001417015F0
 // sub_00000001417015F0 - 230 bytes
@@ -59,12 +64,16 @@
 
 // 0x0000000141702A00
 // EntityContainerDefinition::Populate - 1343 bytes
+// void __cdecl EntityContainerDefinition::Populate(struct entt::meta_handle,class entt::meta_type,class rapidjson::GenericObject<1,class rapidjson::GenericValue<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator> > >)
+//   line 474 of entity_container.cpp
 
 // 0x0000000141702F50
 // sub_0000000141702F50 - 196 bytes
 
 // 0x0000000141703020
 // EntityContainerDefinition::DeserializeEntities - 1924 bytes
+// void __cdecl EntityContainerDefinition::DeserializeEntities(class entt::basic_registry<enum entt::entity> *,const class rapidjson::GenericDocument<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator>,class FJSONUtils::RapidJsonAllocator> &,const char *)
+//   line 378 of entity_container.cpp
 
 // 0x0000000141703840
 // sub_0000000141703840 - 46 bytes

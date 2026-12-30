@@ -29,6 +29,8 @@
 
 // 0x0000000142F006F0
 // RenderTaskUploadStream::AllocPage - 554 bytes
+// Blizzard: RenderTaskUploadStream::AllocPage
+//   line 89 of render_graph_upload_stream.cpp: "RenderTaskUploadStream::CreateBuffer"
 
 // 0x0000000142F00920
 // sub_0000000142F00920 - 74 bytes

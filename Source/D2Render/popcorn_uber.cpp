@@ -35,6 +35,8 @@
 
 // 0x00000001431C59C0
 // PopcornUberBatchKey::Prepare - 185 bytes
+// bool __cdecl PopcornUberBatchKey::Prepare(unsigned __int64)
+//   line 325 of popcorn_uber.cpp
 
 // 0x00000001431C5A80
 // sub_00000001431C5A80 - 1810 bytes

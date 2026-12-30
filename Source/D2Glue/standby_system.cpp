@@ -5,6 +5,8 @@
 
 // 0x0000000142B5BEE0
 // AssetStandbySystem::ProcessAssetVisibility - 240 bytes
+// void __cdecl AssetStandbySystem::ProcessAssetVisibility(class entt::basic_registry<enum entt::entity> *,union __m128)
+//   line 57 of standby_system.cpp
 
 // 0x0000000142B5BFE0
 // sub_0000000142B5BFE0 - 307 bytes

@@ -548,3 +548,12 @@
 - Two sizes were wrong and only came out equal by luck: the string view in `GameIdle` (12 bytes, it is 16) and three text buffers in `DrawUpdateFPSometer`.
 - To read a record: the `lea rdx` before the call of 0x14033A3B0. The program has 1,833 such calls; I could read 521 functions' signatures from them.
 - Tried on purpose: a wrong line, a wrong zone name, one wrong letter in a type's name. All three fail.
+
+**2026-12-30: the zones' signatures in the outlines** (owner's "continue", 03:33 Pacific)
+
+- `tools/zones.py` writes `refs/profiler/zones.csv` anew: every zone (1,831), not one for each function (1,377), with its colour and its path. New are 12 functions of FMOD and the second and later zones of 170 functions. An earlier session had made the first table; the step before this one didn't know that.
+- `survey.py` puts the signature, the full name and the zones under each function of an outline, and under it the functions with the same code that have a zone. `brief.py` has them ready to paste. Only lines were added to the outlines; `names.csv` stays as it was: 300 functions with a zone have no name there on purpose, their short names are not unique.
+- `refs/profiler/types.csv`: 226 of Blizzard's types and their keyword.
+- Checked: all 981 functions with a zone that have a name agree with their record; the 111 zones in the real files are what the table says, but for the three in lambdas.
+- **18 functions of the client with a zone are not in their real file yet**, because they were set aside as class members: three of `ControllerManager`, `InventoryItemManager::Update`, two of `TargetingController`, two of `AutoGoldManager`, `VideoReader::Read`, two of `VideoDecoder`, and `Draw` of seven panels. Five of CUnit.cpp are missing because another function has the same code. All 23 have their signature.
+- `tools/history_test.py` fails, and did before this step.

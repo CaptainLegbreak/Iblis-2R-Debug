@@ -8,21 +8,33 @@
 
 // 0x00000001415B02A0
 // Widget::Update - 205 bytes
+// void __cdecl Widget::Update(void)
+//   line 213 of Widget.cpp
 
 // 0x00000001415B0380
 // Widget::Draw - 291 bytes
+// void __cdecl Widget::Draw(void) const
+//   line 257 of Widget.cpp
 
 // 0x00000001415B04B0
 // Widget::OnMessage - 263 bytes
+// void __cdecl Widget::OnMessage(const class Message &)
+//   line 279 of Widget.cpp
 
 // 0x00000001415B05C0
 // Widget::OnOpened - 184 bytes
+// void __cdecl Widget::OnOpened(void)
+//   line 229 of Widget.cpp
 
 // 0x00000001415B0680
 // Widget::OnClosed - 184 bytes
+// void __cdecl Widget::OnClosed(void)
+//   line 242 of Widget.cpp
 
 // 0x00000001415B0740
 // Widget::GetBoundingRectOfChildren - 583 bytes
+// struct TRect<int,struct bcVec2i> __cdecl Widget::GetBoundingRectOfChildren(void) const
+//   line 353 of Widget.cpp
 
 // 0x00000001415B0990
 // sub_00000001415B0990 - 146 bytes
@@ -65,6 +77,8 @@
 
 // 0x00000001415B1390
 // Widget::AddCopy - 381 bytes
+// class Widget *__cdecl Widget::AddCopy(const class Widget *,const char *)
+//   line 89 of Widget.cpp
 
 // 0x00000001415B1520
 // sub_00000001415B1520 - 418 bytes
@@ -77,15 +91,23 @@
 
 // 0x00000001415B17F0
 // Widget::FindDescendant - 306 bytes
+// class Widget *__cdecl Widget::FindDescendant(const char *) const
+//   line 161 of Widget.cpp
 
 // 0x00000001415B1930
 // sub_00000001415B1930 - 229 bytes
+// bool __cdecl Widget::DeleteChild(const char *)
+//   line 179 of Widget.cpp
 
 // 0x00000001415B1A20
 // sub_00000001415B1A20 - 129 bytes
+// bool __cdecl Widget::DeleteChild(int)
+//   line 194 of Widget.cpp
 
 // 0x00000001415B1AB0
 // Widget::DeleteChildren - 61 bytes
+// void __cdecl Widget::DeleteChildren(void)
+//   line 207 of Widget.cpp
 
 // 0x00000001415B1B00
 // sub_00000001415B1B00 - 767 bytes
@@ -98,6 +120,8 @@
 
 // 0x00000001415B21C0
 // CopyFields - 411 bytes
+// void __cdecl CopyFields(void *,const void *,const class TypeDesc *)
+//   line 62 of Widget.cpp
 
 // 0x00000001415B33D0
 // sub_00000001415B33D0 - 95 bytes

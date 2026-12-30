@@ -377,6 +377,10 @@
 
 // 0x00000001436F3790
 // ProcessEvents - 483 bytes
+// Blizzard: ProcessEvents
+//   line 936 of Input.cpp: "PeekMessageW"
+//   line 963 of Input.cpp: "TranslateMessage"
+//   line 967 of Input.cpp: "DispatchMessage"
 
 // 0x00000001436F3980
 // sub_00000001436F3980 - 415 bytes

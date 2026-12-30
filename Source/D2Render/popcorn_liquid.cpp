@@ -29,6 +29,8 @@
 
 // 0x00000001431A6FC0
 // PopcornLiquidBatchKey::Prepare - 185 bytes
+// bool __cdecl PopcornLiquidBatchKey::Prepare(unsigned __int64)
+//   line 231 of popcorn_liquid.cpp
 
 // 0x00000001431A7080
 // sub_00000001431A7080 - 1052 bytes

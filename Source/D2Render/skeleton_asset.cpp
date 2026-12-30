@@ -5,9 +5,13 @@
 
 // 0x0000000142FF8610
 // SkeletonAsset::Create - 304 bytes
+// void __cdecl SkeletonAsset::Create(void)
+//   line 16 of skeleton_asset.cpp
 
 // 0x0000000142FF8750
 // SkeletonAsset::CreateFromStream - 179 bytes
+// void __cdecl SkeletonAsset::CreateFromStream(const unsigned char *,unsigned __int64)
+//   line 52 of skeleton_asset.cpp
 
 // 0x0000000142FF8810
 // sub_0000000142FF8810 - 95 bytes

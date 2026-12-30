@@ -5,6 +5,8 @@
 
 // 0x0000000142EBFB30
 // ThrottledDestroyQueue::NewFrame - 748 bytes
+// void __cdecl ThrottledDestroyQueue::NewFrame(void)
+//   line 26 of throttled_destroy_queue.cpp
 
 // 0x0000000142EBFE30
 // sub_0000000142EBFE30 - 381 bytes

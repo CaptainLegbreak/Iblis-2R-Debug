@@ -11,6 +11,8 @@
 
 // 0x000000014155A530
 // PhysicsTreeMeshAsset::WaitForLoad - 161 bytes
+// bool __cdecl PhysicsTreeMeshAsset::WaitForLoad(void)
+//   line 101 of D2PhysicsTreeMeshAsset.cpp
 
 // 0x000000014155B910
 // sub_000000014155B910 - 230 bytes

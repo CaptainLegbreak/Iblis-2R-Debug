@@ -8,6 +8,8 @@
 
 // 0x0000000143EAAC50
 // D2CMPLoadProjectRecord - 858 bytes
+// Blizzard: D2CMPLoadProjectRecord
+//   line 129 of TileProjects.cpp: "D2CMPLoadProjectRecord"
 
 // 0x0000000143EAAFB0
 // sub_0000000143EAAFB0 - 194 bytes

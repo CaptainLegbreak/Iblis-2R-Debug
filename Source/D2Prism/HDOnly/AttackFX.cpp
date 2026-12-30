@@ -5,6 +5,8 @@
 
 // 0x000000014147E980
 // AttackFX::UpdateIfNeeded - 216 bytes
+// void __cdecl AttackFX::UpdateIfNeeded(void)
+//   line 178 of AttackFX.cpp
 
 // 0x000000014147EA60
 // sub_000000014147EA60 - 1314 bytes

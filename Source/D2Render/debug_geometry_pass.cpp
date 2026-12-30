@@ -11,9 +11,13 @@
 
 // 0x00000001431099E0
 // DebugGeometryRenderPass::Render - 3607 bytes
+// void __cdecl DebugGeometryRenderPass::Render(struct pmTextureView *,int,bool,const struct bcMtx44 &,const struct bcMtx44 &,float,bool,struct RenderTask::Frame &)
+//   line 254 of debug_geometry_pass.cpp
 
 // 0x000000014310A800
 // DebugGeometryRenderPass::DrawTestGeo - 1675 bytes
+// void __cdecl DebugGeometryRenderPass::DrawTestGeo(void)
+//   line 193 of debug_geometry_pass.cpp
 
 // 0x000000014310AEA0
 // sub_000000014310AEA0 - 81 bytes

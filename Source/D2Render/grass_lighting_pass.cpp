@@ -11,6 +11,8 @@
 
 // 0x0000000143119890
 // GrassLightingPass::Render - 1950 bytes
+// void __cdecl GrassLightingPass::Render(struct RenderTask::Frame &)
+//   line 72 of grass_lighting_pass.cpp
 
 // 0x000000014311A110
 // sub_000000014311A110 - 184 bytes

@@ -5,6 +5,8 @@
 
 // 0x000000014157FF00
 // D2SoundEAXSetParams - 286 bytes
+// void __cdecl D2SoundEAXSetParams(const struct TEAXINFO &,const struct TEAXINFO &)
+//   line 578 of D2SoundDSP.cpp
 
 // 0x0000000141580030
 // sub_0000000141580030 - 257 bytes
@@ -23,6 +25,8 @@
 
 // 0x0000000141580650
 // D2SoundDSPSystemInit - 53 bytes
+// bool __cdecl D2SoundDSPSystemInit(void)
+//   line 422 of D2SoundDSP.cpp
 
 // 0x00000001415806B0
 // sub_00000001415806B0 - 92 bytes

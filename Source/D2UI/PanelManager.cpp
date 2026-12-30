@@ -14,15 +14,23 @@
 
 // 0x0000000141620210
 // PanelManager::Update - 1102 bytes
+// void __cdecl PanelManager::Update(void)
+//   line 181 of PanelManager.cpp
 
 // 0x0000000141620670
 // PanelManager::Draw - 126 bytes
+// void __cdecl PanelManager::Draw(void) const
+//   line 583 of PanelManager.cpp
 
 // 0x0000000141620700
 // PanelManager::OnMessage - 5228 bytes
+// void __cdecl PanelManager::OnMessage(const class Message &)
+//   line 590 of PanelManager.cpp
 
 // 0x0000000141621B80
 // PanelManager::GetChildPanel - 386 bytes
+// class Panel *__cdecl PanelManager::GetChildPanel(const char *) const
+//   line 1306 of PanelManager.cpp
 
 // 0x0000000141621D10
 // sub_0000000141621D10 - 682 bytes
@@ -47,18 +55,28 @@
 
 // 0x0000000141622970
 // PanelManager::LoadPanel - 1965 bytes
+// class Panel *__cdecl PanelManager::LoadPanel(const char *)
+//   line 1085 of PanelManager.cpp
 
 // 0x0000000141623130
 // PanelManager::UnloadPanel - 232 bytes
+// void __cdecl PanelManager::UnloadPanel(const char *)
+//   line 1195 of PanelManager.cpp
 
 // 0x0000000141623220
 // PanelManager::FetchPanel - 226 bytes
+// class Panel *__cdecl PanelManager::FetchPanel(const char *)
+//   line 1219 of PanelManager.cpp
 
 // 0x0000000141623310
 // PanelManager::AddQueuedChildren - 400 bytes
+// void __cdecl PanelManager::AddQueuedChildren(void)
+//   line 1243 of PanelManager.cpp
 
 // 0x00000001416234B0
 // PanelManager::DeleteQueuedChildren - 355 bytes
+// void __cdecl PanelManager::DeleteQueuedChildren(void)
+//   line 1269 of PanelManager.cpp
 
 // 0x0000000141623620
 // sub_0000000141623620 - 142 bytes

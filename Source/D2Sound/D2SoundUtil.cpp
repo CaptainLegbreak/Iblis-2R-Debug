@@ -23,33 +23,53 @@
 
 // 0x0000000141562F80
 // D2Sound::FilesystemCallbacks::OpenSoundFileStream - 248 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::OpenSoundFileStream
+//   line 156 of D2SoundUtil.cpp: "D2Sound::OpenSoundFileStream"
 
 // 0x0000000141563080
 // D2Sound::FilesystemCallbacks::CloseSoundFileStream - 127 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::CloseSoundFileStream
+//   line 175 of D2SoundUtil.cpp: "D2Sound::CloseSoundFileStream"
 
 // 0x0000000141563110
 // D2Sound::FilesystemCallbacks::ReadSoundFileStream - 213 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::ReadSoundFileStream
+//   line 187 of D2SoundUtil.cpp: "D2Sound::ReadSoundFileStream"
 
 // 0x00000001415631F0
 // D2Sound::FilesystemCallbacks::SeekSoundFileStream - 168 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::SeekSoundFileStream
+//   line 208 of D2SoundUtil.cpp: "D2Sound::SeekSoundFileStream"
 
 // 0x00000001415632A0
 // D2Sound::FilesystemCallbacks::FileSizeStream - 193 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::FileSizeStream
+//   line 226 of D2SoundUtil.cpp: "D2Sound::FileSizeStream"
 
 // 0x0000000141563370
 // D2Sound::FilesystemCallbacks::OpenSoundFileSample - 629 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::OpenSoundFileSample
+//   line 248 of D2SoundUtil.cpp: "D2Sound::OpenSoundFileSample"
 
 // 0x00000001415635F0
 // D2Sound::FilesystemCallbacks::CloseSoundFileSample - 292 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::CloseSoundFileSample
+//   line 275 of D2SoundUtil.cpp: "D2Sound::CloseSoundFileSample"
 
 // 0x0000000141563720
 // D2Sound::FilesystemCallbacks::ReadSoundFileSample - 510 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::ReadSoundFileSample
+//   line 294 of D2SoundUtil.cpp: "D2Sound::ReadSoundFileSample"
 
 // 0x0000000141563930
 // D2Sound::FilesystemCallbacks::SeekSoundFileSample - 368 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::SeekSoundFileSample
+//   line 327 of D2SoundUtil.cpp: "D2Sound::SeekSoundFileSample"
 
 // 0x0000000141563AB0
 // D2Sound::FilesystemCallbacks::FileSizeSample - 381 bytes
+// Blizzard: D2Sound::FilesystemCallbacks::FileSizeSample
+//   line 347 of D2SoundUtil.cpp: "D2Sound::FileSizeSample"
 
 // 0x0000000141564700
 // sub_0000000141564700 - 77 bytes

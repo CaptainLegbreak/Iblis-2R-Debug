@@ -8,6 +8,8 @@
 
 // 0x0000000142FFA9A0
 // AnimationAsset::Create - 362 bytes
+// void __cdecl AnimationAsset::Create(void)
+//   line 19 of animation_asset.cpp
 
 // 0x0000000142FFAB10
 // sub_0000000142FFAB10 - 106 bytes
@@ -17,12 +19,16 @@
 
 // 0x0000000142FFABC0
 // AnimationAsset::GetAnimation - 201 bytes
+// class Animation *__cdecl AnimationAsset::GetAnimation(const struct D2StringHash<1> &)
+//   line 141 of animation_asset.cpp
 
 // 0x0000000142FFAC90
 // sub_0000000142FFAC90 - 75 bytes
 
 // 0x0000000142FFACF0
 // AnimationAsset::GetDefaultTimeline - 128 bytes
+// const class blz::intrusive_ptr<class AnimationTimelineAsset> __cdecl AnimationAsset::GetDefaultTimeline(void) const
+//   line 159 of animation_asset.cpp
 
 // 0x0000000142FFAD80
 // sub_0000000142FFAD80 - 250 bytes

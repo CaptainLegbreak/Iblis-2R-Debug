@@ -8,6 +8,8 @@
 
 // 0x000000014311C670
 // LightBinPass::Render - 1260 bytes
+// void __cdecl LightBinPass::Render(const struct bcVec4i &,const struct bcVec4i &,struct RenderTask::Frame &)
+//   line 299 of light_bin_pass.cpp
 
 // 0x000000014311CB70
 // sub_000000014311CB70 - 639 bytes

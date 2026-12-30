@@ -26,9 +26,13 @@
 
 // 0x000000014155D350
 // GetSoundEngine - 96 bytes
+// Blizzard: GetSoundEngine
+//   line 412 of D2Sound.cpp: "GetSoundEngine"
 
 // 0x000000014155D3C0
 // TryGetSoundEngine - 214 bytes
+// Blizzard: TryGetSoundEngine
+//   line 419 of D2Sound.cpp: "GetSoundEngine"
 
 // 0x000000014155D4A0
 // sub_000000014155D4A0 - 122 bytes

@@ -11,6 +11,8 @@
 
 // 0x0000000143139580
 // UIStencilPass::Render - 111 bytes
+// void __cdecl UIStencilPass::Render(struct RenderTask::Frame &)
+//   line 78 of ui_stencil_pass.cpp
 
 // 0x0000000143139770
 // sub_0000000143139770 - 16 bytes

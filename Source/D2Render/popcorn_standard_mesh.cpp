@@ -8,6 +8,8 @@
 
 // 0x00000001431D3220
 // PopcornStandardMeshBatchKey::Prepare - 157 bytes
+// bool __cdecl PopcornStandardMeshBatchKey::Prepare(unsigned __int64)
+//   line 76 of popcorn_standard_mesh.cpp
 
 // 0x00000001431D32D0
 // sub_00000001431D32D0 - 313 bytes

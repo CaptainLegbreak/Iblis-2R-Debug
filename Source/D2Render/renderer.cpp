@@ -5,27 +5,54 @@
 
 // 0x0000000142B783D0
 // Renderer::Initialize - 7146 bytes
+// void __cdecl Renderer::Initialize(struct PrismContext *,const struct RendererOptions &)
+//   line 377 of renderer.cpp
 
 // 0x0000000142B79FC0
 // sub_0000000142B79FC0 - 2264 bytes
 
 // 0x0000000142B7A8A0
 // Renderer::UpdateSystems - 2952 bytes
+// void __cdecl Renderer::UpdateSystems(void)
+//   line 4785 of renderer.cpp
+//   line 4910 of renderer.cpp: "Update Transforms, Attachments, and Bounds"
+//   line 4913 of renderer.cpp: "FixDirtyParentAttachments"
+//   line 4920 of renderer.cpp: "PreProcessEntityAttachmentComponents"
+//   line 4927 of renderer.cpp: "FixDirtySecondaryParentAttachments"
+//   line 4934 of renderer.cpp: "PreProcessSecondaryEntityAttachmentComponents"
+//   line 4941 of renderer.cpp: "UpdateTransform"
+//   line 4948 of renderer.cpp: "UpdateTransformPositionOnly"
+//   line 4972 of renderer.cpp: "UpdateBounds"
+//   line 4979 of renderer.cpp: "UpdateModelInstanceBounds"
 
 // 0x0000000142B7B430
 // Renderer::UpdateFrustumCulling - 384 bytes
+// void __cdecl Renderer::UpdateFrustumCulling(void)
+//   line 4994 of renderer.cpp
 
 // 0x0000000142B7B5C0
 // Renderer::UpdateShadowPasses - 1913 bytes
+// void __cdecl Renderer::UpdateShadowPasses(void)
+//   line 5030 of renderer.cpp
+//   line 5064 of renderer.cpp: "Game Frustum Culling"
+//   line 5118 of renderer.cpp: "Add Debug Geometry"
 
 // 0x0000000142B7BD40
 // Renderer::PostUpdate - 181 bytes
+// void __cdecl Renderer::PostUpdate(void)
+//   line 5219 of renderer.cpp
+//   line 5223 of renderer.cpp: "Shadow Frustum Culling"
 
 // 0x0000000142B7BE20
 // Renderer::Tick - 1330 bytes
+// void __cdecl Renderer::Tick(void)
+//   line 5237 of renderer.cpp
+//   line 5251 of renderer.cpp: "Debug Render Tools"
 
 // 0x0000000142B7C360
 // Renderer::RenderToView - 135 bytes
+// void __cdecl Renderer::RenderToView(void)
+//   line 6538 of renderer.cpp
 
 // 0x0000000142B7C3F0
 // sub_0000000142B7C3F0 - 546 bytes
@@ -68,6 +95,8 @@
 
 // 0x0000000142B810B0
 // Renderer::CreateRenderPipeline - 455 bytes
+// class blz::intrusive_ptr<struct RenderPipeline> __cdecl Renderer::CreateRenderPipeline(const struct pmRenderPipelineDesc &,const struct Shader *)
+//   line 3461 of renderer.cpp
 
 // 0x0000000142B81280
 // sub_0000000142B81280 - 425 bytes
@@ -158,6 +187,11 @@
 
 // 0x0000000142B83B60
 // Renderer::CoarseCull - 1367 bytes
+// Blizzard: Renderer::CoarseCull
+//   line 1714 of renderer.cpp: "Assign Coarse Culling Tags"
+//   line 1728 of renderer.cpp: "Remove Coarse Culling Tags"
+//   line 1752 of renderer.cpp: "Assign Coarse Shadow Culling Tags"
+//   line 1765 of renderer.cpp: "Remove Coarse Shadow Culling Tags"
 
 // 0x0000000142B840C0
 // sub_0000000142B840C0 - 1693 bytes
@@ -176,6 +210,8 @@
 
 // 0x0000000142B853B0
 // Renderer::SetModelLOD - 410 bytes
+// void __cdecl Renderer::SetModelLOD(unsigned char,enum ModelType,bool)
+//   line 1319 of renderer.cpp
 
 // 0x0000000142B85550
 // sub_0000000142B85550 - 26 bytes
@@ -284,6 +320,9 @@
 
 // 0x0000000142B87080
 // Renderer::Flush - 1808 bytes
+// Blizzard: Renderer::Flush
+//   line 7067 of renderer.cpp: "Lock m_prismContext->loading_bundles_list_mutex"
+//   line 7068 of renderer.cpp: "Lock m_prismContext->loading_bundles_command_mutex"
 
 // 0x0000000142B877A0
 // sub_0000000142B877A0 - 73 bytes
@@ -314,6 +353,8 @@
 
 // 0x0000000142B8C8D0
 // Renderer::PrepareGraph - 18176 bytes
+// void __cdecl Renderer::PrepareGraph(void)
+//   line 5361 of renderer.cpp
 
 // 0x0000000142B90FE0
 // sub_0000000142B90FE0 - 541 bytes
@@ -440,18 +481,26 @@
 
 // 0x0000000142B9A240
 // FixDirtyParentAttachments - 235 bytes
+// void __cdecl FixDirtyParentAttachments(enum entt::entity,struct TransformComponent &,struct EntityAttachmentComponent &)
+//   line 4352 of renderer.cpp
 
 // 0x0000000142B9A340
 // FixDirtySecondaryParentAttachments - 155 bytes
+// void __cdecl FixDirtySecondaryParentAttachments(enum entt::entity,struct TransformComponent &,struct SecondaryEntityAttachmentComponent &)
+//   line 4369 of renderer.cpp
 
 // 0x0000000142B9A3F0
 // PreProcessEntityAttachmentComponents - 718 bytes
+// void __cdecl PreProcessEntityAttachmentComponents(enum entt::entity,struct TransformComponent &,struct EntityAttachmentSetupComponent &)
+//   line 4383 of renderer.cpp
 
 // 0x0000000142B9A6D0
 // sub_0000000142B9A6D0 - 71 bytes
 
 // 0x0000000142B9A720
 // PreProcessSecondaryEntityAttachmentComponents - 566 bytes
+// void __cdecl PreProcessSecondaryEntityAttachmentComponents(enum entt::entity,struct TransformComponent &,struct SecondaryEntityAttachmentSetupComponent &)
+//   line 4428 of renderer.cpp
 
 // 0x0000000142B9A960
 // sub_0000000142B9A960 - 46 bytes
@@ -464,6 +513,8 @@
 
 // 0x0000000142B9B330
 // VisibleShadowCasterBounds - 600 bytes
+// class blz::optional<class blz::tuple<struct bcVec3,struct bcVec3> > __cdecl VisibleShadowCasterBounds(class entt::basic_registry<enum entt::entity> *,const class Frustum &)
+//   line 4692 of renderer.cpp
 
 // 0x0000000142B9B590
 // sub_0000000142B9B590 - 1655 bytes
@@ -698,9 +749,18 @@
 
 // 0x0000000142BD2AB0
 // sub_0000000142BD2AB0 - 753 bytes
+// void __cdecl BeginFrustumCullJob<struct std::integral_constant<unsigned int,687038923>>(class entt::basic_registry<enum entt::entity> *,class blz::vector<class blz::intrusive_ptr<struct Jobs::Job<struct FrustumCullResult> >,class blz::allocator<class blz::intrusive_ptr<struct Jobs::Job<struct FrustumCullResult> > > > &,const class Frustum &)
+//   line 4569 of renderer.cpp
+// the same code: 0x0000000142BD2E60
+//   void __cdecl BeginFrustumCullJob<struct std::integral_constant<unsigned int,168563240>>(class entt::basic_registry<enum entt::entity> *,class blz::vector<class blz::intrusive_ptr<struct Jobs::Job<struct FrustumCullResult> >,class blz::allocator<class blz::intrusive_ptr<struct Jobs::Job<struct FrustumCullResult> > > > &,const class Frustum &)
 
 // 0x0000000142BD3450
 // sub_0000000142BD3450 - 939 bytes
+// Blizzard: CollectFrustumCullJob
+//   line 4645 of renderer.cpp: "Collect Frustum Cull Jobs"
+//   line 4659 of renderer.cpp: "Frustum Cull Job Wait"
+// the same code: 0x0000000142BD38F0
+//   Blizzard: CollectFrustumCullJob
 
 // 0x0000000142BD42D0
 // sub_0000000142BD42D0 - 69 bytes
@@ -716,6 +776,8 @@
 
 // 0x0000000142BD6780
 // sub_0000000142BD6780 - 709 bytes
+// Blizzard: AssetCache<class PopcornAsset,1024,struct PopcornAssetCacheTraits>::FindOrLoadAsset
+//   line 266 of AssetCache.h: "Spinning for blocking load"
 
 // 0x0000000142BD7D20
 // sub_0000000142BD7D20 - 29 bytes
@@ -2819,6 +2881,8 @@
 
 // 0x0000000142CAB180
 // sub_0000000142CAB180 - 871 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_095c73d84bf63cad9c9dd74fcb8aa042>::operator ()
+//   line 5984 of renderer.cpp: "RenderTask: Mid frame rendering"
 
 // 0x0000000142CAB660
 // sub_0000000142CAB660 - 149 bytes
@@ -2828,9 +2892,15 @@
 
 // 0x0000000142CAEAF0
 // sub_0000000142CAEAF0 - 130 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_2719919b2a40b9ca3bc11327835d2e89>::operator ()
+//   line 5668 of renderer.cpp: "RenderTask: Directional Shadows"
+// the same code: 0x0000000142CB6D70
+//   Blizzard: Renderer::PrepareGraph::<lambda_c74ed71a71b478cea0514e4441317561>::operator ()
 
 // 0x0000000142CAEBE0
 // sub_0000000142CAEBE0 - 113 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_2861c348e3053caafaf37f9783d76d15>::operator ()
+//   line 5917 of renderer.cpp: "RenderTask: VFX shadows"
 
 // 0x0000000142CAEC80
 // sub_0000000142CAEC80 - 328 bytes
@@ -2840,39 +2910,55 @@
 
 // 0x0000000142CAF700
 // sub_0000000142CAF700 - 515 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_407a8c77c8d000351c47d01597279254>::operator ()
+//   line 5607 of renderer.cpp: "RenderTask: Build Light Buffer"
 
 // 0x0000000142CAFA00
 // sub_0000000142CAFA00 - 149 bytes
 
 // 0x0000000142CAFCD0
 // sub_0000000142CAFCD0 - 2648 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_475d49ea55bdbc932c888c105f2c94b3>::operator ()
+//   line 6080 of renderer.cpp: "RenderTask: Early Post Processing"
 
 // 0x0000000142CB09C0
 // sub_0000000142CB09C0 - 165 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_479e1a8d150b0a676630c8da74eed92b>::operator ()
+//   line 5812 of renderer.cpp: "RenderTask: Terrain Composite"
 
 // 0x0000000142CB0B50
 // sub_0000000142CB0B50 - 40 bytes
 
 // 0x0000000142CB0C20
 // sub_0000000142CB0C20 - 560 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_4a0257ee48019bf384c087223b7916a8>::operator ()
+//   line 5707 of renderer.cpp: "RenderTask: Collect terrain mask draw calls"
 
 // 0x0000000142CB0EF0
 // sub_0000000142CB0EF0 - 735 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_4ac858e87219303bad120d2b461f7d4f>::operator ()
+//   line 5836 of renderer.cpp: "RenderTask: Clutter + Height + Fluid + Friends"
 
 // 0x0000000142CB1400
 // sub_0000000142CB1400 - 384 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_4e2340c42c82955f4b50966aaa25e802>::operator ()
+//   line 6251 of renderer.cpp: "RenderTask: Outline pass"
 
 // 0x0000000142CB1630
 // sub_0000000142CB1630 - 511 bytes
 
 // 0x0000000142CB1910
 // sub_0000000142CB1910 - 799 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_5013fea5241c0b581b552cc50f9e62fb>::operator ()
+//   line 5758 of renderer.cpp: "RenderTask: Hair + LUT Combine"
 
 // 0x0000000142CB1E60
 // sub_0000000142CB1E60 - 32 bytes
 
 // 0x0000000142CB2030
 // sub_0000000142CB2030 - 223 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_545e9f528059e7d604ccd68c8f9a39e4>::operator ()
+//   line 5449 of renderer.cpp: "RenderTask: UI Pass"
 
 // 0x0000000142CB27A0
 // sub_0000000142CB27A0 - 228 bytes
@@ -2897,6 +2983,8 @@
 
 // 0x0000000142CB3D40
 // sub_0000000142CB3D40 - 525 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_8417e4eef1c0f106ecff1c032f5db536>::operator ()
+//   line 6217 of renderer.cpp: "RenderTask: Transparent Pass"
 
 // 0x0000000142CB4130
 // sub_0000000142CB4130 - 149 bytes
@@ -2912,18 +3000,28 @@
 
 // 0x0000000142CB5E10
 // sub_0000000142CB5E10 - 834 bytes
+// Blizzard: BeginFrustumCullJob::<lambda_b7cafeb969061f874c73a49b01e06271>::operator ()
+//   line 4603 of renderer.cpp: "Frustum Cull Worker"
+// the same code: 0x0000000142CB65A0
+//   Blizzard: BeginFrustumCullJob::<lambda_be0b3466e6193632887dfc584808f0f6>::operator ()
 
 // 0x0000000142CB6B30
 // sub_0000000142CB6B30 - 139 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_c2ad7e397fbcca4b8d502a11ddd6070b>::operator ()
+//   line 5648 of renderer.cpp: "RenderTask: Gather Omni Shadow Draw Calls"
 
 // 0x0000000142CB6BE0
 // sub_0000000142CB6BE0 - 62 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_c320231af55236aa1084e798b9b6639e>::operator ()
+//   line 6523 of renderer.cpp: "RenderTask: ReleaseDrawCalls"
 
 // 0x0000000142CB6E80
 // sub_0000000142CB6E80 - 353 bytes
 
 // 0x0000000142CB7240
 // sub_0000000142CB7240 - 315 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_cc9e7c0a2ce0cd3335164d8da11143e7>::operator ()
+//   line 5882 of renderer.cpp: "RenderTask: Popcorn CollectDrawCalls"
 
 // 0x0000000142CB73D0
 // sub_0000000142CB73D0 - 55 bytes
@@ -2933,6 +3031,8 @@
 
 // 0x0000000142CB7650
 // sub_0000000142CB7650 - 832 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_d25b01fb2c82e3cd36558721476df311>::operator ()
+//   line 5480 of renderer.cpp: "RenderTask: Collect draw calls"
 
 // 0x0000000142CB7A60
 // sub_0000000142CB7A60 - 137 bytes
@@ -2954,9 +3054,13 @@
 
 // 0x0000000142CB8E80
 // sub_0000000142CB8E80 - 408 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_e63a61805bfae7f01b7ce2e5907a295e>::operator ()
+//   line 5945 of renderer.cpp: "RenderTask: Depth pass"
 
 // 0x0000000142CB9090
 // sub_0000000142CB9090 - 579 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_e7d74d0bcab89169798e1b12902f3dd0>::operator ()
+//   line 6038 of renderer.cpp: "RenderTask: Forward pass"
 
 // 0x0000000142CB9470
 // sub_0000000142CB9470 - 500 bytes
@@ -2966,12 +3070,16 @@
 
 // 0x0000000142CB99D0
 // sub_0000000142CB99D0 - 5343 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_ef9a0ba48d372bd51c31f4811109155e>::operator ()
+//   line 6285 of renderer.cpp: "RenderTask: Late"
 
 // 0x0000000142CBB810
 // sub_0000000142CBB810 - 149 bytes
 
 // 0x0000000142CBB920
 // sub_0000000142CBB920 - 1223 bytes
+// Blizzard: Renderer::PrepareGraph::<lambda_f98707f9fcbd1d65d0ea54d0d50ede42>::operator ()
+//   line 5390 of renderer.cpp: "RenderTask: Initial Setup"
 
 // 0x0000000142CBC520
 // sub_0000000142CBC520 - 11 bytes

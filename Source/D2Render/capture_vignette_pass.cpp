@@ -11,6 +11,8 @@
 
 // 0x00000001430F33D0
 // CaptureVignettePass::Render - 577 bytes
+// void __cdecl CaptureVignettePass::Render(struct RenderTask::Frame &)
+//   line 75 of capture_vignette_pass.cpp
 
 // 0x00000001430F3620
 // sub_00000001430F3620 - 155 bytes

@@ -11,6 +11,8 @@
 
 // 0x0000000143138A10
 // TonemapRenderPass::Render - 723 bytes
+// void __cdecl TonemapRenderPass::Render(struct RenderTask::Frame &)
+//   line 87 of tonemap_pass.cpp
 
 // 0x0000000143138D30
 // sub_0000000143138D30 - 143 bytes

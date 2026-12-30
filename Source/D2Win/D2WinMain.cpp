@@ -38,6 +38,8 @@
 
 // 0x00000001416CC760
 // D2WinDrawAll - 120 bytes
+// void __cdecl D2WinDrawAll(void)
+//   line 726 of D2WinMain.cpp
 
 // 0x00000001416CC810
 // sub_00000001416CC810 - 41 bytes
@@ -125,6 +127,8 @@
 
 // 0x00000001416CFDF0
 // sub_00000001416CFDF0 - 287 bytes
+// class IdleOperation __cdecl D2WinLoop::<lambda_a9149198c0d96c7ee455901ac76cc7be>::operator ()(class IdleOperation)
+//   line 672 of D2WinMain.cpp
 
 // 0x00000001416CFFA0
 // sub_00000001416CFFA0 - 66 bytes

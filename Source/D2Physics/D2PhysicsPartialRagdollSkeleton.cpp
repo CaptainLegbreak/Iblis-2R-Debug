@@ -29,9 +29,13 @@
 
 // 0x0000000141552370
 // D2PhysicsPartialRagdollSkeleton::PreStep - 353 bytes
+// void __cdecl D2PhysicsPartialRagdollSkeleton::PreStep(void)
+//   line 325 of D2PhysicsPartialRagdollSkeleton.cpp
 
 // 0x00000001415524E0
 // D2PhysicsPartialRagdollSkeleton::Step - 1205 bytes
+// void __cdecl D2PhysicsPartialRagdollSkeleton::Step(float)
+//   line 364 of D2PhysicsPartialRagdollSkeleton.cpp
 
 // 0x00000001415529A0
 // sub_00000001415529A0 - 45 bytes

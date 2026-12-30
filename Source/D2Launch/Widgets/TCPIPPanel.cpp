@@ -5,6 +5,8 @@
 
 // 0x0000000143FF0CD0
 // TCPIPPanel::Draw - 619 bytes
+// void __cdecl TCPIPPanel::Draw(void) const
+//   line 39 of TCPIPPanel.cpp
 
 // 0x0000000143FF0F50
 // sub_0000000143FF0F50 - 2760 bytes

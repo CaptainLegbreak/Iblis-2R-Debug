@@ -5,21 +5,31 @@
 
 // 0x0000000142F70BB0
 // DirectLightShadows::Render - 1006 bytes
+// void __cdecl DirectLightShadows::Render(struct RenderTask::Frame &,class Camera *,enum RenderPass::PassId,class bcSpan<struct DrawCall const >)
+//   line 646 of shadow_pass.cpp
 
 // 0x0000000142F70FB0
 // DirectLightShadows::RenderVFX - 1272 bytes
+// void __cdecl DirectLightShadows::RenderVFX(struct RenderTask::Frame &,class Camera *)
+//   line 693 of shadow_pass.cpp
 
 // 0x0000000142F714B0
 // sub_0000000142F714B0 - 278 bytes
+// void __cdecl DirectLightShadows::UpdateMatrices(const struct FrameSettings *,class entt::basic_registry<enum entt::entity> *,class Camera *,class blz::optional<class blz::tuple<struct bcVec3,struct bcVec3> > &)
+//   line 594 of shadow_pass.cpp
 
 // 0x0000000142F715D0
 // sub_0000000142F715D0 - 6689 bytes
+// void __cdecl DirectLightShadows::UpdateMatrices(const struct FrameSettings *,struct bcMtx44 &,class Camera *,class blz::optional<class blz::tuple<struct bcVec3,struct bcVec3> > &,bool)
+//   line 313 of shadow_pass.cpp
 
 // 0x0000000142F73000
 // sub_0000000142F73000 - 317 bytes
 
 // 0x0000000142F73170
 // NegativeDirectLightShadows::UpdateMatrices - 124 bytes
+// void __cdecl NegativeDirectLightShadows::UpdateMatrices(const struct FrameSettings *,class entt::basic_registry<enum entt::entity> *,class Camera *,class blz::optional<class blz::tuple<struct bcVec3,struct bcVec3> > &)
+//   line 635 of shadow_pass.cpp
 
 // 0x0000000142F73200
 // sub_0000000142F73200 - 1221 bytes
@@ -29,6 +39,8 @@
 
 // 0x0000000142F737E0
 // SpotLightShadows::Render - 1628 bytes
+// void __cdecl SpotLightShadows::Render(struct RenderTask::Frame &,class Camera *)
+//   line 935 of shadow_pass.cpp
 
 // 0x0000000142F73E50
 // sub_0000000142F73E50 - 115 bytes
@@ -38,9 +50,15 @@
 
 // 0x0000000142F73F40
 // SpotLightShadows::UpdateMatricesAndDrawLists - 1605 bytes
+// void __cdecl SpotLightShadows::UpdateMatricesAndDrawLists(const struct FrameSettings *,struct RenderTask::Frame &,class Camera *)
+//   line 1203 of shadow_pass.cpp
+//   line 1268 of shadow_pass.cpp: "GatherModelDrawCalls"
+//   line 1312 of shadow_pass.cpp: "GatherModelDrawCalls"
 
 // 0x0000000142F74590
 // SpotLightShadows::CopyDebugSurfaces - 1243 bytes
+// void __cdecl SpotLightShadows::CopyDebugSurfaces(struct RenderTask::Frame &)
+//   line 837 of shadow_pass.cpp
 
 // 0x0000000142F74A80
 // sub_0000000142F74A80 - 52 bytes
@@ -53,9 +71,13 @@
 
 // 0x0000000142F74C40
 // SpotLightShadows::DrawStaticShadowMaps - 1277 bytes
+// void __cdecl SpotLightShadows::DrawStaticShadowMaps(struct RenderTask::Frame &,class Camera *)
+//   line 752 of shadow_pass.cpp
 
 // 0x0000000142F75150
 // SpotLightShadows::CopyMaps - 581 bytes
+// void __cdecl SpotLightShadows::CopyMaps(struct RenderTask::Frame &,struct Surface &)
+//   line 809 of shadow_pass.cpp
 
 // 0x0000000142F753A0
 // sub_0000000142F753A0 - 3703 bytes
@@ -68,12 +90,19 @@
 
 // 0x0000000142F765F0
 // OmniShadows::UpdateMatricesAndDrawLists - 637 bytes
+// void __cdecl OmniShadows::UpdateMatricesAndDrawLists(const struct FrameSettings *,struct RenderTask::Frame &,class Camera *)
+//   line 1441 of shadow_pass.cpp
+//   line 1468 of shadow_pass.cpp: "GatherModelDrawCalls"
 
 // 0x0000000142F76880
 // OmniShadows::Render - 1455 bytes
+// void __cdecl OmniShadows::Render(struct RenderTask::Frame &,class Camera *)
+//   line 1501 of shadow_pass.cpp
 
 // 0x0000000142F76E40
 // OmniShadows::ProcessMatricesAndDrawLists - 1420 bytes
+// void __cdecl OmniShadows::ProcessMatricesAndDrawLists(const struct TransformComponent &,const struct UnitLightComponent &)
+//   line 1390 of shadow_pass.cpp
 
 // 0x0000000142F773E0
 // sub_0000000142F773E0 - 207 bytes
@@ -83,21 +112,32 @@
 
 // 0x0000000142F77510
 // ShadowRenderPasses::CollectDirectionalDrawCalls - 629 bytes
+// void __cdecl ShadowRenderPasses::CollectDirectionalDrawCalls(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 1584 of shadow_pass.cpp
+//   line 1589 of shadow_pass.cpp: "GatherModelDrawCalls"
 
 // 0x0000000142F77790
 // ShadowRenderPasses::RenderDirectionalShadows - 454 bytes
+// Blizzard: ShadowRenderPasses::RenderDirectionalShadows
+//   line 1682 of shadow_pass.cpp: "Shadows"
 
 // 0x0000000142F77960
 // ShadowRenderPasses::RenderNegativeSpotOmniShadows - 571 bytes
+// Blizzard: ShadowRenderPasses::RenderNegativeSpotOmniShadows
+//   line 1703 of shadow_pass.cpp: "Shadows"
 
 // 0x0000000142F77BB0
 // ShadowRenderPasses::RenderVFX - 191 bytes
+// void __cdecl ShadowRenderPasses::RenderVFX(struct RenderTask::Frame &)
+//   line 1726 of shadow_pass.cpp
 
 // 0x0000000142F77C80
 // sub_0000000142F77C80 - 137 bytes
 
 // 0x0000000142F77D10
 // ShadowRenderPasses::Update - 829 bytes
+// void __cdecl ShadowRenderPasses::Update(const struct FrameSettings *,struct RenderTask::Frame &,class entt::basic_registry<enum entt::entity> *,class Camera *,class blz::optional<class blz::tuple<struct bcVec3,struct bcVec3> > &)
+//   line 1753 of shadow_pass.cpp
 
 // 0x0000000142F78060
 // sub_0000000142F78060 - 1504 bytes
@@ -110,9 +150,13 @@
 
 // 0x0000000142F787A0
 // sub_0000000142F787A0 - 625 bytes
+// class blz::optional<struct blz::array<struct bcVec3,4> > __cdecl ProjectionIntersectsGroundPlane(const struct blz::array<struct bcVec3,4> &,const struct bcVec3 &)
+//   line 246 of shadow_pass.cpp
 
 // 0x0000000142F78A20
 // sub_0000000142F78A20 - 664 bytes
+// class blz::optional<struct blz::array<struct bcVec3,4> > __cdecl ProjectionIntersectsGroundPlane(const struct blz::array<struct bcVec3,4> &,const struct bcVec3 &,const struct bcVec3 &)
+//   line 277 of shadow_pass.cpp
 
 // 0x0000000142F78CC0
 // sub_0000000142F78CC0 - 296 bytes
@@ -170,6 +214,10 @@
 
 // 0x0000000142F86620
 // sub_0000000142F86620 - 317 bytes
+// Blizzard: GatherStaticDraws
+//   line 1016 of shadow_pass.cpp: "GatherModelDrawCalls"
+// the same code: 0x0000000142F867B0
+//   Blizzard: GatherStaticDraws
 
 // 0x0000000142F89230
 // sub_0000000142F89230 - 94 bytes

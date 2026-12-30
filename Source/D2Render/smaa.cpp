@@ -11,6 +11,8 @@
 
 // 0x0000000143132CE0
 // SMAAPass::Render - 4552 bytes
+// void __cdecl SMAAPass::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 81 of smaa.cpp
 
 // 0x0000000143133EF0
 // sub_0000000143133EF0 - 180 bytes

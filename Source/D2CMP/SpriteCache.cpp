@@ -59,6 +59,8 @@
 
 // 0x0000000143E94A30
 // SpriteCacheBlockResize - 248 bytes
+// void __cdecl SpriteCacheBlockResize(struct SPRITE_CACHE *,struct SPRITE_CACHE_BLOCK *,unsigned long,int)
+//   line 2122 of SpriteCache.cpp
 
 // 0x0000000143E94B30
 // sub_0000000143E94B30 - 356 bytes
@@ -83,6 +85,8 @@
 
 // 0x0000000143E95E30
 // AsyncDataLoadDecompressWrapper - 687 bytes
+// int __cdecl AsyncDataLoadDecompressWrapper(const void *,unsigned long,const class blz::shared_ptr<struct TCELDATA> &,struct TGFXBLOCK *,class blz::unique_ptr<unsigned char [0],struct blz::default_delete<unsigned char [0]> > &,int,int,unsigned long &)
+//   line 592 of SpriteCache.cpp
 
 // 0x0000000143E960F0
 // sub_0000000143E960F0 - 790 bytes
@@ -134,6 +138,8 @@
 
 // 0x0000000143E98EE0
 // SpriteCachePurge - 253 bytes
+// void __cdecl SpriteCachePurge(struct SPRITE_CACHE *,int)
+//   line 2164 of SpriteCache.cpp
 
 // 0x0000000143E9ABA0
 // sub_0000000143E9ABA0 - 87 bytes
@@ -230,9 +236,13 @@
 
 // 0x0000000143EA0B60
 // sub_0000000143EA0B60 - 379 bytes
+// Blizzard: sLoadDirectionBlock::<lambda_5a8b8667032ecbfd0b50ba9bd90c5234>::operator ()
+//   line 839 of SpriteCache.cpp: "sLoadDirectionBlock Callback"
 
 // 0x0000000143EA0E50
 // sub_0000000143EA0E50 - 400 bytes
+// Blizzard: sValidateCelData::<lambda_6e3240f228496fd661c05106287a9a53>::operator ()
+//   line 977 of SpriteCache.cpp: "Load cel file callback"
 
 // 0x0000000143EA13C0
 // sub_0000000143EA13C0 - 39 bytes

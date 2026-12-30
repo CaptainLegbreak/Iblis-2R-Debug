@@ -26,6 +26,8 @@
 
 // 0x000000014488CBB0
 // bgs_client::CAuthHandler::GenerateWebCredentials - 259 bytes
+// void __cdecl bgs_client::CAuthHandler::GenerateWebCredentials(unsigned int,const class blz::function<void __cdecl(unsigned int,class blz::basic_string<char,struct blz::char_traits<char>,class blz::allocator<char> > const &)> &)
+//   line 1008 of CAuthHandler.cpp
 
 // 0x000000014488CCC0
 // sub_000000014488CCC0 - 305 bytes

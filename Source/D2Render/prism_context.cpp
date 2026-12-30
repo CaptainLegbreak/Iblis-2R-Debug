@@ -11,6 +11,9 @@
 
 // 0x0000000142E707D0
 // PrismContext::GetThreadLoadingFrameBundle - 1068 bytes
+// Blizzard: PrismContext::GetThreadLoadingFrameBundle
+//   line 60 of prism_context.cpp: "Lock loading_bundles_list_mutex"
+//   line 71 of prism_context.cpp: "Lock loading_bundle mutex"
 
 // 0x0000000142E70C10
 // sub_0000000142E70C10 - 37 bytes

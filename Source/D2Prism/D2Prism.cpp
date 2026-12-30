@@ -53,6 +53,8 @@
 
 // 0x0000000140FFD2D0
 // PrismResizeHD - 76 bytes
+// void __cdecl PrismResizeHD(unsigned int,unsigned int)
+//   line 4155 of D2Prism.cpp
 
 // 0x0000000140FFD330
 // sub_0000000140FFD330 - 6 bytes
@@ -62,6 +64,9 @@
 
 // 0x0000000140FFE1A0
 // PrismClose - 1626 bytes
+// Blizzard: PrismClose
+//   line 1307 of D2Prism.cpp: "Lock pc.loading_bundles_list_mutex"
+//   line 1308 of D2Prism.cpp: "Lock pc.loading_bundles_command_mutex"
 
 // 0x0000000140FFE800
 // sub_0000000140FFE800 - 113 bytes
@@ -71,12 +76,31 @@
 
 // 0x0000000140FFE8B0
 // PrismStartDraw - 1227 bytes
+// int __cdecl PrismStartDraw(int,unsigned char,unsigned char,unsigned char)
+//   line 1674 of D2Prism.cpp
+//   line 1697 of D2Prism.cpp: "Acquire present target"
 
 // 0x0000000140FFED90
 // PrismEndDraw - 108 bytes
+// void __cdecl PrismEndDraw(void)
+//   line 1793 of D2Prism.cpp
 
 // 0x0000000140FFEE20
 // PrismBlit - 3806 bytes
+// int __cdecl PrismBlit(void)
+//   line 1895 of D2Prism.cpp
+//   line 1922 of D2Prism.cpp: "Acquire present target"
+//   line 1944 of D2Prism.cpp: "ImGui Draw"
+//   line 1980 of D2Prism.cpp: "DebugDraw"
+//   line 2025 of D2Prism.cpp: "Lock pc.loading_bundles_list_mutex"
+//   line 2026 of D2Prism.cpp: "Lock pc.loading_bundles_command_mutex"
+//   line 2037 of D2Prism.cpp: "Signal/Wait GPU Copy Fence"
+//   line 2079 of D2Prism.cpp: "Flush copy queue"
+//   line 2092 of D2Prism.cpp: "Flush compute queue"
+//   line 2104 of D2Prism.cpp: "Flush render queue (Present)"
+//   line 2133 of D2Prism.cpp: "Waiting for spot in flip queue"
+//   line 2149 of D2Prism.cpp: "Reset per-thread upload lists"
+//   line 2161 of D2Prism.cpp: "destroy_queue NewFrame"
 
 // 0x0000000140FFFD10
 // sub_0000000140FFFD10 - 64 bytes
@@ -248,15 +272,23 @@
 
 // 0x0000000141004350
 // D2HDFilterReconstruction - 212 bytes
+// Blizzard: D2HDFilterReconstruction
+//   line 4280 of D2Prism.cpp: "Preprocess SD Cards"
 
 // 0x0000000141004430
 // sub_0000000141004430 - 327 bytes
 
 // 0x0000000141004580
 // D2HDRender - 415 bytes
+// void __cdecl D2HDRender(void)
+//   line 4333 of D2Prism.cpp: "Early Physics Updates"
+//   line 4342 of D2Prism.cpp
+//   line 4358 of D2Prism.cpp: "Physics Updates"
 
 // 0x0000000141004780
 // D2HDDebugToolsRender - 950 bytes
+// void __cdecl D2HDDebugToolsRender(void)
+//   line 4418 of D2Prism.cpp
 
 // 0x0000000141004B40
 // sub_0000000141004B40 - 10345 bytes
@@ -365,6 +397,9 @@
 
 // 0x000000014100AFF0
 // UpdateSwapChain - 402 bytes
+// void __cdecl UpdateSwapChain(int,int)
+//   line 1418 of D2Prism.cpp
+//   line 1423 of D2Prism.cpp: "Flush command queue (Finish)"
 
 // 0x000000014100B190
 // sub_000000014100B190 - 1073 bytes
@@ -380,12 +415,16 @@
 
 // 0x000000014100B940
 // EndRenderPass - 102 bytes
+// void __cdecl EndRenderPass(class CmdList *,const struct PrismRenderTarget *)
+//   line 1616 of D2Prism.cpp
 
 // 0x000000014100B9B0
 // sub_000000014100B9B0 - 103 bytes
 
 // 0x000000014100BA20
 // CapFPS - 463 bytes
+// Blizzard: CapFPS
+//   line 1782 of D2Prism.cpp: "CapFPS"
 
 // 0x000000014100BC00
 // sub_000000014100BC00 - 748 bytes

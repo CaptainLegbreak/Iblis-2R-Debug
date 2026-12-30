@@ -8,6 +8,11 @@
 
 // 0x000000014487E2F0
 // bgs_client::Interface::Process - 540 bytes
+// void __cdecl bgs_client::Interface::Process(void)
+//   line 87 of Interface.cpp
+//   line 99 of Interface.cpp: "Event Queue"
+//   line 118 of Interface.cpp: "URL Module"
+//   line 124 of Interface.cpp: "Handlers"
 
 // 0x000000014487E520
 // sub_000000014487E520 - 319 bytes

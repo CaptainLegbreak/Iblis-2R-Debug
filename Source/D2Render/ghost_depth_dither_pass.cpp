@@ -5,3 +5,5 @@
 
 // 0x0000000143114500
 // GhostDepthDitherPass::Render - 1058 bytes
+// void __cdecl GhostDepthDitherPass::Render(class bcSpan<class bcSpan<struct DrawCall const > >,struct RenderTask::Frame &)
+//   line 46 of ghost_depth_dither_pass.cpp

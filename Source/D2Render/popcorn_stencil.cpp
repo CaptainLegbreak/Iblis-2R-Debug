@@ -29,6 +29,8 @@
 
 // 0x00000001431DA820
 // PopcornStencilBatchKey::Prepare - 185 bytes
+// bool __cdecl PopcornStencilBatchKey::Prepare(unsigned __int64)
+//   line 106 of popcorn_stencil.cpp
 
 // 0x00000001431DA8E0
 // sub_00000001431DA8E0 - 472 bytes

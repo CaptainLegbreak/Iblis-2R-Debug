@@ -5,6 +5,8 @@
 
 // 0x00000001419D50A0
 // FAchievementTracker::Load - 404 bytes
+// Blizzard: FAchievementTracker::Load
+//   line 54 of AchievementTracker.cpp: "FAchievementTracker::Load"
 
 // 0x00000001419D5240
 // sub_00000001419D5240 - 138 bytes

@@ -11,6 +11,8 @@
 
 // 0x00000001414371F0
 // PointOfInterest::UpdatePointsOfInterest - 2276 bytes
+// void __cdecl PointOfInterest::UpdatePointsOfInterest(struct UNIT *,const class blz::shared_ptr<class UnitInstance> &,struct PointOfInterestTrackerComponent &)
+//   line 653 of PointOfInterest.cpp
 
 // 0x0000000141437AE0
 // sub_0000000141437AE0 - 93 bytes

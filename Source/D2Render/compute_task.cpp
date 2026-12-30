@@ -5,6 +5,8 @@
 
 // 0x00000001430D1210
 // ComputeTask::Create - 6832 bytes
+// void __cdecl ComputeTask::Create(const char *,const struct ComputeTaskDesc &)
+//   line 24 of compute_task.cpp
 
 // 0x00000001430D2CD0
 // sub_00000001430D2CD0 - 580 bytes
@@ -23,6 +25,8 @@
 
 // 0x00000001430D36A0
 // ComputeTask::Dispatch - 346 bytes
+// void __cdecl ComputeTask::Dispatch(const struct blz::array<int,3> &,const struct RenderTask::Frame &) const
+//   line 264 of compute_task.cpp
 
 // 0x00000001430D3800
 // sub_00000001430D3800 - 1982 bytes

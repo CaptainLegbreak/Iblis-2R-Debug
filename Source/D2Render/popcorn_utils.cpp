@@ -14,9 +14,13 @@
 
 // 0x0000000143168BE0
 // PopcornProcessBatckKeyModelInstanceRequests - 524 bytes
+// void __cdecl PopcornProcessBatckKeyModelInstanceRequests(void)
+//   line 128 of popcorn_utils.cpp
 
 // 0x0000000143168E20
 // PopcornProcessPendingAnimationRequests - 1043 bytes
+// Blizzard: PopcornProcessPendingAnimationRequests
+//   line 191 of popcorn_utils.cpp: "PopcornProcessPendingAnimationRequests::337"
 
 // 0x0000000143169240
 // sub_0000000143169240 - 318 bytes

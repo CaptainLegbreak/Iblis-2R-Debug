@@ -8,18 +8,28 @@
 
 // 0x000000014158DD30
 // UISystem::Initialize - 327 bytes
+// bool __cdecl UISystem::Initialize(void)
+//   line 422 of UISystem.cpp
 
 // 0x000000014158DE80
 // UISystem::Update - 748 bytes
+// void __cdecl UISystem::Update(void)
+//   line 460 of UISystem.cpp
 
 // 0x000000014158E180
 // UISystem::Draw - 1657 bytes
+// void __cdecl UISystem::Draw(void)
+//   line 531 of UISystem.cpp
 
 // 0x000000014158E800
 // UISystem::Shutdown - 123 bytes
+// void __cdecl UISystem::Shutdown(void)
+//   line 443 of UISystem.cpp
 
 // 0x000000014158E890
 // UISystem::Broadcast - 436 bytes
+// void __cdecl UISystem::Broadcast(const class Message &)
+//   line 597 of UISystem.cpp
 
 // 0x000000014158EA50
 // sub_000000014158EA50 - 47 bytes

@@ -11,6 +11,8 @@
 
 // 0x0000000142FA3A70
 // VisualDataSystem::Update - 1789 bytes
+// void __cdecl VisualDataSystem::Update(float,struct FrameSettings *const )
+//   line 311 of visual_data_system.cpp
 
 // 0x0000000142FA4180
 // sub_0000000142FA4180 - 173 bytes
@@ -47,15 +49,21 @@
 
 // 0x0000000142FA48D0
 // VisualDataSystem::DebugDrawBounds - 264 bytes
+// void __cdecl VisualDataSystem::DebugDrawBounds(void)
+//   line 1095 of visual_data_system.cpp
 
 // 0x0000000142FA49E0
 // VisualDataSystem::AddInfluence - 483 bytes
+// void __cdecl VisualDataSystem::AddInfluence(class blz::shared_ptr<class VisualDataDefinition>,float,bool)
+//   line 412 of visual_data_system.cpp
 
 // 0x0000000142FA4BD0
 // sub_0000000142FA4BD0 - 39 bytes
 
 // 0x0000000142FA4C00
 // VisualDataSystem::UpdateVisDataBoxes - 1525 bytes
+// void __cdecl VisualDataSystem::UpdateVisDataBoxes(float)
+//   line 439 of visual_data_system.cpp
 
 // 0x0000000142FA5200
 // sub_0000000142FA5200 - 606 bytes
@@ -74,6 +82,8 @@
 
 // 0x0000000142FA6310
 // VisualDataSystem::TransitionInstance - 6578 bytes
+// void __cdecl VisualDataSystem::TransitionInstance(class VisualDataInstance &,struct VisualDataSystem::InfluenceStack &)
+//   line 817 of visual_data_system.cpp
 
 // 0x0000000142FA7CD0
 // sub_0000000142FA7CD0 - 366 bytes
@@ -122,9 +132,23 @@
 
 // 0x0000000142FAEFA0
 // sub_0000000142FAEFA0 - 784 bytes
+// class blz::shared_ptr<class VisualDataDefinition> __cdecl EntityContainerDefinition::GetOrLoadDefinition<class VisualDataDefinition,int>(struct Streamer::FileRequest,enum Streamer::RequestMode,int)
+//   line 461 of entity_container.h
+//   line 494 of entity_container.h: "GetOrLoadDefinition m_loaded"
+// the same code: 0x000000014104B7D0
+//   class blz::shared_ptr<class UnitDefinition> __cdecl EntityContainerDefinition::GetOrLoadDefinition<class UnitDefinition,enum UNIT_TYPE>(struct Streamer::FileRequest,enum Streamer::RequestMode,enum UNIT_TYPE)
+// the same code: 0x000000014104BBB0
+//   class blz::shared_ptr<class VisualDataDefinition> __cdecl EntityContainerDefinition::GetOrLoadDefinition<class VisualDataDefinition,unsigned int>(struct Streamer::FileRequest,enum Streamer::RequestMode,unsigned int)
 
 // 0x0000000142FAF400
 // sub_0000000142FAF400 - 885 bytes
+// void __cdecl EntityContainerDefinition::LoadDefinitionFromFileHandle<class VisualDataDefinition,int>(class blz::shared_ptr<class VisualDataDefinition>,const class blz::shared_ptr<class Streamer::StreamedFile> &,int)
+//   line 361 of entity_container.h
+//   line 374 of entity_container.h: "Resource fetch"
+// the same code: 0x000000014104C540
+//   void __cdecl EntityContainerDefinition::LoadDefinitionFromFileHandle<class UnitDefinition,enum UNIT_TYPE>(class blz::shared_ptr<class UnitDefinition>,const class blz::shared_ptr<class Streamer::StreamedFile> &,enum UNIT_TYPE)
+// the same code: 0x000000014104C9A0
+//   void __cdecl EntityContainerDefinition::LoadDefinitionFromFileHandle<class VisualDataDefinition,unsigned int>(class blz::shared_ptr<class VisualDataDefinition>,const class blz::shared_ptr<class Streamer::StreamedFile> &,unsigned int)
 
 // 0x0000000142FB07D0
 // sub_0000000142FB07D0 - 961 bytes

@@ -11,6 +11,8 @@
 
 // 0x00000001430EF710
 // BloomRenderPass::Render - 1822 bytes
+// void __cdecl BloomRenderPass::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 110 of bloom_pass.cpp
 
 // 0x00000001430EFE70
 // sub_00000001430EFE70 - 71 bytes

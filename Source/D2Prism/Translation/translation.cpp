@@ -5,12 +5,16 @@
 
 // 0x000000014107FD50
 // TranslationManager::Initialize - 2861 bytes
+// void __cdecl TranslationManager::Initialize(void)
+//   line 69 of translation.cpp
 
 // 0x0000000141080890
 // sub_0000000141080890 - 584 bytes
 
 // 0x0000000141080AE0
 // TranslationManager::DrawDebugTools - 243 bytes
+// void __cdecl TranslationManager::DrawDebugTools(void)
+//   line 179 of translation.cpp
 
 // 0x0000000141080BE0
 // sub_0000000141080BE0 - 61 bytes
@@ -20,18 +24,28 @@
 
 // 0x0000000141080CC0
 // TranslationManager::RenderTick - 233 bytes
+// void __cdecl TranslationManager::RenderTick(float)
+//   line 213 of translation.cpp
 
 // 0x0000000141080DB0
 // TranslationManager::SimulationEndFrame - 202 bytes
+// void __cdecl TranslationManager::SimulationEndFrame(const struct SimulationEndFrameEventArgs &)
+//   line 229 of translation.cpp
 
 // 0x0000000141080E80
 // TranslationManager::ClientEndFrame - 167 bytes
+// void __cdecl TranslationManager::ClientEndFrame(const struct ClientEndFrameEventArgs &)
+//   line 246 of translation.cpp
 
 // 0x0000000141080F30
 // TranslationManager::GameInit - 148 bytes
+// void __cdecl TranslationManager::GameInit(const struct GameInitEventArgs &)
+//   line 255 of translation.cpp
 
 // 0x0000000141080FD0
 // TranslationManager::GameClose - 407 bytes
+// void __cdecl TranslationManager::GameClose(const struct GameCloseEventArgs &)
+//   line 264 of translation.cpp
 
 // 0x0000000141081170
 // sub_0000000141081170 - 215 bytes

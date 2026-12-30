@@ -11,6 +11,8 @@
 
 // 0x0000000143117F20
 // GrassForcePass::Render - 1313 bytes
+// void __cdecl GrassForcePass::Render(const struct bcVec4 &,class bcSpan<struct DrawCall const >,struct RenderTask::Frame &)
+//   line 125 of grass_force_pass.cpp
 
 // 0x0000000143118450
 // sub_0000000143118450 - 1708 bytes

@@ -11,6 +11,8 @@
 
 // 0x00000001430FF6F0
 // TransparentResolvePass::Render - 1863 bytes
+// void __cdecl TransparentResolvePass::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 352 of transparent_resolve_pass.cpp
 
 // 0x00000001430FFE40
 // sub_00000001430FFE40 - 431 bytes

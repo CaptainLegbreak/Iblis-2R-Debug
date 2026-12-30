@@ -11,9 +11,13 @@
 
 // 0x0000000142F5A910
 // ModelAsset::Create - 1057 bytes
+// void __cdecl ModelAsset::Create(bool,enum ModelAsset::LoadFlags,const struct ModelLODInfo *)
+//   line 56 of model_asset.cpp
 
 // 0x0000000142F5AD40
 // ModelAsset::CreateFromStream - 277 bytes
+// void __cdecl ModelAsset::CreateFromStream(const unsigned char *,unsigned __int64)
+//   line 202 of model_asset.cpp
 
 // 0x0000000142F5AE60
 // sub_0000000142F5AE60 - 105 bytes
@@ -32,6 +36,8 @@
 
 // 0x0000000142F5B160
 // ModelAsset::Load - 3173 bytes
+// void __cdecl ModelAsset::Load(enum ModelAsset::LoadFlags)
+//   line 261 of model_asset.cpp
 
 // 0x0000000142F5BE50
 // sub_0000000142F5BE50 - 33 bytes
@@ -47,6 +53,8 @@
 
 // 0x0000000142F5C260
 // ModelAssetCacheTraits::TryParse - 491 bytes
+// bool __cdecl ModelAssetCacheTraits::TryParse(class blz::intrusive_ptr<class ModelAsset>,const class blz::shared_ptr<class Streamer::StreamedFile> &,enum ModelAsset::LoadFlags)
+//   line 530 of model_asset.cpp
 
 // 0x0000000142F5C480
 // sub_0000000142F5C480 - 76 bytes

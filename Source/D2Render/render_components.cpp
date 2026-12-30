@@ -230,6 +230,8 @@
 
 // 0x0000000142E8C1E0
 // RenderComponents::OnConstructModelComponent - 616 bytes
+// void __cdecl RenderComponents::OnConstructModelComponent(class entt::basic_registry<enum entt::entity> &,enum entt::entity)
+//   line 382 of render_components.cpp
 
 // 0x0000000142E8C450
 // sub_0000000142E8C450 - 115 bytes

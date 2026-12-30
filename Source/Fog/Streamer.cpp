@@ -5,6 +5,8 @@
 
 // 0x0000000141985990
 // Streamer::RequestFileWithCallbackState - 2567 bytes
+// struct blz::pair<class blz::shared_ptr<class Streamer::StreamedFile>,bool> __cdecl Streamer::RequestFileWithCallbackState(const struct Streamer::FileRequest &,enum Streamer::RequestMode)
+//   line 172 of Streamer.cpp
 
 // 0x00000001419863A0
 // sub_00000001419863A0 - 93 bytes
@@ -29,6 +31,8 @@
 
 // 0x00000001419868E0
 // Streamer::AsyncOpCallback - 216 bytes
+// void __cdecl Streamer::AsyncOpCallback(struct classic::archive::File::AsyncResult,void *)
+//   line 560 of Streamer.cpp
 
 // 0x00000001419869C0
 // sub_00000001419869C0 - 1114 bytes
@@ -194,6 +198,8 @@
 
 // 0x000000014198F930
 // sub_000000014198F930 - 1349 bytes
+// Blizzard: Streamer::RequestFileWithCallbackState::<lambda_f2b268a8161821ab896928d6af447489>::operator ()
+//   line 303 of Streamer.cpp: "Streamer::Begin Async Load"
 
 // 0x00000001419900C0
 // sub_00000001419900C0 - 105 bytes

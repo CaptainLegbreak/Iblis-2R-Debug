@@ -8,6 +8,8 @@
 
 // 0x0000000142EAE6D0
 // AnimationTimelineAsset::Create - 347 bytes
+// void __cdecl AnimationTimelineAsset::Create(void)
+//   line 18 of animation_timeline_asset.cpp
 
 // 0x0000000142EAE840
 // sub_0000000142EAE840 - 109 bytes

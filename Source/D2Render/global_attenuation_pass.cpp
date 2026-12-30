@@ -11,6 +11,8 @@
 
 // 0x0000000143115070
 // GlobalAttenuationRenderPass::Render - 111 bytes
+// void __cdecl GlobalAttenuationRenderPass::Render(struct RenderTask::Frame &)
+//   line 91 of global_attenuation_pass.cpp
 
 // 0x0000000143115120
 // sub_0000000143115120 - 59 bytes

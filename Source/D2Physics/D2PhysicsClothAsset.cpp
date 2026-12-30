@@ -14,9 +14,15 @@
 
 // 0x000000014154C590
 // PhysicsClothAsset::WaitForLoad - 87 bytes
+// bool __cdecl PhysicsClothAsset::WaitForLoad(void)
+//   line 93 of D2PhysicsClothAsset.cpp
 
 // 0x000000014154C5F0
 // PhysicsClothAsset::CreateInstance - 416 bytes
+// struct dmCloth *__cdecl PhysicsClothAsset::CreateInstance(struct bcPQSTransform &,const struct bcPQSTransform *) const
+//   line 255 of D2PhysicsClothAsset.cpp
+//   line 260 of D2PhysicsClothAsset.cpp: "dmCloth_Create"
+//   line 270 of D2PhysicsClothAsset.cpp: "dmCloth_Relax"
 
 // 0x000000014154C7A0
 // sub_000000014154C7A0 - 25 bytes
@@ -53,9 +59,13 @@
 
 // 0x000000014154EC70
 // sub_000000014154EC70 - 379 bytes
+// Blizzard: PhysicsClothAsset::Create::<lambda_631dbeaf3f6deddf2b2f6484e3ea5d7b>::operator ()
+//   line 18 of D2PhysicsClothAsset.cpp: "PhysicsClothAsset Load Callback"
 
 // 0x000000014154EED0
 // sub_000000014154EED0 - 758 bytes
+// Blizzard: PhysicsClothAsset::Create::<lambda_bc8ed7a89cb78b2d518b48599f166336>::operator ()
+//   line 46 of D2PhysicsClothAsset.cpp: "PhysicsClothAsset Reload Callback"
 
 // 0x000000014154F2D0
 // sub_000000014154F2D0 - 183 bytes

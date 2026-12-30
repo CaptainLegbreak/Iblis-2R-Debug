@@ -443,7 +443,8 @@ def main():
 
 
 def write_stubs(units):
-    n = 0
+    import zones
+    said, n = zones.load(), 0
     for f, fs in units.items():
         p = os.path.join(ROOT, f)
         if os.path.exists(p) and '// STATUS: stub' not in open(p, errors='replace').read():
@@ -452,7 +453,7 @@ def write_stubs(units):
         out = ['// %s' % f, '// D2R 91923 Debug - %d functions, %s bytes' % (len(fs), format(sum(x['length'] for x in fs), ',')),
                '//', '// STATUS: stub - addresses and sizes only, no reconstruction yet', '']
         for x in sorted(fs, key=lambda x: x['va']):
-            out += ['// %s' % x['va'], '// %s - %d bytes' % (x['name'], x['length']), '']
+            out += ['// %s' % x['va'], '// %s - %d bytes' % (x['name'], x['length'])] + zones.outline(said.get(x['va'], [])) + zones.twins(x['va'], said) + ['']
         open(p, 'w').write('\n'.join(out))
         n += 1
     print('stubs: %d files' % n)

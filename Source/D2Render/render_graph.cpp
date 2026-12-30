@@ -20,12 +20,18 @@
 
 // 0x0000000142F031B0
 // RenderGraph::BeginFrameWork - 594 bytes
+// void __cdecl RenderGraph::BeginFrameWork(class Camera *)
+//   line 411 of render_graph.cpp
 
 // 0x0000000142F03410
 // RenderGraph::WaitForFrameWork - 214 bytes
+// Blizzard: RenderGraph::WaitForFrameWork
+//   line 438 of render_graph.cpp: "Draining RenderGraph"
 
 // 0x0000000142F034F0
 // RenderGraph::Submit - 880 bytes
+// void __cdecl RenderGraph::Submit(class pmCmdQueue *,class pmComputeCmdQueue *)
+//   line 462 of render_graph.cpp
 
 // 0x0000000142F03870
 // sub_0000000142F03870 - 1503 bytes
@@ -41,6 +47,8 @@
 
 // 0x0000000142F04180
 // RenderGraph::StartReadyCPUTasks - 366 bytes
+// void __cdecl RenderGraph::StartReadyCPUTasks(void)
+//   line 821 of render_graph.cpp
 
 // 0x0000000142F04300
 // sub_0000000142F04300 - 63 bytes
@@ -53,6 +61,8 @@
 
 // 0x0000000142F044F0
 // RenderGraph::PrepareContext - 634 bytes
+// void __cdecl RenderGraph::PrepareContext(struct RenderTask &,bool)
+//   line 956 of render_graph.cpp
 
 // 0x0000000142F04770
 // sub_0000000142F04770 - 170 bytes

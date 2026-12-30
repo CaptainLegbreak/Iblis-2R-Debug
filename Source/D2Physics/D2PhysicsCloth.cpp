@@ -5,9 +5,16 @@
 
 // 0x00000001415443F0
 // D2PhysicsCloth::GetClothAssetFromComponents - 705 bytes
+// class blz::intrusive_ptr<class PhysicsClothAsset> __cdecl D2PhysicsCloth::GetClothAssetFromComponents(class entt::basic_registry<enum entt::entity> *,enum entt::entity)
+//   line 28 of D2PhysicsCloth.cpp
 
 // 0x00000001415446C0
 // D2PhysicsCloth::CreateFromEntity - 3348 bytes
+// bool __cdecl D2PhysicsCloth::CreateFromEntity(class entt::basic_registry<enum entt::entity> *,enum entt::entity)
+//   line 76 of D2PhysicsCloth.cpp
+//   line 112 of D2PhysicsCloth.cpp: "Loading Cloth Asset"
+//   line 205 of D2PhysicsCloth.cpp: "Building Bones and Binding List"
+//   line 213 of D2PhysicsCloth.cpp: "Create Instance"
 
 // 0x00000001415453E0
 // sub_00000001415453E0 - 56 bytes
@@ -23,9 +30,13 @@
 
 // 0x0000000141545550
 // D2PhysicsCloth::PreStep - 272 bytes
+// void __cdecl D2PhysicsCloth::PreStep(void)
+//   line 272 of D2PhysicsCloth.cpp
 
 // 0x0000000141545670
 // D2PhysicsCloth::Step - 1325 bytes
+// void __cdecl D2PhysicsCloth::Step(float)
+//   line 307 of D2PhysicsCloth.cpp
 
 // 0x0000000141545BB0
 // sub_0000000141545BB0 - 69 bytes

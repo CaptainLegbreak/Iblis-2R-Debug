@@ -11,6 +11,8 @@
 
 // 0x0000000143001150
 // SkeletonInstance::ComputeSelfWorldPose - 2146 bytes
+// void __cdecl SkeletonInstance::ComputeSelfWorldPose(float,float,bool)
+//   line 98 of skeleton_instance.cpp
 
 // 0x00000001430019C0
 // sub_00000001430019C0 - 149 bytes

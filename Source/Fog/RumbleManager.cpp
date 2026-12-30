@@ -11,6 +11,8 @@
 
 // 0x00000001419FC8B0
 // RumbleManager::Update - 797 bytes
+// void __cdecl RumbleManager::Update(void)
+//   line 36 of RumbleManager.cpp
 
 // 0x00000001419FCBE0
 // sub_00000001419FCBE0 - 86 bytes

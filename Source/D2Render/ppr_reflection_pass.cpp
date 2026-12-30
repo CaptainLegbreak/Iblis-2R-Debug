@@ -5,6 +5,8 @@
 
 // 0x000000014312A5D0
 // PPRReflectionPass::Render - 290 bytes
+// void __cdecl PPRReflectionPass::Render(struct RenderTask::Frame &)
+//   line 51 of ppr_reflection_pass.cpp
 
 // 0x000000014312A700
 // sub_000000014312A700 - 64 bytes

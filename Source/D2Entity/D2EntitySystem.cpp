@@ -8,6 +8,9 @@
 
 // 0x00000001416F7430
 // EntitySystem::ExecuteDeferredOperations - 1147 bytes
+// Blizzard: EntitySystem::ExecuteDeferredOperations
+//   line 79 of D2EntitySystem.cpp: "EntitySystem::ProcessPendingOperations"
+//   line 95 of D2EntitySystem.cpp: "EntitySystem::ProcessPendingDeletions"
 
 // 0x00000001416F78C0
 // sub_00000001416F78C0 - 162 bytes

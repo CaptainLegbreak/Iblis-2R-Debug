@@ -8,3 +8,5 @@
 
 // 0x0000000143120970
 // LinearizeDepthPass::Render - 605 bytes
+// void __cdecl LinearizeDepthPass::Render(class Camera *,struct RenderTask::Frame &)
+//   line 80 of linearize_depth_pass.cpp

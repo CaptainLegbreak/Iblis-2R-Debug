@@ -11,6 +11,8 @@
 
 // 0x0000000144806B80
 // bgs_client::CProfanityFilterHandler::AddLocale - 81 bytes
+// void __cdecl bgs_client::CProfanityFilterHandler::AddLocale(unsigned int)
+//   line 341 of CProfanityFilterHandler.cpp
 
 // 0x0000000144806BE0
 // sub_0000000144806BE0 - 95 bytes

@@ -5,21 +5,31 @@
 
 // 0x000000014316EF00
 // PopcornFrameData::PopcornFrameData - 1765 bytes
+// __cdecl PopcornFrameData::PopcornFrameData(unsigned int)
+//   line 1151 of popcorn_impl.cpp
 
 // 0x000000014316F5F0
 // PopcornFrameData::~PopcornFrameData - 285 bytes
+// __cdecl PopcornFrameData::~PopcornFrameData(void)
+//   line 1237 of popcorn_impl.cpp
 
 // 0x000000014316F720
 // sub_000000014316F720 - 52 bytes
 
 // 0x000000014316F760
 // PopcornFrameData::Begin - 656 bytes
+// void __cdecl PopcornFrameData::Begin(const struct FrameSettings *)
+//   line 1257 of popcorn_impl.cpp
 
 // 0x000000014316FA00
 // PopcornFrameData::Render - 199 bytes
+// void __cdecl PopcornFrameData::Render(void)
+//   line 1286 of popcorn_impl.cpp
 
 // 0x000000014316FAD0
 // PopcornFrameData::Finish - 337 bytes
+// void __cdecl PopcornFrameData::Finish(void)
+//   line 1313 of popcorn_impl.cpp
 
 // 0x000000014316FC30
 // sub_000000014316FC30 - 205 bytes
@@ -65,6 +75,8 @@
 
 // 0x0000000143170670
 // PopcornBatchKey::Configure - 3004 bytes
+// unsigned __int64 __cdecl PopcornBatchKey::Configure(const class PopcornFX::CRendererDataBase &,const class PopcornFX::CParticleDescriptor *)
+//   line 148 of popcorn_impl.cpp
 
 // 0x0000000143171240
 // sub_0000000143171240 - 944 bytes
@@ -110,15 +122,21 @@
 
 // 0x0000000143172120
 // PopcornMaterialCacheEntry::LoadTexture - 295 bytes
+// class blz::intrusive_ptr<struct TextureData> __cdecl PopcornMaterialCacheEntry::LoadTexture(class PopcornFX::CString)
+//   line 630 of popcorn_impl.cpp
 
 // 0x0000000143172250
 // PopcornMaterialCacheEntry::AddStream - 313 bytes
+// void __cdecl PopcornMaterialCacheEntry::AddStream(class Fog::fixed_vector<struct pmVertexBufferFormat *,16> &,enum pmFormat,enum pmStepRate,int &,int,int)
+//   line 650 of popcorn_impl.cpp
 
 // 0x0000000143172390
 // sub_0000000143172390 - 85 bytes
 
 // 0x00000001431723F0
 // PopcornDrawPolicy::EmitDrawCall - 381 bytes
+// bool __cdecl PopcornDrawPolicy::EmitDrawCall(class PopcornFrameData &,const struct PopcornFX::SDrawCallDesc &,class PopcornDrawCallList &)
+//   line 688 of popcorn_impl.cpp
 
 // 0x0000000143172580
 // sub_0000000143172580 - 68 bytes
@@ -140,6 +158,8 @@
 
 // 0x0000000143172E90
 // PopcornFileSystem::OpenStream - 993 bytes
+// class PopcornFX::TRefPtr<class PopcornFX::CFileStream> __cdecl PopcornFileSystem::OpenStream(const class PopcornFX::CString &,enum PopcornFX::IFileSystem::EAccessPolicy,bool)
+//   line 963 of popcorn_impl.cpp
 
 // 0x0000000143173280
 // sub_0000000143173280 - 18 bytes

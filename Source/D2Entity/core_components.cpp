@@ -32,6 +32,8 @@
 
 // 0x00000001417C09C0
 // ModelVariationDefinitionComponent::Deserialize - 770 bytes
+// void __cdecl ModelVariationDefinitionComponent::Deserialize(class entt::basic_registry<enum entt::entity> *,enum entt::entity,class entt::meta_type,class rapidjson::GenericObject<1,class rapidjson::GenericValue<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator> > >)
+//   line 182 of core_components.cpp
 
 // 0x00000001417C0CD0
 // sub_00000001417C0CD0 - 186 bytes

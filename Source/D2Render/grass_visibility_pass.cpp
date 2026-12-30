@@ -5,3 +5,5 @@
 
 // 0x000000014311AA90
 // GrassVisibilityPass::Render - 1117 bytes
+// void __cdecl GrassVisibilityPass::Render(const struct FrameSettings *,struct RenderTask::Frame &)
+//   line 38 of grass_visibility_pass.cpp

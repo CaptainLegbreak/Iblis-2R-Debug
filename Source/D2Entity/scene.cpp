@@ -14,6 +14,8 @@
 
 // 0x000000014179FA40
 // SceneDefinition::PostDeserializationInitialize - 1837 bytes
+// void __cdecl SceneDefinition::PostDeserializationInitialize(class rapidjson::GenericDocument<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator>,class FJSONUtils::RapidJsonAllocator> &)
+//   line 39 of scene.cpp
 
 // 0x00000001417A0180
 // sub_00000001417A0180 - 133 bytes
@@ -23,9 +25,13 @@
 
 // 0x00000001417A0840
 // SceneDefinition::Prefetch - 246 bytes
+// class blz::shared_ptr<class SceneDefinition> __cdecl SceneDefinition::Prefetch(const class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> > &,enum Streamer::RequestMode)
+//   line 304 of scene.cpp
 
 // 0x00000001417A0940
 // SceneDefinition::PlaceInstance - 489 bytes
+// class blz::shared_ptr<class SceneInstance> __cdecl SceneDefinition::PlaceInstance(class entt::basic_registry<enum entt::entity> *,const struct bcVec3 &,unsigned long,enum ScenePlacementVisibility,class blz::optional<unsigned __int64>)
+//   line 158 of scene.cpp
 
 // 0x00000001417A0B30
 // sub_00000001417A0B30 - 111 bytes

@@ -53,6 +53,8 @@
 
 // 0x0000000142EB5F40
 // AnimationController::GetBoneTransformAtTime - 305 bytes
+// bool __cdecl AnimationController::GetBoneTransformAtTime(const class blz::shared_ptr<class SkeletonInstance> &,int,float,struct bcMtx44 &) const
+//   line 517 of animation_controller.cpp
 
 // 0x0000000142EB6080
 // sub_0000000142EB6080 - 390 bytes

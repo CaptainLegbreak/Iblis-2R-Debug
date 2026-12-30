@@ -8,6 +8,8 @@
 
 // 0x00000001415F6630
 // TooltipsPanel::Draw - 1129 bytes
+// void __cdecl TooltipsPanel::Draw(void) const
+//   line 113 of TooltipsPanel.cpp
 
 // 0x00000001415F6AA0
 // sub_00000001415F6AA0 - 521 bytes

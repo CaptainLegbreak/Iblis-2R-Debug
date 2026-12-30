@@ -5,6 +5,8 @@
 
 // 0x00000001419EB370
 // DebugConnection::Update - 285 bytes
+// void __cdecl DebugConnection::Update(void)
+//   line 243 of DebugConnection.cpp
 
 // 0x00000001419EB4A0
 // sub_00000001419EB4A0 - 299 bytes

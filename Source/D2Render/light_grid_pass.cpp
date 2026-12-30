@@ -8,6 +8,8 @@
 
 // 0x000000014311DE40
 // LightGridPass::Render - 917 bytes
+// void __cdecl LightGridPass::Render(struct RenderTask::Frame &,const unsigned int,const struct bcVec4i &)
+//   line 191 of light_grid_pass.cpp
 
 // 0x000000014311E1E0
 // sub_000000014311E1E0 - 186 bytes

@@ -5,9 +5,13 @@
 
 // 0x0000000142B1DC80
 // ResourceManager::LoadNonEntityPak - 611 bytes
+// class blz::intrusive_ptr<struct ResourceManager::AssetManifest> __cdecl ResourceManager::LoadNonEntityPak(const char *,enum Streamer::RequestMode)
+//   line 45 of resource_manager.cpp
 
 // 0x0000000142B1DEF0
 // ResourceManager::LoadManifestFromJson - 805 bytes
+// void __cdecl ResourceManager::LoadManifestFromJson(const char *,const class rapidjson::GenericObject<0,class rapidjson::GenericValue<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator> > > &)
+//   line 290 of resource_manager.cpp
 
 // 0x0000000142B1E220
 // sub_0000000142B1E220 - 61 bytes
@@ -17,12 +21,16 @@
 
 // 0x0000000142B1EB00
 // ResourceManager::WaitForAllChunkAssets - 1021 bytes
+// void __cdecl ResourceManager::WaitForAllChunkAssets(const char *)
+//   line 585 of resource_manager.cpp
 
 // 0x0000000142B1EF50
 // sub_0000000142B1EF50 - 2583 bytes
 
 // 0x0000000142B1F970
 // ResourceManager::Initialize - 1926 bytes
+// void __cdecl ResourceManager::Initialize(void)
+//   line 619 of resource_manager.cpp
 
 // 0x0000000142B20100
 // sub_0000000142B20100 - 733 bytes
@@ -44,6 +52,8 @@
 
 // 0x0000000142B21360
 // ResourceManager::ReleaseManifest_Internal - 818 bytes
+// Blizzard: ResourceManager::ReleaseManifest_Internal
+//   line 404 of resource_manager.cpp: "ResourceManager::ReleaseManifest"
 
 // 0x0000000142B22D40
 // sub_0000000142B22D40 - 70 bytes
@@ -275,6 +285,8 @@
 
 // 0x0000000142B43FD0
 // sub_0000000142B43FD0 - 207 bytes
+// Blizzard: ResourceManager::LoadNonEntityPak::<lambda_f69ca09a9cdc1d406ab84e4816091c61>::operator ()
+//   line 67 of resource_manager.cpp: "Pak load callback"
 
 // 0x0000000142B440E0
 // sub_0000000142B440E0 - 183 bytes

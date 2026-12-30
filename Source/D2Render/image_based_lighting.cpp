@@ -35,6 +35,8 @@
 
 // 0x0000000142FD60F0
 // ImageBasedLighting::RenderSkybox - 382 bytes
+// void __cdecl ImageBasedLighting::RenderSkybox(const struct RenderTask::Frame &)
+//   line 247 of image_based_lighting.cpp
 
 // 0x0000000142FD67B0
 // sub_0000000142FD67B0 - 11 bytes

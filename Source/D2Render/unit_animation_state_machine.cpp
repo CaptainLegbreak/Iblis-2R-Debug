@@ -62,6 +62,8 @@
 
 // 0x0000000142FC3370
 // UnitAnimationStateMachine::LoadFromJSON - 5360 bytes
+// void __cdecl UnitAnimationStateMachine::LoadFromJSON(class rapidjson::GenericDocument<struct rapidjson::UTF8<char>,class rapidjson::MemoryPoolAllocator<class FJSONUtils::RapidJsonAllocator>,class FJSONUtils::RapidJsonAllocator> &)
+//   line 269 of unit_animation_state_machine.cpp
 
 // 0x0000000142FC4870
 // sub_0000000142FC4870 - 85 bytes

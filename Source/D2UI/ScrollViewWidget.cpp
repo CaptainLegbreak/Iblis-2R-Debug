@@ -8,6 +8,8 @@
 
 // 0x0000000141615CC0
 // ScrollViewHelperWidget::Draw - 424 bytes
+// void __cdecl ScrollViewHelperWidget::Draw(void) const
+//   line 26 of ScrollViewWidget.cpp
 
 // 0x0000000141616290
 // sub_0000000141616290 - 85 bytes

@@ -8,6 +8,8 @@
 
 // 0x00000001416FD900
 // WaitForAsyncVfxAttributesJob - 135 bytes
+// Blizzard: WaitForAsyncVfxAttributesJob
+//   line 122 of update_jobs.cpp: "Waiting for VFX attribute update to start"
 
 // 0x00000001416FDB10
 // sub_00000001416FDB10 - 103 bytes

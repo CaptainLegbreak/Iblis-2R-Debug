@@ -5,12 +5,19 @@
 
 // 0x0000000142D4B090
 // DecalManager::Tick - 2133 bytes
+// void __cdecl DecalManager::Tick(void)
+//   line 552 of decal_manager.cpp
+//   line 554 of decal_manager.cpp: "Lock m_mutex"
 
 // 0x0000000142D4B8F0
 // DecalManager::Alloc - 1000 bytes
+// Blizzard: DecalManager::Alloc
+//   line 314 of decal_manager.cpp: "Lock m_mutex"
 
 // 0x0000000142D4BCE0
 // DecalManager::Free - 705 bytes
+// Blizzard: DecalManager::Free
+//   line 475 of decal_manager.cpp: "Lock m_mutex"
 
 // 0x0000000142D4C010
 // sub_0000000142D4C010 - 103 bytes

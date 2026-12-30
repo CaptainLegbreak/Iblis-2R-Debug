@@ -8,24 +8,40 @@
 
 // 0x0000000142D04F40
 // BiomeSystem::Tick - 711 bytes
+// void __cdecl BiomeSystem::Tick(void)
+//   line 1272 of biome.cpp
 
 // 0x0000000142D05210
 // BiomeSystem::BeginPreload - 845 bytes
+// void __cdecl BiomeSystem::BeginPreload(const char *)
+//   line 1093 of biome.cpp
 
 // 0x0000000142D05570
 // BiomeSystem::Unload - 878 bytes
+// void __cdecl BiomeSystem::Unload(const char *)
+//   line 1188 of biome.cpp
 
 // 0x0000000142D058F0
 // BiomeSystem::PreloadBiomeSet - 524 bytes
+// void __cdecl BiomeSystem::PreloadBiomeSet(const class blz::vector_set<class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> >,struct blz::less<class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> > >,class blz::allocator<class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> > > > &)
+//   line 1243 of biome.cpp
 
 // 0x0000000142D05B10
 // BiomeSystem::SetCurrentBiome - 915 bytes
+// void __cdecl BiomeSystem::SetCurrentBiome(const char *)
+//   line 1427 of biome.cpp
 
 // 0x0000000142D05EE0
 // sub_0000000142D05EE0 - 395 bytes
 
 // 0x0000000142D06080
 // BiomeSystem::GetBiome - 1032 bytes
+// class blz::intrusive_ptr<struct Biome> __cdecl BiomeSystem::GetBiome(const char *,bool)
+//   line 1319 of biome.cpp
+//   line 1330 of biome.cpp: "Lock s_loadedBiomesMutex"
+//   line 1351 of biome.cpp: "Wait for textures"
+//   line 1359 of biome.cpp: "Lock s_loadedBiomesMutex"
+//   line 1386 of biome.cpp: "Biome not read. Wait before trying again."
 
 // 0x0000000142D06490
 // sub_0000000142D06490 - 443 bytes
@@ -44,6 +60,8 @@
 
 // 0x0000000142D08D20
 // BiomeSystem::OnUpdateBiome - 4529 bytes
+// void __cdecl BiomeSystem::OnUpdateBiome(char **,int)
+//   line 1927 of biome.cpp
 
 // 0x0000000142D09EE0
 // sub_0000000142D09EE0 - 114 bytes
@@ -92,15 +110,21 @@
 
 // 0x0000000142D0CD80
 // InitializeGrassAndClutterConstants - 4155 bytes
+// bool __cdecl InitializeGrassAndClutterConstants(const struct BiomeDesc &,struct GrassLayerConstants *,struct ClutterConstants *,class blz::embedded_vector<class ModelInstance *,24,class blz::allocator<class ModelInstance *> > *)
+//   line 480 of biome.cpp
 
 // 0x0000000142D0DDD0
 // sub_0000000142D0DDD0 - 4727 bytes
 
 // 0x0000000142D0F050
 // AreBiomeTexturesReady - 514 bytes
+// bool __cdecl AreBiomeTexturesReady(const class blz::intrusive_ptr<struct Biome> &)
+//   line 864 of biome.cpp
 
 // 0x0000000142D0F260
 // BlockForBiomeTextures - 237 bytes
+// void __cdecl BlockForBiomeTextures(const class blz::intrusive_ptr<struct Biome> &)
+//   line 886 of biome.cpp
 
 // 0x0000000142D0F360
 // sub_0000000142D0F360 - 747 bytes
@@ -719,6 +743,8 @@
 
 // 0x0000000142D3D900
 // sub_0000000142D3D900 - 1405 bytes
+// Blizzard: BiomeSystem::BeginPreload::<lambda_6e879fcc1228a3296655a12e6c2018fc>::operator ()
+//   line 1127 of biome.cpp: "Loading biome"
 
 // 0x0000000142D3E0B0
 // sub_0000000142D3E0B0 - 145 bytes

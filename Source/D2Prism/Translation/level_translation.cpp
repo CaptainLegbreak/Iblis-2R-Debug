@@ -8,9 +8,14 @@
 
 // 0x000000014109E600
 // LevelTranslationLayer::SimulationTick - 883 bytes
+// void __cdecl LevelTranslationLayer::SimulationTick(void)
+//   line 1048 of level_translation.cpp
 
 // 0x000000014109E980
 // LevelTranslationLayer::RenderTick - 12468 bytes
+// void __cdecl LevelTranslationLayer::RenderTick(float)
+//   line 2244 of level_translation.cpp
+//   line 2822 of level_translation.cpp: "Coarse Preset Cull"
 
 // 0x00000001410A1A40
 // sub_00000001410A1A40 - 146 bytes
@@ -20,6 +25,8 @@
 
 // 0x00000001410A3880
 // LevelTranslationLayer::LevelInstantiated - 177 bytes
+// void __cdecl LevelTranslationLayer::LevelInstantiated(const struct LevelInstantiatedArgs &)
+//   line 694 of level_translation.cpp
 
 // 0x00000001410A3940
 // sub_00000001410A3940 - 146 bytes
@@ -65,24 +72,37 @@
 
 // 0x00000001410A59A0
 // LevelTranslationLayer::ProcessVisibleRoomSet - 2799 bytes
+// void __cdecl LevelTranslationLayer::ProcessVisibleRoomSet(class bcSpan<struct ROOM *>)
+//   line 1140 of level_translation.cpp
+//   line 1155 of level_translation.cpp: "Center Room Changed"
 
 // 0x00000001410A64A0
 // LevelTranslationLayer::PrefetchRoomSet - 794 bytes
+// void __cdecl LevelTranslationLayer::PrefetchRoomSet(class stdext::array_view<struct ROOM *>)
+//   line 1348 of level_translation.cpp
 
 // 0x00000001410A67C0
 // LevelTranslationLayer::PrefetchRoomBiomes - 760 bytes
+// void __cdecl LevelTranslationLayer::PrefetchRoomBiomes(class stdext::array_view<struct ROOM *>)
+//   line 1381 of level_translation.cpp
 
 // 0x00000001410A6AC0
 // LevelTranslationLayer::FindRoomsVisibleToRoomSet - 540 bytes
+// void __cdecl LevelTranslationLayer::FindRoomsVisibleToRoomSet(struct ROOM *,class blz::vector<struct ROOM *,class blz::allocator<struct ROOM *> > &)
+//   line 1420 of level_translation.cpp
 
 // 0x00000001410A6CF0
 // sub_00000001410A6CF0 - 699 bytes
 
 // 0x00000001410A6FC0
 // LevelTranslationLayer::ProcessClusterSubstituted - 1154 bytes
+// void __cdecl LevelTranslationLayer::ProcessClusterSubstituted(struct ClusterSubstitutionMsgData)
+//   line 631 of level_translation.cpp
 
 // 0x00000001410A7450
 // LevelTranslationLayer::ProcessModelVisibility - 990 bytes
+// void __cdecl LevelTranslationLayer::ProcessModelVisibility(void)
+//   line 1499 of level_translation.cpp
 
 // 0x00000001410A7840
 // sub_00000001410A7840 - 226 bytes
@@ -98,51 +118,79 @@
 
 // 0x00000001410A7EA0
 // LevelTranslationLayer::ActivateTranslatedLevel - 190 bytes
+// void __cdecl LevelTranslationLayer::ActivateTranslatedLevel(const struct DRLG_LEVEL *)
+//   line 3526 of level_translation.cpp
 
 // 0x00000001410A7F70
 // LevelTranslationLayer::DeactivateTranslatedLevel - 890 bytes
+// void __cdecl LevelTranslationLayer::DeactivateTranslatedLevel(const struct DRLG_LEVEL *)
+//   line 3535 of level_translation.cpp
 
 // 0x00000001410A82F0
 // LevelTranslationLayer::ActivateTranslatedRoom - 3795 bytes
+// bool __cdecl LevelTranslationLayer::ActivateTranslatedRoom(const struct DRLG_ROOM *,enum Streamer::RequestMode)
+//   line 3603 of level_translation.cpp
+//   line 3734 of level_translation.cpp: "Place Clusters"
+//   line 3771 of level_translation.cpp: "Place Special Tiles"
 
 // 0x00000001410A91D0
 // sub_00000001410A91D0 - 323 bytes
 
 // 0x00000001410A9320
 // LevelTranslationLayer::DeactivateTranslatedRoom - 1060 bytes
+// void __cdecl LevelTranslationLayer::DeactivateTranslatedRoom(const struct DRLG_ROOM *,enum LevelTranslationLayer::DeactivationType)
+//   line 3844 of level_translation.cpp
 
 // 0x00000001410A9750
 // LevelTranslationLayer::CalculateHeightOffset - 530 bytes
+// float __cdecl LevelTranslationLayer::CalculateHeightOffset(const struct DRLG_ROOM *,const struct LevelHeightOffsetComponent &) const
+//   line 261 of level_translation.cpp
 
 // 0x00000001410A9970
 // LevelTranslationLayer::IsBiomeReferenced - 292 bytes
+// bool __cdecl LevelTranslationLayer::IsBiomeReferenced(const char *) const
+//   line 3375 of level_translation.cpp
 
 // 0x00000001410A9AA0
 // LevelTranslationLayer::ActivateTranslatedPreset - 3137 bytes
+// bool __cdecl LevelTranslationLayer::ActivateTranslatedPreset(const struct DRLG_LEVEL *,const struct PRESET_REGION *,const struct DRLG_ROOM *,struct LevelHeightOffsetComponent &,float &)
+//   line 3232 of level_translation.cpp
 
 // 0x00000001410AA6F0
 // LevelTranslationLayer::SetupDefaultCollision - 1619 bytes
+// void __cdecl LevelTranslationLayer::SetupDefaultCollision(const struct DRLG_ROOM *,struct LevelTranslationLayer::TranslatedRoom &)
+//   line 3450 of level_translation.cpp
 
 // 0x00000001410AAD50
 // LevelTranslationLayer::RemoveDefaultCollision - 71 bytes
+// void __cdecl LevelTranslationLayer::RemoveDefaultCollision(const struct DRLG_ROOM *,struct LevelTranslationLayer::TranslatedRoom &)
+//   line 3519 of level_translation.cpp
 
 // 0x00000001410AADA0
 // sub_00000001410AADA0 - 291 bytes
 
 // 0x00000001410AAED0
 // LevelTranslationLayer::UpdateTerrainTiles - 1211 bytes
+// void __cdecl LevelTranslationLayer::UpdateTerrainTiles(class stdext::array_view<struct ROOM *>,bool)
+//   line 1607 of level_translation.cpp
 
 // 0x00000001410AB3A0
 // LevelTranslationLayer::UpdateSpecialTiles - 1409 bytes
+// void __cdecl LevelTranslationLayer::UpdateSpecialTiles(class stdext::array_view<struct ROOM *>)
+//   line 1798 of level_translation.cpp
 
 // 0x00000001410AB930
 // sub_00000001410AB930 - 1497 bytes
 
 // 0x00000001410ABF10
 // LevelTranslationLayer::UpdateTransparentWalls - 197 bytes
+// Blizzard: LevelTranslationLayer::UpdateTransparentWalls
+//   line 1914 of level_translation.cpp: "Process transparency"
 
 // 0x00000001410ABFE0
 // LevelTranslationLayer::UpdateParallax - 125 bytes
+// Blizzard: LevelTranslationLayer::UpdateParallax
+//   line 2021 of level_translation.cpp: "Process parallax"
 
 // 0x00000001410AC070
 // sub_00000001410AC070 - 1515 bytes
@@ -587,6 +635,22 @@
 
 // 0x00000001410CA9A0
 // sub_00000001410CA9A0 - 161 bytes
+// bool __cdecl AssetCacheDefaultTraits<class TileMaskRuleSet>::BlockingLoad<class blz::intrusive_ptr<class TileMaskRuleSet>,>(class blz::intrusive_ptr<class TileMaskRuleSet>)
+//   line 60 of AssetCache.h
+// the same code: 0x00000001414F7040
+//   bool __cdecl AssetCacheDefaultTraits<struct PhysicsTreeMeshAsset>::BlockingLoad<class blz::intrusive_ptr<struct PhysicsTreeMeshAsset>,>(class blz::intrusive_ptr<struct PhysicsTreeMeshAsset>)
+// the same code: 0x0000000141548120
+//   bool __cdecl AssetCacheDefaultTraits<class PhysicsClothAsset>::BlockingLoad<class blz::intrusive_ptr<class PhysicsClothAsset>,>(class blz::intrusive_ptr<class PhysicsClothAsset>)
+// the same code: 0x0000000142A60570
+//   bool __cdecl AssetCacheDefaultTraits<class SkeletonAsset>::BlockingLoad<class blz::intrusive_ptr<class SkeletonAsset>,>(class blz::intrusive_ptr<class SkeletonAsset>)
+// the same code: 0x0000000142A60640
+//   bool __cdecl AssetCacheDefaultTraits<class UnitAnimationStateMachine>::BlockingLoad<class blz::intrusive_ptr<class UnitAnimationStateMachine>,>(class blz::intrusive_ptr<class UnitAnimationStateMachine>)
+// the same code: 0x0000000142B2AB30
+//   bool __cdecl AssetCacheDefaultTraits<struct VariantTransformTable>::BlockingLoad<class blz::intrusive_ptr<struct VariantTransformTable>,>(class blz::intrusive_ptr<struct VariantTransformTable>)
+// the same code: 0x0000000142FFBC00
+//   bool __cdecl AssetCacheDefaultTraits<class AnimationTimelineAsset>::BlockingLoad<class blz::intrusive_ptr<class AnimationTimelineAsset>,>(class blz::intrusive_ptr<class AnimationTimelineAsset>)
+// the same code: 0x0000000143095460
+//   bool __cdecl AssetCacheDefaultTraits<class AnimationAsset>::BlockingLoad<class blz::intrusive_ptr<class AnimationAsset>,>(class blz::intrusive_ptr<class AnimationAsset>)
 
 // 0x00000001410CB170
 // sub_00000001410CB170 - 519 bytes
@@ -599,6 +663,22 @@
 
 // 0x00000001410CBBE0
 // sub_00000001410CBBE0 - 553 bytes
+// Blizzard: AssetCache<class TileMaskRuleSet,16,struct AssetCacheDefaultTraits<class TileMaskRuleSet> >::FindOrLoadAsset
+//   line 266 of AssetCache.h: "Spinning for blocking load"
+// the same code: 0x00000001414F7F70
+//   Blizzard: AssetCache<struct PhysicsTreeMeshAsset,512,struct AssetCacheDefaultTraits<struct PhysicsTreeMeshAsset> >::FindOrLoadAsset
+// the same code: 0x00000001415489D0
+//   Blizzard: AssetCache<class PhysicsClothAsset,128,struct AssetCacheDefaultTraits<class PhysicsClothAsset> >::FindOrLoadAsset
+// the same code: 0x0000000142A62330
+//   Blizzard: AssetCache<class SkeletonAsset,512,struct AssetCacheDefaultTraits<class SkeletonAsset> >::FindOrLoadAsset
+// the same code: 0x0000000142A625F0
+//   Blizzard: AssetCache<class UnitAnimationStateMachine,384,struct AssetCacheDefaultTraits<class UnitAnimationStateMachine> >::FindOrLoadAsset
+// the same code: 0x0000000142B2BC50
+//   Blizzard: AssetCache<struct VariantTransformTable,128,struct AssetCacheDefaultTraits<struct VariantTransformTable> >::FindOrLoadAsset
+// the same code: 0x0000000142FFC830
+//   Blizzard: AssetCache<class AnimationTimelineAsset,512,struct AssetCacheDefaultTraits<class AnimationTimelineAsset> >::FindOrLoadAsset
+// the same code: 0x0000000143095D10
+//   Blizzard: AssetCache<class AnimationAsset,512,struct AssetCacheDefaultTraits<class AnimationAsset> >::FindOrLoadAsset
 
 // 0x00000001410CC920
 // sub_00000001410CC920 - 433 bytes
@@ -1619,6 +1699,8 @@
 
 // 0x0000000141113490
 // sub_0000000141113490 - 2649 bytes
+// Blizzard: LevelTranslationLayer::UpdateTerrainTiles::<lambda_4e1ea8058e1f448907bb634951a8d7e8>::operator ()
+//   line 1679 of level_translation.cpp: "Update Terrain Tiles Job"
 
 // 0x0000000141114180
 // sub_0000000141114180 - 49 bytes
@@ -1661,6 +1743,22 @@
 
 // 0x00000001411164F0
 // sub_00000001411164F0 - 93 bytes
+// auto __cdecl AssetCacheDefaultTraits<class TileMaskRuleSet>::BeginNonblockingLoad::<lambda_b111af69a4bf08ce12d018549567b360>::operator ()(struct Jobs::EmptyResult) const
+//   line 79 of AssetCache.h
+// the same code: 0x000000014152F750
+//   auto __cdecl AssetCacheDefaultTraits<struct PhysicsTreeMeshAsset>::BeginNonblockingLoad::<lambda_3333a2f0c8de89c955bc698e9db3f5ea>::operator ()(struct Jobs::EmptyResult) const
+// the same code: 0x000000014154A720
+//   auto __cdecl AssetCacheDefaultTraits<class PhysicsClothAsset>::BeginNonblockingLoad::<lambda_90c53ad971dd4a26c5a990e43629cbdd>::operator ()(struct Jobs::EmptyResult) const
+// the same code: 0x0000000142AA2B20
+//   auto __cdecl AssetCacheDefaultTraits<class UnitAnimationStateMachine>::BeginNonblockingLoad::<lambda_2961dcd0cb78faae4ee6d716125f1733>::operator ()(struct Jobs::EmptyResult) const
+// the same code: 0x0000000142AA38E0
+//   auto __cdecl AssetCacheDefaultTraits<class SkeletonAsset>::BeginNonblockingLoad::<lambda_727407e5ac9ae3bf08cefb8595970abb>::operator ()(struct Jobs::EmptyResult) const
+// the same code: 0x0000000142B42370
+//   auto __cdecl AssetCacheDefaultTraits<struct VariantTransformTable>::BeginNonblockingLoad::<lambda_2a2ae3f07658b5791450719f18dfb1c2>::operator ()(struct Jobs::EmptyResult) const
+// the same code: 0x0000000142FFEA10
+//   auto __cdecl AssetCacheDefaultTraits<class AnimationTimelineAsset>::BeginNonblockingLoad::<lambda_dc562d6c3df83663cd46fc0cabe4d141>::operator ()(struct Jobs::EmptyResult) const
+// the same code: 0x0000000143096AB0
+//   auto __cdecl AssetCacheDefaultTraits<class AnimationAsset>::BeginNonblockingLoad::<lambda_da9390b7d6ecfa87734221d014ffb02a>::operator ()(struct Jobs::EmptyResult) const
 
 // 0x0000000141116570
 // sub_0000000141116570 - 98 bytes

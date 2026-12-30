@@ -11,12 +11,18 @@
 
 // 0x0000000143140B40
 // ClutterSystem::ComputePlacement - 2081 bytes
+// void __cdecl ClutterSystem::ComputePlacement(struct RenderTask::Frame &)
+//   line 277 of clutter.cpp
 
 // 0x0000000143141370
 // ClutterSystem::RenderModels - 1710 bytes
+// void __cdecl ClutterSystem::RenderModels(const struct FrameSettings *,enum RenderPass::PassId,struct RenderTask::Frame &)
+//   line 401 of clutter.cpp
 
 // 0x0000000143141A30
 // ClutterSystem::RenderGrass - 1175 bytes
+// void __cdecl ClutterSystem::RenderGrass(const struct FrameSettings *,enum RenderPass::PassId,struct RenderTask::Frame &)
+//   line 476 of clutter.cpp
 
 // 0x0000000143141ED0
 // sub_0000000143141ED0 - 35 bytes

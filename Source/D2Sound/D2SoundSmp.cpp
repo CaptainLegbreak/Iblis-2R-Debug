@@ -14,21 +14,31 @@
 
 // 0x00000001415666E0
 // D2SoundSampleDestroy - 350 bytes
+// void __cdecl D2SoundSampleDestroy(class blz::shared_ptr<struct D2Sound::SoundSample> *)
+//   line 457 of D2SoundSmp.cpp
 
 // 0x0000000141566850
 // sub_0000000141566850 - 60 bytes
 
 // 0x00000001415668A0
 // D2SoundSampleInit - 283 bytes
+// bool __cdecl D2SoundSampleInit(const class blz::shared_ptr<struct D2Sound::SoundSample> &,const char *,bool,bool,unsigned int,unsigned char)
+//   line 490 of D2SoundSmp.cpp
 
 // 0x00000001415669D0
 // D2SoundSampleStart - 376 bytes
+// bool __cdecl D2SoundSampleStart(const class blz::shared_ptr<struct D2Sound::SoundSample> &)
+//   line 806 of D2SoundSmp.cpp
 
 // 0x0000000141566B50
 // D2SoundSamplePause - 332 bytes
+// bool __cdecl D2SoundSamplePause(const class blz::shared_ptr<struct D2Sound::SoundSample> &)
+//   line 828 of D2SoundSmp.cpp
 
 // 0x0000000141566CB0
 // D2SoundSampleResume - 332 bytes
+// bool __cdecl D2SoundSampleResume(const class blz::shared_ptr<struct D2Sound::SoundSample> &)
+//   line 848 of D2SoundSmp.cpp
 
 // 0x0000000141566E10
 // sub_0000000141566E10 - 535 bytes
@@ -80,6 +90,8 @@
 
 // 0x0000000141567E30
 // D2SoundSampleSetMinDistance - 249 bytes
+// void __cdecl D2SoundSampleSetMinDistance(const class blz::shared_ptr<struct D2Sound::SoundSample> &,float)
+//   line 1135 of D2SoundSmp.cpp
 
 // 0x0000000141567F30
 // sub_0000000141567F30 - 146 bytes
@@ -128,9 +140,23 @@
 
 // 0x000000014156A730
 // sProcessSoundStopRequests - 314 bytes
+// void __cdecl sProcessSoundStopRequests(void)
+//   line 514 of D2SoundSmp.cpp
 
 // 0x000000014156A870
 // sProcessSoundStartRequests - 3512 bytes
+// void __cdecl sProcessSoundStartRequests(void)
+//   line 540 of D2SoundSmp.cpp
+//   line 560 of D2SoundSmp.cpp: "Get Request"
+//   line 605 of D2SoundSmp.cpp: "Evict Old Sounds"
+//   line 633 of D2SoundSmp.cpp: "Evict Sounds"
+//   line 665 of D2SoundSmp.cpp: "Check Flags"
+//   line 672 of D2SoundSmp.cpp: "Cache Lookup"
+//   line 684 of D2SoundSmp.cpp: "CreateAudio"
+//   line 712 of D2SoundSmp.cpp: "CreateAudioInstance"
+//   line 724 of D2SoundSmp.cpp: "Apply Properties"
+//   line 748 of D2SoundSmp.cpp: "Update Sample"
+//   line 789 of D2SoundSmp.cpp: "PlayAudioInstance"
 
 // 0x000000014156B630
 // sub_000000014156B630 - 241 bytes
@@ -140,6 +166,8 @@
 
 // 0x000000014156B800
 // sSamplePushAllProperties - 2172 bytes
+// void __cdecl sSamplePushAllProperties(struct D2Sound::SoundSample &,class blz::shared_ptr<class SoundEngine::Audio::AudioInstance>)
+//   line 161 of D2SoundSmp.cpp
 
 // 0x000000014156C090
 // sub_000000014156C090 - 112 bytes
@@ -305,6 +333,9 @@
 
 // 0x0000000141576F50
 // sub_0000000141576F50 - 480 bytes
+// Blizzard: D2SoundProcessAsyncWork::<lambda_1625c56ccf19551676361b6e3a4801b4>::operator ()
+//   line 315 of D2SoundSmp.cpp: "D2Sound Sample Tick"
+//   line 330 of D2SoundSmp.cpp: "Pump Sample Properties"
 
 // 0x0000000141577250
 // sub_0000000141577250 - 272 bytes
@@ -320,6 +351,8 @@
 
 // 0x0000000141577A60
 // sub_0000000141577A60 - 154 bytes
+// Blizzard: sProcessSoundStartRequests::<lambda_57e84acc4681e8f6a2b58a4a3822f944>::operator ()
+//   line 571 of D2SoundSmp.cpp: "Drop Invalid Request"
 
 // 0x0000000141577F70
 // sub_0000000141577F70 - 96 bytes

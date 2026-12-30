@@ -11,6 +11,8 @@
 
 // 0x00000001431073D0
 // ComposeRenderPass::Render - 1085 bytes
+// void __cdecl ComposeRenderPass::Render(const struct FrameSettings *,const struct pmRenderTargetView *,const struct pmTextureView *,enum pmFilter,const struct FadeParams &,struct RenderTask::Frame &)
+//   line 179 of compose_pass.cpp
 
 // 0x0000000143107820
 // sub_0000000143107820 - 119 bytes

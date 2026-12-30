@@ -5,6 +5,10 @@
 
 // 0x0000000142D75A50
 // TextureData::Block - 656 bytes
+// Blizzard: TextureData::Block
+//   line 378 of texture_cache.cpp: "TextureData::Block"
+//   line 391 of texture_cache.cpp: "Lock s_uploadQueueMutex"
+//   line 409 of texture_cache.cpp: "Lock s_uploadQueueMutex"
 
 // 0x0000000142D75CF0
 // sub_0000000142D75CF0 - 155 bytes
@@ -14,6 +18,9 @@
 
 // 0x0000000142D75E50
 // sub_0000000142D75E50 - 306 bytes
+// Blizzard: blz_release
+//   line 523 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
+//   line 538 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D75F90
 // sub_0000000142D75F90 - 292 bytes
@@ -26,6 +33,9 @@
 
 // 0x0000000142D76D40
 // TextureCache::Tick - 566 bytes
+// void __cdecl TextureCache::Tick(void)
+//   line 2289 of texture_cache.cpp
+//   line 2292 of texture_cache.cpp: "Lock s_uploadQueueMutex"
 
 // 0x0000000142D76F80
 // sub_0000000142D76F80 - 708 bytes
@@ -35,6 +45,8 @@
 
 // 0x0000000142D77290
 // TextureCache::AreAnyTexturesStreaming - 350 bytes
+// Blizzard: TextureCache::AreAnyTexturesStreaming
+//   line 2371 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D77400
 // sub_0000000142D77400 - 92 bytes
@@ -44,6 +56,8 @@
 
 // 0x0000000142D775A0
 // TextureCache::FindOrLoadTexture - 81 bytes
+// class blz::intrusive_ptr<struct TextureData> __cdecl TextureCache::FindOrLoadTexture(const char *)
+//   line 2596 of texture_cache.cpp
 
 // 0x0000000142D77600
 // sub_0000000142D77600 - 51 bytes
@@ -53,9 +67,16 @@
 
 // 0x0000000142D77690
 // TextureCache::FindRuntimeTexture - 885 bytes
+// class blz::intrusive_ptr<struct TextureData> __cdecl TextureCache::FindRuntimeTexture(const char *)
+//   line 2645 of texture_cache.cpp
+//   line 2650 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
+//   line 2664 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D77A10
 // TextureCache::FindOrLoadTextureArray - 471 bytes
+// class blz::intrusive_ptr<struct TextureData> __cdecl TextureCache::FindOrLoadTextureArray(const char *,const char **,unsigned int,enum pmTextureState,bool)
+//   line 2613 of texture_cache.cpp
+//   line 2617 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D77BF0
 // sub_0000000142D77BF0 - 338 bytes
@@ -65,6 +86,8 @@
 
 // 0x0000000142D77DE0
 // TextureCache::WatchReloaded - 571 bytes
+// Blizzard: TextureCache::WatchReloaded
+//   line 2712 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D78030
 // sub_0000000142D78030 - 121 bytes
@@ -98,12 +121,17 @@
 
 // 0x0000000142D78FB0
 // UploadTexture - 971 bytes
+// void __cdecl UploadTexture(const class blz::intrusive_ptr<struct TextureData> &,const struct pmTextureAsset &,int)
+//   line 560 of texture_cache.cpp
 
 // 0x0000000142D79390
 // sub_0000000142D79390 - 152 bytes
 
 // 0x0000000142D79430
 // GetTextureDesc - 821 bytes
+// class blz::optional<struct ExtendedTextureDesc> __cdecl GetTextureDesc(const char *)
+//   line 695 of texture_cache.cpp
+//   line 717 of texture_cache.cpp: "Meta cache miss"
 
 // 0x0000000142D79770
 // sub_0000000142D79770 - 229 bytes
@@ -119,36 +147,67 @@
 
 // 0x0000000142D79AC0
 // CreateTextureAndView - 2216 bytes
+// Blizzard: CreateTextureAndView
+//   line 906 of texture_cache.cpp: "CreateTexture Allocate"
+//   line 921 of texture_cache.cpp: "device->CreateTexture"
+//   line 936 of texture_cache.cpp: "device->CreateTexture"
+//   line 950 of texture_cache.cpp: "device->CreateTextureView"
 
 // 0x0000000142D7A370
 // PopulateTextureHandleTextureAndView - 2432 bytes
+// Blizzard: PopulateTextureHandleTextureAndView
+//   line 1130 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D7AD00
 // CreateTextureDataFromFile - 893 bytes
+// bool __cdecl CreateTextureDataFromFile(const class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> > &,const class blz::intrusive_ptr<struct TextureData> &)
+//   line 1206 of texture_cache.cpp
+//   line 1217 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D7B090
 // CreateTextureFromFileDDS - 3501 bytes
+// Blizzard: CreateTextureFromFileDDS
+//   line 1794 of texture_cache.cpp: "UploadTextureMips"
 
 // 0x0000000142D7BE50
 // CreateTextureDataArrayFromFiles - 4414 bytes
+// bool __cdecl CreateTextureDataArrayFromFiles(const class blz::intrusive_ptr<struct TextureData> &,class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> >,const char **,unsigned int,enum pmTextureState)
+//   line 1290 of texture_cache.cpp
+//   line 1538 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
+//   line 1543 of texture_cache.cpp: "Request Files"
+//   line 1585 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D7CFA0
 // UploadTextureDataFromFile - 646 bytes
+// Blizzard: UploadTextureDataFromFile
+//   line 1141 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
+//   line 1198 of texture_cache.cpp: "Lock s_uploadQueueMutex"
 
 // 0x0000000142D7D230
 // ReloadTextureData - 517 bytes
+// Blizzard: ReloadTextureData
+//   line 1858 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D7D440
 // ReloadTextureDataArray - 762 bytes
+// Blizzard: ReloadTextureDataArray
+//   line 1893 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
+//   line 1905 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D7D740
 // ProcessDirtyReloads - 2230 bytes
+// Blizzard: ProcessDirtyReloads
+//   line 1934 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
+//   line 1949 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
+//   line 1963 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D7E000
 // sub_0000000142D7E000 - 110 bytes
 
 // 0x0000000142D7E080
 // WatchFile - 397 bytes
+// Blizzard: WatchFile
+//   line 2035 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D7E220
 // sub_0000000142D7E220 - 58 bytes
@@ -164,9 +223,19 @@
 
 // 0x0000000142D7E5C0
 // sub_0000000142D7E5C0 - 1272 bytes
+// class blz::intrusive_ptr<struct TextureData> __cdecl FindOrLoadTextureInternal<bool(__cdecl &)(const class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> > &,const class blz::intrusive_ptr<struct TextureData> &)>(const char *,bool (__cdecl &)(const class blz::basic_embedded_string<char,155,struct blz::char_traits<char>,class blz::allocator<char> > &,const class blz::intrusive_ptr<struct TextureData> &))
+//   line 2422 of texture_cache.cpp
+//   line 2472 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
+//   line 2483 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
+//   line 2513 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D7EAC0
 // sub_0000000142D7EAC0 - 1186 bytes
+// class blz::intrusive_ptr<struct TextureData> __cdecl FindOrLoadTextureInternal<class TextureCache::FindOrLoadTextureArray::<lambda_44c487f70cba5317967da84c07be5261>&>(const char *,class TextureCache::FindOrLoadTextureArray::<lambda_44c487f70cba5317967da84c07be5261> &)
+//   line 2422 of texture_cache.cpp
+//   line 2472 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
+//   line 2483 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
+//   line 2513 of texture_cache.cpp: "Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D81770
 // sub_0000000142D81770 - 91 bytes
@@ -401,6 +470,11 @@
 
 // 0x0000000142D90820
 // sub_0000000142D90820 - 1435 bytes
+// Blizzard: CreateTextureDataArrayFromFiles::<lambda_3409ab7ca48e45060bca68a2ff011171>::operator ()
+//   line 1393 of texture_cache.cpp: "CreateTextureDataArrayFromFiles - Callback"
+//   line 1411 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
+//   line 1474 of texture_cache.cpp: "Lock s_uploadQueueMutex"
+//   line 1494 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D90F30
 // sub_0000000142D90F30 - 273 bytes
@@ -422,12 +496,17 @@
 
 // 0x0000000142D91C00
 // sub_0000000142D91C00 - 363 bytes
+// Blizzard: CreateTextureDataFromFile::<lambda_8d2cc3601569043b14d508ed391b6d92>::operator ()
+//   line 1231 of texture_cache.cpp: "CreateTextureDataFromFile - Callback"
+//   line 1241 of texture_cache.cpp: "Shared Lock s_loadedTextureDataMutex"
 
 // 0x0000000142D91E10
 // sub_0000000142D91E10 - 66 bytes
 
 // 0x0000000142D92080
 // sub_0000000142D92080 - 119 bytes
+// Blizzard: SetupFileReloadCallback::<lambda_9de5843317894a64fe58b1c70fb5a424>::operator ()
+//   line 2026 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D92210
 // sub_0000000142D92210 - 94 bytes
@@ -491,6 +570,8 @@
 
 // 0x0000000142D94750
 // DebugTextureMipLevel::SetMode - 482 bytes
+// Blizzard: DebugTextureMipLevel::SetMode
+//   line 318 of texture_cache.cpp: "Lock s_watchedFileDataMutex"
 
 // 0x0000000142D94F80
 // sub_0000000142D94F80 - 383 bytes
