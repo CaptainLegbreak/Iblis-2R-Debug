@@ -73,7 +73,6 @@ struct Object_143ED1E90_1;
 struct Object_143ED1E90_2;
 struct Object_143ED20C0_2;
 struct Object_143ED2D70_1;
-struct Object_143ED2D70_2;
 struct Object_143ED2D70_3;
 struct Object_143ED3260;
 struct Object_143ED3260_13;
@@ -373,11 +372,6 @@ struct Object_143ED2D70_1
     void* p248;                         // 0x248
     void* p250;                         // 0x250
     void* p258;                         // 0x258
-};
-struct Object_143ED2D70_2
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                  // 0x20
 };
 struct Object_143ED3260
 {

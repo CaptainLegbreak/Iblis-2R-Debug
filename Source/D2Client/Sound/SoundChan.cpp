@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 47 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -33,10 +34,8 @@ struct Object_1406C4F50_2;
 struct Object_1406C5080;
 struct Object_1406C5080_2;
 struct Object_1406C5270_1;
-struct Object_1406C53E0_1;
 struct Object_1406C54A0;
 struct Object_1406C54A0_1;
-struct Object_1406C54A0_4;
 struct Object_1406C5680;
 struct Object_1406C58B0_2;
 struct Object_1406C5EA0_1;
@@ -214,10 +213,6 @@ struct Object_1406C5270_1
 {
     char _unk0x00;
 };
-struct Object_1406C53E0_1
-{
-    void* _unk0x00[2];
-};
 struct Object_1406C54A0
 {
     char _unk0x00[0x24];
@@ -225,10 +220,6 @@ struct Object_1406C54A0
 struct Object_1406C54A0_1
 {
     char _unk0x00[0x10];
-};
-struct Object_1406C54A0_4
-{
-    void* _unk0x00[2];
 };
 struct Object_1406C5680
 {
@@ -583,7 +574,7 @@ void* SoundChannelPlay(Object_140604A30* pArg1)
 void sub_00000001406C4840(Object_1406C4840* pArg1)
 {
     Object_1406C4840* pLocal1 = pArg1;
-    if (sub_000000014060C5D0(&pLocal1->n00))
+    if (*(AudioInstancePtr*)&pLocal1->n00)
     {
         if (((Object_1406C4840_1 *)pLocal1->p14))
         {
@@ -678,7 +669,7 @@ int sub_00000001406C4D90(Object_1406C4D90* pArg1)
 // 0x00000001406C4DD0
 bool sub_00000001406C4DD0(Object_1406C4DD0* pArg1)
 {
-    if (!pArg1 || sub_0000000140608580(&pArg1->n00, 0))
+    if (!pArg1 || (*(AudioInstancePtr*)&pArg1->n00 == nullptr))
     {
         return false;
     }
@@ -747,7 +738,7 @@ void sub_00000001406C5080()
     unsigned int nLocal2 = 0;
     for (Object_1406C4840& tLocal6 : *(Object_1406C9190_1*)g_0000000149E8A1D0)
     {
-        if (((Object_1406C5080_2 *)tLocal6.p14) && sub_000000014060C5D0(&tLocal6.n00) && sub_0000000141566E10(&tLocal6.n00))
+        if (((Object_1406C5080_2 *)tLocal6.p14) && *(AudioInstancePtr*)&tLocal6.n00 && sub_0000000141566E10(&tLocal6.n00))
         {
             ++nLocal1;
             nLocal2 += ((Object_1406C5080_2 *)tLocal6.p14)->n48;
@@ -815,10 +806,7 @@ static void sub_00000001406C53E0()
     {
         Object_1406C4840* pLocal2 = (Object_1406C4840*)sub_00000001406C7E70(g_0000000149E8A1D0, (void*)nLocal1);
         D2SoundSampleDestroy(&pLocal2->n00);
-        Object_1406C53E0_1 tLocal3;
-        sub_000000014060BB40(&tLocal3, nullptr);
-        sub_000000014060C2C0(&pLocal2->n00, &tLocal3);
-        sub_000000014060C040(&tLocal3);
+        *(AudioInstancePtr*)&pLocal2->n00 = nullptr;
     }
     g_0000000149E8A1C8 = 0;
     sub_00000001406C7CA0(g_0000000149E8A170, nullptr);
@@ -847,10 +835,8 @@ static int sub_00000001406C54A0()
             pLocal5->n10 = 0;
         else
             pLocal5->n10 = 6;
-        Object_1406C54A0_4 tLocal6;
-        sub_000000014060C2C0(&pLocal5->n00, sub_00000001415662E0(&tLocal6, pLocal5->n10, g_0000000149E8AEF4 != 0 ? true : false));
-        sub_000000014060C040(&tLocal6);
-        if (!sub_000000014060C5D0(&pLocal5->n00))
+        *(AudioInstancePtr*)&pLocal5->n00 = sub_00000001415662E0(pLocal5->n10, g_0000000149E8AEF4 != 0 ? true : false);
+        if (!*(AudioInstancePtr*)&pLocal5->n00)
         {
             sub_00000001406C53E0();
             return 0;
@@ -966,7 +952,7 @@ static bool sub_00000001406C59D0(Sound_1406C59D0* pSound)
             }
             if (sub_0000000140421580(((Sound_1406C59D0 *)tChannel.p14)->n04) == nGroup)
             {
-                bool bRecent = sub_000000014060C5D0(((char*)&tChannel.n00)) && sub_0000000141566E10(((char*)&tChannel.n00)) && ((Sound_1406C59D0 *)tChannel.p14)->n48 >= nVolume && pSound->n40 - ((Sound_1406C59D0 *)tChannel.p14)->n40 <= nTicks;
+                bool bRecent = (bool)*(AudioInstancePtr*)&tChannel.n00 && sub_0000000141566E10(((char*)&tChannel.n00)) && ((Sound_1406C59D0 *)tChannel.p14)->n48 >= nVolume && pSound->n40 - ((Sound_1406C59D0 *)tChannel.p14)->n40 <= nTicks;
                 if (bRecent)
                 {
                     return false;

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <new>
 #include "D2R/Records.h"
 #include "D2R/TableRows.h"
@@ -17,13 +18,9 @@ struct Object_140875E30_1;
 struct Object_140875E30_2;
 struct Object_140875E30_3;
 struct Object_140875E30_4;
-struct Object_140875E30_6;
-struct Object_140876080;
-struct Object_140876080_1;
 struct Object_1408763A0;
 struct Object_1408769C0;
 struct Object_140876B60;
-struct Object_140876B60_1;
 struct Object_140876C60;
 struct Object_1408771B0;
 struct Object_1408771B0_1;
@@ -61,18 +58,6 @@ struct Object_1408763A0
     int n40;                                // 0x40
     int n44;                                // 0x44
 };
-struct Object_140875E30_6
-{
-    void* _unk0x00[3];
-};
-struct Object_140876B60_1
-{
-    void* _unk0x00[2];
-};
-struct Object_140876080
-{
-    void* _unk0x00[3];
-};
 struct Object_140879810_1
 {
     void* _unk0x00[3];
@@ -97,10 +82,6 @@ struct Object_140875E30_3
 struct Object_140875E30_4
 {
     void* _unk0x00[2];
-};
-struct Object_140876080_1
-{
-    void* _unk0x00[4];
 };
 struct Object_1408769C0
 {
@@ -379,10 +360,10 @@ static void sub_00000001408763A0(Object_1408763A0* pArg1)
 static void sub_0000000140876430(Object_1408763A0* pArg1)
 {
     sub_00000001408763A0((Object_1408763A0*)pArg1);
-    if (sub_0000000140876B30(&pArg1->n30, nullptr))
+    if (*(DamageRecordPtr*)&pArg1->n30 != nullptr)
     {
         sub_00000001429968F0(0.0f);
-        for (Entry_1408793B0& tLocal4 : *(List_1408793B0*)sub_0000000140878280(&pArg1->n30))
+        for (Entry_1408793B0& tLocal4 : *(List_1408793B0*)(*(DamageRecordPtr*)&pArg1->n30).get())
         {
             sub_0000000140876430((Object_1408763A0*)(&tLocal4));
         }
@@ -393,26 +374,22 @@ static void sub_0000000140876430(Object_1408763A0* pArg1)
 // 0x0000000140876B60
 static float sub_0000000140876B60(Object_140876B60* pArg1, void* pArg2, void* pArg3)
 {
-    if (sub_0000000140876AE0(&pArg1->n08, nullptr))
+    if (*(DamageRecordPtr*)&pArg1->n08 == nullptr)
     {
-        Object_140876B60_1 tLocal1;
-        sub_0000000140877FE0(&pArg1->n08, sub_0000000140877210(&tLocal1));
-        sub_0000000140877EA0(&tLocal1);
+        *(DamageRecordPtr*)&pArg1->n08 = sub_0000000140877210();
     }
-    ((float(*)(void*, void*, sub_0000000140877410_Arg))sub_0000000140876D00)(sub_0000000140878280(&pArg1->n08), pArg2, sub_0000000140877410_Arg(pArg3));
+    ((float(*)(void*, void*, sub_0000000140877410_Arg))sub_0000000140876D00)((*(DamageRecordPtr*)&pArg1->n08).get(), pArg2, sub_0000000140877410_Arg(pArg3));
     return sub_0000000140877CE0(pArg3);
 }
 
 // 0x0000000140876C60
 static void sub_0000000140876C60(Object_140876C60* pArg1, void* pArg2, int nArg3)
 {
-    if (sub_0000000140876AE0(&pArg1->n08, nullptr))
+    if (*(DamageRecordPtr*)&pArg1->n08 == nullptr)
     {
-        Object_140876B60_1 tLocal1;
-        sub_0000000140877FE0(&pArg1->n08, sub_0000000140877210(&tLocal1));
-        sub_0000000140877EA0(&tLocal1);
+        *(DamageRecordPtr*)&pArg1->n08 = sub_0000000140877210();
     }
-    sub_0000000140876D60(sub_0000000140878280(&pArg1->n08), pArg2, nArg3);
+    sub_0000000140876D60((*(DamageRecordPtr*)&pArg1->n08).get(), pArg2, nArg3);
 }
 
 // 0x0000000140876D00
@@ -509,9 +486,9 @@ int sub_0000000140878910(Object_140878910* pArg1)
 {
     pArg1->n1C = pArg1->n18;
     pArg1->n18 = pArg1->n00;
-    if (sub_0000000140876B30(&pArg1->n08, nullptr))
+    if (*(DamageRecordPtr*)&pArg1->n08 != nullptr)
     {
-        int nLocal1 = sub_0000000140876080(sub_0000000140878280(&pArg1->n08));
+        int nLocal1 = sub_0000000140876080((*(DamageRecordPtr*)&pArg1->n08).get());
         int nLocal2 = pArg1->n18;
         pArg1->n18 = nLocal2 + nLocal1;
     }

@@ -48,7 +48,6 @@ struct Object_14046E760;
 struct Object_14046E760_1;
 struct Object_14046E840_3;
 struct Object_14046EA20;
-struct Object_14046EA20_2;
 struct Object_14046EA20_3;
 struct Object_14046EA20_4;
 struct Object_14046EA20_5;
@@ -303,10 +302,6 @@ struct Object_14046E840_3
 struct Object_14046EA20
 {
     char _unk0x00[0x10];
-};
-struct Object_14046EA20_2
-{
-    void* _unk0x00[3];
 };
 struct Object_14046EA20_3
 {

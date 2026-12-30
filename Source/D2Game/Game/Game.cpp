@@ -8,6 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include "D2R/Game.h"
+#include "blz/shared_ptr.h"
 #include "bc/assert.h"
 #include "stdarg.h"
 #include "D2Common/CmnRand.h"
@@ -101,9 +102,6 @@ struct Object_140BA07E0;
 struct Object_140BA0860;
 struct Object_140BA0860_1;
 struct Object_140BA0B20;
-struct Object_140BA0E90_1;
-struct Object_140BA0F80_1;
-struct Object_140BA1140_1;
 struct Object_140BA1A80;
 struct Object_140BA2140_1;
 struct Object_140BA21D0;
@@ -504,24 +502,6 @@ struct Object_140BA0B20
     char _unk0x00[0x2000];
     unsigned char n2000;                    // 0x2000
 };
-struct Object_140BA0E90_1
-{
-    void* p00;                              // 0x00
-    Object_140937150* p08;                  // 0x08
-    void* _unk0x10[1];
-};
-struct Object_140BA0F80_1
-{
-    void* p00;                              // 0x00
-    Object_140937150* p08;                  // 0x08
-    void* _unk0x10[1];
-};
-struct Object_140BA1140_1
-{
-    void* p00;                              // 0x00
-    Object_140937150* p08;                  // 0x08
-    void* _unk0x10[1];
-};
 struct Object_140BA2140_1
 {
     char _unk0x00[0x3];
@@ -701,10 +681,9 @@ extern char g_0000000149E92FF4[];   // 0x0000000149E92FF4
 extern int g_00000001499BFA28;   // 0x00000001499BFA28
 extern void* g_0000000149E95050;   // 0x0000000149E95050
 extern char g_0000000145D02EE0[];   // 0x0000000145D02EE0
+extern char g_0000000145D02EC8[];   // 0x0000000145D02EC8
+extern char g_0000000145D02FB0[];   // 0x0000000145D02FB0
 extern int g_00000001499BFA24;   // 0x00000001499BFA24
-extern char g_0000000145D04F00[];   // 0x0000000145D04F00
-extern char g_0000000145D04F28[];   // 0x0000000145D04F28
-extern char g_0000000145D04F50[];   // 0x0000000145D04F50
 extern char g_0000000145D01E8F[];   // 0x0000000145D01E8F
 
 struct D2QueuedMsgBuffer
@@ -864,7 +843,6 @@ void sub_00000001437D55F0(void*, size_t);   // 0x00000001437D55F0
 static void* sub_0000000140B9AA40(void* pArg1, SCLIENT* pArg2, int nArg3);
 static void sub_0000000140B9AB30(int nArg1, void* pArg2, ...);
 void* sub_0000000140B9AB50(void* pArg1, void* pArg2);
-void* sub_0000000140B9AB90(void* pArg1);
 static void sub_0000000140B9ABF0(long long nArg1, unsigned short nArg2);
 static unsigned short GameGetNextId();
 static void GAME_InitActs(D2GameStrc* pArg1);
@@ -2227,10 +2205,31 @@ void* sub_0000000140B9AB50(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140B9AB90
-void* sub_0000000140B9AB90(void* pArg1)
+blz::shared_ptr<Object_140B9ECC0_1> sub_0000000140B9AB90()
 {
-    sub_0000000140BA0E90(pArg1, g_0000000145D02EE0);
-    return pArg1;
+    return blz::make_shared<Object_140B9ECC0_1>(*(const Object_140B9ECC0_1*)g_0000000145D02EE0);
+}
+
+// Two functions without a name that do the same for two more settings; whoever wants them calls these.
+struct Lambda_140BA8620
+{
+    blz::shared_ptr<Object_140B9ED50_1> operator()() const;
+};
+struct Lambda_140BA8660
+{
+    blz::shared_ptr<Object_140B9EDE0_1> operator()() const;
+};
+
+// 0x0000000140BA8620
+blz::shared_ptr<Object_140B9ED50_1> Lambda_140BA8620::operator()() const
+{
+    return blz::make_shared<Object_140B9ED50_1>(*(const Object_140B9ED50_1*)g_0000000145D02EC8);
+}
+
+// 0x0000000140BA8660
+blz::shared_ptr<Object_140B9EDE0_1> Lambda_140BA8660::operator()() const
+{
+    return blz::make_shared<Object_140B9EDE0_1>(*(const Object_140B9EDE0_1*)g_0000000145D02FB0);
 }
 
 // 0x0000000140B9ABF0
@@ -2965,36 +2964,6 @@ void sub_0000000140B9EA80(void* pArg1, void* pArg2, void* pArg3)
     sub_0000000140BA4880(nullptr, pArg1, (UNIT*)pArg2, pArg3);
 }
 
-// 0x0000000140B9ECC0
-void* sub_0000000140B9ECC0(Object_140937150* pArg1, void* pArg2)
-{
-    sub_0000000140345250(pArg1);
-    pArg1->p00 = g_0000000145D04F00;
-    void* pLocal1 = operator new(200, &pArg1->n10);
-    *(Object_140B9ECC0_1*)pLocal1 = *(Object_140B9ECC0_1*)sub_0000000140BA0CB0(pArg2);
-    return pArg1;
-}
-
-// 0x0000000140B9ED50
-void* sub_0000000140B9ED50(Object_140937150* pArg1, void* pArg2)
-{
-    sub_0000000140345250(pArg1);
-    pArg1->p00 = g_0000000145D04F28;
-    void* pLocal1 = operator new(24, &pArg1->n10);
-    *(Object_140B9ED50_1*)pLocal1 = *(Object_140B9ED50_1*)sub_0000000140BA0CC0(pArg2);
-    return pArg1;
-}
-
-// 0x0000000140B9EDE0
-void* sub_0000000140B9EDE0(Object_140937150* pArg1, void* pArg2)
-{
-    sub_0000000140345250(pArg1);
-    pArg1->p00 = g_0000000145D04F50;
-    void* pLocal1 = operator new(268, &pArg1->n10);
-    *(Object_140B9EDE0_1*)pLocal1 = *(Object_140B9EDE0_1*)sub_0000000140BA0CD0(pArg2);
-    return pArg1;
-}
-
 // 0x0000000140B9F1B0
 long long sub_0000000140B9F1B0(void* pArg1, void* pArg2)
 {
@@ -3173,78 +3142,6 @@ int sub_0000000140BA0920(void* pArg1, void* pArg2, void* pArg3)
 void* sub_0000000140BA0B20(Object_140BA0B20* pArg1)
 {
     return &pArg1->n2000;
-}
-
-// 0x0000000140BA0E90
-void* sub_0000000140BA0E90(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_00000001437D54F0(216);
-    Object_140937150* pLocal2;
-    if (pLocal1)
-    {
-        void* pLocal3 = sub_0000000140BA0CB0(pArg2);
-        pLocal2 = (Object_140937150*)sub_0000000140B9ECC0((Object_140937150*)pLocal1, pLocal3);
-    }
-    else
-        pLocal2 = nullptr;
-    Object_140937150* pLocal4 = pLocal2;
-    void* pLocal5 = &pLocal4->n10;
-    Object_140BA0E90_1 tLocal6;
-    sub_0000000140BA23D0(&tLocal6);
-    tLocal6.p00 = pLocal5;
-    tLocal6.p08 = pLocal4;
-    sub_0000000140BAA1D0(&tLocal6, pLocal5);
-    sub_0000000140BA2360(pArg1, &tLocal6);
-    sub_0000000140BA3060(&tLocal6);
-    return pArg1;
-}
-
-// 0x0000000140BA0F80
-void* sub_0000000140BA0F80(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_00000001437D54F0(40);
-    Object_140937150* pLocal2;
-    if (pLocal1)
-    {
-        void* pLocal3 = sub_0000000140BA0CC0(pArg2);
-        pLocal2 = (Object_140937150*)sub_0000000140B9ED50((Object_140937150*)pLocal1, pLocal3);
-    }
-    else
-        pLocal2 = nullptr;
-    Object_140937150* pLocal4 = pLocal2;
-    void* pLocal5 = &pLocal4->n10;
-    Object_140BA0F80_1 tLocal6;
-    sub_0000000140BA2480(&tLocal6);
-    tLocal6.p00 = pLocal5;
-    tLocal6.p08 = pLocal4;
-    sub_0000000140BAA1E0(&tLocal6, pLocal5);
-    sub_0000000140BA2410(pArg1, &tLocal6);
-    sub_0000000140BA30A0(&tLocal6);
-    return pArg1;
-}
-
-// 0x0000000140BA1140
-void* sub_0000000140BA1140(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_00000001437D54F0(288);
-    Object_140937150* pLocal2;
-    if (pLocal1)
-    {
-        void* pLocal3 = sub_0000000140BA0CD0(pArg2);
-        pLocal2 = (Object_140937150*)sub_0000000140B9EDE0((Object_140937150*)pLocal1, pLocal3);
-    }
-    else
-        pLocal2 = nullptr;
-    Object_140937150* pLocal4 = pLocal2;
-    void* pLocal5 = &pLocal4->n10;
-    Object_140BA1140_1 tLocal6;
-    sub_0000000140BA25E0(&tLocal6);
-    tLocal6.p00 = pLocal5;
-    tLocal6.p08 = pLocal4;
-    sub_0000000140BAA200(&tLocal6, pLocal5);
-    sub_0000000140BA2570(pArg1, &tLocal6);
-    sub_0000000140BA3120(&tLocal6);
-    return pArg1;
 }
 
 // 0x0000000140BA1230
@@ -3734,4 +3631,4 @@ void sub_0000000140BAA210(Object_140BAA210* pArg1, int nArg2, int nArg3)
     sub_0000000140BA06B0_Store((int*)(&pArg1->n00), (const int*)(&nArg2), nArg3);
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140BA2BA0, 0x0000000140BA2DD0, 0x0000000140BA29A0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140BA2BA0, 0x0000000140BA2DD0, 0x0000000140BA29A0, 0x0000000140BA0E90, 0x0000000140B9ECC0, 0x0000000140B9ED50, 0x0000000140B9EDE0, 0x0000000140BA0F80, 0x0000000140BA1140

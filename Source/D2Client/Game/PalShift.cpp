@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 18 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include "bc/assert.h"
 #include "D2R/TableRows.h"
@@ -20,12 +21,8 @@ struct Object_1403558F0;
 struct Object_140498730;
 struct Object_1404989E0;
 struct Object_1404989E0_1;
-struct Object_1404989E0_2;
-struct Object_1404989E0_3;
-struct Object_1404989E0_4;
 struct Object_140498BA0_10;
 struct Object_140498BA0_3;
-struct Object_140498BA0_5;
 struct Object_140498BA0_6;
 struct Object_140498BA0_7;
 struct Object_140498BA0_9;
@@ -78,22 +75,6 @@ struct Object_1404989E0_1
 {
     long long _unk0x00[32];
 };
-struct Object_1404989E0_2
-{
-    void* _unk0x00[23];
-    unsigned char nB8;                  // 0xB8
-    unsigned char _unk0xB9;
-    unsigned short _unk0xBA;
-    int _unk0xBC;
-};
-struct Object_1404989E0_3
-{
-    void* _unk0x00[14];
-};
-struct Object_1404989E0_4
-{
-    void* _unk0x00[2];
-};
 struct Object_140498BA0_10
 {
     char _unk0x00[256];
@@ -101,10 +82,6 @@ struct Object_140498BA0_10
 struct Object_140498BA0_3
 {
     long long _unk0x00[32];
-};
-struct Object_140498BA0_5
-{
-    void* _unk0x00[2];
 };
 struct Object_140498BA0_6
 {
@@ -332,17 +309,12 @@ void sub_00000001404989E0(unsigned char nArg1, int nClass)
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal2));
     Object_1404989E0_1 tLocal3;
     sub_00000001404993C0(nArg1, nClass, &tLocal3, 256);
-    Object_1404989E0_2 tLocal4;
-    sub_00000001403558F0((Object_1403558F0*)(&tLocal4), &tLocal3);
+    FileRequest tLocal4((const char*)&tLocal3);
     void* pLocal6;
-    Object_1404989E0_3 tLocal5;
-    sub_0000000140499AA0(&tLocal5, sub_000000014049A1D0((Object_14049A1D0*)(&pLocal6), &nArg1, &nClass));
-    tLocal4.nB8 = 255;
+    sub_0000000140499AA0(&tLocal4.onLoaded, sub_000000014049A1D0((Object_14049A1D0*)(&pLocal6), &nArg1, &nClass));
+    tLocal4.nPriority = 255;
     void* pLocal7 = sub_00000001419855E0();
-    Object_1404989E0_4 tLocal8;
-    sub_0000000141985900((Streamer*)pLocal7, &tLocal8, &tLocal4, 1);
-    ReleaseBuffer(*(Buffer*)(&tLocal8));
-    ((Object_141321170_1404270D0*)(&tLocal4))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+    ((Streamer*)pLocal7)->Request(tLocal4, 1);
 }
 
 // 0x0000000140498BA0
@@ -357,8 +329,7 @@ void* PalShiftGetMonsterTable(void* pArg1)
     Object_1404989E0* pLocal3 = &((Object_1404989E0*)g_0000000149D5BAB8)[(unsigned int)UnitGetClassEx((UNIT*)pArg1, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\PalShift.cpp", 336)];
     if (pLocal3->n00)
     {
-        Object_140370600 tLocal4;
-        ZoneScoped((Object_14033A3B0*)(&tLocal4), g_0000000145BF58A8, 1);
+        ProfileZone tLocal4(g_0000000145BF58A8, 1);
         do
         {
             sub_000000014049ACD0((Object_1403AB0E0*)(&tLocal1));
@@ -367,13 +338,7 @@ void* PalShiftGetMonsterTable(void* pArg1)
             Object_140498BA0_3 tLocal7;
             if (sub_00000001404993C0(nLocal6, nLocal5, &tLocal7, 256))
             {
-                void* pLocal8 = sub_00000001419855E0();
-                Object_140426B60 tLocal9;
-                sub_00000001403558F0((Object_1403558F0*)(&tLocal9), &tLocal7);
-                Object_140498BA0_5 tLocal10;
-                sub_0000000141985900((Streamer*)pLocal8, &tLocal10, &tLocal9, 0);
-                ReleaseBuffer(*(Buffer*)(&tLocal10));
-                ((Object_141321170_1404270D0*)(&tLocal9))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+                sub_00000001419855E0()->Request((const char*)&tLocal7, 0);
             }
             else
             {
@@ -383,7 +348,6 @@ void* PalShiftGetMonsterTable(void* pArg1)
             }
             sub_000000014049AC60((Object_1403AB0E0*)(&tLocal1));
         } while (pLocal3->n00);
-        sub_000000014033AAB0(&tLocal4);
     }
     Object_140498BA0_9* pLocal11 = (Object_140498BA0_9*)pLocal3->p08;
     if (!pLocal11)
@@ -607,7 +571,7 @@ void sub_000000014049A650(Object_14049A650_1* pArg1, void* pArg2, int nArg3)
     {
         Object_14049A650* pLocal2 = (Object_14049A650*)sub_000000014049A9A0(g_0000000149D5BAC0);
         sub_00000001403361E0(pLocal2, (void*)0x1010);
-        memcpy(&pLocal2->n04, sub_000000014049AB90(sub_000000014049A420(pArg2)), 0x800);
+        memcpy(&pLocal2->n04, sub_000000014049AB90((*(StreamedFilePtr*)pArg2).get()), 0x800);
         sub_0000000140499280(pArg1->n00, pArg1->n04, (Object_140499280_1*)pLocal2);
         pLocal2->n00 = pArg1->n04;
         pLocal2->p1008 = g_0000000149D5BB60;

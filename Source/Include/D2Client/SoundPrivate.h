@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Sound share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -242,7 +243,6 @@ void* sub_00000001406E6BF0(Object_14046CED0* pArg1, void* pArg2, float fArg3);  
 void* sub_00000001406E7E40(Object_14067B530* pArg1, void* pArg2);   // 0x00000001406E7E40
 void* sub_00000001406E7E90(void* pArg1, long long nArg2);   // 0x00000001406E7E90
 void** sub_00000001406E8540(D2Record141374A40Strc* pRecord);   // 0x00000001406E8540
-void* sub_00000001406E8560(Object_1406E8560* pArg1, void* pArg2);   // 0x00000001406E8560
 void* sub_00000001406E85A0(Object_1406E8560* pArg1);   // 0x00000001406E85A0
 void* sub_00000001406E8600();   // 0x00000001406E8600
 void sub_00000001406E8700(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned long long nArg4);   // 0x00000001406E8700
@@ -325,7 +325,7 @@ int sub_0000000140424150(void* pArg1, Object_140427D90* pArg2, Object_140424150*
 void* sub_0000000140424280(void* pArg1, Object_140427D90* pArg2, Object_140424280* pArg3);   // 0x0000000140424280
 void* sub_0000000140425290(Object_140425290* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140425290
 void* sub_00000001404269A0(void* pArg1, int nArg2, int nArg3);   // 0x00000001404269A0
-void* sub_0000000140426B60(Object_140426B60* pArg1, void* pArg2);   // 0x0000000140426B60
+FileRequest sub_0000000140426B60(void* pArg2);   // 0x0000000140426B60
 void* sub_0000000140426C30(Object_140426C30* pArg1, int a, int b);   // 0x0000000140426C30
 void* sub_0000000140426CB0(Object_1403D44C0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140426CB0
 bool sub_00000001404271D0(void* pArg1, void* pArg2);   // 0x00000001404271D0
@@ -996,7 +996,6 @@ bool D2HDGetHDRendererOn();   // 0x0000000140FFCA60
 void sub_0000000141001F30(void*, unsigned char);   // 0x0000000141001F30
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 bool sub_00000001410A4BD0(void*, void*);   // 0x00000001410A4BD0
-void* sub_000000014113DD30(void*, void*, void*, unsigned char, unsigned char);   // 0x000000014113DD30
 bool sub_000000014155CF10();   // 0x000000014155CF10
 bool sub_000000014155CF60();   // 0x000000014155CF60
 void* sub_000000014155CF70();   // 0x000000014155CF70
@@ -1009,7 +1008,7 @@ void sub_00000001415629A0(void*, void*);   // 0x00000001415629A0
 bool sub_0000000141562AA0(void*, void*);   // 0x0000000141562AA0
 void sub_0000000141562B40(void*);   // 0x0000000141562B40
 void sub_0000000141566270();   // 0x0000000141566270
-void* sub_00000001415662E0(void*, int, unsigned char);   // 0x00000001415662E0
+AudioInstancePtr sub_00000001415662E0(int, unsigned char);   // 0x00000001415662E0
 void sub_00000001415663A0(void*);   // 0x00000001415663A0
 void D2SoundSampleDestroy(void*);   // 0x00000001415666E0
 bool D2SoundSampleInit(void*, void*, unsigned char, unsigned char, int, unsigned char);   // 0x00000001415668A0
@@ -1043,8 +1042,7 @@ void* sub_00000001416F7130();   // 0x00000001416F7130
 void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 void* sub_00000001416F73F0(void*);   // 0x00000001416F73F0
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
-void* sub_00000001419855E0();   // 0x00000001419855E0
-void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
+Streamer* sub_00000001419855E0();   // 0x00000001419855E0
 bool sub_00000001419C9270(FJSONUtils*, Object_1403558F0);   // 0x00000001419C9270
 float sub_00000001419EA920();   // 0x00000001419EA920
 void* sub_00000001419EA940();   // 0x00000001419EA940

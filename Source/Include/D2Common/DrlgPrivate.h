@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/Drlg share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -583,7 +584,7 @@ int sub_0000000140A8ED40(unsigned char);   // 0x0000000140A8ED40
 int sub_0000000140B07A50(int, int, int, int);   // 0x0000000140B07A50
 void sub_0000000140B3BD10(void*, void*);   // 0x0000000140B3BD10
 void sub_0000000140B3F870(void*);   // 0x0000000140B3F870
-void* sub_0000000140B45650(void*, void*);   // 0x0000000140B45650
+FileRequest sub_0000000140B45650(void*);   // 0x0000000140B45650
 void sub_0000000140B459F0(void*, void*);   // 0x0000000140B459F0
 void sub_0000000140B462E0(void*, unsigned char, void*, void*);   // 0x0000000140B462E0
 void sub_0000000140B465D0(void*, void*);   // 0x0000000140B465D0
@@ -662,8 +663,7 @@ void sub_0000000140B886A0(unsigned char, void*);   // 0x0000000140B886A0
 void sub_0000000140B8A440(void*, void*);   // 0x0000000140B8A440
 void sub_0000000140B8A7E0(unsigned char, void*);   // 0x0000000140B8A7E0
 void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
-void* sub_00000001419855E0();   // 0x00000001419855E0
-void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
+Streamer* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141A00430();   // 0x0000000141A00430
 IAllocator_415AEB00* FOG_GetAllocator();   // 0x00000001436E8960
 void* sub_0000000143701610();   // 0x0000000143701610

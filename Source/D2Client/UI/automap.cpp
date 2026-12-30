@@ -47,7 +47,6 @@ struct Object_140411890;
 struct Object_140411890_14;
 struct Object_140411890_3;
 struct Object_140411890_6;
-struct Object_140411890_7;
 struct Object_140411890_8;
 struct Object_140412150;
 struct Object_140412660_2;
@@ -511,11 +510,6 @@ struct Object_140411890_6
     void* _unk0x00[2];
     void** begin();   // 0x000000014041FFE0
     void** end();   // 0x00000001404203D0
-};
-struct Object_140411890_7
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
 };
 struct Object_140412150
 {

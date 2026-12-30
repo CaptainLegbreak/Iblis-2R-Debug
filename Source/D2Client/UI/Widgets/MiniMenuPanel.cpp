@@ -13,11 +13,8 @@
 struct Buffer;
 struct Interface_143F56EE0;
 struct Object_1415B5BF0;
-struct Object_143F571A0;
 struct Object_143F571A0_1;
 struct Object_143F571A0_2;
-struct Object_143F571A0_3;
-struct Object_143F571A0_4;
 struct Object_143F57CF0;
 
 
@@ -50,11 +47,6 @@ struct Object_1415B5BF0
     void* p1E8;                             // 0x1E8
     unsigned char n1F0;                     // 0x1F0
 };
-struct Object_143F571A0
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-};
 struct Object_143F571A0_1
 {
     unsigned char n00;                  // 0x00
@@ -62,16 +54,6 @@ struct Object_143F571A0_1
 struct Object_143F571A0_2
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_143F571A0_3
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
-};
-struct Object_143F571A0_4
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
 };
 struct Object_143F57CF0
 {

@@ -14,8 +14,6 @@
 
 struct Object_1407074A0_1;
 struct Object_14089A7F0_3;
-struct Object_14089A7F0_5;
-struct Object_14089A7F0_6;
 struct Object_14089A7F0_7;
 struct UNIT;
 struct ROOM;
@@ -25,15 +23,6 @@ enum class Byte : unsigned char {};
 struct Object_14089A7F0_3
 {
     long long _unk0x00[8];
-};
-struct Object_14089A7F0_5
-{
-    char _unk0x00[0x40];
-    unsigned char n40;                  // 0x40
-};
-struct Object_14089A7F0_6
-{
-    void* p00;                          // 0x00
 };
 struct Object_14089A7F0_7
 {

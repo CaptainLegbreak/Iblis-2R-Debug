@@ -59,8 +59,6 @@ struct ROOM;
 enum class Byte : unsigned char {};
 
 typedef void (*Fn_1406142F0)(void*, void*);
-#pragma pack(push, 1)
-#pragma pack(pop)
 struct IAllocator_415AEB00
 {
     Object_1406573D0* pVtbl;                // 0x00

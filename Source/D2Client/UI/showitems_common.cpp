@@ -18,7 +18,6 @@ struct Object_1406BD5B0;
 struct Object_1406BD5B0_2;
 struct Object_1406BD6D0;
 struct Object_1406BD6D0_1;
-struct Object_1406BD8A0;
 struct Size_1406BD0A0;
 struct Temp_1406BD0A0;
 
@@ -75,10 +74,6 @@ struct Object_1406BD6D0
 struct Object_1406BD6D0_1
 {
     void* _unk0x00[2];
-};
-struct Object_1406BD8A0
-{
-    unsigned char n00;                  // 0x00
 };
 #pragma pack(push, 1)
 struct Size_1406BD0A0

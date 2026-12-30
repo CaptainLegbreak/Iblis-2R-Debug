@@ -36,8 +36,6 @@ struct Object_143FAC1D0_20;
 struct Object_143FAC1D0_21;
 struct Object_143FAC1D0_24;
 struct Object_143FAC1D0_25;
-struct Object_143FAC1D0_27;
-struct Object_143FAC1D0_28;
 struct Object_143FAC1D0_29;
 struct Object_143FAC1D0_2;
 struct Object_143FAC1D0_30;
@@ -161,14 +159,6 @@ struct Object_143FAC1D0_24
 struct Object_143FAC1D0_25
 {
     long long _unk0x00[2];
-};
-struct Object_143FAC1D0_27
-{
-    void* _unk0x00[3];
-};
-struct Object_143FAC1D0_28
-{
-    long long _unk0x00[3];
 };
 struct Object_143FAC1D0_29
 {

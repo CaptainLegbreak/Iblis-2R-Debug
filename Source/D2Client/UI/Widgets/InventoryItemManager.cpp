@@ -73,7 +73,6 @@ struct Object_1405531B0_3;
 struct Object_1405534D0_1;
 struct Object_1405537A0;
 struct Object_140553980;
-struct Object_140553980_1;
 struct Object_140553980_2;
 struct Object_140553A20_1;
 struct Object_140553A20_2;
@@ -215,10 +214,6 @@ struct Object_140557A80
 struct Object_140552100_1
 {
     long long _unk0x00[128];
-};
-struct Object_140553980_1
-{
-    void* _unk0x00[4];
 };
 struct Object_140553980_2
 {

@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Game share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -3073,7 +3074,6 @@ void sub_0000000140A0E1F0(int, int);   // 0x0000000140A0E1F0
 void sub_0000000140A0E290(int, int);   // 0x0000000140A0E290
 void sub_0000000140A26260(int, int, int, int, void*, int, void*, ...);   // 0x0000000140A26260
 void LOGGING_SetLoggingEnabled(unsigned char);   // 0x0000000140A26600
-void sub_0000000140A26C70(void*);   // 0x0000000140A26C70
 int sub_0000000140A2A010(void*);   // 0x0000000140A2A010
 void* sub_0000000140A2A2E0(void*);   // 0x0000000140A2A2E0
 bool sub_0000000140A2E730();   // 0x0000000140A2E730
@@ -3230,8 +3230,7 @@ bool sub_000000014197B090(int, unsigned char);   // 0x000000014197B090
 void sub_000000014197B7E0(void*);   // 0x000000014197B7E0
 void sub_000000014197B820(void*, int, void*, void*);   // 0x000000014197B820
 int sub_000000014197C4A0();   // 0x000000014197C4A0
-void* sub_00000001419855E0();   // 0x00000001419855E0
-void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
+Streamer* sub_00000001419855E0();   // 0x00000001419855E0
 void* sub_0000000141998340();   // 0x0000000141998340
 bool sub_0000000141998460(void*, void*);   // 0x0000000141998460
 void sub_0000000141998870(void*, void*);   // 0x0000000141998870

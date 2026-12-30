@@ -85,8 +85,6 @@ struct Object_14036A8A0;
 struct Object_14036A9D0;
 struct Object_14036A9D0_1;
 struct Object_14036ABB0;
-struct Object_14036ACF0;
-struct Object_14036ACF0_1;
 struct Object_14036AD70;
 struct Object_14036AED0;
 struct Object_14036B570;
@@ -116,7 +114,6 @@ struct Object_14036F8F0;
 struct Object_14036F980;
 struct Object_14036F9C0;
 struct Object_14036FAB0;
-struct Object_14036FAB0_1;
 struct ROOM;
 struct Object_14036FAB0_4;
 struct Object_14036FAB0_5;
@@ -166,9 +163,7 @@ struct Object_140372EB0_9;
 struct Object_140373290_2;
 struct Object_1403734B0;
 struct Object_1403734B0_1;
-struct Object_1403735C0_3;
 struct Object_1403735C0_6;
-struct Object_1403735C0_7;
 struct Object_140377130_1;
 struct Object_1403776A0;
 struct Object_1403779B0;
@@ -232,7 +227,6 @@ struct Object_1403852F0_1;
 struct Object_1403852F0_2;
 struct Object_1403852F0_3;
 struct Object_140385400_1;
-struct Object_1403854E0;
 struct Object_140385920;
 struct Object_140385960;
 struct Object_140385C00;
@@ -407,11 +401,6 @@ struct Object_1403719D0_8
 {
     void* _unk0x00[3];
 };
-struct Object_1403735C0_7
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-};
 struct Object_140390050
 {
     char _unk0x00[0x30];
@@ -434,11 +423,6 @@ struct Object_14037FFF0_2
 {
     char _unk0x00[0x1C];
 };
-struct Object_14036ACF0
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_1403680D0
 {
     char _unk0x00[0x3D];
@@ -455,12 +439,6 @@ struct Object_14037DBE0
 struct Object_1403708C0_7
 {
     char _unk0x00;
-};
-struct Object_14036ACF0_1
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* _unk0x10;
 };
 struct Bits64_0_63 { unsigned long long b : 63; };
 struct Buffer
@@ -1032,11 +1010,6 @@ struct alignas(8) Object_14036FAB0
     int n54;                            // 0x54
     void* p58;                          // 0x58
 };
-struct Object_14036FAB0_1
-{
-    char _unk0x00[0x518];
-    void* p518;                         // 0x518
-};
 struct Object_14036FAB0_4
 {
     char _unk0x00[0x48];
@@ -1250,11 +1223,6 @@ struct Object_1403734B0
 struct Object_1403734B0_1
 {
     char _unk0x00[0x100];
-};
-struct Object_1403735C0_3
-{
-    int n00;                            // 0x00
-    unsigned char n04;                  // 0x04
 };
 struct Object_1403735C0_6
 {
@@ -1567,11 +1535,6 @@ struct Object_140385400_1
     unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
     unsigned char n10;                      // 0x10
-};
-struct Object_1403854E0
-{
-    void* p00;                              // 0x00
-    Object_140381BE0* p08;                  // 0x08
 };
 struct Object_140385960
 {
@@ -2250,7 +2213,6 @@ extern int g_0000000149D2C560;   // 0x0000000149D2C560
 extern void* g_0000000149D2C568;   // 0x0000000149D2C568
 extern int g_0000000149D2C574;   // 0x0000000149D2C574
 extern unsigned char g_0000000149D2C5B8;   // 0x0000000149D2C5B8
-extern char g_0000000145BCF978[];   // 0x0000000145BCF978
 extern char g_0000000145B9C572[];   // 0x0000000145B9C572
 extern char g_0000000149948500[];   // 0x0000000149948500
 extern char g_0000000149948AC0[];   // 0x0000000149948AC0
@@ -2266,10 +2228,24 @@ struct UniquePtr
 
     T* operator->() const;   // 0x0000000140388900
 };
-namespace blz { namespace _shared_ptr_manager { 
-bool add_shared(void*);   // 0x00000001403477F0
-// iblis: differs the object is seen here through a placeholder type of this unit
-}}
+// What the desecrated zones ask of the program they run in; the client's own answers. The names are ours.
+class DesecratedLevelsHost
+{
+public:
+    virtual ~DesecratedLevelsHost() = default;
+    virtual bool IsLevelDesecrated(void* pGame, int nLevelId) = 0;
+    virtual int sub_000000014038F910(void* pGame) = 0;
+    virtual unsigned char sub_00000001403904B0(void* pGame) = 0;
+};
+class ClientDesecratedLevelsHost : public DesecratedLevelsHost
+{
+public:
+    bool IsLevelDesecrated(void* pGame, int nLevelId) override;             // 0x0000000140390720
+    int sub_000000014038F910(void* pGame) override;               // 0x000000014038F910
+    unsigned char sub_00000001403904B0(void* pGame) override;               // 0x00000001403904B0
+};
+void sub_0000000140A26C70(blz::shared_ptr<DesecratedLevelsHost> pHost);     // 0x0000000140A26C70
+// iblis: differs its own source takes the pointer as a plain address
 namespace Blizzard
 {
 namespace Telemetry
@@ -2332,8 +2308,6 @@ static void* sub_0000000140371C70(void* pArg1, void* pArg2);
 static unsigned char sub_00000001403720C0();
 static int sub_0000000140372E90(int nArg1);
 static void* sub_0000000140372EB0();
-static void* sub_0000000140376E10(Object_14036ACF0_1* pArg1, Object_14036ACF0* pArg2, void* pArg3);
-static void* sub_0000000140376EA0(Object_1403430F0* pArg1);
 void* sub_00000001403776A0(Object_1403776A0* pArg1, void* pArg2);
 void* sub_0000000140378E80(Object_140378E80* pArg1, void* pArg2);
 static void* sub_0000000140379290(Object_140379290* pArg1, void* pArg2);
@@ -2344,14 +2318,11 @@ void sub_000000014037BF20(void* pArg1, void* pArg2);
 void* sub_000000014037DBE0(void* pArg1);
 void sub_000000014037E710(Object_14037E710* pArg1, void* pArg2);
 static bool sub_00000001403802C0(D2ClientDesecratedLevelStrc* pArg1, void* pArg2, int nArg3);
-static void* sub_0000000140381BE0(void* pArg1);
 static void* sub_00000001403822A0(D2ClientDesecratedLevelStrc* pArg1, D2ClientDesecratedLevelStrc* pArg2, int nArg3);
 static void* sub_00000001403824F0(void** pArg1, unsigned char* pArg2, unsigned char* pArg3, void* pArg4, void* pArg5);
 static void* sub_00000001403826B0(int* pArg1, int* pArg2);
 static void* sub_00000001403828A0(Object_1403828A0* pArg1, Object_1403828A0* pArg2);
 static void* sub_0000000140382EC0(int* pArg1, int nArg2);
-static void* sub_0000000140385470(Object_14036ACF0* pArg1, Object_14036ACF0* pArg2);
-static void* sub_00000001403854E0(Object_1403854E0* pArg1);
 void* sub_00000001403890A0(void* pArg1, void* pArg2, void* pArg3);
 void sub_00000001403893D0(void* pArg1);
 void* sub_00000001403893F0(Object_1403893F0* pArg1, void* pArg2, void* pArg3);
@@ -2364,9 +2335,6 @@ static int sub_000000014038A840(void* pUnused0, unsigned char nValue);
 void sub_000000014038AD80(void* pArg1, unsigned char nArg2);
 void* sub_000000014038ADD0(int* pArg1, void* pArg2, void* pArg3);
 void* sub_000000014038B090(void* pArg1, void* pArg2, void* pArg3);
-int sub_000000014038F910(void* pArg1, void* pArg2);
-unsigned char sub_00000001403904B0(void* pArg1, void* pArg2);
-bool sub_0000000140390720(void* pArg1, void* pArg2, int nArg3);
 void sub_0000000140397500(Object_140397500* pArg1);
 
 extern "C" int strcmp(const char*, const char*);
@@ -3527,12 +3495,8 @@ void* sub_000000014036ABB0(void* pArg1, void* pArg2)
 // 0x000000014036ACF0
 void sub_000000014036ACF0()
 {
-    Object_14036ACF0 tLocal1;
-    sub_0000000140381BE0(&tLocal1);
-    Object_14036ACF0_1 tLocal3;
-    void* pLocal2 = &tLocal3;
-    sub_0000000140A26C70(sub_0000000140376E10((Object_14036ACF0_1*)pLocal2, (Object_14036ACF0*)(&tLocal1), 0));
-    sub_0000000140386FD0(&tLocal1);
+    blz::shared_ptr<ClientDesecratedLevelsHost> pHost = blz::make_shared<ClientDesecratedLevelsHost>();
+    sub_0000000140A26C70(pHost);
 }
 
 // 0x000000014036AD70
@@ -6449,29 +6413,6 @@ void* sub_0000000140376CD0(void* pArg1, void* pArg2)
     return pArg1;
 }
 
-// 0x0000000140376E10
-static void* sub_0000000140376E10(Object_14036ACF0_1* pArg1, Object_14036ACF0* pArg2, void* pArg3)
-{
-    sub_0000000140383E00(pArg1, pArg2->p00);
-    pArg1->p08 = pArg2->p08;
-    if (pArg1->p08 && !blz::_shared_ptr_manager::add_shared(pArg1->p08))
-    {
-        pArg1->p00 = 0;
-    }
-    return pArg1;
-}
-
-// 0x0000000140376EA0
-static void* sub_0000000140376EA0(Object_1403430F0* pArg1)
-{
-    sub_0000000140345250(pArg1);
-    pArg1->pVtable = g_0000000145BCF978;
-    void* pLocal1 = operator new(8, &pArg1->aObject);
-    __stosb((unsigned char*)pLocal1, 0, 8);
-    sub_0000000140385920((Object_140385920*)pLocal1);
-    return pArg1;
-}
-
 // 0x0000000140376F20
 void* sub_0000000140376F20(void** pArg1, void* pArg2)
 {
@@ -7258,22 +7199,6 @@ void sub_0000000140381B70(void* pArg1, void* pArg2, void* pArg3)
     }
 }
 
-// 0x0000000140381BE0
-static void* sub_0000000140381BE0(void* pArg1)
-{
-    void* pLocal1 = sub_00000001437D54F0(24);
-    Object_140381BE0* pLocal2 = pLocal1 ? (Object_140381BE0*)sub_0000000140376EA0((Object_1403430F0*)pLocal1) : nullptr;
-    void* pLocal3 = &pLocal2->n10;
-    Object_1403854E0 tLocal4;
-    sub_00000001403854E0(&tLocal4);
-    tLocal4.p00 = pLocal3;
-    tLocal4.p08 = pLocal2;
-    sub_000000014039A0E0(&tLocal4, pLocal3);
-    sub_0000000140385470((Object_14036ACF0*)pArg1, (Object_14036ACF0*)(&tLocal4));
-    sub_0000000140386FD0(&tLocal4);
-    return pArg1;
-}
-
 // 0x0000000140381CB0
 void* sub_0000000140381CB0(void* pArg1, void* pArg2, void* pArg3)
 {
@@ -7585,24 +7510,6 @@ void* sub_0000000140385400(Object_140379B30* pArg1, Object_140385400_1* pArg2)
     Handle_141293D00((Object_140384120*)pLocal1, (Object_140384120_1*)(&pArg2->n00));
     void* pLocal2 = &pArg1->n10;
     Handle_141293D00((Object_140384120*)pLocal2, (Object_140384120_1*)(&pArg2->n10));
-    return pArg1;
-}
-
-// 0x0000000140385470
-static void* sub_0000000140385470(Object_14036ACF0* pArg1, Object_14036ACF0* pArg2)
-{
-    sub_0000000140383DD0(pArg1, pArg2->p00);
-    pArg1->p08 = pArg2->p08;
-    pArg2->p00 = 0;
-    pArg2->p08 = 0;
-    return pArg1;
-}
-
-// 0x00000001403854E0
-static void* sub_00000001403854E0(Object_1403854E0* pArg1)
-{
-    sub_0000000140383DD0(pArg1, nullptr);
-    (*(void**)&pArg1->p08) = nullptr;
     return pArg1;
 }
 
@@ -8350,7 +8257,7 @@ void* sub_000000014038F8F0(Object_14038F8F0* pArg1)
 }
 
 // 0x000000014038F910
-int sub_000000014038F910(void* pArg1, void* pArg2)
+int ClientDesecratedLevelsHost::sub_000000014038F910(void* pGame)
 {
     return sub_000000014036AEC0();
 }
@@ -8413,7 +8320,7 @@ void sub_0000000140390050(Object_140390050_1* pArg1, void* pArg2)
 }
 
 // 0x00000001403904B0
-unsigned char sub_00000001403904B0(void* pArg1, void* pArg2)
+unsigned char ClientDesecratedLevelsHost::sub_00000001403904B0(void* pGame)
 {
     if (!sub_000000014036B090())
         return 0;
@@ -8421,9 +8328,9 @@ unsigned char sub_00000001403904B0(void* pArg1, void* pArg2)
 }
 
 // 0x0000000140390720
-bool sub_0000000140390720(void* pArg1, void* pArg2, int nArg3)
+bool ClientDesecratedLevelsHost::IsLevelDesecrated(void* pGame, int nLevelId)
 {
-    return sub_000000014036B570(nArg3);
+    return sub_000000014036B570(nLevelId);
 }
 
 // 0x0000000140390750
@@ -9068,4 +8975,4 @@ void sub_000000014039A020(Object_140399F60* pArg1)
     pArg1->a10[0] |= 32;
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140385990, 0x0000000140385A70, 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x0000000140385990, 0x0000000140385A70, 0x0000000140381F90, 0x0000000140382090, 0x0000000140382480, 0x00000001403832F0, 0x0000000140384E70, 0x0000000140385C40, 0x0000000140385C90, 0x00000001403874D0, 0x0000000140387ED0, 0x00000001403880B0, 0x0000000140388120, 0x0000000140388190, 0x0000000140388270, 0x0000000140388350, 0x00000001403883C0, 0x0000000140388430, 0x0000000140388510, 0x0000000140388900, 0x00000001403966E0, 0x0000000140399AE0, 0x0000000140399D20, 0x0000000140376E10, 0x0000000140376EA0, 0x0000000140381BE0, 0x0000000140385470, 0x00000001403854E0

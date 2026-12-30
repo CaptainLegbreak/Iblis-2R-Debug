@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Debug share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -2355,7 +2356,7 @@ bool sub_0000000140876AE0(void*, void*);   // 0x0000000140876AE0
 bool sub_0000000140876B30(void*, void*);   // 0x0000000140876B30
 float sub_0000000140876DB0(void*, void*, void*);   // 0x0000000140876DB0
 void* sub_00000001408771A0(void*);   // 0x00000001408771A0
-void* sub_0000000140877210(void*);   // 0x0000000140877210
+DamageRecordPtr sub_0000000140877210();   // 0x0000000140877210
 void* sub_00000001408773A0(void*, void*);   // 0x00000001408773A0
 void* sub_0000000140877460(void*, void*);   // 0x0000000140877460
 void* sub_00000001408774D0(void*, void*);   // 0x00000001408774D0
@@ -2468,7 +2469,6 @@ bool PrismCutsceneIsPlaying();   // 0x000000014103C9A0
 void* sub_000000014107FCD0();   // 0x000000014107FCD0
 void sub_000000014113A430(void*, void*);   // 0x000000014113A430
 void sub_000000014113A6A0(void*, void*);   // 0x000000014113A6A0
-void* sub_000000014113DD30(void*, void*, void*, unsigned char, unsigned char);   // 0x000000014113DD30
 bool sub_000000014158FA10();   // 0x000000014158FA10
 bool sub_000000014158FC90();   // 0x000000014158FC90
 void sub_0000000141590370(void*, void*, void*, unsigned char);   // 0x0000000141590370

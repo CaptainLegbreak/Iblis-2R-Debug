@@ -522,9 +522,7 @@ struct Object_14065E1F0_2;
 struct Object_14065E7A0;
 struct Object_14065F380;
 struct Object_140662800;
-struct Object_140662800_1;
 struct Object_140662800_2;
-struct Object_140663C00;
 struct Object_140667750;
 struct Object_140667A30;
 struct Object_1406684D0;
@@ -1659,11 +1657,6 @@ struct Object_140677CB0
     unsigned char n1FC8;                    // 0x1FC8
 };
 
-struct Object_140663C00
-{
-    void* _unk0x00[2];
-};
-
 struct D2QuestLogStrc
 {
     unsigned char n00;                      // 0x00
@@ -1770,11 +1763,6 @@ struct Object_140346480
     unsigned long long n60;                 // 0x60
     long long n68;                          // 0x68
     int n70;                                // 0x70
-};
-
-struct Object_140662800_1
-{
-    void* _unk0x00[4];
 };
 
 #pragma pack(push, 1)
@@ -5185,30 +5173,6 @@ struct Object_14053BAC0
     char _unk0x01[0x1];
 };
 
-struct Object_143EC8940
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x47];
-    unsigned char n48;                      // 0x48
-    void* p50;                              // 0x50
-    char _unk0x58[0x8];
-    void* p60;                              // 0x60
-    void* p68;                              // 0x68
-    unsigned char n70;                      // 0x70
-    unsigned char n71;                      // 0x71
-    char _unk0x72[0x1];
-    unsigned char n73;                      // 0x73
-    void* p78;                              // 0x78
-    unsigned long long n80;                 // 0x80
-    unsigned int n88;                       // 0x88
-    char _unk0x8C[0x34];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0xF];
-    unsigned char nD0;                      // 0xD0
-    char _unk0xD1[0xF];
-    unsigned char nE0;                      // 0xE0
-};
-
 struct Object_140540800
 {
     unsigned char n00;                      // 0x00
@@ -6566,6 +6530,8 @@ struct sub_00000001406DDC50_Exception
 
 struct Object_1406E8560
 {
+    struct Handle_1406E4A20 sub_00000001406E8560();   // 0x00000001406E8560
+
     char _unk0x00[0x13C];
     unsigned char n13C;                     // 0x13C
     char _unk0x13D[0x93];

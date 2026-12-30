@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 284 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
@@ -313,7 +314,6 @@ struct Object_14067D580_3;
 struct Object_14067D580_4;
 struct Object_14067D580_5;
 struct Object_14067D580_6;
-struct Object_14067D6A0_22;
 struct Object_14067D6A0_2;
 struct Object_14067D6A0_8;
 struct Object_14067EC30;
@@ -414,13 +414,6 @@ struct Values_140672460
     Iterator_140672460 end();   // 0x000000014068AE70
 };
 struct Object_14067E6F0_5;
-struct Object_14067D6A0_22
-{
-    char _unk0x00[0x13A8];
-    unsigned char n13A8;                    // 0x13A8
-    char _unk0x13A9[0x1F];
-    unsigned char n13C8;                    // 0x13C8
-};
 struct Object_140671860
 {
     char _unk0x00[0x20];
@@ -3121,8 +3114,7 @@ void sub_000000014065E2F0()
 // 0x000000014065E460
 void sub_000000014065E460()
 {
-    Object_14048D4C0 tLocal1;
-    sub_0000000140674D00(&tLocal1);
+    UnitList_140674D00 tLocal1;
     sub_0000000140488B70(&tLocal1);
     if (!sub_000000014068AC30(&tLocal1))
     {
@@ -3130,26 +3122,21 @@ void sub_000000014065E460()
         void* pLocal3 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
         if (pLocal3)
         {
-            Object_140663C00 tLocal4;
-            sub_000000014113DD30(pLocal3, &tLocal4, pLocal2, 1, 0);
-            if (sub_000000014067AF70(&tLocal4))
+            UnitDefinitionPtr tLocal4 = ((D2UnitTranslation_14107FCD0*)pLocal3)->sub_000000014113DD30(pLocal2, 1, 0);
+            if (tLocal4)
             {
-                int nLocal5 = sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(&tLocal4));
+                int nLocal5 = sub_0000000140680A10((Object_140680A10*)tLocal4.get());
                 if (sub_000000014066A6C0(&nLocal5, g_0000000145C6B138))
                 {
                     sub_0000000142B06BF0(nLocal5);
-                    sub_0000000140679190(&tLocal4);
-                    sub_0000000140678D70(&tLocal1);
                     return;
                 }
             }
-            sub_0000000140679190(&tLocal4);
         }
         LogWrite((void*)((char const*)"UnitPicking"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"), 351, (void*)((char const*)"No HD entity found for unit %d"), UnitGetIdEx(pLocal2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"), 351));
     }
     else
         LogWrite((void*)((char const*)"UnitPicking"), 3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugPanel.cpp"), 355, (void*)((char const*)"No unit under cursor (CTRL+SHIFT+D)"));
-    sub_0000000140678D70(&tLocal1);
 }
 
 // 0x000000014065E600
@@ -4548,11 +4535,10 @@ static void sub_0000000140663C00()
 {
     void* pLocal1 = UnitGetControl(UnitGetControlIndex());
     void* pLocal2 = (void*)sub_000000014040F3F0((char*)sub_000000014107FCD0());
-    Object_140663C00 tLocal3;
-    sub_000000014113DD30(pLocal2, &tLocal3, (UNIT*)pLocal1, 1, 0);
-    if (sub_000000014067AF70(&tLocal3))
+    UnitDefinitionPtr tLocal3 = ((D2UnitTranslation_14107FCD0*)pLocal2)->sub_000000014113DD30((UNIT*)pLocal1, 1, 0);
+    if (tLocal3)
     {
-        int nLocal4 = sub_0000000140680A10((Object_140680A10*)sub_000000014067B010(&tLocal3));
+        int nLocal4 = sub_0000000140680A10((Object_140680A10*)tLocal3.get());
         void* pLocal5 = sub_00000001416F7360(EntitySystem::GetInstance());
         Object_140663C00_2* pLocal6 = (Object_140663C00_2*)sub_0000000140672CD0(pLocal5, nLocal4);
         void* pLocal7 = sub_0000000140672BF0(pLocal5, nLocal4);
@@ -4561,11 +4547,9 @@ static void sub_0000000140663C00()
         if (!pLocal9)
         {
             sub_000000014294E2D0((void*)"No equipped weapon found");
-            ((SharedRef_140679190*)(&tLocal3))->SharedRef_140679190::~SharedRef_140679190();
             return;
         }
-        Object_140663C00 tLocal10;
-        sub_000000014113DD30(pLocal2, &tLocal10, (UNIT*)pLocal9, 1, 0);
+        UnitDefinitionPtr tLocal10 = ((D2UnitTranslation_14107FCD0*)pLocal2)->sub_000000014113DD30((UNIT*)pLocal9, 1, 0);
         if (pLocal6)
         {
             unsigned char nLocal11 = 0;
@@ -4632,7 +4616,7 @@ static void sub_0000000140663C00()
             }
             if (nLocal11)
             {
-                if (sub_000000014067AF70(&tLocal10))
+                if (tLocal10)
                 {
                     Object_14067B990 tLocal14;
                     sub_0000000140673280(&tLocal14, &pLocal5, pLocal12, pLocal13);
@@ -4644,10 +4628,8 @@ static void sub_0000000140663C00()
                         void* pLocal17 = sub_000000014068AE50(pLocal15);
                         for (; pLocal16 != pLocal17; pLocal16 = (Object_140663C00_6*)(&pLocal16->n10))
                         {
-                            Object_140663C00 tLocal18;
-                            sub_0000000140675AB0(&tLocal18, pLocal16);
+                            UnitDefinitionPtr tLocal18(*(UnitDefinitionPtr*)pLocal16);
                             sub_000000014067B990((Object_14067B990*)(&tLocal14), &tLocal18);
-                            ((SharedRef_140679190*)(&tLocal18))->SharedRef_140679190::~SharedRef_140679190();
                         }
                     }
                 }
@@ -4659,13 +4641,11 @@ static void sub_0000000140663C00()
                 }
             }
         }
-        ((SharedRef_140679190*)(&tLocal10))->SharedRef_140679190::~SharedRef_140679190();
     }
     else
     {
         sub_000000014294E2D0((void*)"Warlock Weapon Adjustment only available in game");
     }
-    ((SharedRef_140679190*)(&tLocal3))->SharedRef_140679190::~SharedRef_140679190();
 }
 
 // 0x0000000140664D10
@@ -6910,7 +6890,7 @@ struct List_140689B60
 // 0x000000014067B990
 static void sub_000000014067B990(Object_14067B990* pArg1, void* pArg2)
 {
-    for (int nLocal4 : *(List_140689B60*)(sub_00000001406806C0(sub_000000014067B010(pArg2))))
+    for (int nLocal4 : *(List_140689B60*)(sub_00000001406806C0((*(UnitDefinitionPtr*)pArg2).get())))
     {
         void* pLocal5 = *pArg1->p00;
         Object_142E88410* pLocal6 = (Object_142E88410*)sub_0000000140672C60(pLocal5, nLocal4);

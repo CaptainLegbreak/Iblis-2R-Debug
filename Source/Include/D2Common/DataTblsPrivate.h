@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/DataTbls share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -3139,8 +3140,7 @@ void sub_0000000141969E50(void*, ...);   // 0x0000000141969E50
 void* sub_0000000141974F10(void*, void*);   // 0x0000000141974F10
 JobSystem_141974FF0* sub_0000000141974FF0();   // 0x0000000141974FF0
 void sub_0000000141975770(void*, void*, int);   // 0x0000000141975770
-void* sub_00000001419855E0();   // 0x00000001419855E0
-void* sub_0000000141985900(Streamer*, void*, void*, int);   // 0x0000000141985900
+Streamer* sub_00000001419855E0();   // 0x00000001419855E0
 void* FOpenFile(void*, unsigned char);   // 0x00000001419A8DC0
 bool sub_00000001419A8ED0(void*);   // 0x00000001419A8ED0
 void sub_00000001419A8F50(void*);   // 0x00000001419A8F50

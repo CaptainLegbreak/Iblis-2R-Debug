@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 152 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <new>
 #include <intrin.h>
 #include <cstdarg>
@@ -65,7 +66,6 @@ struct Object_140A0EE00_3;
 struct Object_140A0EFD0;
 struct Object_140A0F100;
 struct Object_140A0EFD0_2;
-struct Object_140A0F390_2;
 struct Object_140A0F660;
 struct Object_140A0F910;
 struct Object_140A0F910_1;
@@ -393,10 +393,6 @@ struct Object_140A0EFD0
 struct Object_140A0EFD0_2
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_140A0F390_2
-{
-    char _unk0x00[0x10];
 };
 struct Object_140A0F910_1
 {
@@ -1572,9 +1568,9 @@ void sub_0000000140A0E1A0()
 // 0x0000000140A0E1F0
 void sub_0000000140A0E1F0(int nArg1, int nArg2)
 {
-    if (sub_0000000140A1C220(g_0000000149E91848))
+    if (*(DesecrateConfigPtr*)g_0000000149E91848)
     {
-        for (D2DesecrateConfigStrc& tLocal4 : *((Object_140A24CD0_1*)sub_0000000140A1C260(g_0000000149E91848)))
+        for (D2DesecrateConfigStrc& tLocal4 : *((Object_140A24CD0_1*)(*(DesecrateConfigPtr*)g_0000000149E91848).get()))
         {
             (*(int*)&tLocal4.zoneDurationMinutes) = nArg1;
             (*(int*)&tLocal4.breakDurationMinutes) = nArg2;
@@ -1586,9 +1582,9 @@ void sub_0000000140A0E1F0(int nArg1, int nArg2)
 // 0x0000000140A0E290
 void sub_0000000140A0E290(int nArg1, int nArg2)
 {
-    if (sub_0000000140A1C220(g_0000000149E91848))
+    if (*(DesecrateConfigPtr*)g_0000000149E91848)
     {
-        for (D2DesecrateConfigStrc& tLocal4 : *((Object_140A24CD0_1*)sub_0000000140A1C260(g_0000000149E91848)))
+        for (D2DesecrateConfigStrc& tLocal4 : *((Object_140A24CD0_1*)(*(DesecrateConfigPtr*)g_0000000149E91848).get()))
         {
             int nLocal5;
             int nLocal6 = *(int*)sub_0000000140A180F0(&nLocal5, &nArg1);
@@ -1821,9 +1817,9 @@ static void sDesecrateInitOffline()
     Object_140A0F100 tLocal2;
     sub_0000000140A17860(&tLocal2);
     unsigned char nLocal3 = tLocal4.n00;
-    void* pLocal5 = sub_0000000140A1C260(&tLocal2);
+    void* pLocal5 = (*(DesecrateConfigPtr*)&tLocal2).get();
     sub_0000000140A11890(&tLocal1, pLocal5, nLocal3);
-    sub_0000000140A1B460(g_0000000149E91848, &tLocal2);
+    *(DesecrateConfigPtr*)g_0000000149E91848 = *(DesecrateConfigPtr*)&tLocal2;
     ((sub_0000000149E918A0_Static*)(&tLocal2))->sub_0000000149E918A0_Static::~sub_0000000149E918A0_Static();
     sub_0000000140355D20((Object_140355D20*)(&tLocal1));
 }
@@ -1831,34 +1827,31 @@ static void sDesecrateInitOffline()
 // 0x0000000140A0F100
 static void* sub_0000000140A0F100(long long nArg1, unsigned char* pArg2)
 {
-    if (!sub_0000000140A1C220(g_0000000149E91848))
+    if (!*(DesecrateConfigPtr*)g_0000000149E91848)
         sDesecrateInitOffline();
-    Object_140A0F100 tLocal1;
-    sub_0000000140A19940(&tLocal1, g_0000000149E91848);
+    DesecrateConfigPtr tLocal1(*(DesecrateConfigPtr*)g_0000000149E91848);
     if (pArg2)
         *pArg2 = 0;
     static sub_0000000149E918A0_Static_in0F100 s_t149E918A0(nullptr);
-    if (sub_0000000140A10A90(&s_t149E918A0, &tLocal1))
+    if (*(DesecrateConfigPtr*)&s_t149E918A0 != tLocal1)
     {
-        sub_0000000140A1B460(&s_t149E918A0, &tLocal1);
+        *(DesecrateConfigPtr*)&s_t149E918A0 = tLocal1;
         g_0000000149E918B8 = nullptr;
         if (pArg2)
             *pArg2 = 1;
     }
-    if (sub_0000000140A1C220(&tLocal1) && (!g_0000000149E918B8 || nArg1 < g_0000000149E918B8->startTime || nArg1 >= g_0000000149E918B8->endTime))
+    if (tLocal1 && (!g_0000000149E918B8 || nArg1 < g_0000000149E918B8->startTime || nArg1 >= g_0000000149E918B8->endTime))
     {
         void* pLocal2;
         void* pLocal3 = *(void**)sub_0000000140A18930(&pLocal2, &nArg1);
         void* pLocal4 = pLocal3;
-        void* pLocal5 = sub_0000000140A172F0(sub_0000000140A1C260(&tLocal1));
-        void* pLocal6 = sub_0000000140A163B0(sub_0000000140A1C260(&tLocal1));
+        void* pLocal5 = sub_0000000140A172F0(tLocal1.get());
+        void* pLocal6 = sub_0000000140A163B0(tLocal1.get());
         D2DesecrateConfigStrc* pLocal7 = (D2DesecrateConfigStrc*)sub_0000000140A173F0((Object_140A173F0*)pLocal6, pLocal5, pLocal4);
-        if ((void*)pLocal7 == (void*)sub_0000000140A172F0(sub_0000000140A1C260(&tLocal1)))
+        if ((void*)pLocal7 == (void*)sub_0000000140A172F0(tLocal1.get()))
         {
             g_0000000149E918B8 = nullptr;
-            void* pLocal8 = nullptr;
-            sub_0000000140A1B040(&tLocal1);
-            return pLocal8;
+            return nullptr;
         }
         sub_0000000140A0E4D0((void*)"Desecrate", (char const*)"Selected config start time: %ld end time: %ld (now: %ld)", pLocal7->startTime, pLocal7->endTime, nArg1);
         g_0000000149E918B8 = pLocal7;
@@ -1866,24 +1859,20 @@ static void* sub_0000000140A0F100(long long nArg1, unsigned char* pArg2)
         D2DesecrateConfigStrc* pLocal10 = g_0000000149E918B8;
         sub_0000000140A0EE00((D2DesecrateScheduleStrc*)pLocal9, pLocal10);
     }
-    D2DesecrateConfigStrc* pLocal11 = g_0000000149E918B8;
-    sub_0000000140A1B040(&tLocal1);
-    return pLocal11;
+    return g_0000000149E918B8;
 }
 
 // 0x0000000140A0F390
 static void* sub_0000000140A0F390(long long nArg1)
 {
-    if (!sub_0000000140A1C220(g_0000000149E91848))
+    if (!*(DesecrateConfigPtr*)g_0000000149E91848)
         sDesecrateInitOffline();
-    Object_140A0F100 tLocal1;
-    sub_0000000140A19940(&tLocal1, g_0000000149E91848);
+    DesecrateConfigPtr tLocal1(*(DesecrateConfigPtr*)g_0000000149E91848);
     D2DesecrateConfigStrc* pLocal2 = nullptr;
-    Object_140A0F390_2 tLocal3;
-    sub_0000000140A19870(&tLocal3);
-    if (sub_0000000140A1C220(&tLocal1))
+    EarliestZoneTime tLocal3;
+    if (tLocal1)
     {
-        for (D2DesecrateConfigStrc& tLocal7 : *((Object_140A24CD0_1*)sub_0000000140A1C260(&tLocal1)))
+        for (D2DesecrateConfigStrc& tLocal7 : *((Object_140A24CD0_1*)tLocal1.get()))
         {
             long long nLocal8 = tLocal7.startTime;
             if (nArg1 >= nLocal8)
@@ -1894,10 +1883,7 @@ static void* sub_0000000140A0F390(long long nArg1)
             pLocal2 = &tLocal7;
         }
     }
-    D2DesecrateConfigStrc* pLocal9 = pLocal2;
-    sub_0000000140386F50(&tLocal3);
-    sub_0000000140A1B040(&tLocal1);
-    return pLocal9;
+    return pLocal2;
 }
 
 // 0x0000000140A0F500

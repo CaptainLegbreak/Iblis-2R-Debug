@@ -8,6 +8,7 @@
 #include <cstring>
 #include <intrin.h>
 #include "bc/assert.h"
+#include "blz/shared_ptr.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "intrin.h"
@@ -23,14 +24,11 @@ struct Buffer;
 struct Buffer_140077640;
 struct Class_140597370;
 struct Element_1403883C0;
-struct Element_140949B90;
 struct Element_140949CD0;
 struct Joined_tLocal2_tLocal1;
 struct Object_14033A3B0;
 struct Object_140923BE0;
 struct Object_140923CC0;
-struct Object_140923D30;
-struct Object_1409496B0;
 struct Object_1409AC930;
 struct Object_140924630;
 struct Object_140924630_1;
@@ -256,11 +254,6 @@ struct sub_00000001409472C0_Object;
 struct sub_00000001419A91C0_Object;
 
 
-struct Array_140949B90
-{
-    Element_140949B90& operator[](unsigned long long);   // 0x0000000140949B90
-    void* _unk0x00[1];
-};
 struct BinField
 {
     const char* szName;                     // 0x00
@@ -294,15 +287,6 @@ struct Joined_tLocal2_tLocal1
 struct Object_14093C0C0
 {
     void* _unk0x00[3];
-};
-struct Object_1409496B0
-{
-    void* _unk0x00[3];
-};
-struct Object_140923D30
-{
-    void* p00;                              // 0x00
-    Object_140937150* p08;                  // 0x08
 };
 struct Object_140930800_3
 {
@@ -1348,7 +1332,13 @@ struct sub_0000000140956E70_Vector
     void* _unk0x00[1];
 };
 
-extern char g_0000000149E90AD0[];   // 0x0000000149E90AD0
+struct Array_140949B90
+{
+    blz::shared_ptr<D2DataTablesStrc>& operator[](unsigned long long);   // 0x0000000140949B90
+    blz::shared_ptr<D2DataTablesStrc> aElements[4]; // 0x00
+};
+extern Array_140949B90 g_0000000149E90AD0;   // 0x0000000149E90AD0
+// iblis: differs the four shared pointers themselves; the single sources only take its address
 extern char g_0000000145CC5660[];   // 0x0000000145CC5660
 extern char g_0000000145CC5058[];   // 0x0000000145CC5058
 extern char g_0000000145CC5080[];   // 0x0000000145CC5080
@@ -1465,16 +1455,9 @@ bool sub_0000000140923CC0(void* pArg1)
 // 0x0000000140923D30
 void sub_0000000140923D30()
 {
-    Object_140923D30 tLocal1;
-    void* pLocal2 = sub_0000000140941D50(&tLocal1);
-    sub_0000000140949650(sub_0000000140949B90(g_0000000149E90AD0, (void*)(unsigned long long)sub_0000000140388CA0(1)), pLocal2);
-    sub_0000000140947A70(&tLocal1);
-    void* pLocal3 = sub_0000000140949B90(g_0000000149E90AD0, (void*)(unsigned long long)sub_0000000140388CA0(1));
-    sub_00000001409496B0(sub_0000000140949B90(g_0000000149E90AD0, (void*)(unsigned long long)sub_0000000140388CA0(2)), pLocal3);
-    Object_1409496B0 tLocal4;
-    void* pLocal5 = sub_0000000140941D50(&tLocal4);
-    sub_0000000140949650(sub_0000000140949B90(g_0000000149E90AD0, (void*)(unsigned long long)sub_0000000140388CA0(3)), pLocal5);
-    sub_0000000140947A70(&tLocal4);
+    g_0000000149E90AD0[(unsigned long long)sub_0000000140388CA0(1)] = blz::make_shared<D2DataTablesStrc>();
+    g_0000000149E90AD0[(unsigned long long)sub_0000000140388CA0(2)] = g_0000000149E90AD0[(unsigned long long)sub_0000000140388CA0(1)];
+    g_0000000149E90AD0[(unsigned long long)sub_0000000140388CA0(3)] = blz::make_shared<D2DataTablesStrc>();
 }
 
 // 0x0000000140923E00
@@ -1551,7 +1534,7 @@ void DataTablesInitAll(unsigned char server)
     unsigned char nLocal1 = (unsigned char)sub_0000000140388CA0(1);
     for (; nLocal1 < sub_0000000140388CA0(4); ++nLocal1)
     {
-        if (!sub_0000000140949E20(&((Array_140949B90*)g_0000000149E90AD0)->operator[]((unsigned long long)(unsigned int)nLocal1)))
+        if (!g_0000000149E90AD0[(unsigned long long)(unsigned int)nLocal1])
         {
             sub_0000000140923D30();
         }
@@ -1640,7 +1623,7 @@ void DataTablesInitAll(unsigned char server)
 D2DataTablesStrc const* DataTablesGetInstance(unsigned char nArg1)
 {
     sub_0000000140388CA0(nArg1) >= sub_0000000140388CA0(1) && sub_0000000140388CA0(nArg1) <= sub_0000000140388CA0(3) || (_wassert(L"+gameVersion >= +GameVersion::First && +gameVersion <= +GameVersion::Last", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\DataTbls.cpp", 126), 0);
-    return (D2DataTablesStrc const*)sub_0000000140959A50(sub_0000000140949B90(g_0000000149E90AD0, (void*)(unsigned long long)(unsigned int)sub_0000000140388CA0(nArg1)));
+    return g_0000000149E90AD0[(unsigned long long)(unsigned int)sub_0000000140388CA0(nArg1)].get();
 }
 
 // 0x0000000140924630
@@ -3417,15 +3400,6 @@ void sub_0000000140933080(E8 nArg1, void* pArg2, Object_140933080_2* pArg3, void
     sub_0000000140947A00(pArg7);
 }
 
-// 0x0000000140937150
-void* sub_0000000140937150(Object_140937150* pArg1)
-{
-    sub_0000000140345250(pArg1);
-    pArg1->p00 = g_0000000145CC58F8;
-    new (&pArg1->n10) D2DataTablesStrc();
-    return pArg1;
-}
-
 // 0x0000000140938E30
 long long sub_0000000140938E30(void* pArg1, void* pArg2)
 {
@@ -4346,22 +4320,6 @@ void* sub_0000000140940CE0(void* pArg1, void* pArg2, void* pArg3)
     return PathJoin(pArg1, (void*)0x30C, pArg2, pArg3);
 }
 
-// 0x0000000140941D50
-void* sub_0000000140941D50(void* pArg1)
-{
-    void* pLocal1 = sub_00000001437D54F0(0x2730);
-    Object_140937150* pLocal2 = pLocal1 ? (Object_140937150*)sub_0000000140937150((Object_140937150*)pLocal1) : nullptr;
-    void* pLocal3 = &pLocal2->n10;
-    Object_140923D30 tLocal4;
-    sub_0000000140945320(&tLocal4);
-    tLocal4.p00 = pLocal3;
-    tLocal4.p08 = pLocal2;
-    sub_000000014095CA60(&tLocal4, pLocal3);
-    sub_0000000140945220(pArg1, &tLocal4);
-    sub_0000000140947A70(&tLocal4);
-    return pArg1;
-}
-
 // 0x0000000140942190
 void* sub_0000000140942190(Object_140942190* pArg1, Object_140942190* pArg2, Object_140942190_1* pArg3)
 {
@@ -4617,16 +4575,6 @@ void sub_0000000140949200(void* pArg1)
     sub_0000000140948370(&((Object_140949200*)pArg1)->n38);
 }
 
-// 0x00000001409496B0
-void* sub_00000001409496B0(void* pArg1, void* pArg2)
-{
-    Object_1409496B0 tLocal1;
-    void* pLocal2 = sub_0000000140945290(&tLocal1, pArg2);
-    sub_000000014095DE00(pLocal2, pArg1);
-    sub_0000000140947A70(&tLocal1);
-    return pArg1;
-}
-
 // 0x000000014094A120
 void* sub_000000014094A120(Object_14094A120** pArg1)
 {
@@ -4821,18 +4769,6 @@ void sub_000000014094BC50(Object_14094BC50* pArg1, ...)
     sub_0000000140939880(g_0000000149992CE8, pArg1->p00, pArg1->p08, pArg1->p10);
 }
 
-// 0x000000014094C560
-void* sub_000000014094C560(void* pObject, unsigned int nFlags)
-{
-    sub_0000000140947570(pObject);
-    if (nFlags & 1)
-    {
-        sub_00000001437D55F0(pObject, 0x2730);
-    }
-
-    return pObject;
-}
-
 // 0x000000014094C6F0
 void* sub_000000014094C6F0(void* pObject, unsigned int nFlags)
 {
@@ -4845,16 +4781,4 @@ void* sub_000000014094C6F0(void* pObject, unsigned int nFlags)
     return pObject;
 }
 
-// The record's shared pointer lets go of it: the last owner is gone.
-// 0x00000001409589B0
-void sub_00000001409589B0(Object_140937150* pArg1)
-{
-    D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)&pArg1->n10;
-    pLocal1->~D2DataTablesStrc();
-    if (0)
-    {
-        sub_000000014093D840(&pLocal1);
-    }
-}
-
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140946610, 0x0000000140948430, 0x000000014094C650, 0x00000001409447D0, 0x0000000140947180, 0x0000000140947590, 0x00000001409472C0, 0x0000000140949B30, 0x0000000140949B90, 0x0000000140949BF0, 0x0000000140949CD0, 0x0000000140949D40, 0x0000000140949DB0
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140937150, 0x0000000140941D50, 0x0000000140946610, 0x0000000140948430, 0x000000014094C560, 0x000000014094C650, 0x00000001409589B0, 0x00000001409447D0, 0x0000000140947180, 0x0000000140947590, 0x00000001409472C0, 0x00000001409496B0, 0x0000000140949B30, 0x0000000140949B90, 0x0000000140949BF0, 0x0000000140949CD0, 0x0000000140949D40, 0x0000000140949DB0

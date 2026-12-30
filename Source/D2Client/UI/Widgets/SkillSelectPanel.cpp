@@ -40,7 +40,6 @@ struct LootFilterString;
 struct Object_140513140;
 struct Object_140513140_in64840;
 struct Object_143F64350_1;
-struct Object_143F64350_2;
 struct Object_143F64350_3;
 struct Object_143F64620;
 struct Object_143F66C50_1;
@@ -184,10 +183,6 @@ struct Object_143F64350_1
     void* _unk0x00[3];
     Object_143F64350_3* begin();   // 0x0000000143F69BA0
     Object_143F64350_3* end();   // 0x0000000143F69D00
-};
-struct Object_143F64350_2
-{
-    char _unk0x00[0x190];
 };
 struct Object_143F64350_3
 {

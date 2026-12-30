@@ -79,7 +79,6 @@ struct Object_1406A9E80_2;
 struct Object_1406AA210;
 struct Object_1406AA210_2;
 struct Object_1406AA3F0;
-struct Object_1406AA590_1;
 struct Object_1406AA680;
 struct Object_1406ACCA0;
 struct Object_1406ACF80;
@@ -560,10 +559,6 @@ struct Object_1406AA3F0
     unsigned char _unk0x05;
     unsigned short _unk0x06;
     void* _unk0x08[2];
-};
-struct Object_1406AA590_1
-{
-    void* _unk0x00[4];
 };
 struct Object_1406ACCA0
 {

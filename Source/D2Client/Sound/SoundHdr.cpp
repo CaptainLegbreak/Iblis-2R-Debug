@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 70 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
 #include "bc/assert.h"
@@ -18,8 +19,6 @@ struct D2UIWidgetStrc;
 struct Group_1404211E0_1;
 struct Item_140CB4170;
 struct Object_14033A3B0;
-struct Object_1404211E0;
-struct Object_1404211E0_4;
 struct Object_140421640_2;
 struct Object_140421A40_1;
 struct Object_140421A40_2;
@@ -35,9 +34,7 @@ struct Object_1404226C0;
 struct Object_140422750;
 struct Object_140422860;
 struct Object_140422860_10;
-struct Object_140422860_11;
 struct Object_140422860_4;
-struct Object_140422860_5;
 struct Object_140422860_6;
 struct Object_140422AB0;
 struct Object_1404237C0;
@@ -86,10 +83,6 @@ struct Group_1404211E0_1
     unsigned char nLocal1;
     unsigned char nLocal2;
 };
-struct Object_1404211E0
-{
-    void* _unk0x00[2];
-};
 struct Object_140425290_3
 {
     void* _unk0x00[3];
@@ -118,10 +111,6 @@ struct Object_140423FC0
     char _unk0x03[0x31];
     int n34;                                // 0x34
     char _unk0x38[0x88];
-};
-struct Object_1404211E0_4
-{
-    unsigned char n00;                  // 0x00
 };
 struct Object_140421640_2
 {
@@ -173,16 +162,8 @@ struct Object_140422860
 struct Object_140422860_10
 {
 };
-struct Object_140422860_11
-{
-    void* _unk0x00[2];
-};
 struct Object_140422860_4
 {
-};
-struct Object_140422860_5
-{
-    void* _unk0x00[2];
 };
 struct Object_140422860_6
 {
@@ -916,15 +897,11 @@ static void sub_0000000140422860()
         sub_0000000140426BE0(&tLocal2, (void*)pLocal1);
         const Text_140335510& szPath3 = sub_0000000140924630(3, &tLocal2);
         Text_140335510 tLocal4 = sub_000000014376CC50("%s%s%s", c_str((void*)&szPath3), pLocal1, ".txt");
-        Object_140426B60 tLocal5;
-        sub_0000000140426B60((Object_140426B60*)(&tLocal5), &tLocal4);
+        FileRequest tLocal5 = sub_0000000140426B60(&tLocal4);
         Object_140422860_4 tLocal6 = {};
         sub_0000000140423D70(&tLocal5.n108, &tLocal6);
         void* pLocal7 = sub_00000001419855E0();
-        Object_140422860_5 tLocal8;
-        sub_0000000141985900((Streamer*)pLocal7, &tLocal8, &tLocal5, 1);
-        ReleaseBuffer(*(Buffer*)(&tLocal8));
-        ((Object_141321170_1404270D0*)(&tLocal5))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+        ((Streamer*)pLocal7)->Request(tLocal5, 1);
     }
     {
         const char* pLocal9 = "soundenviron";
@@ -932,15 +909,11 @@ static void sub_0000000140422860()
         sub_0000000140426BE0(&tLocal10, (void*)pLocal9);
         const Text_140335510& szPath11 = sub_0000000140924630(3, &tLocal10);
         Text_140335510 tLocal12 = sub_000000014376CC50("%s%s%s", c_str((void*)&szPath11), pLocal9, ".txt");
-        Object_140426B60 tLocal13;
-        sub_0000000140426B60((Object_140426B60*)(&tLocal13), &tLocal12);
+        FileRequest tLocal13 = sub_0000000140426B60(&tLocal12);
         Object_140422860_10 tLocal14 = {};
         sub_0000000140423D20(&tLocal13.n108, &tLocal14);
         void* pLocal15 = sub_00000001419855E0();
-        Object_140422860_11 tLocal16;
-        sub_0000000141985900((Streamer*)pLocal15, &tLocal16, &tLocal13, 1);
-        ReleaseBuffer(*(Buffer*)(&tLocal16));
-        ((Object_141321170_1404270D0*)(&tLocal13))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+        ((Streamer*)pLocal15)->Request(tLocal13, 1);
     }
 }
 

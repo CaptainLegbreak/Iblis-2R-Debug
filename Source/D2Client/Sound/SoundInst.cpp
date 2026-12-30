@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 119 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
 #include <intrin.h>
@@ -68,7 +69,6 @@ struct Object_140604D60;
 struct Object_140604DD0;
 struct Object_140604E10;
 struct Object_140604E10_2;
-struct Object_140604E10_3;
 struct Object_140604E10_5;
 struct Object_140604E10_7;
 struct Object_140605590;
@@ -496,10 +496,6 @@ struct Object_140604E10
     int n5E;                                // 0x5E
 };
 #pragma pack(pop)
-struct Object_140604E10_3
-{
-    void* _unk0x00[2];
-};
 struct Object_140604E10_5
 {
     char _unk0x00[0xA0];
@@ -1254,7 +1250,7 @@ void* sub_0000000140601D30(void* pArg1)
     Object_140601D30_1* pLocal2 = pLocal1->p34;
     if (!pLocal2)
         return (void*)"INVALID_CHANNEL";
-    if (!sub_000000014060C5D0(&pLocal2->n00))
+    if (!*(AudioInstancePtr*)&pLocal2->n00)
         return (void*)"NO_SAMPLE";
     Buffer tLocal3;
     sub_00000001415685D0(&tLocal3, &pLocal2->n00);
@@ -2095,7 +2091,7 @@ void sub_0000000140604E10()
 {
     for (Object_140604E10* pLocal4 : *(List_14060E560__8*)g_0000000149E81B58)
     {
-        if (!pLocal4 || !pLocal4->p34 || sub_0000000140608580(&pLocal4->p34->n00, nullptr))
+        if (!pLocal4 || !pLocal4->p34 || (*(AudioInstancePtr*)&pLocal4->p34->n00 == nullptr))
             continue;
         Object_140421580* pLocal5 = (Object_140421580*)sub_0000000140421DC0(pLocal4->n04, nullptr, 1);
         if (sub_00000001406C0230(pLocal4->n04) || !(pLocal5->aAF[0] & gdwBitMasks[5]) && !(pLocal5->aAF[1] & gdwBitMasks[4]))
@@ -2107,9 +2103,7 @@ void sub_0000000140604E10()
         pLocal8->n14 = sub_0000000140421570();
         pLocal8->n10 = sub_0000000141567450(&pLocal8->n00);
         nLocal7 = sub_00000001415682E0(&pLocal8->n00);
-        Object_140604E10_3 tLocal9;
-        sub_000000014060C2C0(&pLocal6->n00, sub_00000001415662E0(&tLocal9, pLocal6->n10, 0));
-        sub_000000014060C040(&tLocal9);
+        *(AudioInstancePtr*)&pLocal6->n00 = sub_00000001415662E0(pLocal6->n10, 0);
         int nLocal10 = 0;
         Object_140421580* newHeader = nullptr;
         unsigned char nLocal11 = 0;

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 80 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstdlib>
 #include <cstring>
 #include <new>
@@ -132,10 +133,6 @@ struct Object_140B3F080_2;
 struct Object_1409AC930;
 struct Object_140906EB0;
 struct Object_140B3F1B0_2;
-struct Object_140B3F1B0_3;
-struct Object_140B3F1B0_4;
-struct Object_140B3F1B0_5;
-struct Object_140B3F1B0_6;
 struct Object_140B3F3D0_1;
 struct Object_140B3F3D0_2;
 struct Object_140B3F3D0_4;
@@ -149,9 +146,6 @@ struct Object_140B3F9D0_5;
 struct Object_140B3F9D0_7;
 struct Object_140B3FCE0_11;
 struct Object_140B3FCE0_14;
-struct Object_140B3FCE0_1;
-struct Object_140B3FCE0_3;
-struct Object_140B3FCE0_4;
 struct Object_140B3FCE0_5;
 struct Object_140B3FCE0_6;
 struct Object_140B3FCE0_7;
@@ -813,22 +807,6 @@ struct Object_140B3F080_2
     char _unk0x00[0x20];
     Fn_140B3F080 p20;                       // 0x20
 };
-struct Object_140B3F1B0_3
-{
-    void* _unk0x00[24];
-};
-struct Object_140B3F1B0_4
-{
-    void* _unk0x00[24];
-};
-struct Object_140B3F1B0_5
-{
-    long long _unk0x00[14];
-};
-struct Object_140B3F1B0_6
-{
-    void* _unk0x00[2];
-};
 struct Object_140B3F3D0_1
 {
     void* _unk0x00[2];
@@ -865,10 +843,6 @@ struct Object_140B3F9D0_7
 {
     void* _unk0x00[3];
 };
-struct Object_140B3FCE0_1
-{
-    void* _unk0x00[2];
-};
 struct Object_140B3FCE0_11
 {
     int n00;                            // 0x00
@@ -883,14 +857,6 @@ struct Object_140B3FCE0_14
     int n00;                            // 0x00
     int n04;                            // 0x04
     int n08;                            // 0x08
-};
-struct Object_140B3FCE0_3
-{
-    long long _unk0x00[38];
-};
-struct Object_140B3FCE0_4
-{
-    void* _unk0x00[2];
 };
 struct Object_140B3FCE0_5
 {
@@ -2045,16 +2011,13 @@ void sub_0000000140B3F080(void** pArg1)
 // 0x0000000140B3F1B0
 void PresetPreloadCombinedDs1(unsigned char nArg1)
 {
-    Object_1409AC930 tLocal1;
-    ZoneScoped(&tLocal1, g_0000000145CF6DC0, 1);
+    ProfileZone tLocal1(g_0000000145CF6DC0, 1);
     if ((void*)(unsigned long long)(unsigned int)nArg1 > sub_0000000140B4DB60(g_0000000149E92C10))
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     if (!sub_000000014054AB00(&((Array_140B491D0*)g_0000000149E92C10)->operator[]((unsigned long long)(unsigned int)nArg1)))
     {
-        sub_000000014033AAB0(&tLocal1);
         return;
     }
     unsigned char nLocal3;
@@ -2062,21 +2025,13 @@ void PresetPreloadCombinedDs1(unsigned char nArg1)
     Object_140906EB0 tLocal5;
     void* pLocal4 = &tLocal5;
     void* pLocal6 = Handle_141293D00((Object_140384120*)pLocal4, (Object_140384120_1*)((Object_140B3F1B0_2*)g_0000000149E92BC0 + ((unsigned int)nArg1)));
-    Object_140B3F1B0_3 tLocal7;
-    sub_0000000140B48810(&tLocal7, pLocal6, pLocal2);
+    DataPath_140B48810 tLocal7(pLocal6, pLocal2);
     sub_000000014033D8E0(&tLocal7, (void*)"combined_ds1.bin");
-    Object_140B3F1B0_4 tLocal8;
-    sub_0000000140B45650(&tLocal8, &tLocal7);
+    FileRequest tLocal8 = sub_0000000140B45650(&tLocal7);
     bool nLocal10;
-    Object_140B3F1B0_5 tLocal9;
-    sub_0000000140B459F0(&tLocal9, sub_0000000140B483E0(&nLocal10, &nArg1));
+    sub_0000000140B459F0(&tLocal8.onLoaded, sub_0000000140B483E0(&nLocal10, &nArg1));
     void* pLocal11 = sub_00000001419855E0();
-    Object_140B3F1B0_6 tLocal12;
-    sub_0000000141985900((Streamer*)pLocal11, &tLocal12, &tLocal8, 0);
-    ReleaseBuffer(*(Buffer*)(&tLocal12));
-    ((Object_141321170_1404270D0*)(&tLocal8))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
-    FreeBuffer(*(Buffer*)(&tLocal7));
-    sub_000000014033AAB0(&tLocal1);
+    ((Streamer*)pLocal11)->Request(tLocal8, 0);
 }
 
 // 0x0000000140B3F360
@@ -2242,27 +2197,19 @@ static void* sub_0000000140B3F9D0(void* pArg1, void* pArg2)
 // 0x0000000140B3FCE0
 void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* pArg3)
 {
-    Object_1409AC930 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145CF6DE8, 1);
+    ProfileZone tLocal1(g_0000000145CF6DE8, 1);
 #line 385 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
     D2_HALT_ASSERT(ptFile);
-    Object_140B3FCE0_1 tLocal2;
-    sub_000000014052F480(&tLocal2);
+    StreamedFilePtr tLocal2;
     Object_140B3F9D0 tLocal3;
     sub_0000000140B3F9D0(&tLocal3, pArg3);
     if (sub_000000014054AA80(&tLocal3))
     {
-        void* pLocal4 = sub_00000001419855E0();
-        Object_140B3FCE0_3 tLocal5;
-        sub_00000001403558F0((Object_1403558F0*)(&tLocal5), pArg3);
-        Object_140B3FCE0_4 tLocal6;
-        sub_0000000140531230(&tLocal2, sub_0000000141985900((Streamer*)pLocal4, &tLocal6, &tLocal5, 0));
-        ReleaseBuffer(*(Buffer*)(&tLocal6));
-        ((Object_141321170_1404270D0*)(&tLocal5))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+        tLocal2 = sub_00000001419855E0()->Request((const char*)pArg3, 0);
 #line 395 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Drlg\\Preset.cpp"
-        BC_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)sub_000000014049A420(&tLocal2)), "hnd->IsValid()");
-        void* pLocal7 = sub_000000014054A7C0(sub_000000014049A420(&tLocal2));
-        void* pLocal8 = sub_000000014049AB90(sub_000000014049A420(&tLocal2));
+        BC_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)tLocal2.get()), "hnd->IsValid()");
+        void* pLocal7 = sub_000000014054A7C0(tLocal2.get());
+        void* pLocal8 = sub_000000014049AB90(tLocal2.get());
         *(Object_140B3FCE0_5*)(&tLocal3) = ((Object_140B3FCE0_5(*)(void*, void*))sub_0000000140548540)(pLocal8, pLocal7);
     }
     void* pLocal9 = (void*)(unsigned long long)(unsigned int)sub_000000014054AFB0((Object_14054AFB0*)(&tLocal3));
@@ -2620,8 +2567,6 @@ void sPresetFileLoadGuts(unsigned char nArg1, Object_140B3FCE0_6* ptFile, void* 
             }
         }
     }
-    ReleaseBuffer(*(Buffer*)(&tLocal2));
-    sub_000000014033AAB0(&tLocal1);
 }
 
 // 0x0000000140B40F20
@@ -3431,10 +3376,10 @@ void* sub_0000000140B4A0A0(unsigned char* pArg1, void* pArg2, int nArg3)
         sub_0000000140549BF0((Object_140549BF0*)(&pLocal1->n00));
         Object_140B4A0A0* pLocal2 = pLocal1;
         unsigned char nLocal3 = g_0000000145CF65E7;
-        int nLocal4 = (int)sub_000000014054A7C0(sub_000000014049A420(pArg2));
+        int nLocal4 = (int)sub_000000014054A7C0((*(StreamedFilePtr*)pArg2).get());
         sub_000000014054AD00(pLocal2, nLocal4, nLocal3);
         long long nLocal5 = (unsigned long long)(unsigned int)sub_000000014054B000(&pLocal1->n00);
-        void* pLocal6 = sub_000000014049AB90(sub_000000014049A420(pArg2));
+        void* pLocal6 = sub_000000014049AB90((*(StreamedFilePtr*)pArg2).get());
         void* pLocal7 = sub_0000000140549D30(&pLocal1->n00);
         return memcpy(pLocal7, pLocal6, nLocal5);
     }

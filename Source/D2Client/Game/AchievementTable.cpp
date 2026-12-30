@@ -14,7 +14,6 @@
 
 struct D2InventoryStrc;
 struct Element_1403B01F0;
-struct Object_1403ACCE0;
 struct Object_1403ACCE0_1;
 struct Object_1403AD3D0;
 struct Object_1403B0060_1;
@@ -28,11 +27,6 @@ struct Vector_1403B01F0;
 
 enum class Byte : unsigned char {};
 
-struct Object_1403ACCE0
-{
-    char _unk0x00[0x100];
-    unsigned char n100;                 // 0x100
-};
 struct Object_1403ACCE0_1
 {
     char _unk0x00[0x68];

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 134 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
 #include <intrin.h>
@@ -56,23 +57,14 @@ struct Object_14053E520;
 struct Object_14053E520_1;
 struct Object_14053E730;
 struct Object_14053E730_1;
-struct Object_14053E7C0;
-struct Object_14053E7C0_1;
-struct Object_14053E7C0_2;
 struct Object_14053E7C0_4;
-struct Object_14053E7C0_5;
-struct Object_14053E7C0_6;
 struct Object_14053E7C0_7;
 struct Object_14053E7C0_8;
 struct Object_14053EBF0;
 struct Object_14053EBF0_10;
 struct Object_14053EBF0_11;
 struct Object_14053EBF0_12;
-struct Object_14053EBF0_2;
-struct Object_14053EBF0_4;
-struct Object_14053EBF0_5;
 struct D2CofDataStrc;
-struct Object_14053EBF0_7;
 struct Object_14053EBF0_8;
 struct Object_14053EBF0_9;
 struct Object_14053F2D0;
@@ -124,8 +116,6 @@ struct Object_14054A4C0_1;
 struct Object_14054A4C0_5;
 struct Object_14054A7E0_1;
 struct Object_14054AB40;
-struct Object_14054AB40_1;
-struct Object_14054AB40_2;
 struct Object_14054ADC0;
 struct Object_14054B060_1;
 struct Object_14054BCC0;
@@ -407,26 +397,6 @@ struct Object_14053E730
 {
     char _unk0x00[0x110];
 };
-struct Object_14053E7C0
-{
-    long long _unk0x00[34];
-};
-struct Object_14053E7C0_1
-{
-    long long _unk0x00[32];
-};
-struct Object_14053E7C0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_14053E7C0_5
-{
-    void* _unk0x00[38];
-};
-struct Object_14053E7C0_6
-{
-    void* _unk0x00[3];
-};
 struct Object_14053E7C0_7
 {
     void* p00;                          // 0x00
@@ -457,18 +427,6 @@ struct Object_14053EBF0_12
     char _unk0x00[0x18];
     unsigned char n18;                  // 0x18
 };
-struct Object_14053EBF0_2
-{
-    void* _unk0x00[2];
-};
-struct Object_14053EBF0_4
-{
-    void* _unk0x00[38];
-};
-struct Object_14053EBF0_5
-{
-    void* _unk0x00[2];
-};
 struct D2CofDataStrc
 {
     char _unk0x00[0x4];
@@ -476,10 +434,6 @@ struct D2CofDataStrc
     unsigned int n08;                   // 0x08
     unsigned char szFileName[12];
     unsigned char n18;                  // 0x18
-};
-struct Object_14053EBF0_7
-{
-    long long _unk0x00[32];
 };
 struct Object_14053EBF0_8
 {
@@ -798,18 +752,6 @@ struct Object_14054AB40
 {
     char _unk0x00[0x18];
     unsigned char n18;                      // 0x18
-};
-struct Object_14054AB40_1
-{
-    void* _unk0x00[23];
-    unsigned char nB8;                      // 0xB8
-    char _unk0xB9;
-    short _unk0xBA;
-    int _unk0xBC;
-};
-struct Object_14054AB40_2
-{
-    char _unk0x00[0x70];
 };
 struct Object_14054ADC0
 {
@@ -2417,14 +2359,14 @@ static void sub_000000014053E730(void* pArg1)
 // 0x000000014053E7C0
 static void* GFX_LoadHashedEntry(Object_14053EBF0* pArg1, void* pArg2)
 {
-    Object_14053E7C0 tLocal1;
+    char tLocal1[260];
     __stosb((unsigned char*)(&tLocal1), 0, 260);
     GFX_GetBaseName(pArg2, &tLocal1);
     sub_000000014054BA60((char*)(&tLocal1));
     unsigned long long nLocal2 = strlen((const char*)(&tLocal1));
     if (nLocal2 >= 8)
     {
-        Object_14053E7C0_1 szTemp;
+        char szTemp[256];
         sub_0000000140547950(&szTemp, (void*)"'%s' (File Name > %i)", &tLocal1, 8);
 #line 401 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
         BC_ASSERT_NAMED(false, "0", "szTemp\0", (const char (&)[256])szTemp);
@@ -2433,8 +2375,7 @@ static void* GFX_LoadHashedEntry(Object_14053EBF0* pArg1, void* pArg2)
     }
     if (!GFX_FindHashedEntry((D2HashedFileStrc*)pArg1, (char const*)(&tLocal1)))
     {
-        Object_14053E7C0_2 tLocal4;
-        sub_000000014052F3B0((D2StringStrc*)(&tLocal4), 0);
+        StreamedFilePtr tLocal4(nullptr);
         void* pLocal5 = 0;
         void* pLocal6 = 0;
         Object_14053E730_1 tLocal8 = {};
@@ -2448,23 +2389,15 @@ static void* GFX_LoadHashedEntry(Object_14053EBF0* pArg1, void* pArg2)
         }
         else
         {
-            void* pLocal10 = sub_00000001419855E0();
-            Object_14053E7C0_5 tLocal11;
-            sub_00000001403558F0((Object_1403558F0*)(&tLocal11), pArg2);
-            Object_14053E7C0_6 tLocal12;
-            sub_0000000140531230(&tLocal4, sub_0000000141985900((Streamer*)pLocal10, &tLocal12, &tLocal11, 0));
-            ReleaseBuffer(*(Buffer*)(&tLocal12));
-            ((Object_141321170_1404270D0*)(&tLocal11))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
-            if (!sub_00000001405338E0((Object_1405338E0*)sub_000000014049A420(&tLocal4)))
+            tLocal4 = sub_00000001419855E0()->Request((const char*)pArg2, 0);
+            if (!sub_00000001405338E0((Object_1405338E0*)tLocal4.get()))
             {
                 DebugTrace("Failed to load file: %s\n", pArg2);
                 false || (_wassert(L"false", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 427), 0);
-                void* pLocal13 = 0;
-                ReleaseBuffer(*(Buffer*)(&tLocal4));
-                return pLocal13;
+                return 0;
             }
-            pLocal5 = sub_000000014049AB90(sub_000000014049A420(&tLocal4));
-            pLocal6 = sub_000000014054A7C0(sub_000000014049A420(&tLocal4));
+            pLocal5 = sub_000000014049AB90(tLocal4.get());
+            pLocal6 = sub_000000014054A7C0(tLocal4.get());
         }
         void* pLocal14 = FOG_GetAllocator();
         void* pLocal15 = ((Interface_14053E7C0*)pLocal14)->vf1(pLocal6, 16);
@@ -2485,9 +2418,7 @@ static void* GFX_LoadHashedEntry(Object_14053EBF0* pArg1, void* pArg2)
         pLocal16->p00 = (void*)pArg1->a18[nLocal18];
         pArg1->a18[nLocal18] = (long long)pLocal16;
         g_0000000149DC75B8 += pLocal16->n0C + 40ULL;
-        void* pLocal19 = pLocal16;
-        ReleaseBuffer(*(Buffer*)(&tLocal4));
-        return pLocal19;
+        return pLocal16;
     }
     return 0;
 }
@@ -2499,41 +2430,33 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
     {
         return;
     }
-    Object_140349500 tLocal1;
-    ZoneScoped((Object_14033A3B0*)(&tLocal1), g_0000000145C2B650, 1);
-    Object_14053EBF0_2 tLocal2;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal2), 0);
-    void* pLocal3 = 0;
-    void* pLocal4 = 0;
-    unsigned int nLocal5 = ((int(*)(void*))sub_000000014053E730)(pArg2);
-    Object_14053E7C0_4 tLocal6;
-    sub_000000014054A4C0((Object_14054A750*)g_0000000149DC7590, &tLocal6, nLocal5);
-    if (!sub_000000014054AA80(&tLocal6))
     {
-        pLocal3 = sub_000000014054BC00(&tLocal6);
-        pLocal4 = sub_000000014054C320(&tLocal6);
-    }
-    else
-    {
-        LogWrite("COF", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 497, "Falling back to blocking load for COF file %s not found in cache", pArg2);
-        void* pLocal7 = sub_00000001419855E0();
-        Object_14053EBF0_4 tLocal8;
-        sub_00000001403558F0((Object_1403558F0*)(&tLocal8), pArg2);
-        Object_14053EBF0_5 tLocal9;
-        sub_0000000140531230(&tLocal2, sub_0000000141985900((Streamer*)pLocal7, &tLocal9, &tLocal8, 0));
-        ReleaseBuffer(*(Buffer*)(&tLocal9));
-        ((Object_141321170_1404270D0*)(&tLocal8))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+        ProfileZone tLocal1(g_0000000145C2B650, 1);
+        StreamedFilePtr tLocal2(nullptr);
+        void* pLocal3 = 0;
+        void* pLocal4 = 0;
+        unsigned int nLocal5 = ((int(*)(void*))sub_000000014053E730)(pArg2);
+        Object_14053E7C0_4 tLocal6;
+        sub_000000014054A4C0((Object_14054A750*)g_0000000149DC7590, &tLocal6, nLocal5);
+        if (!sub_000000014054AA80(&tLocal6))
+        {
+            pLocal3 = sub_000000014054BC00(&tLocal6);
+            pLocal4 = sub_000000014054C320(&tLocal6);
+        }
+        else
+        {
+            LogWrite("COF", 3, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp", 497, "Falling back to blocking load for COF file %s not found in cache", pArg2);
+            tLocal2 = sub_00000001419855E0()->Request((const char*)pArg2, 0);
 #line 501 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Engine\\Gfx.cpp"
-        BC_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)((Class_14049A420*)(&tLocal2))->operator->()), "hnd->IsValid()");
-        pLocal3 = sub_000000014049AB90(((Class_14049A420*)(&tLocal2))->operator->());
-        pLocal4 = sub_000000014054A7C0(((Class_14049A420*)(&tLocal2))->operator->());
+            BC_ASSERT_TEXT(sub_00000001405338E0((Object_1405338E0*)tLocal2.get()), "hnd->IsValid()");
+            pLocal3 = sub_000000014049AB90(tLocal2.get());
+            pLocal4 = sub_000000014054A7C0(tLocal2.get());
+        }
+        pArg1->n10 = *(int*)((char*)&pLocal4 + 0);
+        void* pLocal10 = FOG_GetAllocator();
+        pArg1->p08 = ((Interface_14053EBF0*)pLocal10)->vf1(TempA{ (void*)(unsigned long long)pArg1->n10 }, 16);
+        memcpy(pArg1->p08, pLocal3, (unsigned long long)pArg1->n10);
     }
-    pArg1->n10 = *(int*)((char*)&pLocal4 + 0);
-    void* pLocal10 = FOG_GetAllocator();
-    pArg1->p08 = ((Interface_14053EBF0*)pLocal10)->vf1(TempA{ (void*)(unsigned long long)pArg1->n10 }, 16);
-    memcpy(pArg1->p08, pLocal3, (unsigned long long)pArg1->n10);
-    ReleaseBuffer(*(Buffer*)(&tLocal2));
-    sub_000000014033AAB0(&tLocal1);
     Object_14053EBF0_12* pLocal11 = (Object_14053EBF0_12*)pArg1->p08;
     unsigned int nLocal12 = pArg1->n10;
     unsigned int nLocal13 = 0;
@@ -2543,7 +2466,7 @@ static void sGFXLoadCofDataFile(Object_14053EBF0* pArg1, void* pArg2)
         if (pLocal14->n04)
         {
             pLocal14->n04 = 0;
-            Object_14053EBF0_7 tLocal15;
+            char tLocal15[256];
             sub_0000000140547870(&tLocal15, (void*)"[COF LOAD WARNING] '%s' (ptCofData->dwFlags != 0)\n", pArg2);
             sub_0000000141969E50((void*)"%s", &tLocal15);
             DebugTrace("%s", &tLocal15);
@@ -4382,10 +4305,10 @@ void sub_00000001405494E0(Object_140548660** pArg1, void* pArg2, int nArg3)
         Object_140548660* pLocal3 = *pArg1;
         unsigned char nLocal4 = g_0000000145C24882;
         unsigned char nLocal5 = nLocal4;
-        int nLocal6 = (int)sub_000000014054A7C0(sub_000000014049A420(pArg2));
+        int nLocal6 = (int)sub_000000014054A7C0((*(StreamedFilePtr*)pArg2).get());
         sub_000000014054AD00((Object_140548660*)pLocal3, nLocal6, nLocal5);
         long long nLocal7 = (unsigned long long)(unsigned int)sub_000000014054B000(&(*pArg1)->n00);
-        void* pLocal8 = sub_000000014049AB90(sub_000000014049A420(pArg2));
+        void* pLocal8 = sub_000000014049AB90((*(StreamedFilePtr*)pArg2).get());
         void* pLocal9 = sub_0000000140549D30(&(*pArg1)->n00);
         memcpy(pLocal9, pLocal8, nLocal7);
     }
@@ -4570,17 +4493,11 @@ void sub_000000014054AB40(Object_14054AB40* pArg1)
 {
     int nLocal1 = 1;
     sub_00000001405475B0(&pArg1->n18, (Object_1405475B0*)(&nLocal1));
-    Object_14054AB40_1 tLocal2;
-    sub_00000001403558F0(&tLocal2, (void*)"data/global/allcofs.bin");
-    tLocal2.nB8 = 0;
-    Object_14054AB40_2 tLocal3;
+    FileRequest tLocal2("data/global/allcofs.bin");
+    tLocal2.nPriority = 0;
     void* pLocal4;
-    sub_00000001405463F0(&tLocal3, sub_0000000140548120(&pLocal4, pArg1));
-    void* pLocal5 = sub_00000001419855E0();
-    Buffer tLocal6;
-    sub_0000000141985900(pLocal5, &tLocal6, &tLocal2, 1);
-    ReleaseBuffer(tLocal6);
-    sub_00000001404270D0(&tLocal2);
+    sub_00000001405463F0(&tLocal2.onLoaded, sub_0000000140548120(&pLocal4, pArg1));
+    sub_00000001419855E0()->Request(tLocal2, 1);
 }
 
 // 0x000000014054ACD0

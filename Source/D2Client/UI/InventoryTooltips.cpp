@@ -109,7 +109,6 @@ struct Object_1408B4960;
 struct Object_1408B4A10_1;
 struct Object_1408B4B10_4;
 struct Object_1408B4B10_5;
-struct Object_1408B4B10_6;
 struct Object_1408B5030_1;
 struct Object_1408B5030_5;
 struct Object_1408B5030_6;
@@ -250,13 +249,6 @@ struct Object_1408AF790_8
 struct Object_1408AF790_9
 {
     void* _unk0x00[128];
-};
-struct Object_1408B4B10_6
-{
-    void* p00;                              // 0x00
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x37];
-    unsigned char n40;                      // 0x40
 };
 struct Object_1408B0910_1
 {

@@ -524,3 +524,15 @@
 - `n12F8` starts at 0 in the class itself.
 - Tried on purpose: a wrong row type, a wrong first value and a wrong destructor each make the check fail.
 - Open: `columns` at 0x2700 (the columns of Skills, MonStats and Missiles by name) is only known from outside; the shared pointer around the record is still by hand.
+
+**2026-12-30: Blizzard's shared pointer is a class** (owner's yes in chat, 01:11 Pacific)
+
+- `blz/shared_ptr.h` has `blz::shared_ptr`, its manager and `make_shared`. The program spells out `blz::shared_ptr`, `blz::_shared_ptr_manager`, `add_shared` and `weak_to_shared`; the other names are ours. `D2R/SharedPointers.h` names the five kinds the game code uses most: a sound, a loaded file, a unit's definition, the desecration config, the damage recorder.
+- Fewer places use it than the step before supposed: about 60 functions in 27 files of D2Common, D2Game and D2Client. The program's other 550 or so instances are in parts we have no real files for.
+- Made with `make_shared` now: the two data tables records, the client's answers for the desecrated zones, the video track, three settings on the server.
+- `FileRequest` and `Streamer::Request`: loading a file is one line. The request ends with what to call when the file is there (0xC0); three sources had that as a separate local. Its text buffer sits inside the object, which decides the order of the locals. `Request` is our name.
+- The client's answers for the desecrated zones are a class with a base (`DesecratedLevelsHost`, our name): is this level desecrated, and two more questions we can't name yet.
+- The real files hold 17,372 functions, from 17,388: 18 the compiler writes went, and 0x140BA8620 and 0x140BA8660 came in, because nothing else in Game.cpp uses two of the server's three.
+- Tried on purpose: a wrong size, a wrong `reset` and a wrong request size each make the check fail; so did five mistakes in the data tables' pointers.
+- An `instance:` line gives an address only; the body is compared when a function of the file uses it.
+- Open: 83 lines still see a member as a pointer through a cast; about 25 releases are by hand (loot filter panels, DebugOnline, InventoryItemManager, WinMain, DebugViewConnection, SUnitNpc); PlrMsg's and the loot filter's makers; the weak pointer.

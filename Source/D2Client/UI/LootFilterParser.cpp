@@ -41,11 +41,8 @@ struct Object_1406F2FB0_27;
 struct Object_1406F3EF0_3;
 struct Object_1406F3EF0_9;
 struct Object_1406F68E0;
-struct Object_1406F7010_1;
 struct Object_1406F7010_3;
 struct Object_1406F9770_1;
-struct Object_1406FA240;
-struct Object_1406FA240_1;
 struct Object_1406FA240_2;
 struct Text10;
 struct Text11;
@@ -249,10 +246,6 @@ struct Object_1406F68E0
     char _unk0x00[0x10];
     Fn_1406F68E0 p10;                       // 0x10
 };
-struct Object_1406F7010_1
-{
-    void* _unk0x00[3];
-};
 struct Object_1406F7010_3
 {
     char _unk0x00[0x10];
@@ -261,14 +254,6 @@ struct Object_1406F9770_1
 {
     char _unk0x00[0x8];
     Fn_1406F9770 p08;                       // 0x08
-};
-struct Object_1406FA240
-{
-    void* _unk0x00[3];
-};
-struct Object_1406FA240_1
-{
-    void* _unk0x00[3];
 };
 struct Object_1406FA240_2
 {

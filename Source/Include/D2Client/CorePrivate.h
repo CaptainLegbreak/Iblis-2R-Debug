@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Core share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -979,7 +980,7 @@ void sub_000000014197AA20(int);   // 0x000000014197AA20
 bool sub_000000014197B870();   // 0x000000014197B870
 void sub_000000014197BD80();   // 0x000000014197BD80
 void* sub_000000014197C4D0(int);   // 0x000000014197C4D0
-void* sub_00000001419855E0();   // 0x00000001419855E0
+Streamer* sub_00000001419855E0();   // 0x00000001419855E0
 void sub_0000000141985790(Object_141985790*);   // 0x0000000141985790
 void* sub_0000000141998340();   // 0x0000000141998340
 void sub_00000001419983E0(void*);   // 0x00000001419983E0

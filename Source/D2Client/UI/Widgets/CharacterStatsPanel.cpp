@@ -38,7 +38,6 @@ struct Object_143F78EC0;
 struct Object_143F78EC0_1;
 struct Object_143F790A0_5;
 struct Object_143F79B20;
-struct Object_143F79B20_1;
 struct Object_143F79B20_9;
 struct Object_143F7A7D0;
 struct Object_143F7A7D0_1;
@@ -344,11 +343,6 @@ struct Object_143F78EC0_1
 struct Object_143F790A0_5
 {
     void* _unk0x00[2];
-};
-struct Object_143F79B20_1
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
 };
 struct Object_143F7A7D0
 {

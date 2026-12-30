@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 203 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <new>
 void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
@@ -50,20 +51,9 @@ struct Object_140391BE0;
 struct Object_1403DC950;
 struct Object_140512E70_1;
 struct Object_14051D540_2;
-struct Object_14051D540_3;
 struct Object_14051D540_4;
-struct Object_14051D540_5;
-struct Object_14051D8E0_11;
-struct Object_14051D8E0_13;
 struct Object_14051D8E0_1;
 struct Object_14051D8E0_2;
-struct Object_14051D8E0_3;
-struct Object_14051D8E0_4;
-struct Object_14051D8E0_5;
-struct Object_14051D8E0_6;
-struct Object_14051D8E0_7;
-struct Object_14051D8E0_8;
-struct Object_14051D8E0_9;
 struct Object_14051DE20_1;
 struct Object_14051DE20_2;
 struct Object_14051DE20_5;
@@ -446,16 +436,8 @@ struct Object_14052B6D0
 struct Object_14051D540_2
 {
 };
-struct Object_14051D540_3
-{
-    void* _unk0x00[2];
-};
 struct Object_14051D540_4
 {
-};
-struct Object_14051D540_5
-{
-    void* _unk0x00[2];
 };
 struct Object_14051D8E0_1
 {
@@ -464,45 +446,9 @@ struct Object_14051D8E0_1
     int n04;                            // 0x04
     int _unk0x08;
 };
-struct Object_14051D8E0_11
-{
-    void* _unk0x00[2];
-};
-struct Object_14051D8E0_13
-{
-    void* _unk0x00[2];
-};
 struct Object_14051D8E0_2
 {
     long long _unk0x00[4];
-};
-struct Object_14051D8E0_3
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_14051D8E0_4
-{
-    void* _unk0x00[2];
-};
-struct Object_14051D8E0_5
-{
-    void* _unk0x00[2];
-};
-struct Object_14051D8E0_6
-{
-    void* _unk0x00[2];
-};
-struct Object_14051D8E0_7
-{
-    void* _unk0x00[2];
-};
-struct Object_14051D8E0_8
-{
-    void* _unk0x00[2];
-};
-struct Object_14051D8E0_9
-{
-    void* _unk0x00[2];
 };
 struct Object_14051DE20_1
 {
@@ -978,11 +924,6 @@ struct Object_14052B750
     unsigned char _unk0x09;
     unsigned short _unk0x0A;
     int _unk0x0C;
-    unsigned char n10;                  // 0x10
-    unsigned char _unk0x11;
-    unsigned short _unk0x12;
-    int _unk0x14;
-    void* _unk0x18[2];
 };
 struct Object_14052B750_3
 {
@@ -1807,17 +1748,13 @@ void sub_000000014051D540(Object_14040F760* pArg1)
     Object_14051D540_2 tLocal3 = {};
     sub_0000000140529060(&tLocal1.n1F8, &tLocal3);
     void* pLocal4 = sub_00000001419855E0();
-    Object_14051D540_3 tLocal5;
-    sub_0000000141985900((Streamer*)pLocal4, &tLocal5, &tLocal1.nF0, 1);
-    ReleaseBuffer(*(Buffer*)(&tLocal5));
+    ((Streamer*)pLocal4)->Request(*(FileRequest*)&tLocal1.nF0, 1);
     ((Object_141321170_1404270D0*)(&tLocal1.nF0))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
     sub_00000001403558F0((Object_1403558F0*)(&tLocal1.n220), (void*)"data/hd/global/excel/controllerskillsettings.json");
     Object_14051D540_4 tLocal6 = {};
     sub_00000001405290B0(&tLocal1.n328, &tLocal6);
     void* pLocal7 = sub_00000001419855E0();
-    Object_14051D540_5 tLocal8;
-    sub_0000000141985900((Streamer*)pLocal7, &tLocal8, &tLocal1.n220, 1);
-    ReleaseBuffer(*(Buffer*)(&tLocal8));
+    ((Streamer*)pLocal7)->Request(*(FileRequest*)&tLocal1.n220, 1);
     ((Object_141321170_1404270D0*)(&tLocal1.n220))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
     sub_00000001405EF310((Object_1405EF310*)(&pArg1->n1918));
     void* pLocal9 = sub_0000000140507350(sub_0000000140A2E750());
@@ -1868,40 +1805,16 @@ void sub_000000014051D8E0(Object_14040F760* pArg1)
     {
         sub_000000014370BD50(nLocal9, (Object_1405308E0*)(&tLocal3));
     }
-    Object_14051D8E0_4 tLocal10;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal10), 0);
-    sub_0000000140531230(&pArg1->n2060, &tLocal10);
-    ReleaseBuffer(*(Buffer*)(&tLocal10));
-    Object_14051D8E0_5 tLocal11;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal11), 0);
-    sub_0000000140531230(&pArg1->n2140, &tLocal11);
-    ReleaseBuffer(*(Buffer*)(&tLocal11));
-    Object_14051D8E0_6 tLocal12;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal12), 0);
-    sub_0000000140531230(&pArg1->n2220, &tLocal12);
-    ReleaseBuffer(*(Buffer*)(&tLocal12));
-    Object_14051D8E0_7 tLocal13;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal13), 0);
-    sub_0000000140531230(&pArg1->n2300, &tLocal13);
-    ReleaseBuffer(*(Buffer*)(&tLocal13));
-    Object_14051D8E0_8 tLocal14;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal14), 0);
-    sub_0000000140531230(&pArg1->n23E0, &tLocal14);
-    ReleaseBuffer(*(Buffer*)(&tLocal14));
-    Object_14051D8E0_9 tLocal15;
-    sub_000000014052F3B0((D2StringStrc*)(&tLocal15), 0);
-    sub_0000000140531230(&pArg1->n24C0, &tLocal15);
-    ReleaseBuffer(*(Buffer*)(&tLocal15));
+    *(StreamedFilePtr*)&pArg1->n2060 = nullptr;
+    *(StreamedFilePtr*)&pArg1->n2140 = nullptr;
+    *(StreamedFilePtr*)&pArg1->n2220 = nullptr;
+    *(StreamedFilePtr*)&pArg1->n2300 = nullptr;
+    *(StreamedFilePtr*)&pArg1->n23E0 = nullptr;
+    *(StreamedFilePtr*)&pArg1->n24C0 = nullptr;
     for (Object_140535470& tLocal19 : *(List_140535170*)&pArg1->n26E8)
     {
-        Object_14051D8E0_11 tLocal20;
-        sub_000000014052F3B0((D2StringStrc*)(&tLocal20), 0);
-        sub_0000000140531230(&tLocal19.nF8, &tLocal20);
-        ReleaseBuffer(*(Buffer*)(&tLocal20));
-        Object_14051D8E0_13 tLocal21;
-        sub_000000014052F3B0((D2StringStrc*)(&tLocal21), 0);
-        sub_0000000140531230(&tLocal19.n1D8, &tLocal21);
-        ReleaseBuffer(*(Buffer*)(&tLocal21));
+        *(StreamedFilePtr*)&tLocal19.nF8 = nullptr;
+        *(StreamedFilePtr*)&tLocal19.n1D8 = nullptr;
     }
     pArg1->m_initialized = 0;
     sub_0000000140530AA0(&tLocal4);
@@ -4323,13 +4236,13 @@ unsigned char sub_0000000140526240(Object_140526240* pArg1, int nArg2, void* pAr
     void* pLocal2 = sub_000000014197A970(nArg2);
     void* pLocal3 = sub_00000001437095E0();
     unsigned char nLocal4 = (unsigned char)sub_00000001437092B0(pLocal3, pLocal2);
-    if (sub_0000000143709680(nLocal4) && sub_0000000140531CA0(&pArg1->nB8) && sub_00000001405338E0((Object_1405338E0*)(sub_000000014049A420(&pArg1->nB8))))
+    if (sub_0000000143709680(nLocal4) && sub_0000000140531CA0(&pArg1->nB8) && sub_00000001405338E0((Object_1405338E0*)((*(StreamedFilePtr*)&pArg1->nB8).get())))
     {
-        Object_140526240_3* pLocal5 = (Object_140526240_3*)sub_000000014049AB90(sub_000000014049A420(&pArg1->nB8));
+        Object_140526240_3* pLocal5 = (Object_140526240_3*)sub_000000014049AB90((*(StreamedFilePtr*)&pArg1->nB8).get());
         Object_140526240_2 tLocal6;
         *(Object_140526240_1*)(&tLocal6.n0C) = *(Object_140526240_1*)pLocal5;
         tLocal6.n08 = pLocal5->n28;
-        tLocal6.p00 = &((Object_140526240_3*)sub_000000014049AB90(sub_000000014049A420(&pArg1->nB8)))->n2C;
+        tLocal6.p00 = &((Object_140526240_3*)sub_000000014049AB90((*(StreamedFilePtr*)&pArg1->nB8).get()))->n2C;
         sub_000000014370C0E0(nLocal4, &tLocal6);
         nLocal1 = 1;
     }
@@ -4440,12 +4353,9 @@ void sub_000000014052B750(void* pArg1, void* pArg2, Object_14052B750_3* pArg3)
         sub_00000001403FF9C0(pLocal4, &pLocal5);
         if (sub_000000014052C8F0(&pLocal5, (void*)"hdVibrationFile", &pArg3->n00, 1) && !sub_00000001403975D0(&pArg3->n00))
         {
-            Object_140426B60 tLocal6;
-            sub_00000001403558F0((Object_1403558F0*)(&tLocal6), c_str(&pArg3->n00));
+            FileRequest tLocal6((const char*)c_str(&pArg3->n00));
             void* pLocal7 = sub_00000001419855E0();
-            sub_0000000140531230(&pArg3->nB8, sub_0000000141985900((Streamer*)pLocal7, &tLocal3.n10, &tLocal6, 1));
-            ReleaseBuffer(*(Buffer*)(&tLocal3.n10));
-            ((Object_141321170_1404270D0*)(&tLocal6))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+            *(StreamedFilePtr*)&pArg3->nB8 = ((Streamer*)pLocal7)->Request(tLocal6, 1);
         }
         sub_000000014052C7D0(&pLocal5, (void*)"length", (Object_14052C7D0_3*)(&pArg3->nC8), 1);
         sub_000000014052C7D0(&pLocal5, (void*)"decayLength", (Object_14052C7D0_3*)(&pArg3->nCC), 1);

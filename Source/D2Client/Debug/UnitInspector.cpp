@@ -47,7 +47,6 @@ struct Object_14056AEA0;
 struct Object_14056AEA0_1;
 struct Object_14056B730_1;
 struct Object_14056B730_2;
-struct Object_14056B730_8;
 struct Object_14056BC50;
 struct DRLG_ROOM;
 struct Object_14056BC50_3;
@@ -454,11 +453,6 @@ struct Object_14056B730_1
     unsigned char _unk0x0D;
     unsigned char n0E;                  // 0x0E
     unsigned char n0F;                  // 0x0F
-};
-struct Object_14056B730_8
-{
-    char _unk0x00[0x12F0];
-    void* p12F0;                        // 0x12F0
 };
 struct Object_14056BC50_3
 {

@@ -2,6 +2,7 @@
 // Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 202 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2R/SharedPointers.h"
 #include <cstring>
 #include <new>
 #include <intrin.h>
@@ -76,12 +77,9 @@ struct Object_1409CCB00;
 struct Object_1409B4F50_4;
 struct Object_1409B4F50_5;
 struct Object_1409B4F50_6;
-struct Object_1409B4F50_8;
-struct Object_1409B4F50_9;
 struct Object_1409B58F0;
 struct Object_1409B5A50_1;
 struct Object_1409B5A50_3;
-struct Object_1409B5A50_4;
 struct Object_1409B5A50_5;
 struct Object_1409B5CB0;
 struct Object_1409B5CB0_2;
@@ -408,19 +406,6 @@ struct Object_1409B01A0_2
     unsigned char nA2;                      // 0xA2
     char _unk0xA3[0xE9];
 };
-struct Object_1409B4F50_8
-{
-    void* _unk0x00[23];
-    unsigned char nB8;                      // 0xB8
-    char _unk0xB9;
-    short _unk0xBA;
-    int _unk0xBC;
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1;
-    short _unk0xC2;
-    int _unk0xC4;
-    void* _unk0xC8[13];
-};
 struct Object_1409C0FB0
 {
     char _unk0x00[0x1AC];
@@ -571,11 +556,8 @@ struct Object_1409B4F50_5
 };
 struct Object_1409B4F50_6
 {
-    void* _unk0x00[132];
-};
-struct Object_1409B4F50_9
-{
     void* _unk0x00[2];
+    char _unk0x10[0x410];
 };
 struct Object_1409B5A50_1
 {
@@ -584,10 +566,6 @@ struct Object_1409B5A50_1
 struct Object_1409B5A50_3
 {
     long long _unk0x00[24];
-};
-struct Object_1409B5A50_4
-{
-    void* _unk0x00[2];
 };
 struct Object_1409B5A50_5
 {
@@ -2151,13 +2129,7 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
     for (; (void*)nLocal17 < ((void*)dataTable->lvlSubTbl.size()); ++nLocal17, ++pLocal16)
     {
         sub_00000001409B6450((void*)"data\\global\\tiles", pLocal16->File);
-        void* pLocal18 = sub_00000001419855E0();
-        Object_1409B4F50_8 tLocal19;
-        sub_00000001403558F0((Object_1403558F0*)(&tLocal19), pLocal16->File);
-        Object_1409B4F50_9 tLocal20;
-        sub_00000001409CE6B0(&tLocal15, sub_0000000141985900((Streamer*)pLocal18, &tLocal20, &tLocal19, 1));
-        ReleaseBuffer(*(Buffer*)(&tLocal20));
-        ((Object_141321170_1404270D0*)(&tLocal19))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+        ((void(*)(void*, StreamedFilePtr&&))sub_00000001409CE6B0)(&tLocal15, sub_00000001419855E0()->Request((const char*)pLocal16->File, 1));
     }
     pLocal16 = (D2LvlSubTxt*)((void*)dataTable->lvlSubTbl.data());
     void* pLocal21 = (unsigned char*)&dataTable->subsFiles;
@@ -2222,17 +2194,13 @@ void sub_00000001409B5A50(unsigned char nArg1)
                 break;
             }
             void* pLocal7 = &pLocal1->lvlTypesTbl;
-            Object_1409B4F50_8 tLocal8;
-            sub_00000001403558F0((Object_1403558F0*)(&tLocal8), (Object_1409B5A50_1*)&((Vector_1409C4DE0*)pLocal7)->operator[](nLocal4) + nLocal5);
-            tLocal8.nB8 = 0;
+            FileRequest tLocal8((const char*)((Object_1409B5A50_1*)&((Vector_1409C4DE0*)pLocal7)->operator[](nLocal4) + nLocal5));
+            tLocal8.nPriority = 0;
             Object_1409B5A50_3 tLocal9;
-            sub_00000001409B9790(&tLocal8.nC0, sub_00000001409C23C0((Object_1409C23C0*)(&tLocal9), &tLocal8, (Object_1409C23C0_1*)(&pLocal3)));
+            sub_00000001409B9790(&tLocal8.onLoaded, sub_00000001409C23C0((Object_1409C23C0*)(&tLocal9), &tLocal8, (Object_1409C23C0_1*)(&pLocal3)));
             sub_00000001409C4020(&tLocal9);
             void* pLocal10 = sub_00000001419855E0();
-            Object_1409B5A50_4 tLocal11;
-            sub_0000000141985900((Streamer*)pLocal10, &tLocal11, &tLocal8, 1);
-            ReleaseBuffer(*(Buffer*)(&tLocal11));
-            ((Object_141321170_1404270D0*)(&tLocal8))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
+            ((Streamer*)pLocal10)->Request(tLocal8, 1);
         }
         pLocal3 = (Object_1409B5A50_5*)(&pLocal3->n2000);
     }

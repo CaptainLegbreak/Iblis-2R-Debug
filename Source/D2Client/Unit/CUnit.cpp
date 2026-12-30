@@ -85,8 +85,6 @@ struct Buffer
 {
     char _unk0x00[0x28];
 };
-#pragma pack(push, 1)
-#pragma pack(pop)
 struct Interface_14039A590
 {
     virtual void vf0();

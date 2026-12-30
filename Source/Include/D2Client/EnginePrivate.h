@@ -1,4 +1,5 @@
 #pragma once
+#include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Engine share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -329,7 +330,6 @@ int sub_0000000143EC9780(Object_143EC8940* pArg1);   // 0x0000000143EC9780
 void* sub_0000000143EC9F20(Object_1403430F0* pArg1);   // 0x0000000143EC9F20
 void* sub_0000000143EC9F90(Object_1403430F0* pArg1);   // 0x0000000143EC9F90
 void* sub_0000000143ECA010(Object_1403430F0* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000143ECA010
-void* sub_0000000143ECA410(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000143ECA410
 void* sub_0000000143ECAA80(Object_143ECAA80* pArg1);   // 0x0000000143ECAA80
 void* sub_0000000143ECAB10(Object_143ECAB10* pArg1);   // 0x0000000143ECAB10
 void* sub_0000000143ECAE00(Object_143ECAE00* pArg1, Object_143ECAE00_1* pArg2);   // 0x0000000143ECAE00
@@ -631,7 +631,7 @@ unsigned int GetUIScale();   // 0x0000000141416E20
 int sub_000000014154EAF0(void*);   // 0x000000014154EAF0
 bool sub_000000014155CF10();   // 0x000000014155CF10
 bool sub_0000000141564470(bcErrorRecord*, void*const&);   // 0x0000000141564470
-void* sub_00000001415662E0(void*, int, unsigned char);   // 0x00000001415662E0
+AudioInstancePtr sub_00000001415662E0(int, unsigned char);   // 0x00000001415662E0
 void D2SoundSampleDestroy(void*);   // 0x00000001415666E0
 bool D2SoundSampleInit(void*, void*, unsigned char, unsigned char, int, unsigned char);   // 0x00000001415668A0
 bool D2SoundSampleStart(void*);   // 0x00000001415669D0
@@ -658,8 +658,7 @@ int sub_0000000141969FA0();   // 0x0000000141969FA0
 void* sub_0000000141974F10(void*, void*);   // 0x0000000141974F10
 void* sub_0000000141974FF0();   // 0x0000000141974FF0
 void sub_0000000141975770(void*, void*, int);   // 0x0000000141975770
-void* sub_00000001419855E0();   // 0x00000001419855E0
-void* sub_0000000141985900(void*, void*, void*, int);   // 0x0000000141985900
+Streamer* sub_00000001419855E0();   // 0x00000001419855E0
 void* FOpenFile(void*, unsigned char);   // 0x00000001419A8DC0
 void sub_00000001419A8F50(void*);   // 0x00000001419A8F50
 bool FReadFile(Object_1419A8F70_1*, void*, void*, void**);   // 0x00000001419A8F70
@@ -741,7 +740,6 @@ unsigned char sub_0000000143EC7FF0(void*);   // 0x0000000143EC7FF0
 void sub_0000000143EC8880(void*, unsigned char);   // 0x0000000143EC8880
 void* sub_0000000143ECA250(void*);   // 0x0000000143ECA250
 void* sub_0000000143ECA260(void*);   // 0x0000000143ECA260
-void* sub_0000000143ECA340(void*);   // 0x0000000143ECA340
 void* sub_0000000143ECAA10(void*, void*);   // 0x0000000143ECAA10
 void sub_0000000143ECAAC0(void*);   // 0x0000000143ECAAC0
 void sub_0000000143ECAD20(void*, void*);   // 0x0000000143ECAD20
