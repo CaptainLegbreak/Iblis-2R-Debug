@@ -51,15 +51,15 @@ struct sub_0000000140A1AEC0_Value;
 // DesecratedZones.cpp
 void* DesecrateGetCurrentScheduledZone(void* pArg1);   // 0x0000000140A0CEC0
 void* DesecrateGetManualZoneForZoneGroup(int nArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140A0CFA0
-void* DesecrateGetNextZoneStartTime(void* pArg1);   // 0x0000000140A0D460
-void* DesecrateGetUpcomingBreakStartTime(void* pArg1);   // 0x0000000140A0D5A0
+blz::optional<long long> DesecrateGetNextZoneStartTime();   // 0x0000000140A0D460
+blz::optional<long long> DesecrateGetUpcomingBreakStartTime();   // 0x0000000140A0D5A0
 int sub_0000000140A0D6C0(unsigned char nArg1, int nArg2);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char nArg1, int nArg2);   // 0x0000000140A0D700
-D2GameOptional sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
+blz::optional<int> sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
 void* sub_0000000140A0D9D0(D2ZoneLevelStrc* pArg1, unsigned char nArg2, int difficultyLevel);   // 0x0000000140A0D9D0
 bool sub_0000000140A0DB40(unsigned char nArg1, int nArg2, unsigned char nArg3);   // 0x0000000140A0DB40
 bool sub_0000000140A0DBC0(int nArg1, void* pArg2, void* pArg3);   // 0x0000000140A0DBC0
-void* DesecrateGetWarnings(void* pArg1);   // 0x0000000140A0DDB0
+blz::optional<blz::vector<D2DesecrateWarningStrc>> DesecrateGetWarnings();   // 0x0000000140A0DDB0
 int sub_0000000140A0DE30(int nArg1, int nArg2, int nArg3, int nArg4, void* pArg5);   // 0x0000000140A0DE30
 void* sub_0000000140A0DEF0(unsigned char nArg1, int nArg2);   // 0x0000000140A0DEF0
 void sub_0000000140A0E1A0();   // 0x0000000140A0E1A0

@@ -713,3 +713,14 @@
 - 0xFF0 and 0x1030 keep their placeholders.
 - Two deliberate mistakes, both caught: the curse and curable lists swapped where they are built, and the wrong one of the two read in `SUnitInactive.cpp`.
 - Checked: all 16,082 functions in 439 files; the headers, 167 of 167.
+
+**2026-12-31: `blz::optional`** (owner's "Continue", 01:45 Pacific)
+
+- New header `blz/optional.h`. The program names it itself: blz 3.11.4, `optional.h`, the member `m_init`, and eight assert lines that are the eight ways to read the value (docs/LESSONS.md has the list). 84 kinds of it are in the program.
+- In use: the area a skill or missile hits (`D2Game/AreaHit.h`, six files), the terror zones' times and warnings and the unique modifier drawn for a game, the realm a clone's message is for, the messages of the network's queue and of the game's own (`D2Common/MessageQueue.h`, client and server), the cube's recipe, the name kept when an item is made anew, and the front end's character lookup (`D2Client/FrontEndCharacterIndex.h`).
+- `nullopt` is a copy of its own in every file. match.py can't tell where that one byte ends, so a file that uses it declares its copy with the address. Blizzard's header has `constexpr` there.
+- **I had the callbacks of `Game.cpp` wrong: most didn't wait for `optional`.** The six set when a game starts are plain `blz::function`s; its template lacked the assignments from a function, from `nullptr` and from a lambda, and `swap`. They have them now, and the four callbacks for the crash report (`D2Client/ReportFields.h`) went with them.
+- Guessed: the types of three of those six (what they return is an allocator or its base), and the names `D2MessageSpan`, `FrontEndCharacterIndex`, `ReportFields`.
+- Open: about 90 files that still use an optional by address; the trade's offer (0x140DB70E0), whose lists have no destructor yet; the callbacks left in `WinMain.cpp`, `UnitInspector.cpp` and `LootFilterProfilePanel.cpp`, which are the insides of the callable's own template or wait for other types.
+- 20 functions fewer in three files: copies of template code, all still compared where they are used.
+- Checked: all 16,062 functions in 439 files; the headers, 167 of 167; coverage of the 19 changed files, none lost. Tried on purpose: another assert line, `emplace` without `reset`, the wrong one of two timers, a wrong bit of the realm, an assignment that doesn't look at the pointer. All five fail.

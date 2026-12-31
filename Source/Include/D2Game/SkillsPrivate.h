@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Game/AreaHit.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -35,7 +36,6 @@ struct D2HeapPredicate;
 struct D2InventoryStrc;
 struct D2MonEquipTxt;
 struct D2Object_140C00920;
-struct D2OptionalAreaStrc;
 struct D2PetItemStrc;
 struct D2SearchStrc;
 struct D2StatListExStrc;
@@ -536,7 +536,7 @@ void* SKILLS_FindNextAuraTarget(void* pGame, void* pUnit, int nX, int nY, int nR
 int sub_0000000140BF38C0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, void* pArg7);   // 0x0000000140BF38C0
 void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pArg3, const bcFunction<void(), 64>& fnHit);   // 0x0000000140BF3980
 // iblis: differs the verified tree passes the callback as a pointer to its bytes
-int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
+int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, blz::optional<D2AreaHitStrc> tArea);   // 0x0000000140BF3B60
 int sub_0000000140BF3CB0(UNIT* hUnit, UNIT* hTarget, int nRange);   // 0x0000000140BF3CB0
 void sub_0000000140BF3D90(void* ptGame, UNIT* hUnit, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, void* pArg8, int nArg9, void* pArg10, int nArg11);   // 0x0000000140BF3D90
 void sub_0000000140BF3EF0(void* ptGame, UNIT* hTarget, void* hUnit, int nArg4, int nArg5, void* pArg6, void* pArg7, int nArg8, void* pArg9, int nArg10);   // 0x0000000140BF3EF0

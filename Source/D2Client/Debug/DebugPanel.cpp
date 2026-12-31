@@ -13,6 +13,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
+#include "D2Client/ReportFields.h"
 #include "intrin.h"
 #include "blz/functional.h"
 #include "D2Client/DebugPanel.h"
@@ -38,7 +39,6 @@ struct Frame_14065F9E0_1;
 struct Frame_14065F9E0_2;
 struct Frame_140664D10_1;
 struct Group_14065E7A0_4;
-struct Held_140079380;
 struct IAllocator_415AEB00;
 struct ImVec2;
 struct Interface_14066BE50;
@@ -306,7 +306,6 @@ struct Object_1439BA750;
 struct Registry_1409A3300;
 struct Repeated_140079380;
 struct Right_14065F9E0_14060AA00;
-struct SharedRef_140679190;
 struct Static_140571D30;
 struct Static_1406711E0;
 struct Static_1406761E0;
@@ -315,7 +314,6 @@ struct Static_140678020;
 struct Static_14299D430;
 struct Unk_1411BA7E0;
 struct Values_140672460;
-struct sub_0000000140379C10_Arg;
 struct sub_0000000140383FB0_Arg;
 struct sub_00000001403FBAB0_Arg;
 struct sub_000000014067A3F0_Object;
@@ -734,10 +732,6 @@ struct Group_14065E7A0_4
     Object_14065E7A0_9 tLocal36;
     Object_14065E7A0_3 tLocal38;
     Object_14065E7A0_18 tLocal40;
-};
-struct Held_140079380
-{
-    virtual void Destroy(unsigned int nFlags);
 };
 struct IAllocator_415AEB00
 {
@@ -2089,11 +2083,6 @@ struct Object_140B1B6F0
     unsigned char n82;                      // 0x82
 };
 struct Right_14065F9E0_14060AA00 { void* p; };
-struct SharedRef_140679190
-{
-    ~SharedRef_140679190();   // 0x0000000140679190
-    void* _unk0x00[1];
-};
 struct Static_140571D30
 {
     Static_140571D30();   // 0x0000000140571D30
@@ -2131,12 +2120,6 @@ struct Static_14299D430
 struct Unk_1411BA7E0
 {
     const void* pVtable;                    // 0x00
-};
-struct sub_0000000140379C10_Arg
-{
-    sub_0000000140379C10_Arg(void*);   // 0x0000000140379C10
-    sub_0000000140379C10_Arg(const sub_0000000140379C10_Arg&);
-    char _unk0x00[0x28];
 };
 struct sub_0000000140383FB0_Arg
 {
@@ -2706,7 +2689,7 @@ static void sub_000000014065F0C0()
 {
     if (!g_0000000149E88923)
     {
-        sub_00000001419694D0(2, sub_0000000140379C10_Arg((void*)((void(*)(void*))sub_000000014065E7A0)));
+        sub_00000001419694D0(2, (ReportFields(*)())sub_000000014065E7A0);
         g_0000000149E88923 = 1;
     }
     Object_1403D46C0 tLocal1;

@@ -207,7 +207,7 @@ void sub_0000000140828B90()
     BVTSteps tSteps = sub_00000001408CFCA0(g_00000001499868E0, 0);
     BVTSteps tOnline = {
         { []() {
-            sub_00000001408CF2C0((void*)g_00000001499868E0);
+            sub_00000001408CF2C0((const char*)g_00000001499868E0);
             if (!sub_0000000140336690())
             {
                 void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
@@ -287,7 +287,7 @@ void sub_0000000140828EA0()
                 sub_0000000140829380("client_online");
             }, 3000 },
             { []() {
-                sub_00000001408CF2C0((void*)g_00000001499868E0);
+                sub_00000001408CF2C0((const char*)g_00000001499868E0);
                 void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
                 Object_14038FF10* lobbyButton = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
 #line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"

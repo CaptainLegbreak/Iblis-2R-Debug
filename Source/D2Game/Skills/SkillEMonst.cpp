@@ -12,45 +12,16 @@
 #include "D2Common/CmnRand.h"
 #include "D2Game/SkillsPrivate.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D70113
 
-struct D2AnimDataRecordStrc;
-struct D2AnimSeqTxt;
-struct D2ArenaStrc;
-struct D2ClientInfoStrc;
-struct D2CltUnitEventStrc;
-struct D2CombatStrc;
-struct D2CriticalSectionStrc;
-struct D2DrlgActStrc;
+
 struct D2DynamicPathStrc;
-struct D2EventTimerQueueStrc;
-struct D2GameLinkStrc;
-struct D2GfxLightStrc;
-struct D2HoverTextStrc;
-struct D2InactiveUnitListStrc;
-struct D2InventoryStrc;
-struct D2ItemDataStrc;
-struct D2MissileDataStrc;
-struct D2MonsterDataStrc;
-struct D2NpcControlStrc;
-struct D2ObjectControlStrc;
-struct D2ObjectDataStrc;
 struct D2OffsetTableStrc;
-struct D2OptionalAreaStrc;
-struct D2PacketListStrc;
-struct D2PartyControlStrc;
-struct D2QuestChainStrc;
-struct D2QuestInfoStrc;
 struct D2StatListExStrc;
-struct D2TargetNodeStrc;
-struct D2TimerArgStrc;
-struct D2UnitEventStrc;
-struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
-struct D2UnitPacketListStrc;
 struct UNIT;
 struct D2GameStrc;
 struct MissileParams;
-struct NullOptStrc;
 struct Object_140CC5260_1;
 struct Object_140E716F0;
 struct Object_140E71810_2;
@@ -65,24 +36,9 @@ enum class DataSet : unsigned char
     Expansion = 1
 };
 
-struct D2GameLinkStrc
-{
-    D2GameLinkStrc* pPrevLink;              // 0x00
-    D2GameStrc* pNext;                      // 0x08
-};
 struct D2OffsetTableStrc
 {
     int anOffset[2][4];                     // 0x00
-};
-struct D2OptionalAreaStrc
-{
-    double anArea[3];                       // 0x00
-    bool bHasValue;                         // 0x18
-
-    D2OptionalAreaStrc& operator=(const D2OptionalAreaStrc& tOther);   // 0x0000000140C00350
-    D2OptionalAreaStrc(NullOptStrc tNullOpt);   // 0x0000000140C02660
-    D2OptionalAreaStrc(const D2OptionalAreaStrc& tOther);
-    ~D2OptionalAreaStrc();   // 0x0000000140C028F0
 };
 struct D2UnitLevelSettingsStrc
 {
@@ -90,10 +46,6 @@ struct D2UnitLevelSettingsStrc
     unsigned char nDataSet = 0;             // 0x01
     int nField04 = 0;                       // 0x04
     GameType nField08 = GameType::Local;    // 0x08
-};
-struct NullOptStrc
-{
-    char _unk0x00[0x1];
 };
 struct Object_140CC5260_1
 {
@@ -149,7 +101,6 @@ struct Object_140E74070
     void* _unk0x38[1];
 };
 
-extern const NullOptStrc g_0000000145D70113;   // 0x0000000145D70113
 extern const D2OffsetTableStrc gtTowerOffsets;   // 0x0000000145D70490
 
 
@@ -590,7 +541,7 @@ int SKILLS_SrvDo134_SiegeBeastStomp(D2GameStrc* ptGame, UNIT* hUnit, int nSkillI
     D2GAME_RollPhysicalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
     D2GAME_RollElementalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkillId, nSkillLevel);
     int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->aurarangecalc), nSkillId, nSkillLevel);
-    sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, g_0000000145D70113);
+    sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, blz::nullopt);
     return 1;
 }
 

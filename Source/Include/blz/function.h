@@ -1,6 +1,7 @@
 #pragma once
 // blz::function (blz 3.11.4, func_poly.h): the standard library's std::function, on top of bc's callable.
 #include "bc/function.h"
+#include "blz/type_traits.h"
 #include "blz/utility.h"
 
 namespace blz
@@ -40,6 +41,22 @@ public:
         m_func = blz::move(x.m_func);
         return *this;
     }
+    template <class R2, class... Args2>
+    function& operator=(R2 (*f)(Args2...))
+    {
+        if (f != nullptr)
+            m_func = f;
+        else
+            m_func = nullptr;
+        return *this;
+    }
+    template <class F, typename = typename _enable_if<!__is_base_of(function, typename bcDecay<F>::type)>::type>
+    function& operator=(F&& f)
+    {
+        function(blz::forward<F>(f)).swap(*this);
+        return *this;
+    }
+    void swap(function& x) { blz::swap(m_func, x.m_func); }
     explicit operator bool() const { return (bool)m_func; }
     R operator()(Args... args) const
     {

@@ -13,27 +13,22 @@
 #include "D2Common/LevelsPrivate.h"
 #include "D2Common/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145CD68A6
+
 
 struct Array_140A20900;
 struct Array_140A21260;
 struct Buffer;
-struct Class_140387C60;
 struct Class_140A243D0;
-struct Object_1403853E0;
 struct Element_140A20900;
 struct Element_140A21260;
-struct Entry_14027E660;
 struct FJSONUtils;
-struct IAllocator_415AEB00;
-struct Item_14088DDD0;
 struct D2ZoneLevelStrc;
 struct JsonValue;
 struct Object_140354060;
 struct Object_1403558F0;
 struct Object_140355D20;
 struct Object_14035E5A0;
-struct Object_1403852F0;
-struct Object_1403852F0_1;
 struct Object_1403DC950;
 struct D2DesecrateConfigStrc;
 struct Object_140A0CFA0;
@@ -69,11 +64,7 @@ struct Object_140A17310;
 struct Object_140A173F0;
 struct Object_140A175B0;
 struct Object_140A17690;
-struct Object_140A18BF0;
-struct Object_140A1A010;
-struct Object_140A1A010_1;
 struct Object_140A1A970;
-struct Object_14093F4F0;
 struct Object_140A1BFF0;
 struct D2DesecrateDifficultyStrc;
 struct Object_140A1C7B0_1;
@@ -86,7 +77,6 @@ struct Object_140A1CDE0_1;
 struct Object_140A1CDE0_2;
 struct Object_140A1CED0;
 struct Object_140A1CF50_2;
-struct Object_1404819E0;
 struct Object_140A1D0A0_10;
 struct Object_140A1D0A0_11;
 struct Object_140A1D0A0_2;
@@ -148,11 +138,6 @@ struct Array_140A21260
     unsigned long long nSize;                   // 0x08
     unsigned long long nCapacity : 63;          // 0x10
     unsigned long long bFixed : 1;
-};
-struct Class_140387C60
-{
-    void* operator=(void*);   // 0x0000000140387C60
-    void* _unk0x00[1];
 };
 struct Class_140A243D0
 {
@@ -535,7 +520,6 @@ struct sub_0000000149E918A0_Static_in0F100
 
 blz::string sub_0000000140A1FFF0(void* pArg1, const char* szMember);   // 0x0000000140A1FFF0
 // iblis: differs it hands the text back by value
-extern const D2NoValue g_0000000145CD68A6;   // 0x0000000145CD68A6
 // iblis: differs its own type
 extern char g_0000000149E91848[];   // 0x0000000149E91848
 extern D2DesecrateConfigStrc* g_0000000149E918B8;   // 0x0000000149E918B8
@@ -559,10 +543,10 @@ static int sub_0000000140A0EF60(const D2DesecrateConfigStrc* pConfig, int desecr
 static void sDesecrateInitOffline();
 static void* sub_0000000140A0F100(long long nArg1, unsigned char* pArg2);
 static void* sub_0000000140A0F390(long long nArg1);
-static void* sDesecrateGetCurrentZoneBreakStartTime(Object_1403853E0* pArg1, const D2DesecrateConfigStrc* pArg2, long long nArg3);
+static blz::optional<long long> sDesecrateGetCurrentZoneBreakStartTime(const D2DesecrateConfigStrc* pArg2, long long nArg3);
 static bool sub_0000000140A0F5C0(const D2DesecrateConfigStrc* pConfig, long long nNow);
 static void* sub_0000000140A0F660(blz::vector<D2DesecratedZoneStrc>& tZones, blz::vector<D2DesecratedZoneStrc>& tDeprioritized, void* pArg3, void* pArg4, int nArg5, int nArg6);
-static void* sub_0000000140A0F790(Object_1403853E0* pArg1, const D2DesecrateConfigStrc* pArg2, long long nArg3);
+static blz::optional<long long> sub_0000000140A0F790(const D2DesecrateConfigStrc* pArg2, long long nArg3);
 static void* sGetDefaults(unsigned char nArg1, int nArg2);
 static bool sub_0000000140A11550(int** pArg1, int* pArg2);
 static bool sub_0000000140A115A0(Object_140A115A0** pArg1, void* pArg2);
@@ -695,7 +679,7 @@ void* DesecrateGetManualZoneForZoneGroup(int nArg1, void* pArg2, void* pArg3, vo
 }
 
 // 0x0000000140A0D460
-void* DesecrateGetNextZoneStartTime(void* pArg1)
+blz::optional<long long> DesecrateGetNextZoneStartTime()
 {
     void* pLocal1 = sub_0000000140390C30();
     D2DesecrateConfigStrc* pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A0F100((long long)pLocal1, 0);
@@ -705,11 +689,9 @@ void* DesecrateGetNextZoneStartTime(void* pArg1)
         D2DesecrateConfigStrc* pLocal3 = (D2DesecrateConfigStrc*)sub_0000000140A0F390((long long)pLocal1);
         if (!pLocal3)
         {
-            sub_00000001403853E0((Object_1403853E0*)pArg1, *(unsigned char*)&g_0000000145CD68A6);
-            return pArg1;
+            return blz::nullopt;
         }
-        sub_0000000140385380((Object_140385380*)pArg1, (void**)(&pLocal3->startTime));
-        return pArg1;
+        return pLocal3->startTime;
     }
     int nLocal4 = sub_0000000140A0E650(pLocal2, (long long)pLocal1);
     if (nLocal4 < 0)
@@ -724,37 +706,29 @@ void* DesecrateGetNextZoneStartTime(void* pArg1)
     long long pLocal5 = sub_0000000140A0E6C0(pLocal2, nLocal4);
     if (pLocal5 >= pLocal2->endTime)
     {
-        sub_0000000140385380((Object_140385380*)pArg1, (void**)(&pLocal2->endTime));
-        return pArg1;
+        return pLocal2->endTime;
     }
-    sub_0000000140A19810(pArg1, &pLocal5);
-    return pArg1;
+    return pLocal5;
 }
 
 // 0x0000000140A0D5A0
-void* DesecrateGetUpcomingBreakStartTime(void* pArg1)
+blz::optional<long long> DesecrateGetUpcomingBreakStartTime()
 {
     void* pLocal1 = sub_0000000140390C30();
     D2DesecrateConfigStrc* pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A0F100((long long)pLocal1, 0);
     if (!pLocal2)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", "DesecrateGetUpcomingBreakStartTime - No config found.");
-        sub_00000001403853E0((Object_1403853E0*)pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
-    Object_1403853E0 tLocal3;
-    sub_0000000140A0F790((Object_1403853E0*)(&tLocal3), pLocal2, (long long)pLocal1);
+    blz::optional<long long> tStart = sub_0000000140A0F790(pLocal2, (long long)pLocal1);
     pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A0F390(pLocal2->startTime);
-    while (pLocal2 && !(unsigned char)sub_0000000140397E90((D2Record1412C6E60Strc*)(&tLocal3)))
+    while (pLocal2 && !tStart)
     {
-        Object_1403853E0 tLocal4;
-        ((Class_140387C60*)(&tLocal3))->operator=(sub_0000000140A0F790((Object_1403853E0*)(&tLocal4), pLocal2, pLocal2->startTime));
-        sub_0000000140386F50(&tLocal4);
+        tStart = sub_0000000140A0F790(pLocal2, pLocal2->startTime);
         pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A0F390(pLocal2->startTime);
     }
-    sub_00000001403852F0((Object_1403852F0*)pArg1, (Object_1403852F0_1*)(&tLocal3));
-    sub_0000000140386F50(&tLocal3);
-    return pArg1;
+    return tStart;
 }
 
 // 0x0000000140A0D6C0
@@ -776,12 +750,12 @@ int sub_0000000140A0D700(unsigned char nArg1, int nArg2)
 }
 
 // 0x0000000140A0D740
-D2GameOptional sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4)
+blz::optional<int> sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4)
 {
     D2GameDifficultyStrc* pLocal1 = (D2GameDifficultyStrc*)sGetDefaults(nArg2, nArg3);
     if (!pLocal1)
     {
-        return g_0000000145CD68A6;
+        return blz::nullopt;
     }
     auto& tPool = pLocal1->alwaysUniqueModPool;
     if (!tPool.size())
@@ -809,7 +783,7 @@ D2GameOptional sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4)
         }
         nLocal10 -= tLocal14.chance;
     }
-    return g_0000000145CD68A6;
+    return blz::nullopt;
 }
 
 // 0x0000000140A0D9D0
@@ -868,18 +842,16 @@ bool sub_0000000140A0DBC0(int nArg1, void* pArg2, void* pArg3)
 }
 
 // 0x0000000140A0DDB0
-void* DesecrateGetWarnings(void* pArg1)
+blz::optional<blz::vector<D2DesecrateWarningStrc>> DesecrateGetWarnings()
 {
     void* pLocal1 = sub_0000000140390C30();
     D2DesecrateConfigStrc* pLocal2 = (D2DesecrateConfigStrc*)sub_0000000140A0F100((long long)pLocal1, 0);
     if (!pLocal2)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", "DesecrateGetWarnings - No config found.");
-        sub_0000000140A19710(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
-    sub_0000000140A196B0(pArg1, &pLocal2->warnings);
-    return pArg1;
+    return pLocal2->warnings;
 }
 
 // 0x0000000140A0DE30
@@ -1229,7 +1201,7 @@ static void* sub_0000000140A0F390(long long nArg1)
         sDesecrateInitOffline();
     DesecrateConfigPtr tLocal1(*(DesecrateConfigPtr*)g_0000000149E91848);
     D2DesecrateConfigStrc* pLocal2 = nullptr;
-    EarliestZoneTime tLocal3;
+    blz::optional<long long> tEarliest;
     if (tLocal1)
     {
         for (D2DesecrateConfigStrc& tLocal7 : *tLocal1.get())
@@ -1237,9 +1209,9 @@ static void* sub_0000000140A0F390(long long nArg1)
             long long nLocal8 = tLocal7.startTime;
             if (nArg1 >= nLocal8)
                 continue;
-            if (sub_0000000140A1C200(&tLocal3) && *(long long*)sub_0000000140A1C400(&tLocal3) <= nLocal8)
+            if (tEarliest && *tEarliest <= nLocal8)
                 continue;
-            sub_0000000140A10550(&tLocal3, &nLocal8);
+            tEarliest = nLocal8;
             pLocal2 = &tLocal7;
         }
     }
@@ -1247,33 +1219,27 @@ static void* sub_0000000140A0F390(long long nArg1)
 }
 
 // 0x0000000140A0F500
-static void* sDesecrateGetCurrentZoneBreakStartTime(Object_1403853E0* pArg1, const D2DesecrateConfigStrc* pArg2, long long nArg3)
+static blz::optional<long long> sDesecrateGetCurrentZoneBreakStartTime(const D2DesecrateConfigStrc* pArg2, long long nArg3)
 {
     if (pArg2->breakDurationMinutes <= 0)
     {
-        sub_00000001403853E0(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
     int nLocal1 = sub_0000000140A0E650(pArg2, nArg3);
     if (nLocal1 < 0)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", (char const*)"sDesecrateGetCurrentZoneBreakStartTime - Attempting to get the break start time of desecrateNum %d.", nLocal1);
-        sub_00000001403853E0(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
     long long pLocal2 = sub_0000000140A0EF10(pArg2, nLocal1);
-    sub_0000000140A19810(pArg1, &pLocal2);
-    return pArg1;
+    return pLocal2;
 }
 
 // 0x0000000140A0F5C0
 static bool sub_0000000140A0F5C0(const D2DesecrateConfigStrc* pConfig, long long nNow)
 {
-    Object_1403853E0 tLocal1;
-    sDesecrateGetCurrentZoneBreakStartTime((Object_1403853E0*)(&tLocal1), pConfig, nNow);
-    bool bLocal2 = (unsigned char)sub_0000000140397E90((D2Record1412C6E60Strc*)(&tLocal1)) && nNow >= *(long long*)sub_0000000140A261F0(&tLocal1);
-    sub_0000000140386F50(&tLocal1);
-    return bLocal2;
+    const blz::optional<long long> tStart = sDesecrateGetCurrentZoneBreakStartTime(pConfig, nNow);
+    return tStart && nNow >= tStart.value();
 }
 
 // 0x0000000140A0F660
@@ -1294,18 +1260,16 @@ static void* sub_0000000140A0F660(blz::vector<D2DesecratedZoneStrc>& tZones, blz
 }
 
 // 0x0000000140A0F790
-static void* sub_0000000140A0F790(Object_1403853E0* pArg1, const D2DesecrateConfigStrc* pArg2, long long nArg3)
+static blz::optional<long long> sub_0000000140A0F790(const D2DesecrateConfigStrc* pArg2, long long nArg3)
 {
     if (!pArg2)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", (char const*)"DesecrateGetUpcomingBreakStartTime - No config found.");
-        sub_00000001403853E0(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
     if (pArg2->breakDurationMinutes <= 0)
     {
-        sub_00000001403853E0(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
     int nLocal1 = sub_0000000140A0E650(pArg2, nArg3);
     if (nLocal1 < 0)
@@ -1320,17 +1284,14 @@ static void* sub_0000000140A0F790(Object_1403853E0* pArg1, const D2DesecrateConf
     if (nLocal2 > nLocal3)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", (char const*)"DesecrateGetUpcomingBreakStartTime - Could not find valid upcoming break start time. Aborting.");
-        sub_00000001403853E0(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
     if (nLocal3 >= pArg2->endTime)
     {
         sub_0000000140A0E4D0((void*)"Desecrate", (char const*)"DesecrateGetUpcomingBreakStartTime - Next break time on this config is past the end time. Aborting.");
-        sub_00000001403853E0(pArg1, *(unsigned char*)&g_0000000145CD68A6);
-        return pArg1;
+        return blz::nullopt;
     }
-    sub_0000000140A19810(pArg1, &nLocal3);
-    return pArg1;
+    return nLocal3;
 }
 
 // 0x0000000140A0F910

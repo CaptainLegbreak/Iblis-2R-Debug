@@ -667,9 +667,9 @@ struct Object_140BE0A10
 
 struct D2RealmStrc
 {
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
+    unsigned char n00 = 0;                  // 0x00
+    bool n01 = false;                       // 0x01
+    bool n02 = false;                       // 0x02
 };
 
 struct Object_140EB48A0

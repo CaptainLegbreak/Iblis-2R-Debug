@@ -22,6 +22,9 @@ struct aligned_storage
     };
 };
 
+template <bool B> struct _enable_if {};
+template <> struct _enable_if<true> { typedef void type; };
+
 template <class T> struct is_arithmetic : false_type {};
 template <> struct is_arithmetic<bool> : true_type {};
 template <> struct is_arithmetic<char> : true_type {};

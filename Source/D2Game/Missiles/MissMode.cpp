@@ -17,38 +17,20 @@
 #include "D2Game/MissilesPrivate.h"
 #include "D2Game/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D1DE1F
+
 
 struct D2AddToListStrc;
-struct D2AnimSeqTxt;
-struct D2AreaHitStrc;
-struct D2DrlgActStrc;
-struct DRLG_ROOM;
 struct D2DynamicPathStrc;
-struct D2EventTimerQueueStrc;
-struct D2FirstFiredStrc;
-struct D2GfxLightStrc;
-struct D2HoverTextStrc;
-struct D2InventoryStrc;
 struct D2LayerStatStrc;
 struct D2LinkCollideStrc;
-struct D2LinkFiredStrc;
 struct D2MissileCollisionStrc;
 struct D2MissileGroupStrc;
 struct D2MissileHitArgsStrc;
-struct D2MonsterDataStrc;
-struct D2NextFiredStrc;
-struct D2NpcControlStrc;
-struct D2ObjectControlStrc;
-struct D2ObjectDataStrc;
 struct D2ObjectOperateStrc;
-struct D2OptionalAreaStrc;
-struct D2PairStrc;
 struct D2PierceStrc;
 struct D2PulseStrc;
-struct D2QuestInfoStrc;
 struct D2StatEx;
-struct D2StatListExStrc;
-struct D2UnitEventStrc;
 struct D2UnitFoundStrc;
 struct D2UnitListStrc;
 struct D2UnitListStrc_MISSMODE_SrvHit_FireAtUnitsAround;
@@ -57,7 +39,6 @@ struct D2UnknownStrc;
 struct DamageCallbackStorage;
 struct D2GameStrc;
 struct MissileParams;
-struct NullOptStrc;
 struct Object_14063B800_1;
 struct TStats;
 struct Object_1409F7650_1;
@@ -109,7 +90,6 @@ struct Object_140C44550_2;
 struct Object_140BF9CF0_3;
 struct Object_140C44720;
 struct Object_140C4FD10;
-struct Object_140C45F70;
 struct Object_140C45F70_1;
 struct Object_140C4FC50;
 struct Object_140C4FC50_1;
@@ -144,7 +124,6 @@ struct Object_140C54270;
 struct Object_140E770C0_1;
 struct ROOM;
 struct Unit;
-struct sub_0000000140C02660_Arg;
 
 enum class Byte : unsigned char {};
 enum class D2DataSet : unsigned char
@@ -168,23 +147,6 @@ struct D2AddToListStrc
 
     D2AddToListStrc(D2UnitListStrc& tList);   // 0x0000000140C4FB40
 };
-struct D2AreaHitStrc
-{
-    int nCastId;                            // 0x00
-    int nFrames;                            // 0x04
-    UNIT* hOwner;                           // 0x08
-    int nSkillId;                           // 0x10
-
-    D2AreaHitStrc();   // 0x0000000140C50750
-};
-struct D2FirstFiredStrc
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-
-    D2FirstFiredStrc(UNIT*& hTarget, bool& bFlag, UNIT*& hFrom);   // 0x0000000140C4FEE0
-};
 struct D2LayerStatStrc
 {
     int nLayerStat;                         // 0x00
@@ -197,14 +159,6 @@ struct D2LinkCollideStrc
     int n08;                                // 0x08
 
     D2LinkCollideStrc();                    // 0x0000000140C507A0
-};
-struct D2LinkFiredStrc
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-
-    D2LinkFiredStrc(UNIT*& hMissile, UNIT*& hTarget, UNIT*& hOwner);   // 0x0000000140C4FDF0
 };
 struct D2HomingFilterStrc
 {
@@ -245,15 +199,6 @@ struct D2MissileHitArgsStrc
     UNIT* pAttacker;                        // 0x08
     D2DamageStrc tDamage;                   // 0x10
 };
-struct D2NextFiredStrc
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-    void* p18;                              // 0x18
-
-    D2NextFiredStrc(UNIT*& hTarget, bool& bFlag, UNIT*& hFrom, int& nCount);   // 0x0000000140C4FFD0
-};
 struct D2ObjectOperateStrc
 {
     D2GameStrc* ptGame;                     // 0x00
@@ -261,22 +206,6 @@ struct D2ObjectOperateStrc
     UNIT* hOperator;                        // 0x10
     void* ptSeed;                           // 0x18
     int nClassId;                           // 0x20
-};
-struct D2OptionalAreaStrc
-{
-    double anArea[3];                       // 0x00
-    bool bHasValue;                         // 0x18
-
-    D2OptionalAreaStrc();                   // 0x0000000140C02680
-    D2OptionalAreaStrc(NullOptStrc tNullOpt);   // 0x0000000140C02660
-    D2OptionalAreaStrc(const D2OptionalAreaStrc& tOther);   // 0x0000000140C025D0
-    D2OptionalAreaStrc& operator=(const D2AreaHitStrc& tHit);   // 0x0000000140C4D730
-    ~D2OptionalAreaStrc();                  // 0x0000000140C028F0
-};
-struct D2PairStrc
-{
-    void* pFirst;                           // 0x00
-    void* pSecond;                          // 0x08
 };
 struct D2PierceStrc
 {
@@ -356,10 +285,6 @@ struct MissileParams
     int n70;                                // 0x70
     char _unk0x74[0x10];
     char tLink[20];                         // 0x84
-};
-struct NullOptStrc
-{
-    char _unk0x00[0x1];
 };
 struct Object_14063B800_1
 {
@@ -822,12 +747,6 @@ struct Object_140E770C0_1
     int n144;                               // 0x144
     unsigned char n148;                     // 0x148
 };
-struct sub_0000000140C02660_Arg
-{
-    sub_0000000140C02660_Arg(unsigned char);   // 0x0000000140C02660
-    sub_0000000140C02660_Arg(const sub_0000000140C02660_Arg&);
-    char _unk0x00[0x20];
-};
 struct sub_0000000140C50720_Flags
 {
     bool bFirst;
@@ -848,7 +767,6 @@ extern unsigned char gbMinimumDamage;   // 0x0000000149EA96B2
 extern char g_00000001499C88E8[];   // 0x00000001499C88E8
 extern int g_0000000145D21D40[];   // 0x0000000145D21D40
 extern int g_0000000145D21E80[];   // 0x0000000145D21E80
-extern const NullOptStrc g_0000000145D1DE1F;   // 0x0000000145D1DE1F
 extern int g_0000000145D222D0[];   // 0x0000000145D222D0
 extern int g_0000000145D22330[];   // 0x0000000145D22330
 extern int g_0000000145D22388[];   // 0x0000000145D22388
@@ -2983,7 +2901,7 @@ int sub_0000000140C37150(D2GameStrc* pArg1, UNIT* pArg2, int nDelay, int nRadius
             nLocal10 = GetUnitCastId(pLocal6);
             ((void(*)(UNIT*, int))UnitSetCastId)(pLocal6, GetUnitCastId(pArg2));
         }
-        ((int(*)(void*, void*, int, int, int, void*, int, sub_0000000140C02660_Arg))sub_0000000140BF3B60)(pArg1, pArg2, 0, 0, nRadius, &tLocal8, pLocal5->aurafilter, sub_0000000140C02660_Arg((*(unsigned char*)&g_0000000145D1DE1F)));
+        sub_0000000140BF3B60((D2GameStrc*)pArg1, (UNIT*)pArg2, 0, 0, nRadius, (D2DamageStrc*)&tLocal8, pLocal5->aurafilter, blz::nullopt);
         if (pLocal6)
             ((void(*)(UNIT*, int))UnitSetCastId)(pLocal6, nLocal10);
         sub_0000000140BC19B0((Object_140BC19B0*)(&tLocal8));
@@ -3443,7 +3361,7 @@ int MISSMODE_SrvHit01_Fireball_ExplodingArrow_FreezingArrowExplosion(D2GameStrc*
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     tDamage.nSkillId = MISSILE_GetSkill(hMissile);
     sub_0000000140C315D0(ptGame, hMissile, hTarget, &tDamage);
-    D2OptionalAreaStrc tArea;
+    blz::optional<D2AreaHitStrc> tArea;
     unsigned int dwFilter = 0;
     if (ptMissilesTxt->NextHit)
     {
@@ -3491,7 +3409,7 @@ int MISSMODE_SrvHit24_PantherPotOrange(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-    sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F);
+    sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt);
     UnitSetCastId(hOwner, nOldCastId);
     return 1;
 }
@@ -3548,7 +3466,7 @@ int MISSMODE_SrvHit_AreaDamageWithLength(D2GameStrc* ptGame, UNIT* hMissile, UNI
     tDamage.nHitClass = 96;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-    sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F);
+    sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt);
     UnitSetCastId(hOwner, nOldCastId);
     return 1;
 }
@@ -3602,7 +3520,7 @@ int MISSMODE_SrvHit44_ExplodingJavelin(D2GameStrc* ptGame, UNIT* hMissile, UNIT*
     tDamage.dwHitFlags |= ptMissilesTxt->HitFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-    if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
+    if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt))
     {
         UnitSetCastId(hOwner, nOldCastId);
         return 3;
@@ -3774,7 +3692,7 @@ int MISSMODE_SrvHit09_ImmolationArrow(D2GameStrc* ptGame, UNIT* hMissile, UNIT* 
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-    sub_0000000140BF3B60(ptGame, hOwner, UnitGetGameX(hMissile), UnitGetGameY(hMissile), nRange, &tDamage, 0, g_0000000145D1DE1F);
+    sub_0000000140BF3B60(ptGame, hOwner, UnitGetGameX(hMissile), UnitGetGameY(hMissile), nRange, &tDamage, 0, blz::nullopt);
     UnitSetCastId(hOwner, nOldCastId);
     return 3;
 }
@@ -3975,7 +3893,7 @@ int MISSMODE_SrvHit13_GlacialSpike_HellMeteorDown(D2GameStrc* ptGame, UNIT* hMis
         nOldCastId = GetUnitCastId(hOwner);
         UnitSetCastId(hOwner, GetUnitCastId(hMissile));
     }
-    if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
+    if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt))
     {
         if (hOwner)
             UnitSetCastId(hOwner, nOldCastId);
@@ -4107,7 +4025,7 @@ int MISSMODE_SrvHit14_MeteorCenter_CatapultMeteor_RoyalStrikeMeteor(D2GameStrc* 
     int nResult = 1;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-    if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
+    if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt))
         nResult |= 2;
     UnitSetCastId(hOwner, nOldCastId);
     if (((short*)&ptMissilesTxt->nHitSubMissile)[0] >= 0)
@@ -5028,7 +4946,7 @@ int MISSMODE_SrvHit47_MoltenBoulder(D2GameStrc* ptGame, UNIT* hMissile, UNIT* hT
         tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
         int nOldCastId = GetUnitCastId(hOwner);
         UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-        if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F))
+        if (!sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt))
             nResult |= 2;
         UnitSetCastId(hOwner, nOldCastId);
         int nFires = ptMissilesTxt->sHitPar[1] < 1 ? 1 : ptMissilesTxt->sHitPar[1];
@@ -5242,7 +5160,7 @@ int MISSMODE_SrvHit56_ArmageddonControl(D2GameStrc* ptGame, UNIT* hMissile, UNIT
     tDamage.wResultFlags |= ptMissilesTxt->ResultFlags;
     int nOldCastId = GetUnitCastId(hOwner);
     UnitSetCastId(hOwner, GetUnitCastId(hMissile));
-    sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, g_0000000145D1DE1F);
+    sub_0000000140BF3B60(ptGame, hOwner, nX, nY, nRange, &tDamage, 0, blz::nullopt);
     UnitSetCastId(hOwner, nOldCastId);
     if (((short*)&ptMissilesTxt->nHitSubMissile)[0] >= 0)
         D2GAME_CreateMissile(ptGame, hOwner, nSkillId, nLevel, GetUnitCastId(hMissile), ((short*)&ptMissilesTxt->nHitSubMissile)[0], nX, nY);

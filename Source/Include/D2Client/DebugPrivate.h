@@ -357,7 +357,6 @@ struct Tag_1405DF2C0;
 struct Unk_14113A160;
 struct Unk_1411BA7E0;
 struct sub_0000000140345800_Object;
-struct sub_0000000140379C10_Arg;
 struct sub_00000001403BB7C0_State;
 struct sub_00000001403C2B10_Allocator;
 struct sub_00000001403C2B10_Element;
@@ -2410,7 +2409,6 @@ void sub_00000001416D4C10(int, int, void*, ...);   // 0x00000001416D4C10
 void sub_00000001416D4E60(int, int, void*, ...);   // 0x00000001416D4E60
 void* sub_00000001416F7360(void*);   // 0x00000001416F7360
 void* sub_00000001416FE240();   // 0x00000001416FE240
-void sub_00000001419694D0(int, sub_0000000140379C10_Arg);   // 0x00000001419694D0
 void* sub_0000000141999910(void*, void*, unsigned char);   // 0x0000000141999910
 void* GetSaveFile(Object_141999910*, void*, unsigned char);   // 0x0000000141999A30
 bool sub_00000001419A9530(void*, unsigned int);   // 0x00000001419A9530

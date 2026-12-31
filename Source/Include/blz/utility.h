@@ -13,6 +13,14 @@ template <class T>
 constexpr T&& forward(typename _remove_reference<T>::type& x) noexcept { return static_cast<T&&>(x); }
 
 template <class T>
+void swap(T& a, T& b)
+{
+    T t = blz::move(a);
+    a = blz::move(b);
+    b = blz::move(t);
+}
+
+template <class T>
 void _unused(T&) {}
 
 template <unsigned long long... I> struct index_sequence {};

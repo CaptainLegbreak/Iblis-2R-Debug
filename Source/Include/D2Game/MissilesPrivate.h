@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Game/AreaHit.h"
 #include "bc/function.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Missiles share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -25,7 +26,6 @@ struct D2DynamicPathStrc;
 struct D2LinkCollideStrc;
 struct D2MissilePacketStrc;
 struct D2ObjectOperateStrc;
-struct D2OptionalAreaStrc;
 struct D2UnitFoundStrc;
 struct UNIT;
 struct D2UnknownStrc;
@@ -437,7 +437,7 @@ void SKILLS_CreateMissilePattern(D2GameStrc*, int, void*);   // 0x0000000140BF23
 UNIT* D2GAME_SummonPet(D2GameStrc*, D2SummonStrc*);   // 0x0000000140BF2F90
 void* SKILLS_FindNextAuraTarget(void*, void*, int, int, int, int, int, void*);   // 0x0000000140BF3790
 int sub_0000000140BF38C0(UNIT*, int, int, int, void*, void*, void*);   // 0x0000000140BF38C0
-int sub_0000000140BF3B60(D2GameStrc*, UNIT*, int, int, int, D2DamageStrc*, unsigned int, D2OptionalAreaStrc);   // 0x0000000140BF3B60
+int sub_0000000140BF3B60(D2GameStrc*, UNIT*, int, int, int, D2DamageStrc*, unsigned int, blz::optional<D2AreaHitStrc>);   // 0x0000000140BF3B60
 int sub_0000000140BF3CB0(UNIT*, UNIT*, int);   // 0x0000000140BF3CB0
 void sub_0000000140BF3D90(void*, UNIT*, int, int, int, int, void*, void*, int, void*, int);   // 0x0000000140BF3D90
 void SKILLS_ApplyAreaEffectAtCoordinates(void*, int, int, int, void*, int, int, void*);   // 0x0000000140BF44B0

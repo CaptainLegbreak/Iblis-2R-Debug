@@ -13,16 +13,16 @@
 #include "D2Game/SkillsPrivate.h"
 #include "D2Game/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D6DC03
+
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
 struct D2ChargeStatesStrc;
-struct D2OptionalAreaStrc;
 struct D2SkillHitStrc;
 struct UNIT;
 struct D2GameStrc;
 struct MissileParams;
-struct NullOptStrc;
 struct TStats;
 struct Object_140BC19B0;
 struct Object_140C25E40;
@@ -39,24 +39,10 @@ struct D2ChargeStatesStrc
     short* begin();   // 0x000000014070C780
     short* end();   // 0x0000000140420460
 };
-struct D2OptionalAreaStrc
-{
-    double anArea[3];                       // 0x00
-    bool bHasValue;                         // 0x18
-
-    D2OptionalAreaStrc& operator=(const D2OptionalAreaStrc& tOther);   // 0x0000000140C00350
-    D2OptionalAreaStrc(NullOptStrc tNullOpt);   // 0x0000000140C02660
-    D2OptionalAreaStrc(const D2OptionalAreaStrc& tOther);
-    ~D2OptionalAreaStrc();   // 0x0000000140C028F0
-};
 struct D2SkillHitStrc
 {
     char _unk0x00[0x24];
     unsigned char bHit;                     // 0x24
-};
-struct NullOptStrc
-{
-    char _unk0x00[0x1];
 };
 struct Object_140E57310
 {
@@ -78,7 +64,6 @@ struct Object_140E58FD0_1
     unsigned char gameVersion;              // 0x106
 };
 
-extern const NullOptStrc g_0000000145D6DC03;   // 0x0000000145D6DC03
 
 
 static int sub_0000000140E59E10(D2GameStrc* ptGame, void* pArg2, UNIT* pArg3, int nArg4, int nArg5, int nArg6);
@@ -722,7 +707,7 @@ int SKILLS_SrvDo145_PeriodicAreaDamage(D2GameStrc* ptGame, UNIT* hUnit, int nSki
     D2GAME_RollElementalDamage(hUnit, (D2DamageStrc*)(&tDamage), nSkill, nLevel);
     tDamage.wResultFlags |= ptSkill->ResultFlags;
     tDamage.dwHitFlags |= ptSkill->HitFlags;
-    sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, ptSkill->aurafilter, g_0000000145D6DC03);
+    sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, ptSkill->aurafilter, blz::nullopt);
     return 1;
 }
 

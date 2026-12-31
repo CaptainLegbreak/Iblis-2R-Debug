@@ -3,28 +3,8 @@
 // its keys (ReadDesecratedZonesConfig.h) and the debug reader by its labels ("DesecrateDiff#BoundMin"); heraldTiers, uniqueMod, zones and desecrated are in
 // asserts too. The inline capacities come from the constructors, and each record's size from what copies or makes it.
 
+#include "blz/optional.h"
 #include "blz/vector.h"
-
-// What says "nothing" to an optional.
-struct D2NoValue
-{
-    unsigned char n00;                      // 0x00
-};
-// A number, or none.
-struct D2GameOptional
-{
-    D2GameOptional(D2NoValue tNone);   // 0x0000000140A197F0
-    D2GameOptional(int&& nValue);   // 0x0000000140A19730
-    D2GameOptional(const int& nValue);   // 0x0000000140A19790
-    ~D2GameOptional();   // 0x0000000140386F30
-    D2GameOptional& operator=(D2GameOptional&& tOther);   // 0x0000000140BA3300
-    // iblis: differs its own type
-    bool HasValue() const;   // 0x0000000140BC4500
-    int& Value();   // 0x0000000140BC4C00
-
-    alignas(int) unsigned char aValue[4];   // 0x00
-    bool bHasValue;                         // 0x04
-};
 
 // A zone's id: a hash and the text it is of.
 struct D2ZoneIdStrc

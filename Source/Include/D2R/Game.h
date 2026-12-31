@@ -81,7 +81,6 @@ struct D2NpcControlStrc
 };
 // What waits for the telemetry's answer, by the number the clock gave it: called with whether it was kept.
 typedef blz::list<blz::pair<long long, blz::function<void(bool)>>> D2GameEvents;
-extern const D2NoValue g_0000000145D01E7E;   // 0x0000000145D01E7E
 // The terror zones' part of a game. Its start and size are the game's constructor's; the name is Blizzard's (game->desecratedZonesData.heraldTier).
 struct D2DesecratedLevelStrc;
 struct D2DesecratedZonesDataStrc
@@ -90,7 +89,7 @@ struct D2DesecratedZonesDataStrc
     blz::embedded_vector<D2QueuedLevelStrc, 40> queuedLevels;   // 0x01F08
     unsigned int heraldTokens = 0;          // 0x14DA0
     int heraldTier = 1;                     // 0x14DA4
-    D2GameOptional alwaysUniqueMod = g_0000000145D01E7E;// 0x14DA8  drawn once for a game (0x140A0D740)
+    blz::optional<int> alwaysUniqueMod = blz::nullopt;// 0x14DA8  drawn once for a game (0x140A0D740)
     D2DesecratedLevelStrc* begin();   // 0x0000000140C94130
     D2DesecratedLevelStrc* end();   // 0x0000000140C94170
 };

@@ -711,6 +711,15 @@ without one, each case has its own. So when only the table differs, a string or 
 - **Storm's Archive is C++14, the rest of Storm C++17** (Killshot's hint, tested): every matched function compiled once more under the other standard. Source/Storm/Archive: 206 match only as C++14, none only as C++17,
   443 as both. Source/Storm/Os and Source/Storm/Storm: 31 match only as C++17. Their 24 that match only as C++14 so far are written in a way that hides it; look for the C++17 form there.
 
+### 2026-12-31, claude
+
+- **`blz::optional`** (`blz/optional.h`): the value's room is `aligned_storage<sizeof(T), alignof(T)>`, then `m_init`. With a plain char array in its place a local can stand 8 bytes off (0x140CE5730).
+- **Assigning to an optional makes a temporary and swaps**; a value that is built in place is `x.emplace(...)`, which starts with `reset`. `mov [x+N], 1` first and then the value is the constructor from a value.
+- **Which line the assert has says how the value was read**: `->` 221 const, 228; `*` 236 const, 243, 250 for a temporary; `value()` 277 const, 284, 291 for a temporary. A const line for a local means that the local is const.
+- `has_value()` and `if (x)` are two functions of the program; the asserts' texts say which one it was.
+- Passing an optional on without a call of `move` before its constructor is a copy, `f(tMessage)`, even where the original goes away afterwards.
+- `f = nullptr` on a `blz::function` that is given a pointer to a function: the assignment asks whether the pointer is null first (0x140379EA0); a lambda goes through a temporary and `swap` (0x14037A220).
+
 ## From a C++14 source to a C++17 file
 
 C++17 fixes the order: the called function first, then the arguments; in an assignment the right side first. What was several statements in a C++14 source is often one expression in Blizzard's.

@@ -14,48 +14,20 @@
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D6C383
+
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
-struct D2AnimDataRecordStrc;
-struct D2AnimSeqTxt;
-struct D2ArenaStrc;
-struct D2ClientInfoStrc;
-struct D2CltUnitEventStrc;
-struct D2CombatStrc;
-struct D2CriticalSectionStrc;
-struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2EventStrc;
-struct D2EventTimerQueueStrc;
-struct D2GameLinkStrc;
-struct D2GfxLightStrc;
 struct D2HealPotionStrc;
-struct D2HoverTextStrc;
-struct D2InactiveUnitListStrc;
 struct D2InventoryStrc;
-struct D2ItemDataStrc;
-struct D2MissileDataStrc;
-struct D2MonsterDataStrc;
-struct D2NpcControlStrc;
-struct D2ObjectControlStrc;
-struct D2ObjectDataStrc;
-struct D2OptionalAreaStrc;
-struct D2PacketListStrc;
-struct D2PartyControlStrc;
-struct D2QuestChainStrc;
-struct D2QuestInfoStrc;
 struct D2StatListExStrc;
-struct D2TargetNodeStrc;
-struct D2TimerArgStrc;
-struct D2UnitEventStrc;
-struct D2UnitGfxDataStrc;
 struct D2UnitLevelSettingsStrc;
-struct D2UnitPacketListStrc;
 struct UNIT;
 struct D2GameStrc;
 struct MissileParams;
-struct NullOptStrc;
 struct TStats;
 struct Object_140BC19B0;
 struct Object_140E3EE50;
@@ -81,24 +53,9 @@ struct D2EventStrc
     int n24;                                // 0x24
     int n28;                                // 0x28
 };
-struct D2GameLinkStrc
-{
-    D2GameLinkStrc* pPrevLink;              // 0x00
-    D2GameStrc* pNext;                      // 0x08
-};
 struct D2HealPotionStrc
 {
     int anItemCode[3];                      // 0x00
-};
-struct D2OptionalAreaStrc
-{
-    double anArea[3];                       // 0x00
-    bool bHasValue;                         // 0x18
-
-    D2OptionalAreaStrc& operator=(const D2OptionalAreaStrc& tOther);   // 0x0000000140C00350
-    D2OptionalAreaStrc(NullOptStrc tNullOpt);   // 0x0000000140C02660
-    D2OptionalAreaStrc(const D2OptionalAreaStrc& tOther);
-    ~D2OptionalAreaStrc();   // 0x0000000140C028F0
 };
 struct D2UnitLevelSettingsStrc
 {
@@ -106,10 +63,6 @@ struct D2UnitLevelSettingsStrc
     unsigned char nDataSet = 0;             // 0x01
     int nField04 = 0;                       // 0x04
     GameType nField08 = GameType::Local;    // 0x08
-};
-struct NullOptStrc
-{
-    char _unk0x00[0x1];
 };
 struct Object_140E3EE50
 {
@@ -155,7 +108,6 @@ struct Object_140E416B0
 };
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern const NullOptStrc g_0000000145D6C383;   // 0x0000000145D6C383
 extern int sgnHealPotionTblSize;   // 0x00000001499E1464
 extern D2HealPotionStrc gtHealPotionTbl[];   // 0x00000001499E13B0
 
@@ -1062,7 +1014,7 @@ int SKILLS_SrvDo077_Leap(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
             D2DamageStrc tDamage = {};
             tDamage.wResultFlags = 9;
             int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->calc[0]), nSkillId, nSkillLevel);
-            sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, g_0000000145D6C383);
+            sub_0000000140BF3B60(ptGame, hUnit, 0, 0, nRange, &tDamage, 0, blz::nullopt);
         }
         return 1;
     }

@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Common/MessageQueue.h"
 #include "D2R/ProgramTypes.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
@@ -35,10 +36,8 @@ struct D2ElementVector_140C8BE80;
 struct D2EventTablePtr;
 struct D2GameCallback;
 struct D2InventoryStrc;
-struct D2LocalMsg;
 struct D2MsgServerStrc;
 struct D2GameStrc;
-struct D2QueuedMsg;
 struct D2RealmStrc;
 struct D2SkillRowStrc;
 struct D2SkillRowsStrc;
@@ -395,8 +394,6 @@ void* sub_0000000140BA1140(void* pArg1, void* pArg2);   // 0x0000000140BA1140
 void* EventTable_Construct(void* pArg1);   // 0x0000000140BA1230
 void* sub_0000000140BA1A80(Object_140BA1A80* pArg1, void* pArg2);   // 0x0000000140BA1A80
 void* sub_0000000140BA1BC0(void* pArg1, int nArg2);   // 0x0000000140BA1BC0
-void* sub_0000000140BA2140(Object_140B97BE0* pArg1, void* pArg2);   // 0x0000000140BA2140
-void* sub_0000000140BA21B0(Object_140B97BE0* pArg1, unsigned char nArg2);   // 0x0000000140BA21B0
 void* sub_0000000140BA21D0(Object_140BA21D0* pArg1);   // 0x0000000140BA21D0
 void* sub_0000000140BA2280(Object_140BA2280* pArg1, unsigned char nArg2, Object_140BA2280_1* pArg3);   // 0x0000000140BA2280
 void* sub_0000000140BA2620(Object_140BA2620* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140BA2620
@@ -406,9 +403,8 @@ bool sub_0000000140BA38E0(void* pArg1, void* pArg2);   // 0x0000000140BA38E0
 void* sub_0000000140BA3A40(Object_140BA3A40* pArg1, void* pArg2);   // 0x0000000140BA3A40
 D2GameStrc* CreateNewGame(Object_140BA3BA0* pArg1, void* pArg2);   // 0x0000000140BA3BA0
 bool sub_0000000140BA3D80(Object_140B97BE0* pArg1);   // 0x0000000140BA3D80
-void* sub_0000000140BA3FD0(Object_140B97BE0* pArg1);   // 0x0000000140BA3FD0
 void CleanupList_SetEntryResult(void* pArg1, unsigned char nArg2);   // 0x0000000140BA4D10
-void* sub_0000000140BA5150(Object_140B97BE0* pArg1, int nArg2);   // 0x0000000140BA5150
+blz::optional<D2RealmStrc> sub_0000000140BA5150(int nCode);   // 0x0000000140BA5150
 int sub_0000000140BA54F0(D2RealmStrc* pArg1);   // 0x0000000140BA54F0
 void sub_0000000140BA69F0(Object_140BA1A80* pArg1, Object_140BA69F0_1* pArg2);   // 0x0000000140BA69F0
 void sub_0000000140BA6F50(void* pArg1, void* pArg2);   // 0x0000000140BA6F50
@@ -810,7 +806,7 @@ void sub_0000000140A0A420(unsigned char, void*, void*, int, float, int);   // 0x
 void sub_0000000140A0A630(void*, void*, void*, void*);   // 0x0000000140A0A630
 bool sub_0000000140A0AA70(void*);   // 0x0000000140A0AA70
 void* DesecrateGetCurrentScheduledZone(void*);   // 0x0000000140A0CEC0
-D2GameOptional sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
+blz::optional<int> sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
 void* sub_0000000140A0D9D0(D2ZoneLevelStrc*, unsigned char, int);   // 0x0000000140A0D9D0
 bool sub_0000000140A0DB40(unsigned char, int, unsigned char);   // 0x0000000140A0DB40
 void* sub_0000000140A18BF0(Object_140A18BF0*);   // 0x0000000140A18BF0

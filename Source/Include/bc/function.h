@@ -260,6 +260,11 @@ public:
     bcFunction(F&& f) : Base(static_cast<F&&>(f)) {}
     bcFunction& operator=(const bcFunction& f) { return this->Assign(f); }
     bcFunction& operator=(bcFunction&& f) { return this->Assign(bcMove(f)); }
+    bcFunction& operator=(decltype(nullptr))
+    {
+        this->Clear();
+        return this->Self();
+    }
     template <class F>
     bcFunction& operator=(F&& f)
     {

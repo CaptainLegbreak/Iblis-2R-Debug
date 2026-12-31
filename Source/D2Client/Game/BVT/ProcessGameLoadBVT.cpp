@@ -10,6 +10,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "intrin.h"
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "D2Client/FrontEndCharacterIndex.h"
 #include "D2Client/BVTPrivate.h"
 #include "D2Client/Types.h"
 
@@ -23,7 +24,6 @@ struct Object_140787BD0;
 struct D2FrontEndCharacterStrc;
 struct Object_14078B590;
 struct Object_1419CFBB0;
-struct Value_140F54600;
 
 enum class Byte : unsigned char {};
 
@@ -88,15 +88,6 @@ struct Object_14078B590
     short _unk0x16;
     void* _unk0x18[4];
 };
-struct Value_140F54600
-{
-    Value_140F54600(void*);   // 0x0000000140F54600
-    // iblis: differs a constructor
-    ~Value_140F54600();   // 0x0000000140787B80
-    // iblis: differs a destructor
-    void* _unk0x00;
-    char _unk0x08[16];
-};
 
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 
@@ -154,7 +145,7 @@ void sub_00000001407731A0()
         { []() { sub_00000001408CF780(1); }, 3000 },
         { [szName, nClass]() {
             sub_00000001408CFA80((void*)szName, nClass, 0, 0);
-            sub_00000001408CF2C0((void*)szName);
+            sub_00000001408CF2C0(szName);
         }, 3000 },
         { []() { sub_00000001408CF460(); }, 3000 },
         { [nClass]() { ((int(*)(int))sub_00000001408CF8D0)(nClass); }, 3000 } };
@@ -175,7 +166,7 @@ void sub_0000000140773410()
         { []() { sub_00000001408CF780(1); }, 3000 },
         { [szName, nClass]() {
             sub_00000001408CFA80((void*)szName, nClass, 1, 1);
-            sub_00000001408CF2C0((void*)szName);
+            sub_00000001408CF2C0(szName);
         }, 3000 },
         { []() {
             if (sub_0000000140336690())
@@ -206,7 +197,7 @@ void sub_00000001407736D0()
         { []() { sub_00000001408CF780(1); }, 3000 },
         { [szName, nClass]() {
             sub_00000001408CFA80((void*)szName, nClass, 0, 0);
-            sub_00000001408CF2C0((void*)szName);
+            sub_00000001408CF2C0(szName);
         }, 3000 },
         { []() {
             if (sub_0000000140336690())
@@ -241,7 +232,7 @@ void sub_00000001407736D0()
         }, 3000 },
         { [szName]() {
 #line 138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-            BC_ASSERT_TEXT(!sub_0000000140790B80((void*)&(const Value_140F54600&)Value_140F54600((void*)szName)), "!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()");
+            BC_ASSERT_TEXT(!sub_0000000140F54600(szName).has_value(), "!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()");
         }, (long long)Duration_1403430C0(6000, 0).sub_0000000140347B40() } };
     sub_00000001408CD2A0(tSteps, true);
 }
@@ -265,7 +256,7 @@ void sub_00000001407739C0()
                     void* pLocal1 = sub_000000014033DC20((void*)&sName);
                     void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
                     sub_00000001408CFC20(pLocal2, pLocal1);
-                    sub_00000001408CF2C0(sub_000000014033DC20((void*)&sGameVersion));
+                    sub_00000001408CF2C0((const char*)sub_000000014033DC20((void*)&sGameVersion));
                 }, 3000 },
                 { []() { sub_00000001408CF500(0); }, 3000 },
                 { [sName]() {
@@ -332,7 +323,7 @@ void sub_0000000140773AE0()
                         void* pLocal1 = sub_000000014033DC20((void*)&sName);
                         void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
                         sub_00000001408CFC20(pLocal2, pLocal1);
-                        sub_00000001408CF2C0(sub_000000014033DC20((void*)&sGameVersion));
+                        sub_00000001408CF2C0((const char*)sub_000000014033DC20((void*)&sGameVersion));
                     }, 3000 },
                     { []() { sub_00000001408CF500(0); }, 3000 },
                     { []() { sub_00000001408CF9E0(); }, 3000 },
@@ -344,7 +335,7 @@ void sub_0000000140773AE0()
                 BVTSteps tSteps = {
                     { []() { sub_00000001408CF8B0(); }, 3000 },
                     { [sGameVersion, sName]() {
-                        D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20((void*)&sGameVersion));
+                        D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380((const char*)sub_000000014033DC20((void*)&sGameVersion));
                         if (pLocal1 && (*(E8*)&pLocal1->gameVersion) == (E8)1)
                         {
                             LogWrite("Bvt", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 289, "Converting from Classic to Expansion: %s", sub_000000014033DC20((void*)&sName));
@@ -360,7 +351,7 @@ void sub_0000000140773AE0()
                 BVTSteps tSteps = {
                     { []() { sub_00000001408CF8B0(); }, 3000 },
                     { [sGameVersion, sName]() {
-                        D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20((void*)&sGameVersion));
+                        D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380((const char*)sub_000000014033DC20((void*)&sGameVersion));
                         if (pLocal1)
                         {
                             if (Byte(pLocal1->gameVersion) == Byte(2))
@@ -379,7 +370,7 @@ void sub_0000000140773AE0()
                 s_tSteps.insert(s_tSteps.end(), tSteps.begin(), tSteps.end());
             }
             s_tSteps.push_back(DebugMacroStep([sGameVersion, sName]() {
-                D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20((void*)&sGameVersion));
+                D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380((const char*)sub_000000014033DC20((void*)&sGameVersion));
 #line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
                 BC_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
             }, 3000));
@@ -474,10 +465,6 @@ struct String_140335510_in88B40
     String_140335510_in88B40(const String_140335510_in88B40&);
     ~String_140335510_in88B40();   // 0x0000000140335510
     void* _unk0x00[4];
-};
-struct Name_14078A060_in88B40
-{
-    const char* p00;                    // 0x00
 };
 enum class Mode_140788B40 : unsigned char
 {

@@ -1,5 +1,5 @@
 // Source/D2Game/Game/Game.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 154 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 151 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/ProgramTypes.h"
@@ -12,6 +12,7 @@
 #include "D2R/Game.h"
 #include "blz/shared_ptr.h"
 #include "bc/assert.h"
+#include "D2Common/MessageQueue.h"
 #include "stdarg.h"
 #include "D2Common/CmnRand.h"
 #include "intrin.h"
@@ -24,6 +25,8 @@
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D01E7E
+
 #define assert(expr) ((void)((!!(expr)) || (_wassert(L"" #expr, L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", (unsigned)(2448)), 0)))
 #define SET_FLAG(flags, bit, on) ((!!(on)) ? ((flags) |= (1u << (bit))) : ((flags) &= ~(1u << (bit))))
 
@@ -34,7 +37,6 @@ struct D2GSPacketSrv5A;
 struct D2GameServicePtr;
 struct D2GameServiceStrc;
 struct D2InventoryStrc;
-struct D2OptionalRealm;
 struct D2RealmStrc;
 struct UNIT;
 struct IAllocator_415AEB00;
@@ -91,7 +93,6 @@ struct Object_140BA0860;
 struct Object_140BA0860_1;
 struct Object_140BA0B20;
 struct Object_140BA1A80;
-struct Object_140BA2140_1;
 struct Object_140BA21D0;
 struct Object_140BA2280;
 struct Object_140BA2280_1;
@@ -106,7 +107,6 @@ struct Object_140BA3BA0_1;
 struct Object_140BA4880;
 struct Object_140BA4D10;
 struct Object_140BA4D10_1;
-struct Object_140BA5150;
 struct Object_140BA69F0_1;
 struct Object_140BA6F50;
 struct Object_140BA6F50_1;
@@ -187,15 +187,6 @@ struct D2GameServiceStrc
     virtual void Slot10();
     virtual void Slot18();
     virtual void OnClientJoined(unsigned int nGameId, unsigned long long nSession, const char* szName, unsigned short nClass, unsigned short nLevel, unsigned short nFlags, unsigned long long nAccountId, int n28, unsigned long long n20, bool bHost);
-};
-struct D2OptionalRealm
-{
-    unsigned char ab00[4];                  // 0x00
-
-    D2OptionalRealm(int nCode);   // 0x0000000140BA5150
-    ~D2OptionalRealm();   // 0x0000000140BA3040
-    bool has_value() const;   // 0x0000000140BA87F0
-    const D2RealmStrc& value() const;   // 0x0000000140BA3FD0
 };
 struct Object_140B9AF80_2
 {
@@ -437,10 +428,6 @@ struct Object_140BA0B20
     char _unk0x00[0x2000];
     unsigned char n2000;                    // 0x2000
 };
-struct Object_140BA2140_1
-{
-    char _unk0x00[0x3];
-};
 struct Object_140BA21D0
 {
     char _unk0x00[0x170];
@@ -519,13 +506,6 @@ struct Object_140BA4D10_1
     char _unk0x00[0x8];
     Fn_140BA4D10 p08;                       // 0x08
 };
-struct Object_140BA5150
-{
-    unsigned char n00;                      // 0x00
-    bool b01;                               // 0x01
-    bool b02;                               // 0x02
-    char _unk0x03;
-};
 struct Object_140BA69F0_1
 {
     char _unk0x00[0x10];
@@ -583,33 +563,6 @@ extern char g_0000000145D02FB0[];   // 0x0000000145D02FB0
 extern int g_00000001499BFA24;   // 0x00000001499BFA24
 extern char g_0000000145D01E8F[];   // 0x0000000145D01E8F
 
-struct D2QueuedMsgBuffer
-{
-    void* p00;                              // 0x00
-    unsigned long long size();   // 0x000000014050A800
-    unsigned char* data();   // 0x0000000140509060
-};
-struct D2QueuedMsg
-{
-    int an00[6];                            // 0x00
-    D2QueuedMsg(D2QueuedMsg&& tOther);   // 0x0000000140385260
-    ~D2QueuedMsg();   // 0x0000000140386ED0
-    explicit operator bool() const;   // 0x0000000140388840
-    D2QueuedMsgBuffer* operator->();   // 0x0000000140BA3E10
-};
-struct D2LocalMsgBuffer
-{
-    void* p00;                              // 0x00
-    unsigned long long size();   // 0x000000014039A0F0
-    unsigned char* data();   // 0x0000000140486430
-};
-struct D2LocalMsg
-{
-    int an00[8];                            // 0x00
-    ~D2LocalMsg();   // 0x0000000140386EF0
-    explicit operator bool() const;   // 0x0000000140388860
-    D2LocalMsgBuffer* operator->();   // 0x0000000140BA3E80
-};
 struct D2MsgServerStrc
 {
     virtual void Slot00();
@@ -799,7 +752,7 @@ void SrvProcessMsgs()
     for (unsigned long long nPosition = 0; D2QueuedMsg tMessage = sub_0000000140FC3E80()->GetSystemMessage(nPosition);)
     {
         if (sub_0000000143C64FF0())
-            sub_0000000143C65090(static_cast<D2QueuedMsg&&>(tMessage));
+            sub_0000000143C65090(tMessage);
         else
         {
             memcpy(abBuffer, tMessage->data(), tMessage->size());
@@ -809,7 +762,7 @@ void SrvProcessMsgs()
     for (unsigned long long nPosition = 0; D2QueuedMsg tMessage = sub_0000000140FC3E80()->GetClientMessage(nPosition);)
     {
         if (sub_0000000143C64FF0())
-            sub_0000000143C65030(static_cast<D2QueuedMsg&&>(tMessage));
+            sub_0000000143C65030(tMessage);
         else
         {
             unsigned long long nSize = tMessage->size();
@@ -1058,15 +1011,10 @@ int GAME_CreateNewEmptyGame(const char* pszName, const char* pszPassword, const 
 // 0x0000000140B97BE0
 void sub_0000000140B97BE0(int nArg1)
 {
-    Object_140B97BE0 tLocal1;
-    sub_0000000140BA5150((Object_140B97BE0*)(&tLocal1), nArg1);
-    if (!sub_0000000140BA3D80((Object_140B97BE0*)(&tLocal1)))
-    {
-        sub_0000000140BA3040(&tLocal1);
+    blz::optional<D2RealmStrc> tRealm = sub_0000000140BA5150(nArg1);
+    if (!tRealm)
         return;
-    }
     sub_0000000140B99BA0(2, nArg1, g_0000000145D01E7F);
-    sub_0000000140BA3040(&tLocal1);
 }
 
 // 0x0000000140B97C40
@@ -1389,9 +1337,9 @@ void sub_0000000140B98A60_NotifyGames(int eKind, int nArg, const char* szMessage
         {
             if (sub_0000000140336850())
             {
-                D2OptionalRealm tWanted(nArg);
+                const blz::optional<D2RealmStrc> tWanted = sub_0000000140BA5150(nArg);
                 D2RealmStrc tRealm = sub_0000000140ADDB10(ptGame);
-                if (tWanted.has_value() && ((bool(*)(const D2RealmStrc&, const D2RealmStrc&))sub_0000000140BA38E0)(tWanted.value(), tRealm) && ptGame->dcloneSpawnState == 0 && ptGame->bDifficultyLevel > 1 && sub_0000000140BE24C0(ptGame) > 0)
+                if (tWanted && ((bool(*)(const D2RealmStrc&, const D2RealmStrc&))sub_0000000140BA38E0)(*tWanted, tRealm) && ptGame->dcloneSpawnState == 0 && ptGame->bDifficultyLevel > 1 && sub_0000000140BE24C0(ptGame) > 0)
                 {
                     ptGame->dcloneSpawnState = 1;
                     D2GSPacketSrv5A tMessage = {};
@@ -1411,7 +1359,7 @@ void sub_0000000140B98A60_NotifyGames(int eKind, int nArg, const char* szMessage
                 if (ptZone)
                 {
                     if (bChanged)
-                        sub_00000001403999F0(&ptGame->desecratedZonesData.alwaysUniqueMod);
+                        ptGame->desecratedZonesData.alwaysUniqueMod.reset();
                     sub_0000000140C900A0(ptGame, (D2DesecratedZoneStrc*)ptZone, (E8)1);
                 }
                 sub_0000000140CCBC20(ptGame);
@@ -3007,22 +2955,6 @@ void* sub_0000000140BA1BC0(void* pArg1, int nArg2)
     return pArg1;
 }
 
-// 0x0000000140BA2140
-void* sub_0000000140BA2140(Object_140B97BE0* pArg1, void* pArg2)
-{
-    pArg1->m_init = 1;
-    void* pLocal1 = operator new(3, &pArg1->n00);
-    *(Object_140BA2140_1*)pLocal1 = *(Object_140BA2140_1*)sub_0000000140BA1300(pArg2);
-    return pArg1;
-}
-
-// 0x0000000140BA21B0
-void* sub_0000000140BA21B0(Object_140B97BE0* pArg1, unsigned char nArg2)
-{
-    pArg1->m_init = 0;
-    return pArg1;
-}
-
 // 0x0000000140BA21D0
 void* sub_0000000140BA21D0(Object_140BA21D0* pArg1)
 {
@@ -3121,15 +3053,6 @@ bool sub_0000000140BA3D80(Object_140B97BE0* pArg1)
     return (*(bool*)&pArg1->m_init);
 }
 
-// 0x0000000140BA3FD0
-void* sub_0000000140BA3FD0(Object_140B97BE0* pArg1)
-{
-#line 236 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
-    void* pLocal1 = pArg1;
-    return pLocal1;
-}
-
 // 0x0000000140BA4880
 static void sub_0000000140BA4880(void* pArg1, void* pArg2, UNIT* pArg3, void* pArg4)
 {
@@ -3164,21 +3087,16 @@ void CleanupList_SetEntryResult(void* pArg1, unsigned char nArg2)
 }
 
 // 0x0000000140BA5150
-void* sub_0000000140BA5150(Object_140B97BE0* pArg1, int nArg2)
+blz::optional<D2RealmStrc> sub_0000000140BA5150(int nCode)
 {
-    unsigned int nLocal1 = (unsigned int)(nArg2 & 0xC) >> 2;
-    if (nLocal1 >= 3)
-    {
-        sub_0000000140BA21B0(pArg1, g_0000000145D01E7E.n00);
-        return pArg1;
-    }
-    Object_140BA5150 tLocal2;
-    sub_0000000140ADE6F0(&tLocal2);
-    tLocal2.b01 = (nArg2 & 1) != 0;
-    tLocal2.b02 = (nArg2 & 2) != 0;
-    tLocal2.n00 = (unsigned char)nLocal1;
-    sub_0000000140BA2140(pArg1, &tLocal2);
-    return pArg1;
+    unsigned int nRegion = (unsigned int)(nCode & 0xC) >> 2;
+    if (nRegion >= 3)
+        return blz::nullopt;
+    D2RealmStrc tRealm;
+    tRealm.n01 = (nCode & 1) != 0;
+    tRealm.n02 = (nCode & 2) != 0;
+    tRealm.n00 = (unsigned char)nRegion;
+    return tRealm;
 }
 
 // 0x0000000140BA5250

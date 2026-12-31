@@ -1,5 +1,5 @@
 // Source/D2Game/Player/PlrMsg.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 700 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 696 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -7,6 +7,8 @@
 #include <new>
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "blz/memory.h"
+#include "blz/optional.h"
 #include "blz/shared_ptr.h"
 #include "bc/utility.h"
 #include "D2R/Records.h"
@@ -305,8 +307,6 @@ struct D2MoveError_WEAPONSWAP;
 struct D2MoveKindStrc;
 struct D2NameStrc;
 struct D2NpcError;
-struct D2OptionalInt;
-struct D2OptionalName;
 struct D2OtherLeftError;
 struct D2OtherRightError;
 struct D2ParamError;
@@ -320,7 +320,6 @@ struct D2QuestCommandStrc;
 struct D2QuestError;
 struct D2QuestFlagsStrc;
 struct D2RecipeItems;
-struct D2RecipeStrc;
 struct D2RemoveError;
 struct D2RewardError;
 struct D2RightError;
@@ -382,7 +381,6 @@ struct Object_140A72100_1;
 struct Object_140B00AA0;
 struct Object_140B00C70_1;
 struct Object_140B10880;
-struct D2PathCoordStrc;
 struct SCLIENT;
 struct Object_140CCAE30;
 struct Object_140BEA7E0;
@@ -810,8 +808,6 @@ struct Object_140CFBB30_8;
 struct Object_140CFBB30_9;
 struct Object_140CFC0C0;
 struct Object_140CFC0C0_1;
-struct Object_140CFD370;
-struct Object_140CFD370_1;
 struct Object_140CFD410;
 struct Object_140CFD410_1;
 struct Object_140CFDAF0;
@@ -4679,10 +4675,13 @@ struct D2MoveKindStrc
     unsigned char nMoveToUnit;              // 0x0C
     char ab0D[3];                           // 0x0D
 };
+// A string with room for 60 characters inside.
 struct D2NameStrc
 {
-    char ab00[8];                           // 0x00
+    void* ap00[11];                         // 0x00
 
+    D2NameStrc(const char* szName, const blz::allocator<char>& alloc = blz::allocator<char>());   // 0x0000000140384050
+    ~D2NameStrc();   // 0x0000000140386370
     const char* c_str() const;   // 0x000000014033DC20
 };
 struct D2NpcError
@@ -4690,24 +4689,6 @@ struct D2NpcError
     void* ap00[3];                          // 0x00
 
     D2NpcError(D2GameStrc*& ptGame, UNIT*& hPlayer, D2QuestCommandStrc*& ptCommand);   // 0x0000000140D048F0
-};
-struct D2OptionalInt
-{
-    char ab00[8];                           // 0x00
-
-    ~D2OptionalInt();   // 0x0000000140446210
-    bool has_value() const;   // 0x0000000140561820
-    int& value();   // 0x00000001405628F0
-};
-struct D2OptionalName
-{
-    char ab00[0x60];                        // 0x00
-
-    D2OptionalName();   // 0x0000000140D0B160
-    ~D2OptionalName();   // 0x0000000140D0BEB0
-    D2OptionalName& operator=(const char* const& szName);   // 0x0000000140CFD370
-    explicit operator bool() const;   // 0x0000000140D764B0
-    D2NameStrc* operator->();   // 0x0000000140D766D0
 };
 struct D2OtherLeftError
 {
@@ -7037,10 +7018,6 @@ struct Object_140CFBB30_9
 {
     char _unk0x00[0x4];
     int a04[1];
-};
-struct Object_140CFD370_1
-{
-    void* p00;                          // 0x00
 };
 struct Object_140CFD410
 {
@@ -25808,7 +25785,7 @@ static int sub_0000000140CDB660_Transmute(D2GameStrc* ptGame, UNIT* hPlayer, con
     if (UnitGetItemCode(SUNIT_GetServerUnit(ptGame, 4, ptCommand->nBox)) != ' xob')
         return 1;
     D2RecipeItems tItems;
-    D2OptionalInt tRecipe = ((D2OptionalInt(*)(D2GameStrc*, UNIT*, D2RecipeItems*))sub_0000000140DB2610)(ptGame, hPlayer, &tItems);
+    blz::optional<int> tRecipe = sub_0000000140DB2610(ptGame, hPlayer, &tItems);
     if (!tRecipe.has_value())
         return 1;
     if (!bKeep)
@@ -28050,9 +28027,9 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         tDrop.wItemFormat = ptGame->wVersion;
         tDrop.nQuality = 6;
         tDrop.nItemLvl = ITEMS_GetItemLevelForNewItem(hPlayer, 0) + 4;
-        D2OptionalName tName;
+        blz::optional<D2NameStrc> tName;
         if (ITEMS_CheckIfFlagIsSet(ITEMSDataGetFlags(item), 0x1000000))
-            tName = ItemGetPlayerNamePtr(item);
+            tName.emplace(ItemGetPlayerNamePtr(item));
         sub_0000000140C7D2F0(UnitGetClient(hPlayer), hPlayer);
         ITEMS_RemoveFromAllPlayers(ptGame, item);
         item = ((UNIT*(*)(D2GameStrc*, D2ItemDropStrc*, int))GAME_CreateItemEx)(ptGame, &tDrop, 0);
@@ -28066,7 +28043,7 @@ static int sub_0000000140CE5730_DoQuestService(D2GameStrc* ptGame, UNIT* hPlayer
         if (tName)
         {
             ItemSetFlags(item, 0x1000000, 1);
-            ((void(*)(UNIT*, const char*))ItemSetPlayerName)(item, tName->c_str());
+            ((void(*)(UNIT*, const char*))ItemSetPlayerName)(item, tName.value().c_str());
         }
         if (ptReward->nQuest)
             sub_0000000140F121E0(ptGame, hPlayer);
@@ -30136,19 +30113,6 @@ static bool sub_0000000140CFC260(D2BeltMoveStrc* pArg1, D2BeltMoveStrc* pArg2, u
     return false;
 }
 
-// 0x0000000140CFD370
-void* sub_0000000140CFD370(Object_140CFD370* pArg1, void* pArg2)
-{
-    sub_0000000140D765F0(pArg1);
-    void* pLocal1 = operator new(88, &pArg1->n00);
-    int nLocal3;
-    void* pLocal2 = sub_0000000140335370(&nLocal3);
-    void* pLocal4 = ((Object_140CFD370_1*)sub_0000000140344440(pArg2))->p00;
-    sub_0000000140384050(pLocal1, pLocal4, pLocal2);
-    pArg1->m_init = 1;
-    return sub_0000000140D0C170(pArg1);
-}
-
 // 0x0000000140CFD410
 void* sub_0000000140CFD410(Object_140CFD410* pArg1, void* pArg2, void* pArg3, void* pArg4)
 {
@@ -30259,13 +30223,6 @@ void* sub_0000000140D0AA70(Object_140D0AA70_1* pArg1, void* pArg2)
     return pArg1;
 }
 
-// 0x0000000140D0B160
-void* sub_0000000140D0B160(Object_140CFD370* pArg1)
-{
-    pArg1->m_init = 0;
-    return pArg1;
-}
-
 // 0x0000000140D0B370
 void* sub_0000000140D0B370(Object_140D0B370* pArg1, unsigned char nArg2, void* pArg3)
 {
@@ -30313,15 +30270,6 @@ void* sub_0000000140D0C060(Object_140CFC0C0* pArg1, Object_140CFC0C0_1* pArg2)
     pArg1->p10 = pArg2->p10;
     sub_0000000140D0C010(pArg1, pArg2);
     return pArg1;
-}
-
-// 0x0000000140D0C170
-void* sub_0000000140D0C170(Object_140CFD370* pArg1)
-{
-#line 243 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\optional.h"
-    BC_ASSERT_TEXT(pArg1->m_init, "m_init");
-    void* pLocal1 = pArg1;
-    return pLocal1;
 }
 
 // 0x0000000140D0C1E0
@@ -36525,16 +36473,5 @@ void* sub_0000000140D75BD0(D2GameStrc* pArg1, void* pArg2)
 void* sub_0000000140D76420(Object_140D76420* pArg1, void* pArg2)
 {
     return sub_0000000140CFDB10(&pArg1->n00, (void*)512, pArg2);
-}
-
-// 0x0000000140D765F0
-void sub_0000000140D765F0(Object_140CFD370* pArg1)
-{
-    if (pArg1->m_init && true)
-    {
-        void* pLocal1 = pArg1;
-        sub_0000000140D74DD0(pLocal1, 0);
-    }
-    pArg1->m_init = 0;
 }
 

@@ -15,6 +15,8 @@
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D5BB93
+
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -52,7 +54,6 @@ struct D2UndoA;
 struct D2UndoB;
 struct D2UndoBuffer;
 struct D2GameStrc;
-struct Object_140385240;
 struct Object_1404863D0;
 struct Object_140600F40;
 struct UNIT;
@@ -1097,7 +1098,6 @@ struct sub_0000000140A6A0C0_Record
     void* _unk0x00[1];
 };
 
-extern unsigned char g_0000000145D5BB93;   // 0x0000000145D5BB93
 extern int g_0000000149EAA430;   // 0x0000000149EAA430
 extern const D2RecipeFn g_apfnRecipes[];   // 0x0000000145D5BD10
 // iblis: differs this file reads it as another type
@@ -1429,14 +1429,13 @@ int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const vo
 }
 
 // 0x0000000140DB2610
-void* sub_0000000140DB2610(void* pArg1, D2GameStrc* pArg2, void* pArg3, void* pArg4)
+blz::optional<int> sub_0000000140DB2610(D2GameStrc* pArg2, void* pArg3, void* pArg4)
 {
     int nLocal1 = sub_0000000140B54030((unsigned char)(*(E8*)&pArg2->gameVersion));
     int nLocal2 = PLRTRADE_CountCubeItems(UNITS_GetInventory((UNIT*)pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x4D5));
     if (nLocal2 <= 0)
     {
-        sub_0000000140385240((Object_140385240*)pArg1, g_0000000145D5BB93);
-        return pArg1;
+        return blz::nullopt;
     }
     Object_140DB13D0_2 tLocal3;
     sub_0000000140DB13D0((Object_140DB13D0_2*)(&tLocal3));
@@ -1711,12 +1710,10 @@ void* sub_0000000140DB2610(void* pArg1, D2GameStrc* pArg2, void* pArg3, void* pA
         memset(pArg4, 0, 48);
         if (PLRTRADE_CheckCubeInputs(pArg2, UNITS_GetInventory((UNIT*)pArg3, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Player\\PlrTrade.cpp", 0x5D7), pLocal6, pArg4))
         {
-            Temp_140446210(pArg1, &nLocal5);
-            return pArg1;
+            return nLocal5;
         }
     }
-    sub_0000000140385240((Object_140385240*)pArg1, g_0000000145D5BB93);
-    return pArg1;
+    return blz::nullopt;
 }
 
 // 0x0000000140DB3170
@@ -2866,7 +2863,7 @@ static void* sub_0000000140DB70E0(void* pArg1, void* pArg2, void* pArg3, void* p
     void* pLocal12;
     if (sub_0000000140DC0640((Object_140DC0640*)pLocal8, pLocal7, pLocal6) || (pLocal9 = pLocal4->p00, pLocal10 = pLocal9, pLocal11 = sub_0000000140DC1E30(pArg6), pLocal12 = sub_0000000140DC19A0(pArg6), sub_0000000140DC0640((Object_140DC0640*)pLocal12, pLocal11, pLocal10)))
     {
-        Optional_1404B6510(pArg1, g_0000000145D5BB93);
+        Optional_1404B6510(pArg1, *(const unsigned char*)&blz::nullopt);
         ((Buffer_140C8B960*)(&tLocal2))->Buffer_140C8B960::~Buffer_140C8B960();
         ((Buffer_140C8B960*)(&tLocal1))->Buffer_140C8B960::~Buffer_140C8B960();
         ((Buffer_140C8B960*)pArg5)->Buffer_140C8B960::~Buffer_140C8B960();

@@ -1,4 +1,5 @@
 #pragma once
+#include "blz/optional.h"
 #include "bc/function.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
@@ -394,21 +395,17 @@ bool sub_0000000140CFB1D0(UNIT* pArg1, Object_140CCBEC0* pArg2, Object_140CFB1D0
 bool sub_0000000140CFB680(UNIT* pArg1, Object_140CFB680* pArg2, Object_140CFB680_7* pArg3, Object_140CFB680_9* pArg4, D2ItemPlaceStrc* pArg5, D2ItemPlaceStrc* pArg6);   // 0x0000000140CFB680
 bool sub_0000000140CFBB30(UNIT* pArg1, Object_140CFBB30* pArg2, Object_140CFBB30_7* pArg3, Object_140CFBB30_9* pArg4, D2ItemPlaceStrc* pArg5, D2ItemPlaceStrc* pArg6);   // 0x0000000140CFBB30
 void* sub_0000000140CFC0C0(Object_140CFC0C0_1* pArg1, void* pArg2, Object_140CFC0C0* pArg3, unsigned char nArg4);   // 0x0000000140CFC0C0
-void* sub_0000000140CFD370(Object_140CFD370* pArg1, void* pArg2);   // 0x0000000140CFD370
 void* sub_0000000140CFD410(Object_140CFD410* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140CFD410
 void* sub_0000000140CFDAF0(Object_140CFDAF0* pArg1);   // 0x0000000140CFDAF0
 void* sub_0000000140CFDB70(Object_140CFDB70* pArg1, unsigned long long nArg2, void* pArg3);   // 0x0000000140CFDB70
 void* sub_0000000140CFE0A0(void* pArg1, void* pArg2);   // 0x0000000140CFE0A0
 void* sub_0000000140D0A530(Object_140D0A530* pArg1);   // 0x0000000140D0A530
-void* sub_0000000140D0B160(Object_140CFD370* pArg1);   // 0x0000000140D0B160
 void* sub_0000000140D0B370(Object_140D0B370* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140D0B370
 void sub_0000000140D0BF90(Object_140D0BF90* pArg1);   // 0x0000000140D0BF90
 void* sub_0000000140D0C010(Object_140CFC0C0* pArg1, Object_140CFC0C0_1* pArg2);   // 0x0000000140D0C010
 void* sub_0000000140D0C060(Object_140CFC0C0* pArg1, Object_140CFC0C0_1* pArg2);   // 0x0000000140D0C060
-void* sub_0000000140D0C170(Object_140CFD370* pArg1);   // 0x0000000140D0C170
 void* sub_0000000140D75BD0(D2GameStrc* pArg1, void* pArg2);   // 0x0000000140D75BD0
 void* sub_0000000140D76420(Object_140D76420* pArg1, void* pArg2);   // 0x0000000140D76420
-void sub_0000000140D765F0(Object_140CFD370* pArg1);   // 0x0000000140D765F0
 
 // PlrMsgCheats.cpp
 void sub_0000000140BAA550(void* pArg1, void* pArg2, void* pArg3, ...);   // 0x0000000140BAA550
@@ -569,7 +566,7 @@ void sub_0000000140DB1370(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000
 void* sub_0000000140DB13D0(Object_140DB13D0_2* pArg1);   // 0x0000000140DB13D0
 int sub_0000000140DB14A0(void* pArg1, void* pArg2, void* pArg3, int nArg4);   // 0x0000000140DB14A0
 int sub_0000000140DB1DB0_HandleTrade(D2GameStrc* ptGame, UNIT* hPlayer, const void* pData, int nBytes);   // 0x0000000140DB1DB0
-void* sub_0000000140DB2610(void* pArg1, D2GameStrc* pArg2, void* pArg3, void* pArg4);   // 0x0000000140DB2610
+blz::optional<int> sub_0000000140DB2610(D2GameStrc* pArg2, void* pArg3, void* pArg4);   // 0x0000000140DB2610
 UNIT* PLRTRADE_CreateCubeOutputs(D2GameStrc* pGame, UNIT* hPlayer, D2RecipeStrc* ptRecipe, D2RecipeInput* ptInputs);   // 0x0000000140DB3170
 void sub_0000000140DB52E0(void* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140DB52E0
 int sub_0000000140DB5380(Object_140DB5380* pArg1);   // 0x0000000140DB5380
@@ -977,7 +974,7 @@ int UNITS_GetInventoryGoldLimit(UNIT*);   // 0x0000000140A000F0
 void* sub_0000000140A09B20(void*);   // 0x0000000140A09B20
 int sub_0000000140A0D6C0(unsigned char, int);   // 0x0000000140A0D6C0
 int sub_0000000140A0D700(unsigned char, int);   // 0x0000000140A0D700
-D2GameOptional sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
+blz::optional<int> sub_0000000140A0D740(unsigned char nArg2, int nArg3, void* pArg4);   // 0x0000000140A0D740
 void* sub_0000000140A0D9D0(D2ZoneLevelStrc*, unsigned char, int);   // 0x0000000140A0D9D0
 void* sub_0000000140A0DEF0(unsigned char, int);   // 0x0000000140A0DEF0
 void* sub_0000000140A16A80(void*);   // 0x0000000140A16A80

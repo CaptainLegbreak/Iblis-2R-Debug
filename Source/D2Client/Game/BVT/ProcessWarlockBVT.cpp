@@ -64,7 +64,7 @@ void sub_00000001408152C0()
             BC_ASSERT(RosterPetsCountOfType(player, EPETTYPE_DEMON, false) == 1);
         }, 3000 },
         { []() { sub_0000000140368E80(); }, 3000 },
-        { [szName]() { sub_00000001408CF2C0((void*)szName); }, 3000 },
+        { [szName]() { sub_00000001408CF2C0(szName); }, 3000 },
         { []() { sub_00000001408CF460(); }, 3000 },
         { []() { ((int(*)(int))sub_00000001408CF8D0)(7); }, 3000 },
         { []() {
@@ -134,7 +134,7 @@ void sub_00000001408157F0(const char* szName, BVTSteps& tSteps)
             sub_000000014036A8A0("monai 0");
         }, 3000 },
         { []() { sub_0000000140368E80(); }, 100 },
-        { [szName]() { sub_00000001408CF2C0((void*)szName); }, 3000 },
+        { [szName]() { sub_00000001408CF2C0(szName); }, 3000 },
         { []() { sub_00000001408CF460(); }, 3000 },
         { []() { sub_00000001408CF8D0(7); }, 3000 },
         { []() {

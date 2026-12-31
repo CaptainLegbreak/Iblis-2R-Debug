@@ -21,24 +21,20 @@ struct D2DesecratedLevelStrc;
 struct Group_140C8EFB0_12;
 struct Object_14090C2A0;
 struct D2ZoneLevelStrc;
-struct Object_140A18BF0;
 struct D2LevelDifficultyStrc;
 struct D2DesecrateDifficultyStrc;
 struct SCLIENT;
-struct DRLG;
 struct Object_140C8F6E0;
 struct D2GameStrc;
 struct Object_140C8F930_1;
 struct Object_140C8F930_4;
 struct Object_140C8F930_6;
-struct Object_14093F4F0;
 struct D2DesecratedZoneStrc;
 struct D2QueuedLevelStrc;
 struct Object_140A37C60;
 struct Object_140C90D20;
 struct Object_140C91190;
 struct Object_140EA7EC0;
-struct Object_140C926F0;
 struct Object_140C92770;
 struct Object_140C92770_1;
 struct D2MonsterRegionStrc;
@@ -372,11 +368,11 @@ void sub_0000000140C900A0(D2GameStrc* pArg1, D2DesecratedZoneStrc* pArg2, E8 des
     if (sub_0000000140C90050(pArg1))
     {
         sub_0000000140C903A0(pArg1);
-        if (!pArg1->desecratedZonesData.alwaysUniqueMod.HasValue())
+        if (!pArg1->desecratedZonesData.alwaysUniqueMod)
         {
             pArg1->desecratedZonesData.alwaysUniqueMod = sub_0000000140A0D740(pArg1->gameVersion, pArg1->bDifficultyLevel, sub_0000000140BA5230(pArg1));
         }
-        int nLocal5 = pArg1->desecratedZonesData.alwaysUniqueMod.HasValue() ? pArg1->desecratedZonesData.alwaysUniqueMod.Value() : 0;
+        int nLocal5 = pArg1->desecratedZonesData.alwaysUniqueMod ? pArg1->desecratedZonesData.alwaysUniqueMod.value() : 0;
         for (D2ZoneLevelStrc& tLocal9 : pArg2->levels)
         {
             void* pLocal10 = sub_0000000140A0D9D0(&tLocal9, pArg1->gameVersion, pArg1->bDifficultyLevel);

@@ -14,6 +14,8 @@
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D6CE73
+
 #define D2_MIN(a, b) ((a) < (b) ? (a) : (b))
 #define D2_MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -30,21 +32,17 @@ struct D2DataTablesStrc_in49D40;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
 struct D2MindBlastStrc;
-struct D2OptionalAreaStrc;
 struct D2PetItemStrc;
 struct Object_140CADE90;
 struct D2SrvDo51Strc;
 struct UNIT;
-struct DamagePair;
 struct D2GameStrc;
 struct DynamicPath;
 struct MissileData;
 struct MissileParams;
-struct NullOptStrc;
 struct TStats;
 struct Object_140914E60;
 struct Object_1409D5AE0;
-struct Object_140ADBD30;
 struct Object_140BC19B0;
 struct Object_140BF7980;
 struct Object_140C25E40;
@@ -142,16 +140,6 @@ struct D2MindBlastStrc
     int nLength;                            // 0x0C
     int nDelay;                             // 0x10
 };
-struct D2OptionalAreaStrc
-{
-    double anArea[3];                       // 0x00
-    bool bHasValue;                         // 0x18
-
-    D2OptionalAreaStrc& operator=(const D2OptionalAreaStrc& tOther);   // 0x0000000140C00350
-    D2OptionalAreaStrc(NullOptStrc tNullOpt);   // 0x0000000140C02660
-    D2OptionalAreaStrc(const D2OptionalAreaStrc& tOther);
-    ~D2OptionalAreaStrc();   // 0x0000000140C028F0
-};
 struct D2PetItemStrc
 {
     int dwItemCode;                         // 0x00
@@ -161,11 +149,6 @@ struct D2PetItemStrc
 struct D2SrvDo51Strc
 {
     D2DamageStrc* pDamage;                  // 0x00
-};
-struct DamagePair
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
 };
 struct DynamicPath{unsigned short unused,x,unused4,y;char gap08[8];unsigned short targetX,targetY;char gap14[0x5c];void* targetUnit;};
 struct MissileData{char gap[0xc];short skill,level,totalFrames;char gap12[2];float currentFrame;};
@@ -191,10 +174,6 @@ struct MissileParams
     unsigned int n70;                       // 0x70
     unsigned int initArg;                   // 0x74
     char _unk0x78[0x20];
-};
-struct NullOptStrc
-{
-    char _unk0x00[0x1];
 };
 struct Object_140BF7980
 {
@@ -262,7 +241,6 @@ struct Object_140E54880
 struct StaticPath{char gap[0x10];int x,y;};
 
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
-extern const NullOptStrc g_0000000145D6CE73;   // 0x0000000145D6CE73
 extern SkillFunction g_00000001499C46A0[];   // 0x00000001499C46A0
 // iblis: differs this file reads it as another type
 extern const int g_0000000145D1694C;   // 0x0000000145D1694C
@@ -1235,7 +1213,7 @@ int sub_0000000140E4B7E0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
     tDamage.nFireDamage = ((int(*)(int, int, int, const char*, int))sub_000000014040F460)(tDone.nPhysicalDamage, nFirePercent, 100, __FILE__, __LINE__);
     tDamage.wResultFlags = 9;
     int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkillsTxt->aurarangecalc), nSkillId, nSkillLevel);
-    sub_0000000140BF3B60(ptGame, hUnit, UnitGetGameX(hTarget), UnitGetGameY(hTarget), nRange, &tDamage, 0, g_0000000145D6CE73);
+    sub_0000000140BF3B60(ptGame, hUnit, UnitGetGameX(hTarget), UnitGetGameY(hTarget), nRange, &tDamage, 0, blz::nullopt);
     return 1;
 }
 

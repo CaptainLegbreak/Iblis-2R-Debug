@@ -15,9 +15,10 @@
 #include "D2Game/Types.h"
 #include "D2Common/Types.h"
 
+namespace blz { extern const nullopt_t nullopt; }   // 0x0000000145D1685D
+
 
 struct D2ActList;
-struct D2AnimSeqTxt;
 struct D2Area;
 struct D2AreaCollectStrc;
 struct D2AreaDamageStrc;
@@ -25,29 +26,18 @@ struct D2AreaEffectStrc;
 struct D2AreaEffectStrc_inF44B0;
 struct D2AreaPlaceStrc;
 struct D2AreaSearchStrc;
-struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2EventTargetStrc;
-struct D2EventTimerQueueStrc;
-struct D2GfxLightStrc;
 struct D2HeapPredicate;
-struct D2HoverTextStrc;
 struct D2InventoryStrc;
-struct D2MonsterDataStrc;
 struct D2NextTargetStrc;
-struct D2NpcControlStrc;
-struct D2ObjectControlStrc;
-struct D2ObjectDataStrc;
 struct D2Object_140C00920;
-struct D2OptionalAreaStrc;
-struct D2QuestInfoStrc;
 struct D2RoomPositionStrc;
 struct D2RoomSearchAllStrc;
 struct D2RoomSearchArgsStrc;
 struct D2RoomSearchStrc;
 struct D2SkillLevelStrc;
 struct D2StatListExStrc;
-struct D2UnitEventStrc;
 struct D2UnitFilterStrc;
 struct D2UnitIdStrc;
 struct UNIT;
@@ -56,13 +46,11 @@ struct Element_140C04B90;
 struct D2GameStrc;
 struct IAllocator;
 struct MissileParams;
-struct NullOptStrc;
 struct TStats;
 struct Object_140914E60;
 struct D2SkillStrc;
 struct Object_1409D5AE0;
 struct Object_1409F7650_1;
-struct Object_140ADBD30;
 struct Object_140AE6180;
 struct Object_140AE6460;
 struct Object_140BC19B0;
@@ -160,20 +148,10 @@ struct D2AreaCollectStrc
 
     D2AreaCollectStrc();   // 0x0000000140C02770
 };
-struct D2OptionalAreaStrc
-{
-    double anArea[3];                       // 0x00
-    bool bHasValue;                         // 0x18
-
-    D2OptionalAreaStrc& operator=(const D2OptionalAreaStrc& tOther);   // 0x0000000140C00350
-    D2OptionalAreaStrc(NullOptStrc tNullOpt);   // 0x0000000140C02660
-    D2OptionalAreaStrc(const D2OptionalAreaStrc& tOther);
-    ~D2OptionalAreaStrc();   // 0x0000000140C028F0
-};
 struct D2AreaDamageStrc
 {
     D2DamageStrc* ptDamage;                 // 0x00
-    D2OptionalAreaStrc tArea;               // 0x08
+    blz::optional<D2AreaHitStrc> tArea;               // 0x08
     D2AreaDamageStrc();   // 0x0000000140C02730
     ~D2AreaDamageStrc();   // 0x0000000140C02910
 };
@@ -328,10 +306,6 @@ struct MissileParams
     unsigned int n70;                       // 0x70
     unsigned int initArg;                   // 0x74
     char _unk0x78[0x20];
-};
-struct NullOptStrc
-{
-    char _unk0x00[0x1];
 };
 struct Object_140BEE9F0
 {
@@ -681,7 +655,6 @@ extern Fn_140BF58D0 g_00000001499C50C8[];   // 0x00000001499C50C8
 // iblis: differs this file reads it as another type
 extern unsigned char g_0000000149E9FCD1;   // 0x0000000149E9FCD1
 extern int g_0000000145D18808[];   // 0x0000000145D18808
-extern const NullOptStrc g_0000000145D1685D;   // 0x0000000145D1685D
 
 
 void sub_0000000140BF2CC0(D2GameStrc* ptGame, int dwFlags, UNIT* hUnit, int nArg4, int nRange, CurseFunction pfnCurse);   // 0x0000000140BF2CC0
@@ -2041,7 +2014,7 @@ void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pA
 }
 
 // 0x0000000140BF3B60
-int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea)
+int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, blz::optional<D2AreaHitStrc> tArea)
 {
     if (dwFilter == 0)
         dwFilter = 0x8583;
@@ -3371,7 +3344,7 @@ int sub_0000000140BF85C0(D2GameStrc* ptGame, int nEvent, UNIT* hUnit, UNIT* hTar
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
     int nRange = sub_0000000140AE7590(ptGame->gameVersion, hUnit, (unsigned int)(ptSkill->aurarangecalc), nSkillId, nLevel);
-    sub_0000000140BF3B60(ptGame, hUnit, nX, nY, nRange, &tDamage, 0, g_0000000145D1685D);
+    sub_0000000140BF3B60(ptGame, hUnit, nX, nY, nRange, &tDamage, 0, blz::nullopt);
     return 1;
 }
 

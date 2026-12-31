@@ -52,7 +52,6 @@ struct Group_140BB3080_1;
 struct Group_140BB3310_2;
 struct Group_140BB8F40_13;
 struct Inner_141321170;
-struct Item_14088DDD0;
 struct List_140BC1450;
 struct LootFilterString;
 struct MissileParams;
@@ -109,7 +108,6 @@ struct Object_140BAFD90_8;
 struct Object_140A72C10_1;
 struct Object_140BB0C50_2;
 struct Object_140BB0C50_3;
-struct DRLG;
 struct Object_140BB1810;
 struct Object_140BB2640;
 struct Object_140BB2640_3;
@@ -142,7 +140,6 @@ struct D2LevelDifficultyStrc;
 struct D2DesecrateDifficultyStrc;
 struct D2HeraldMinionStrc;
 struct Object_140BB5FD0;
-struct Object_140B32E40;
 struct Object_140BB6300;
 struct Object_140BB8100;
 struct Object_140BB6AF0;
@@ -214,7 +211,6 @@ struct Object_1419755C0;
 struct Object_1419D8AB0;
 struct ROOM;
 struct Range_140BC1360;
-struct RawArray_140078550;
 struct Registry_1409A3300;
 struct Static_140366B60;
 struct Unit;
@@ -1076,11 +1072,6 @@ struct Range_140BC1360
     int n00;                            // 0x00
     int n04;                            // 0x04
     int n08;                            // 0x08
-};
-struct RawArray_140078550
-{
-    ~RawArray_140078550();   // 0x0000000140386C60
-    void* _unk0x00[1];
 };
 struct Static_140366B60
 {
@@ -4851,7 +4842,7 @@ static int sub_0000000140BB52B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
             if (pLocal13)
             {
                 D2DesecrateDifficultyStrc* pLocal14 = (D2DesecrateDifficultyStrc*)sub_0000000140A0D9D0((D2ZoneLevelStrc*)pLocal13, (unsigned char)(*(E8*)&pArg1->gameVersion), pArg1->bDifficultyLevel);
-                if (!pArg1->desecratedZonesData.alwaysUniqueMod.HasValue())
+                if (!pArg1->desecratedZonesData.alwaysUniqueMod)
                 {
                     void* pLocal15 = sub_0000000140BA5230(pArg1);
                     int nLocal16 = pArg1->bDifficultyLevel;
@@ -4865,7 +4856,7 @@ static int sub_0000000140BB52B0(D2GameStrc* pArg1, void* pArg2, void* pArg3)
                 tLocal12.difficultyScale = nLocal7 < 0 ? pLocal14->difficultyScale : nLocal7;
                 tLocal12.boundMin = nLocal8 < 0 ? pLocal14->boundMin : nLocal8;
                 tLocal12.boundMax = nLocal9 < 0 ? pLocal14->boundMax : nLocal9;
-                tLocal12.alwaysUniqueMod = pArg1->desecratedZonesData.alwaysUniqueMod.Value();
+                tLocal12.alwaysUniqueMod = pArg1->desecratedZonesData.alwaysUniqueMod.value();
             }
             else
             {

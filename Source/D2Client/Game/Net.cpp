@@ -13,9 +13,7 @@ struct Interface_1403EFDB0_1;
 struct Interface_1403EFDB0_2;
 struct Interface_1403F0110;
 struct Interface_1403F0110_1;
-struct Msg;
 struct Object_140355A00;
-struct Object_1403889E0;
 struct Object_1403EFA50;
 struct Object_1403EFA50_1;
 struct Object_1403EFA50_2;
@@ -53,11 +51,11 @@ struct Interface_1403EFDB0_1
 };
 struct Interface_1403EFDB0_2
 {
-    virtual Msg vf0(void*);
+    virtual D2QueuedMsg vf0(void*);
 };
 struct Interface_1403F0110
 {
-    virtual Msg vf0(void*);
+    virtual D2QueuedMsg vf0(void*);
 };
 struct Interface_1403F0110_1
 {
@@ -69,16 +67,6 @@ struct Interface_1403F0110_1
     virtual void vf5();
     virtual void vf6();
     virtual bool vf7();
-};
-struct Msg
-{
-    ~Msg();   // 0x0000000140386ED0
-    explicit operator bool() const
-    {
-        return bInit;
-    }
-    alignas(8) char aBuffer[16];
-    bool bInit;
 };
 struct Object_1403EFA50
 {
@@ -232,9 +220,9 @@ static IdleOperation AttachIdle(IdleOperation tOperation)
     {
         g_0000000149D2BB10 = 1;
     }
-    for (void* pLocal4 = 0; Msg tLocal6 = ((Interface_1403EFDB0_2*)sub_0000000140FC3E90())->vf0(&pLocal4);)
+    for (void* pLocal4 = 0; D2QueuedMsg tLocal6 = ((Interface_1403EFDB0_2*)sub_0000000140FC3E90())->vf0(&pLocal4);)
     {
-        SCMD_HandleSystemPacket((Object_1404EFCB0*)sub_00000001403889E0((Object_1403889E0*)(&tLocal6)));
+        SCMD_HandleSystemPacket((Object_1404EFCB0*)&*tLocal6);
     }
     if (g_0000000149D2BB10)
     {
@@ -278,9 +266,9 @@ static void* sub_00000001403F0110(void* pArg1, void* pArg2)
     {
         SrvProcessMsgs();
     }
-    for (void* pLocal1 = 0; Msg tLocal3 = ((Interface_1403F0110*)sub_0000000140FC3E90())->vf0(&pLocal1);)
+    for (void* pLocal1 = 0; D2QueuedMsg tLocal3 = ((Interface_1403F0110*)sub_0000000140FC3E90())->vf0(&pLocal1);)
     {
-        SCMD_HandleSystemPacket((Object_1404EFCB0*)sub_00000001403889E0((Object_1403889E0*)(&tLocal3)));
+        SCMD_HandleSystemPacket((Object_1404EFCB0*)&*tLocal3);
     }
     void* pLocal4;
     if ((gnGameType == 5 || gnGameType == 6) && (pLocal4 = sub_0000000140FC3E90(), !((Interface_1403F0110_1*)pLocal4)->vf7()))

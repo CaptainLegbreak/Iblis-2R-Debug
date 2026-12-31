@@ -1,4 +1,5 @@
 #pragma once
+#include "D2Client/FrontEndCharacterIndex.h"
 #include "D2Client/Types.h"
 // What the files of D2Client/Game/BVT share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -65,7 +66,6 @@ struct Object_1408D9F70;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_140F51B50_Arg1;
 struct Object_1419CFBB0;
 struct Result_140776D30;
 struct Result_1407774A0;
@@ -103,8 +103,8 @@ void sub_00000001408CED60();   // 0x00000001408CED60
 void sub_00000001408CEF80(int nArg1);   // 0x00000001408CEF80
 void sub_00000001408CF120();   // 0x00000001408CF120
 void sub_00000001408CF150(void* pArg1);   // 0x00000001408CF150
-void sub_00000001408CF2C0(void* pArg1);   // 0x00000001408CF2C0
-void* sub_00000001408CF380(void* pArg1);   // 0x00000001408CF380
+void sub_00000001408CF2C0(const char* name);   // 0x00000001408CF2C0
+void* sub_00000001408CF380(const char* name);   // 0x00000001408CF380
 void sub_00000001408CF460();   // 0x00000001408CF460
 void sub_00000001408CF500(int nArg1);   // 0x00000001408CF500
 void sub_00000001408CF660();   // 0x00000001408CF660
@@ -329,13 +329,11 @@ Capture_1407736D0 sub_0000000140785290(const char**, int*);   // 0x0000000140785
 Result_140778D80* sub_0000000140785310(void*, const char**);   // 0x0000000140785310
 Result_140778F90* sub_0000000140785340(void*, const char**);   // 0x0000000140785340
 void* sub_0000000140786540(void*);   // 0x0000000140786540
-void sub_0000000140787B80(void*);   // 0x0000000140787B80
 void sub_0000000140787BA0(void*);   // 0x0000000140787BA0
 void sub_0000000140789B40(void*, void*, unsigned char);   // 0x0000000140789B40
 void* sub_000000014078E990(void*);   // 0x000000014078E990
 bool sub_0000000140790B20(void*);   // 0x0000000140790B20
 void* sub_0000000140790B60(void*);   // 0x0000000140790B60
-bool sub_0000000140790B80(void*);   // 0x0000000140790B80
 void sub_0000000140790BC0(void*, void*);   // 0x0000000140790BC0
 void* sub_00000001407A4320(void*, void*);   // 0x00000001407A4320
 void* sub_00000001407A4360(void*, void*);   // 0x00000001407A4360
@@ -436,9 +434,6 @@ void* sub_00000001408D66A0(void*, void*);   // 0x00000001408D66A0
 unsigned char* sub_00000001408D6760(void*, bool*);   // 0x00000001408D6760
 Capture_1408D67F0 sub_00000001408D67F0(const char**, bool*);   // 0x00000001408D67F0
 void* sub_00000001408D6900(void*);   // 0x00000001408D6900
-bool sub_00000001408D7550(void*);   // 0x00000001408D7550
-void* sub_00000001408D7570(void*);   // 0x00000001408D7570
-void* sub_00000001408D75E0(void*);   // 0x00000001408D75E0
 void* sub_00000001408D9BC0(void*);   // 0x00000001408D9BC0
 void* sub_00000001408D9F50(void*);   // 0x00000001408D9F50
 void sub_00000001408DB240(ScrollingSpeechWidget*);   // 0x00000001408DB240
@@ -477,8 +472,7 @@ void sub_0000000140BCA1E0(int);   // 0x0000000140BCA1E0
 bool sub_0000000140F518D0(void*);   // 0x0000000140F518D0
 unsigned char sub_0000000140F51940(Object_1407862C0*);   // 0x0000000140F51940
 bool sub_0000000140F51980(void*, void*);   // 0x0000000140F51980
-void* sub_0000000140F51B50(Object_140F51B50_Arg1);   // 0x0000000140F51B50
-void* sub_0000000140F54600(void*, void*);   // 0x0000000140F54600
+void* sub_0000000140F51B50(FrontEndCharacterIndex);   // 0x0000000140F51B50
 void sub_0000000140F8DF60(void*, unsigned char, unsigned long long, unsigned short, unsigned char);   // 0x0000000140F8DF60
 bool sub_0000000140F8E2D0(void*, void*);   // 0x0000000140F8E2D0
 void sub_0000000140F8E340(void*);   // 0x0000000140F8E340

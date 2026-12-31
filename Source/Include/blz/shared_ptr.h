@@ -11,14 +11,6 @@ void operator delete(void*, unsigned long long) noexcept;   // 0x00000001437D55F
 
 namespace blz
 {
-template <class T>
-void swap(T& a, T& b)
-{
-    T t = blz::move(a);
-    a = blz::move(b);
-    b = blz::move(t);
-}
-
 class _shared_ptr_manager
 {
 public:

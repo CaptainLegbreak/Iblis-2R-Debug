@@ -8,6 +8,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 // iblis: differs the placement form of <new>, by its own signature
 #include "D2UI/UISystem.h"
 #include "bc/assert.h"
+#include "D2Client/FrontEndCharacterIndex.h"
 #include "D2Client/BVTPrivate.h"
 #include "D2Client/Types.h"
 #include "D2UI/Widgets.h"
@@ -21,9 +22,6 @@ struct Object_140356B90;
 struct Object_14038FF10;
 struct Object_1408CED60;
 struct Object_1408CF150_2;
-struct Object_1408CF2C0;
-struct Object_1408CF2C0_1;
-struct Object_1408CF380;
 struct Object_1408CF460;
 struct Object_1408CF500;
 struct Object_1408CFA80_1;
@@ -33,11 +31,9 @@ struct Object_1408D6570;
 struct Object_1408D7F40;
 struct Object_1408D82A0;
 struct Object_1408D84F0;
-struct Object_1408D8580_1;
 struct Object_1408D8580_5;
 struct Object_1408D8580_9;
 struct Object_1408D9F70;
-struct Object_140F51B50_Arg1;
 
 enum
 {
@@ -135,11 +131,6 @@ struct Object_1408D6570
     int n00;                                // 0x00
     unsigned char n04;                      // 0x04
 };
-struct Object_1408CF2C0_1
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
 struct Object_1408CF150_2
 {
     virtual void Slot0();
@@ -167,14 +158,6 @@ struct Object_1408CF150_2
     virtual void Slot22();
     virtual void Slot23();
     virtual void Slot24();
-};
-struct Object_1408CF2C0
-{
-    char _unk0x00[0x18];
-};
-struct Object_1408CF380
-{
-    char _unk0x00[0x18];
 };
 struct Object_1408CF460
 {
@@ -272,10 +255,6 @@ struct Object_1408D84F0
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_1408D8580_1
-{
-    long long _unk0x00[4];
-};
 struct Object_1408D8580_5
 {
     void* _unk0x00[3];
@@ -310,10 +289,6 @@ struct Object_1408D9F70
     void* p30;                              // 0x30
     char _unk0x38[0x19];
     unsigned char n51;                      // 0x51
-};
-struct Object_140F51B50_Arg1
-{
-    char _unk0x00[0x10];
 };
 
 extern void* g_0000000149E90418;   // 0x0000000149E90418
@@ -424,34 +399,25 @@ void sub_00000001408CF150(void* pArg1)
 }
 
 // 0x00000001408CF2C0
-void sub_00000001408CF2C0(void* name)
+void sub_00000001408CF2C0(const char* name)
 {
     void* pLocal1 = sub_00000001408CEC60();
     void* pLocal2 = sub_00000001407A4320(pLocal1, (void*)"CharacterList");
-    Object_1408CF2C0 tLocal3;
-    sub_0000000140F54600(&tLocal3, name);
+    blz::optional<FrontEndCharacterIndex> characterIndex = sub_0000000140F54600(name);
 #line 188 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_NAMED(sub_0000000140790B80(&tLocal3), "characterIndex.has_value()", "\"Character with the name %s does not exist\"\0name\0", "Character with the name %s does not exist", *(char const* const*)&name);
-    sub_00000001416007D0(pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal3))->n08, 0, 1);
-    sub_0000000140787B80(&tLocal3);
+    BC_ASSERT(characterIndex.has_value(), "Character with the name %s does not exist", name);
+    sub_00000001416007D0(pLocal2, (int)characterIndex->nIndex, 0, 1);
 }
 
 // 0x00000001408CF380
-void* sub_00000001408CF380(void* name)
+void* sub_00000001408CF380(const char* name)
 {
-    Object_1408CF380 tLocal1;
-    sub_0000000140F54600(&tLocal1, name);
+    blz::optional<FrontEndCharacterIndex> characterIndex = sub_0000000140F54600(name);
 #line 196 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_NAMED(sub_0000000140790B80(&tLocal1), "characterIndex.has_value()", "\"Character with the name %s does not exist\"\0name\0", "Character with the name %s does not exist", *(char const* const*)&name);
-    if (sub_00000001408D7550(&tLocal1))
-    {
-        void* pLocal2 = sub_0000000140F51B50(*(Object_140F51B50_Arg1*)sub_00000001408D75E0(&tLocal1));
-        sub_0000000140787B80(&tLocal1);
-        return pLocal2;
-    }
-    void* pLocal3 = nullptr;
-    sub_0000000140787B80(&tLocal1);
-    return pLocal3;
+    BC_ASSERT(characterIndex.has_value(), "Character with the name %s does not exist", name);
+    if (characterIndex)
+        return sub_0000000140F51B50(*characterIndex);
+    return nullptr;
 }
 
 // 0x00000001408CF460
@@ -729,11 +695,6 @@ struct D2TableList_1408CFCA0
 };
 void* Allocator_1407F3250(void*);   // 0x00000001407680E0
 void* Allocator_143E5C680(void*);   // 0x0000000140335370
-struct D2ClientGlobalsStrc
-{
-    char _unk0x00[0x1FF];
-    char a1FF[1];                       // 0x1FF
-};
 
 // 0x00000001408CFCA0
 BVTSteps sub_00000001408CFCA0(const char* szName, int nClass)
@@ -757,12 +718,11 @@ BVTSteps sub_00000001408CFCA0(const char* szName, int nClass)
             Object_1408D8580_5 tLocal4;
             if (bNamed)
             {
-                Object_1408D8580_1 tLocal1;
-                sub_0000000140F54600(&tLocal1, (void*)szName);
-                if (sub_0000000140790B80(&tLocal1))
+                blz::optional<FrontEndCharacterIndex> characterIndex = sub_0000000140F54600(szName);
+                if (characterIndex.has_value())
                 {
                     void* pLocal2 = sub_00000001407A4320(g_0000000149E90418, (void*)"CharacterList");
-                    sub_00000001416007D0((ListWidget*)pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
+                    sub_00000001416007D0((ListWidget*)pLocal2, (int)characterIndex->nIndex, 0, 1);
                     Object_140365B90 tLocal3;
                     *(Object_143ECE520*)(&tLocal4.nA0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"CharacterSelect", (void*)15);
                     Object_140365B90 tLocal5;
@@ -774,7 +734,6 @@ BVTSteps sub_00000001408CFCA0(const char* szName, int nClass)
                     UISystem::Broadcast(&tLocal6);
                     sub_0000000140356B90((Object_140356B90*)(&tLocal6));
                 }
-                sub_0000000140787B80(&tLocal1);
             }
             else
             {
