@@ -25,6 +25,9 @@ public:
     virtual R Call(Args&&... args) = 0;
     virtual _bcFunctionImplTraits Traits() const = 0;
     virtual _bcFunctionImpl* MoveConstruct(void* p) = 0;
+
+    template <class F> static _bcFunctionImplTraits ImplTraits();
+    template <class F> static void ImplConstruct(void* p, F&& f);
 };
 
 template <class R, class... Args>
@@ -78,7 +81,7 @@ template <class R, class... Args>
 template <class F>
 _bcFunctionImplTraits _bcCopyableFunctionImpl<R, Args...>::ImplTraits()
 {
-    typedef _bcCopyableFunctionObjectImpl<typename bcRemoveReference<F>::type, R, Args...> Object;
+    typedef _bcCopyableFunctionObjectImpl<typename bcDecay<F>::type, R, Args...> Object;
     _bcFunctionImplTraits traits = { sizeof(Object), alignof(Object), true };
     return traits;
 }
@@ -86,18 +89,50 @@ template <class R, class... Args>
 template <class F>
 void _bcCopyableFunctionImpl<R, Args...>::ImplConstruct(void* p, F&& f)
 {
-    ::new (p) _bcCopyableFunctionObjectImpl<typename bcRemoveReference<F>::type, R, Args...>(bcForward<F>(f));
+    ::new (p) _bcCopyableFunctionObjectImpl<typename bcDecay<F>::type, R, Args...>(bcForward<F>(f));
 }
 
-template <class Derived, unsigned long long N, class R, class... Args>
+// The same without the copy.
+template <class F, class R, class... Args>
+class _bcFunctionObjectImpl : public _bcFunctionImpl<R, Args...>, private _bcFunctionObjectStorage<F>
+{
+public:
+    template <class T> _bcFunctionObjectImpl(T&& f) : _bcFunctionObjectStorage<F>(bcForward<T>(f)) {}
+    R Call(Args&&... args) override { return this->Function()(bcForward<Args>(args)...); }
+    _bcFunctionImplTraits Traits() const override { return { sizeof(*this), alignof(_bcFunctionObjectImpl), true }; }
+    _bcFunctionImpl<R, Args...>* MoveConstruct(void* p) override { return MoveConstructObject(p); }
+
+private:
+    _bcFunctionObjectImpl* MoveConstructObject(void* p) { return ::new (p) _bcFunctionObjectImpl(bcMove(this->Function())); }
+};
+
+template <class R, class... Args>
+template <class F>
+_bcFunctionImplTraits _bcFunctionImpl<R, Args...>::ImplTraits()
+{
+    typedef _bcFunctionObjectImpl<typename bcDecay<F>::type, R, Args...> Object;
+    _bcFunctionImplTraits traits = { sizeof(Object), alignof(Object), true };
+    return traits;
+}
+template <class R, class... Args>
+template <class F>
+void _bcFunctionImpl<R, Args...>::ImplConstruct(void* p, F&& f)
+{
+    ::new (p) _bcFunctionObjectImpl<typename bcDecay<F>::type, R, Args...>(bcForward<F>(f));
+}
+
+template <class Derived, class Impl_, unsigned long long N>
 class _bcFunctionBase
 {
 public:
-    typedef _bcCopyableFunctionImpl<R, Args...> ImplType;
+    typedef Impl_ ImplType;
 
     _bcFunctionBase() { SetPtr(nullptr); }
+    _bcFunctionBase(decltype(nullptr)) : _bcFunctionBase() {}
     _bcFunctionBase(const Derived& x) : _bcFunctionBase() { CopyConstruct(x); }
     _bcFunctionBase(Derived&& x) : _bcFunctionBase() { MoveConstructCompatible(bcMove(x)); }
+    template <class F>
+    _bcFunctionBase(F&& f) : _bcFunctionBase() { Construct(bcForward<F>(f)); }
     ~_bcFunctionBase() { Clear(); }
 
     explicit operator bool() const { return Impl() != nullptr; }
@@ -211,14 +246,18 @@ protected:
 template <class Signature, unsigned long long N = 4>
 class bcFunction;
 template <class R, class... Args, unsigned long long N>
-class bcFunction<R(Args...), N> : public _bcFunctionBase<bcFunction<R(Args...), N>, N, R, Args...>
+class bcFunction<R(Args...), N> : public _bcFunctionBase<bcFunction<R(Args...), N>, _bcCopyableFunctionImpl<R, Args...>, N>
 {
-    typedef _bcFunctionBase<bcFunction<R(Args...), N>, N, R, Args...> Base;
+    typedef _bcFunctionBase<bcFunction<R(Args...), N>, _bcCopyableFunctionImpl<R, Args...>, N> Base;
 
 public:
     bcFunction() = default;
+    bcFunction(decltype(nullptr) p) : Base(p) {}
     bcFunction(const bcFunction& f) : Base(f) {}
+    bcFunction(bcFunction& f) : Base((const bcFunction&)f) {}
     bcFunction(bcFunction&& f) : Base(bcMove(f)) {}
+    template <class F>
+    bcFunction(F&& f) : Base(static_cast<F&&>(f)) {}
     bcFunction& operator=(const bcFunction& f) { return this->Assign(f); }
     bcFunction& operator=(bcFunction&& f) { return this->Assign(bcMove(f)); }
     template <class F>
@@ -228,4 +267,23 @@ public:
         return this->Construct(bcForward<F>(f));
     }
     ~bcFunction() = default;
+    R operator()(Args... args) const { return this->Impl()->Call(bcForward<Args>(args)...); }
+};
+
+// One that can only be moved. Warcraft III's symbols don't have it: its name, and _bcFunctionObjectImpl's, are made up.
+template <class Signature, unsigned long long N = 4>
+class bcUniqueFunction;
+template <class R, class... Args, unsigned long long N>
+class bcUniqueFunction<R(Args...), N> : public _bcFunctionBase<bcUniqueFunction<R(Args...), N>, _bcFunctionImpl<R, Args...>, N>
+{
+    typedef _bcFunctionBase<bcUniqueFunction<R(Args...), N>, _bcFunctionImpl<R, Args...>, N> Base;
+
+public:
+    bcUniqueFunction() = default;
+    bcUniqueFunction(const bcUniqueFunction&) = delete;
+    bcUniqueFunction(bcUniqueFunction&& f) : Base(bcMove(f)) {}
+    template <class F>
+    bcUniqueFunction(F&& f) : Base(static_cast<F&&>(f)) {}
+    ~bcUniqueFunction() = default;
+    R operator()(Args... args) const { return this->Impl()->Call(bcForward<Args>(args)...); }
 };

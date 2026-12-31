@@ -3,6 +3,8 @@
 template <class T> struct bcRemoveReference { typedef T type; };
 template <class T> struct bcRemoveReference<T&> { typedef T type; };
 template <class T> struct bcRemoveReference<T&&> { typedef T type; };
+template <class T> struct bcDecay { typedef typename bcRemoveReference<T>::type type; };     // what a T is stored as
+template <class R, class... Args> struct bcDecay<R(&)(Args...)> { typedef R (*type)(Args...); };
 template <class T>
 constexpr typename bcRemoveReference<T>::type&& bcMove(T&& x) noexcept { return static_cast<typename bcRemoveReference<T>::type&&>(x); }
 template <class T>

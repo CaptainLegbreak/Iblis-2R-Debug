@@ -14,7 +14,7 @@ class function<R(Args...)>
 {
 public:
     function() : m_func() {}
-    function(decltype(nullptr)) : m_func() {}
+    function(decltype(nullptr)) : m_func(nullptr) {}
     function(const function& x) : m_func(x.m_func) {}
     function(function&& x) : m_func(blz::move(x.m_func)) {}
     template <class R2, class... Args2>

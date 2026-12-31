@@ -543,8 +543,8 @@ struct D2LevelsTxt                 // Levels.txt
 {
     short Name;                             // 0x00
     char _unk0x02[0x2];
-    unsigned char Id;                       // 0x04
-    char _unk0x05[0x3];
+    unsigned short Id;                      // 0x04
+    char _unk0x06[0x2];
     int LevelGroup;                         // 0x08
     unsigned char Pal;                      // 0x0C
     unsigned char Act;                      // 0x0D

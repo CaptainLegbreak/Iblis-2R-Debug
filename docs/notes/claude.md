@@ -647,3 +647,18 @@
 - The checker can't tell a function template of a whole container (`end(C&)`) from a member `end` with an address; `end(vector<T>&)` it can.
 - Checked: all 16,578 in 439 files; the headers, 167 of 167. Tried on purpose: another tag bit, one word more of room, a wrong assert line, 1 for 0 in a row, the two steps of `transform` the other way round. All five fail.
 - Open: some 45 files still build or call a callback by address, most of them the build tests (`BVT/`), `DebugPanel.cpp`, `UnitInspector.cpp`, `Game.cpp`, `WinMain.cpp` and `OnlineServices.cpp`. `blz::bind` is still a stand-in.
+
+**2026-12-30: `blz::bind`, and five more files on the callback** (owner's "continue", 18:02 Pacific)
+
+- `blz/functional.h` holds `blz::bind`, `_bind_object` and `invoke`, `blz/tuple.h` as much of `blz::tuple` as they need. The names are Warcraft III's. Placeholders and nested binds aren't written: nothing here uses them yet. Only the debug panel binds anything (the item spawner and the target dummies, each with its own state).
+- `bcFunction` has its own constructors and call now: the program uses it also without `blz::function` around it, with other sizes (128 words in the unit inspector, 64 in the debug panel).
+- **There is a callback that can only be moved** (startup's list of things to do at the end uses it). Warcraft III's symbols don't have it, so `bcUniqueFunction` and `_bcFunctionObjectImpl` are made-up names.
+- `DebugPanel.cpp`: `DebugWindow` and `DebugPanel` (`D2Client/DebugPanel.h`), and the panel's list of 23 windows as 23 lines and their two states.
+- `UnitInspector.cpp`: a skill's and a missile's calculations, one line each; `ShowCalcs<N>` was written out six times.
+- `OnlineServices.cpp`: the sign-in is one function with callbacks in callbacks, 36 functions are 16. The members of `OnlineResult` and of the events have mostly no known meaning yet: `n30`, `n31`, `bCode12`, and `bOnline` and `nFailed` are guesses from use.
+- `Game.cpp`: `GameStep` and the tour of the levels. `WinMain.cpp`: the callbacks of the sign-in and of the start.
+- **`D2LevelsTxt::Id` has two bytes**, not one: the tour of the levels reads it so.
+- The game's version is kept by a callback as an enumeration (`GameVersion`), as `D2Common` already had it.
+- The real files hold 16,467 functions, 111 fewer; for these five files every one that is gone is still compared through a template or a lambda.
+- Checked: all 16,467 in 439 files; the headers, 167 of 167. Tried on purpose: two captures swapped, a flag 0 for 1, an array of 13 for 14, another level number, a copy for a move in `bind`, a pointer for the function itself. All six fail.
+- Open: 22 other files still use a callback by address, ten of them the build tests (`BVT/`) and their helper. In `Game.cpp`, `DebugPanel.cpp` and `WinMain.cpp` a few are left inside other templates (`optional`, `swap`, a weak pointer).
