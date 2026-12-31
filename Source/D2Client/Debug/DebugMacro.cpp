@@ -1,5 +1,5 @@
 // Source/D2Client/Debug/DebugMacro.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 281 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 279 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -31,7 +31,6 @@ struct Element_1403E2A00;
 struct Entry_1403C74E0;
 struct FJSONUtils;
 struct Fp_1403DD710;
-struct Group_1403C54B0_2;
 struct IAllocator_415AEB00;
 struct Interface_1403E56D0;
 struct LootFilterString;
@@ -49,15 +48,11 @@ struct Object_140384120;
 struct Object_140384120_1;
 struct Object_1403C3130;
 struct Object_1403C4D90;
-struct Object_1403C54B0;
 struct Object_1403C5600;
 struct Object_1403C5680_1;
 struct Object_1403C5680_2;
 struct Object_1403C5680_4;
 struct Object_1403C5680_5;
-struct Object_1403C6890;
-struct Object_1403C6890_2;
-struct Object_1403C6890_3;
 struct Object_1403C8B20;
 struct Object_1403C93A0;
 struct Object_1403C93A0_1;
@@ -109,8 +104,6 @@ struct Object_1403D9620_1;
 struct Object_1403D9620_2;
 struct Object_1403D9BA0;
 struct Object_1403D9CF0;
-struct Object_1403D9E30;
-struct Object_1403D9E30_2;
 struct Object_1403D9EE0_1;
 struct Object_1403DA310;
 struct Object_1403DA3E0;
@@ -145,7 +138,6 @@ struct Object_1403DF010;
 struct Object_1403DF730;
 struct Object_1403DF940;
 struct Object_1403DFA00;
-struct Object_1403E1460_1;
 struct Object_1403E1C80_2;
 struct Object_1403E1C80_3;
 struct Object_1403E2620;
@@ -165,9 +157,7 @@ struct Reader_14047FDE0_inC9C20;
 struct StringBuffer;
 struct String_140753900;
 struct Writer_1400866F0;
-struct sub_0000000140064930_Slot;
 struct sub_0000000140383FB0_Arg;
-struct sub_00000001403E4190_Vector;
 struct sub_00000001403E4A00_Object;
 
 typedef unsigned long long size_t;
@@ -249,17 +239,6 @@ struct Fp_1403DD710
     unsigned long long f;               // 0x00
     int e;                              // 0x08
 };
-struct Object_1403C54B0
-{
-    void* _unk0x00[3];
-    int n18;                            // 0x18
-    int _unk0x1C;
-};
-struct Group_1403C54B0_2
-{
-    Object_1403C54B0 tLocal2;
-    void* pLocal3;
-};
 struct Interface_1403E56D0
 {
     virtual void vf0();
@@ -334,18 +313,6 @@ struct Object_1403C5680_4
 struct Object_1403C5680_5
 {
     Object_1403C5680_4* p00;            // 0x00
-};
-struct alignas(8) Object_1403C6890
-{
-    void* _unk0x00[5];
-};
-struct alignas(8) Object_1403C6890_2
-{
-    long long _unk0x00[115];
-};
-struct alignas(8) Object_1403C6890_3
-{
-    void* _unk0x00[115];
 };
 struct Object_1403C89F0
 {
@@ -606,15 +573,6 @@ struct Object_1403D9CF0
     char _unk0x00[0x20];
     unsigned char n20;                  // 0x20
 };
-struct Object_1403D9E30
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Object_1403D9E30_2
-{
-    int n00;                            // 0x00
-};
 struct Object_1403DA310
 {
     char _unk0x00[0x20];
@@ -776,10 +734,6 @@ struct Object_1403DFA00
     char _unk0x00[0x30];
     unsigned char n30;                      // 0x30
 };
-struct Object_1403E1460_1
-{
-    long long _unk0x00[5];
-};
 struct Object_1403E1C80_2
 {
     long long _unk0x00[2];
@@ -927,21 +881,11 @@ struct Writer_1400866F0
 {
     bool WriteBool(bool);   // 0x00000001403E1510
 };
-struct sub_0000000140064930_Slot
-{
-    ~sub_0000000140064930_Slot();   // 0x0000000140356920
-    void* _unk0x00[1];
-};
 struct sub_0000000140383FB0_Arg
 {
     sub_0000000140383FB0_Arg(void*, void*);   // 0x0000000140383FB0
     sub_0000000140383FB0_Arg(const sub_0000000140383FB0_Arg&);
     char _unk0x00[0x118];
-};
-struct sub_00000001403E4190_Vector
-{
-    void sub_00000001403E4190();   // 0x00000001403E4190
-    void* _unk0x00[1];
 };
 struct sub_00000001403E4A00_Object
 {
@@ -4568,16 +4512,6 @@ bool sub_00000001403D7010(Object_1403D7010_2* pArg1, D2StringStrc* pArg2)
     return sub_00000001403C6530(&pArg2->p00, Handle_141293D00((Object_140384120*)pLocal1, (Object_140384120_1*)(&pArg1->n00)));
 }
 
-// 0x00000001403D7F50
-void sub_00000001403D7F50(void** pArg1, int nArg2, void* pArg3)
-{
-    if (nArg2 == 1)
-    {
-        LogWrite((void*)"Macro", 4, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp", 419, (void*)"Reloading file %s...", pArg3);
-        sub_00000001403DED60((Object_1403D95B0*)(*pArg1));
-    }
-}
-
 // 0x00000001403D8B20
 void* sub_00000001403D8B20(Object_1403D56E0* pArg1, int nArg2)
 {
@@ -4800,15 +4734,6 @@ bool sub_00000001403D9D60(Object_1403D3740* pArg1, unsigned char nArg2)
 {
     sub_00000001403DE4E0(pArg1, nArg2 ? 2 : 1);
     return sub_00000001403DB850((Object_1403D3740*)pArg1, ((Writer_1400866F0*)pArg1)->WriteBool(*(bool*)&nArg2));
-}
-
-// 0x00000001403D9E30
-void sub_00000001403D9E30(Object_1403D9E30* pArg1, void* pArg2, void* pArg3)
-{
-    void* pLocal1 = sub_00000001403DBA90(&pArg1->n08);
-    void* pLocal2 = ((Object_14035C1C0_1*)sub_0000000140352190(pArg3))->p00;
-    int nLocal3 = ((Object_1403D9E30_2*)sub_00000001403D20E0(pArg2))->n00;
-    sub_00000001403D7F50((void**)pLocal1, nLocal3, pLocal2);
 }
 
 // 0x00000001403D9EE0
@@ -6032,7 +5957,7 @@ void sub_00000001403DED60(Object_1403D95B0* pArg1)
         return;
     }
     sub_00000001403DCE30((Object_1403D95B0*)pArg1);
-    sub_00000001403E1460((Object_1403D95B0*)pArg1);
+    ((Object_1403D95B0*)pArg1)->WatchFile();
 }
 
 // 0x00000001403DF010
@@ -6559,16 +6484,18 @@ double sub_00000001403E1440(double* pArg1)
 }
 
 // 0x00000001403E1460
-void sub_00000001403E1460(Object_1403D95B0* pArg1)
+void Object_1403D95B0::WatchFile()
 {
-    if (!pArg1->nA8)
-    {
-        void* pLocal2;
-        Object_1403E1460_1 tLocal1;
-        sub_00000001403C6280(&tLocal1, sub_00000001403D2E10(&pLocal2, pArg1));
-        pArg1->nA8 = sub_00000001419F50E0(sub_000000014033DC20(&pArg1->n08), &tLocal1);
-        sub_00000001403D4E20(&tLocal1);
-    }
+    if (!nA8)
+        nA8 = sub_00000001419F50E0((const char*)sub_000000014033DC20(&n08), [this](int nChange, const char* szPath)
+        {
+            if (nChange == 1)
+            {
+#line 419 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp"
+                LogWrite("Macro", 4, __FILE__, __LINE__, "Reloading file %s...", szPath);
+                sub_00000001403DED60(this);
+            }
+        });
 }
 
 // 0x00000001403E1610
@@ -6732,7 +6659,7 @@ void sub_00000001403E1C80(Object_1403D95B0* pArg1)
         int nLocal14 = 0;
         int nLocal15 = bcWriteFile(&pLocal10, pLocal12, ((int(*)(void*))sub_00000001403D26B0)(pLocal13), &nLocal14);
         bcCloseFile(&pLocal10);
-        sub_00000001403E1460((Object_1403D95B0*)pArg1);
+        ((Object_1403D95B0*)pArg1)->WatchFile();
     }
     sub_0000000143790650(&pLocal10);
     sub_00000001403D4C90(&tLocal8);

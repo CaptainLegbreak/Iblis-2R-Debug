@@ -1,11 +1,13 @@
 // Source/D2Game/Game/CCmd.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 17 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
 #include <string.h>
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "blz/algorithm.h"
+#include "blz/vector.h"
 #include "intrin.h"
 #include "D2Game/GamePrivate.h"
 #include "D2Game/Types.h"
@@ -15,8 +17,6 @@
 struct Array_140DAA1E0;
 struct Buffer;
 struct CreatePacket_140DA5BB0;
-struct D2ClientMessageStrc;
-struct D2MessageCallback;
 struct D2StringView;
 struct Element_140DAA1E0;
 struct GameInit_140DA5BB0;
@@ -35,12 +35,7 @@ struct SCLIENT;
 struct Object_140DA5BB0_16;
 struct Object_140DA5BB0_6;
 struct Object_140DA5BB0_7;
-struct Object_140DA6B90;
-struct Object_140DA6B90_1;
-struct Object_140DA6B90_2;
 struct Object_140DA80A0;
-struct Object_140DA8330;
-struct Object_140DA84E0;
 struct Object_140DA8800;
 struct Object_140DA8A20;
 struct Object_140DA8A20_1;
@@ -49,8 +44,6 @@ struct Object_140DA8B10_1;
 struct Object_140DA8B10_2;
 struct Object_14093F4F0;
 struct Object_140DA9050;
-struct Object_140DA9490;
-struct Object_140DA95C0_3;
 struct SharedPtr_141472710;
 
 typedef unsigned long long size_t;
@@ -85,15 +78,6 @@ struct CreatePacket_140DA5BB0
     char _unk0x112[0x7F];
 };
 #pragma pack(pop)
-struct D2ClientMessageStrc
-{
-    unsigned char abData[1];                // 0x00
-};
-struct D2MessageCallback
-{
-    void* ap00[5];                          // 0x00
-
-};
 struct Element_140DAA1E0
 {
     char aData[0x58];
@@ -133,11 +117,6 @@ struct GameInit_140DA5BB0
     char _unk0x159[0x17];
 };
 #pragma pack(pop)
-struct Object_140DA84E0
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-};
 #pragma pack(push, 1)
 struct JoinPacket_140DA5BB0
 {
@@ -186,25 +165,9 @@ struct Object_140DA5BB0_7
     char _unk0x08[0x108];
     unsigned char n110;                 // 0x110
 };
-struct Object_140DA6B90
-{
-    void* _unk0x00[3];
-};
-struct Object_140DA6B90_1
-{
-    char _unk0x00[0x28];
-};
-struct Object_140DA6B90_2
-{
-    char _unk0x00[0x8];
-};
 struct Object_140DA80A0
 {
     char _unk0x00[0x58];
-};
-struct Object_140DA8330
-{
-    int n00;                            // 0x00
 };
 struct Object_140DA8800
 {
@@ -298,16 +261,6 @@ struct Object_140DA9050
 {
     char _unk0x00[0x58];
 };
-struct Object_140DA9490
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-};
-struct Object_140DA95C0_3
-{
-    char _unk0x00[0x28];
-};
 struct SharedPtr_141472710
 {
     ~SharedPtr_141472710();   // 0x0000000140335530
@@ -318,12 +271,14 @@ struct SharedPtr_141472710
 void sub_00000001437D55F0(void*, size_t);   // 0x00000001437D55F0
 // iblis: differs the caller's types
 
-static void* sub_0000000140DA84E0(Object_140DA84E0* pArg1, int* pArg2, void* pArg3);
 void sub_0000000140DA9170(int** pArg1);
-void sub_0000000140DA9490(Object_140DA9490* pArg1, D2GameStrc* pArg2);
-void sub_0000000140DA95C0(void** pArg1, int nArg2);
 
 extern "C" void* memcpy(void*, const void*, unsigned long long);
+
+struct D2ClientMessageStrc
+{
+    unsigned char abData[1];                // 0x00
+};
 
 // 0x0000000140DA5BB0
 void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
@@ -573,7 +528,7 @@ void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2)
 }
 
 // 0x0000000140DA6910
-void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const D2MessageCallback& pfnRetry)
+void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const blz::function<void(D2GameStrc*)>& pfnRetry)
 {
     unsigned char* pRead = pData;
     int nClientId = *(int*)pRead;
@@ -602,8 +557,8 @@ void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const
         return;
     if (eResult == 4)
     {
-        if (sub_0000000140DA8F40(pfnRetry))
-            sub_0000000140DA98C0(pfnRetry, ptGame);
+        if (pfnRetry)
+            pfnRetry(ptGame);
         else
         {
             ClientSetQueuedPacketData(ptClient, pData, nSize + sizeof(int), ptGame->nFrame);
@@ -618,28 +573,54 @@ void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const
 // 0x0000000140DA6B90
 void sub_0000000140DA6B90()
 {
-    Object_140DA6B90 tLocal1;
-    sub_00000001409453E0(&tLocal1);
-    Object_140DA6B90_1 tLocal2;
-    Object_140DA6B90_2 tLocal3;
-    sub_0000000140DA74E0(&tLocal2, *(void**)sub_0000000140DA8520(&tLocal3, &tLocal1));
-    ((void(*)(void*))sub_0000000140C84A10_ForEachClient)(&tLocal2);
-    sub_0000000140C8B890(&tLocal2);
-    void* pLocal4 = sub_0000000140BC4450(&tLocal1);
-    void* pLocal5 = sub_0000000140BC4160(&tLocal1);
-    sub_0000000140DA8330((Object_140DA8330*)pLocal5, pLocal4, (void*)sub_0000000140C84B60);
-    for (int* pLocal6 = (int*)sub_0000000140BC4160(&tLocal1); (void*)pLocal6 != (void*)sub_0000000140BC4450(&tLocal1); ++pLocal6)
+    blz::vector<int> tClients;
+    sub_0000000140C84A10_ForEachClient([&tClients](int nClientId)
     {
-        int nLocal7 = *pLocal6;
-        void* pLocal8 = GameOpenFromClientID(nLocal7);
-        if (pLocal8)
+            D2GameStrc* pLocal1 = (D2GameStrc*)GameOpenFromClientID(nClientId);
+            if (!pLocal1)
+            {
+                tClients.push_back(nClientId);
+                return;
+            }
+            SCLIENT* pLocal3 = (SCLIENT*)GameGetClientByID(pLocal1, nClientId);
+            if (!pLocal3)
+            {
+                tClients.push_back(nClientId);
+                return;
+            }
+            if (pLocal1->nFrame == pLocal3->n970)
+                return;
+            void* pLocal5;
+            int nLocal6;
+            if (!ClientGetQueuedPacketData(pLocal3, (Object_140C849A0_1*)(&pLocal5), (Object_140C849A0_2*)(&nLocal6)))
+            {
+                LogWrite((char const*)"\"CCmd.cpp\"", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp", 456, (char const*)"ProcessClientQueuedMessages, queued message out of retries client %d at frame %d", nClientId, pLocal1->nFrame);
+                tClients.push_back(nClientId);
+                return;
+            }
+            tClients.push_back(nClientId);
+            ProcessClientMessage((unsigned char*)pLocal5, (int)((long long)nLocal6 - 4), true, [nClientId, &tClients](D2GameStrc* ptGame)
         {
-            void* pLocal9 = GameGetClientByID((D2GameStrc*)pLocal8, nLocal7);
-            if (pLocal9)
-                ClientSend_SCMD_ECHOCLOOP((SCLIENT*)pLocal9);
+            void* pClient = GameGetClientByID(ptGame, nClientId);
+            if (pClient)
+            {
+                tClients.pop_back();
+                ClientSetQueuedPacketFrame((SCLIENT*)pClient, ptGame->nFrame);
+            }
+        });
+    });
+    blz::for_each(tClients.begin(), tClients.end(), (void(*)(int))sub_0000000140C84B60);
+    for (int* pClientId = tClients.begin(); pClientId != tClients.end(); ++pClientId)
+    {
+        int nClientId = *pClientId;
+        void* pGame = GameOpenFromClientID(nClientId);
+        if (pGame)
+        {
+            void* pClient = GameGetClientByID((D2GameStrc*)pGame, nClientId);
+            if (pClient)
+                ClientSend_SCMD_ECHOCLOOP((SCLIENT*)pClient);
         }
     }
-    sub_0000000140366F40(&tLocal1);
 }
 
 // 0x0000000140DA6CC0
@@ -672,24 +653,6 @@ void* sub_0000000140DA80A0(void* pArg1, void* pArg2, Object_140DA80A0* pArg3, un
         sub_0000000140DA8990(pLocal1, pLocal2);
     }
     return pArg3;
-}
-
-// 0x0000000140DA8330
-void* sub_0000000140DA8330(Object_140DA8330* pArg1, void* pArg2, void* pArg3)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        ((void (*)(int))(pArg3))(pArg1->n00);
-    }
-    return pArg3;
-}
-
-// 0x0000000140DA84E0
-static void* sub_0000000140DA84E0(Object_140DA84E0* pArg1, int* pArg2, void* pArg3)
-{
-    pArg1->n00 = *pArg2;
-    pArg1->p08 = pArg3;
-    return pArg1;
 }
 
 // 0x0000000140DA8800
@@ -771,56 +734,6 @@ void* sub_0000000140DA9050(Object_140DA9050** pArg1)
 void sub_0000000140DA9170(int** pArg1)
 {
     sub_0000000140B99F20(**pArg1);
-}
-
-// 0x0000000140DA9490
-void sub_0000000140DA9490(Object_140DA9490* pArg1, D2GameStrc* pArg2)
-{
-    void* pLocal1 = GameGetClientByID(pArg2, pArg1->n00);
-    if (pLocal1)
-    {
-        sub_0000000140DAA450(pArg1->p08);
-        ClientSetQueuedPacketFrame((SCLIENT*)pLocal1, pArg2->nFrame);
-    }
-}
-
-// 0x0000000140DA95C0
-void sub_0000000140DA95C0(void** pArg1, int nArg2)
-{
-    D2GameStrc* pLocal1 = (D2GameStrc*)GameOpenFromClientID(nArg2);
-    if (!pLocal1)
-    {
-        void* pLocal2 = *pArg1;
-        sub_0000000140DAA4F0(pLocal2, &nArg2);
-        return;
-    }
-    SCLIENT* pLocal3 = (SCLIENT*)GameGetClientByID(pLocal1, nArg2);
-    if (!pLocal3)
-    {
-        void* pLocal4 = *pArg1;
-        sub_0000000140DAA4F0(pLocal4, &nArg2);
-        return;
-    }
-    if (pLocal1->nFrame == pLocal3->n970)
-        return;
-    void* pLocal5;
-    int nLocal6;
-    if (!ClientGetQueuedPacketData(pLocal3, (Object_140C849A0_1*)(&pLocal5), (Object_140C849A0_2*)(&nLocal6)))
-    {
-        LogWrite((char const*)"\"CCmd.cpp\"", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\CCmd.cpp", 456, (char const*)"ProcessClientQueuedMessages, queued message out of retries client %d at frame %d", nArg2, pLocal1->nFrame);
-        void* pLocal7 = *pArg1;
-        sub_0000000140DAA4F0(pLocal7, &nArg2);
-        return;
-    }
-    void* pLocal8 = *pArg1;
-    sub_0000000140DAA4F0(pLocal8, &nArg2);
-    Object_140DA84E0 tLocal9;
-    Object_140DA84E0 tLocal10;
-    tLocal10 = *(Object_140DA84E0*)sub_0000000140DA84E0(&tLocal9, &nArg2, *pArg1);
-    Object_140DA95C0_3 tLocal11;
-    sub_0000000140DA73D0(&tLocal11, &tLocal10);
-    ((void(*)(void*, int, unsigned char, void*))ProcessClientMessage)(pLocal5, (int)((long long)nLocal6 - 4), 1, &tLocal11);
-    sub_0000000140BA3010(&tLocal11);
 }
 
 // 0x0000000140DA9B50

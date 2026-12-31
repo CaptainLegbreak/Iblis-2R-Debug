@@ -144,6 +144,7 @@ struct ChronicleListViewModel
     unsigned char nD0 = 0;                          // 0xD0
 };
 
+blz::vector<ChronicleListFilter>* sub_0000000143F9BA20(void* pThis);   // 0x0000000143F9BA20
 void sub_0000000143F9D560(ChronicleListViewModel* pArg1, blz::vector<ChronicleListEntry>* pArg2);   // 0x0000000143F9D560
 // iblis: differs the vector's own type
 void sub_0000000143F9DAC0(ChronicleListViewModel* pArg1);   // 0x0000000143F9DAC0

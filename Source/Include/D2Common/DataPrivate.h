@@ -3,6 +3,7 @@
 // What the files of D2Common/Data share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -20,7 +21,6 @@ struct FileManagerParams_140908D50;
 struct IAllocator_415AEB00;
 struct Object_140906290;
 struct Object_140908D50;
-struct Object_140909580;
 struct Object_14090A1D0;
 struct Options_140905BE0;
 struct sub_00000001419A91C0_Object;
@@ -31,12 +31,11 @@ unsigned char sub_0000000140906290(Object_140906290* pArg1);   // 0x000000014090
 void sub_0000000140906380();   // 0x0000000140906380
 void sub_0000000140906400(int nArg1);   // 0x0000000140906400
 unsigned char sub_0000000140906580(int nArg1);   // 0x0000000140906580
-void sub_00000001409065D0(int nArg1, Object_140909580* pArg2);   // 0x00000001409065D0
+void sub_00000001409065D0(int nArg1, blz::function<void(unsigned char, const char*)> fnPack);   // 0x00000001409065D0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140906770(int nArg1);   // 0x0000000140906770
 void sub_0000000140906D00(int nArg1);   // 0x0000000140906D00
 void* sub_0000000140908D50(Object_140908D50* pArg1);   // 0x0000000140908D50
-void sub_0000000140909080(void* pArg1, ...);   // 0x0000000140909080
-void sub_0000000140909580(Object_140909580* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140909580
 void sub_000000014090A1D0(Object_14090A1D0* pArg1);   // 0x000000014090A1D0
 void sub_000000014090A570(void* pArg1, void* pArg2);   // 0x000000014090A570
 void* sub_000000014090A640(void* pArg1, long long nArg2);   // 0x000000014090A640

@@ -286,7 +286,8 @@ void* sub_0000000140733AA0(Object_140732E40* pArg1, Object_140733AA0* pArg2);   
 unsigned char sub_0000000140733E00(void* pArg1);   // 0x0000000140733E00
 int sub_0000000140733E60(void* pArg1);   // 0x0000000140733E60
 void* sub_0000000140734330(Object_140732E40* pArg1, void* pArg2);   // 0x0000000140734330
-void* sub_0000000140734370(Object_140732E40* pArg1, void* pArg2, void* pArg3);   // 0x0000000140734370
+void* sub_0000000140734370(Object_140732E40* pArg1, void* pArg2, blz::function<void(UNIT*)>&& fnFree);   // 0x0000000140734370
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void* sub_0000000140734C80(Object_140734C80* pArg1, Object_140734C80* pArg2, int nArg3);   // 0x0000000140734C80
 void* sub_00000001407350C0(Object_140732E40* pArg1, void* pArg2);   // 0x00000001407350C0
 void* sub_0000000140735120(Object_140735120* pArg1);   // 0x0000000140735120
@@ -2211,7 +2212,8 @@ void* sub_00000001406BDC80(void*, void*);   // 0x00000001406BDC80
 bool sub_00000001406BDDA0(unsigned char);   // 0x00000001406BDDA0
 void* sub_00000001406BDEF0(void*);   // 0x00000001406BDEF0
 void* sub_00000001406BDF10(void*);   // 0x00000001406BDF10
-void sub_00000001406BDF30(void*);   // 0x00000001406BDF30
+void sub_00000001406BDF30(blz::function<void(ROOM*)> fnRoom);   // 0x00000001406BDF30
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_00000001406C7030(Registry_1409A3300*, void*);   // 0x00000001406C7030
 void* sub_00000001406F1F60();   // 0x00000001406F1F60
 void* sub_00000001406F21C0();   // 0x00000001406F21C0

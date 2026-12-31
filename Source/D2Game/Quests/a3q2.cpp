@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a3q2.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 7 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
@@ -20,7 +20,6 @@ struct Object_140F36770;
 struct Object_140F36A00;
 struct Object_140F36A00_1;
 struct Object_140F36AB0;
-struct Object_140F43930;
 
 
 struct D2Act3Quest2StateStrc
@@ -92,13 +91,6 @@ struct Object_140F36AB0
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
 };
-struct Object_140F43930
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    void* p08;                          // 0x08
-    int n10;                            // 0x10
-};
 
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
@@ -108,7 +100,6 @@ void ACT3Q2_Callback03_ChangedLevel(void* pArg1, Object_140F36700* pArg2);
 bool sub_0000000140F36770(Object_140F36770* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char* pArg5);
 static void ACT3Q2_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140F36A00* pArg2);
 void sub_0000000140F36AB0(D2QuestDataStrc* pArg1, Object_140F36AB0* pArg2);
-void* sub_0000000140F43930(Object_140F43930* pArg1, unsigned char nArg2);
 
 
 // 0x0000000140F323B0
@@ -386,16 +377,6 @@ void sub_0000000140F36AB0(D2QuestDataStrc* pArg1, Object_140F36AB0* pArg2)
         case 548:
             sub_00000001409A5220(pLocal4, 18, 7);
         }
-    }
-}
-
-// 0x0000000140F43930
-void* sub_0000000140F43930(Object_140F43930* pArg1, unsigned char nArg2)
-{
-    void* pLocal1 = SUNIT_GetServerUnit((D2GameStrc*)pArg1->p08, 0, pArg1->n00);
-    if (pLocal1)
-    {
-        return QUESTS_CreateItem((D2GameStrc*)(pArg1->p08), (UNIT*)pLocal1, 0x206E6972, pArg1->n10, 6, 1);
     }
 }
 

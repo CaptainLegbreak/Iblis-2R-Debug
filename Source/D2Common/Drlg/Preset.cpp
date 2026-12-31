@@ -22,7 +22,6 @@
 #define MAX_POINT_LIST 256
 #define FALSE 0
 
-struct Allocator_1436E8960;
 struct Array_140B491D0;
 struct BinField;
 struct Buffer;
@@ -184,7 +183,6 @@ struct Object_140B49230;
 struct Object_1403B12F0;
 struct Object_140B644C0;
 struct Object_140B81D10;
-struct Object_141321170_1404270D0;
 struct Object_14379ECC0;
 struct Streamer;
 struct Temp;
@@ -1031,11 +1029,6 @@ struct Object_140B48DD0
 struct Object_140B48F00
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_141321170_1404270D0
-{
-    ~Object_141321170_1404270D0();   // 0x00000001404270D0
-    void* _unk0x00[1];
 };
 struct Temp
 {

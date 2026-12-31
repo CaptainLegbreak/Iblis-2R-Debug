@@ -1,8 +1,9 @@
 // Source/D2Game/Skills/SkillWar.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 57 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 52 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
+#include <limits.h>
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "bc/assert.h"
@@ -19,9 +20,6 @@
 
 struct D2ArcAttackStrc;
 struct D2BloodOathStrc;
-struct D2DynamicPathStrc;
-struct D2Function_140DE3A60;
-struct D2Holder_140DE3A60;
 struct D2MissileParam;
 struct D2MonsterDataStrc;
 struct D2PetOrderStrc;
@@ -30,12 +28,8 @@ struct D2SearchStrc;
 struct D2SkillAreaDamageStrc;
 struct D2StatEx;
 struct D2StateDamageStrc;
-struct D2TwoNumbers;
 struct UNIT;
 struct D2GameStrc;
-struct MissileFunction;
-struct MissileFunctionBase;
-struct MissileFunction_inE34B0;
 struct MissileParams;
 struct MonsterData;
 struct Object_140914E60;
@@ -44,7 +38,6 @@ struct Object_140BC19B0;
 struct D2MonsterModeEvent;
 struct Object_140C1F9A0;
 struct Object_140C2DC50;
-struct Object_140DDDF10;
 struct Object_140DDE210_2;
 struct Object_140C2DAE0;
 struct Object_140DDE210_5;
@@ -73,11 +66,6 @@ struct Object_140DE64E0_1;
 struct Object_140DE6840_1;
 struct Object_140DE7020_1;
 struct Object_140DEB610;
-struct Object_140DEB6A0;
-struct Object_140DEC260;
-struct Object_140DEC440;
-struct PetEventCallback;
-struct PetEventFunction;
 struct ROOM;
 struct Search_140466350;
 struct StatList;
@@ -91,9 +79,11 @@ typedef int EPETTYPE;
 enum
 {
     ALIGNMENT_GOOD = 2,
-    USHRT_MAX = 0xffff,
 };
 
+struct D2DamageCallArg;                     // not known yet
+typedef void (*DamageCallee)(D2GameStrc*, int, UNIT*, UNIT*, D2DamageStrc*, unsigned int, unsigned int, unsigned int, D2DamageCallArg&);
+typedef blz::function<void(D2GameStrc*, int, UNIT*, UNIT*, D2DamageStrc*, unsigned int, unsigned int, unsigned int, D2DamageCallArg&, DamageCallee)> DamageCall;
 typedef void (*Fn_140DEB6A0)(void*, int, void*, void*, void*, int, int, int, void*);
 struct D2ArcAttackStrc
 {
@@ -113,18 +103,6 @@ struct D2BloodOathStrc
     int nTargets = 0;                       // 0x04
     int nHitClass = 0;                      // 0x08
     UNIT* hAttacker = nullptr;              // 0x10
-};
-struct D2Function_140DE3A60
-{
-    __int64 an00[5];                        // 0x00
-    D2Function_140DE3A60(D2TwoNumbers tCallback);   // 0x0000000140DE9B70
-    ~D2Function_140DE3A60();   // 0x0000000140BC1940
-};
-struct D2Holder_140DE3A60
-{
-    __int64 an00[5];                        // 0x00
-    D2Holder_140DE3A60(D2Function_140DE3A60&& tFunction);   // 0x0000000140DEB200
-    ~D2Holder_140DE3A60();
 };
 struct D2MissileParam
 {
@@ -191,45 +169,13 @@ struct D2StateDamageStrc
     int nSkillId;                           // 0x190
     int nSkillLevel;                        // 0x194
 };
-struct D2TwoNumbers
-{
-    int nFirst;                             // 0x00
-    int nSecond;                            // 0x04
-    D2TwoNumbers(const int& nFirst, const int& nSecond);   // 0x0000000140DEADA0
-};
 enum D2UnitStateId
 {
     UNIT_STATE_NONE = 0
 };
-struct MissileFunction
-{
-    void* ap00[8];                          // 0x00
-
-    MissileFunction(const MissileFunction& tOther);
-    ~MissileFunction();   // 0x0000000140CC6F30
-    bool IsSet() const;   // 0x0000000140DEB650
-    void operator()(UNIT* hMissile) const;   // 0x0000000140CC7270
-};
-struct MissileFunctionBase
-{
-    char _unk0x000[0x200];
-    void* p200;                             // 0x200
-
-    MissileFunctionBase();   // 0x0000000140CC6CE0
-};
-struct MissileFunction_inE34B0 : MissileFunctionBase
-{
-    MissileFunction_inE34B0() = default;   // 0x0000000140DEB080
-    MissileFunction_inE34B0(const MissileFunction_inE34B0& tOther);
-    ~MissileFunction_inE34B0();   // 0x0000000140CC6F30
-};
 struct Object_140C2DC50
 {
     char _unk0x00[0x180];
-};
-struct Object_140DDDF10
-{
-    void* _unk0x00[6];
 };
 struct Object_140DE2110
 {
@@ -414,32 +360,6 @@ struct Object_140DEB610
     char _unk0x01[0x187];
     unsigned char n188;                     // 0x188
 };
-struct Object_140DEB6A0
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-};
-struct Object_140DEC260
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct Object_140DEC440
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct PetEventCallback
-{
-};
-struct PetEventFunction
-{
-    char _unk0x000[0x208];
-    void* p208;                             // 0x208
-
-    PetEventFunction(PetEventCallback&& tCallback);   // 0x0000000140DE9CC0
-    ~PetEventFunction();   // 0x0000000140DEB470
-};
 struct UnitVector
 {
     UNIT** ptFirst;                         // 0x00
@@ -479,13 +399,8 @@ static int sub_0000000140DE5EB0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static int sub_0000000140DE63A0(D2AuraCallbackStrc* pAuraCallback, UNIT* hUnit);
 static int sub_0000000140DE64E0(Object_140DE64E0_1* pArg1, UNIT* pArg2);
 static int sub_0000000140DE6840(D2GameStrc* pArg1, int nArg2, int nArg3, int nArg4, UNIT* pArg5, void* pArg6, void* pArg7, int nArg8);
-static bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, int nCount, int nPercent, int nMissile, bool bSequence, bool bSpread, bool bFirstOnly, MissileFunction pfnMissile);
+static bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, int nCount, int nPercent, int nMissile, bool bSequence, bool bSpread, bool bFirstOnly, bcFunction<void(UNIT*), 64> pfnMissile);
 static unsigned char sub_0000000140DE7020(D2GameStrc* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3, int nArg4, int nArg5, int nArg6, int nArg7);
-static void sub_0000000140DEB6A0(Object_140DEB6A0* pArg1, void* pArg2, int nArg3, void* pArg4, void* pArg5, void* pArg6, int nArg7, int nArg8, int nArg9, void* pArg10, Fn_140DEB6A0 pArg11);
-static bool sub_0000000140DEB940(void* pThis, int nValue, int nUnused3, int nUnused4);
-int sub_0000000140DEBB20(D2GameStrc*** pArg1, int nArg2);
-void sub_0000000140DEC260(Object_140DEC260* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9, void* pArg10, void* pArg11);
-bool sub_0000000140DEC440(Object_140DEC440* pArg1, void* pArg2, void* pArg3, void* pArg4);
 
 
 // 0x0000000140DDDF10
@@ -509,13 +424,7 @@ int sub_0000000140DDDF10(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
         return 0;
     int nLocal6 = sub_0000000140AE7590(pArg1->gameVersion, pArg2, (unsigned int)(((int*)&pLocal1->calc)[2]), nArg3, nArg4);
     int nLocal7 = MISSILE_GetFramesLeft(pLocal5) + pArg1->nFrame;
-    Object_140DDDF10 tLocal8;
-    Object_140DDDF10* pLocal9 = &tLocal8;
-    void* pLocal10;
-    void* pLocal11 = sub_0000000140DE9DA0(pLocal9, *(void**)sub_0000000140DEAE40(&pLocal10, &pArg1));
-    int nLocal12 = pArg1->nFrame;
-    int nLocal13 = pLocal1->wAuraState;
-    bool bLocal14 = sub_00000001409DD0B0(pArg2, pLocal5, nLocal6, nLocal13, nLocal12, nLocal7, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140BF13E0), pLocal11);
+    bool bLocal14 = sub_00000001409DD0B0(pArg2, pLocal5, nLocal6, pLocal1->wAuraState, pArg1->nFrame, nLocal7, (void*)((void(*)(unsigned char, void*, int, void*))sub_0000000140BF13E0), [&pArg1](unsigned int nGUID) { return (UNIT*)SUNIT_GetServerUnit(pArg1, 3, nGUID); });
     if (bLocal14)
         EVENT_SetEvent(pArg1, (Unit*)pArg2, 12, nLocal7, 0, 0, 0);
     return 1;
@@ -1631,7 +1540,7 @@ int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         bool bSequence = ((unsigned char*)&ptSkill->flags)[0] & gdwBitMasks[1] ? true : false;
         const bool bSpread = true;
         bool bFirstOnly = ((unsigned char*)&ptSkill->flags)[0] & gdwBitMasks[0] ? true : false;
-        return ((bool(*)(D2GameStrc*, UNIT*, const D2SkillsTxt*, int, int, int, int, int, bool, bool, bool, MissileFunction_inE34B0))sub_0000000140DE6AF0)(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel, nCount, nPercent, nMissile, bSequence, bSpread, bFirstOnly, MissileFunction_inE34B0());
+        return sub_0000000140DE6AF0(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel, nCount, nPercent, nMissile, bSequence, bSpread, bFirstOnly, bcFunction<void(UNIT*), 64>());
     }
     else if (COMPOSITIsRangedAttack(hUnit))
     {
@@ -1640,7 +1549,7 @@ int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
         const bool bSequence = false;
         const bool bSpread = true;
         bool bFirstOnly = sub_00000001409D9EC0(nWeaponMissile) ? true : false;
-        return ((bool(*)(D2GameStrc*, UNIT*, const D2SkillsTxt*, int, int, int, int, int, bool, bool, bool, MissileFunction_inE34B0))sub_0000000140DE6AF0)(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel, nCount, nPercent, nMissile, bSequence, bSpread, bFirstOnly, MissileFunction_inE34B0());
+        return sub_0000000140DE6AF0(ptGame, hUnit, ptSkill, nSkillId, nSkillLevel, nCount, nPercent, nMissile, bSequence, bSpread, bFirstOnly, bcFunction<void(UNIT*), 64>());
     }
     else
     {
@@ -1680,10 +1589,18 @@ int sub_0000000140DE38D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4)
 }
 
 // 0x0000000140DE3A60
-D2Holder_140DE3A60 sub_0000000140DE3A60(int nFirst, int nSecond)
+DamageCall sub_0000000140DE3A60(int nFirst, int nSecond)
 {
-    D2Function_140DE3A60 tFunction(D2TwoNumbers(nFirst, nSecond));
-    return D2Holder_140DE3A60((D2Function_140DE3A60&&)tFunction);
+    DamageCall fnDamage = [nFirst, nSecond](D2GameStrc* ptGame, int nArg3, UNIT* hAttacker, UNIT* hDefender, D2DamageStrc* ptDamage, unsigned int nArg7, unsigned int nArg8, unsigned int nArg9, D2DamageCallArg& tArg10, DamageCallee pfnCallee)
+    {
+        if (((unsigned char(*)(int, void*))sub_0000000140BF5440)(16, pfnCallee))
+        {
+            sub_0000000140DE6840(ptGame, nFirst, nSecond, nArg3, hAttacker, hDefender, ptDamage, nArg7);
+            return;
+        }
+        pfnCallee(ptGame, nArg3, hAttacker, hDefender, ptDamage, nArg7, nArg8, nArg9, tArg10);
+    };
+    return fnDamage;
 }
 
 // 0x0000000140DE3AE0
@@ -1784,10 +1701,7 @@ bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nS
     memset(&tEvent, 0, sizeof(tEvent));
     MONSTERMODE_GetModeChangeInfo(hTarget, 1, &tEvent);
     D2GAME_ModeChange((D2GameStrc*)(ptGame), (D2MonsterModeEvent*)((D2MonsterModeEvent*)&tEvent), 1);
-    {
-        PetEventFunction tFunction(PetEventCallback{});
-        sub_0000000140C94B50(ptGame, hTarget, 8, tFunction);
-    }
+    sub_0000000140C94B50(ptGame, hTarget, 8, [](unsigned int nValue, unsigned int, unsigned int) { return !sub_0000000140BF1E70(nValue); });
     EVENT_DeleteEvent(ptGame, hTarget, 2, 0);
     EVENT_SetEvent(ptGame, (Unit*)hTarget, 2, ptGame->nFrame + 15, 0, 0, 0);
     sub_00000001409F3A00(hTarget, 0x80000000, 1);
@@ -2300,7 +2214,7 @@ static int sub_0000000140DE6840(D2GameStrc* pArg1, int nArg2, int nArg3, int nAr
 }
 
 // 0x0000000140DE6AF0
-static bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, int nCount, int nPercent, int nMissile, bool bSequence, bool bSpread, bool bFirstOnly, MissileFunction pfnMissile)
+static bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2SkillsTxt* ptSkillsTxt, int nSkillId, int nSkillLevel, int nCount, int nPercent, int nMissile, bool bSequence, bool bSpread, bool bFirstOnly, bcFunction<void(UNIT*), 64> pfnMissile)
 {
     int nX = 0;
     int nY = 0;
@@ -2354,7 +2268,7 @@ static bool sub_0000000140DE6AF0(D2GameStrc* ptGame, UNIT* hUnit, const D2Skills
             }
             if (i > 0)
                 sub_0000000140AF8240(hMissile, 1);
-            if (pfnMissile.IsSet())
+            if (pfnMissile)
                 pfnMissile(hMissile);
         }
     }
@@ -2419,56 +2333,6 @@ void sub_0000000140DEB610(Object_140DEB610* pArg1)
 {
     sub_0000000140DEB570(&pArg1->n188);
     sub_0000000140BC19B0(&pArg1->n00);
-}
-
-// 0x0000000140DEB6A0
-static void sub_0000000140DEB6A0(Object_140DEB6A0* pArg1, void* pArg2, int nArg3, void* pArg4, void* pArg5, void* pArg6, int nArg7, int nArg8, int nArg9, void* pArg10, Fn_140DEB6A0 pArg11)
-{
-    if (((unsigned char(*)(int, void*))sub_0000000140BF5440)(16, pArg11))
-    {
-        sub_0000000140DE6840((D2GameStrc*)pArg2, pArg1->n00, pArg1->n04, nArg3, (UNIT*)pArg4, pArg5, pArg6, nArg7);
-        return;
-    }
-    pArg11(pArg2, nArg3, pArg4, pArg5, pArg6, nArg7, nArg8, nArg9, pArg10);
-}
-
-// 0x0000000140DEB940
-static bool sub_0000000140DEB940(void* pThis, int nValue, int nUnused3, int nUnused4)
-{
-    return !sub_0000000140BF1E70(nValue);
-}
-
-// 0x0000000140DEBB20
-int sub_0000000140DEBB20(D2GameStrc*** pArg1, int nArg2)
-{
-    return (int)SUNIT_GetServerUnit(**pArg1, 3, nArg2);
-}
-
-// 0x0000000140DEC260
-void sub_0000000140DEC260(Object_140DEC260* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8, void* pArg9, void* pArg10, void* pArg11)
-{
-    Object_140DEB6A0* pLocal1 = (Object_140DEB6A0*)sub_0000000140DEC7D0(&pArg1->n08);
-    void* pLocal2 = *(void**)sub_0000000140DEAA50(pArg11);
-    void* pLocal3 = sub_0000000140DEAA40(pArg10);
-    int nLocal4 = *(int*)sub_0000000140570B10(pArg9);
-    int nLocal5 = *(int*)sub_0000000140570B10(pArg8);
-    int nLocal6 = *(int*)sub_0000000140570B10(pArg7);
-    void* pLocal7 = *(void**)sub_0000000140DEAA60(pArg6);
-    void* pLocal8 = *(void**)sub_0000000140638720(pArg5);
-    void* pLocal9 = *(void**)sub_0000000140638720(pArg4);
-    int nLocal10 = *(int*)sub_0000000140352160(pArg3);
-    void* pLocal11 = *(void**)sub_0000000140CA1970(pArg2);
-    sub_0000000140DEB6A0(pLocal1, pLocal11, nLocal10, pLocal9, pLocal8, pLocal7, nLocal6, nLocal5, nLocal4, pLocal3, (Fn_140DEB6A0)((void(*)(void*,int,void*,void*,void*,int,int,int,void*))pLocal2));
-}
-
-// 0x0000000140DEC440
-bool sub_0000000140DEC440(Object_140DEC440* pArg1, void* pArg2, void* pArg3, void* pArg4)
-{
-    void* pLocal1 = sub_0000000140DEC7E0(&pArg1->n08);
-    int nLocal2 = *(int*)sub_0000000140570B10(pArg4);
-    int nLocal3 = *(int*)sub_0000000140570B10(pArg3);
-    int nLocal4 = *(int*)sub_0000000140570B10(pArg2);
-    return sub_0000000140DEB940(pLocal1, nLocal4, nLocal3, nLocal2);
 }
 
 // Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140DEAD10, 0x0000000140DEB280, 0x0000000140DEB330

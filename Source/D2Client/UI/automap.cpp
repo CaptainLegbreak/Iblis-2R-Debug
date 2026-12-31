@@ -22,7 +22,6 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 
 
 struct ArrayRecord;
-struct Array_14041FD60;
 struct Bits64_0_63;
 struct Buffer;
 struct D2DrlgActStrc;
@@ -31,8 +30,6 @@ struct DynArray;
 struct Frame_140413190_1;
 struct Frame_140414AF0_1;
 struct Frame_140415F50_1;
-struct Frame_1415B6880;
-struct Group_1404136B0_6;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_1403576C0_1;
@@ -48,18 +45,15 @@ struct Object_140411660;
 struct Object_140411890;
 struct Object_140411890_3;
 struct Object_140411890_6;
-struct Object_140411890_8;
 struct Object_140412150;
 struct Object_140412660_2;
 struct Object_140412BB0_1;
 struct Object_140413090;
 struct Object_140413090_1;
 struct Object_140413640;
-struct Object_1404136B0_7;
 struct Object_140413880;
 struct Object_140413880_1;
 struct Object_140413880_3;
-struct Object_140413BB0;
 struct Object_140413BF0_1;
 struct Object_140413BF0_2;
 struct Object_140413BF0_3;
@@ -149,7 +143,6 @@ struct Registry_1409A3300;
 struct Result_14041E320;
 struct SaveSystem;
 struct Sprite_149D3B328;
-struct Vector_1403C02D0;
 
 
 typedef void (*Fn_14041D550)(void*, void*);
@@ -166,20 +159,11 @@ struct ArrayRecord
     DynArray tSecond;                       // 0x18
     DynArray tThird;                        // 0x30
 };
-struct Array_14041FD60
-{
-    Object_14041AA70* pData;               // 0x00
-    unsigned long long nSize;               // 0x08
-};
 struct Bits64_0_63 { unsigned long long b : 63; };
 struct D2ElementVector_14041C860
 {
     D2ElementVector_14041C860& operator=(D2ElementVector_14041C860 const&);   // 0x000000014041C860
     void* _unk0x00[1];
-};
-struct Object_1404136B0_7
-{
-    void* _unk0x00[3];
 };
 struct Object_140413640
 {
@@ -229,15 +213,6 @@ struct Object_140413E40
     void* p04;                              // 0x04
 };
 #pragma pack(pop)
-struct Object_140411890_8
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
-    int n18;                                // 0x18
-    char _unk0x1C[0xC];
-};
 struct Frame_140413190_1
 {
     int nLocal1;
@@ -391,18 +366,6 @@ struct Frame_140415F50_1
     Object_14041BE50 tLocal3;
     Object_140415F50_5 tLocal8;
 };
-struct Frame_1415B6880
-{
-    Frame_1415B6880(const Frame_1415B6880&);
-    void* p00;                          // 0x00
-};
-struct Group_1404136B0_6
-{
-    Object_1404136B0_7 tLocal6;
-    Object_1404136B0_7 tLocal7;
-    Object_1404136B0_7 tLocal8;
-    Object_1404136B0_7 tLocal9;
-};
 struct Object_1403576C0_1
 {
     int n00;                             // 0x00
@@ -497,10 +460,6 @@ struct Object_140413880_1
 struct Object_140413880_3
 {
     char _unk0x00[0x18];
-};
-struct Object_140413BB0
-{
-    void* _unk0x00[5];
 };
 #pragma pack(push, 1)
 struct alignas(8) Object_140413BF0_1
@@ -920,11 +879,6 @@ struct Sprite_149D3B328
     void* sub_00000001415B6880(void*, int);   // 0x00000001415B6880
     void* p00;                          // 0x00
 };
-struct Vector_1403C02D0
-{
-    Object_1403B9B00_1& operator[](unsigned long long);   // 0x00000001403C02D0
-    void* _unk0x00[1];
-};
 // The pieces that the automap is drawn from: a list of files, and one more for the other renderer.
 class AutomapSprite
 {
@@ -1244,11 +1198,6 @@ void sub_0000000140411660()
     g_0000000149D3B2D6 = 0;
 }
 
-struct List_140420060
-{
-    Object_140411890_8* begin();   // 0x0000000140420060
-    Object_140411890_8* end();   // 0x0000000140420490
-};
 
 // 0x0000000140411890
 void sub_0000000140411890(void* pArg1, Object_14069F900* pArg2, Object_140415DA0* pArg3)
@@ -1840,9 +1789,7 @@ static void* sub_0000000140413B80(void* pArg1)
 // 0x0000000140413BB0
 static void sub_0000000140413BB0()
 {
-    Object_140413BB0 tLocal1;
-    Object_140413BB0* pLocal2 = &tLocal1;
-    sub_00000001406BDF30(sub_0000000140418FF0(pLocal2, (void*)sub_0000000140412580));
+    sub_00000001406BDF30((void(*)(ROOM*))sub_0000000140412580);
 }
 
 // 0x0000000140413BF0

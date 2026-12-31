@@ -14,34 +14,14 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2Common/Types.h"
 
 
-struct D2AnimDataRecordStrc;
-struct D2AnimSeqTxt;
-struct D2CltUnitEventStrc;
-struct D2CombatStrc;
 struct D2CoordStrc;
-struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
-struct D2EventTimerStrc;
-struct D2GameStrc;
-struct D2GfxLightStrc;
-struct D2HoverTextStrc;
 struct D2InventoryStrc;
-struct D2ItemDataStrc;
-struct D2MissileDataStrc;
-struct D2MonsterDataStrc;
-struct D2ObjectDataStrc;
-struct D2PacketListStrc;
-struct D2PlayerDataStrc;
-struct D2QuestChainStrc;
 struct D2SkillListStrc;
 struct D2SkillStrc;
 struct D2StatListExStrc;
 struct TStats;
 struct D2StatStrc;
-struct D2TimerArgStrc;
-struct D2UnitEventStrc;
-struct D2UnitGfxDataStrc;
-struct D2UnitPacketListStrc;
 struct UNIT;
 struct Object_140391BE0;
 struct Object_14055C0E0_2;
@@ -75,7 +55,6 @@ struct Object_1409D73D0;
 struct Object_1409D7520;
 struct Object_1409D76F0;
 struct Object_1409D7780;
-struct Object_140A7B580;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
@@ -1963,11 +1942,6 @@ int sub_00000001409D7840(unsigned char nArg1, int nArg2, int nArg3)
     return nLocal1;
 }
 
-struct List_14070C780
-{
-    short* begin();   // 0x000000014070C780
-    short* end();   // 0x0000000140420460
-};
 
 // 0x00000001409D7940
 void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1409D7940_4* pArg3, Object_1409D7940_5* pArg4)
@@ -4010,15 +3984,13 @@ int sub_00000001409DCF00(unsigned char nArg1, UNIT* pArg2, int nArg3, int nArg4,
 }
 
 // 0x00000001409DD0B0
-bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, void* pArg8)
+bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, blz::function<UNIT*(unsigned int)> fnFindMissile)
 {
     unsigned char nLocal1 = 0;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     if (nArg3 <= 0 || nArg4 < 0 || nArg4 >= DataTablesGetNumStates(nLocal2))
     {
-        unsigned char nLocal3 = nLocal1;
-        sub_00000001409E49C0(pArg8);
-        return *(bool*)&nLocal3;
+        return *(bool*)&nLocal1;
     }
     void* pLocal4 = STATLIST_GetStatListFromUnitAndState((UNIT*)pArg1, nArg4);
     if (!pLocal4)
@@ -4028,9 +4000,7 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
         pLocal4 = sub_0000000140914660(2, nArg6, nLocal6, nLocal5);
         if (!pLocal4)
         {
-            unsigned char nLocal7 = nLocal1;
-            sub_00000001409E49C0(pArg8);
-            return *(bool*)&nLocal7;
+            return *(bool*)&nLocal1;
         }
         sub_0000000140911120((UNIT*)pArg1, (D2StatListExStrc*)pLocal4, 1);
         sub_0000000140914A40((TStats*)pLocal4, nArg4);
@@ -4054,7 +4024,7 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
                 bool nLocal14 = nLocal13 && nLocal13 != -1;
                 if (nLocal14)
                 {
-                    void* pLocal15 = sub_00000001409E5C30(pArg8, nLocal13);
+                    void* pLocal15 = fnFindMissile(nLocal13);
                     if (!pLocal15)
                     {
                         StatListSetStat(nLocal2, pLocal4, 355, 0, nLocal11);
@@ -4082,7 +4052,7 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
             void* pLocal22 = ((Object_1409DD0B0_3*)sub_00000001409E6B20(&tLocal10))->p00;
             sub_00000001409E6C80(&tLocal10);
             int nLocal23 = STATLIST_GetStatValue(nLocal2, (TStats*)pLocal4, 354, *(unsigned short*)((char*)&pLocal22 + 0));
-            void* pLocal24 = sub_00000001409E5C30(pArg8, nLocal23);
+            void* pLocal24 = fnFindMissile(nLocal23);
             if (pLocal24)
             {
                 MISSILE_SetCurrentFrame((UNIT*)pLocal24, 0);
@@ -4114,9 +4084,7 @@ bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nA
         sub_00000001409164B0(pLocal4, nArg6);
         nLocal1 = 1;
     }
-    unsigned char nLocal29 = nLocal1;
-    sub_00000001409E49C0(pArg8);
-    return *(bool*)&nLocal29;
+    return *(bool*)&nLocal1;
 }
 
 // 0x00000001409DD6E0

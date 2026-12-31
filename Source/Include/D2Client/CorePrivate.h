@@ -197,7 +197,8 @@ void* sub_00000001403EE5A0();   // 0x00000001403EE5A0
 // NetEaseAnticheat.cpp
 void sub_00000001403A9760(Object_1403A9760* pArg1);   // 0x00000001403A9760
 void sub_00000001403A97C0(sub_00000001403A97C0_Object* pObject);   // 0x00000001403A97C0
-void sub_00000001403A9870(Object_1403A9870* pArg1, void* pArg2);   // 0x00000001403A9870
+void sub_00000001403A9870(Object_1403A9870* pArg1, blz::function<void()> fnJob);   // 0x00000001403A9870
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_00000001403A98F0(void* pArg1);   // 0x00000001403A98F0
 void sub_00000001403A9960(Object_1403A9870* pArg1, void* pArg2);   // 0x00000001403A9960
 void* sub_00000001403A9A40(Object_1403A9A40* pArg1);   // 0x00000001403A9A40

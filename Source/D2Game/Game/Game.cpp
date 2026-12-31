@@ -1,5 +1,5 @@
 // Source/D2Game/Game/Game.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 159 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 154 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/ProgramTypes.h"
@@ -27,8 +27,6 @@
 #define assert(expr) ((void)((!!(expr)) || (_wassert(L"" #expr, L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Game.cpp", (unsigned)(2448)), 0)))
 #define SET_FLAG(flags, bit, on) ((!!(on)) ? ((flags) |= (1u << (bit))) : ((flags) &= ~(1u << (bit))))
 
-struct Array_140BA5570;
-struct Array_140BA5750;
 struct Buffer;
 struct D2EventClockPtr;
 struct D2EventClockStrc;
@@ -38,12 +36,7 @@ struct D2GameServiceStrc;
 struct D2InventoryStrc;
 struct D2OptionalRealm;
 struct D2RealmStrc;
-struct D2TelemetryEntryStrc;
-struct D2TelemetryPromiseStrc;
-struct D2TelemetryQueueStrc;
 struct UNIT;
-struct Element_140BA5570;
-struct Element_140BA5750;
 struct IAllocator_415AEB00;
 struct Interface_140B9B330;
 struct Interface_140B9B480;
@@ -51,8 +44,6 @@ struct Object_140485AA0;
 struct Object_14090AF00;
 struct Object_14090C2A0;
 struct ROOM;
-struct Object_140A1A010;
-struct Object_140A1A010_1;
 struct Object_140A3EBC0;
 struct D2GameStrc;
 struct Object_140B97BE0;
@@ -71,7 +62,6 @@ struct Object_140B99FF0;
 struct Object_140B99FF0_1;
 struct Object_140B99FF0_2;
 struct Object_140B9A2A0_1;
-struct DRLG;
 struct Object_140B9A480_4;
 struct Object_140B9A480_5;
 struct Object_140B9A7F0;
@@ -90,7 +80,6 @@ struct Object_140C91190;
 struct Object_140EA7EC0;
 struct Object_140B9C9B0;
 struct Object_140B9C9B0_in986E0;
-struct Object_140937150;
 struct Object_140B9ECC0_1;
 struct Object_140B9ED50_1;
 struct Object_140B9EDE0_1;
@@ -123,9 +112,6 @@ struct Object_140BA6F50;
 struct Object_140BA6F50_1;
 struct Object_140BA7130_1;
 struct Object_140BA7130_2;
-struct Object_140BA8790;
-struct Object_140BA8790_1;
-struct Object_140BA93D0;
 struct Object_140BA9EE0;
 struct Object_140BAA210;
 struct Object_140C86120_2;
@@ -143,20 +129,6 @@ typedef void* (*Fn_140B99BA0)(void*, int, int);
 typedef void (*Fn_140B9A480)(void*, int, int, int, int);
 typedef void* (*Fn_140B9C9B0)(void*, int, int);
 typedef void (*Fn_140BA4D10)(void*, void*);
-struct Array_140BA5570
-{
-    Element_140BA5570* pData;                   // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bFixed : 1;
-};
-struct Array_140BA5750
-{
-    Element_140BA5750* pData;                   // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bFixed : 1;
-};
 struct Buffer
 {
     char _unk0x00[0x28];
@@ -249,31 +221,6 @@ struct Object_140B99FF0_2
 {
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
-};
-struct D2TelemetryPromiseStrc
-{
-    void* p00;                              // 0x00
-
-    void SetResult(bool bResult);   // 0x0000000140BA4D10
-};
-struct D2TelemetryEntryStrc
-{
-    unsigned long long nId;                 // 0x00
-    D2TelemetryPromiseStrc tResult;         // 0x08
-};
-struct D2TelemetryQueueStrc
-{
-    void* ap00[5];                          // 0x00
-
-    bool empty();   // 0x0000000140BA7770
-};
-struct Element_140BA5570
-{
-    char aData[0x90];
-};
-struct Element_140BA5750
-{
-    char aData[0x790];
 };
 struct IAllocator_415AEB00
 {
@@ -604,22 +551,6 @@ struct Object_140BA7130_2
     char _unk0x09[0x3];
     unsigned char n0C;                  // 0x0C
 };
-struct Object_140BA8790
-{
-    char _unk0x00[0x8];
-    Object_140BA8790_1* p08;                // 0x08
-};
-struct Object_140BA8790_1
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
-};
-struct Object_140BA93D0
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-    unsigned long long m_size;             // 0x10
-};
 struct Object_140BA9EE0
 {
     char _unk0x00[0x3];
@@ -704,14 +635,6 @@ D2LocalMsg sub_0000000143C65190();   // 0x0000000143C65190
 // iblis: differs its classes are written out here
 D2LocalMsg sub_0000000143C65150();   // 0x0000000143C65150
 // iblis: differs the message it returns has the operators and the destructor called here
-struct D2MessageCallback
-{
-    int an00[10];                           // 0x00
-    D2MessageCallback(decltype(nullptr));   // 0x0000000140BA2040
-    ~D2MessageCallback();   // 0x0000000140BA3010
-};
-void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const D2MessageCallback& pfnRetry);   // 0x0000000140DA6910
-// iblis: differs its classes are written out here
 struct D2StringView
 {
     const char* szText;                     // 0x00
@@ -1970,7 +1893,7 @@ void SrvFreeGame(void* pArg1, D2GameStrc* pArg2)
     {
         SrvPrint(6, (void*)"[SERVER]  SrvFreeGame:           freeing game %d '%s'", (unsigned short)(*(unsigned short*)&pArg2->wGameID), (unsigned char*)&pArg2->szGameName);
     }
-    sub_0000000140396610(&pArg2->tEvents);
+    pArg2->tEvents.clear();
     pArg2->tLoadedItemGuids.clear();
     sub_0000000140B9B2D0(pArg1);
     MonsterRegion_FreeActRegions(pArg2->gameVersion, (void**)(&(*(Object_140B9A2A0_1(*)[2760])&pArg2->aptMonsterRegions)[0]));
@@ -2714,11 +2637,11 @@ void GAME_UpdateEnvironment(D2GameStrc* pArg1)
 // 0x0000000140B9C6C0
 void GAME_ProcessTelemetryEvents(D2GameStrc* ptGame)
 {
-    while (!(*(D2TelemetryQueueStrc*)&ptGame->tEvents).empty() && CleanupList_Front((Object_140BA8790*)((D2TelemetryQueueStrc*)&ptGame->tEvents))->nId <= (*(D2EventClockPtr*)&ptGame->eventTable)->GetOldestPending())
+    while (!ptGame->tEvents.empty() && ptGame->tEvents.front().first <= (*(D2EventClockPtr*)&ptGame->eventTable)->GetOldestPending())
     {
-        bool bResult = (*(D2EventClockPtr*)&ptGame->eventTable)->GetResult(CleanupList_Front((Object_140BA8790*)((D2TelemetryQueueStrc*)&ptGame->tEvents))->nId);
-        CleanupList_Front((Object_140BA8790*)((D2TelemetryQueueStrc*)&ptGame->tEvents))->tResult.SetResult(bResult);
-        CleanupList_PopFront((Object_140BA93D0*)((D2TelemetryQueueStrc*)&ptGame->tEvents));
+        bool bResult = (*(D2EventClockPtr*)&ptGame->eventTable)->GetResult(ptGame->tEvents.front().first);
+        ptGame->tEvents.front().second(bResult);
+        ptGame->tEvents.pop_front();
     }
 }
 
@@ -3068,13 +2991,6 @@ void* EventTable_Construct(void* pArg1)
     return pArg1;
 }
 
-// 0x0000000140BA1900
-void* sub_0000000140BA1900(void* pArg1, void* pArg2)
-{
-    sub_0000000140BA1930(pArg1);
-    return pArg1;
-}
-
 // 0x0000000140BA1A80
 void* sub_0000000140BA1A80(Object_140BA1A80* pArg1, void* pArg2)
 {
@@ -3088,14 +3004,6 @@ void* sub_0000000140BA1A80(Object_140BA1A80* pArg1, void* pArg2)
 void* sub_0000000140BA1BC0(void* pArg1, int nArg2)
 {
     sub_0000000140BA0690(pArg1, &nArg2);
-    return pArg1;
-}
-
-// 0x0000000140BA2040
-void* sub_0000000140BA2040(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = pArg1;
-    sub_0000000140BA1BF0(pLocal1, nullptr);
     return pArg1;
 }
 
@@ -3255,18 +3163,6 @@ void CleanupList_SetEntryResult(void* pArg1, unsigned char nArg2)
     ((*pLocal1)->p08)(pLocal1, sub_0000000140352CE0(&nArg2));
 }
 
-// 0x0000000140BA4EB0
-void* sub_0000000140BA4EB0(void* pObject, unsigned int nFlags)
-{
-    sub_0000000140BA2FB0(pObject);
-    if (nFlags & 1)
-    {
-        sub_00000001437D55F0(pObject, (size_t)0x120);
-    }
-
-    return pObject;
-}
-
 // 0x0000000140BA5150
 void* sub_0000000140BA5150(Object_140B97BE0* pArg1, int nArg2)
 {
@@ -3404,20 +3300,6 @@ void sub_0000000140BA8750(void* pArg1, void* pArg2, short nArg3, short nArg4)
 // 0x0000000140BA8770
 void sub_0000000140BA8770(void* pArg1, int nArg2, void* pArg3, short nArg4)
 {
-}
-
-// 0x0000000140BA8790
-D2TelemetryEntryStrc* CleanupList_Front(Object_140BA8790* pArg1)
-{
-    return (D2TelemetryEntryStrc*)(&pArg1->p08->n10);
-}
-
-// 0x0000000140BA93D0
-void CleanupList_PopFront(Object_140BA93D0* pArg1)
-{
-#line 538 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\list.h"
-    BC_ASSERT_TEXT(pArg1->m_size > 0, "m_size > 0");
-    sub_0000000140BA5CC0(pArg1, pArg1->p08);
 }
 
 // 0x0000000140BA9EE0

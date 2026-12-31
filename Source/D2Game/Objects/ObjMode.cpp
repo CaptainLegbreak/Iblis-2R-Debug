@@ -73,7 +73,6 @@ struct Object_140E88D50;
 struct Object_140E88FF0;
 struct Object_140E88FF0_1;
 struct Object_140E88FF0_2;
-struct Object_140C51060_1;
 struct Object_140E89400;
 struct Object_140E894A0;
 struct Object_140E894A0_1;

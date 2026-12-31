@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/OptionsPanel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 43 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 41 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -21,7 +21,6 @@ struct Buffer;
 struct Buffer_inE3F50;
 struct D2ButtonWidgetStrc;
 struct D2UIWidgetStrc;
-struct Function_1404461E0;
 struct Handler_1406013D0;
 struct Interface_143EDCC00;
 struct Interface_143EE3920;
@@ -32,8 +31,6 @@ struct Object_140384120_1;
 struct Object_14038FF10;
 struct Object_14041E750;
 struct Object_14069E350;
-struct Object_140FC3390;
-struct Object_1415DAAE0;
 struct Object_142A48110;
 struct Object_142A481A0;
 struct Object_142A481A0_inDED40;
@@ -61,13 +58,10 @@ struct Object_143EDE0D0;
 struct Object_143EDE0D0_1;
 struct Object_143EDE140;
 struct Object_143EDE140_1;
-struct Object_143EDE1C0_2;
 struct Object_143EDE2A0;
 struct Object_143EDE5E0;
 struct Object_143EDE670_Arg2;
 struct Object_143EDE720;
-struct Object_143EDE7E0;
-struct Object_143EDE7E0_1;
 struct Object_143EDE9C0_6;
 struct Object_143EDE9C0_8;
 struct Object_143EDEB70_2;
@@ -76,15 +70,11 @@ struct Object_143EDED40_1;
 struct Object_143EDED40_4;
 struct Object_143EDED40_6;
 struct Object_143EE1C00;
-struct Object_143EE2A40;
 struct Object_143EE2A40_1;
-struct Object_143EE2A40_2;
-struct Object_143EE2A40_3;
 struct Object_143EE2FF0;
 struct Object_143EE3530;
 struct Object_143EE3530_1;
 struct Object_143EE3610;
-struct Object_143EE3920;
 struct Object_143EE3920_1;
 struct Object_143EE3920_2;
 struct Object_143EE3F50;
@@ -98,7 +88,6 @@ struct WidgetSlots;
 struct Widget_14069E460;
 struct sub_0000000140355A80_Arg;
 struct sub_000000014035B680_Value;
-struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415F2B80_Object;
 
@@ -112,11 +101,6 @@ struct Buffer
 struct Buffer_inE3F50
 {
     char _unk0x00[0x28];
-};
-struct Function_1404461E0
-{
-    ~Function_1404461E0();   // 0x00000001404461E0
-    void* _unk0x00[1];
 };
 struct Handler_1406013D0
 {
@@ -351,10 +335,6 @@ struct Object_143EDE140_1
     char _unk0x00[0x20];
     Fn_143EDE140 p20;                       // 0x20
 };
-struct Object_143EDE1C0_2
-{
-    void* _unk0x00[5];
-};
 struct Object_143EDE2A0
 {
     char _unk0x00[0x90];
@@ -380,14 +360,6 @@ struct Object_143EDE670_Arg2
 struct Object_143EDE720
 {
     void* _unk0x00[2];
-};
-struct Object_143EDE7E0
-{
-    void* _unk0x00[5];
-};
-struct Object_143EDE7E0_1
-{
-    unsigned char n00;                      // 0x00
 };
 struct Object_143EDE9C0_6
 {
@@ -450,27 +422,6 @@ struct Object_143EE2A40_1
 {
     char _unk0x00[0x88];
 };
-struct Object_143EE2A40
-{
-    void* p00;                              // 0x00
-    Object_143EE2A40_1 t08;                 // 0x08
-    void* p90;                              // 0x90
-    unsigned char n98;                      // 0x98
-    char _unk0x99[0x27];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0x27];
-    unsigned char nE8;                      // 0xE8
-    char _unk0xE9[0x27];
-    unsigned char n110;                     // 0x110
-};
-struct Object_143EE2A40_2
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_143EE2A40_3
-{
-    unsigned char n00;                      // 0x00
-};
 struct Object_143EE2FF0
 {
     char _unk0x00[0x98];
@@ -488,14 +439,6 @@ struct Object_143EE3530_1
 struct Object_143EE3610
 {
     void* _unk0x00[3];
-};
-struct Object_143EE3920
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x27];
-    unsigned char n50;                  // 0x50
 };
 struct Object_143EE3920_2
 {
@@ -609,13 +552,6 @@ struct sub_000000014035B680_Value
     sub_000000014035B680_Value();
     char _unk0x00[0x88];
 };
-struct sub_0000000140384160_Arg
-{
-    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
-    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
-    char _unk0x00[0x10];
-};
 struct sub_00000001403C03E0_Pair
 {
     void* Make(void*);   // 0x00000001403C03E0
@@ -650,8 +586,6 @@ Value_143EDE1C0 sub_0000000143EE2200(void*, void*, void*);   // 0x0000000143EE22
 void* sub_0000000143EE2200(Object_1403D4810* pArg1, void* pArg2, void* pArg3, void* pArg4);
 bool sub_0000000143EE3530(Object_143EE3530_1** pArg1, void* pArg2);
 bool sub_0000000143EE3610(void** pArg1, void* pArg2);
-void sub_0000000143EE3920(Object_143EE3920* pArg1, void* pArg2);
-void sub_0000000143EE3F50(void* pArg1, void* pArg2);
 
 
 // 0x0000000143EDC4C0
@@ -1196,16 +1130,65 @@ void sub_0000000143EDE140(Object_143EDE140* pArg1, void* pArg2)
     }
 }
 
-// 0x0000000143EDE1C0
-void sub_0000000143EDE1C0(Object_143F080B0* pArg1, void* pArg2, void* pArg3)
+namespace By_DE7E0
 {
-    D2StringStrc tLocal1;
-    D2Value1414FAA90Strc(&tLocal1, &pArg1->n98);
-    Object_143EDE1C0_2 tLocal3;
-    void* pLocal2 = &tLocal3;
-    sub_0000000143EE45D0(pArg1, sub_0000000143EE0620(pLocal2, By_DE1C0::sub_0000000143EE2200(&tLocal1, pArg2, pArg3)));
-    ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal1));
-    ((Function_1404461E0*)pArg2)->Function_1404461E0::~Function_1404461E0();
+D2WidgetEventStrc sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
+// iblis: differs it returns the record by value
+}
+
+// 0x0000000143EDE1C0
+void D2OptionStrc::EnableIf(blz::function<bool()> fnEnabled, blz::string_view sTooltip)
+{
+    blz::string sName = this->sName;
+    OnUpdate([sName, fnEnabled, sTooltip](OptionsPanel& tPanel)
+    {
+        void* pLocal1 = sub_0000000140FAE950((&tPanel), c_str((void*)&sName));
+        if (pLocal1)
+        {
+            if (fnEnabled())
+            {
+                sub_000000014161B680((CarouselWidget*)pLocal1);
+            }
+            else
+            {
+                Object_143EE3920_1 tLocal3;
+                void* pLocal2 = &tLocal3;
+                Object_143EE3920_1 tLocal6;
+                Object_143EE3920_2 tLocal5;
+                void* pLocal4 = sub_0000000140C613B0((void*)&sTooltip) ? sub_0000000143EE4E10((CarouselWidget*)pLocal1, &tLocal5) : Handle_141293D00((Object_140384120*)(&tLocal6), (Object_140384120_1*)(&sTooltip));
+                sub_000000014161B5B0((CarouselWidget*)pLocal1, (Object_140384120_1*)Handle_141293D00((Object_140384120*)pLocal2, (Object_140384120_1*)pLocal4));
+            }
+            return;
+        }
+        void* pLocal7 = sub_00000001406A2C30((&tPanel), c_str((void*)&sName));
+        if (pLocal7)
+        {
+            if (fnEnabled())
+            {
+                sub_00000001415DAB10((D2ButtonWidgetStrc*)pLocal7);
+            }
+            else
+            {
+                sub_00000001415DAAE0((Widget*)pLocal7);
+            }
+            return;
+        }
+        void* pLocal8 = sub_0000000143EE1400((&tPanel), c_str((void*)&sName));
+        if (pLocal8)
+        {
+            if (fnEnabled())
+            {
+                ((Interface_143EE3920*)pLocal8)->vf25();
+            }
+            else
+            {
+                ((Interface_143EE3920*)pLocal8)->vf24();
+            }
+            return;
+        }
+#line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
+        BC_ASSERT_SAY(!FindDescendant((Widget*)(&tPanel), (char const*)c_str((void*)&sName)), (&c0 = *(char*)(&sName)), "panel.FindDescendant(name.c_str()) == nullptr", "\"Option::EnableIf is only supported on carousel and button widgets\"", void* pLocal1 = c_str((&c0)); return sub_0000000140F47120(&record, (void*)"Option::EnableIf is only supported on carousel and button widgets", &pLocal1););
+    });
 }
 
 // 0x0000000143EDE2A0
@@ -1316,18 +1299,8 @@ void* sub_0000000143EDE5E0(OptionsPanel* pArg1, Object_143EDE5E0* pArg2)
 // 0x0000000143EDE670
 void* sub_0000000143EDE670(void* pArg1, Object_143EE2A40_1* pArg2, void* pArg3, void* pArg4)
 {
-    Object_143EE2A40* pLocal1 = (Object_143EE2A40*)sub_00000001437D54F0(280);
-    void* pLocal2;
-    if (pLocal1)
-    {
-        Object_143EDE7E0_3 tLocal3;
-        tLocal3 = *((Object_143EDE7E0_3*)pArg2);
-        pLocal2 = sub_0000000143EE2A40(pLocal1, (Object_143EE2A40_1*)(&tLocal3), pArg3, pArg4);
-    }
-    else
-        pLocal2 = nullptr;
-    void* pLocal4 = pLocal2;
-    return sub_0000000143EDE5E0((OptionsPanel*)pArg1, (Object_143EDE5E0*)pLocal4);
+    D2OptionStrc* pOption = new D2OptionStrc(*(D2WidgetEventStrc*)pArg2, pArg3, *(const blz::string*)pArg4);
+    return sub_0000000143EDE5E0((OptionsPanel*)pArg1, (Object_143EDE5E0*)pOption);
 }
 
 // 0x0000000143EDE720
@@ -1346,24 +1319,31 @@ void* sub_0000000143EDE720(OptionsPanel* pArg1, void* pArg2)
 void sub_0000000143EDE7E0(void* pArg1)
 {
     if (pArg1)
-    {
-        Object_143EDE7E0 tLocal1;
-        Object_143EDE7E0* pLocal2 = &tLocal1;
-        Object_143EDE7E0_1 tLocal3 = {};
-        Buffer tLocal4;
-        unsigned char nLocal5;
-        ((void*(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)"OfflineDifficultyScaling", (unsigned long long)sub_0000000140335370(&nLocal5));
-        void* pLocal6 = sub_0000000140453190();
-        Object_140365B90 tLocal7;
-        Object_143EDE7E0_3 tLocal8;
-        tLocal8 = *(Object_143EDE7E0_3*)sub_000000014035B680_Arg(&tLocal7, (void*)"SetOfflineDifficultyScaling", (void*)27);
-        Object_143EDE7E0_3 tLocal9;
-        tLocal9 = tLocal8;
-        void* pLocal10 = sub_0000000143EDE670(pArg1, (Object_143EE2A40_1*)(&tLocal9), pLocal6, &tLocal4);
-        void* pLocal11 = sub_0000000143EE0730(pLocal2, tLocal3.n00);
-        sub_0000000143EE45D0(pLocal10, pLocal11);
-        ((void(*)(Buffer&))FreeBuffer)(tLocal4);
-    }
+        ((D2OptionStrc*)((void*(*)(void*, D2WidgetEventStrc, void*, const blz::string&))sub_0000000143EDE670)(pArg1, By_DE7E0::sub_000000014035B680_Arg((void*)"SetOfflineDifficultyScaling", (void*)27), sub_0000000140453190(), "OfflineDifficultyScaling"))->OnUpdate([](OptionsPanel& tPanel)
+        {
+            Object_143EE3F50* pLocal1 = (Object_143EE3F50*)sub_0000000140762AD0((&tPanel), (void*)"OfflineDifficultyScaling");
+            if (pLocal1)
+            {
+                if (sub_000000014158FA10() && (!sub_0000000140369570() || sub_0000000140369570() == 5 || sub_0000000140369570() == 7))
+                {
+                    pLocal1->Slot25();
+                    Buffer_inE3F50 tLocal2;
+                    unsigned char nLocal3;
+                    ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("OptionsMenuOfflineDifficultyScalingTooltip")), (unsigned long long)sub_0000000140335370(&nLocal3));
+                    sub_000000014072C340(pLocal1, &tLocal2);
+                    ((void(*)(Buffer_inE3F50&))FreeBuffer)(tLocal2);
+                    sub_00000001415FE740(pLocal1, 1);
+                    return;
+                }
+                pLocal1->Slot24();
+                Buffer_inE3F50 tLocal4;
+                unsigned char nLocal5;
+                ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(blz::string_view("OptionsMenuOfflineDifficultyScalingDisabledTooltip")), (unsigned long long)sub_0000000140335370(&nLocal5));
+                sub_000000014072C340(pLocal1, &tLocal4);
+                ((void(*)(Buffer_inE3F50&))FreeBuffer)(tLocal4);
+                sub_00000001415FE740(pLocal1, 0);
+            }
+        });
 }
 
 // 0x0000000143EDE920
@@ -1553,21 +1533,9 @@ void* sub_0000000143EE2200(Object_1403D4810* pArg1, void* pArg2, void* pArg3, vo
 }
 
 // 0x0000000143EE2A40
-void* sub_0000000143EE2A40(Object_143EE2A40* pArg1, Object_143EE2A40_1* pArg2, void* pArg3, void* pArg4)
+D2OptionStrc::D2OptionStrc(D2WidgetEventStrc tEvent, void* pSetting, const blz::string& sName)
+    : p00(g_00000001489B3418), tEvent(tEvent), pSetting(pSetting), sName(sName), fnUpdate([](OptionsPanel&) {}), fnChanged([](OptionsPanel&) {}), n110(0)
 {
-    pArg1->p00 = g_00000001489B3418;
-    pArg1->t08 = *pArg2;
-    pArg1->p90 = pArg3;
-    void* pLocal1 = &pArg1->n98;
-    D2Value1414FAA90Strc(pLocal1, pArg4);
-    Object_143EE2A40_2 tLocal2 = {};
-    void* pLocal3 = &pArg1->nC0;
-    sub_0000000143EE0510(pLocal3, tLocal2.n00);
-    Object_143EE2A40_3 tLocal4 = {};
-    void* pLocal5 = &pArg1->nE8;
-    sub_0000000143EE0410(pLocal5, tLocal4.n00);
-    pArg1->n110 = 0;
-    return pArg1;
 }
 
 // 0x0000000143EE2FF0
@@ -1594,84 +1562,6 @@ bool sub_0000000143EE3610(void** pArg1, void* pArg2)
     void* pLocal3 = Handle_141293D00(pLocal2, *pArg1);
     void* pLocal4 = &((Object_143EE3530*)sub_0000000143EE3470(pArg2))->n98;
     return sub_00000001403C6530(pLocal4, pLocal3);
-}
-
-// 0x0000000143EE3920
-void sub_0000000143EE3920(Object_143EE3920* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_0000000140FAE950(pArg2, c_str(&pArg1->n00));
-    if (pLocal1)
-    {
-        if (sub_000000014055F040(&pArg1->n28))
-        {
-            sub_000000014161B680((CarouselWidget*)pLocal1);
-        }
-        else
-        {
-            Object_143EE3920_1 tLocal3;
-            void* pLocal2 = &tLocal3;
-            Object_143EE3920_1 tLocal6;
-            Object_143EE3920_2 tLocal5;
-            void* pLocal4 = sub_0000000140C613B0(&pArg1->n50) ? sub_0000000143EE4E10((CarouselWidget*)pLocal1, &tLocal5) : Handle_141293D00((Object_140384120*)(&tLocal6), (Object_140384120_1*)(&pArg1->n50));
-            sub_000000014161B5B0((CarouselWidget*)pLocal1, (Object_140384120_1*)Handle_141293D00((Object_140384120*)pLocal2, (Object_140384120_1*)pLocal4));
-        }
-        return;
-    }
-    void* pLocal7 = sub_00000001406A2C30(pArg2, c_str(&pArg1->n00));
-    if (pLocal7)
-    {
-        if (sub_000000014055F040(&pArg1->n28))
-        {
-            sub_00000001415DAB10((D2ButtonWidgetStrc*)pLocal7);
-        }
-        else
-        {
-            sub_00000001415DAAE0((Widget*)pLocal7);
-        }
-        return;
-    }
-    void* pLocal8 = sub_0000000143EE1400(pArg2, c_str(&pArg1->n00));
-    if (pLocal8)
-    {
-        if (sub_000000014055F040(&pArg1->n28))
-        {
-            ((Interface_143EE3920*)pLocal8)->vf25();
-        }
-        else
-        {
-            ((Interface_143EE3920*)pLocal8)->vf24();
-        }
-        return;
-    }
-#line 295 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\OptionsPanel.cpp"
-    BC_ASSERT_SAY(!FindDescendant((Widget*)pArg2, (char const*)c_str(&pArg1->n00)), (&c0 = *(char*)(&pArg1->n00)), "panel.FindDescendant(name.c_str()) == nullptr", "\"Option::EnableIf is only supported on carousel and button widgets\"", void* pLocal1 = c_str((&c0)); return sub_0000000140F47120(&record, (void*)"Option::EnableIf is only supported on carousel and button widgets", &pLocal1););
-}
-
-// 0x0000000143EE3F50
-void sub_0000000143EE3F50(void* pArg1, void* pArg2)
-{
-    Object_143EE3F50* pLocal1 = (Object_143EE3F50*)sub_0000000140762AD0(pArg2, (void*)"OfflineDifficultyScaling");
-    if (pLocal1)
-    {
-        if (sub_000000014158FA10() && (!sub_0000000140369570() || sub_0000000140369570() == 5 || sub_0000000140369570() == 7))
-        {
-            pLocal1->Slot25();
-            Buffer_inE3F50 tLocal2;
-            unsigned char nLocal3;
-            ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal2, (void const*)StrGetStringByKey(blz::string_view("OptionsMenuOfflineDifficultyScalingTooltip")), (unsigned long long)sub_0000000140335370(&nLocal3));
-            sub_000000014072C340(pLocal1, &tLocal2);
-            ((void(*)(Buffer_inE3F50&))FreeBuffer)(tLocal2);
-            sub_00000001415FE740(pLocal1, 1);
-            return;
-        }
-        pLocal1->Slot24();
-        Buffer_inE3F50 tLocal4;
-        unsigned char nLocal5;
-        ((void(*)(void*, const void*, unsigned long long))sub_00000001403353E0)(&tLocal4, (void const*)StrGetStringByKey(blz::string_view("OptionsMenuOfflineDifficultyScalingDisabledTooltip")), (unsigned long long)sub_0000000140335370(&nLocal5));
-        sub_000000014072C340(pLocal1, &tLocal4);
-        ((void(*)(Buffer_inE3F50&))FreeBuffer)(tLocal4);
-        sub_00000001415FE740(pLocal1, 0);
-    }
 }
 
 // 0x0000000143EE4CD0

@@ -176,6 +176,9 @@ Add to this file when something new explains more than one function. One lesson,
 - **D2Common's Drlg asserts**: `if ((expr) == 0) { 0x1409A7A00(); report; 0x1409AC000(); exit(-1); }`; the `== 0` is why a comparison stores 1 or 0 first (0x140B63600, 0x140B69200).
 - `x = a + b * c / 8` and `x = b * c / 8 + a` differ: the first works the product out in `ecx` when `a` is put away before it (0x140E71810, 0x140B662A0).
 - **`Made(6)` for a `const Made&`**: the 6 is stored in a slot and its address handed to the constructor inside the expression. What is stored between the 6 and its use belongs to the same expression.
+- **A guarded struct that stands behind a larger lambda or struct holding a copy of it**: it is an array of one, `D2UseItemStrc command[1];`, and the lambda captures the array. Arrays are the last group of the frame. The same
+  assert that says `len == sizeof(command)` then says `command->nPlace` (0x140CDBBC0 and six more handlers in `PlrMsg.cpp`).
+- **A lambda's closure cleared before the call that takes the callback, and copied into it**: it has a name, `auto fnFill = [](...) {...}; list.SetFillEntry(fnFill);`. Built inside the call, it is written there (0x143F16810).
 - **Which locals get a stack cookie**: any struct with an array member that isn't of pointers (`char a[2]` already), and any plain struct over 8 bytes without a pointer. A constructor, destructor or private
   member takes a struct without arrays out of it.
 - `return p != 0;` leaves an int in the temporary (`mov dword ptr [t], 1`), `return p;` as a bool a byte. `a || b` and `!(a && b)` store 0 first, everything else 1 first.

@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/LootFilterRuleDetailsListEntry.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 57 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 54 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -8,6 +8,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "blz/string_view.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
@@ -73,8 +74,6 @@ struct Object_143FCC940;
 struct Object_143FCC940_1;
 struct Object_143FCCAD0;
 struct Object_143FCCAD0_1;
-struct Object_143FCDB80;
-struct Object_143FCDD90;
 struct Object_143FCEA90_1;
 struct Object_143FCF0D0;
 struct Object_143FCF0D0_2;
@@ -86,12 +85,10 @@ struct Object_143FD0010;
 struct Object_143FD0550_1;
 struct Object_143FD0550_2;
 struct Object_143FD0700;
-struct Object_143FD0C70;
 struct Object_143FD0E60;
 struct Object_143FD0E60_This;
 struct Object_143FD1200;
 struct Object_143FD1200_inCAD30;
-struct Object_143FD1900;
 struct Object_143FD1B30;
 struct Object_143FD1C60;
 struct Object_143FD1C60_1;
@@ -131,6 +128,7 @@ struct Interface_143FCA410
     virtual void vf1();
     virtual void vf2(unsigned char, int, int);
 };
+struct Object_143FD1CF0;
 struct Interface_143FCA7E0
 {
     virtual void vf0();
@@ -148,8 +146,9 @@ struct Interface_143FCA7E0
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15(Object_143FCDD90);
+    virtual void vf15(blz::function<void(Object_143FD1CF0&)>);
 };
+struct Object_143FD2430_inD1900;
 struct Interface_143FCA9F0
 {
     virtual void vf0();
@@ -167,7 +166,7 @@ struct Interface_143FCA9F0
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15(Object_143FCDB80);
+    virtual void vf15(blz::function<void(Object_143FD2430_inD1900&)>);
 };
 struct Interface_143FCA9F0_1
 {
@@ -215,15 +214,6 @@ struct Object_143FCF0D0_2
 struct Object_143FCEA90_1
 {
     void* _unk0x00[3];
-};
-struct Object_143FD0C70
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
-    unsigned char n03;                      // 0x03
-    void* p08;                              // 0x08
-    unsigned char n10;                      // 0x10
 };
 struct Object_143FCB120_1
 {
@@ -604,18 +594,6 @@ struct Object_143FCCAD0_1
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
 };
-struct Object_143FCDB80
-{
-    Object_143FCDB80(Object_143FD0C70);   // 0x0000000143FCDB80
-    Object_143FCDB80(const Object_143FCDB80&);
-    void* _unk0x00[6];
-};
-struct Object_143FCDD90
-{
-    Object_143FCDD90(void*);   // 0x0000000143FCDD90
-    Object_143FCDD90(const Object_143FCDD90&);
-    void* _unk0x00[6];
-};
 struct Object_143FCF0D0
 {
     char _unk0x00[0x58];
@@ -681,16 +659,6 @@ struct Object_143FD1200_inCAD30
     unsigned char n48;                      // 0x48
     char _unk0x49[0x17];
     void* p60;                              // 0x60
-};
-struct Object_143FD1900
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
-    unsigned char n03;                      // 0x03
-    char _unk0x04[0x4];
-    void* p08;                              // 0x08
-    unsigned char n10;                      // 0x10
 };
 struct Object_143FD1B30
 {
@@ -804,9 +772,6 @@ extern char g_00000001489D8398[];   // 0x00000001489D8398
 
 
 static void* sub_0000000143FD0700(Object_143FD0700* pArg1, Object_143FD0700* pArg2, void* pArg3);
-static void* sub_0000000143FD0C70(Object_143FD0C70* pArg1, unsigned char* pArg2, unsigned char* pArg3, unsigned char* pArg4, unsigned char* pArg5, void** pArg6, unsigned char* pArg7);
-void sub_0000000143FD1900(Object_143FD1900* pArg1, Object_143FD2430* pArg2);
-void sub_0000000143FD1B30(void* pArg1, Object_143FD1B30* pArg2);
 static bool sub_0000000143FD1C60(int** pArg1, Object_143FD1C60* pArg2);
 void sub_0000000143FD1CF0(void** pArg1, Object_143FD1CF0* pArg2);
 
@@ -935,9 +900,9 @@ void sub_0000000143FCA6F0(Object_143FCA6F0* pArg1, unsigned char nArg2)
 }
 
 // 0x0000000143FCA7E0
-void sub_0000000143FCA7E0(Object_143F25190* pArg1, void* pArg2, unsigned char nArg3)
+void sub_0000000143FCA7E0(Object_143F25190* pArg1, Object_140471D70& tRule, unsigned char nArg3)
 {
-    pArg1->p38 = pArg2;
+    pArg1->p38 = &tRule;
 #line 134 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsListEntry.cpp"
     BC_ASSERT_TEXT(((Object_143FCA7E0_1 *)pArg1->m_catDetails), "m_catDetails");
     if (!nArg3 && pArg1->p30 && (E8)(unsigned char)sub_0000000143F20A80(pArg1->p30) == (E8)1)
@@ -962,9 +927,11 @@ void sub_0000000143FCA7E0(Object_143F25190* pArg1, void* pArg2, unsigned char nA
             pArg1->n28 = 0;
         }
     }
-    void* pLocal7;
-    sub_0000000143FD0D80(&pLocal7, pArg2);
-    ((Interface_143FCA7E0*)pArg1)->vf15(Object_143FCDD90(pLocal7));
+    auto fnSetRule = [&tRule](Object_143FD1CF0& tEntry)
+    {
+        tEntry.Slot1(&tRule, 0);
+    };
+    ((Interface_143FCA7E0*)pArg1)->vf15(fnSetRule);
     if (!sub_0000000143FD2430((Object_143FD2430*)pArg1))
     {
         ((Interface_143FCA7E0*)pArg1)->vf4(0);
@@ -984,9 +951,25 @@ void sub_0000000143FCA9F0(Object_143F25190* pArg1, E8 nArg2, unsigned char nArg3
     unsigned char nLocal3 = (*(E8*)&pArg1->n28) == (E8)2 || *(E8*)&nLocal1 == (E8)2 ? 1 : 0;
     unsigned char nLocal4 = (E8)(unsigned char)sub_0000000143F20AA0(pArg1) == (E8)1 && sub_0000000143F25430(pArg1) && sub_00000001406461D0((Object_140471D70*)pArg1->p38) ? 1 : 0;
     unsigned char nLocal5 = (unsigned char)(*(E8*)&pArg1->n28);
-    Object_143FD0C70 tLocal6;
-    sub_0000000143FD0C70((Object_143FD0C70*)(&tLocal6), &nLocal2, &nLocal3, &nLocal5, &nLocal4, &pArg4, &nLocal1);
-    ((Interface_143FCA9F0*)pArg1)->vf15(Object_143FCDB80(*(Object_143FD0C70*)(&tLocal6)));
+    auto fnSetState = [nLocal2, nLocal3, nLocal5, nLocal4, pArg4, nLocal1](Object_143FD2430_inD1900& tEntry)
+    {
+        if (pArg4 && Byte(nLocal1) == Byte(2) && Byte(sub_0000000143F20A80((&tEntry))) == Byte(1))
+        {
+            void* pLocal1 = pArg4;
+            sub_0000000143FD2500((Object_143FD2500*)pLocal1, (&tEntry));
+        }
+        bool bLocal2 = nLocal4 ? ((bool(*)(void*))sub_0000000143FCA160)((&tEntry)) : true;
+        if (!bLocal2)
+            return;
+        if (nLocal2)
+            (&tEntry)->Slot2(*(bool*)&nLocal5, 0, pArg4);
+        if (nLocal3)
+        {
+            bool bLocal3 = Byte(nLocal5) == Byte(2) ? sub_0000000143FD2430((Object_143FD2430*)(&tEntry)) : false;
+            (&tEntry)->Slot3(bLocal3);
+        }
+    };
+    ((Interface_143FCA9F0*)pArg1)->vf15(fnSetState);
     if (pArg1->p30)
     {
         if ((E8)(unsigned char)sub_0000000143F20A80(pArg1->p30) == (E8)2)
@@ -1592,21 +1575,10 @@ unsigned short sub_0000000143FCCAD0(Object_143FCCAD0* pArg1)
 }
 
 typedef void (*Fn_143FCCB90)(void*, void*);
-struct Object_143FCCB90_1;
-struct Object_143FCCB90_1
-{
-    unsigned char n00;                      // 0x00
-};
 struct Object_143FCCB90
 {
     char _unk0x00[0x48];
     unsigned char n48;                      // 0x48
-};
-struct Value_143FCCB90
-{
-    Value_143FCCB90(unsigned char);   // 0x0000000143FCDC80
-    Value_143FCCB90(const Value_143FCCB90&);
-    void* _unk0x00[5];
 };
 struct Interface_143FCCB90
 {
@@ -1625,7 +1597,7 @@ struct Interface_143FCCB90
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15(Value_143FCCB90 tArg1);
+    virtual void vf15(blz::function<void(Object_143FD1B30&)>);
 };
 
 // 0x0000000143FCCB90
@@ -1633,12 +1605,16 @@ void sub_0000000143FCCB90(Object_143FCCB90* pArg1)
 {
     if (sub_0000000143F25430(pArg1))
     {
-        Object_143FCCB90_1 tLocal1 = {};
+        auto fnRefresh = [](Object_143FD1B30& tEntry)
+        {
+            if (!((bool(*)(void*))sub_0000000143FCA160)(&tEntry))
+                tEntry.Slot3(0);
+        };
         for (Object_143FB3E50_4& tLocal5 : *(List_143FBC4F0*)&pArg1->n48)
         {
             if (sub_0000000143F25430(&tLocal5.p08))
             {
-                ((Interface_143FCCB90*)&tLocal5.p08)->vf15(Value_143FCCB90(tLocal1.n00));
+                ((Interface_143FCCB90*)&tLocal5.p08)->vf15(fnRefresh);
             }
         }
     }
@@ -1928,18 +1904,6 @@ void sub_0000000143FD0AE0(void* pArg1, void* pArg2)
     sub_0000000143FB8F90(&tLocal1);
 }
 
-// 0x0000000143FD0C70
-static void* sub_0000000143FD0C70(Object_143FD0C70* pArg1, unsigned char* pArg2, unsigned char* pArg3, unsigned char* pArg4, unsigned char* pArg5, void** pArg6, unsigned char* pArg7)
-{
-    pArg1->n00 = *pArg2;
-    pArg1->n01 = *pArg3;
-    pArg1->n02 = *pArg4;
-    pArg1->n03 = *pArg5;
-    pArg1->p08 = *pArg6;
-    pArg1->n10 = *pArg7;
-    return pArg1;
-}
-
 // 0x0000000143FD1170
 void* sub_0000000143FD1170(Object_143FB8990* pArg1)
 {
@@ -1983,33 +1947,6 @@ void* sub_0000000143FD1440(Object_143FCF700* pArg1, Object_143FB8990_1* pArg2)
     pArg1->n4C = pArg2->n4C;
     pArg1->n50 = pArg2->n50;
     return pArg1;
-}
-
-// 0x0000000143FD1900
-void sub_0000000143FD1900(Object_143FD1900* pArg1, Object_143FD2430* pArg2)
-{
-    if (pArg1->p08 && Byte(pArg1->n10) == Byte(2) && Byte(sub_0000000143F20A80(((Object_143FD2430_inD1900*)pArg2))) == Byte(1))
-    {
-        void* pLocal1 = pArg1->p08;
-        sub_0000000143FD2500((Object_143FD2500*)pLocal1, ((Object_143FD2430_inD1900*)pArg2));
-    }
-    bool bLocal2 = pArg1->n03 ? ((bool(*)(void*))sub_0000000143FCA160)(((Object_143FD2430_inD1900*)pArg2)) : true;
-    if (!bLocal2)
-        return;
-    if (pArg1->n00)
-        ((Object_143FD2430_inD1900*)pArg2)->Slot2(*(bool*)&pArg1->n02, 0, pArg1->p08);
-    if (pArg1->n01)
-    {
-        bool bLocal3 = Byte(pArg1->n02) == Byte(2) ? sub_0000000143FD2430((Object_143FD2430*)((Object_143FD2430_inD1900*)pArg2)) : false;
-        ((Object_143FD2430_inD1900*)pArg2)->Slot3(bLocal3);
-    }
-}
-
-// 0x0000000143FD1B30
-void sub_0000000143FD1B30(void* pArg1, Object_143FD1B30* pArg2)
-{
-    if (!((bool(*)(void*))sub_0000000143FCA160)(pArg2))
-        pArg2->Slot3(0);
 }
 
 // 0x0000000143FD1C60

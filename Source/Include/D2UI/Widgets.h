@@ -3,6 +3,7 @@
 // the name, the type and the offset. The bases, the sizes (from the functions that make one) and those members are therefore Blizzard's; asserts show that the
 // member is the registered name with m_ in front. m_ names without a registration come from asserts. pXX, nXX, fXX and bXX are members nobody has named.
 // refs/widgets has the registrations and the values of the enums.
+#include "blz/function.h"
 #include "blz/vector.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
@@ -119,6 +120,18 @@ struct IntPoint
     int y;                                          // 0x04
 };
 
+// Where an entry of a list lies. IntRect is what the panels are made of; this one has the constructors.
+struct D2WidgetRectStrc
+{
+    D2WidgetRectStrc() = default;
+    D2WidgetRectStrc(int nX, int nY, int nWidth, int nHeight);   // 0x000000014040D610
+    // iblis: differs a constructor
+
+    int x = 0;                              // 0x00
+    int y = 0;                              // 0x04
+    int width = 0;                          // 0x08
+    int height = 0;                         // 0x0C
+};
 struct IntRect
 {
     int x;                                          // 0x00
@@ -1157,6 +1170,13 @@ struct GameCreatorPanel : Panel
 
 struct RecyclingListWidget : ScrollViewWidget
 {
+    void SetFillEntry(blz::function<void(Widget&, int)> fnFill);   // 0x00000001415A32F0
+    // iblis: differs a member function
+    void SetEntryRect(blz::function<D2WidgetRectStrc(int)> fnRect);   // 0x00000001415A32A0
+    // iblis: differs a member function
+    void ForEachEntry(blz::function<void(Widget*)> fnEach);   // 0x0000000141687750
+    // iblis: differs a member function
+
     void* m_template;                                      // 0xD0
     void* pD8;                                      // 0xD8
     ListDirection m_direction;                      // 0xE0
@@ -1891,6 +1911,9 @@ struct SettingsPanel : OptionsPanel
 
 struct ChronicleBaseListPanel : OptionsPanel
 {
+    void sub_0000000143EE8710();   // 0x0000000143EE8710
+    // iblis: differs a member function
+
     void* m_itemListWidget;                         // 0x1A0
     void* m_categoryListWidget;                     // 0x1A8
     void* m_rewardsButtonWidget;                    // 0x1B0
@@ -2158,6 +2181,8 @@ struct LootFilterRuleDetailsRecyclingList : RecyclingListWidget
     void sub_0000000143F21090();   // 0x0000000143F21090
     void sub_0000000143F21A50(void*, unsigned int);   // 0x0000000143F21A50
     void* sub_0000000143F21B00(void*, unsigned int);   // 0x0000000143F21B00
+    D2WidgetRectStrc GetEntryRect(int nEntry);   // 0x0000000143F21B00
+    // iblis: differs hands the rectangle back by value
 };
 
 struct LootFilterItemPanel : Panel

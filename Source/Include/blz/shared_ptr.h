@@ -38,9 +38,6 @@ private:
     volatile int m_weak;                    // 0x0C  starts at 1
 };
 
-template <class T>
-void _unused(T&) {}
-
 // The manager and its object in one piece of memory, as make_shared makes them.
 template <class T>
 class _shared_ptr_inplace : public _shared_ptr_manager

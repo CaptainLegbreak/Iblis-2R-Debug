@@ -2390,29 +2390,17 @@ int sub_0000000140AF5E10(void* pArg1)
 }
 
 // 0x0000000140AF5E40
-bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, void* pArg3, void* pArg4)
+bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, blz::function<bool(UNIT*)> fnHit, void* pArg4)
 {
     if (!pArg1)
-    {
-        bool bLocal1 = false;
-        sub_0000000140AFD6A0(pArg3);
-        return bLocal1;
-    }
+        return false;
     D2DynamicPathStrc* pLocal2 = UnitGetPath(pArg1);
     if (!pLocal2)
-    {
-        bool bLocal3 = false;
-        sub_0000000140AFD6A0(pArg3);
-        return bLocal3;
-    }
+        return false;
     int nLocal4 = UnitGetClassEx(pArg1, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0x9C6);
     D2MissilesTxt* pLocal5 = ((D2MissilesTxt*)DataTables_GetMissileTxt(UnitGetGameVersion((UNIT const*)pArg1), nLocal4));
     if (!pLocal5)
-    {
-        bool bLocal6 = false;
-        sub_0000000140AFD6A0(pArg3);
-        return bLocal6;
-    }
+        return false;
     unsigned char nLocal7 = sub_0000000140AF5E10(pArg1) == 1 ? true : false;
     unsigned char nLocal8 = nLocal7 && MISSILE_GetFramesLeft(pArg1) <= 0 ? true : false;
     unsigned short nLocal9 = (unsigned short)(PATH_GetCollidedWithMask(pLocal2) & nArg2);
@@ -2429,8 +2417,8 @@ bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, void* pArg3, void* pArg4)
     if (nLocal8 || nLocal9)
     {
         bool bLocal15 = false;
-        if (sub_0000000140AFD7B0(pArg3))
-            bLocal15 = sub_0000000140AFF790(pArg3, pArg1);
+        if (fnHit)
+            bLocal15 = fnHit(pArg1);
         bool bLocal16 = true;
         if (!bLocal15)
         {
@@ -2450,13 +2438,9 @@ bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, void* pArg3, void* pArg4)
         sub_0000000140AF5DE0(pArg1, 0);
         UNITS_ChangeAnimMode(pArg1, 0);
         PATH_SetVelocity(pLocal2, 0, (void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Units\\Missile.cpp", 0xA07);
-        bool bLocal21 = true;
-        sub_0000000140AFD6A0(pArg3);
-        return bLocal21;
+        return true;
     }
-    bool bLocal22 = false;
-    sub_0000000140AFD6A0(pArg3);
-    return bLocal22;
+    return false;
 }
 
 // 0x0000000140AF6210

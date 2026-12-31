@@ -1,14 +1,13 @@
 // Source/D2Client/Settings/DataSharingOptOutSetting.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 7 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "D2Client/Setting.h"
 #include "D2Client/SettingsPrivate.h"
 #include "D2Client/Types.h"
 
 
 struct Buffer;
-struct Object_1406F0E40;
-struct Object_1406F0E40_1;
 struct Object_1406F1030;
 struct Result_140335510;
 
@@ -16,14 +15,6 @@ struct Result_140335510;
 struct Buffer
 {
     char _unk0x00[0x28];
-};
-struct Object_1406F0E40
-{
-    void* _unk0x00[6];
-};
-struct Object_1406F0E40_1
-{
-    unsigned char n00;                      // 0x00
 };
 struct Object_1406F1030
 {
@@ -47,16 +38,17 @@ Result_140335510 sub_00000001403353E0(const void*, unsigned long long);   // 0x0
 }
 
 
-void sub_00000001406F1A20(void* pArg1, int nArg2);
 
 
 // 0x00000001406F0E40
 void* sub_00000001406F0E40(void** pArg1)
 {
-    Object_1406F0E40 tLocal1;
-    Object_1406F0E40* pLocal2 = &tLocal1;
-    Object_1406F0E40_1 tLocal3 = {};
-    sub_00000001404448D0(pArg1, (void*)"Data Sharing Opt In", sub_00000001406F14F0(pLocal2, tLocal3.n00));
+    ((Setting*)pArg1)->Setting::Setting("Data Sharing Opt In", [](int nValue)
+    {
+#line 8 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Settings\\DataSharingOptOutSetting.cpp"
+        LogWrite("DataSharingOptOutSetting", 3, __FILE__, __LINE__, "Push the opt-in setting to the backend: %s", nValue != 0 ? "false" : "true");
+        sub_00000001406F1160(nValue != 0 ? true : false);
+    });
     *pArg1 = (void*)"[<";
     return pArg1;
 }
@@ -122,12 +114,5 @@ void sub_00000001406F1160(bool bArg1)
 bool sub_00000001406F15A0(void* pArg1, void* pArg2)
 {
     return !sub_00000001403C2B70((D2StringStrc*)pArg2, pArg1);
-}
-
-// 0x00000001406F1A20
-void sub_00000001406F1A20(void* pArg1, int nArg2)
-{
-    LogWrite((char const*)"DataSharingOptOutSetting", 3, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Settings\\DataSharingOptOutSetting.cpp", 8, (char const*)"Push the opt-in setting to the backend: %s", nArg2 != 0 ? (void*)"false" : (void*)"true");
-    sub_00000001406F1160(nArg2 != 0 ? true : false);
 }
 

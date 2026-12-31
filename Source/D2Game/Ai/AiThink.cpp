@@ -1,10 +1,11 @@
 // Source/D2Game/Ai/AiThink.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 28 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 23 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
 #include "D2R/Game.h"
 #include "bc/assert.h"
+#include "blz/vector.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2R/Records.h"
@@ -16,16 +17,11 @@
 
 struct D2AiControlStrc_AITHINK_ExecuteAi;
 struct D2AiFunctionRecordStrc_AITHINK_ExecuteAi;
-struct D2AiPendingListStrc;
-struct D2AiPendingStrc;
 struct D2AiTickBaseStrc_AITHINK_ExecuteAi;
 struct D2AiTickStrc_AITHINK_ExecuteAi;
-struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2MonStats2Txt;
 struct ROOM;
-struct Object_140ADBD30;
-struct Object_140CC00A0;
 struct D2GameStrc;
 struct D2AiControlStrc;
 struct Object_140CC00A0_3;
@@ -44,15 +40,6 @@ struct Object_140CC0CC0_1;
 struct Object_140CC8240;
 struct Object_140CC0E60;
 struct Object_140CC10A0;
-struct Object_140CC2AE0;
-struct Object_140CC2AE0_1;
-struct Object_140CC2F70;
-struct Object_140CC35E0;
-struct Object_140CC35E0_1;
-struct Object_140CC39D0;
-struct Object_140CC40F0;
-struct Object_140CC40F0_1;
-struct Object_140CC40F0_2;
 
 enum
 {
@@ -61,12 +48,15 @@ enum
 
 typedef bool (*Fn_140CC35E0)(void*, void*, void*);
 typedef void (*Fn_140CC39D0)(void*, int);
-struct D2AiPendingListStrc
+enum D2AiThinkType : int;
+struct D2AiPendingStrc                      // what a monster does next, once the condition holds
 {
-    D2AiPendingStrc* First();   // 0x0000000140CC4080
-    void Remove(D2AiPendingStrc* ptPending);   // 0x0000000140CC40F0
-    unsigned long long GetCount() const;   // 0x0000000140CC4280
+    D2AiPendingStrc(D2AiThinkType eThink, blz::function<bool(UNIT*, D2AiThinkType)>&& fnCondition) : eThink(eThink), fnCondition(blz::move(fnCondition)) {}
+
+    D2AiThinkType eThink;                   // 0x00
+    blz::function<bool(UNIT*, D2AiThinkType)> fnCondition;   // 0x08
 };
+typedef blz::vector<D2AiPendingStrc> D2AiPendingListStrc;
 struct D2AiControlStrc_AITHINK_ExecuteAi
 {
     char _unk0x000[0x8];
@@ -82,16 +72,6 @@ struct D2AiFunctionRecordStrc_AITHINK_ExecuteAi
 {
     int nKind;                              // 0x00
     void (*pfnAi)(D2GameStrc*, UNIT*, D2AiTickStrc_AITHINK_ExecuteAi*, void*);// 0x08
-};
-struct D2AiPendingStrc
-{
-    int nState;                             // 0x00
-    struct D2AiConditionStrc
-    {
-        void* pfnCondition;                 // 0x00
-
-        bool IsMet(UNIT* hUnit, int nAiState);   // 0x0000000140CC35E0
-    } tCondition;                           // 0x08
 };
 struct D2AiTickBaseStrc_AITHINK_ExecuteAi
 {
@@ -114,10 +94,6 @@ struct D2GameCreateInfoStrc
 struct D2AiTickStrc_AITHINK_ExecuteAi : D2AiTickBaseStrc_AITHINK_ExecuteAi
 {
     D2GameCreateInfoStrc tInfo;             // 0x38
-};
-struct Object_140CC00A0
-{
-    long long _unk0x00[5];
 };
 struct Object_140CC00A0_3
 {
@@ -199,50 +175,6 @@ struct Object_140CC10A0
     char _unk0x25[0x13];
     unsigned char n38;                      // 0x38
 };
-struct Object_140CC2AE0
-{
-    Object_140CC2AE0_1* p00;                // 0x00
-    long long n08;                          // 0x08
-    long long n10;                          // 0x10
-};
-struct Object_140CC2AE0_1
-{
-    char _unk0x00[0x30];
-};
-struct Object_140CC2F70
-{
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    unsigned char n08;                  // 0x08
-};
-struct Object_140CC35E0
-{
-    unsigned char m_func;                      // 0x00
-};
-struct Object_140CC35E0_1
-{
-    char _unk0x00[0x8];
-    Fn_140CC35E0 p08;                       // 0x08
-};
-struct Object_140CC39D0
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct Object_140CC40F0
-{
-    char _unk0x00[0x30];
-    unsigned char n30;                  // 0x30
-};
-struct Object_140CC40F0_1
-{
-    void* p00;                          // 0x00
-    unsigned long long n08;             // 0x08
-};
-struct Object_140CC40F0_2
-{
-    void* _unk0x00[6];
-};
 
 extern int g_0000000149E9F2F8;   // 0x0000000149E9F2F8
 extern char g_00000001499D10A0[];   // 0x00000001499D10A0
@@ -255,7 +187,7 @@ extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
 static bool sub_0000000140CC0A80(void* pArg1, int nArg2);
 static bool sub_0000000140CC0AD0(void* pArg1);
-static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi, int eThink, void* pArg5);
+static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi, D2AiThinkType eThink, blz::function<bool(UNIT*, D2AiThinkType)>&& fnCheck);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -289,17 +221,17 @@ void AITHINK_ExecuteAi(D2GameStrc* ptGame, UNIT* hUnit, int nParam1, int nParam2
     }
     if (AITHINK_HandleMonsterAiPreActions(ptGame, hUnit, (D2AiTickStrc*)(&tAiParms)))
         return;
-    if (tAiParms.ptAiControl->tPending.GetCount() > 0)
+    if (tAiParms.ptAiControl->tPending.size() > 0)
     {
         D2AiPendingListStrc& tPending = tAiParms.ptAiControl->tPending;
         tAiParms.ptAiControl->bTakingPending = true;
-        while (tPending.GetCount() > 0)
+        while (tPending.size() > 0)
         {
-            auto&& ptPending = tPending.First();
-            if (!ptPending->tCondition.IsMet(hUnit, ptPending->nState))
+            auto&& ptPending = tPending.begin();
+            if (!ptPending->fnCondition(hUnit, ptPending->eThink))
                 break;
-            sub_0000000140CC00A0(ptGame, hUnit, (D2AiControlStrc*)(tAiParms.ptAiControl), ptPending->nState);
-            tPending.Remove(ptPending);
+            sub_0000000140CC00A0(ptGame, hUnit, (D2AiControlStrc*)(tAiParms.ptAiControl), ptPending->eThink);
+            tPending.erase(ptPending);
         }
     }
     tAiParms.ptAiControl->bTakingPending = false;
@@ -336,10 +268,7 @@ void sub_0000000140CC00A0(D2GameStrc* pArg1, UNIT* pArg2, D2AiControlStrc* pArg3
     }
     if (!sub_0000000140CC0A80(pArg2, nArg4) || sub_0000000140CC0AD0(pArg3))
     {
-        Object_140CC00A0 tLocal1;
-        sub_0000000140CC2350(&tLocal1, (void*)sub_0000000140CC0A80);
-        sub_0000000140CC0B40(pArg1, pArg2, pArg3, nArg4, &tLocal1);
-        sub_0000000140CC30A0(&tLocal1);
+        sub_0000000140CC0B40(pArg1, pArg2, pArg3, (D2AiThinkType)nArg4, sub_0000000140CC0A80);
         return;
     }
     int nLocal2 = UnitGetClassEx(pArg2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp", 521);
@@ -555,7 +484,7 @@ static bool sub_0000000140CC0AD0(void* pArg1)
 }
 
 // 0x0000000140CC0B40
-static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi, int eThink, void* pArg5)
+static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi, D2AiThinkType eThink, blz::function<bool(UNIT*, D2AiThinkType)>&& fnCheck)
 {
 #line 474 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Ai\\AiThink.cpp"
     BC_ASSERT(ptGame);
@@ -578,8 +507,7 @@ static void sub_0000000140CC0B40(void* ptGame, UNIT* hUnit, D2AiControlStrc* hAi
     if (UnitGetType(hUnit) != 1)
         return;
     D2AiControlStrc* pLocal1 = hAi;
-    Object_140CC2AE0* pLocal2 = (Object_140CC2AE0*)(&pLocal1->n20);
-    sub_0000000140CC2AE0(pLocal2, &eThink, sub_0000000140CC2C40(pArg5));
+    ((D2AiPendingListStrc*)&pLocal1->n20)->emplace_back(eThink, blz::move(fnCheck));
 }
 
 // 0x0000000140CC0CC0
@@ -828,43 +756,11 @@ int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickSt
     return 0;
 }
 
-// 0x0000000140CC2AE0
-void* sub_0000000140CC2AE0(Object_140CC2AE0* pArg1, void* pArg2, void* pArg3)
-{
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140CC41C0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_140CC2AE0_1* pLocal1 = &pArg1->p00[pArg1->n08];
-    void* pLocal2 = operator new(48, pLocal1);
-    void* pLocal3 = sub_0000000140CC2C00(pArg3);
-    int nLocal4 = *(int*)sub_0000000140CC2BF0(pArg2);
-    sub_0000000140CC2F70((Object_140CC2F70*)pLocal2, nLocal4, pLocal3);
-    ++pArg1->n08;
-    return pLocal1;
-}
-
 // 0x0000000140CC2EE0
 void* sub_0000000140CC2EE0(Object_140CC2EE0* pArg1)
 {
     sub_0000000140385C00(&pArg1->n38);
     return pArg1;
-}
-
-// 0x0000000140CC2F70
-void* sub_0000000140CC2F70(Object_140CC2F70* pArg1, int nArg2, void* pArg3)
-{
-    pArg1->n00 = nArg2;
-    void* pLocal1 = &pArg1->n08;
-    sub_0000000140CC2E90(pLocal1, sub_0000000140CC2C40(pArg3));
-    return pArg1;
-}
-
-// 0x0000000140CC35E0
-bool sub_0000000140CC35E0(Object_140CC35E0* pArg1, void* pArg2, int nArg3)
-{
-#line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_0000000140CC3C80(&pArg1->m_func), "m_func.Impl()");
-    Object_140CC35E0_1** pLocal1 = (Object_140CC35E0_1**)sub_0000000140CC3C80(&pArg1->m_func);
-    return ((*pLocal1)->p08)(pLocal1, sub_0000000140734D30(&pArg2), sub_0000000140CC2C10(&nArg3));
 }
 
 // 0x0000000140CC37F0
@@ -881,22 +777,5 @@ int sub_0000000140CC3850(UNIT* pUnit, int nX, int nY)
     const int nDiffX = UnitGetGameX(pUnit) - nX;
     const int nDiffY = UnitGetGameY(pUnit) - nY;
     return nDiffX * nDiffX + nDiffY * nDiffY;
-}
-
-// 0x0000000140CC39D0
-void sub_0000000140CC39D0(Object_140CC39D0* pArg1, void* pArg2, void* pArg3)
-{
-    (*(Fn_140CC39D0*)sub_0000000140CC3BE0(&pArg1->n08))((*(void**)sub_0000000140638720(pArg2)), (*(int*)sub_0000000140CC2A50(pArg3)));
-}
-
-// 0x0000000140CC40F0
-void* sub_0000000140CC40F0(Object_140CC40F0_1* pArg1, void* pArg2)
-{
-    Object_140CC40F0* pLocal1 = (Object_140CC40F0*)pArg2;
-    void* pLocal2 = sub_0000000140CC2C50(&pLocal1->n30, (Object_140CC40F0_2*)pArg1->p00 + (pArg1->n08), pLocal1);
-    unsigned char nLocal3;
-    sub_0000000140CC2900(pLocal2, (Object_140CC40F0_2*)pArg1->p00 + (pArg1->n08), nLocal3);
-    --pArg1->n08;
-    return pLocal1;
 }
 

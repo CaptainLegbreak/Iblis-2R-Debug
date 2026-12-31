@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/LootFilterRuleDetailsRecyclingList.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 20 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "Fog/NarrowCast.h"
@@ -28,7 +28,6 @@ struct Object_143F22030;
 struct Object_143F22330;
 struct Object_143F22420;
 struct Object_143F227E0;
-struct Object_143F24C60;
 struct Object_143F250C0;
 struct Object_143F25190_1;
 struct Object_143F25310;
@@ -202,10 +201,6 @@ struct Object_143F227E0
 {
     void* _unk0x00[2];
 };
-struct Object_143F24C60
-{
-    void* p00;                          // 0x00
-};
 struct Object_143F250C0
 {
     char aData[0x338];
@@ -245,13 +240,10 @@ extern char g_00000001489BFF20[];   // 0x00000001489BFF20
 extern char g_00000001489BFF1C[];   // 0x00000001489BFF1C
 
 
-void* sub_0000000143F24C60(Object_143F24C60* pArg1, void* pArg2, unsigned int nArg3);
 Object_143F250C0* sub_0000000143F250C0(void* pOwner, void* pFirst, void* pSecond);
 
 
 struct Object_1415A32A0;
-struct Object_143F21090;
-struct Object_143F21090_1;
 struct Object_143F21090_2;
 struct Object_143F21090_3;
 struct Widget_in21090;
@@ -262,14 +254,6 @@ struct Object_143F21090_3
 struct Object_143F21090_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F21090_1
-{
-    void* _unk0x00[6];
-};
-struct Object_143F21090
-{
-    void* _unk0x00[5];
 };
 struct Object_1415A32A0
 {
@@ -293,16 +277,16 @@ struct Widget_in21090
 void LootFilterRuleDetailsRecyclingList::sub_0000000143F21090()
 {
     sub_0000000141685210((RecyclingListWidget*)this);
-    void* pLocal1;
-    sub_0000000143F24240(&pLocal1, this);
-    Object_143F21090 tLocal2;
-    Object_143F21090* pLocal3 = &tLocal2;
-    sub_00000001415A32F0(this, sub_0000000143F235A0(pLocal3, pLocal1));
-    void* pLocal4;
-    sub_0000000143F242A0(&pLocal4, this);
-    Object_143F21090_1 tLocal5;
-    Object_143F21090_1* pLocal6 = &tLocal5;
-    sub_00000001415A32A0((Widget*)this, sub_0000000143F236B0(pLocal6, pLocal4));
+    auto fnFill = [this](Widget& tWidget, int nEntry)
+    {
+        sub_0000000143F21A50(&tWidget, nEntry);
+    };
+    RecyclingListWidget::SetFillEntry(fnFill);
+    auto fnRect = [this](int nEntry)
+    {
+        return GetEntryRect(nEntry);
+    };
+    RecyclingListWidget::SetEntryRect(fnRect);
     m_topScrollViewItems = (Widget_in21090*)sub_0000000143F23D20(this, (void*)"TopScrollViewItems");
 #line 39 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\LootFilterRuleDetailsRecyclingList.cpp"
     BC_ASSERT(m_topScrollViewItems);
@@ -694,14 +678,6 @@ void* sub_0000000143F24630(LootFilterRuleDetailsRecyclingList* pArg1, void* pArg
     pArg1->m_topScrollViewItems = nullptr;
     sub_000000014041BE00(&pArg1->n328);
     return pArg1;
-}
-
-// 0x0000000143F24C60
-void* sub_0000000143F24C60(Object_143F24C60* pArg1, void* pArg2, unsigned int nArg3)
-{
-    void* pLocal1 = pArg1->p00;
-    ((LootFilterRuleDetailsRecyclingList*)pLocal1)->sub_0000000143F21B00(pArg2, nArg3);
-    return pArg2;
 }
 
 // 0x0000000143F250C0

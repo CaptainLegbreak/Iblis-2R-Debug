@@ -12,8 +12,6 @@
 struct Buffer;
 struct D2ButtonWidgetStrc;
 struct Object_140FC36C0;
-struct Object_1415DAAE0;
-struct Object_14169F850;
 struct Object_143F15EF0;
 struct Object_143F38800;
 struct Object_143F39890_1;
@@ -72,10 +70,7 @@ void sub_0000000143F39400(LootFilterNewProfileModal* pThis)
     if ((Object_140FC36C0*)pThis->m_profileNameTextBox)
     {
         Object_140FC36C0* pLocal1 = (Object_140FC36C0*)pThis->m_profileNameTextBox;
-        Object_143F2D300_1 tLocal2;
-        sub_0000000143F2F740(&tLocal2, (void*)sub_0000000140C555F0);
-        sub_0000000140FC36C0((Widget*)pLocal1, &tLocal2);
-        DestroyHeld(&tLocal2);
+        sub_0000000140FC36C0((Widget*)pLocal1, sub_0000000140C555F0);
     }
     sub_0000000143F39890(pThis);
     pThis->sub_0000000143F39A30();

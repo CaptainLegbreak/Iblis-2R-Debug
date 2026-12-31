@@ -1,5 +1,5 @@
 // Source/D2Client/Skills/SkillsWar.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 29 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 28 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -18,8 +18,6 @@ struct Array_1408A6D70;
 struct Element_1408A6D70;
 struct Float2;
 struct Object_1407210D0;
-struct Object_1408A0FB0;
-struct Object_1408A0FB0_1;
 struct Object_1408A1840;
 struct Object_1408A1BC0;
 struct Object_1408A1F70;
@@ -69,14 +67,6 @@ struct Object_1407210D0
     int n0C;                                // 0x0C
     int n10;                                // 0x10
     unsigned char n14;                      // 0x14
-};
-struct Object_1408A0FB0
-{
-    void* _unk0x00[5];
-};
-struct Object_1408A0FB0_1
-{
-    unsigned char n00;                      // 0x00
 };
 struct Object_1408A1840
 {
@@ -240,7 +230,6 @@ static void sub_00000001408A2110(void* pArg1, UNIT* pArg2, Object_1408A2110* pAr
 static void sub_00000001408A2CD0(UNIT* pArg1, int nArg2);
 static bool sub_00000001408A2DF0(UNIT* pArg1, D2SkillsTxt* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, unsigned char nArg7, unsigned char nArg8);
 static void sub_00000001408A3100(UNIT* pArg1, UNIT* pArg2, Object_1408A3100* pArg3);
-void* sub_00000001408A60A0(void* pArg1, int nArg2);
 
 
 // 0x00000001408A0FB0
@@ -262,13 +251,7 @@ int sub_00000001408A0FB0(UNIT* pArg1, int nArg2, int nArg3)
         return 0;
     int nLocal5 = sub_0000000140AE7590(nLocal1, pArg1, (unsigned int)(((int*)&pLocal2->calc)[2]), nArg2, nArg3);
     int nLocal6 = MISSILE_GetFramesLeft(pLocal4);
-    Object_1408A0FB0 tLocal7;
-    Object_1408A0FB0* pLocal8 = &tLocal7;
-    Object_1408A0FB0_1 tLocal9 = {};
-    void* pLocal10 = sub_00000001408A4060(pLocal8, tLocal9.n00);
-    int nLocal11 = sub_00000001403690C0();
-    int nLocal12 = pLocal2->wAuraState;
-    sub_00000001409DD0B0(pArg1, pLocal4, nLocal5, nLocal12, nLocal11, nLocal6, (void*)sub_0000000140706D60, pLocal10);
+    sub_00000001409DD0B0(pArg1, pLocal4, nLocal5, pLocal2->wAuraState, sub_00000001403690C0(), nLocal6, (void*)sub_0000000140706D60, [](unsigned int nGUID) { return (UNIT*)sub_000000014039C7B0(nGUID, 3); });
     return 1;
 }
 
@@ -950,12 +933,6 @@ void* sub_00000001408A59D0(Object_1408A59D0* pArg1, Object_1408A59D0_1* pArg2)
     void* pLocal3 = &pArg1->n18;
     sub_00000001408A5860(pLocal3, &pArg2->n18);
     return pArg1;
-}
-
-// 0x00000001408A60A0
-void* sub_00000001408A60A0(void* pArg1, int nArg2)
-{
-    return sub_000000014039C7B0(nArg2, 3);
 }
 
 // 0x00000001408A61C0

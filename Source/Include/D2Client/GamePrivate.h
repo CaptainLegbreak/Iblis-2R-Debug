@@ -491,7 +491,6 @@ void sub_0000000140518960(Object_140518960* pArg1);   // 0x0000000140518960
 void* sub_0000000140518B70(void*, void*);   // 0x0000000140518B70
 
 // ControllerManager.cpp
-void sub_000000014051D540(Object_14040F760* pArg1);   // 0x000000014051D540
 void sub_000000014051D8E0(Object_14040F760* pArg1);   // 0x000000014051D8E0
 void sub_000000014051DE20(Object_1403A8960* pArg1, unsigned int nArg2, void* pArg3);   // 0x000000014051DE20
 void sub_000000014051E180(Object_1403A8960* pArg1, unsigned int nArg2);   // 0x000000014051E180
@@ -601,7 +600,6 @@ bool sub_000000014052C8F0(void* pArg1, void* pArg2, void* pArg3, int nArg4);   /
 bool sub_000000014052CBF0(void* pArg1, void* pArg2, void* pArg3, int nArg4);   // 0x000000014052CBF0
 unsigned char sub_000000014052CEF0(void* pArg1, void* pArg2, float* pArg3, int nArg4);   // 0x000000014052CEF0
 void sub_000000014052D0E0(Object_14052D0E0* pArg1, unsigned char nArg2, void* pArg3);   // 0x000000014052D0E0
-void* sub_000000014052DB20(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x000000014052DB20
 void* sub_000000014052DBB0(void* pArg1, void* pArg2);   // 0x000000014052DBB0
 void* sub_000000014052DD90(Object_14052DD90* pArg1, unsigned long long nArg2, void* pArg3);   // 0x000000014052DD90
 void* sub_000000014052DE00(Object_14052DE00* pArg1, unsigned long long nArg2, void* pArg3);   // 0x000000014052DE00
@@ -2505,7 +2503,8 @@ bool sub_0000000140533860(void*, void*);   // 0x0000000140533860
 bool sub_0000000140533870(void*, void*);   // 0x0000000140533870
 int sub_00000001405339F0(void*, void*);   // 0x00000001405339F0
 float sub_0000000140533A80(void*, void*);   // 0x0000000140533A80
-void* sub_0000000140533BC0(void*, void*);   // 0x0000000140533BC0
+void* sub_0000000140533BC0(void*, const blz::function<void(Object_140525A10&)>& fnEvent);   // 0x0000000140533BC0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void* sub_0000000140533D70(void*, void*);   // 0x0000000140533D70
 void sub_0000000140533E70(void*);   // 0x0000000140533E70
 void* sub_0000000140534000(void*);   // 0x0000000140534000

@@ -1,22 +1,18 @@
 // Source/D2Client/Core/NetEaseAnticheat.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 20 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "blz/mutex.h"
 #include <cstring>
 #include "D2Client/CorePrivate.h"
 #include "D2Client/Types.h"
 
 
-struct Object_1403A9760;
-struct Object_1403A9760_1;
 struct Object_1403A9A40;
 struct Object_1403A9AD0;
 struct Object_1403AAF30;
 struct Object_1403AAF70;
-struct Object_1403AB0E0_1;
-struct Object_1403AB0E0_2;
 struct Object_1403AB390_1;
-struct Object_1403AB520;
 struct Object_1403AB540;
 struct Object_1403AB540_1;
 struct Object_1403ABBD0;
@@ -28,15 +24,6 @@ struct sub_0000000140064930_Slot;
 struct sub_00000001403A97C0_Object;
 
 
-struct Object_1403A9760
-{
-    char _unk0x00[0x20];
-    unsigned char n20;                      // 0x20
-};
-struct Object_1403A9760_1
-{
-    void* _unk0x00[5];
-};
 struct Object_1403ABBD0
 {
     void* _unk0x00[2];
@@ -77,16 +64,6 @@ struct Object_1403AAF70
     char _unk0x21[0x7];
     unsigned char n28;                  // 0x28
 };
-struct Object_1403AB0E0_1
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1F];
-    unsigned char n20;                      // 0x20
-};
-struct Object_1403AB0E0_2
-{
-    unsigned char n00;                      // 0x00
-};
 struct Object_1403AB390_1
 {
     unsigned char n00;                      // 0x00
@@ -94,11 +71,6 @@ struct Object_1403AB390_1
     unsigned char n20;                      // 0x20
     char _unk0x21[0x7];
     unsigned char n28;                      // 0x28
-};
-struct Object_1403AB520
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
 };
 struct Object_1403AB540
 {
@@ -116,6 +88,36 @@ struct Object_1403ABEB0_1
 {
     char _unk0x00[0x1];
     unsigned char n01;                      // 0x01
+};
+typedef blz::function<void()> D2AnticheatJob;
+// The jobs one thread hands to another. The names are made up.
+struct D2AnticheatQueue
+{
+    void Push(D2AnticheatJob fnJob);   // 0x00000001403A9870
+    // iblis: differs a member of the class
+
+    unsigned char n00;                      // 0x00
+    char _unk0x01[0x1F];
+    blz::mutex tMutex;                      // 0x20
+    char _unk0x21[0x7];
+    unsigned char n28;                      // 0x28
+};
+struct D2AnticheatQueuePop
+{
+    D2AnticheatJob operator()() const;   // 0x00000001403AB0E0
+    // iblis: differs a member of the class
+
+    D2AnticheatQueue* pQueue;               // 0x00
+};
+struct D2AnticheatThread
+{
+    void Stop();   // 0x00000001403A9760
+    // iblis: differs a member of the class
+
+    char _unk0x00[0x18];
+    bool bStop;                             // 0x18
+    char _unk0x19[0x7];
+    D2AnticheatQueue tQueue;                // 0x20
 };
 struct Object_1403AC0B0
 {
@@ -153,30 +155,20 @@ struct condition_variable
     void* _unk0x00[1];
 };
 }
-namespace blz {
-struct mutex
-{
-    ~mutex();   // 0x000000014033AB80
-    void* _unk0x00[1];
-};
-}
 
 
 static void sub_00000001403AA860(void* pArg1, void* pArg2, void* pArg3);
-void* sub_00000001403AB0E0(Object_1403AB0E0_1** pArg1, void* pArg2);
 static void* sub_00000001403AB390(Object_1403AB390_1** pArg1, void* pArg2);
-void sub_00000001403AB520(Object_1403AB520** pArg1);
 static bool sub_00000001403AB540(Object_1403AB540_1* pArg1);
 
 
 // 0x00000001403A9760
-void sub_00000001403A9760(Object_1403A9760* pArg1)
+void D2AnticheatThread::Stop()
 {
-    void* pLocal1 = &pArg1->n20;
-    Object_1403A9760_1 tLocal2;
-    Object_1403A9760_1* pLocal3 = &tLocal2;
-    void* pLocal4;
-    sub_00000001403A9870((Object_1403A9870*)pLocal1, sub_00000001403A9F70(pLocal3, *(void**)sub_00000001403AA980(&pLocal4, pArg1)));
+    tQueue.Push([this]
+    {
+        bStop = true;
+    });
 }
 
 // 0x00000001403A97C0
@@ -186,15 +178,14 @@ void sub_00000001403A97C0(sub_00000001403A97C0_Object* pObject)
 }
 
 // 0x00000001403A9870
-void sub_00000001403A9870(Object_1403A9870* pArg1, void* pArg2)
+void D2AnticheatQueue::Push(D2AnticheatJob fnJob)
 {
     void* pLocal1;
-    sub_0000000140339D20(&pLocal1, &pArg1->n20);
-    Object_1403A9870* pLocal2 = pArg1;
-    sub_00000001403AC5E0(pLocal2, sub_00000001403AA850(pArg2));
-    sub_00000001403AC4C0(&pArg1->n28);
+    sub_0000000140339D20(&pLocal1, &tMutex);
+    unsigned char* pJobs = &n00;
+    sub_00000001403AC5E0(pJobs, &blz::move(fnJob));
+    sub_00000001403AC4C0(&n28);
     sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
-    sub_0000000140356920(pArg2);
 }
 
 // 0x00000001403A98F0
@@ -264,24 +255,14 @@ void sub_00000001403AAF70(Object_1403AAF70* pArg1)
 }
 
 // 0x00000001403AB0E0
-void* sub_00000001403AB0E0(Object_1403AB0E0_1** pArg1, void* pArg2)
+D2AnticheatJob D2AnticheatQueuePop::operator()() const
 {
-    Object_1403AB0E0 tLocal1;
-    sub_00000001403AAC50(&tLocal1, &(*pArg1)->n20);
-    if (sub_00000001403AC3B0(&(*pArg1)->n00))
-    {
-        Object_1403AB0E0_2 tLocal2 = {};
-        sub_00000001403A9E60(pArg2, tLocal2.n00);
-        sub_00000001403AAEF0(&tLocal1);
-        return pArg2;
-    }
-    Object_14034BFD0 tLocal3;
-    sub_00000001403850A0(&tLocal3, sub_00000001403AA850(sub_00000001403AC460(&(*pArg1)->n00)));
-    sub_00000001403AC4F0(&(*pArg1)->n00);
-    sub_00000001403850A0(pArg2, &tLocal3);
-    sub_0000000140356920(&tLocal3);
-    sub_00000001403AAEF0(&tLocal1);
-    return pArg2;
+    blz::unique_lock<blz::mutex> tLock(pQueue->tMutex);
+    if (sub_00000001403AC3B0(&pQueue->n00))
+        return [] {};
+    D2AnticheatJob fnJob = blz::move(*(D2AnticheatJob*)sub_00000001403AC460(&pQueue->n00));
+    sub_00000001403AC4F0(&pQueue->n00);
+    return fnJob;
 }
 
 // 0x00000001403AB390
@@ -300,12 +281,6 @@ static void* sub_00000001403AB390(Object_1403AB390_1** pArg1, void* pArg2)
     sub_0000000140356920(&tLocal5);
     sub_00000001403AAEF0(&tLocal1);
     return pArg2;
-}
-
-// 0x00000001403AB520
-void sub_00000001403AB520(Object_1403AB520** pArg1)
-{
-    (*pArg1)->n18 = 1;
 }
 
 // 0x00000001403AB540

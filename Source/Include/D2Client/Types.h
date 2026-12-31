@@ -701,7 +701,6 @@ struct Object_143ED5480_2;
 struct Object_143EDAC30_4;
 struct Object_143EDB550;
 struct Object_143EDD880;
-struct Object_143EDE7E0_3;
 struct Object_143EDED40;
 struct Object_143EE8D00_10;
 struct ChronicleListEntry;
@@ -712,12 +711,10 @@ struct Object_143EF81C0_1;
 struct Object_143EFC460_2;
 struct Object_143EFF950_9;
 struct Object_143F01BE0;
-struct Object_143F080B0;
 struct Object_143F088D0_1;
 struct Object_143F106A0;
 struct Object_143F25190;
 struct Object_143F25430;
-struct Object_143F2D300_1;
 struct Object_143F3B270;
 struct Object_143F459B0;
 struct Object_143F4C0C0;
@@ -1340,6 +1337,9 @@ struct Object_140346AF0
 
 struct Object_1403D95B0
 {
+    void WatchFile();   // 0x00000001403E1460
+    // iblis: differs a member of the class
+
     char _unk0x00[0x8];
     unsigned char n08;                      // 0x08
     char _unk0x09[0x27];
@@ -2684,16 +2684,6 @@ struct Object_140530E30
     int n88;                                // 0x88
     unsigned char n8C;                      // 0x8C
     char _unk0x8D[0x33];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0x2F];
-    unsigned char nF0;                      // 0xF0
-    char _unk0xF1[0x107];
-    unsigned char n1F8;                     // 0x1F8
-    char _unk0x1F9[0x27];
-    unsigned char n220;                     // 0x220
-    char _unk0x221[0x107];
-    unsigned char n328;                     // 0x328
-    char _unk0x329[0x27];
 };
 #pragma pack(pop)
 
@@ -3321,8 +3311,14 @@ struct D2AutomapTilesetStrc
     void* p50;                              // 0x50
 };
 
+struct Object_140525A10;
 struct Object_14040F760
 {
+    void Init();   // 0x000000014051D540
+    // iblis: differs a member function
+    void sub_0000000140525A10(Object_140525A10& tEvent);   // 0x0000000140525A10
+    // iblis: differs a member function
+
     char _unk0x00[0xD40];
     unsigned char nD40;                     // 0xD40
     char _unk0xD41[0x11F];
@@ -4782,11 +4778,6 @@ struct Object_14055F850_1
     void* _unk0x00[4];
 };
 
-struct Object_143EDE7E0_3
-{
-    void* _unk0x00[17];
-};
-
 struct Object_143EDB550
 {
     int n00;                                // 0x00
@@ -5744,14 +5735,6 @@ struct Object_143F552C0
 struct Object_140557090
 {
     char _unk0x00[0x4];
-};
-
-struct Object_143F080B0
-{
-    char _unk0x00[0x98];
-    unsigned char n98;                      // 0x98
-    char _unk0x99[0x4F];
-    unsigned char nE8;                      // 0xE8
 };
 
 struct Object_1415B61E0
@@ -7076,11 +7059,6 @@ struct Object_1404D1610
 struct Object_14072A050_1
 {
     char _unk0x00[0x8];
-};
-
-struct Object_143F2D300_1
-{
-    long long _unk0x00[5];
 };
 
 struct Object_143F25430

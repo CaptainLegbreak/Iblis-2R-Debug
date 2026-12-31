@@ -2,6 +2,8 @@
 // The running game and a connected client, joined from every verified source that reads one: over 1,200 and 500 of them. Names are the ones most sources
 // use, placeholders where nobody knows; void* where the sources only have a placeholder for what is pointed at. Which
 // containers stand where, both sizes and every first value come from the constructors (0x140BA2DD0, 0x140C8B6A0). Offsets in comments are Debug's.
+#include "blz/list.h"
+#include "blz/function.h"
 #include "D2R/DesecratedZones.h"
 #include "D2R/NpcItems.h"
 #include "D2R/Seed.h"
@@ -77,11 +79,8 @@ struct D2NpcControlStrc
     D2SeedStrc tSeed;                       // 0x1E18 
     D2NpcControlStrc();                     // 0x0000000140BA2D20
 };
-struct D2GameEvents
-{
-    void* ap00[3];                          // 0x00
-    D2GameEvents();   // 0x0000000140BA2080
-};
+// What waits for the telemetry's answer, by the number the clock gave it: called with whether it was kept.
+typedef blz::list<blz::pair<long long, blz::function<void(bool)>>> D2GameEvents;
 extern const D2NoValue g_0000000145D01E7E;   // 0x0000000145D01E7E
 // The terror zones' part of a game. Its start and size are the game's constructor's; the name is Blizzard's (game->desecratedZonesData.heraldTier).
 struct D2DesecratedLevelStrc;

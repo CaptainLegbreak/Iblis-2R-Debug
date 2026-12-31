@@ -690,3 +690,16 @@
 - By hand still: the item cheat's inner callback (0x140BC2BD0) names its closure, because the lambda around it has no source; the worker's job in `LvlTbls.cpp` has an empty body, because `Enqueue` is only declared.
 - The real files hold 16,175 functions, 89 fewer: two more by hand (0x1403AC830 and 0x1403AC8C0), the rest now made by templates and lambdas and still compared.
 - Checked: all 16,175 in 439 files (18 of `OutWild.cpp` after a fix to its includes); the headers, 167 of 167. Tried on purpose: a pointer to a function for the function itself, a callback that isn't static, two captures swapped, 49 tries for 50, the listener taken out of its own list. All five fail.
+
+**2026-12-30: the rest of the callback list, counted from the program** (owner's "Yes continue", 22:10 Pacific)
+
+- The 32 files are done, 14 others came along because they share a function or a type (`Clients.cpp`, `a1q4.cpp`, `a3q3.cpp`, `a4q3.cpp`, `a5q3.cpp`, `D2Game/Debug/Debug.cpp` among them). Counted again afterwards, by address a callback is left only inside templates that aren't written yet: some in `D2Client/Game/Game.cpp`, `WinMain.cpp`, `CharacterCreationUtility.cpp` and `UnitInspector.cpp`, one in `LootFilterProfilePanel.cpp` (0x143F19A70, a list's filter kept with its number).
+- **What a game keeps at 0x5818 is a `blz::list`** (`blz/list.h`, new) of numbers and callbacks: what waits until the telemetry has answered. Seven player messages (use, transmute, socket, buy, sell, identify, upgrade) and four quests put something in it. The reward of a1q4, a3q3, a4q3 and a5q3 is only made when the callback runs, whatever the answer; the player messages run a second time, and only with a yes.
+- `blz::pair` has its piecewise constructors (`blz/tuple.h`), `blz/algorithm.h` `for_each` and `lower_bound`, `blz/mutex.h` `unique_lock`; `blz::invoke` takes member functions.
+- **The player messages copy their packet into an array of one** (`command[1]`). The asserts say so too: `sizeof(command)` beside `command->nPlace`. Seven handlers have it now; the others weren't looked at.
+- Closures that had no source are written where they are used: 0x140D2DDF0, 0x140D67580, 0x143EED860, 0x143F24BE0, 0x143F07D20, 0x140532B80, 0x1403AB510. Two stood in the file next door: `a4q3.cpp`'s (0x140F2F8A0) in `a4q2.cpp`, `a3q3.cpp`'s (0x140F43930) in `a3q2.cpp`.
+- Classes with made-up names: `D2OptionStrc` (a line of the options panels), `D2AnticheatQueue`, `D2RunewordStatsPtr`, `D2WidgetEventStrc`, `D2MissileGroupStrc`'s members. `RecyclingListWidget` got `SetFillEntry`, `SetEntryRect` and `ForEachEntry`, made up as well.
+- By hand still: the second reader of the anticheat's queue (0x1403AB390), and the item cheat of the last entry.
+- A script of mine that drops duplicates had thrown out two real functions, 0x140DA6910 and 0x140C31390. The coverage check and the compiler showed it; both are back.
+- The real files hold 16,082 functions, 93 fewer; every one that is gone is still compared through a template or a lambda.
+- Checked: all 16,082 in 439 files; the headers, 167 of 167. Tried on purpose: another item quality, a list filled from the front, 77 units for 78, the simpler lock, a pointer to a function for the function itself, two captures swapped. All six fail.

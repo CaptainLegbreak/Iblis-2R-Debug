@@ -20,9 +20,7 @@ struct Object_140384120_1;
 struct Object_14038FF10;
 struct Object_1408C77A0_3;
 struct Object_140F86460;
-struct Object_140FC36C0;
 struct Object_1415B5BF0;
-struct Object_1415DAAE0;
 struct Object_141614900;
 struct Object_143EF3760;
 struct Object_143F2CF10_1;
@@ -44,13 +42,10 @@ struct Object_143F31300;
 struct Object_143F31900;
 struct Object_143F31FD0;
 struct Object_143F328C0;
-struct Owner_00000001413418C0;
 struct Reported;
 struct S;
 struct SharedPtr_141472710;
 struct StringView_1406013D0;
-struct Tagged14005F1C0;
-struct sub_0000000140384160_Arg;
 struct sub_00000001403C03E0_Pair;
 struct sub_00000001415FBD30_Object;
 struct sub_0000000149E89E30_Static;
@@ -260,13 +255,6 @@ struct Object_143F328C0
 
     Object_143F328C0(void* pFirst, void* pSecond);   // 0x0000000143F311B0
 };
-struct Owner_00000001413418C0
-{
-    char _unk0x00[0x168];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0x7];
-    unsigned char n170;                     // 0x170
-};
 struct Reported
 {
     char n00;                               // 0x00
@@ -319,13 +307,6 @@ struct SharedPtr_141472710
 struct StringView_1406013D0
 {
     char _unk0x00[0x28];
-};
-struct sub_0000000140384160_Arg
-{
-    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
-    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
-    char _unk0x00[0x10];
 };
 struct sub_00000001403C03E0_Pair
 {
@@ -416,10 +397,7 @@ void sub_0000000143F2D300(LootFilterRuleDetailsPanel* pThis)
     if (pThis->m_ruleNameTextBox)
     {
         void* pLocal1 = pThis->m_ruleNameTextBox;
-        Object_143F2D300_1 tLocal2;
-        sub_0000000143F2F740(&tLocal2, (void*)((void(*)(int))sub_0000000140C55640));
-        sub_0000000140FC36C0((Widget*)pLocal1, &tLocal2);
-        DestroyHeld((Tagged14005F1C0*)(&tLocal2));
+        sub_0000000140FC36C0((Widget*)pLocal1, sub_0000000140C55640);
         sub_0000000143F32AB0((InputTextBoxWidget*)pThis->m_ruleNameTextBox);
     }
 }

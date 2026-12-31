@@ -38,8 +38,6 @@ struct Element_1409C9260;
 struct Element_1409C9440;
 struct Element_1409C9800;
 struct Element_1409C99E0;
-struct FixedString_14052EE20;
-struct Handle_14052F3F0;
 struct IAllocator_415AEB00;
 struct JobSystem_141974FF0;
 struct Object_1403558F0;
@@ -54,12 +52,10 @@ struct Object_1409AF610_1;
 struct Object_1409AF610_2;
 struct Object_1409AFAC0;
 struct Object_1409AFDA0;
-struct Object_1409AFE00_2;
 struct Object_140BAFD90;
 struct Object_1409AFE00_5;
 struct Object_1409B01A0_2;
 struct Object_1409B01A0_3;
-struct Object_1409B3580_2;
 struct Object_1409B3580_3;
 struct Object_1409B3F10_2;
 struct Object_1409B3F10_3;
@@ -67,7 +63,6 @@ struct Object_1409B3F10_4;
 struct Object_1409B4F50_10;
 struct Object_1409B4F50_11;
 struct Object_1409B4F50_12;
-struct Object_1409CCB00;
 struct Object_1409B4F50_4;
 struct Object_1409B4F50_5;
 struct Object_1409B4F50_6;
@@ -118,7 +113,6 @@ struct Object_1409CD520;
 struct Object_140A3EBC0;
 struct Object_140B3EEC0_1;
 struct Object_140B75D30;
-struct Object_141321170_1404270D0;
 struct Registry_1409A3300;
 struct Reported;
 struct Row_1409B5A50;
@@ -226,18 +220,6 @@ struct Element_1409C99E0
 {
     char aData[0x60];
 };
-struct FixedString_14052EE20
-{
-    FixedString_14052EE20(FixedString_14052EE20 const&);   // 0x000000014052EE20
-    ~FixedString_14052EE20();   // 0x0000000140366EE0
-    char _unk0x00[0xB8];
-};
-struct Handle_14052F3F0
-{
-    Handle_14052F3F0(Handle_14052F3F0 const&);   // 0x000000014052F3F0
-    ~Handle_14052F3F0();   // 0x0000000140427010
-    void* _unk0x00[2];
-};
 struct JobSystem_141974FF0
 {
     template <class Job>
@@ -264,11 +246,6 @@ struct Object_1409AFE00_5
     char _unk0x00[0x14];
     int n14;                                // 0x14
 };
-struct Object_1409CCB00
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x2EC];
-};
 struct Object_1409AF610_2
 {
     int n00;                                // 0x00
@@ -278,13 +255,6 @@ struct Object_1409AF610_2
     unsigned char n0A;                      // 0x0A
     int a0C[4];                             // 0x0C
     int nCelNum;                            // 0x1C
-};
-struct Object_1409AFE00_2
-{
-    char _unk0x00[0x4];
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-    char _unk0x0C[0xC];
 };
 struct Object_1409C0AA0
 {
@@ -334,10 +304,6 @@ struct Object_1409AFDA0
 struct Object_1409B01A0_3
 {
     unsigned char n00;                  // 0x00
-};
-struct Object_1409B3580_2
-{
-    char _unk0x00[0x781];
 };
 struct Object_1409B3580_3
 {
@@ -571,11 +537,6 @@ struct Object_1409CD520
 struct Object_140B75D30
 {
     char _unk0x00[0x2F0];
-};
-struct Object_141321170_1404270D0
-{
-    ~Object_141321170_1404270D0();   // 0x00000001404270D0
-    void* _unk0x00[1];
 };
 struct Reported
 {
@@ -851,11 +812,6 @@ void* sub_00000001409AFDA0(unsigned char nArg1)
     return (Object_1409AFDA0*)pLocal1->lvlSubTbl.data() + pLocal1->lvlSubTbl.size();
 }
 
-struct List_1409CC200
-{
-    Object_1409AFE00_2* begin();   // 0x00000001409CC200
-    Object_1409AFE00_2* end();   // 0x00000001409CCAE0
-};
 
 // 0x00000001409AFE00
 void sub_00000001409AFE00(unsigned char nArg1)
@@ -898,11 +854,6 @@ void sub_00000001409B0140(unsigned char nArg1)
     sub_00000001419D8B70(pLocal1->p1498);
 }
 
-struct List_140396420
-{
-    Object_1409B01A0_2* begin();   // 0x0000000140396420
-    Object_1409B01A0_2* end();   // 0x0000000140397890
-};
 
 // 0x00000001409B01A0
 void sub_00000001409B01A0(unsigned char nArg1)
@@ -1165,11 +1116,6 @@ void sub_00000001409B3510(unsigned char nArg1)
     pLocal1->autoMapTbl.shrink_to_fit();
 }
 
-struct List_1409CC1A0
-{
-    Object_1409B3580_2* begin();   // 0x00000001409CC1A0
-    Object_1409B3580_2* end();   // 0x00000001409CCA60
-};
 
 // 0x00000001409B3580
 void DATATBLS_LoadLevelTypesTxt(unsigned char nArg1)
@@ -1372,11 +1318,6 @@ void sub_00000001409B4F00(unsigned char nArg1)
     pLocal1->mazeDefs.shrink_to_fit();
 }
 
-struct List_1409CC220
-{
-    Object_1409CCB00* begin();   // 0x00000001409CC220
-    Object_1409CCB00* end();   // 0x00000001409CCB00
-};
 
 // 0x00000001409B4F50
 void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
@@ -1453,17 +1394,7 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
     sub_00000001409C4520(&tLocal15);
 }
 
-struct List_1409CC140
-{
-    Object_1409B58F0* begin();   // 0x00000001409CC140
-    Object_1409B58F0* end();   // 0x00000001409CC9E0
-};
 
-struct List_1409CC220__2
-{
-    Object_140B75D30* begin();   // 0x00000001409CC220
-    Object_140B75D30* end();   // 0x00000001409CCB00
-};
 
 // 0x00000001409B58F0
 void sub_00000001409B58F0(unsigned char nArg1)

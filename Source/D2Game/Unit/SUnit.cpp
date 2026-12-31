@@ -1,5 +1,5 @@
 // Source/D2Game/Unit/SUnit.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 88 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 84 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstdlib>
@@ -18,26 +18,19 @@
 #include "D2Common/Types.h"
 
 
-struct D2AnimSeqTxt;
-struct D2DrlgActStrc;
 struct D2DynamicPathStrc;
 struct D2GameStrc_SUNIT_AddToList;
 struct D2InventoryStrc;
-struct D2MapAIStrc;
 struct D2MonsterLevelOverrideStrc;
-struct D2ObjectDataStrc;
 struct D2RoomCoordsStrc;
 struct D2UnitLevelSettingsStrc;
 struct UNIT;
 struct D2GameStrc;
-struct IAllocator;
 struct ROOM;
 struct Object_1409E91D0_1;
 struct Object_1409E91D0_2;
 struct Object_1409F84E0;
 struct Object_140A3EBC0;
-struct Object_140C98E50;
-struct Object_140C98E50_1;
 struct Object_140C992A0;
 struct Object_140CA1C60;
 struct Object_140C999B0;
@@ -71,13 +64,8 @@ struct Object_140C9F150_1_in9AB00;
 struct Object_140CA18C0;
 struct Object_140A04810_1;
 struct Object_140CA1F10;
-struct Object_140CA2A30;
-struct Object_140CA2A30_1;
-struct Object_140CA3680;
-struct Object_140CA3950;
 struct Registry_1409A3300;
 struct Unit;
-struct sub_0000000140CA1B90_Arg;
 
 typedef unsigned int uint;
 enum
@@ -121,14 +109,6 @@ struct D2RoomCoordsStrc
     int nTileY;                             // 0x14
     int nTileWidth;                         // 0x18
     int nTileHeight;                        // 0x1C
-};
-struct Object_140C98E50
-{
-    char _unk0x00;
-};
-struct Object_140C98E50_1
-{
-    char _unk0x00[0x210];
 };
 struct Object_140C992A0
 {
@@ -308,33 +288,6 @@ struct Object_140CA1F10
     char _unk0x20[0x8];
     void** p28;                             // 0x28
 };
-struct Object_140CA2A30
-{
-    void* p00;                              // 0x00
-    Object_140CA2A30_1** p08;               // 0x08
-};
-struct Object_140CA2A30_1
-{
-    int n00;                                // 0x00
-    int n04;                                // 0x04
-    int n08;                                // 0x08
-};
-struct Object_140CA3680
-{
-    char _unk0x00[0x8];
-    Fn_140CA3680 p08;                       // 0x08
-};
-struct Object_140CA3950
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
-struct sub_0000000140CA1B90_Arg
-{
-    sub_0000000140CA1B90_Arg(void*);   // 0x0000000140CA1B90
-    sub_0000000140CA1B90_Arg(const sub_0000000140CA1B90_Arg&);
-    char _unk0x00[0x208];
-};
 
 extern int g_0000000149EAA2C0;   // 0x0000000149EAA2C0
 extern int g_0000000149EAA2C8[];   // 0x0000000149EAA2C8
@@ -354,9 +307,6 @@ static int sub_0000000140C9F070(void* pArg1, UNIT* pArg2);
 static void sub_0000000140C9F2D0(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, UNIT** pArg4, UNIT** pArg5);
 static int sub_0000000140C9F3D0(void* pArg1, void* pArg2, void* pArg3, unsigned char nArg4);
 static void sub_0000000140C9F4A0(UNIT* pArg1, int nArg2, int nArg3, int nArg4);
-static void sub_0000000140CA1F10(void* pArg1, D2GameStrc* pArg2, UNIT* pArg3, int nArg4, Object_140CA1F10* pArg5);
-void sub_0000000140CA2A30(Object_140CA2A30* pArg1, ...);
-void sub_0000000140CA3950(Object_140CA3950* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -472,12 +422,45 @@ void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStr
     tLocal1.n1C = nArg8;
     tLocal1.n20 = nArg9;
     tLocal1.p28 = pArg10;
-    Object_140C98E50 tLocal2 = {};
-    Object_140C98E50_1 tLocal3;
-    sub_0000000140CA13B0(&tLocal3, &tLocal2);
-    void* pLocal4 = ((void*(*)(D2GameStrc*, Object_140CA1C60*, sub_0000000140CA1B90_Arg))sub_0000000140C992A0)(pArg5, &tLocal1, sub_0000000140CA1B90_Arg(&tLocal3));
-    sub_0000000140CA1D70(&tLocal3);
-    return pLocal4;
+    bcFunction<void(D2GameStrc*, UNIT*, unsigned int, const Object_140CA1F10&), 64> fnCreate = [](D2GameStrc* pArg2, UNIT* pArg3, unsigned int nArg4, const Object_140CA1F10& tParams)
+    {
+        void* pLocal1;
+        void* pLocal2;
+        switch (tParams.n00)
+        {
+        case 0:
+            PLAYER_Create(pArg2, pArg3, nArg4);
+            if (tParams.n1C != 17)
+                GAME_ManageClients(pArg2, pArg3, 0);
+            break;
+        case 1:
+            pArg3->dwAnimMode = tParams.n1C;
+            pLocal2 = tParams.p28 ? *tParams.p28 : nullptr;
+            sub_0000000140E03160(pArg2, tParams.p10, pArg3, nArg4, pLocal2);
+            break;
+        case 2:
+            (*(void***)&pArg3->uTypeData) = (void**)sub_0000000140CA18C0(sub_0000000141A00380());
+            pLocal1 = sub_0000000140A82780(pArg2->gameVersion, (unsigned int)(tParams.n04));
+            *(*(void***)&pArg3->uTypeData) = pLocal1;
+            pArg3->dwAnimMode = tParams.n1C;
+            sub_00000001409FF310(pArg3);
+            OBJECTS_InitHandler(pArg2, pArg3, nArg4, tParams.p10, tParams.n08, tParams.n0C);
+            break;
+        case 4:
+            pArg3->dwAnimMode = tParams.n1C;
+            sub_00000001409FF310(pArg3);
+            sub_0000000140C05330(pArg3, pArg2, nArg4, tParams.p10);
+            break;
+        case 3:
+            pArg3->dwAnimMode = tParams.n1C;
+            sub_0000000140DDB700(pArg2, pArg3, nArg4);
+            break;
+        case 5:
+            sub_00000001409FF310(pArg3);
+            sub_0000000140C9EC50(pArg3, nArg4);
+        }
+    };
+    return sub_0000000140C992A0(pArg5, (Object_140C992A0*)&tLocal1, fnCreate);
 }
 
 // 0x0000000140C98F80
@@ -553,7 +536,7 @@ void GameFreeUnit(D2GameStrc* ptGame, UNIT* pArg2)
 }
 
 // 0x0000000140C992A0
-void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pArg3)
+void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, bcFunction<void(D2GameStrc*, UNIT*, unsigned int, const Object_140CA1F10&), 64> fnCreate)
 {
     int nLocal1 = pArg2->n00;
     unsigned int nClass = pArg2->n04;
@@ -569,36 +552,20 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
 #line 573 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT_TEXT(nClass < DataTablesGetNumPlayerClass(pArg1->gameVersion), "nClass < (DWORD)DataTablesGetNumPlayerClass(ptGame->gameVersion)");
         if (nClass >= DataTablesGetNumPlayerClass(pArg1->gameVersion))
-        {
-            void* pLocal9 = nullptr;
-            sub_0000000140CA1D70(pArg3);
-            return pLocal9;
-        }
+                return nullptr;
         break;
     case 1:
         pLocal8 = (D2MonStatsTxt*)DATATBLS_GetMonStatsTxtRecord(pArg1->gameVersion, nClass);
         if (!pLocal8)
-        {
-            void* pLocal10 = nullptr;
-            sub_0000000140CA1D70(pArg3);
-            return pLocal10;
-        }
+                return nullptr;
 #line 587 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Unit\\SUnit.cpp"
         BC_ASSERT_TEXT(pLocal8->pdwFlags[3] & gdwBitMasks[1], "(((BYTE*)(ptStats->pdwFlags))[(MONFLAG_ENABLED) >> 3] & gdwBitMasks[(MONFLAG_ENABLED)&7])");
         if (!(pLocal8->pdwFlags[3] & gdwBitMasks[1]))
-        {
-            void* pLocal11 = nullptr;
-            sub_0000000140CA1D70(pArg3);
-            return pLocal11;
-        }
+                return nullptr;
     }
     UNIT* pLocal12 = (UNIT*)CreateUnit(pArg1->gameVersion, nLocal1);
     if (!pLocal12)
-    {
-        void* pLocal13 = nullptr;
-        sub_0000000140CA1D70(pArg3);
-        return pLocal13;
-    }
+        return nullptr;
     ++g_0000000149EAA2C8[nLocal1];
     pLocal12->eType = nLocal1;
     (*(unsigned int*)&pLocal12->nClass) = nClass;
@@ -627,8 +594,8 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
         nLocal18 = nLocal7;
     else
         nLocal18 = sub_0000000140C9EC90(pArg1, nLocal1);
-    if (sub_0000000140CA1E10(pArg3))
-        sub_0000000140CA3680(pArg3, pArg1, pLocal12, nLocal18, pArg2);
+    if (fnCreate)
+        fnCreate(pArg1, pLocal12, nLocal18, *(const Object_140CA1F10*)pArg2);
     pLocal12->tCachedSizeInfo.eType = pLocal12->eType;
     (*(unsigned int*)&pLocal12->tCachedSizeInfo.nClass) = (*(unsigned int*)&pLocal12->nClass);
     pLocal12->tCachedSizeInfo.nSizeX = UnitCalculateSizeX(pLocal12);
@@ -655,9 +622,7 @@ void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pAr
             }
         }
     }
-    UNIT* pLocal19 = pLocal12;
-    sub_0000000140CA1D70(pArg3);
-    return pLocal19;
+    return pLocal12;
 }
 
 // 0x0000000140C99860
@@ -2711,71 +2676,6 @@ void* sub_0000000140CA1C60(Object_140CA1C60* pArg1)
     pArg1->n20 = 0;
     pArg1->p28 = 0;
     return pArg1;
-}
-
-// 0x0000000140CA1F10
-static void sub_0000000140CA1F10(void* pArg1, D2GameStrc* pArg2, UNIT* pArg3, int nArg4, Object_140CA1F10* pArg5)
-{
-    void* pLocal1;
-    void* pLocal2;
-    switch (pArg5->n00)
-    {
-    case 0:
-        PLAYER_Create(pArg2, pArg3, nArg4);
-        if (pArg5->n1C != 17)
-            GAME_ManageClients(pArg2, pArg3, 0);
-        break;
-    case 1:
-        pArg3->dwAnimMode = pArg5->n1C;
-        pLocal2 = pArg5->p28 ? *pArg5->p28 : nullptr;
-        sub_0000000140E03160(pArg2, pArg5->p10, pArg3, nArg4, pLocal2);
-        break;
-    case 2:
-        (*(void***)&pArg3->uTypeData) = (void**)sub_0000000140CA18C0(sub_0000000141A00380());
-        pLocal1 = sub_0000000140A82780(pArg2->gameVersion, (unsigned int)(pArg5->n04));
-        *(*(void***)&pArg3->uTypeData) = pLocal1;
-        pArg3->dwAnimMode = pArg5->n1C;
-        sub_00000001409FF310(pArg3);
-        OBJECTS_InitHandler(pArg2, pArg3, nArg4, pArg5->p10, pArg5->n08, pArg5->n0C);
-        break;
-    case 4:
-        pArg3->dwAnimMode = pArg5->n1C;
-        sub_00000001409FF310(pArg3);
-        sub_0000000140C05330(pArg3, pArg2, nArg4, pArg5->p10);
-        break;
-    case 3:
-        pArg3->dwAnimMode = pArg5->n1C;
-        sub_0000000140DDB700(pArg2, pArg3, nArg4);
-        break;
-    case 5:
-        sub_00000001409FF310(pArg3);
-        sub_0000000140C9EC50(pArg3, nArg4);
-    }
-}
-
-// 0x0000000140CA2A30
-void sub_0000000140CA2A30(Object_140CA2A30* pArg1, ...)
-{
-    void* pLocal1 = csprintf(pArg1->p00, (void*)"Tried to add a duplicate unit - Type:%d Class:%d Id:%u\n", (*pArg1->p08)->n00, (*pArg1->p08)->n04, (*pArg1->p08)->n08);
-    ((void(*)(void*, void*))sub_0000000140546760)(g_00000001499CE180, &pLocal1);
-}
-
-// 0x0000000140CA3680
-void sub_0000000140CA3680(void* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5)
-{
-    Object_140CA3680** pLocal1 = (Object_140CA3680**)sub_0000000140CA3C70(pArg1);
-    ((*pLocal1)->p08)(pLocal1, sub_0000000140CA1970(&pArg2), sub_0000000140638720(&pArg3), sub_0000000140570B10(&nArg4), sub_0000000140CA1960(pArg5));
-}
-
-// 0x0000000140CA3950
-void sub_0000000140CA3950(Object_140CA3950* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
-{
-    void* pLocal1 = sub_0000000140CA3BD0(&pArg1->n08);
-    void* pLocal2 = sub_0000000140CA1960(pArg5);
-    int nLocal3 = *(int*)sub_0000000140570B10(pArg4);
-    void* pLocal4 = *(void**)sub_0000000140638720(pArg3);
-    void* pLocal5 = *(void**)sub_0000000140CA1970(pArg2);
-    sub_0000000140CA1F10(pLocal1, (D2GameStrc*)pLocal5, (UNIT*)pLocal4, nLocal3, (Object_140CA1F10*)pLocal2);
 }
 
 // 0x0000000140CA3EE0

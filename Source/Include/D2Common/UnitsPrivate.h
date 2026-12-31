@@ -4,6 +4,7 @@
 // What the files of D2Common/Units share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -182,7 +183,8 @@ bool sub_0000000140AF5820(unsigned char nArg1, void* pArg2, void* pArg3, int nAr
 int sub_0000000140AF5BB0(UNIT* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140AF5BB0
 void sub_0000000140AF5DE0(void* pArg1, int nArg2);   // 0x0000000140AF5DE0
 int sub_0000000140AF5E10(void* pArg1);   // 0x0000000140AF5E10
-bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, void* pArg3, void* pArg4);   // 0x0000000140AF5E40
+bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, blz::function<bool(UNIT*)> fnHit, void* pArg4);   // 0x0000000140AF5E40
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140AF6210(void* pArg1, Object_140AF6210* pArg2);   // 0x0000000140AF6210
 void sub_0000000140AF6290(void* pArg1, int nArg2, int nArg3);   // 0x0000000140AF6290
 void sub_0000000140AF6300(void* pArg1, UNIT* hMissile);   // 0x0000000140AF6300

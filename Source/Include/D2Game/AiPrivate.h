@@ -54,12 +54,7 @@ struct Object_140CC07B0;
 struct D2AiTickStrc;
 struct Object_140CC0E60;
 struct Object_140CC10A0;
-struct Object_140CC2AE0;
 struct Object_140CC2EE0;
-struct Object_140CC2F70;
-struct Object_140CC35E0;
-struct Object_140CC39D0;
-struct Object_140CC40F0_1;
 struct Object_140CC4310;
 struct D2AiCmdStrc;
 struct Object_140CC5260_1;
@@ -439,14 +434,9 @@ int sub_0000000140CC10A0(D2GameStrc* pArg1, UNIT* pArg2, Object_140CC10A0* pArg3
 int AITHINK_TryBossTauntOnSight(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140CC1300
 int AITHINK_TryTeleportAway(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140CC1430
 int AITHINK_HandleMonsterAiPreActions(D2GameStrc* pArg1, UNIT* pArg2, D2AiTickStrc* pArg3);   // 0x0000000140CC17A0
-void* sub_0000000140CC2AE0(Object_140CC2AE0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140CC2AE0
 void* sub_0000000140CC2EE0(Object_140CC2EE0* pArg1);   // 0x0000000140CC2EE0
-void* sub_0000000140CC2F70(Object_140CC2F70* pArg1, int nArg2, void* pArg3);   // 0x0000000140CC2F70
-bool sub_0000000140CC35E0(Object_140CC35E0* pArg1, void* pArg2, int nArg3);   // 0x0000000140CC35E0
 int sub_0000000140CC37F0(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140CC37F0
 int sub_0000000140CC3850(UNIT* pUnit, int nX, int nY);   // 0x0000000140CC3850
-void sub_0000000140CC39D0(Object_140CC39D0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140CC39D0
-void* sub_0000000140CC40F0(Object_140CC40F0_1* pArg1, void* pArg2);   // 0x0000000140CC40F0
 
 // AiThink2.cpp
 UNIT* AITHINK_PickNearbyPlayer(D2GameStrc* ptGame, UNIT* hUnit);   // 0x0000000140EB9DE0

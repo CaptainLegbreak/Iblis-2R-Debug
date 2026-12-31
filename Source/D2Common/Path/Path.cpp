@@ -1,5 +1,5 @@
 // Source/D2Common/Path/Path.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 158 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 154 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -64,8 +64,6 @@ struct Object_1409EB080;
 struct Object_1409EB0D0;
 struct Object_1409EB120;
 struct Object_1409EB180;
-struct Object_1409EB2E0;
-struct Object_1409EB2E0_1;
 struct Object_1409EB3D0_1;
 struct Object_1409EB3D0_2;
 struct Object_1409EB3D0_3;
@@ -107,10 +105,6 @@ struct Object_1409EF0A0;
 struct Object_1409F2AA0;
 struct Object_14091DE30;
 struct Object_1409F2400;
-struct Object_1409F2840;
-struct Object_1409F2840_1;
-struct Object_1409F28A0;
-struct Object_1409F2940;
 struct Object_1409F2AA0_1;
 struct Object_1409F2AA0_2;
 struct Object_1409F2AA0_3;
@@ -118,10 +112,7 @@ struct Object_1409F2AA0_4;
 struct Object_1409F2AA0_5;
 struct Object_1409F2AA0_6;
 struct Object_1409F2AA0_7;
-struct Object_1409F2D60;
-struct Object_1409F2D60_1;
 struct Object_1409F3040;
-struct Object_140AD4390;
 struct Object_14379ECC0;
 struct PathBlock16;
 struct PathBlock18;
@@ -492,14 +483,6 @@ struct Object_1409EB180
     char _unk0x2A8[0x4];
     float f2AC;                         // 0x2AC
 };
-struct Object_1409EB2E0
-{
-    char _unk0x00[0x410];
-};
-struct Object_1409EB2E0_1
-{
-    char _unk0x00[0x10];
-};
 struct Object_1409EB3D0_1
 {
     short n00;                              // 0x00
@@ -785,24 +768,6 @@ struct Object_1409F2400
     char _unk0x149[0x1];
     unsigned char n14A;                     // 0x14A
 };
-struct Object_1409F2840
-{
-    void* p00;                          // 0x00
-};
-struct Object_1409F2840_1
-{
-    Object_1409F2840* p00;              // 0x00
-};
-struct Object_1409F28A0
-{
-    void* p00;                              // 0x00
-    void** p08;                             // 0x08
-};
-struct Object_1409F2940
-{
-    void* p00;                              // 0x00
-    void** p08;                             // 0x08
-};
 struct Object_1409F2AA0_1
 {
     void* p00;                          // 0x00
@@ -831,15 +796,6 @@ struct Object_1409F2AA0_6
 struct Object_1409F2AA0_7
 {
     int n00;                            // 0x00
-};
-struct Object_1409F2D60
-{
-    char _unk0x00[0x8];
-    void* p08;                          // 0x08
-};
-struct Object_1409F2D60_1
-{
-    Object_1409F2D60* p00;              // 0x00
 };
 struct Object_1409F3040
 {
@@ -919,9 +875,6 @@ static unsigned char sub_00000001409EECD0(Object_1409EEBC0_1* pArg1);
 static int sub_00000001409EEE00(UNIT* pArg1, Object_1409EEE00* pArg2);
 static int sub_00000001409EEF60(UNIT* pArg1);
 static bool sub_00000001409EF0A0(void* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, int nArg6, void* pArg7, Object_1409EF0A0* pArg8);
-bool sub_00000001409F2840(Object_1409F2840_1* pArg1, void* pArg2);
-void sub_00000001409F28A0(Object_1409F28A0* pArg1, ...);
-void sub_00000001409F2940(Object_1409F2940* pArg1, ...);
 static bool sub_00000001409F2AA0(Object_1409F2AA0* pArg1, Object_1409F2AA0_2* pArg2);
 
 extern "C" float atan2f(float, float);
@@ -2448,21 +2401,22 @@ int sub_00000001409EB290(void* pArg1)
 bool sub_00000001409EB2E0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void** pArg6)
 {
     void* pLocal1 = nullptr;
-    Object_1409EB2E0 tLocal2;
-    Object_1409EB2E0_1 tLocal3;
-    sub_00000001409F1860(&tLocal2, sub_00000001409F20F0(&tLocal3, &pLocal1));
-    bool bLocal4 = sub_00000001409EB3D0(nArg1, (UNIT*)pArg2, nArg3, nArg4, (D2LinkCollideStrc*)pArg5, &tLocal2);
+    bcFunction<bool(UNIT*), 128> fnFound = [&pLocal1](UNIT* hFoundUnit)
+    {
+        hFoundUnit || (_wassert(L"hFoundUnit != nullptr", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xCE6), 0);
+        pLocal1 = hFoundUnit;
+        return false;
+    };
+    bool bLocal4 = sub_00000001409EB3D0(nArg1, (UNIT*)pArg2, nArg3, nArg4, (D2LinkCollideStrc*)pArg5, fnFound);
     if (pArg6)
         *pArg6 = pLocal1;
-    bool bLocal5 = bLocal4;
-    sub_00000001409F25B0(&tLocal2);
-    return bLocal5;
+    return bLocal4;
 }
 
 // 0x00000001409EB3D0
-bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, unsigned int nArg4, D2LinkCollideStrc* pArg5, void* pArg6)
+bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, unsigned int nArg4, D2LinkCollideStrc* pArg5, const bcFunction<bool(UNIT*), 128>& fnFound)
 {
-    if (!sub_00000001409F26F0(pArg6))
+    if (!fnFound)
         return false;
     if (!pArg2)
         return false;
@@ -2489,10 +2443,10 @@ bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, 
         unsigned short nLocal13 = sub_0000000140A355A0(pLocal1, nLocal11, nLocal12, pArg5->nMask, nLocal2);
         if (!nLocal13)
             continue;
-        void* pLocal14 = sub_00000001409A2E60(nArg1, pLocal1, nLocal11, nLocal12, (int(*)(bool,void*,void*))sub_00000001409EF080, nullptr, pArg5->nMask, nLocal2);
+        UNIT* pLocal14 = (UNIT*)sub_00000001409A2E60(nArg1, pLocal1, nLocal11, nLocal12, (int(*)(bool,void*,void*))sub_00000001409EF080, nullptr, pArg5->nMask, nLocal2);
         if (!pLocal14)
             continue;
-        if (!sub_00000001409F2D60(pArg6, pLocal14))
+        if (!fnFound(pLocal14))
             break;
     }
     return bLocal9;
@@ -3491,32 +3445,6 @@ void* sub_00000001409F2690(Object_1409F1710* pArg1, unsigned long long nArg2)
     return &((int *)pArg1->p00)[nArg2];
 }
 
-// 0x00000001409F2840
-bool sub_00000001409F2840(Object_1409F2840_1* pArg1, void* pArg2)
-{
-    pArg2 || (_wassert(L"hFoundUnit != nullptr", L"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp", 0xCE6), 0);
-    pArg1->p00->p00 = pArg2;
-    return false;
-}
-
-// 0x00000001409F28A0
-void sub_00000001409F28A0(Object_1409F28A0* pArg1, ...)
-{
-    int nLocal1 = UnitGetClassEx((UNIT*)(*pArg1->p08), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"), 534);
-    void* pLocal2 = pArg1->p00;
-    void* pLocal3 = sub_0000000140547950(pLocal2, (void*)"Missile Firing too far : %d", nLocal1);
-    ((void(*)(void*, void*))sub_0000000140546760)(g_0000000149999730, &pLocal3);
-}
-
-// 0x00000001409F2940
-void sub_00000001409F2940(Object_1409F2940* pArg1, ...)
-{
-    int nLocal1 = UnitGetClassEx((UNIT*)(*pArg1->p08), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Path\\Path.cpp"), 533);
-    void* pLocal2 = pArg1->p00;
-    void* pLocal3 = sub_0000000140547950(pLocal2, (void*)"Missile Firing too far : %d", nLocal1);
-    ((void(*)(void*, void*))sub_0000000140546760)(g_00000001499996F0, &pLocal3);
-}
-
 // 0x00000001409F2AA0
 static bool sub_00000001409F2AA0(Object_1409F2AA0* pArg1, Object_1409F2AA0_2* pArg2)
 {
@@ -3534,13 +3462,6 @@ static bool sub_00000001409F2AA0(Object_1409F2AA0* pArg1, Object_1409F2AA0_2* pA
         return true;
     }
     return (sub_00000001409F1FB0(nLocal2) & sub_00000001409F2040(pArg1->p28->n00)) != 0;
-}
-
-// 0x00000001409F2D60
-bool sub_00000001409F2D60(void* pArg1, void* pArg2)
-{
-    Object_1409F2D60_1* pLocal1 = (Object_1409F2D60_1*)sub_00000001409F3480(pArg1);
-    return ((bool (*)(void*, void*))pLocal1->p00->p08)(pLocal1, sub_0000000140638720(&pArg2));
 }
 
 // 0x00000001409F2FF0

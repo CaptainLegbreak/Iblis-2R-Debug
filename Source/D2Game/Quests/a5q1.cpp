@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a5q1.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 16 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 14 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -12,8 +12,6 @@
 #include "D2Game/Types.h"
 
 
-struct D2BitBufferStrc;
-struct D2MapAIStrc;
 struct Object_140DA07C0;
 struct Object_140E0BB60;
 struct Object_140E0BB60_2;
@@ -30,9 +28,6 @@ struct Object_140E0F1A0_1;
 struct Object_140E0F200;
 struct Object_140E0F5D0;
 struct Object_140E0F5D0_1;
-struct Object_140E1CC10;
-struct Object_140E1CFE0_Arg2;
-struct Object_140E1D5D0;
 struct Object_140E1D750;
 
 
@@ -125,15 +120,6 @@ struct Object_140E0F5D0_1
     char _unk0x00[0x8];
     ROOM* p08;                              // 0x08
 };
-struct Object_140E1CC10
-{
-    void* p00;                              // 0x00
-    unsigned char n08;                      // 0x08
-};
-struct Object_140E1CFE0_Arg2
-{
-    char _unk0x00[0x18];
-};
 struct Object_140E1D750
 {
     unsigned char n00;                      // 0x00
@@ -156,8 +142,6 @@ static int ACT5Q1_UnitIterate_SetCompletionFlag(void* pArg1, UNIT* pArg2, void* 
 static int ACT5Q1_UnitIterate_AttachCompletionSound(D2GameStrc* ptGame, UNIT* hUnit, void* pData);
 void ACT5Q1_Callback08_MonsterKilled(D2QuestDataStrc* pArg1, Object_140E0F5D0* pArg2);
 void ACT5Q1_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg2);
-void* sub_0000000140E1CC10(Object_140E1CC10* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5);
-void* sub_0000000140E1D5D0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, int* pArg4);
 
 
 // 0x0000000140E0BB60
@@ -460,28 +444,6 @@ void ACT5Q1_Callback03_ChangedLevel(D2QuestDataStrc* pArg1, D2QuestArgStrc* pArg
             ((UNIT*(*)(D2GameStrc*, int, void*, int (*)(D2GameStrc*, UNIT*, void*)))SUNIT_IterateUnitsOfType)(pLocal1->pGame, 0, nullptr, (int(*)(D2GameStrc*,UNIT*,void*))ACT5Q1_UnitIterate_UpdateQuestStateFlags);
         }
     }
-}
-
-// 0x0000000140E1CC10
-void* sub_0000000140E1CC10(Object_140E1CC10* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5)
-{
-    pArg1->p00 = *(void**)sub_0000000140600B90(sub_0000000140CFE060(pArg4));
-    void* pLocal1 = &pArg1->n08;
-    sub_0000000140E1CFE0(pLocal1, *(Object_140E1CFE0_Arg2*)sub_0000000140E1D4D0(sub_0000000140E1D540(pArg5)));
-    if (0)
-        sub_0000000140CFC090(pArg4);
-    if (0)
-        sub_0000000140E1D340(pArg5);
-    return pArg1;
-}
-
-// 0x0000000140E1D5D0
-void* sub_0000000140E1D5D0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, int* pArg4)
-{
-    pArg1->n00 = nArg2;
-    pArg1->p08 = pArg3;
-    pArg1->n10 = *pArg4;
-    return pArg1;
 }
 
 // 0x0000000140E1D750

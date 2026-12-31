@@ -3,6 +3,7 @@
 // What the files of D2Client/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -498,7 +499,8 @@ int sub_00000001409DCB60(UNIT*, int);   // 0x00000001409DCB60
 void sub_00000001409DCC90(int*, int*);   // 0x00000001409DCC90
 void sub_00000001409DCD40(void*, void*);   // 0x00000001409DCD40
 int sub_00000001409DCF00(unsigned char, UNIT*, int, int, short*, int);   // 0x00000001409DCF00
-bool sub_00000001409DD0B0(void*, void*, int, int, int, int, void*, void*);   // 0x00000001409DD0B0
+bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, blz::function<UNIT*(unsigned int)> fnFindMissile);   // 0x00000001409DD0B0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_00000001409E7A80(UNIT*, int*, int*);   // 0x00000001409E7A80
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_00000001409E8340(UNIT*, int);   // 0x00000001409E8340

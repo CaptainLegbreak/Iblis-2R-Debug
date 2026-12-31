@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/LootFilterProfilePanel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 26 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 24 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -21,8 +21,6 @@ struct Object_140355A80;
 struct Object_140356B90;
 struct Object_1415A2DF0;
 struct Object_1415A2DF0_1;
-struct Object_1415B5BF0;
-struct Object_1415DAAE0;
 struct Object_141614900;
 struct Object_143F15C80_2;
 struct Object_143F15C80_3;
@@ -32,15 +30,12 @@ struct Object_143F15DE0;
 struct Object_143F15DE0_1;
 struct Object_143F15E50;
 struct Object_143F16120_2;
-struct Object_143F16810_2;
-struct Object_143F16810_9;
 struct Object_143F16D50;
 struct Object_143F16FB0;
 struct Object_143F16FB0_1;
 struct Object_143F16FB0_7;
 struct Object_143F17A60;
 struct Object_143F17A90;
-struct Object_143F17A90_1;
 struct Object_143F17B60;
 struct Object_143F17C60;
 struct Object_143F17C60_1;
@@ -50,8 +45,6 @@ struct Object_143F18350;
 struct Object_143F187C0_1;
 struct Object_143F19A70;
 struct Object_143F19A70_1;
-struct Object_143F1C540;
-struct Object_143F1C540_1;
 struct PropertyStore;
 struct Reported;
 struct sub_00000001403C03E0_Pair;
@@ -107,25 +100,6 @@ struct Object_1403353E0
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_1415B5BF0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x84];
-    unsigned char n8C;                      // 0x8C
-    char _unk0x8D[0xDB];
-    unsigned char n168;                     // 0x168
-    char _unk0x169[0xF];
-    void* p178;                             // 0x178
-    void* p180;                             // 0x180
-    void* p188;                             // 0x188
-    void* p190;                             // 0x190
-    void* p198;                             // 0x198
-    void* p1A0;                             // 0x1A0
-    void* p1A8;                             // 0x1A8
-    void* p1B0;                             // 0x1B0
-    void* p1B8;                             // 0x1B8
-    unsigned char n1C0;                     // 0x1C0
 };
 struct Object_141614900
 {
@@ -186,54 +160,6 @@ struct Object_143F15E50
 struct Object_143F16120_2
 {
     void* _unk0x00[2];
-};
-struct Object_143F16810_2
-{
-    void* _unk0x00[5];
-    unsigned char n28;                  // 0x28
-    unsigned char _unk0x29;
-    unsigned short _unk0x2A;
-    int _unk0x2C;
-    void* _unk0x30[16];
-    unsigned char nB0;                  // 0xB0
-    unsigned char _unk0xB1;
-    unsigned short _unk0xB2;
-    int _unk0xB4;
-    void* _unk0xB8[17];
-    unsigned char n140;                 // 0x140
-    unsigned char _unk0x141;
-    unsigned short _unk0x142;
-    int _unk0x144;
-    void* _unk0x148[17];
-    unsigned char n1D0;                 // 0x1D0
-    unsigned char _unk0x1D1;
-    unsigned short _unk0x1D2;
-    int _unk0x1D4;
-    void* _unk0x1D8[17];
-    unsigned char n260;                 // 0x260
-    unsigned char _unk0x261;
-    unsigned short _unk0x262;
-    int _unk0x264;
-    void* _unk0x268[16];
-    unsigned char n2E8;                 // 0x2E8
-    unsigned char _unk0x2E9;
-    unsigned short _unk0x2EA;
-    int _unk0x2EC;
-    void* _unk0x2F0[16];
-    unsigned char n370;                 // 0x370
-    unsigned char _unk0x371;
-    unsigned short _unk0x372;
-    int _unk0x374;
-    void* _unk0x378[17];
-    unsigned char n400;                 // 0x400
-    unsigned char _unk0x401;
-    unsigned short _unk0x402;
-    int _unk0x404;
-    void* _unk0x408[17];
-};
-struct Object_143F16810_9
-{
-    unsigned char n00;                  // 0x00
 };
 struct Object_143F16D50
 {
@@ -327,10 +253,6 @@ struct Object_143F17A90
     char _unk0x169[0x27];
     void* p190;                             // 0x190
 };
-struct Object_143F17A90_1
-{
-    void* _unk0x00[6];
-};
 struct Object_143F17B60
 {
     char _unk0x00[0x168];
@@ -388,14 +310,6 @@ struct Object_143F19A70_1
 {
     void* _unk0x00[4];
 };
-struct Object_143F1C540
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_143F1C540_1
-{
-    Object_143F1C540* p00;              // 0x00
-};
 struct Reported
 {
     char n00;                               // 0x00
@@ -430,8 +344,6 @@ Object_143F17C60_6 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 }
 
 
-void sub_0000000143F1C540(Object_143F1C540_1* pArg1, void* pArg2);
-void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3);
 
 
 struct Object_143F15EF0_1;
@@ -664,43 +576,49 @@ void LootFilterProfilePanel::sub_0000000143F16520()
     BC_ASSERT(m_newRuleButton);
 }
 
+struct D2WidgetNameStrc
+{
+    D2WidgetNameStrc() = default;
+    D2WidgetNameStrc(int, int, int);
+
+    long long an00[17];                     // 0x00
+};
+namespace By_16810
+{
+D2WidgetNameStrc sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B680
+// iblis: differs it returns the record by value
+}
+
 // 0x0000000143F16810
 void sub_0000000143F16810(Object_1415B61E0* pArg1)
 {
     void* pLocal1 = sub_00000001406A2C30(pArg1, (void*)"EnableAll");
-    Object_143F16810_2 tLocal4;
     if (pLocal1)
     {
         unsigned char nLocal2 = 1;
-        Object_140365B90 tLocal3;
-        *(Object_143ECE520*)(&tLocal4.n28) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"ToggleAllRules", (void*)14);
-        Object_140365B90 tLocal5;
-        *(Object_143ECE520*)(&tLocal4.nB0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal5, (void*)"LootFilterProfilePanelMessage", (void*)29);
-        *(Object_143ECE520*)(&tLocal4.n140) = *(Object_143ECE520*)(&tLocal4.n28);
-        *(Object_143ECE520*)(&tLocal4.n1D0) = *(Object_143ECE520*)(&tLocal4.nB0);
         D2WidgetMessageStrc tLocal6;
-        sub_00000001406A3DF0((ButtonWidget*)pLocal1, sub_0000000143ECF230(&tLocal6, &tLocal4.n1D0, &tLocal4.n140, &nLocal2));
+        sub_00000001406A3DF0((ButtonWidget*)pLocal1, ((void*(*)(void*, D2WidgetNameStrc, D2WidgetNameStrc, void*))sub_0000000143ECF230)(&tLocal6, By_16810::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_16810::sub_000000014035B680_Arg((void*)"ToggleAllRules", (void*)14), &nLocal2));
         sub_0000000140356B90((Object_140356B90*)(&tLocal6));
     }
     void* pLocal7 = sub_00000001406A2C30(pArg1, (void*)"DisableAll");
     if (pLocal7)
     {
         unsigned char nLocal8 = 0;
-        Object_140365B90 tLocal9;
-        *(Object_143ECE520*)(&tLocal4.n260) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal9, (void*)"ToggleAllRules", (void*)14);
-        Object_140365B90 tLocal10;
-        *(Object_143ECE520*)(&tLocal4.n2E8) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal10, (void*)"LootFilterProfilePanelMessage", (void*)29);
-        *(Object_143ECE520*)(&tLocal4.n370) = *(Object_143ECE520*)(&tLocal4.n260);
-        *(Object_143ECE520*)(&tLocal4.n400) = *(Object_143ECE520*)(&tLocal4.n2E8);
         D2WidgetMessageStrc tLocal11;
-        sub_00000001406A3DF0((ButtonWidget*)pLocal7, sub_0000000143ECF230(&tLocal11, &tLocal4.n400, &tLocal4.n370, &nLocal8));
+        sub_00000001406A3DF0((ButtonWidget*)pLocal7, ((void*(*)(void*, D2WidgetNameStrc, D2WidgetNameStrc, void*))sub_0000000143ECF230)(&tLocal11, By_16810::sub_000000014035B680_Arg((void*)"LootFilterProfilePanelMessage", (void*)29), By_16810::sub_000000014035B680_Arg((void*)"ToggleAllRules", (void*)14), &nLocal8));
         sub_0000000140356B90((Object_140356B90*)(&tLocal11));
     }
-    Object_143F16810_9 tLocal15 = {};
-    void* pLocal12 = pArg1->p190;
-    void* pLocal13 = &tLocal4;
-    void* pLocal14 = sub_0000000143F19CB0(pLocal13, tLocal15.n00);
-    sub_00000001415A32F0(pLocal12, pLocal14);
+    auto fnFill = [](Widget& tWidget, int nEntry)
+    {
+        void* pLocal1 = sub_0000000140479BC0(sub_0000000140641D70(sub_00000001403A8980(sub_0000000140642760())));
+        if (!sub_0000000143F1DEC0(pLocal1) && nEntry >= 0 && (unsigned long long)(long long)nEntry < (unsigned long long)sub_0000000140480FC0(pLocal1))
+        {
+            void* pLocal2 = sub_0000000143F1A1A0(&tWidget);
+            if (pLocal2)
+                sub_0000000143F14270((LootFilterRuleSummaryListItem*)pLocal2, sub_0000000140477A50(pLocal1, (void*)(long long)nEntry));
+        }
+    };
+    ((RecyclingListWidget*)pArg1->p190)->SetFillEntry(fnFill);
     if (sub_0000000140336790())
     {
         sub_00000001415B61E0((Panel*)pArg1, pArg1->p178);
@@ -862,13 +780,13 @@ void sub_0000000143F17A90(Object_143F17A90* pArg1, void* pArg2)
         unsigned char nLocal1 = *(unsigned char*)sub_000000014040CA40(pArg2);
         void* pLocal2 = &pArg1->n168;
         sub_0000000143FABF30(pLocal2, nLocal1);
-        void* pLocal3;
-        sub_0000000143F1B340(&pLocal3, &nLocal1);
-        void* pLocal4 = pArg1->p190;
-        Object_143F17A90_1 tLocal5;
-        Object_143F17A90_1* pLocal6 = &tLocal5;
-        void* pLocal7 = sub_0000000143F19BB0(pLocal6, pLocal3);
-        sub_0000000141687750(pLocal4, pLocal7);
+        auto fnToggle = [&nLocal1](Widget* hWidget)
+        {
+            LootFilterRuleSummaryListItem* pItem = (LootFilterRuleSummaryListItem*)sub_0000000143F1A1A0(hWidget);
+            if (pItem)
+                pItem->sub_0000000143F14460(nLocal1);
+        };
+        ((RecyclingListWidget*)pArg1->p190)->ForEachEntry(fnToggle);
     }
 }
 
@@ -1050,24 +968,3 @@ float sub_0000000143F1C0A0(LootFilterProfilePanel* pThis)
     return sub_00000001415B5CC0(pThis);
 }
 
-// 0x0000000143F1C540
-void sub_0000000143F1C540(Object_143F1C540_1* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_0000000143F1A1A0(pArg2);
-    if (pLocal1)
-    {
-        ((LootFilterRuleSummaryListItem*)pLocal1)->sub_0000000143F14460(pArg1->p00->n00);
-    }
-}
-
-// 0x0000000143F1C7F0
-void sub_0000000143F1C7F0(void* pArg1, void* pArg2, int nArg3)
-{
-    void* pLocal1 = sub_0000000140479BC0(sub_0000000140641D70(sub_00000001403A8980(sub_0000000140642760())));
-    if (!sub_0000000143F1DEC0(pLocal1) && nArg3 >= 0 && (unsigned long long)(long long)nArg3 < (unsigned long long)sub_0000000140480FC0(pLocal1))
-    {
-        void* pLocal2 = sub_0000000143F1A1A0(pArg2);
-        if (pLocal2)
-            sub_0000000143F14270((LootFilterRuleSummaryListItem*)pLocal2, sub_0000000140477A50(pLocal1, (void*)(long long)nArg3));
-    }
-}

@@ -64,10 +64,7 @@ void sub_0000000143F3A3E0(LootFilterRenameProfileModal* pThis)
     if (pThis->m_profileNameTextBox)
     {
         void* pLocal7 = pThis->m_profileNameTextBox;
-        Object_143F2D300_1 tLocal8;
-        sub_0000000143F2F740(&tLocal8, (void*)sub_0000000140C555F0);
-        sub_0000000140FC36C0((Widget*)pLocal7, &tLocal8);
-        DestroyHeld((Tagged14005F1C0*)(&tLocal8));
+        sub_0000000140FC36C0((Widget*)pLocal7, sub_0000000140C555F0);
         void* pLocal9 = pThis->m_profileNameTextBox;
         void* pLocal10 = &pThis->n2C8;
         D2StringViewStrc tLocal11;

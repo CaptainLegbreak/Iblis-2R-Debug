@@ -1,5 +1,5 @@
 // Source/D2Common/Data/D2Data.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 13 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "bc/assert.h"
@@ -11,34 +11,24 @@ struct Allocator_140335370;
 struct Archive_1434D0C70;
 struct File;
 struct FileManagerParams_140908D50;
-struct Function_1409076F0;
 struct IAllocator_415AEB00;
 struct Kinds_14090A800;
-struct Lambda_1409088D0;
 struct LootFilterString;
 struct Name_1403D3C30;
 struct Names_14090AA80;
 struct Object_140906290;
 struct Object_140906290_1;
-struct Object_140906400;
-struct Object_140909580;
 struct Object_140906770;
 struct Object_140924FB0;
 struct Object_140906EB0;
 struct Object_140906D00;
 struct Object_140908D50;
-struct Object_140909240;
 struct Object_140909240_1;
-struct Object_140909480;
-struct Object_140909480_1;
-struct Object_140909580_1;
-struct Object_1409098A0;
 struct Object_14090A1D0;
 struct Object_14090A570;
 struct Object_14090A640;
 struct Options_140905BE0;
 struct View_140384160;
-struct sub_0000000140908CA0_Arg;
 struct sub_00000001419A91C0_Object;
 
 
@@ -70,21 +60,9 @@ struct FileManagerParams_140908D50
     Names_14090AA80 t40;                // 0x40
     long long _unk0x60[0x8C];
 };
-struct Function_1409076F0
-{
-    Function_1409076F0(Lambda_1409088D0);   // 0x00000001409076F0
-    Function_1409076F0(const Function_1409076F0&);   // 0x0000000140908CA0
-    ~Function_1409076F0();              // 0x0000000140908F90
-    long long a00[5];                   // 0x00
-};
 struct IAllocator_415AEB00
 {
     Object_14090A640* pVtbl;                // 0x00
-};
-struct Lambda_1409088D0
-{
-    Lambda_1409088D0(FileManagerParams_140908D50&);   // 0x00000001409088D0
-    void* p00;                          // 0x00
 };
 struct Name_1403D3C30
 {
@@ -101,10 +79,6 @@ struct Object_140906290_1
 {
     char _unk0x00[0x110];
 };
-struct Object_140906400
-{
-    unsigned char n00;                      // 0x00
-};
 struct Object_140906770
 {
     long long _unk0x00[98];
@@ -120,35 +94,9 @@ struct Object_140908D50
     char _unk0x11[0x2F];
     unsigned char n40;                      // 0x40
 };
-struct Object_140909240
-{
-    char _unk0x00[0x10];
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x2F];
-    unsigned char n40;                      // 0x40
-};
 struct Object_140909240_1
 {
     char _unk0x00[0x38];
-};
-struct Object_140909480
-{
-    Object_140909480_1* p00;            // 0x00
-};
-struct Object_140909480_1
-{
-    char _unk0x00[0xF8];
-    unsigned char nF8;                  // 0xF8
-};
-struct Object_140909580_1
-{
-    char _unk0x00[0x8];
-    Fn_140909580 p08;                       // 0x08
-};
-struct Object_1409098A0
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
 };
 struct Object_14090A1D0
 {
@@ -186,13 +134,6 @@ struct View_140384160
     const char* p00;                    // 0x00
     unsigned long long n08;             // 0x08
 };
-struct sub_0000000140908CA0_Arg
-{
-    sub_0000000140908CA0_Arg(void*);   // 0x0000000140908CA0
-    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-    sub_0000000140908CA0_Arg(const sub_0000000140908CA0_Arg&);
-    char _unk0x00[0x28];
-};
 
 extern void* g_0000000149E908D0;   // 0x0000000149E908D0
 // iblis: differs this file reads it as another type
@@ -212,10 +153,6 @@ extern char g_0000000149990368[];   // 0x0000000149990368
 
 
 static void sub_0000000140906EB0();
-static void sub_0000000140909240(Object_140909240** pArg1, unsigned char nArg2, void* pArg3);
-void sub_0000000140909330(void* pArg1, unsigned char nArg2, void* pArg3);
-void sub_0000000140909480(Object_140909480* pArg1, ...);
-void sub_00000001409098A0(Object_1409098A0* pArg1, void* pArg2, void* pArg3);
 
 
 // 0x0000000140905BE0
@@ -246,8 +183,19 @@ bool sub_0000000140905BE0(const Options_140905BE0& tOptions)
     tParams.t40.sub_000000014090AA80("Act3");
     tParams.t40.sub_000000014090AA80("Act4");
     tParams.t40.sub_000000014090AA80("Act5");
-    Function_1409076F0 fnAdd = Lambda_1409088D0(tParams);
-    ((void(*)(int, Function_1409076F0))sub_00000001409065D0)(nLocale, fnAdd);
+    blz::function<void(unsigned char, const char*)> fnAdd = [&tParams](unsigned char nArg2, const char* szName)
+    {
+        void* pLocal1 = &tParams.t10;
+        unsigned char nLocal2 = nArg2;
+        sub_000000014090A960(pLocal1, &nLocal2);
+        void* pLocal3 = &tParams.t40;
+        Object_140909240_1 tLocal4;
+        unsigned char nLocal5;
+        sub_00000001403D3C30(&tLocal4, (void*)szName, sub_0000000140335370(&nLocal5));
+        sub_000000014090AA80(pLocal3, &tLocal4);
+        sub_00000001403D4E00(&tLocal4);
+    };
+    sub_00000001409065D0(nLocale, fnAdd);
 #line 113 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Data\\D2Data.cpp"
     if (!BC_VERIFY_NAMED(((bool(*)(FileManagerParams_140908D50*))sub_00000001419A8220)(&tParams), "InitializeFileManager(fileManagerParams)", "\"Failed to initialize file manager\"\0params.nTACTMode\0", "Failed to initialize file manager", tOptions.nF8))
     {
@@ -329,11 +277,8 @@ void sub_0000000140906400(int nArg1)
         sub_00000001419A8760((void**)g_0000000149E908E8);
         sub_00000001419A8760((void**)g_0000000149E908F0);
         sub_00000001419A8760((void**)g_0000000149E908F8);
-        Object_140906400 tLocal1 = {};
-        Object_140909580 tLocal2;
-        sub_00000001409077F0(&tLocal2, tLocal1.n00);
-        ((void(*)(int, sub_0000000140908CA0_Arg))sub_00000001409065D0)(nArg1, sub_0000000140908CA0_Arg(&tLocal2));
-        sub_0000000140908F90(&tLocal2);
+        blz::function<void(unsigned char, const char*)> fnRemove = [](unsigned char nPack, const char*) { sub_00000001419FC550(nPack); };
+        sub_00000001409065D0(nArg1, fnRemove);
     }
     if (g_0000000149E90900)
     {
@@ -364,47 +309,46 @@ unsigned char sub_0000000140906580(int nArg1)
 }
 
 // 0x00000001409065D0
-void sub_00000001409065D0(int nArg1, Object_140909580* pArg2)
+void sub_00000001409065D0(int nArg1, blz::function<void(unsigned char, const char*)> fnPack)
 {
     switch (nArg1)
     {
     case 1:
-        sub_0000000140909580(pArg2, 6, (void*)"German Language Pack");
+        fnPack(6, "German Language Pack");
         break;
     case 2:
-        sub_0000000140909580(pArg2, 7, (void*)"Spanish Language Pack");
+        fnPack(7, "Spanish Language Pack");
         break;
     case 3:
-        sub_0000000140909580(pArg2, 8, (void*)"French Language Pack");
+        fnPack(8, "French Language Pack");
         break;
     case 4:
-        sub_0000000140909580(pArg2, 9, (void*)"Italian Language Pack");
+        fnPack(9, "Italian Language Pack");
         break;
     case 6:
-        sub_0000000140909580(pArg2, 10, (void*)"Polish Language Pack");
+        fnPack(10, "Polish Language Pack");
         break;
     case 5:
-        sub_0000000140909580(pArg2, 11, (void*)"Korean Language Pack");
+        fnPack(11, "Korean Language Pack");
         break;
     case 9:
-        sub_0000000140909580(pArg2, 12, (void*)"Chinese(Trad) Language Pack");
+        fnPack(12, "Chinese(Trad) Language Pack");
         break;
     case 10:
-        sub_0000000140909580(pArg2, 13, (void*)"Spanish(MX) Language Pack");
+        fnPack(13, "Spanish(MX) Language Pack");
         break;
     case 11:
-        sub_0000000140909580(pArg2, 14, (void*)"Japanese Language Pack");
+        fnPack(14, "Japanese Language Pack");
         break;
     case 12:
-        sub_0000000140909580(pArg2, 15, (void*)"Portuguese(BR) Language Pack");
+        fnPack(15, "Portuguese(BR) Language Pack");
         break;
     case 7:
-        sub_0000000140909580(pArg2, 16, (void*)"Russian Language Pack");
+        fnPack(16, "Russian Language Pack");
         break;
     case 8:
-        sub_0000000140909580(pArg2, 17, (void*)"Chinese(Simpl) Language Pack");
+        fnPack(17, "Chinese(Simpl) Language Pack");
     }
-    sub_0000000140908F90(pArg2);
 }
 
 // 0x0000000140906770
@@ -538,56 +482,6 @@ void* sub_0000000140908D50(Object_140908D50* pArg1)
     sub_0000000140908C40(&pArg1->n10);
     sub_0000000140908C70(&pArg1->n40);
     return pArg1;
-}
-
-// 0x0000000140909080
-void sub_0000000140909080(void* pArg1, ...)
-{
-    sub_0000000140907C40(g_00000001499904A8, (void*)"A Fixed sized vector tried to reallocate", (void*)"auto __cdecl Fog::fixed_vector_allocator<class blz::basic_embedded_string<char,32,struct blz::char_traits<char>,class blz::allocator<char> > >::allocate::<lambda_088749a333869dd522ecbe577bb0e9d3>::operator ()(...) const");
-}
-
-// 0x0000000140909240
-static void sub_0000000140909240(Object_140909240** pArg1, unsigned char nArg2, void* pArg3)
-{
-    void* pLocal1 = &(*pArg1)->n10;
-    unsigned char nLocal2 = nArg2;
-    sub_000000014090A960(pLocal1, &nLocal2);
-    void* pLocal3 = &(*pArg1)->n40;
-    Object_140909240_1 tLocal4;
-    unsigned char nLocal5;
-    sub_00000001403D3C30(&tLocal4, pArg3, sub_0000000140335370(&nLocal5));
-    sub_000000014090AA80(pLocal3, &tLocal4);
-    sub_00000001403D4E00(&tLocal4);
-}
-
-// 0x0000000140909330
-void sub_0000000140909330(void* pArg1, unsigned char nArg2, void* pArg3)
-{
-    sub_00000001419FC550(nArg2);
-}
-
-// 0x0000000140909480
-void sub_0000000140909480(Object_140909480* pArg1, ...)
-{
-    sub_0000000140907980(g_0000000149990368, (void*)"Failed to initialize file manager", &pArg1->p00->nF8);
-}
-
-// 0x0000000140909580
-void sub_0000000140909580(Object_140909580* pArg1, unsigned char nArg2, void* pArg3)
-{
-#line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_0000000140909CB0(&pArg1->m_func), "m_func.Impl()");
-    Object_140909580_1** pLocal1 = (Object_140909580_1**)sub_0000000140909CB0(&pArg1->m_func);
-    (*pLocal1)->p08(pLocal1, sub_0000000140908860(&nArg2), sub_0000000140472B30(&pArg3));
-}
-
-// 0x00000001409098A0
-void sub_00000001409098A0(Object_1409098A0* pArg1, void* pArg2, void* pArg3)
-{
-    void* pLocal1 = sub_0000000140909BD0(&pArg1->n08);
-    void* pLocal2 = *(void**)sub_0000000140352190(pArg3);
-    unsigned char nLocal3 = *(unsigned char*)sub_0000000140908740(pArg2);
-    sub_0000000140909240((Object_140909240**)pLocal1, nLocal3, pLocal2);
 }
 
 // 0x000000014090A1D0

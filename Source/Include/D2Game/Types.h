@@ -54,7 +54,6 @@ struct Object_140C2DAE0_1;
 struct Object_140C30350;
 struct Object_140C44550_2;
 struct Object_140C45F70;
-struct Object_140C51060_1;
 struct Object_140C63070;
 struct Object_140C67940;
 struct Object_140C680E0;
@@ -134,7 +133,6 @@ struct Object_140E03160;
 struct Object_140E041B0_3;
 struct Object_140E0A1B0;
 struct Object_140E18630;
-struct Object_140E1D5D0;
 struct Object_140E70020;
 struct Object_140E7A240;
 struct Object_140E7F910;
@@ -972,12 +970,6 @@ struct Object_140C44550_2
     char _unk0x10[0x90];
 };
 
-struct Object_140C51060_1
-{
-    void* p00;                              // 0x00
-    unsigned char n08;                      // 0x08
-};
-
 
 struct Object_140CC4750
 {
@@ -1573,14 +1565,6 @@ struct Object_140D9DF40
 {
     void* p00;                              // 0x00
     UNIT* p08;                              // 0x08
-};
-
-struct Object_140E1D5D0
-{
-    int n00;                                // 0x00
-    void* p08;                              // 0x08
-    int n10;                                // 0x10
-    int n14;                                // 0x14
 };
 
 struct Object_140E9A290_3

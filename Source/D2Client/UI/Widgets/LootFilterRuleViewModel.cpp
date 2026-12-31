@@ -1,10 +1,11 @@
 // Source/D2Client/UI/Widgets/LootFilterRuleViewModel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 39 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 38 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/GlobalInitParams.h"
 #include <new>
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2UI/UISystem.h"
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
@@ -28,9 +29,7 @@ struct Object_143FB4820_2;
 struct Object_143FB49E0;
 struct Object_143FB4AD0_1;
 struct Object_143FB4C10_1;
-struct Object_143FB4D00_3;
 struct Object_143FB4D00_4;
-struct Object_143FB6080;
 struct Object_143FB77D0;
 struct Object_143FB77D0_1;
 struct Object_143FB77D0_2;
@@ -106,7 +105,7 @@ struct Interface_143FB4D00
     virtual void vf12();
     virtual void vf13();
     virtual void vf14();
-    virtual void vf15(Object_143FB6080);
+    virtual void vf15(blz::function<void(Object_143FB9790&)>);
 };
 struct Object_140356B90
 {
@@ -176,21 +175,11 @@ struct Object_143FB4C10_1
 {
     void* _unk0x00[3];
 };
-struct Object_143FB4D00_3
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_143FB4D00_4
 {
     Object_143FB4D00_4() = default;
     Object_143FB4D00_4(int, int, int);
     long long _unk0x00[17];
-};
-struct Object_143FB6080
-{
-    Object_143FB6080(unsigned char);   // 0x0000000143FB6080
-    Object_143FB6080(const Object_143FB6080&);
-    void* _unk0x00[5];
 };
 struct Object_143FB77D0
 {
@@ -262,7 +251,6 @@ Object_143FB4D00_4 sub_000000014035B680_Arg(void*, void*);   // 0x000000014035B6
 }
 
 
-void sub_0000000143FB9790(void* pArg1, Object_143FB9790* pArg2);
 
 
 struct Object_143FB3810_inB3810;
@@ -816,8 +804,11 @@ void sub_0000000143FB4D00(Object_143FB35E0* pArg1, int nArg2, unsigned char nArg
         {
             continue;
         }
-        Object_143FB4D00_3 tLocal13 = {};
-        ((Interface_143FB4D00*)pLocal12)->vf15(Object_143FB6080(tLocal13.n00));
+        auto fnRefresh = [](Object_143FB9790& tWidget)
+        {
+            tWidget.Slot4(0);
+        };
+        ((Interface_143FB4D00*)pLocal12)->vf15(fnRefresh);
         ((Interface_143FB4D00*)pLocal12)->vf4(0);
     }
     if (((void *)pArg1->p58))
@@ -1031,12 +1022,6 @@ void* sub_0000000143FB8BF0(Object_143FB8B60* pArg1, Object_143FB8B60_1* pArg2)
     void* pLocal1 = &pArg1->n48;
     sub_0000000143FB8230(pLocal1, &pArg2->n48);
     return pArg1;
-}
-
-// 0x0000000143FB9790
-void sub_0000000143FB9790(void* pArg1, Object_143FB9790* pArg2)
-{
-    pArg2->Slot4(0);
 }
 
 // 0x0000000143FB9F20

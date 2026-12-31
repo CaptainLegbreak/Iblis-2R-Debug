@@ -4,6 +4,7 @@
 // What the files of D2Game/Unit share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "bc/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -19,6 +20,7 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct Object_140CA1F10;
 struct D2AnimSeqTxt;
 struct D2BitBufferStrc;
 struct D2BucketTable;
@@ -137,7 +139,8 @@ void SUNIT_InitSeed(UNIT* pArg1, D2SeedStrc* pArg2);   // 0x0000000140C98D00
 void SUNIT_InitItemSeeds(UNIT* pArg1, D2SeedStrc* pArg2);   // 0x0000000140C98DE0
 void* sub_0000000140C98E50(int nArg1, int nArg2, int nArg3, int nArg4, D2GameStrc* pArg5, UNIT* pArg6, unsigned short nArg7, int nArg8, int nArg9, void* pArg10);   // 0x0000000140C98E50
 void GameFreeUnit(D2GameStrc* ptGame, UNIT* pArg2);   // 0x0000000140C98F80
-void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, void* pArg3);   // 0x0000000140C992A0
+void* sub_0000000140C992A0(D2GameStrc* pArg1, Object_140C992A0* pArg2, bcFunction<void(D2GameStrc*, UNIT*, unsigned int, const Object_140CA1F10&), 64> fnCreate);   // 0x0000000140C992A0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void UnitSetClient(UNIT* hUnit, void* pArg2);   // 0x0000000140C99860
 SCLIENT* UnitGetClient(UNIT* pPlayer);   // 0x0000000140C99910
 void sub_0000000140C99960(void* pArg1, void* pArg2);   // 0x0000000140C99960
@@ -206,7 +209,6 @@ void SUNIT_SpawnPresetUnit(void* pArg1, void* pArg2, Object_140C9F150_1* pArg3);
 int PlayerTrackMovement_Reset(void* pArg1, UNIT* hUnit, unsigned char nArg3, int nArg4);   // 0x0000000140C9F590
 void* sub_0000000140CA18C0(void* pArg1);   // 0x0000000140CA18C0
 void* sub_0000000140CA1C60(Object_140CA1C60* pArg1);   // 0x0000000140CA1C60
-void sub_0000000140CA3680(void* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5);   // 0x0000000140CA3680
 int sub_0000000140CA3EE0(int nArg1);   // 0x0000000140CA3EE0
 
 // SUnitDmg.cpp

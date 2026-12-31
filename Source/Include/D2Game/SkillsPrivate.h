@@ -4,6 +4,7 @@
 // What the files of D2Game/Skills share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -31,7 +32,6 @@ struct D2ElementAllocator;
 struct D2ElementVector;
 struct D2EventStrc;
 struct D2HeapPredicate;
-struct D2Holder_140DE3A60;
 struct D2InventoryStrc;
 struct D2MonEquipTxt;
 struct D2Object_140C00920;
@@ -475,7 +475,6 @@ int sub_0000000140DE2BE0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSki
 int sub_0000000140DE3020(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140DE3020
 int sub_0000000140DE34B0(D2GameStrc* ptGame, UNIT* hUnit, int nSkillId, int nSkillLevel);   // 0x0000000140DE34B0
 int sub_0000000140DE38D0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140DE38D0
-D2Holder_140DE3A60 sub_0000000140DE3A60(int nFirst, int nSecond);   // 0x0000000140DE3A60
 unsigned char sub_0000000140DE3C20(UNIT* pArg1, UNIT* pArg2, D2SkillsTxt* pArg3);   // 0x0000000140DE3C20
 bool sub_0000000140DE3D30(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId);   // 0x0000000140DE3D30
 bool sub_0000000140DE3EE0(D2GameStrc* ptGame, UNIT* hUnit, UNIT* hTarget, int nSkillId, int nSkillLevel, int nCastId, bool bPowers);   // 0x0000000140DE3EE0
@@ -535,7 +534,8 @@ void sub_0000000140BF34E0(D2GameStrc* pArg1, void* pArg2, UNIT* pArg3, int nArg4
 int sub_0000000140BF36D0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140BF36D0
 void* SKILLS_FindNextAuraTarget(void* pGame, void* pUnit, int nX, int nY, int nRange, int nFlags, int nLastId, void* pnCount);   // 0x0000000140BF3790
 int sub_0000000140BF38C0(UNIT* pArg1, int nArg2, int nArg3, int nArg4, void* pArg5, void* pArg6, void* pArg7);   // 0x0000000140BF38C0
-void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pArg3, void* pArg4);   // 0x0000000140BF3980
+void sub_0000000140BF3980(D2GameStrc* pArg1, Object_140BF3980_1* pArg2, UNIT* pArg3, const bcFunction<void(), 64>& fnHit);   // 0x0000000140BF3980
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 int sub_0000000140BF3B60(D2GameStrc* ptGame, UNIT* hUnit, int nX, int nY, int nRange, D2DamageStrc* ptDamage, unsigned int dwFilter, D2OptionalAreaStrc tArea);   // 0x0000000140BF3B60
 int sub_0000000140BF3CB0(UNIT* hUnit, UNIT* hTarget, int nRange);   // 0x0000000140BF3CB0
 void sub_0000000140BF3D90(void* ptGame, UNIT* hUnit, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, void* pArg8, int nArg9, void* pArg10, int nArg11);   // 0x0000000140BF3D90
@@ -782,7 +782,8 @@ int sub_00000001409DCB60(UNIT*, int);   // 0x00000001409DCB60
 void sub_00000001409DCC90(int*, int*);   // 0x00000001409DCC90
 void sub_00000001409DCD40(void*, void*);   // 0x00000001409DCD40
 int sub_00000001409DCF00(unsigned char, UNIT*, int, int, short*, int);   // 0x00000001409DCF00
-bool sub_00000001409DD0B0(void*, void*, int, int, int, int, void*, void*);   // 0x00000001409DD0B0
+bool sub_00000001409DD0B0(void* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7, blz::function<UNIT*(unsigned int)> fnFindMissile);   // 0x00000001409DD0B0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 int sub_00000001409E61C0(unsigned char, int);   // 0x00000001409E61C0
 int PATH_CalculatePath(void*, void*, int, int);   // 0x00000001409E7B60
 void sub_00000001409E82A0(void*);   // 0x00000001409E82A0
@@ -1139,7 +1140,8 @@ void EVENT_SetRecurringEvent(void*, void*, int, int, int, int);   // 0x000000014
 void EVENT_SetEvent(D2GameStrc*, Unit*, int, unsigned int, int, int, int);   // 0x0000000140C945D0
 int EVENT_GetEventFrame(void*, void*, int, int);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc*, UNIT*, int, int);   // 0x0000000140C94A50
-void sub_0000000140C94B50(D2GameStrc*, UNIT*, int, const PetEventFunction&);   // 0x0000000140C94B50
+void sub_0000000140C94B50(D2GameStrc* pArg1, void* hUnit, int eEventType, const bcFunction<bool(unsigned int, unsigned int, unsigned int), 64>& fnMatches);   // 0x0000000140C94B50
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void* sub_0000000140C98E50(int, int, int, int, D2GameStrc*, UNIT*, unsigned short, int, int, void*);   // 0x0000000140C98E50
 void GameFreeUnit(D2GameStrc*, UNIT*);   // 0x0000000140C98F80
 SCLIENT* UnitGetClient(UNIT*);   // 0x0000000140C99910

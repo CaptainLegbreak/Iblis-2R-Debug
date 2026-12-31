@@ -11,14 +11,9 @@
 
 struct D2Act3Quest3StateStrc;
 struct D2EventClockStrc;
-struct D2EventQueueStrc;
-struct D2EventTimeStrc;
 struct D2ItemMatchStrc;
 struct D2NoValueStrc;
 struct D2QuestDataStrc_a3q3;
-struct D2QuestRewardCallStrc;
-struct D2QuestRewardStrc;
-struct Object_140ADBD30;
 struct D2GameStrc;
 struct Object_140F324C0;
 struct Object_140F324C0_2;
@@ -85,18 +80,6 @@ struct D2EventClockStrc
     virtual void Slot13();
     virtual long long GetTime();
 };
-struct D2EventQueueStrc
-{
-    char n00;                               // 0x00
-
-    void Post(const char* szName, const D2EventTimeStrc& tTime, const D2QuestRewardCallStrc& tCall);   // 0x0000000140F431E0
-};
-struct D2EventTimeStrc
-{
-    const void* pTime;                      // 0x00
-
-    D2EventTimeStrc(const D2EventTimeStrc& tOther);
-};
 struct D2ItemMatchStrc
 {
     unsigned char n00;                      // 0x00
@@ -130,18 +113,6 @@ struct D2QuestDataStrc_a3q3
     char tPlayerGUIDs[1];                   // 0x1E8
     char _unk0x1E9[0x11F];
     D2QuestStatusFunction_ACT3Q3_Callback11_ScrollMessage pfnStatus;    // 0x308
-};
-struct D2QuestRewardCallStrc
-{
-    void* pCall;                            // 0x00
-
-    D2QuestRewardCallStrc(const D2QuestRewardCallStrc& tOther);
-};
-struct D2QuestRewardStrc
-{
-    void* ap00[0x18 / 8];
-
-    D2QuestRewardStrc(int nPlayerGUID, D2GameStrc* ptGame, int& nReward);   // 0x0000000140F433B0
 };
 struct Object_140F324C0
 {
@@ -344,7 +315,6 @@ struct Object_140F397B0
 };
 
 extern int g_00000001499EE5E0[];   // 0x00000001499EE5E0
-extern const char g_0000000145BDCC78[];   // 0x0000000145BDCC78
 extern const D2NoValueStrc g_0000000145D80283;   // 0x0000000145D80283
 
 
@@ -695,7 +665,12 @@ void ACT3Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 long long nTime = pClock->GetTime();
                 sub_0000000140B99950(pArgs->ptGame);
 #line 604 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a3q3.cpp"
-    (*(D2EventQueueStrc*)&pArgs->ptGame->tEvents).Post(g_0000000145BDCC78, EVENTS_MakeTime(nTime), sub_0000000140F432E0(D2QuestRewardStrc{ ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArgs->hPlayer, __FILE__, __LINE__), pArgs->ptGame, nItemLevel }));
+                pArgs->ptGame->tEvents.emplace_back(blz::piecewise_construct, blz::forward_as_tuple(nTime), blz::forward_as_tuple([nPlayerId = UnitGetIdEx(pArgs->hPlayer, __FILE__, __LINE__), ptGame = pArgs->ptGame, nItemLevel](bool)
+                {
+                    UNIT* hPlayer = SUNIT_GetServerUnit(ptGame, 0, nPlayerId);
+                    if (hPlayer)
+                        QUESTS_CreateItem(ptGame, hPlayer, ' nir', nItemLevel, 6, 1);
+                }));
             }
         }
         return;

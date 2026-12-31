@@ -5,6 +5,7 @@
 // What the files of D2Game/Game share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -24,7 +25,6 @@ struct Array_140BA5570;
 struct Array_140BA5750;
 struct Array_140DAA1E0;
 struct Buffer;
-struct D2ClientFunction;
 struct D2DrlgActStrc;
 struct D2DurationStrc;
 struct D2DynamicPathStrc;
@@ -36,7 +36,6 @@ struct D2EventTablePtr;
 struct D2GameCallback;
 struct D2InventoryStrc;
 struct D2LocalMsg;
-struct D2MessageCallback;
 struct D2MsgServerStrc;
 struct D2GameStrc;
 struct D2QueuedMsg;
@@ -44,7 +43,6 @@ struct D2RealmStrc;
 struct D2SkillRowStrc;
 struct D2SkillRowsStrc;
 struct D2StringView;
-struct D2TelemetryEntryStrc;
 struct D2TimeSpecStrc;
 struct D2TimeStrc;
 struct UNIT;
@@ -87,8 +85,6 @@ struct Object_140BA3A40;
 struct Object_140BA3BA0;
 struct Object_140BA69F0_1;
 struct Object_140B99FF0;
-struct Object_140BA8790;
-struct Object_140BA93D0;
 struct Object_140BA9EE0;
 struct Object_140BAA210;
 struct D2LevelDifficultyStrc;
@@ -133,7 +129,6 @@ struct D2MonsterRegionStrc;
 struct Object_140D9DFB0_1;
 struct Object_140DA5BB0;
 struct Object_140DA80A0;
-struct Object_140DA8330;
 struct Object_140DA8800;
 struct Object_140DA8A20;
 struct Object_140DA8A20_1;
@@ -149,12 +144,12 @@ struct Unit;
 
 // CCmd.cpp
 void ProcessSystemMessage(Object_140DA5BB0* pArg1, int nArg2);   // 0x0000000140DA5BB0
-void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const D2MessageCallback& pfnRetry);   // 0x0000000140DA6910
+void ProcessClientMessage(unsigned char* pData, int nSize, bool bKeepTime, const blz::function<void(D2GameStrc*)>& pfnRetry);   // 0x0000000140DA6910
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140DA6B90();   // 0x0000000140DA6B90
 int sub_0000000140DA6CC0(char* pArg1, int nArg2);   // 0x0000000140DA6CC0
 long long sub_0000000140DA7720(void* pArg1, void* pArg2);   // 0x0000000140DA7720
 void* sub_0000000140DA80A0(void* pArg1, void* pArg2, Object_140DA80A0* pArg3, unsigned char nArg4);   // 0x0000000140DA80A0
-void* sub_0000000140DA8330(Object_140DA8330* pArg1, void* pArg2, void* pArg3);   // 0x0000000140DA8330
 void* sub_0000000140DA8800(Object_140DA8800* pArg1, void* pArg2);   // 0x0000000140DA8800
 void* sub_0000000140DA8A20(Object_140DA8A20* pArg1, Object_140DA8A20_1* pArg2);   // 0x0000000140DA8A20
 void* sub_0000000140DA8B10(Object_140DA8B10* pArg1, Object_140DA8B10_1* pArg2);   // 0x0000000140DA8B10
@@ -236,7 +231,8 @@ void ClientSetQueuedPacketData(SCLIENT* ptClient, void* pArg2, int nArg3, int nA
 void ClientSetQueuedPacketFrame(SCLIENT* ptClient, int nArg2);   // 0x0000000140C84910
 void ClientResetQueuedPacketFrames(SCLIENT* pArg1);   // 0x0000000140C84980
 bool ClientGetQueuedPacketData(SCLIENT* pArg1, Object_140C849A0_1* pArg2, Object_140C849A0_2* pArg3);   // 0x0000000140C849A0
-void sub_0000000140C84A10_ForEachClient(const D2ClientFunction& pfnCallback);   // 0x0000000140C84A10
+void sub_0000000140C84A10_ForEachClient(const blz::function<void(int)>& pfnCallback);   // 0x0000000140C84A10
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void* sub_0000000140C84B60(int nArg1);   // 0x0000000140C84B60
 void GAME_ClearClientList(D2GameStrc* pArg1);   // 0x0000000140C84BF0
 void GameDeallocateClients(D2GameStrc* pArg1);   // 0x0000000140C84C20
@@ -275,7 +271,6 @@ void* sub_0000000140C8AA30(Object_140C8AA30_1* pArg1, void* pArg2, Object_140C8A
 D2Element* sub_0000000140C8AC10(D2Element*, D2Element*, D2Element*);   // 0x0000000140C8AC10
 D2Element* sub_0000000140C8AC80(D2Element*, D2Element*, D2Element*);   // 0x0000000140C8AC80
 void* sub_0000000140C8AD80(Object_140C8AD80* pArg1);   // 0x0000000140C8AD80
-void* sub_0000000140C8AE50(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140C8AE50
 void* sub_0000000140C8B4F0(Object_140C8B4F0* pArg1, Object_140C8AA30_1* pArg2);   // 0x0000000140C8B4F0
 void sub_0000000140C8BA10(void*);   // 0x0000000140C8BA10
 void sub_0000000140C8BA80(Object_140C8BA80* pArg1);   // 0x0000000140C8BA80
@@ -295,7 +290,8 @@ void sub_0000000140C94690(void* pArg1, void* pArg2, int nArg3, int nArg4, void* 
 bool sub_0000000140C94700(void* pArg1, void* hUnit, int nArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x0000000140C94700
 int EVENT_GetEventFrame(void* pArg1, void* hUnit, int nArg3, int nArg4);   // 0x0000000140C94950
 void EVENT_DeleteEvent(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4);   // 0x0000000140C94A50
-void sub_0000000140C94B50(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4);   // 0x0000000140C94B50
+void sub_0000000140C94B50(D2GameStrc* pArg1, void* hUnit, int eEventType, const bcFunction<bool(unsigned int, unsigned int, unsigned int), 64>& fnMatches);   // 0x0000000140C94B50
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140C94C80(D2GameStrc* pArg1, void* pArg2, int nArg3, void* pArg4);   // 0x0000000140C94C80
 void sub_0000000140C94D70(void* pArg1, UNIT* hUnit);   // 0x0000000140C94D70
 void sub_0000000140C94DF0(void* pArg1, void* pArg2);   // 0x0000000140C94DF0
@@ -397,10 +393,8 @@ void* sub_0000000140BA0E90(void* pArg1, void* pArg2);   // 0x0000000140BA0E90
 void* sub_0000000140BA0F80(void* pArg1, void* pArg2);   // 0x0000000140BA0F80
 void* sub_0000000140BA1140(void* pArg1, void* pArg2);   // 0x0000000140BA1140
 void* EventTable_Construct(void* pArg1);   // 0x0000000140BA1230
-void* sub_0000000140BA1900(void* pArg1, void* pArg2);   // 0x0000000140BA1900
 void* sub_0000000140BA1A80(Object_140BA1A80* pArg1, void* pArg2);   // 0x0000000140BA1A80
 void* sub_0000000140BA1BC0(void* pArg1, int nArg2);   // 0x0000000140BA1BC0
-void* sub_0000000140BA2040(void* pArg1, void* pArg2);   // 0x0000000140BA2040
 void* sub_0000000140BA2140(Object_140B97BE0* pArg1, void* pArg2);   // 0x0000000140BA2140
 void* sub_0000000140BA21B0(Object_140B97BE0* pArg1, unsigned char nArg2);   // 0x0000000140BA21B0
 void* sub_0000000140BA21D0(Object_140BA21D0* pArg1);   // 0x0000000140BA21D0
@@ -414,7 +408,6 @@ D2GameStrc* CreateNewGame(Object_140BA3BA0* pArg1, void* pArg2);   // 0x00000001
 bool sub_0000000140BA3D80(Object_140B97BE0* pArg1);   // 0x0000000140BA3D80
 void* sub_0000000140BA3FD0(Object_140B97BE0* pArg1);   // 0x0000000140BA3FD0
 void CleanupList_SetEntryResult(void* pArg1, unsigned char nArg2);   // 0x0000000140BA4D10
-void* sub_0000000140BA4EB0(void* pObject, unsigned int nFlags);   // 0x0000000140BA4EB0
 void* sub_0000000140BA5150(Object_140B97BE0* pArg1, int nArg2);   // 0x0000000140BA5150
 int sub_0000000140BA54F0(D2RealmStrc* pArg1);   // 0x0000000140BA54F0
 void sub_0000000140BA69F0(Object_140BA1A80* pArg1, Object_140BA69F0_1* pArg2);   // 0x0000000140BA69F0
@@ -425,8 +418,6 @@ void sub_0000000140BA86A0(void* pArg1, void* pArg2, unsigned char nArg3, void* p
 void EventTable_slot2_GetInfo(void* pArg1, int nArg2, void* pArg3, void* pArg4);   // 0x0000000140BA86C0
 void sub_0000000140BA8750(void* pArg1, void* pArg2, short nArg3, short nArg4);   // 0x0000000140BA8750
 void sub_0000000140BA8770(void* pArg1, int nArg2, void* pArg3, short nArg4);   // 0x0000000140BA8770
-D2TelemetryEntryStrc* CleanupList_Front(Object_140BA8790* pArg1);   // 0x0000000140BA8790
-void CleanupList_PopFront(Object_140BA93D0* pArg1);   // 0x0000000140BA93D0
 void sub_0000000140BA9EE0(Object_140BA9EE0* pArg1);   // 0x0000000140BA9EE0
 void sub_0000000140BAA210(Object_140BAA210* pArg1, int nArg2, int nArg3);   // 0x0000000140BAA210
 
@@ -672,7 +663,6 @@ void* sub_0000000140391F70(void*, void*);   // 0x0000000140391F70
 void* sub_0000000140391FD0(void*, void*);   // 0x0000000140391FD0
 void sub_00000001403930C0(void*);   // 0x00000001403930C0
 void* sub_0000000140396220(void*);   // 0x0000000140396220
-void sub_0000000140396610(void*);   // 0x0000000140396610
 void* sub_00000001403977C0(void*);   // 0x00000001403977C0
 void sub_00000001403990B0(void*, void*);   // 0x00000001403990B0
 void sub_00000001403999F0(void*);   // 0x00000001403999F0
@@ -923,7 +913,6 @@ void* sub_0000000140BA1BF0(void*, void*);   // 0x0000000140BA1BF0
 void sub_0000000140BA1F80(void*);   // 0x0000000140BA1F80
 void sub_0000000140BA1FB0(void*);   // 0x0000000140BA1FB0
 void* sub_0000000140BA1FE0(void*);   // 0x0000000140BA1FE0
-void* sub_0000000140BA2080(void*);   // 0x0000000140BA2080
 void** sub_0000000140BA20B0(void**, void*);   // 0x0000000140BA20B0
 void** sub_0000000140BA20E0(void**, void*);   // 0x0000000140BA20E0
 void* sub_0000000140BA2360(void*, void*);   // 0x0000000140BA2360
@@ -1187,9 +1176,7 @@ void* sub_0000000140DA88D0(void*, void*);   // 0x0000000140DA88D0
 void sub_0000000140DA8990(void*, void*);   // 0x0000000140DA8990
 void sub_0000000140DA8DE0(void*);   // 0x0000000140DA8DE0
 void sub_0000000140DA8E60(void*);   // 0x0000000140DA8E60
-bool sub_0000000140DA8F40(const D2MessageCallback&);   // 0x0000000140DA8F40
 void* sub_0000000140DA9000(void*);   // 0x0000000140DA9000
-void sub_0000000140DA98C0(const D2MessageCallback&, D2GameStrc*);   // 0x0000000140DA98C0
 void sub_0000000140DA9E50(void*);   // 0x0000000140DA9E50
 void* sub_0000000140DAA3E0(void*);   // 0x0000000140DAA3E0
 void sub_0000000140DAA4F0(void*, void*);   // 0x0000000140DAA4F0

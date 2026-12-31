@@ -1,4 +1,6 @@
 #pragma once
+#include "blz/function.h"
+#include "bc/function.h"
 #include "blz/string.h"
 #include "blz/vector.h"
 #include "D2Client/DebugMacro.h"
@@ -20,6 +22,7 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct Object_1408783E0;
 struct Array_1403E2820;
 struct Array_1403E2A00;
 struct Array_1403E3620;
@@ -151,7 +154,6 @@ struct Object_1403D5D40;
 struct Object_1403D7010_2;
 struct Object_1403D9620_2;
 struct Object_1403D9CF0;
-struct Object_1403D9E30;
 struct Object_1403DA310;
 struct Object_1403DA3E0;
 struct Object_1403DA3E0_1;
@@ -326,7 +328,6 @@ struct Object_14068C360_1;
 struct Object_14068C450_1;
 struct Object_14068C560;
 struct Object_14068CE50;
-struct Object_1408769C0;
 struct Object_1408771B0;
 struct Object_140877B10;
 struct Object_140877B10_1;
@@ -640,7 +641,6 @@ void* sub_00000001403D5CE0(Object_1403D5CE0** pArg1);   // 0x00000001403D5CE0
 void* sub_00000001403D5D10(Object_1403D5D10** pArg1);   // 0x00000001403D5D10
 void* sub_00000001403D5D40(Object_1403D5D40* pArg1, void* pArg2, long long* pArg3);   // 0x00000001403D5D40
 bool sub_00000001403D7010(Object_1403D7010_2* pArg1, D2StringStrc* pArg2);   // 0x00000001403D7010
-void sub_00000001403D7F50(void** pArg1, int nArg2, void* pArg3);   // 0x00000001403D7F50
 void* sub_00000001403D8B20(Object_1403D56E0* pArg1, int nArg2);   // 0x00000001403D8B20
 void* sub_00000001403D8D00(Object_1403D56E0* pArg1, void* pArg2);   // 0x00000001403D8D00
 void* sub_00000001403D8E70(Object_1403D8E70* pArg1, long long nArg2);   // 0x00000001403D8E70
@@ -655,7 +655,6 @@ void* sub_00000001403D9BA0(void* pArg1, void* pArg2, void* pArg3);   // 0x000000
 void* sub_00000001403D9C60(Object_1403DC950* pArg1);   // 0x00000001403D9C60
 bool sub_00000001403D9CF0(Object_1403D9CF0* pArg1, unsigned char nArg2);   // 0x00000001403D9CF0
 bool sub_00000001403D9D60(Object_1403D3740* pArg1, unsigned char nArg2);   // 0x00000001403D9D60
-void sub_00000001403D9E30(Object_1403D9E30* pArg1, void* pArg2, void* pArg3);   // 0x00000001403D9E30
 int sub_00000001403D9EE0(double fArg1, void* pArg2, int nArg3);   // 0x00000001403D9EE0
 void sub_00000001403DA270(Object_140354A00* pArg1);   // 0x00000001403DA270
 void sub_00000001403DA310(Object_1403DA310* pArg1);   // 0x00000001403DA310
@@ -773,7 +772,6 @@ double sub_00000001403E1010(Object_1403D44C0* pArg1);   // 0x00000001403E1010
 int sub_00000001403E1140(void* pArg1, unsigned char nArg2);   // 0x00000001403E1140
 bool sub_00000001403E1400(unsigned int nArg1);   // 0x00000001403E1400
 double sub_00000001403E1440(double* pArg1);   // 0x00000001403E1440
-void sub_00000001403E1460(Object_1403D95B0* pArg1);   // 0x00000001403E1460
 bool sub_00000001403E1610(Object_1403D3740* pArg1, double dArg2);   // 0x00000001403E1610
 bool sub_00000001403E1880(void** pArg1);   // 0x00000001403E1880
 bool sub_00000001403E18C0(void** pArg1);   // 0x00000001403E18C0
@@ -2381,7 +2379,8 @@ void* sub_0000000140BC4F70(unsigned char, int, int);   // 0x0000000140BC4F70
 void sub_0000000140BC5020(unsigned char);   // 0x0000000140BC5020
 bool sub_0000000140BC5040();   // 0x0000000140BC5040
 void* sub_0000000140BC50B0();   // 0x0000000140BC50B0
-void sub_0000000140BC5100(Object_1408769C0);   // 0x0000000140BC5100
+void sub_0000000140BC5100(blz::function<void(Object_1408783E0&)> fnDamage);   // 0x0000000140BC5100
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 bool sub_0000000140C6BFE0(void*);   // 0x0000000140C6BFE0
 void* UnitGetAdvancedStashProxy(UNIT*);   // 0x0000000140C6C050
 void* StrGetStringById(unsigned short);   // 0x0000000140F44550
@@ -2432,7 +2431,8 @@ void* sub_00000001419E47F0(void*);   // 0x00000001419E47F0
 void sub_00000001419E48F0();   // 0x00000001419E48F0
 blz::vector<blz::string> sub_00000001419F4D40(void*, unsigned char, unsigned char);   // 0x00000001419F4D40
 // iblis: differs it hands back a vector
-int sub_00000001419F50E0(void*, void*);   // 0x00000001419F50E0
+int sub_00000001419F50E0(const char* szPath, const bcFunction<void(int, const char*), 4>& fnChanged);   // 0x00000001419F50E0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_00000001419F5290(void*);   // 0x00000001419F5290
 void* sub_00000001419FA7D0(void*);   // 0x00000001419FA7D0
 bool sub_00000001419FA800(Object_1419FA800*);   // 0x00000001419FA800

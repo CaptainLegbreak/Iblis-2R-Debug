@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a4q2.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 27 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 26 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -39,7 +39,6 @@ struct Object_140F2AC50;
 struct Object_140F2AC50_1;
 struct Object_140F2ADB0;
 struct Object_140F2AF50;
-struct Object_140F2F8A0;
 struct Quest;
 
 enum class Byte : unsigned char {};
@@ -233,16 +232,6 @@ struct Object_140F2ADB0
     char _unk0x00[0x48];
     ROOM* p48;                              // 0x48
 };
-struct Object_140F2F8A0
-{
-    char _unk0x00[0x3];
-    unsigned char n03;                      // 0x03
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0x3];
-    int n08;                                // 0x08
-    char _unk0x0C[0x8];
-    int n14;                                // 0x14
-};
 struct Quest
 {
     char _unk0x00[0x8];
@@ -303,7 +292,6 @@ void ACT4Q2_Callback13_PlayerStartedGame(Object_140F2AC50* pArg1, Object_140F2AC
 static int ACT4Q2_UnitIterate_UpdatePlayerState(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
 static void ACT4Q2_KillAllMonstersInCS(D2GameStrc* pArg1, Object_140F2AF50* pArg2);
 void ACT4Q2_Callback08_MonsterKilled(Quest* pArg1, D2QuestArgStrc* pArg2);
-void sub_0000000140F2F8A0(D2GameStrc** pArg1, unsigned char nArg2);
 
 
 // 0x0000000140F25DD0
@@ -998,18 +986,5 @@ void ACT4Q2_Callback08_MonsterKilled(Quest* pArg1, D2QuestArgStrc* pArg2)
             }
         }
     }
-}
-
-// 0x0000000140F2F8A0
-void sub_0000000140F2F8A0(D2GameStrc** pArg1, unsigned char nArg2)
-{
-    D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(*pArg1, 24);
-#line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
-    BC_ASSERT(pQuestInfo && pQuestInfo->bInThisGame);
-    Object_140F2F8A0* pLocal2 = (Object_140F2F8A0*)(&pQuestInfo->tState);
-    pLocal2->n04 = 1;
-    pLocal2->n03 = 1;
-    pLocal2->n08 = 4;
-    pLocal2->n14 = 1;
 }
 

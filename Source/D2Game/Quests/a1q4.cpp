@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a1q4.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 55 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 54 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -17,20 +17,15 @@
 struct D2Act1Quest4StateStrc;
 struct D2Act1Quest4Strc;
 struct D2EventClockStrc;
-struct D2EventQueueStrc;
-struct D2EventTimeStrc;
 struct D2ItemMatchStrc;
 struct D2NoValueStrc;
 struct D2QuestObjectArgStrc;
-struct D2QuestRewardCallStrc;
-struct D2QuestRewardStrc;
 struct UNIT;
 struct D2GameStrc;
 struct ROOM;
 struct Object_1409F7650_1;
 struct Object_140DA07C0;
 struct Object_140DA52F0;
-struct Object_140E1D750;
 struct Object_140F0F8E0;
 struct Object_140F0FA20;
 struct Object_140F0FAD0;
@@ -89,9 +84,6 @@ struct Object_140F1A570_1;
 struct Object_140F1A7A0;
 struct Object_140F1A7A0_1;
 struct Object_140F1ABE0_1;
-struct Object_140E1D5D0;
-struct Object_140F232B0_1;
-struct Object_140F232B0_2;
 struct Quest;
 struct Unit;
 struct Value_140F19B50;
@@ -176,18 +168,6 @@ struct D2EventClockStrc
     virtual void Slot13();
     virtual long long GetTime();
 };
-struct D2EventQueueStrc
-{
-    char n00;                               // 0x00
-
-    void Post(const char* szName, const D2EventTimeStrc& tTime, const D2QuestRewardCallStrc& tCall);   // 0x0000000140F230D0
-};
-struct D2EventTimeStrc
-{
-    const void* pTime;                      // 0x00
-
-    D2EventTimeStrc(const D2EventTimeStrc& tOther);
-};
 struct D2ItemMatchStrc
 {
     unsigned char n00;                      // 0x00
@@ -217,18 +197,6 @@ struct D2QuestObjectArgStrc
     short n28;                              // 0x28
     char _unk0x2A[0x6];
     unsigned short n30;                     // 0x30
-};
-struct D2QuestRewardCallStrc
-{
-    void* pCall;                            // 0x00
-
-    D2QuestRewardCallStrc(const D2QuestRewardCallStrc& tOther);
-};
-struct D2QuestRewardStrc
-{
-    void* ap00[0x18 / 8];
-
-    D2QuestRewardStrc(int nPlayerGUID, D2GameStrc* ptGame, int& nItemLevel, int& nQuality);   // 0x0000000140F232B0
 };
 struct Object_1409F7650_1
 {
@@ -647,14 +615,6 @@ struct Object_140F1ABE0_1
     char _unk0x00[0x78];
     void* p78;                          // 0x78
 };
-struct Object_140F232B0_1
-{
-    int n00;                            // 0x00
-};
-struct Object_140F232B0_2
-{
-    int n00;                            // 0x00
-};
 struct Quest
 {
     char _unk0x00[0x8];
@@ -687,7 +647,6 @@ struct Value_140F19B50
 
 extern unsigned char g_0000000145D7AF63;   // 0x0000000145D7AF63
 // iblis: differs this file reads it as another type
-extern const char g_0000000145BDCC78[];   // 0x0000000145BDCC78
 extern int g_00000001499EA860[];   // 0x00000001499EA860
 
 
@@ -715,7 +674,6 @@ static int ACT1Q4_UnitIterate_SetPrimaryGoalDoneForPartyMembers(void* pArg1, UNI
 static int ACT1Q4_UnitIterate_SetCompletionFlag(void* pArg1, void* pArg2, void* pArg3);
 static int ACT1Q4_UnitIterate_FindPlayersInTristram(void* pArg1, void* pArg2, void* pArg3);
 unsigned char sub_0000000140F1AD40(D2QuestDataStrc* pArg1);
-void* sub_0000000140F232B0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, Object_140F232B0_1* pArg4, Object_140F232B0_2* pArg5);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -1705,7 +1663,12 @@ void ACT1Q4_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
                 long long nTime = pClock->GetTime();
                 sub_0000000140B99950(pArgs->ptGame);
 #line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a1q4.cpp"
-    (*(D2EventQueueStrc*)&pArgs->ptGame->tEvents).Post(g_0000000145BDCC78, EVENTS_MakeTime(nTime), sub_0000000140F231D0(D2QuestRewardStrc{ ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pArgs->hPlayer, __FILE__, __LINE__), pArgs->ptGame, nItemLevel, nQuality }));
+                pArgs->ptGame->tEvents.emplace_back(blz::piecewise_construct, blz::forward_as_tuple(nTime), blz::forward_as_tuple([nPlayerId = UnitGetIdEx(pArgs->hPlayer, __FILE__, __LINE__), ptGame = pArgs->ptGame, nItemLevel, nQuality](bool)
+                {
+                    UNIT* hPlayer = SUNIT_GetServerUnit(ptGame, 0, nPlayerId);
+                    if (hPlayer)
+                        QUESTS_CreateItem(ptGame, hPlayer, ' nir', nItemLevel, nQuality, 1);
+                }));
             }
         }
         return;
@@ -2249,15 +2212,5 @@ unsigned char sub_0000000140F1AD40(D2QuestDataStrc* pArg1)
     }
     else
         return 1;
-}
-
-// 0x0000000140F232B0
-void* sub_0000000140F232B0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, Object_140F232B0_1* pArg4, Object_140F232B0_2* pArg5)
-{
-    pArg1->n00 = nArg2;
-    pArg1->p08 = pArg3;
-    pArg1->n10 = pArg4->n00;
-    pArg1->n14 = pArg5->n00;
-    return pArg1;
 }
 

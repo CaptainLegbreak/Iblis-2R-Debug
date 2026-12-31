@@ -3,6 +3,7 @@
 // What the files of D2Common/Path share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "bc/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -161,7 +162,8 @@ int sub_00000001409EB1E0(void* pArg1);   // 0x00000001409EB1E0
 bool sub_00000001409EB240(void* pArg1);   // 0x00000001409EB240
 int sub_00000001409EB290(void* pArg1);   // 0x00000001409EB290
 bool sub_00000001409EB2E0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, void* pArg5, void** pArg6);   // 0x00000001409EB2E0
-bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, unsigned int nArg4, D2LinkCollideStrc* pArg5, void* pArg6);   // 0x00000001409EB3D0
+bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, unsigned int nArg4, D2LinkCollideStrc* pArg5, const bcFunction<bool(UNIT*), 128>& fnFound);   // 0x00000001409EB3D0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 bool sub_00000001409EB670(D2DynamicPathStrc* pArg1, D2DynamicPathStrc* pArg2);   // 0x00000001409EB670
 void sub_00000001409EBE70(Object_1409EBE70* pArg1, Object_1409EBE70_1* pArg2, void* pArg3);   // 0x00000001409EBE70
 void sub_00000001409ED5E0(void* pArg1, unsigned char nArg2);   // 0x00000001409ED5E0
@@ -185,7 +187,6 @@ void* sub_00000001409F2290(Object_14091DE30* pArg1, void* pArg2, int nArg3, int 
 void* sub_00000001409F2320(Object_14091DE30* pArg1, void* pArg2, int nArg3, int nArg4);   // 0x00000001409F2320
 void* sub_00000001409F2400(Object_1409F2400* pArg1);   // 0x00000001409F2400
 void* sub_00000001409F2690(Object_1409F1710* pArg1, unsigned long long nArg2);   // 0x00000001409F2690
-bool sub_00000001409F2D60(void* pArg1, void* pArg2);   // 0x00000001409F2D60
 int sub_00000001409F2FF0(void* pTarget, const char* pszFormat, ...);   // 0x00000001409F2FF0
 int sub_00000001409F3040(void* pArg1, const char* pArg2, char* pArg3);   // 0x00000001409F3040
 float sub_00000001409F3520(float fArg1);   // 0x00000001409F3520

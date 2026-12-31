@@ -12,12 +12,8 @@
 
 struct D2Act4Quest3StateStrc;
 struct D2EventClockStrc;
-struct D2EventQueueStrc;
-struct D2EventTimeStrc;
 struct D2ForgeReadyGuardStrc;
 struct D2ForgeReadyStrc;
-struct D2ForgeRewardCallStrc;
-struct D2ForgeRewardStrc;
 struct D2ForgeSoundGuardStrc;
 struct D2ForgeSoundStrc;
 struct D2ItemMatchStrc;
@@ -27,7 +23,6 @@ struct D2QuestObjectArgStrc;
 struct OBJECT_MODE_NEUTRAL;
 struct UNIT;
 struct Object_140DA07C0;
-struct Object_140DA52F0;
 struct Object_140F2B690;
 struct Object_140F2B760_2;
 struct Object_140F2B990;
@@ -57,8 +52,14 @@ typedef bool (*Fn_140F2BA20)(void*);
 struct D2Act4Quest3StateStrc
 {
     short nForgeMode;                       // 0x000
-    char _unk0x002[0xA];
+    char _unk0x002;
+    bool b03;                               // 0x003
+    bool b04;                               // 0x004
+    char _unk0x005[0x3];
+    int n08;                                // 0x008
     int nHits;                              // 0x00C
+    char _unk0x010[0x4];
+    int n14;                                // 0x014
 };
 struct D2EventClockStrc
 {
@@ -78,18 +79,6 @@ struct D2EventClockStrc
     virtual void Slot13();
     virtual long long GetTime();
 };
-struct D2EventQueueStrc
-{
-    char n00;                               // 0x00
-
-    void Post(const char* szName, const D2EventTimeStrc& tTime, const D2ForgeRewardCallStrc& tCall);   // 0x0000000140F2F060
-};
-struct D2EventTimeStrc
-{
-    const void* pTime;                      // 0x00
-
-    D2EventTimeStrc(const D2EventTimeStrc& tOther);
-};
 struct D2ForgeReadyStrc
 {
     D2QuestObjectArgStrc*& pObjectParam;    // 0x00
@@ -105,18 +94,6 @@ struct D2ForgeReadyGuardStrc
     D2ForgeReadyGuardStrc(D2ForgeReadyStrc&& tCallback);   // 0x0000000140F2F390
     ~D2ForgeReadyGuardStrc();   // 0x0000000140F2F4D0
     void Dismiss();   // 0x0000000140F2FB00
-};
-struct D2ForgeRewardCallStrc
-{
-    void* pCall;                            // 0x00
-
-    D2ForgeRewardCallStrc(const D2ForgeRewardCallStrc& tOther);
-};
-struct D2ForgeRewardStrc
-{
-    void* ap00[0x8 / 8];
-
-    D2ForgeRewardStrc(D2GameStrc* ptGame);   // 0x0000000140F2F2C0
 };
 struct D2ForgeSoundStrc
 {
@@ -267,7 +244,6 @@ struct Value_140F2BD30
     unsigned short n00;                            // 0x00
 };
 
-extern const char g_0000000145BDCC78[];   // 0x0000000145BDCC78
 extern unsigned char g_0000000145D7EF8B;   // 0x0000000145D7EF8B
 // iblis: differs this file reads it as another type
 
@@ -337,7 +313,17 @@ int ACT4Q3_OperateHellforge(D2QuestObjectArgStrc* pObjectParam)
     D2EventClockStrc* pClock = sub_0000000140BA3EF0((char*)&pObjectParam->ptGame->eventTable);
     long long nTime = pClock->GetTime();
     sub_0000000140B99950(pObjectParam->ptGame);
-    (*(D2EventQueueStrc*)&pObjectParam->ptGame->tEvents).Post(g_0000000145BDCC78, EVENTS_MakeTime(nTime), sub_0000000140F2F180(D2ForgeRewardStrc(pObjectParam->ptGame)));
+    pObjectParam->ptGame->tEvents.emplace_back(blz::piecewise_construct, blz::forward_as_tuple(nTime), blz::forward_as_tuple([ptGame = pObjectParam->ptGame](bool)
+    {
+        D2QuestDataStrc* pQuestInfo = QUESTS_GetQuestData(ptGame, 24);
+#line 224 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
+        BC_ASSERT(pQuestInfo && pQuestInfo->bInThisGame);
+        D2Act4Quest3StateStrc* pState = (D2Act4Quest3StateStrc*)&pQuestInfo->tState;
+        pState->b04 = true;
+        pState->b03 = true;
+        pState->n08 = 4;
+        pState->n14 = 1;
+    }));
 #line 237 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a4q3.cpp"
     ((void(*)(D2QuestDataStrc*, int, const char*, int))QUESTS_StateDebug)(pQuest, 4, __FILE__, __LINE__);
     pQuest->nStatusFlags = 0;
@@ -437,7 +423,7 @@ static int ACT4Q3_UnitIterate_UpdateQuestStateFlags(D2GameStrc* pArg1, void* pAr
     void* pLocal1 = sub_0000000140BC9360(pArg1, pArg2);
     if (sub_00000001409A5180(pLocal1, 27, 0) == 1 || sub_00000001409A5180(pLocal1, 27, 1) == 1)
         return 0;
-    D2QuestDataStrc_a4q3* pLocal2 = ((D2QuestDataStrc_a4q3*)QUESTS_GetQuestData(pArg1, 24));
+    D2QuestDataStrc_a4q3* pLocal2 = (D2QuestDataStrc_a4q3*)(QUESTS_GetQuestData(pArg1, 24));
     if (pLocal2)
     {
         if (pLocal2->fState == 2)

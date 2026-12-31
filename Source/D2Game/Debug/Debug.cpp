@@ -19,7 +19,6 @@ struct Object_140336000;
 struct Object_14038C1A0;
 struct Object_140877F30;
 struct Object_14090BC00;
-struct DRLG;
 struct D2GameStrc;
 struct Object_140BC50B0;
 struct Object_140BC50B0_1;
@@ -435,13 +434,12 @@ struct List_140BC98F0
 };
 
 // 0x0000000140BC5100
-void sub_0000000140BC5100(void* pArg1)
+void sub_0000000140BC5100(blz::function<void(Object_1408783E0&)> fnDamage)
 {
     for (Object_140BC5100& tLocal4 : *(List_140BC98F0*)g_0000000149E9F2D0)
     {
-        sub_0000000140BC9260(pArg1, &tLocal4);
+        fnDamage(*(Object_1408783E0*)&tLocal4);
     }
-    sub_0000000140BC8A30(pArg1);
 }
 
 // 0x0000000140BC5190
@@ -1188,4 +1186,4 @@ void* sub_0000000140BC9B00(Object_140BC9B00_1* pArg1, Object_140BC9B00_2* pArg2,
     return pArg2;
 }
 
-// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140BC7E60, 0x0000000140BC83A0, 0x0000000140BC8640, 0x0000000140BC9910
+// Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140BC83A0, 0x0000000140BC8640, 0x0000000140BC9910

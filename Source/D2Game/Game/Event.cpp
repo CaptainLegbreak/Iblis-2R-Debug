@@ -15,7 +15,6 @@
 struct D2EventTimerQueueStrc;
 struct D2EventTimerStrc;
 struct D2GameStrc;
-struct IAllocator;
 struct Object_140C94E70;
 struct Object_140C94E70_2;
 struct Object_140C95080_1;
@@ -238,7 +237,7 @@ void EVENT_DeleteEvent(D2GameStrc* pArg1, UNIT* hUnit, int eEventType, int nArg4
 }
 
 // 0x0000000140C94B50
-void sub_0000000140C94B50(D2GameStrc* pArg1, void* hUnit, int eEventType, void* pArg4)
+void sub_0000000140C94B50(D2GameStrc* pArg1, void* hUnit, int eEventType, const bcFunction<bool(unsigned int, unsigned int, unsigned int), 64>& fnMatches)
 {
 #line 379 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
     BC_ASSERT_TEXT(eEventType != 14, "eEventType != EVENT_CALLBACK");
@@ -248,7 +247,7 @@ void sub_0000000140C94B50(D2GameStrc* pArg1, void* hUnit, int eEventType, void* 
         D2EventTimerStrc* pLocal2 = pLocal1->pNext;
 #line 384 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Game\\Event.cpp"
         BC_ASSERT_TEXT((*(void**)&pLocal1->hUnit) == hUnit, "ptEvent->hUnit == hUnit");
-        if (pLocal1->n00 == eEventType && sub_0000000140C98710(pArg4, pLocal1->an18[0], pLocal1->an18[1], pLocal1->an18[2]))
+        if (pLocal1->n00 == eEventType && fnMatches(pLocal1->an18[0], pLocal1->an18[1], pLocal1->an18[2]))
             sub_0000000140C957A0(pArg1, pLocal1);
         pLocal1 = pLocal2;
     }

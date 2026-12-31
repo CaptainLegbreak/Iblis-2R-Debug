@@ -1,8 +1,9 @@
 // Source/D2Client/UI/ChronicleCommon.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 22 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "intrin.h"
 #include "D2R/GlobalInitParams.h"
 #include "D2R/Records.h"
@@ -18,8 +19,6 @@ struct D2InventoryStrc;
 struct Object_1404AAC70;
 struct Object_14055F7C0;
 struct Object_140732E40_1;
-struct Object_1407338C0;
-struct Object_1407338C0_1;
 struct Object_1407338C0_3;
 struct Object_140733AA0;
 struct Object_140734C80;
@@ -38,14 +37,6 @@ struct Object_140732E40_1
     char _unk0x31[0x40F];
     unsigned char n440;                 // 0x440
     char _unk0x441[0x3FF];
-};
-struct Object_1407338C0
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_1407338C0_1
-{
-    char _unk0x00[0x28];
 };
 struct Object_1407338C0_3
 {
@@ -102,7 +93,6 @@ extern char g_0000000149E8D888[];   // 0x0000000149E8D888
 static int sub_0000000140733EB0();
 static void* sub_0000000140734BD0(Object_140671760* pArg1, Object_140671760* pArg2, int nArg3);
 static void* sub_0000000140734DE0(Object_140734DE0* pArg1, short* pArg2, unsigned char* pArg3);
-void sub_00000001407355C0_FreeItem(void* pContext, UNIT* pItem);
 static int sub_00000001407357F0(Object_1407357F0* pArg1, Object_140671760* pArg2);
 
 
@@ -283,12 +273,37 @@ void* sub_00000001407338C0(Object_140732E40* pArg1, int nArg2, int nArg3, int nA
     }
     unsigned char nLocal1 = GetGlobalInitParams().gameVersion;
     UNIT* pLocal2 = (UNIT*)CreateUnit(nLocal1, 4);
-    Object_1407338C0 tLocal3 = {};
-    Object_1407338C0_1 tLocal4;
-    sub_0000000140734510(&tLocal4, tLocal3.n00);
     Object_140732E40 tLocal5;
-    sub_0000000140734370((Object_140732E40*)(&tLocal5), pLocal2, &tLocal4);
-    sub_0000000140735290(&tLocal4);
+    sub_0000000140734370((Object_140732E40*)(&tLocal5), pLocal2, [](UNIT* hItem)
+    {
+        D2InventoryStrc* pInventory = UnitGetInventoryEx(hItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp", 158);
+        if (pInventory)
+        {
+            UNIT* pEntry = INVENTORY_GetFirstItem(pInventory);
+            while (pEntry)
+            {
+                UNIT* pChild = INVENTORY_UnitIsItem(pEntry);
+                if (!pChild)
+                {
+                    break;
+                }
+
+                pEntry = ItemGetNextItem(pEntry);
+                sub_0000000140911060_FreeStats(pChild);
+                UnitFreeStaticPath(pChild);
+                ItemDataFree(pChild);
+                sub_00000001409F6330_FreeUnit(pChild);
+            }
+        }
+
+        if (!ITEMSIsA(hItem, 0x4B))
+        {
+            sub_0000000140911060_FreeStats(hItem);
+            UnitFreeStaticPath(hItem);
+            ItemDataFree(hItem);
+            sub_00000001409F6330_FreeUnit(hItem);
+        }
+    });
     sub_0000000140A3EF00(pLocal2);
     sub_00000001409FF310(pLocal2);
     sub_0000000140910DA0(pLocal2, 0, nullptr, nullptr);
@@ -397,9 +412,9 @@ void* sub_0000000140734330(Object_140732E40* pArg1, void* pArg2)
 }
 
 // 0x0000000140734370
-void* sub_0000000140734370(Object_140732E40* pArg1, void* pArg2, void* pArg3)
+void* sub_0000000140734370(Object_140732E40* pArg1, void* pArg2, blz::function<void(UNIT*)>&& fnFree)
 {
-    sub_0000000140734EF0(pArg1, sub_0000000140734D60(pArg3));
+    sub_0000000140734EF0(pArg1, &blz::move(fnFree));
     pArg1->m_pointer = pArg2;
     return pArg1;
 }
@@ -468,9 +483,7 @@ void sub_00000001407352C0(Object_140732E40* pArg1)
 {
     if (pArg1->m_pointer)
     {
-        void* pLocal1 = sub_0000000140735FA0(pArg1);
-        void* pLocal2 = pArg1->m_pointer;
-        sub_0000000140735840(pLocal1, pLocal2);
+        (*(const blz::function<void(UNIT*)>*)sub_0000000140735FA0(pArg1))((UNIT*)pArg1->m_pointer);
     }
     sub_0000000140735210(pArg1);
 }
@@ -487,38 +500,6 @@ void* sub_0000000140735370(Object_140732E40* pArg1)
 #line 219 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\mem_unique_ptr.h"
     BC_ASSERT_TEXT(pArg1->m_pointer, "m_pointer");
     return pArg1->m_pointer;
-}
-
-// 0x00000001407355C0
-void sub_00000001407355C0_FreeItem(void* pContext, UNIT* pItem)
-{
-    D2InventoryStrc* pInventory = UnitGetInventoryEx(pItem, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\ChronicleCommon.cpp", 158);
-    if (pInventory)
-    {
-        UNIT* pEntry = INVENTORY_GetFirstItem(pInventory);
-        while (pEntry)
-        {
-            UNIT* pChild = INVENTORY_UnitIsItem(pEntry);
-            if (!pChild)
-            {
-                break;
-            }
-
-            pEntry = ItemGetNextItem(pEntry);
-            sub_0000000140911060_FreeStats(pChild);
-            UnitFreeStaticPath(pChild);
-            ItemDataFree(pChild);
-            sub_00000001409F6330_FreeUnit(pChild);
-        }
-    }
-
-    if (!ITEMSIsA(pItem, 0x4B))
-    {
-        sub_0000000140911060_FreeStats(pItem);
-        UnitFreeStaticPath(pItem);
-        ItemDataFree(pItem);
-        sub_00000001409F6330_FreeUnit(pItem);
-    }
 }
 
 // 0x0000000140735760

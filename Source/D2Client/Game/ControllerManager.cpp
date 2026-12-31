@@ -12,6 +12,7 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include <cmath>
 #include <xmmintrin.h>
 #include "bc/assert.h"
+#include "blz/functional.h"
 #include "intrin.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
@@ -51,8 +52,6 @@ struct Object_14038FF10;
 struct Object_140391BE0;
 struct Object_1403DC950;
 struct Object_140512E70_1;
-struct Object_14051D540_2;
-struct Object_14051D540_4;
 struct Object_14051D8E0_1;
 struct Object_14051D8E0_2;
 struct Object_14051DE20_5;
@@ -147,14 +146,6 @@ struct Object_1405309A0;
 struct Object_140530C70;
 struct Object_140530D50;
 struct Object_140530EF0;
-struct Object_140531290;
-struct Object_140531290_2;
-struct Object_140531290_3;
-struct Object_140531290_4;
-struct Object_140531290_5;
-struct Object_140531290_6;
-struct Object_140531290_7;
-struct Object_140531290_8;
 struct Object_140531D80;
 struct Object_140531D80_1;
 struct Object_140531D80_2;
@@ -183,17 +174,11 @@ struct Object_140534BF0_2;
 struct Object_140534D20;
 struct Object_140534D20_3;
 struct Object_140534DF0_3;
-struct Object_140535470;
 struct Object_1405354A0;
 struct Object_140535520;
-struct Object_1405E5BD0_3;
-struct Object_1405E5BD0_4;
-struct Object_1405E6090_3;
 struct Object_1405EF310;
 struct Object_1405EF340;
-struct Object_1405EF740_1;
 struct Object_1409D5AE0;
-struct Object_141321170_1404270D0;
 struct Object_1419C9270;
 struct Object_1419FC8B0_1;
 struct Owner_1407DE680;
@@ -362,26 +347,12 @@ struct Object_14051E700_5
     unsigned char n0C;                      // 0x0C
     char _unk0x0D[0xF];
 };
-struct Object_140535470
-{
-    char _unk0x00[0xF8];
-    unsigned char nF8;                      // 0xF8
-    char _unk0xF9[0xDF];
-    unsigned char n1D8;                     // 0x1D8
-    char _unk0x1D9[0x37];
-};
 struct Object_14052B6D0
 {
     void* p00;                              // 0x00
     void* p08;                              // 0x08
     unsigned char n10;                      // 0x10
     char _unk0x11[0x7];
-};
-struct Object_14051D540_2
-{
-};
-struct Object_14051D540_4
-{
 };
 struct Object_14051D8E0_1
 {
@@ -985,77 +956,6 @@ struct Object_140530EF0
     char _unk0x1761[0xF7];
     unsigned char n1858;                    // 0x1858
 };
-struct Object_140531290_2
-{
-    char _unk0x00[0x8];
-};
-struct Object_140531290_3
-{
-    char _unk0x00[0x8];
-};
-struct Object_140531290_4
-{
-    char _unk0x00[0x8];
-};
-struct Object_140531290_5
-{
-    char _unk0x00[0x8];
-};
-struct Object_140531290_6
-{
-    char _unk0x00[0x8];
-};
-struct Object_140531290_7
-{
-    char _unk0x00[0x8];
-};
-struct Object_140531290_8
-{
-    char _unk0x00[0x28];
-};
-#pragma pack(push, 1)
-struct Object_140531290
-{
-    unsigned char n00;                      // 0x00
-    unsigned char n01;                      // 0x01
-    unsigned char n02;                      // 0x02
-    char _unk0x03[0x1];
-    Object_140531290_2 t04;                 // 0x04
-    Object_140531290_3 t0C;                 // 0x0C
-    unsigned char n14;                      // 0x14
-    char _unk0x15[0x3];
-    int n18;                                // 0x18
-    int n1C;                                // 0x1C
-    unsigned char n20;                      // 0x20
-    char _unk0x21[0x3];
-    int n24;                                // 0x24
-    int n28;                                // 0x28
-    unsigned char n2C;                      // 0x2C
-    char _unk0x2D[0x7];
-    unsigned char n34;                      // 0x34
-    char _unk0x35[0x7];
-    int n3C;                                // 0x3C
-    int n40;                                // 0x40
-    unsigned char n44;                      // 0x44
-    char _unk0x45[0x3];
-    int n48;                                // 0x48
-    int n4C;                                // 0x4C
-    int n50;                                // 0x50
-    Object_140531290_4 t54;                 // 0x54
-    char _unk0x5C[0x4];
-    Object_140531290_5 t60;                 // 0x60
-    int n68;                                // 0x68
-    unsigned char n6C;                      // 0x6C
-    unsigned char n6D;                      // 0x6D
-    char _unk0x6E[0x2];
-    Object_140531290_6 t70;                 // 0x70
-    unsigned char n78;                      // 0x78
-    char _unk0x79[0x7];
-    Object_140531290_7 t80;                 // 0x80
-    int n88;                                // 0x88
-    Object_140531290_8 t8C;                 // 0x8C
-};
-#pragma pack(pop)
 struct Object_140531D80
 {
     char _unk0x00[0x26E8];
@@ -1189,11 +1089,6 @@ struct Object_1405354A0
 struct Object_140535520
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_141321170_1404270D0
-{
-    ~Object_141321170_1404270D0();   // 0x00000001404270D0
-    void* _unk0x00[1];
 };
 struct Owner_1407DE680
 {
@@ -1356,10 +1251,10 @@ struct Object_1405256A0_1
     ControllerSkillDataList m_customSkillData;   // 0x26E8
 };
 // 0x000000014051D540
-void sub_000000014051D540(Object_14040F760* pArg1)
+void Object_14040F760::Init()
 {
 #line 55 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\ControllerManager.cpp"
-    BC_ASSERT_TEXT(!pArg1->m_initialized, "!m_initialized", "Controller manager is being initialized more than once.");
+    BC_ASSERT_TEXT(!m_initialized, "!m_initialized", "Controller manager is being initialized more than once.");
     Object_140530E30 tLocal1;
     tLocal1.n00 = 0;
     tLocal1.n01 = 0;
@@ -1389,40 +1284,33 @@ void sub_000000014051D540(Object_14040F760* pArg1)
     sub_0000000140535610(&tLocal1.n80);
     tLocal1.n88 = 0;
     sub_0000000140520A30(&tLocal1.n8C);
-    ControllerUserList* pLocal2 = &pArg1->m_users;
+    ControllerUserList* pLocal2 = &m_users;
     sub_00000001405354E0(pLocal2, &tLocal1);
     sub_0000000140530E30((Object_140530E30*)(&tLocal1));
-    sub_0000000140521380((Object_14040F760*)pArg1);
-    sub_0000000140521AB0((Object_14040F760*)pArg1);
-    sub_00000001403558F0((Object_1403558F0*)(&tLocal1.nF0), (void*)"data/hd/global/excel/controllersettings.json");
-    Object_14051D540_2 tLocal3 = {};
-    sub_0000000140529060(&tLocal1.n1F8, &tLocal3);
-    void* pLocal4 = sub_00000001419855E0();
-    ((Streamer*)pLocal4)->Request(*(FileRequest*)&tLocal1.nF0, 1);
-    ((Object_141321170_1404270D0*)(&tLocal1.nF0))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
-    sub_00000001403558F0((Object_1403558F0*)(&tLocal1.n220), (void*)"data/hd/global/excel/controllerskillsettings.json");
-    Object_14051D540_4 tLocal6 = {};
-    sub_00000001405290B0(&tLocal1.n328, &tLocal6);
-    void* pLocal7 = sub_00000001419855E0();
-    ((Streamer*)pLocal7)->Request(*(FileRequest*)&tLocal1.n220, 1);
-    ((Object_141321170_1404270D0*)(&tLocal1.n220))->Object_141321170_1404270D0::~Object_141321170_1404270D0();
-    sub_00000001405EF310((Object_1405EF310*)(&pArg1->n1918));
+    sub_0000000140521380((Object_14040F760*)this);
+    sub_0000000140521AB0((Object_14040F760*)this);
+    {
+        FileRequest tRequest("data/hd/global/excel/controllersettings.json");
+        tRequest.onChanged = [](const StreamedFilePtr&)
+        {
+            g_0000000149965120 = true;
+        };
+        ((Streamer*)sub_00000001419855E0())->Request(tRequest, 1);
+    }
+    {
+        FileRequest tRequest("data/hd/global/excel/controllerskillsettings.json");
+        tRequest.onChanged = [](const StreamedFilePtr&)
+        {
+            g_0000000149965121 = true;
+        };
+        ((Streamer*)sub_00000001419855E0())->Request(tRequest, 1);
+    }
+    sub_00000001405EF310((Object_1405EF310*)(&n1918));
     void* pLocal9 = sub_0000000140507350(sub_0000000140A2E750());
-    Object_14052EAB0 tLocal11;
-    void* pLocal10 = &tLocal11;
-    void* pLocal12 = pArg1;
-    void* pLocal13 = (void*)sub_0000000140525A10;
-    sub_0000000140528E40(&tLocal1.nC0, sub_000000014052DB20(pLocal10, &pLocal13, &pLocal12, g_0000000145C2158F));
-    pArg1->p39C10 = sub_0000000140533BC0(pLocal9, &tLocal1.nC0);
-    sub_0000000140505160(&tLocal1.nC0);
-    pArg1->m_initialized = 1;
+    p39C10 = sub_0000000140533BC0(pLocal9, blz::bind(&Object_14040F760::sub_0000000140525A10, this, blz::placeholders::_1));
+    m_initialized = 1;
 }
 
-struct List_140535170
-{
-    Object_140535470* begin();   // 0x0000000140535170
-    Object_140535470* end();   // 0x0000000140535470
-};
 
 struct List_14051AD20
 {
@@ -2574,11 +2462,6 @@ struct Object_1403558F0_in21AB0
 struct Object_140521AB0_2
 {
     long long _unk0x00[12];
-};
-struct sub_0000000140535250_Vector
-{
-    void sub_0000000140535250();   // 0x0000000140535250
-    void* _unk0x00[1];
 };
 extern void* g_0000000149965130;   // 0x0000000149965130
 void* View(Object_14035E5A0*, void*);   // 0x000000014035E6F0
@@ -5085,4 +4968,4 @@ void* sub_0000000140535520(Object_140535520* pArg1, void* pArg2)
     return sub_000000014052DE70(&pArg1->n00, (void*)16, pArg2);
 }
 
-// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0, 0x0000000140535250
+// Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: , 0x0000000140530D10, 0x0000000140531960, 0x00000001405319C0, 0x0000000140531AA0, 0x0000000140531B00, 0x0000000140531B60, 0x0000000140531BC0

@@ -11,7 +11,8 @@ struct string_view
 
     explicit string_view(const char* text); // 0x0000000140384160
     // iblis: differs a constructor
-    string_view(const string_view& other);
+    string_view(const string_view& other);  // 0x0000000140384120
+    // iblis: differs a constructor
 };
 }
 

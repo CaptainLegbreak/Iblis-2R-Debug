@@ -19,6 +19,7 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct Object_1408783E0;
 struct Array_140DAFA20;
 struct Buffer;
 struct DRLG_ROOM;
@@ -59,7 +60,8 @@ int DEBUG_GetMonsterCount();   // 0x0000000140BC4EA0
 void* sub_0000000140BC4F70(unsigned char nArg1, int nArg2, int nArg3);   // 0x0000000140BC4F70
 void sub_0000000140BC5050(void* pArg1);   // 0x0000000140BC5050
 void* sub_0000000140BC50B0();   // 0x0000000140BC50B0
-void sub_0000000140BC5100(void* pArg1);   // 0x0000000140BC5100
+void sub_0000000140BC5100(blz::function<void(Object_1408783E0&)> fnDamage);   // 0x0000000140BC5100
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140BC5190(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5);   // 0x0000000140BC5190
 void sub_0000000140BC5310(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, void* pArg6);   // 0x0000000140BC5310
 void sub_0000000140BC54A0(D2GameStrc* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7, void* pArg8, Object_140BC19B0* pArg9, int nArg10);   // 0x0000000140BC54A0

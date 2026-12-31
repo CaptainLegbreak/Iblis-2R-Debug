@@ -7,6 +7,9 @@
 
 namespace blz
 {
+// a member function: the first argument is the object
+template <class R, class C, class... Params, class T, class... Args>
+R invoke(R (C::*f)(Params...), T&& object, Args&&... args) { return ((*blz::forward<T>(object)).*f)(blz::forward<Args>(args)...); }
 template <class F, class... Args>
 decltype(auto) invoke(F&& f, Args&&... args) { return static_cast<F&&>(f)(blz::forward<Args>(args)...); }
 

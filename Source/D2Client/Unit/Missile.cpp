@@ -1,5 +1,5 @@
 // Source/D2Client/Unit/Missile.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 197 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 195 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -48,12 +48,10 @@ struct Object_14062E040;
 struct Object_14062E910;
 struct Object_14062F210;
 struct Object_140630E10;
-struct Object_1406317F0_1;
 struct Object_140637E60;
 struct Object_140637ED0;
 struct Object_140638820_1;
 struct Object_140638820_2;
-struct Object_140639AB0;
 struct Object_14063A470;
 struct Object_14063A470_1;
 struct Object_14063A930_3;
@@ -345,10 +343,6 @@ struct Object_14062F210
 {
     int _unk0x00[3];
 };
-struct Object_1406317F0_1
-{
-    void* _unk0x00[6];
-};
 struct Object_140637E60
 {
     int n00;                            // 0x00
@@ -367,11 +361,6 @@ struct Object_140638820_1
 struct Object_140638820_2
 {
     void* _unk0x00[2];
-};
-struct Object_140639AB0
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
 };
 struct Object_14063A470
 {
@@ -530,8 +519,6 @@ int sub_00000001406317B0(UNIT* pMissile, UNIT* pTarget);
 static int sub_00000001406318C0(UNIT* pArg1);
 static void sub_0000000140631990(void* pArg1);
 static void sub_0000000140631A70(UNIT* pArg1, UNIT* pArg2);
-static int sub_00000001406393D0(void** pArg1, UNIT* pArg2);
-bool sub_0000000140639AB0(Object_140639AB0* pArg1, void* pArg2);
 
 extern "C" void* memset(void*, int, unsigned long long);
 
@@ -7295,15 +7282,26 @@ int sub_00000001406317B0(UNIT* pMissile, UNIT* pTarget)
 void sub_00000001406317F0(void* pArg1, float fArg2)
 {
     void* pLocal1 = sub_000000014039A770((UNIT*)pArg1);
-    void* pLocal2;
-    sub_0000000140638AC0(&pLocal2, &pLocal1);
+    auto fnFindTarget = [pLocal1](UNIT* hMissile)
+    {
+        void* pLocal6 = sub_0000000140631590(hMissile);
+        if (pLocal6)
+            return 1;
+        int nLocal2 = sub_00000001409F5770(hMissile);
+        int nLocal3 = sub_00000001409F57A0(hMissile);
+        int nLocal4 = sub_0000000140AF13C0(hMissile);
+        UNIT* pLocal5 = (UNIT*)SKILLS_ScanFindUnit(pLocal1, nLocal2, nLocal3, nLocal4, 3, -1, nullptr);
+        if (pLocal5)
+        {
+            MISSILE_SetHomeType(hMissile, pLocal5);
+            D2Common_10235_PATH_UpdateRiderPath(hMissile, pLocal5);
+            return 1;
+        }
+        return 0;
+    };
     int nLocal3 = UnitGetMode((UNIT const*)pArg1);
     int nLocal4 = ((Object_14061C070*)g_0000000149970990)[nLocal3].n08;
-    void* pLocal5 = pLocal1;
-    Object_1406317F0_1 tLocal7;
-    void* pLocal6 = &tLocal7;
-    void* pLocal8 = sub_00000001406380D0(pLocal6, pLocal2);
-    sub_0000000140AF5E40((UNIT*)pArg1, nLocal4, pLocal8, pLocal5);
+    sub_0000000140AF5E40((UNIT*)pArg1, nLocal4, fnFindTarget, pLocal1);
     sub_00000001406315F0((UNIT*)pArg1, fArg2);
 }
 
@@ -7446,33 +7444,6 @@ void* sub_0000000140638820(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
         sub_0000000140638130(pArg2, sub_0000000140638F00(&tLocal11, tLocal7.p00), &nLocal10);
         return pArg2;
     }
-}
-
-// 0x00000001406393D0
-static int sub_00000001406393D0(void** pArg1, UNIT* pArg2)
-{
-    void* pLocal1 = sub_0000000140631590(pArg2);
-    if (pLocal1)
-        return 1;
-    int nLocal2 = sub_00000001409F5770(pArg2);
-    int nLocal3 = sub_00000001409F57A0(pArg2);
-    int nLocal4 = sub_0000000140AF13C0(pArg2);
-    UNIT* pLocal5 = (UNIT*)SKILLS_ScanFindUnit(*pArg1, nLocal2, nLocal3, nLocal4, 3, -1, nullptr);
-    if (pLocal5)
-    {
-        MISSILE_SetHomeType(pArg2, pLocal5);
-        D2Common_10235_PATH_UpdateRiderPath(pArg2, pLocal5);
-        return 1;
-    }
-    return 0;
-}
-
-// 0x0000000140639AB0
-bool sub_0000000140639AB0(Object_140639AB0* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_0000000140639E30(&pArg1->n08);
-    void* pLocal2 = *(void**)sub_0000000140638720(pArg2);
-    return sub_00000001406393D0((void**)pLocal1, (UNIT*)pLocal2) ? true : false;
 }
 
 // 0x000000014063A470

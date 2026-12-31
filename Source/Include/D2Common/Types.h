@@ -23,7 +23,6 @@ struct Object_140903950;
 struct Object_140903C20;
 struct Object_140903D10;
 struct Object_140906EB0;
-struct Object_140909580;
 struct ROOM;
 struct Object_14090C150;
 struct Object_14090C2A0;
@@ -2139,12 +2138,6 @@ struct Object_140A811B0
     void* p00;                              // 0x00
     long long n08;                          // 0x08
     unsigned char n10;                      // 0x10
-};
-
-struct Object_140909580
-{
-    unsigned char m_func;                   // 0x00
-    char _unk0x01[0x27];
 };
 
 struct D2DrlgVertexStrc

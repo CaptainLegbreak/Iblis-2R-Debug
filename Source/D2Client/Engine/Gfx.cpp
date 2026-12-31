@@ -124,7 +124,6 @@ struct Object_1405F45D0_2;
 struct Object_1409D7940_3;
 struct Object_1409D7940_4;
 struct Object_1409D7940_5;
-struct Object_141321170_1404270D0;
 struct Object_14379ECC0;
 struct Object_143EACD00;
 struct Registry_1409A3300;
@@ -763,11 +762,6 @@ struct Object_14054BD70_1
 struct Object_14054BD70_2
 {
     char _unk0x00[0x10];
-};
-struct Object_141321170_1404270D0
-{
-    ~Object_141321170_1404270D0();   // 0x00000001404270D0
-    void* _unk0x00[1];
 };
 struct Temp
 {

@@ -1,5 +1,5 @@
 // Source/D2Game/Game/Clients.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 122 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 121 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -7,6 +7,7 @@
 #include <new>
 #include <intrin.h>
 #include "bc/assert.h"
+#include "blz/algorithm.h"
 #include "D2R/Records.h"
 #include "D2R/Game.h"
 #include "D2R/TableRows.h"
@@ -19,7 +20,6 @@
 
 struct Buffer;
 struct Classic;
-struct D2ClientFunction;
 struct D2ClientIterator;
 struct D2ClientTable;
 struct D2HotkeyStrc;
@@ -89,7 +89,6 @@ struct Object_140C8AA30;
 struct Object_140C8AA30_1;
 struct Object_140C8AD80;
 struct Object_140C8AD80_1;
-struct Object_140C8AE50;
 struct Object_140C8B4F0;
 struct Object_140C8BA80;
 struct Object_14093F4F0;
@@ -104,16 +103,15 @@ enum class Byte : unsigned char {};
 typedef unsigned long long size_t;
 
 typedef void (*Fn_140C86120)(void*, void*);
-struct D2ClientFunction
-{
-    char ab00[32];                          // 0x00
-    void* p20;                              // 0x20
-
-    D2ClientFunction(const D2ClientFunction& tOther);   // 0x0000000140C8B2D0
-    ~D2ClientFunction();   // 0x0000000140C8B890
-};
 struct D2ClientIterator
 {
+    int& operator*() const;                 // 0x000000014055E020
+    // iblis: differs a member of the class
+    D2ClientIterator& operator++();         // 0x0000000140477EB0
+    // iblis: differs a member of the class
+    bool operator!=(const D2ClientIterator& tOther) const;   // 0x0000000140477760
+    // iblis: differs a member of the class
+
     void* ap00[3];                          // 0x00
 };
 struct D2ClientTable
@@ -390,10 +388,6 @@ struct Object_140C8AA30
 struct Object_140C8AD80_1
 {
     char _unk0x00[0x18];
-};
-struct Object_140C8AE50
-{
-    int n00;                            // 0x00
 };
 struct Object_140C8B4F0
 {
@@ -1361,9 +1355,9 @@ bool ClientGetQueuedPacketData(SCLIENT* pArg1, Object_140C849A0_1* pArg2, Object
 }
 
 // 0x0000000140C84A10
-void sub_0000000140C84A10_ForEachClient(const D2ClientFunction& pfnCallback)
+void sub_0000000140C84A10_ForEachClient(const blz::function<void(int)>& pfnCallback)
 {
-    ((D2ClientFunction(*)(D2ClientIterator, D2ClientIterator, D2ClientFunction))sub_0000000140C8AE50)((*(D2ClientTable*)g_0000000149EA98E0).begin(), (*(D2ClientTable*)g_0000000149EA98E0).end(), pfnCallback);
+    blz::for_each((*(D2ClientTable*)g_0000000149EA98E0).begin(), (*(D2ClientTable*)g_0000000149EA98E0).end(), pfnCallback);
 }
 
 // 0x0000000140C84B60
@@ -2521,19 +2515,6 @@ void* sub_0000000140C8AD80(Object_140C8AD80* pArg1)
     sub_0000000140385710(pLocal2);
     ++pArg1->n08;
     return pLocal1;
-}
-
-// 0x0000000140C8AE50
-void* sub_0000000140C8AE50(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
-{
-    for (; sub_0000000140477760(pArg2, pArg3); sub_0000000140477EB0(pArg2))
-    {
-        int nLocal1 = ((Object_140C8AE50*)sub_000000014055E020(pArg2))->n00;
-        sub_0000000140C8D7C0(pArg4, nLocal1);
-    }
-    sub_0000000140C8B280(pArg1, pArg4);
-    sub_0000000140C8B890(pArg4);
-    return pArg1;
 }
 
 // 0x0000000140C8B4F0

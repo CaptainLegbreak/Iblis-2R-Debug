@@ -1,7 +1,9 @@
 // Source/D2Client/UI/Widgets/SoundOptionsPanel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 6 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
+#include "blz/vector.h"
+#include "blz/function.h"
 #include <new>
 #include "D2Client/WidgetsPrivate.h"
 #include "D2Client/Types.h"
@@ -10,12 +12,9 @@
 
 struct Buffer;
 struct Object_143EE2A40;
-struct Object_143EE2A40_1;
-struct Object_143EFAB50;
 struct Object_143EFB9E0;
 struct Object_143EFB9E0_1;
 struct Object_143EFBFD0;
-struct Object_143EFC460;
 struct Object_143EFD590_1;
 
 
@@ -26,14 +25,6 @@ struct Buffer
 struct Object_143EE2A40
 {
     void* p00;                              // 0x00
-};
-struct Object_143EE2A40_1
-{
-    char _unk0x00[0x88];
-};
-struct Object_143EFAB50
-{
-    void* _unk0x00[5];
 };
 struct Object_143EFB9E0
 {
@@ -47,11 +38,6 @@ struct Object_143EFBFD0
 {
     char _unk0x00[0x90];
 };
-struct Object_143EFC460
-{
-    void* p00;                              // 0x00
-    unsigned char n08;                      // 0x08
-};
 struct Object_143EFD590_1
 {
     void* _unk0x00[3];
@@ -60,17 +46,50 @@ struct Object_143EFD590_1
 extern char g_00000001489B8A98[];   // 0x00000001489B8A98
 
 
-void sub_0000000143EFC460(Object_143EFC460* pArg1, OptionsPanel* pArg2);
 
+
+typedef blz::function<void(OptionsPanel&)> D2OptionCallback;
+typedef blz::vector<const char*> D2SettingNames;
+struct D2VolumeOptions
+{
+    D2OptionCallback sub_0000000143EFAB50(void* pArg3, D2SettingNames tNames);   // 0x0000000143EFAB50
+    // iblis: differs a member function
+
+    char n00;                               // 0x00
+};
 
 // 0x0000000143EFAB50
-void* sub_0000000143EFAB50(void* pArg1, void* pArg2, void* pArg3, void* pArg4)
+D2OptionCallback D2VolumeOptions::sub_0000000143EFAB50(void* pArg3, D2SettingNames tNames)
 {
-    Object_143EFAB50 tLocal1;
-    Object_143EFAB50* pLocal2 = &tLocal1;
-    sub_0000000143EFB240(pArg2, sub_0000000143EFBAC0(pLocal2, &pArg3, pArg4));
-    sub_0000000140587B00(pArg4);
-    return pArg2;
+    return [pArg3, tNames](OptionsPanel& tPanel)
+    {
+            int nLocal1 = pArg3 ? sub_0000000142A47E70(pArg3) : 100;
+            for (const char* pLocal5 : tNames)
+            {
+                D2StringViewStrc tLocal6;
+                D2StringViewStrc* pLocal7 = &tLocal6;
+                Object_143EFC460_2* pLocal8 = (Object_143EFC460_2*)sub_0000000143EDE720((&tPanel), sub_0000000140384160((Object_140384160*)pLocal7, (void*)pLocal5));
+                if (pLocal8)
+                {
+                    int nLocal9 = 100;
+                    Buffer tLocal10;
+                    sub_000000014144B080(&tLocal10, sub_000000014044E550(pLocal8->p90), (void*)" Previous Value");
+                    sub_00000001419C66D0(c_str(&tLocal10), &nLocal9);
+                    nLocal9 = *(int*)sub_00000001430C33D0(&nLocal9, &nLocal1);
+                    void* pLocal11 = pLocal8->p90;
+                    sub_0000000142A48630(pLocal11, nLocal9);
+                    void* pLocal12 = &pLocal8->nC0;
+                    sub_0000000143EE41B0(pLocal12, (&tPanel));
+                    void* pLocal13 = sub_0000000143EE1400((&tPanel), c_str(&pLocal8->n98));
+                    if (pLocal13)
+                    {
+                        sub_0000000141698040(pLocal13, nLocal1);
+                        sub_0000000141697CE0(pLocal13, nLocal9, 1, 1);
+                    }
+                    ((void(*)(Buffer&))FreeBuffer)(tLocal10);
+                }
+            }
+    };
 }
 
 // 0x0000000143EFB9E0
@@ -87,49 +106,11 @@ void sub_0000000143EFB9E0(void* pArg1, Object_143EFB9E0* pArg2, void* pArg3)
 void* sub_0000000143EFBFD0(Object_143EE2A40* pArg1, void* pArg2, void* pArg3)
 {
     Object_143EFBFD0 tLocal1;
-    Object_143EE2A40_1 tLocal2;
-    tLocal2 = *(Object_143EE2A40_1*)sub_0000000140355B70(&tLocal1, c_str(pArg2));
-    sub_0000000143EE2A40(pArg1, &tLocal2, pArg3, pArg2);
+    ((D2OptionStrc*)pArg1)->D2OptionStrc::D2OptionStrc(*(D2WidgetEventStrc*)sub_0000000140355B70(&tLocal1, c_str(pArg2)), pArg3, *(const blz::string*)pArg2);
     pArg1->p00 = g_00000001489B8A98;
     return pArg1;
 }
 
-struct List_14058AEF0
-{
-    void** begin();   // 0x000000014058AEF0
-    void** end();   // 0x000000014058B0D0
-};
-
-// 0x0000000143EFC460
-void sub_0000000143EFC460(Object_143EFC460* pArg1, OptionsPanel* pArg2)
-{
-    int nLocal1 = pArg1->p00 ? sub_0000000142A47E70(pArg1->p00) : 100;
-    for (void* pLocal5 : *(List_14058AEF0*)&pArg1->n08)
-    {
-        D2StringViewStrc tLocal6;
-        D2StringViewStrc* pLocal7 = &tLocal6;
-        Object_143EFC460_2* pLocal8 = (Object_143EFC460_2*)sub_0000000143EDE720(pArg2, sub_0000000140384160((Object_140384160*)pLocal7, pLocal5));
-        if (pLocal8)
-        {
-            int nLocal9 = 100;
-            Buffer tLocal10;
-            sub_000000014144B080(&tLocal10, sub_000000014044E550(pLocal8->p90), (void*)" Previous Value");
-            sub_00000001419C66D0(c_str(&tLocal10), &nLocal9);
-            nLocal9 = *(int*)sub_00000001430C33D0(&nLocal9, &nLocal1);
-            void* pLocal11 = pLocal8->p90;
-            sub_0000000142A48630(pLocal11, nLocal9);
-            void* pLocal12 = &pLocal8->nC0;
-            sub_0000000143EE41B0(pLocal12, pArg2);
-            void* pLocal13 = sub_0000000143EE1400(pArg2, c_str(&pLocal8->n98));
-            if (pLocal13)
-            {
-                sub_0000000141698040(pLocal13, nLocal1);
-                sub_0000000141697CE0(pLocal13, nLocal9, 1, 1);
-            }
-            ((void(*)(Buffer&))FreeBuffer)(tLocal10);
-        }
-    }
-}
 
 // 0x0000000143EFCBB0
 bool sub_0000000143EFCBB0(Object_143EDD880* pArg1, void* pArg2)

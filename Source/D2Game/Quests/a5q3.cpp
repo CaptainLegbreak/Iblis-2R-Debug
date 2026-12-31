@@ -1,5 +1,5 @@
 // Source/D2Game/Quests/a5q3.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 30 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 29 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/Quest.h"
@@ -15,12 +15,8 @@ struct D2Act5Quest3StateStrc;
 struct D2AnyaRewardStrc;
 struct D2DynamicPathStrc;
 struct D2EventClockStrc;
-struct D2EventQueueStrc;
-struct D2EventTimeStrc;
 struct D2MapAIStrc;
 struct D2QuestDataStrc_a5q3;
-struct D2QuestRewardCallStrc;
-struct D2QuestRewardStrc;
 struct D2QuestStatePacketStrc;
 struct UNIT;
 struct D2GameStrc;
@@ -71,12 +67,8 @@ struct Object_140E13790_1;
 struct Object_140E13790_ACT5Q3_StatusFilterCallback;
 struct Object_140E139D0;
 struct Object_140E139D0_2;
-struct Object_140E1D5D0;
-struct Object_140E1D750;
-struct Object_140E1D9D0;
 struct Object_140E1D9D0_1;
 struct Quest;
-struct QuestHead;
 struct Unit;
 struct Value_140E130E0;
 struct Value_140E13410;
@@ -131,18 +123,6 @@ struct D2EventClockStrc
     virtual void Slot13();
     virtual long long GetTime();
 };
-struct D2EventQueueStrc
-{
-    char n00;                               // 0x00
-
-    void Post(const char* szName, const D2EventTimeStrc& tTime, const D2QuestRewardCallStrc& tCall);   // 0x0000000140E1D400
-};
-struct D2EventTimeStrc
-{
-    const void* pTime;                      // 0x00
-
-    D2EventTimeStrc(const D2EventTimeStrc& tOther);
-};
 struct D2QuestDataStrc_a5q3
 {
     char _unk0x00[0x11];
@@ -153,18 +133,6 @@ struct D2QuestDataStrc_a5q3
     unsigned char nStatusFlags;         // 0x1C
     char _unk0x1D[0xFF];
     int n11C;                           // 0x11C
-};
-struct D2QuestRewardCallStrc
-{
-    void* pCall;                            // 0x00
-
-    D2QuestRewardCallStrc(const D2QuestRewardCallStrc& tOther);
-};
-struct D2QuestRewardStrc
-{
-    void* ap00[0x18 / 8];
-
-    D2QuestRewardStrc(int nPlayerGUID, D2GameStrc* ptGame, int& nItemId);   // 0x0000000140E1D5D0
 };
 struct D2QuestStatePacketStrc
 {
@@ -552,13 +520,6 @@ struct Object_140E139D0_2
     char _unk0x00[0x8];
     void* p08;                              // 0x08
 };
-struct Object_140E1D9D0
-{
-    int n00;                                // 0x00
-    char _unk0x04[0x4];
-    D2GameStrc* p08;                  // 0x08
-    int n10;                                // 0x10
-};
 struct Object_140E1D9D0_1
 {
     unsigned char n00;                      // 0x00
@@ -579,7 +540,6 @@ struct Value_140E13410
 };
 
 extern unsigned char g_0000000145D66A13;   // 0x0000000145D66A13
-extern const char g_0000000145BDCC78[];   // 0x0000000145BDCC78
 extern const D2AnyaRewardStrc g_00000001499DF7D0[];   // 0x00000001499DF7D0
 extern const D2AnyaRewardStrc g_00000001499DF870[];   // 0x00000001499DF870
 extern const D2AnyaRewardStrc g_00000001499DF910[];   // 0x00000001499DF910
@@ -587,7 +547,6 @@ extern int g_00000001499DE0D8[];   // 0x00000001499DE0D8
 
 
 void QUESTS_UnitIterate(D2QuestDataStrc* pArg1, int nArg2, UNIT* pArg3, int (*pfnIterate)(D2GameStrc*, UNIT*, void*), bool bArg5);   // 0x0000000140DA0340
-void* sub_0000000140E1D5D0(Object_140E1D5D0* pArg1, int nArg2, void* pArg3, int* pArg4);   // 0x0000000140E1D5D0
 
 void ACT5Q3_Callback02_NpcDeactivate(D2QuestDataStrc* pArg1, Object_140E11410* pArg2);
 static int ACT5Q3_RemoveDrehyaIced(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);
@@ -606,7 +565,6 @@ void ACT5Q3_Callback14_PlayerJoinedGame(void* pArg1, Object_140E13410_1* pArg2);
 static int ACT5Q3_HasDefrostPotion(Object_140E13790* pArg1, void* pArg2);
 bool ACT5Q3_StatusFilterCallback(Object_140E13790* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned char* pArg5);
 static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(D2GameStrc* pArg1, D2QuestDataStrc* pArg2);
-void sub_0000000140E1D9D0(Object_140E1D9D0* pArg1, unsigned char nArg2);
 
 
 // 0x0000000140E09A10
@@ -1148,7 +1106,26 @@ void ACT5Q3_Callback11_ScrollMessage(D2QuestDataStrc* pQuestData, D2QuestArgStrc
         long long nTime = pClock->GetTime();
         sub_0000000140B99950(pArgs->ptGame);
 #line 785 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp"
-    (*(D2EventQueueStrc*)&pArgs->ptGame->tEvents).Post(g_0000000145BDCC78, EVENTS_MakeTime(nTime), EVENTS_MakeCall(D2QuestRewardStrc{ UnitGetIdEx(pArgs->hPlayer, __FILE__, __LINE__), pArgs->ptGame, nItemId }));
+        pArgs->ptGame->tEvents.emplace_back(blz::piecewise_construct, blz::forward_as_tuple(nTime), blz::forward_as_tuple([nPlayerId = UnitGetIdEx(pArgs->hPlayer, __FILE__, __LINE__), ptGame = pArgs->ptGame, nItemId](bool)
+        {
+            UNIT* hPlayer = SUNIT_GetServerUnit(ptGame, 0, nPlayerId);
+            if (hPlayer)
+            {
+                UNIT* hItem = QUESTS_CreateItem(ptGame, hPlayer, nItemId, ITEMS_GetItemLevelForNewItem(hPlayer, 0), 6, 1);
+                if (hItem)
+                {
+                    Object_140E1D9D0_1 tPacket = {};
+                    tPacket.n00 = 93;
+                    tPacket.n02 = 16;
+                    tPacket.n01 = 33;
+#line 797 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp"
+                    D2ItemsTxt* ptItemsTxt = DataTables_GetItemsTxt(ptGame->gameVersion, UnitGetClassEx(hItem, __FILE__, __LINE__));
+                    if (ptItemsTxt && ptItemsTxt->dropsound > 0)
+                        tPacket.n04 = ptItemsTxt->dropsound;
+                    SCMD_SendPacket0x5D(UnitGetClient(hPlayer), &tPacket);
+                }
+            }
+        }));
     }
     if (nMessage == 0x4EA3 && pQuest->bInThisGame)
     {
@@ -1549,31 +1526,5 @@ static bool ACT5Q3_SpawnDrehyaIcedMonsterOutsideTown(D2GameStrc* pArg1, D2QuestD
         }
     }
     return false;
-}
-
-// 0x0000000140E1D9D0
-void sub_0000000140E1D9D0(Object_140E1D9D0* pArg1, unsigned char nArg2)
-{
-    UNIT* pLocal1 = (UNIT*)SUNIT_GetServerUnit(pArg1->p08, 0, pArg1->n00);
-    if (pLocal1)
-    {
-        int nLocal2 = ITEMS_GetItemLevelForNewItem(pLocal1, 0);
-        int nLocal3 = pArg1->n10;
-        D2GameStrc* pLocal4 = pArg1->p08;
-        UNIT* pLocal5 = (UNIT*)QUESTS_CreateItem(pLocal4, pLocal1, nLocal3, nLocal2, 6, 1);
-        if (pLocal5)
-        {
-            Object_140E1D9D0_1 tLocal6 = {};
-            tLocal6.n00 = 93;
-            tLocal6.n02 = 16;
-            tLocal6.n01 = 33;
-            int nLocal7 = UnitGetClassEx(pLocal5, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Quests\\a5q3.cpp", 797);
-            unsigned char nLocal8 = pArg1->p08->gameVersion;
-            D2ItemsTxt* pLocal9 = DataTables_GetItemsTxt(nLocal8, nLocal7);
-            if (pLocal9 && pLocal9->dropsound > 0)
-                tLocal6.n04 = pLocal9->dropsound;
-            SCMD_SendPacket0x5D(UnitGetClient(pLocal1), &tLocal6);
-        }
-    }
 }
 

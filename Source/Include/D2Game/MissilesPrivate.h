@@ -4,6 +4,7 @@
 // What the files of D2Game/Missiles share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -287,7 +288,8 @@ int sub_00000001409E9B00(void*, void*);   // 0x00000001409E9B00
 unsigned short PATH_GetCollidedWithMask(void*);   // 0x00000001409E9C70
 int PATH_ComputeSquaredDistance(int, int, int, int);   // 0x00000001409EA270
 bool sub_00000001409EB2E0(unsigned char, UNIT*, int, int, D2LinkCollideStrc*, void*);   // 0x00000001409EB2E0
-bool sub_00000001409EB3D0(unsigned char, UNIT*, unsigned int, unsigned int, D2LinkCollideStrc*, const D2UnitFoundStrc&);   // 0x00000001409EB3D0
+bool sub_00000001409EB3D0(unsigned char nArg1, UNIT* pArg2, unsigned int nArg3, unsigned int nArg4, D2LinkCollideStrc* pArg5, const bcFunction<bool(UNIT*), 128>& fnFound);   // 0x00000001409EB3D0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 int UnitGetIdEx(UNIT*, const char*, int);   // 0x00000001409F3D30
 void sub_00000001409F3DB0(void*, int);   // 0x00000001409F3DB0
 D2DynamicPathStrc* UnitGetPath(UNIT*);   // 0x00000001409F41F0
@@ -408,7 +410,8 @@ bool sub_0000000140AF52E0(unsigned char, void*, void*, int, int, void*);   // 0x
 bool sub_0000000140AF5820(unsigned char, void*, void*, int, int, void*);   // 0x0000000140AF5820
 int sub_0000000140AF5BB0(UNIT*, UNIT*, void*);   // 0x0000000140AF5BB0
 int sub_0000000140AF5E10(void*);   // 0x0000000140AF5E10
-bool sub_0000000140AF5E40(void*, int, void*, void*);   // 0x0000000140AF5E40
+bool sub_0000000140AF5E40(UNIT* pArg1, int nArg2, blz::function<bool(UNIT*)> fnHit, void* pArg4);   // 0x0000000140AF5E40
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140AF6210(void*, Object_140AF6210*);   // 0x0000000140AF6210
 void sub_0000000140AF6300(void*, UNIT*);   // 0x0000000140AF6300
 void sub_0000000140AF64D0(void*);   // 0x0000000140AF64D0

@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/ChronicleBaseListPanel.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 25 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 23 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -20,13 +20,9 @@ struct Interface_143EE9850;
 struct Interface_143EE9BE0;
 struct Interface_143EE9F60;
 struct LootFilterString;
-struct Object_143D3DD70;
 struct Object_143EDCC90;
 struct Object_143EE8710_1;
 struct Object_143EE8710_2;
-struct Object_143EE8710_7;
-struct Object_143EE8710_8;
-struct Object_143EE8710_9;
 struct Object_143EE8D00_6;
 struct Object_143EE8D00_7;
 struct Object_143EE8D00_8;
@@ -35,7 +31,6 @@ struct Object_143EE9670_1;
 struct Object_143EE9A90_1;
 struct Object_143EEBC40;
 struct Object_143EECB70;
-struct Object_143EED720_1;
 struct Object_143EED970_1;
 struct Object_143EEE480;
 struct Object_143EEE4A0;
@@ -155,18 +150,6 @@ struct Object_143EE8D00_8
     char _unk0x00[0x8];
     ToggleButtonWidget* p08;                  // 0x08
 };
-struct Object_143EE8710_7
-{
-    void* _unk0x00[5];
-};
-struct Object_143EE8710_8
-{
-    void* _unk0x00[5];
-};
-struct Object_143EE8710_9
-{
-    void* _unk0x00[6];
-};
 struct Object_143EE8D00_10
 {
     virtual void Slot0();
@@ -254,17 +237,6 @@ struct Object_143EECB70
     char _unk0x09[0x27];
     int n30;                                // 0x30
 };
-struct Object_143EED720_1
-{
-    char _unk0x00[0x200];
-    unsigned char n200;                     // 0x200
-};
-struct Rect_143EED970
-{
-    Rect_143EED970(int nX, int nY, int nWidth, int nHeight);   // 0x000000014040D610
-    // iblis: differs a constructor
-    int an00[4];                            // 0x00
-};
 struct Object_143EED970_1
 {
     virtual void Slot0();
@@ -285,16 +257,9 @@ struct Object_143EED970_1
     virtual void Slot15();
     virtual void Slot16();
     virtual void Slot17();
-    virtual Rect_143EED970 Slot18(const ChronicleListEntry* ptEntry);
+    virtual D2WidgetRectStrc Slot18(const ChronicleListEntry* ptEntry);
     char _unk0x08[0x1F8];
     unsigned char n200;                     // 0x200
-};
-struct Closure_143EED970
-{
-    Rect_143EED970 sub_0000000143EED970(int nEntry);    // 0x0000000143EED970
-    // iblis: differs a member of the closure: it hands the rectangle back by value
-
-    Object_143EED970_1* pOwner;             // 0x00
 };
 struct Object_143EEE480
 {
@@ -311,87 +276,95 @@ extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
 extern char g_00000001489B5860[];   // 0x00000001489B5860
 
 
-void sub_0000000143EED720(Object_143EED720_1** pArg1, void* pArg2, int nArg3);
 
 
 // 0x0000000143EE8710
-void sub_0000000143EE8710(ChronicleBaseListPanel* pThis)
+void ChronicleBaseListPanel::sub_0000000143EE8710()
 {
-    sub_0000000143EDC4C0(pThis);
-    pThis->m_itemListWidget = sub_0000000143EEB4D0(pThis, (void*)"ItemListContainer");
-    pThis->m_categoryListWidget = sub_0000000143EEB4D0(pThis, (void*)"TabListContainer");
-    pThis->m_rewardsButtonWidget = sub_000000014074ADB0(pThis, (void*)"RewardsButton");
-    pThis->m_rewardsButtonTextWidget = sub_000000014069D660(pThis, (void*)"RewardsButtonText");
-    pThis->m_filterInputTextWidget = sub_000000014082CE60(pThis, (void*)"SearchInput");
+    sub_0000000143EDC4C0(this);
+    m_itemListWidget = sub_0000000143EEB4D0(this, (void*)"ItemListContainer");
+    m_categoryListWidget = sub_0000000143EEB4D0(this, (void*)"TabListContainer");
+    m_rewardsButtonWidget = sub_000000014074ADB0(this, (void*)"RewardsButton");
+    m_rewardsButtonTextWidget = sub_000000014069D660(this, (void*)"RewardsButtonText");
+    m_filterInputTextWidget = sub_000000014082CE60(this, (void*)"SearchInput");
 #line 46 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_TEXT(pThis->m_itemListWidget, "m_itemListWidget", "Chronicle List panel is missing item list");
+    BC_ASSERT_TEXT(m_itemListWidget, "m_itemListWidget", "Chronicle List panel is missing item list");
 #line 47 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_TEXT(pThis->m_categoryListWidget, "m_categoryListWidget", "Chronicle List panel is missing tab list");
+    BC_ASSERT_TEXT(m_categoryListWidget, "m_categoryListWidget", "Chronicle List panel is missing tab list");
 #line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_TEXT(pThis->m_rewardsButtonWidget, "m_rewardsButtonWidget", "Chronicle List panel is missing rewards button");
+    BC_ASSERT_TEXT(m_rewardsButtonWidget, "m_rewardsButtonWidget", "Chronicle List panel is missing rewards button");
 #line 49 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_TEXT(pThis->m_rewardsButtonTextWidget, "m_rewardsButtonTextWidget", "Chronicle List panel is missing rewards button text");
+    BC_ASSERT_TEXT(m_rewardsButtonTextWidget, "m_rewardsButtonTextWidget", "Chronicle List panel is missing rewards button text");
 #line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    BC_ASSERT_TEXT(pThis->m_filterInputTextWidget, "m_filterInputTextWidget", "Chronicle List panel is missing search input text widget");
-    void* pLocal1 = &pThis->n1D8;
-    void* pLocal2 = sub_000000014074ADB0(pThis, (void*)"NormalQualityCheck");
+    BC_ASSERT_TEXT(m_filterInputTextWidget, "m_filterInputTextWidget", "Chronicle List panel is missing search input text widget");
+    void* pLocal1 = &n1D8;
+    void* pLocal2 = sub_000000014074ADB0(this, (void*)"NormalQualityCheck");
     int nLocal3 = 0;
     Object_143EE8710_2 tLocal5;
     Object_143EE8710_1 tLocal4;
     sub_0000000143EEC070(pLocal1, &tLocal4, sub_0000000143EEAD40(&tLocal5, &nLocal3, &pLocal2));
-    void* pLocal6 = &pThis->n1D8;
-    void* pLocal7 = sub_000000014074ADB0(pThis, (void*)"ExceptionalQualityCheck");
+    void* pLocal6 = &n1D8;
+    void* pLocal7 = sub_000000014074ADB0(this, (void*)"ExceptionalQualityCheck");
     int nLocal8 = 1;
     Object_143EE8710_2 tLocal10;
     Object_143EE8710_1 tLocal9;
     sub_0000000143EEC070(pLocal6, &tLocal9, sub_0000000143EEAD40(&tLocal10, &nLocal8, &pLocal7));
-    void* pLocal11 = &pThis->n1D8;
-    void* pLocal12 = sub_000000014074ADB0(pThis, (void*)"EliteQualityCheck");
+    void* pLocal11 = &n1D8;
+    void* pLocal12 = sub_000000014074ADB0(this, (void*)"EliteQualityCheck");
     int nLocal13 = 2;
     Object_143EE8710_1 tLocal14;
     Object_143EE8710_2 tLocal15;
     sub_0000000143EEC070(pLocal11, &tLocal14, sub_0000000143EEAD40(&tLocal15, &nLocal13, &pLocal12));
-    if (!sub_0000000140FB3030(&pThis->n2D9))
+    if (!sub_0000000140FB3030(&n2D9))
     {
         unsigned char nLocal16 = 0;
-        sub_000000014074A7C0(&pThis->n2D9, &nLocal16);
+        sub_000000014074A7C0(&n2D9, &nLocal16);
     }
-    void* pLocal17 = &pThis->m_viewModel;
-    sub_0000000143F9B3C0((ChronicleListViewModel*)pLocal17, pThis->n2D8);
+    void* pLocal17 = &m_viewModel;
+    sub_0000000143F9B3C0((ChronicleListViewModel*)pLocal17, n2D8);
 #line 68 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\UI\\Widgets\\ChronicleBaseListPanel.cpp"
-    if (BC_VERIFY_TEXT(sub_0000000143EEE4E0(&pThis->m_viewModel), "m_viewModel.IsInitialized()"))
+    if (BC_VERIFY_TEXT(sub_0000000143EEE4E0(&m_viewModel), "m_viewModel.IsInitialized()"))
     {
-        void* pLocal18 = pThis->m_itemListWidget;
+        void* pLocal18 = m_itemListWidget;
         sub_0000000143EEE5D0((ChronicleRecyclingListWidget*)pLocal18, 1);
-        void* pLocal19 = pThis->m_itemListWidget;
-        sub_0000000143EEE5F0((ChronicleRecyclingListWidget*)pLocal19, &pThis->m_viewModel);
-        void* pLocal20;
-        sub_0000000143EEC3E0(&pLocal20, pThis);
-        void* pLocal21 = pThis->m_itemListWidget;
-        Object_143EE8710_7 tLocal23;
-        void* pLocal22 = &tLocal23;
-        void* pLocal24 = sub_0000000143EEA9F0(pLocal22, pLocal20);
-        sub_00000001415A32F0(pLocal21, pLocal24);
-        void* pLocal25;
-        sub_0000000143EEC470(&pLocal25, pThis);
-        void* pLocal26 = pThis->m_itemListWidget;
-        Object_143EE8710_8 tLocal28;
-        void* pLocal27 = &tLocal28;
-        void* pLocal29 = sub_0000000143EEAC10(pLocal27, pLocal25);
-        sub_00000001415A32A0((Widget*)pLocal26, pLocal29);
-        void* pLocal30 = pThis->m_categoryListWidget;
+        void* pLocal19 = m_itemListWidget;
+        sub_0000000143EEE5F0((ChronicleRecyclingListWidget*)pLocal19, &m_viewModel);
+        auto fnFillItem = [this](Widget& tWidget, int nEntry)
+        {
+            blz::vector<ChronicleListEntry> tEntries = *sub_0000000143F9B9D0(&m_viewModel);
+            if (nEntry < tEntries.size() && nEntry >= 0)
+            {
+                void* pItem = sub_0000000143EEAF10(&tWidget);
+                if (pItem)
+                    sub_0000000143EF4AE0((ChronicleItemListItem*)pItem, (Object_143EF4AE0_1*)&tEntries[nEntry]);
+            }
+        };
+        ((RecyclingListWidget*)m_itemListWidget)->SetFillEntry(fnFillItem);
+        auto fnRect = [this](int nEntry)
+        {
+            blz::vector<ChronicleListEntry> tEntries = *sub_0000000143F9B9D0(&m_viewModel);
+            if (nEntry < tEntries.size() && nEntry >= 0)
+                return ((Object_143EED970_1*)this)->Slot18(&tEntries[nEntry]);
+            return D2WidgetRectStrc(0, 0, 0, 0);
+        };
+        ((RecyclingListWidget*)m_itemListWidget)->SetEntryRect(fnRect);
+        void* pLocal30 = m_categoryListWidget;
         sub_0000000143EEE5D0((ChronicleRecyclingListWidget*)pLocal30, 0);
-        void* pLocal31 = pThis->m_categoryListWidget;
-        sub_0000000143EEE5F0((ChronicleRecyclingListWidget*)pLocal31, &pThis->m_viewModel);
-        void* pLocal32;
-        sub_0000000143EEC440(&pLocal32, pThis);
-        void* pLocal33 = pThis->m_categoryListWidget;
-        Object_143EE8710_9 tLocal35;
-        void* pLocal34 = &tLocal35;
-        void* pLocal36 = sub_0000000143EEAB00(pLocal34, pLocal32);
-        sub_00000001415A32F0(pLocal33, pLocal36);
-        ((Interface_143EE8710*)pThis->m_categoryListWidget)->vf24();
-        sub_0000000143EE9850(pThis);
+        void* pLocal31 = m_categoryListWidget;
+        sub_0000000143EEE5F0((ChronicleRecyclingListWidget*)pLocal31, &m_viewModel);
+        auto fnFillCategory = [this](Widget& tWidget, int nEntry)
+        {
+            blz::vector<ChronicleListFilter> tEntries = *sub_0000000143F9BA20(&m_viewModel);
+            if (nEntry < tEntries.size() && nEntry >= 0)
+            {
+                void* pItem = sub_0000000143EEAE90(&tWidget);
+                if (pItem)
+                    sub_0000000143EF7690((D2ChronicleCategoryListItemStrc*)pItem, (Object_143EF7690*)&tEntries[nEntry]);
+            }
+        };
+        ((RecyclingListWidget*)m_categoryListWidget)->SetFillEntry(fnFillCategory);
+        ((Interface_143EE8710*)m_categoryListWidget)->vf24();
+        sub_0000000143EE9850(this);
     }
 }
 
@@ -733,27 +706,6 @@ void* sub_0000000143EECBF0(ChronicleBaseListPanel* pThis, void* pArg2, void* pAr
     ((ChronicleListViewModel*)&pThis->m_viewModel)->ChronicleListViewModel::ChronicleListViewModel();
     sub_000000014074B6D0((Object_14074B510*)(&pThis->n2D9));
     return pThis;
-}
-
-// 0x0000000143EED720
-void sub_0000000143EED720(Object_143EED720_1** pArg1, void* pArg2, int nArg3)
-{
-    blz::vector<ChronicleListEntry> tEntries = *sub_0000000143F9B9D0(&(*pArg1)->n200);
-    if (nArg3 < tEntries.size() && nArg3 >= 0)
-    {
-        void* pLocal2 = sub_0000000143EEAF10(pArg2);
-        if (pLocal2)
-            sub_0000000143EF4AE0((ChronicleItemListItem*)pLocal2, (Object_143EF4AE0_1*)&tEntries[nArg3]);
-    }
-}
-
-// 0x0000000143EED970
-Rect_143EED970 Closure_143EED970::sub_0000000143EED970(int nEntry)
-{
-    blz::vector<ChronicleListEntry> tEntries = *sub_0000000143F9B9D0(&pOwner->n200);
-    if (nEntry < tEntries.size() && nEntry >= 0)
-        return pOwner->Slot18(&tEntries[nEntry]);
-    return Rect_143EED970(0, 0, 0, 0);
 }
 
 struct Object_143EEE2F0

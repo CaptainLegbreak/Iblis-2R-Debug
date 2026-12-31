@@ -79,10 +79,7 @@ void sub_0000000143F3D070(LootFilterRenameRuleModal* pThis)
         ((sub_00000001403C03E0_Pair*)pLocal4)->Make(&tLocal11);
         sub_0000000141603830(pLocal10, &tLocal11);
         void* pLocal12 = pThis->m_ruleNameTextBox;
-        Object_143F2D300_1 tLocal13;
-        sub_0000000143F2F740(&tLocal13, (void*)sub_0000000140C55640);
-        sub_0000000140FC36C0((Widget*)pLocal12, &tLocal13);
-        DestroyHeld((Tagged14005F1C0*)(&tLocal13));
+        sub_0000000140FC36C0((Widget*)pLocal12, sub_0000000140C55640);
     }
     sub_0000000143F3D5D0(pThis);
     ((void(*)(Buffer&))FreeBuffer)(*(Buffer*)(&tLocal3));

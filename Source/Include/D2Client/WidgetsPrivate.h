@@ -3,6 +3,7 @@
 // What the files of D2Client/UI/Widgets share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/string.h"
 #include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
@@ -19,6 +20,7 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct D2WidgetRectStrc;
 struct D2AdvancedStashSlotWidgetStrc;
 struct D2LootFilterRuleDetailsListItemStrc;
 struct D2ChronicleItemListItemStrc;
@@ -1476,7 +1478,8 @@ void* sub_0000000143FCA380(Object_143FB8990* pArg1, void* pArg2, void* pArg3);  
 void sub_0000000143FCA410(Object_143FCA410* pArg1, void* pArg2, unsigned char nArg3);   // 0x0000000143FCA410
 void sub_0000000143FCA610(Object_143FD2430* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4);   // 0x0000000143FCA610
 void sub_0000000143FCA6F0(Object_143FCA6F0* pArg1, unsigned char nArg2);   // 0x0000000143FCA6F0
-void sub_0000000143FCA7E0(Object_143F25190* pArg1, void* pArg2, unsigned char nArg3);   // 0x0000000143FCA7E0
+void sub_0000000143FCA7E0(Object_143F25190* pArg1, Object_140471D70& tRule, unsigned char nArg3);   // 0x0000000143FCA7E0
+// iblis: differs the rule as a reference
 void sub_0000000143FCA9F0(Object_143F25190* pArg1, E8 nArg2, unsigned char nArg3, void* pArg4);   // 0x0000000143FCA9F0
 void* sub_0000000143FCACB0(Object_143FCACB0* pArg1, unsigned char nArg2);   // 0x0000000143FCACB0
 void* sub_0000000143FCAD30(Object_143FD1200* pArg1, Object_143FCAD30* pArg2, void* pArg3);   // 0x0000000143FCAD30
@@ -1761,9 +1764,47 @@ void sub_0000000143EDDBF0(Object_143EDDBF0* pArg1, void* pArg2);   // 0x00000001
 void sub_0000000143EDDE20(Object_143EDDE20* pArg1, void* pArg2);   // 0x0000000143EDDE20
 void sub_0000000143EDE0D0(Object_143EDE0D0* pArg1, void* pArg2);   // 0x0000000143EDE0D0
 void sub_0000000143EDE140(Object_143EDE140* pArg1, void* pArg2);   // 0x0000000143EDE140
-void sub_0000000143EDE1C0(Object_143F080B0* pArg1, void* pArg2, void* pArg3);   // 0x0000000143EDE1C0
 void sub_0000000143EDE2A0(Object_143EDE2A0* pArg1, OptionsPanel* pArg2, int nArg3);   // 0x0000000143EDE2A0
 void* sub_0000000143EDE5E0(OptionsPanel* pArg1, Object_143EDE5E0* pArg2);   // 0x0000000143EDE5E0
+namespace blz { struct string_view; }
+// One line of an options panel: the setting it shows, the message a change sends, and what is called with the panel. The names are made up.
+struct D2WidgetEventStrc
+{
+    D2WidgetEventStrc() = default;
+    D2WidgetEventStrc(int, int, int);
+
+    long long an00[17];                     // 0x00
+};
+struct D2OptionStrc
+{
+    D2OptionStrc(D2WidgetEventStrc tEvent, void* pSetting, const blz::string& sName);   // 0x0000000143EE2A40
+    // iblis: differs a constructor
+    // Greyed out while fnEnabled says no, with a text of its own for that.
+    void EnableIf(blz::function<bool()> fnEnabled, blz::string_view sTooltip);   // 0x0000000143EDE1C0
+    // iblis: differs a member function
+    void OnUpdate(blz::function<void(OptionsPanel&)> fnUpdate);   // 0x0000000143EE45D0
+    // iblis: differs a member function
+    void OnChanged(blz::function<void(OptionsPanel&)> fnChanged);   // 0x0000000143F080B0
+    // iblis: differs a member function
+
+    void* p00;                              // 0x00
+    D2WidgetEventStrc tEvent;               // 0x08
+    void* pSetting;                         // 0x90
+    blz::string sName;                      // 0x98
+    blz::function<void(OptionsPanel&)> fnUpdate;    // 0xC0
+    blz::function<void(OptionsPanel&)> fnChanged;   // 0xE8
+    unsigned char n110;                     // 0x110
+};
+struct D2ScreenResolutionOption : D2OptionStrc
+{
+    D2ScreenResolutionOption();             // 0x0000000143F073B0
+    // iblis: differs a constructor
+};
+struct D2WindowModeOption : D2OptionStrc
+{
+    D2WindowModeOption();                   // 0x0000000143F07670
+    // iblis: differs a constructor
+};
 void* sub_0000000143EDE670(void* pArg1, Object_143EE2A40_1* pArg2, void* pArg3, void* pArg4);   // 0x0000000143EDE670
 void* sub_0000000143EDE720(OptionsPanel* pArg1, void* pArg2);   // 0x0000000143EDE720
 void sub_0000000143EDE7E0(void* pArg1);   // 0x0000000143EDE7E0
@@ -1778,7 +1819,6 @@ void* sub_0000000143EDED40(Object_143EDED40* pArg1, Object_143EDED40_1* pArg2); 
 void sub_0000000143EDEF60(void* pArg1, void* pArg2);   // 0x0000000143EDEF60
 void* sub_0000000143EE0230(Object_1403430F0* pThis, void* pArg2);   // 0x0000000143EE0230
 void* sub_0000000143EE1C00(Object_143EE1C00* pArg1, void* pArg2);   // 0x0000000143EE1C00
-void* sub_0000000143EE2A40(Object_143EE2A40* pArg1, Object_143EE2A40_1* pArg2, void* pArg3, void* pArg4);   // 0x0000000143EE2A40
 void sub_0000000143EE2FF0(Object_143EE2FF0* pArg1);   // 0x0000000143EE2FF0
 bool sub_0000000143EE4CD0(Widget* pArg1);   // 0x0000000143EE4CD0
 void* sub_0000000143EE4E10(CarouselWidget* pArg1, void* pArg2);   // 0x0000000143EE4E10
@@ -2045,7 +2085,6 @@ void sub_0000000143F4BA20(FocusableWidget* pArg1, D2RectStrc* pArg2);   // 0x000
 void* sub_0000000143F4C0C0(Object_143F4C0C0* pArg1, void* pArg2);   // 0x0000000143F4C0C0
 
 // SoundOptionsPanel.cpp
-void* sub_0000000143EFAB50(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000143EFAB50
 void sub_0000000143EFB9E0(void* pArg1, Object_143EFB9E0* pArg2, void* pArg3);   // 0x0000000143EFB9E0
 void* sub_0000000143EFBFD0(Object_143EE2A40* pArg1, void* pArg2, void* pArg3);   // 0x0000000143EFBFD0
 bool sub_0000000143EFCBB0(Object_143EDD880* pArg1, void* pArg2);   // 0x0000000143EFCBB0
@@ -2114,11 +2153,8 @@ void sub_0000000143F01A00(VideoOptionsPanel* pThis, void* pArg2);   // 0x0000000
 void sub_0000000143F01A40(VideoOptionsPanel* pThis);   // 0x0000000143F01A40
 void sub_0000000143F01BE0(VideoOptionsPanel* pArg1);   // 0x0000000143F01BE0
 void* sub_0000000143F03150(Object_143F03150* pArg1, void* pArg2, void* pArg3);   // 0x0000000143F03150
-void* sub_0000000143F073B0(void** pArg1);   // 0x0000000143F073B0
 void* sub_0000000143F074F0(VideoOptionsPanel* pArg1, void* pArg2, void* pArg3);   // 0x0000000143F074F0
-void* sub_0000000143F07670(Object_143EE2A40* pArg1);   // 0x0000000143F07670
 float sub_0000000143F07950(VideoOptionsPanel* pThis);   // 0x0000000143F07950
-void sub_0000000143F080B0(Object_143F080B0* pArg1, void* pArg2);   // 0x0000000143F080B0
 void sub_0000000143F08470(Object_143F08470* pArg1, void* pArg2);   // 0x0000000143F08470
 void sub_0000000143F085A0(Object_143F085A0* pArg1, OptionsPanel* pArg2);   // 0x0000000143F085A0
 void sub_0000000143F08820(void* pArg1, void* pArg2);   // 0x0000000143F08820
@@ -3636,8 +3672,10 @@ bool sub_0000000140BE1470(void*, void*);   // 0x0000000140BE1470
 void* sub_0000000140C2DBE0(void*);   // 0x0000000140C2DBE0
 void sub_0000000140C2E010(void*);   // 0x0000000140C2E010
 void* sub_0000000140C55310(void*, Object_140384120_1*);   // 0x0000000140C55310
-bool sub_0000000140C555F0(int);   // 0x0000000140C555F0
-bool sub_0000000140C55640(int);   // 0x0000000140C55640
+bool sub_0000000140C555F0(char32_t cTyped);   // 0x0000000140C555F0
+// iblis: differs a character
+bool sub_0000000140C55640(char32_t cTyped);   // 0x0000000140C55640
+// iblis: differs a character
 void sub_0000000140C59920(void*, void*);   // 0x0000000140C59920
 bool sub_0000000140C59BF0(void*, void*);   // 0x0000000140C59BF0
 bool sub_0000000140C613B0(void*);   // 0x0000000140C613B0
@@ -3689,7 +3727,8 @@ void DestroyHeld(void*);   // 0x0000000140FC2060
 void* sub_0000000140FC3390(Widget*);   // 0x0000000140FC3390
 void sub_0000000140FC35D0(Object_140FC35D0*, int, int);   // 0x0000000140FC35D0
 void sub_0000000140FC3610(Widget*, D2PointStrc*);   // 0x0000000140FC3610
-void* sub_0000000140FC36C0(Widget*, void*);   // 0x0000000140FC36C0
+void* sub_0000000140FC36C0(Widget* hTextBox, const bcFunction<bool(char32_t), 4>& fnAllowed);   // 0x0000000140FC36C0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void* sub_0000000140FC3D40(void*);   // 0x0000000140FC3D40
 bool sub_0000000140FFCA80();   // 0x0000000140FFCA80
 bool sub_0000000140FFCAC0();   // 0x0000000140FFCAC0
@@ -3751,8 +3790,6 @@ int GetGeneratedItemCount(void*);   // 0x00000001415A2BF0
 int sub_00000001415A2C20(Widget*);   // 0x00000001415A2C20
 void* sub_00000001415A2DD0(Widget*);   // 0x00000001415A2DD0
 void* sub_00000001415A2DF0(Object_1415A2DF0_1*, Object_1415A2DF0*);   // 0x00000001415A2DF0
-void sub_00000001415A32A0(Widget*, void*);   // 0x00000001415A32A0
-void sub_00000001415A32F0(void*, void*);   // 0x00000001415A32F0
 void* sub_00000001415A4C00(D2StringStrc*, void*, void*, void*);   // 0x00000001415A4C00
 void* sub_00000001415A73B0(void*);   // 0x00000001415A73B0
 void* sub_00000001415AC980(void*);   // 0x00000001415AC980
@@ -3942,7 +3979,6 @@ bool sub_0000000141686FC0(RecyclingListWidget* pThis, float);   // 0x00000001416
 void sub_0000000141687270(Widget*);   // 0x0000000141687270
 int sub_00000001416872D0(void*, int, unsigned char, int);   // 0x00000001416872D0
 void sub_00000001416876B0(Object_1416876B0*);   // 0x00000001416876B0
-void sub_0000000141687750(void*, void*);   // 0x0000000141687750
 void sub_0000000141687830(RecyclingListWidget* pThis, Object_141687830_1*);   // 0x0000000141687830
 void* sub_0000000141687A80(LootFilterRuleDetailsRecyclingList* pThis, Object_141687A80_1*, int);   // 0x0000000141687A80
 void sub_0000000141688C40(RecyclingListWidget* pThis, int);   // 0x0000000141688C40
@@ -4185,7 +4221,6 @@ void* sub_0000000143EE3440(void*);   // 0x0000000143EE3440
 void* sub_0000000143EE3470(void*);   // 0x0000000143EE3470
 void* sub_0000000143EE34D0(void*);   // 0x0000000143EE34D0
 void sub_0000000143EE41B0(void*, void*);   // 0x0000000143EE41B0
-void sub_0000000143EE45D0(void*, void*);   // 0x0000000143EE45D0
 bool sub_0000000143EE4AF0(void*);   // 0x0000000143EE4AF0
 int sub_0000000143EE4CB0(void*);   // 0x0000000143EE4CB0
 bool sub_0000000143EE4EE0(void*);   // 0x0000000143EE4EE0
@@ -4209,6 +4244,7 @@ void* sub_0000000143EEA9F0(void*, void*);   // 0x0000000143EEA9F0
 void* sub_0000000143EEAB00(void*, void*);   // 0x0000000143EEAB00
 void* sub_0000000143EEAC10(void*, void*);   // 0x0000000143EEAC10
 void* sub_0000000143EEAD40(void*, void*, void*);   // 0x0000000143EEAD40
+void* sub_0000000143EEAE90(void*);   // 0x0000000143EEAE90
 void* sub_0000000143EEAF10(void*);   // 0x0000000143EEAF10
 void* sub_0000000143EEB4D0(ChronicleBaseListPanel* pThis, void*);   // 0x0000000143EEB4D0
 void* sub_0000000143EEB510(void*, void*);   // 0x0000000143EEB510
