@@ -13,6 +13,7 @@ public:
     string(const string& s);                // 0x0000000140339790
     string(string&& s);                     // 0x0000000140335390
     ~string();                              // 0x0000000140335510
+    string& operator=(const string& s);     // 0x00000001403BFE60
     string& operator=(string&& s);          // 0x00000001403B6390
 
 private:

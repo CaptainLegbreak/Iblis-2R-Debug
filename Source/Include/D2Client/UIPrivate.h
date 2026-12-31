@@ -757,7 +757,6 @@ void sub_00000001404C0840();   // 0x00000001404C0840
 void sub_00000001404C0FF0(void* pArg1);   // 0x00000001404C0FF0
 int sub_00000001404C21F0();   // 0x00000001404C21F0
 void sub_00000001404C2700(void* pArg1);   // 0x00000001404C2700
-void* sub_00000001404C5370(Object_1404C5370* pArg1, void* pArg2);   // 0x00000001404C5370
 void* sub_00000001404C53D0(void* pArg1, void* pArg2);   // 0x00000001404C53D0
 int sub_00000001404C59E0(void* pArg1, void* pArg2);   // 0x00000001404C59E0
 void* sub_00000001404C5BE0(Object_1404C5BE0* pArg1);   // 0x00000001404C5BE0
@@ -2340,7 +2339,6 @@ int sub_0000000140916730(void*, int, void*, int);   // 0x0000000140916730
 int sub_0000000140916770(UNIT*, int, void*, int);   // 0x0000000140916770
 void* sub_0000000140924A60(unsigned char, int);   // 0x0000000140924A60
 D2DifficultyLevelsTxt* DATATBLS_GetDifficultyLevelsTxtRecord(unsigned char, int);   // 0x0000000140924E60
-void sub_0000000140933080(unsigned char, void*, void*, void*, void*, void*, void*);   // 0x0000000140933080
 const D2ItemsTable* DATATBLS_GetItemsTable(unsigned char);   // 0x000000014095DFF0
 D2ItemsTxt* DataTables_GetItemsTxt(unsigned char, int);   // 0x000000014095E020
 int DATATBLS_GetItemIdFromItemCode(unsigned char, int);   // 0x000000014095E120

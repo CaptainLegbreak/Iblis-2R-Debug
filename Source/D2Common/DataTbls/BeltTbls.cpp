@@ -1,5 +1,5 @@
 // Source/D2Common/DataTbls/BeltTbls.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 12 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 2 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -9,6 +9,7 @@
 #include "D2Common/CmnAccess.h"
 #include "bc/assert.h"
 #include "D2Common/DataTblsPrivate.h"
+#include "D2Common/DataTblsLoad.h"
 #include "D2R/DataTables.h"
 #include "D2Common/Types.h"
 
@@ -17,17 +18,7 @@ struct Array_140B13A40;
 struct BinField;
 struct Element_140B13A40;
 struct D2DataTablesStrc;
-struct Object_140B12840;
-struct Object_140B12840_1;
-struct Object_140B12840_3;
-struct Object_140B12B70;
-struct Object_140B12D40;
-struct Object_140B13010;
-struct Object_140B13660;
-struct Object_140B13F20;
-struct Object_140B13F20_1;
 struct Object_140B13F50;
-struct Object_140B13F50_1;
 
 
 struct Array_140B13A40
@@ -49,45 +40,10 @@ struct Element_140B13A40
 {
     char aData[0x120];
 };
-struct Object_140B12840_1
-{
-    void* _unk0x00[6];
-};
-struct Object_140B12840_3
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_140B12B70
-{
-    char _unk0x00[0x120];
-};
-struct Object_140B12D40
-{
-    char _unk0x00[0x120];
-};
-struct Object_140B13660
-{
-    char _unk0x00[0x120];
-};
-struct Object_140B13F20
-{
-    char _unk0x00[0x120];
-};
-struct Object_140B13F20_1
-{
-    Object_140B13F20* p00;                  // 0x00
-    void* p08;                              // 0x08
-};
 struct Object_140B13F50
 {
     char _unk0x00[0x120];
 };
-struct Object_140B13F50_1
-{
-    Object_140B13F50* p00;                  // 0x00
-    long long n08;                          // 0x08
-};
-
 
 // 0x0000000140B10AE0
 void sub_0000000140B10AE0(unsigned char nArg1)
@@ -183,129 +139,3 @@ void sub_0000000140B11D80(unsigned char nArg1)
     pLocal1->beltInitStats.shrink_to_fit();
 }
 
-// 0x0000000140B12840
-void* sub_0000000140B12840(void* pArg1, unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
-{
-    Object_140B12840 tLocal1;
-    sub_0000000140945EC0(&tLocal1);
-    Object_140B12840_1 tLocal2;
-    Object_140B12840_1* pLocal3 = &tLocal2;
-    void* pLocal4;
-    sub_0000000140933080((E8)nArg2, pArg3, (Object_140933080_2*)pArg5, pArg6, pArg4, (void*)288, sub_0000000140B12490(pLocal3, *(void**)sub_0000000140B13220(&pLocal4, &tLocal1)));
-    sub_0000000140B133A0(pArg1, &tLocal1);
-    sub_0000000140947F50(&tLocal1);
-    return pArg1;
-    Object_140B12840 tLocal5;
-    sub_0000000140945EC0(&tLocal5);
-    sub_0000000140B141E0(&tLocal5, sub_0000000140B14510(&tLocal1));
-    Object_140B12840_3 tLocal6 = {};
-    unsigned char nLocal7 = tLocal6.n00;
-    unsigned char nLocal8 = nLocal7;
-    unsigned char nLocal9 = nLocal8;
-    void* pLocal10;
-    void* pLocal11 = *(void**)sub_0000000140B12EA0(&pLocal10, &tLocal5);
-    void* pLocal12 = pLocal11;
-    void* pLocal13 = pLocal12;
-    void* pLocal14 = sub_0000000140B12FC0(&tLocal1);
-    void* pLocal15 = sub_0000000140B12F60(&tLocal1);
-    void* pLocal16;
-    ((void(*)(void*, void*, void*, void*, unsigned char))sub_0000000140B13090)(&pLocal16, pLocal15, pLocal14, pLocal13, nLocal9);
-    sub_0000000140B133A0(pArg1, &tLocal5);
-    sub_0000000140947F50(&tLocal5);
-    sub_0000000140947F50(&tLocal1);
-    return pArg1;
-}
-
-// 0x0000000140B12B70
-void sub_0000000140B12B70(Object_140B12B70* pArg1, Object_140B12B70* pArg2)
-{
-    for (; pArg1 != pArg2; ++pArg1)
-    {
-        void* pLocal1 = operator new(288, pArg1);
-        __stosb((unsigned char*)pLocal1, 0, 288);
-    }
-}
-
-// 0x0000000140B12D40
-void sub_0000000140B12D40(Object_140B12D40* pArg1, Object_140B12D40* pArg2, unsigned char nArg3)
-{
-    *pArg1 = *pArg2;
-}
-
-// 0x0000000140B13010
-void* sub_0000000140B13010(Object_140B13010* pArg1, Object_140B13010* pArg2, Object_140B13010* pArg3)
-{
-    long long nLocal1 = pArg2 - pArg1;
-    memcpy(pArg3, (const void*)pArg1, nLocal1 * 288);
-    return &pArg3[nLocal1];
-}
-
-// 0x0000000140B13090
-void* sub_0000000140B13090(void** pArg1, Object_140B13660* pArg2, Object_140B13660* pArg3, void* pArg4, void* pArg5)
-{
-    for (; pArg2 != pArg3; sub_0000000140B135C0(&pArg4), ++pArg2)
-    {
-        Object_140B13660 tLocal1;
-        void* pLocal2 = sub_0000000140B13660(&pArg5, &tLocal1, pArg2);
-        sub_0000000140B13460(sub_0000000140B13590(&pArg4), pLocal2);
-    }
-    *pArg1 = pArg4;
-    return pArg1;
-}
-
-// 0x0000000140B13660
-void* sub_0000000140B13660(void* pArg1, Object_140B13660* pArg2, Object_140B13660* pArg3)
-{
-    *pArg2 = *pArg3;
-    return pArg2;
-}
-
-// 0x0000000140B13F20
-void* sub_0000000140B13F20(Object_140B13F20_1* pArg1)
-{
-    return &pArg1->p00[(long long)pArg1->p08];
-}
-
-// 0x0000000140B13F50
-void* sub_0000000140B13F50(Object_140B13F50_1* pArg1, void* pArg2, void* pArg3)
-{
-    if (pArg2 == pArg3)
-        return pArg3;
-    void* pLocal1 = pArg2;
-    void* pLocal2 = pArg3;
-    Object_140B13F50* pLocal3 = (Object_140B13F50*)sub_0000000140B13010((Object_140B13010*)pLocal2, (Object_140B13010*)(&pArg1->p00[pArg1->n08]), (Object_140B13010*)pLocal1);
-    unsigned char nLocal4;
-    sub_000000014093F0F0(pLocal3, &pArg1->p00[pArg1->n08], nLocal4);
-    pArg1->n08 = pLocal3 - pArg1->p00;
-    return pLocal1;
-}
-
-// 0x0000000140B14050
-void* sub_0000000140B14050(void* pArg1)
-{
-    return (void*)0x71C71C71C71C71;
-}
-
-// 0x0000000140B14070
-void sub_0000000140B14070(Object_140B12840* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_140B12D40*)sub_0000000140B12E80(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_0000000140B141E0(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_140B12D40* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        unsigned char nLocal4 = nLocal3;
-        Object_140B12D40* pLocal5 = (Object_140B12D40*)sub_0000000140B12FE0(&pArg1->p00[nLocal1]);
-        sub_0000000140B12D40(pLocal2, pLocal5, nLocal4);
-    }
-    else
-    {
-        unsigned char nLocal6;
-        unsigned char nLocal7 = nLocal6;
-        Object_140B12D40* pLocal8 = (Object_140B12D40*)sub_0000000140B12FE0(pArg2);
-        sub_0000000140B12D40(pLocal2, pLocal8, nLocal7);
-    }
-    ++pArg1->n08;
-}

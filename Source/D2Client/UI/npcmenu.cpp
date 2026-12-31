@@ -1,5 +1,5 @@
 // Source/D2Client/UI/npcmenu.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 165 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 162 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <stdbool.h>
@@ -15,6 +15,7 @@
 #include "intrin.h"
 #include "stdarg.h"
 #include "blz/string_view.h"
+#include "D2Common/DataTblsLoad.h"
 #include "D2Client/UIPrivate.h"
 #include "D2Client/Types.h"
 
@@ -81,7 +82,6 @@ struct Object_1404C1060_2;
 struct Object_1404C1060_3;
 struct Object_1404C1060_4;
 struct Object_1404C1060_Pos;
-struct Object_1404C57A0_3;
 struct Object_1404C5BE0;
 struct Object_1404C5C10;
 struct Object_1404C5C40;
@@ -472,10 +472,6 @@ struct Object_1404C1060_Pos
     int n00;                            // 0x00
     int n04;                            // 0x04
 };
-struct Object_1404C57A0_3
-{
-    unsigned char n00;                      // 0x00
-};
 struct Object_1404C5BE0
 {
     char _unk0x00[0x1350];
@@ -563,9 +559,6 @@ struct NpcMenu
 // A line of the texts that an NPC of customnpcs.txt can say.
 struct NpcLine { char _unk0x00[0x10]; };
 
-blz::vector<NpcLine> sub_00000001404C5730(unsigned char nArg2, void* pArg3, void* pArg4);   // 0x00000001404C5730
-// iblis: differs it hands the lines back by value
-blz::vector<NpcLine> sub_00000001404C57A0(unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x00000001404C57A0
 // iblis: differs it hands the lines back by value
 
 extern int g_0000000149D5F8E8;   // 0x0000000149D5F8E8
@@ -3641,7 +3634,7 @@ void sub_00000001404C0320(int nArg1)
         {"playerClass", 4, 0, 12, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    g_0000000149D5F7D0.push_back(sub_00000001404C5730(nLocal1, &pLocal2->n04, aLocal4));
+    g_0000000149D5F7D0.push_back(DATATBLS_Load<NpcLine>(nLocal1, (const char*)&pLocal2->n04, aLocal4));
     unsigned long long nLocal5 = 0;
     while (nLocal5 < g_0000000149D5F7E8.size() && (short)g_0000000149D5F7E8[nLocal5].n00 != pLocal2->n00)
     {
@@ -4191,17 +4184,6 @@ void sub_00000001404C2700(void* pArg1)
     }
 }
 
-// 0x00000001404C5370
-void* sub_00000001404C5370(Object_1404C5370* pArg1, void* pArg2)
-{
-    sub_00000001404C81A0(&pArg1->n00);
-    if (!sub_00000001404C2770(&pArg2))
-    {
-        sub_00000001404C5460(&pArg1->n00, sub_00000001404C7580(&pArg2));
-    }
-    return pArg1;
-}
-
 // 0x00000001404C53D0
 void* sub_00000001404C53D0(void* pArg1, void* pArg2)
 {
@@ -4210,38 +4192,6 @@ void* sub_00000001404C53D0(void* pArg1, void* pArg2)
     sub_00000001404CE200(pLocal2, pArg1);
     sub_00000001404C8680(&tLocal1);
     return pArg1;
-}
-
-// 0x00000001404C5730
-blz::vector<NpcLine> sub_00000001404C5730(unsigned char nArg2, void* pArg3, void* pArg4)
-{
-    return sub_00000001404C57A0(nArg2, pArg3, pArg4, pArg3, pArg3);
-}
-
-// 0x00000001404C57A0
-blz::vector<NpcLine> sub_00000001404C57A0(unsigned char nArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6)
-{
-    blz::vector<NpcLine> tLocal1;
-    Object_1404C5370 tLocal2;
-    Object_1404C5370* pLocal3 = &tLocal2;
-    void* pLocal4;
-    sub_0000000140933080(nArg2, pArg3, pArg5, pArg6, pArg4, (void*)16, sub_00000001404C5370((Object_1404C5370*)pLocal3, *(void**)sub_00000001404C7D70(&pLocal4, &tLocal1)));
-    return tLocal1;
-    blz::vector<NpcLine> tLocal5;
-    tLocal5.reserve(tLocal1.size());
-    Object_1404C57A0_3 tLocal6 = {};
-    unsigned char nLocal7 = tLocal6.n00;
-    unsigned char nLocal8 = nLocal7;
-    unsigned char nLocal9 = nLocal8;
-    void* pLocal10;
-    void* pLocal11 = *(void**)sub_00000001404C70D0(&pLocal10, &tLocal5);
-    void* pLocal12 = pLocal11;
-    void* pLocal13 = pLocal12;
-    void* pLocal14 = sub_00000001404C74D0(&tLocal1);
-    void* pLocal15 = sub_00000001404C73F0(&tLocal1);
-    void* pLocal16;
-    ((void(*)(void*, void*, void*, void*, unsigned char))sub_00000001404C7810)(&pLocal16, pLocal15, pLocal14, pLocal13, nLocal9);
-    return tLocal5;
 }
 
 // 0x00000001404C59E0

@@ -1,5 +1,6 @@
 #pragma once
 // The debug macros (D2Client/Debug/DebugMacro.cpp): lists of console commands under a name, kept in a JSON file and run one after the other.
+#include "blz/function.h"
 #include "blz/string.h"
 #include "blz/vector.h"
 
@@ -26,22 +27,12 @@ struct DebugMacro
     blz::embedded_vector<DebugMacroCommand, 16> tCommands;   // 0x28
 };
 
-// What a step runs, a blz::function<void()>.
-struct DebugMacroCallback
-{
-    DebugMacroCallback(const DebugMacroCallback& x);   // 0x00000001403D4050
-    DebugMacroCallback(DebugMacroCallback&& x);        // 0x00000001403850A0
-    ~DebugMacroCallback();                  // 0x0000000140356920
-
-    alignas(8) char _unk0x00[0x28];
-};
-
 // One command on its way: it runs nDelay milliseconds after the one before it.
 struct DebugMacroStep
 {
-    DebugMacroStep(DebugMacroCallback fnRun, long long nDelay) : fnRun(fnRun), nDelay(nDelay) {}
+    DebugMacroStep(blz::function<void()> fnRun, long long nDelay) : fnRun(fnRun), nDelay(nDelay) {}
 
-    DebugMacroCallback fnRun;               // 0x00
+    blz::function<void()> fnRun;            // 0x00
     long long nDelay;                       // 0x28
 };
 

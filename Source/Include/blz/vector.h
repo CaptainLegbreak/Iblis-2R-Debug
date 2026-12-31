@@ -15,6 +15,7 @@ template <class T, class Allocator = allocator<T>>
 class vector : public Allocator
 {
 public:
+    typedef T value_type;
     typedef T* iterator;
     typedef const T* const_iterator;
     typedef unsigned long long size_type;
@@ -548,4 +549,6 @@ private:
 
     typename aligned_storage<sizeof(T), alignof(T)>::type m_internal_buffer[N]; // 0x18
 };
+template <class T> T* begin(vector<T>& c) { return c.begin(); }
+template <class T> T* end(vector<T>& c) { return c.end(); }
 }

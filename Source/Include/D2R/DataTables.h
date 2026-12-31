@@ -106,7 +106,11 @@ struct D2IdTxtRow : D2TxtRow<D2IdTxt, 0x2> {};
 // 0x000000014093B350 instance:DATATBLS_LoadFrom<D2IdTxtRow>
 struct D2PropertiesTxtRow : D2TxtRow<D2PropertiesTxt, 0x30> {};
 // 0x000000014097BA00 instance:DATATBLS_Load<D2PropertiesTxtRow>
+#ifdef D2R_TABLE_ROWS
+typedef D2PropertyGroupsTxt D2PropertyGroupsTxtRow;                // a row of its own: its members have first values
+#else
 struct D2PropertyGroupsTxtRow : D2TxtRow<D2PropertyGroupsTxt, 0xC8> {};
+#endif
 // 0x000000014097BCB0 instance:DATATBLS_Load<D2PropertyGroupsTxtRow>
 struct D2StatesTxtRow : D2TxtRow<D2StatesTxt, 0x44> {};
 // 0x000000014093CB10 instance:DATATBLS_Load<D2StatesTxtRow>
@@ -193,7 +197,11 @@ struct D2ItemStatCostTxtRow : D2TxtRow<D2ItemStatCostTxt, 0x144> {};
 // 0x000000014097C9E0 instance:DATATBLS_Load<D2ItemStatCostTxtRow>
 struct D2MonEquipTxtRow : D2TxtRow<D2MonEquipTxt, 0x1C> {};
 // 0x0000000140AAC4F0 instance:DATATBLS_Load<D2MonEquipTxtRow>
+#ifdef D2R_TABLE_ROWS
+typedef D2MonPetTxt D2MonPetTxtRow;                // a row of its own: its members have first values
+#else
 struct D2MonPetTxtRow : D2TxtRow<D2MonPetTxt, 0x44> {};
+#endif
 // 0x0000000140AAB780 instance:DATATBLS_Load<D2MonPetTxtRow>
 struct D2PetTypeTxtRow : D2TxtRow<D2PetTypeTxt, 0xC8> {};
 // 0x000000014093C050 instance:DATATBLS_Load<D2PetTypeTxtRow>
@@ -203,11 +211,23 @@ struct D2RunewordUICategoriesTxtRow : D2TxtRow<D2RunewordUICategoriesTxt, 0x8> {
 // 0x0000000140979F20 instance:DATATBLS_Load<D2RunewordUICategoriesTxtRow>
 struct D2ItemTypesTxtRow : D2TxtRow<D2ItemTypesTxt, 0xE8> {};
 // 0x000000014097B1F0 instance:DATATBLS_Load<D2ItemTypesTxtRow>
-struct D2SetsTxtRow : D2TxtRow<D2SetsTxt, 0x160> {};
+struct D2SetsTxtFileRow { char aData[0x12C]; };                                             // what is in the file: up to 0x12C
+struct D2SetsTxtRow : D2TxtRow<D2SetsTxt, 0x160>
+{
+    D2SetsTxtRow(const D2SetsTxtFileRow& tRow);   // 0x000000014098A210
+};
 // 0x000000014097C970 instance:DATATBLS_Load<D2SetsTxtRow>
+#ifdef D2R_TABLE_ROWS
+typedef D2SetItemsTxt D2SetItemsTxtRow;                // a row of its own: its members have first values
+#else
 struct D2SetItemsTxtRow : D2TxtRow<D2SetItemsTxt, 0x1CC> {};
+#endif
 // 0x000000014097C4C0 instance:DATATBLS_Load<D2SetItemsTxtRow>
+#ifdef D2R_TABLE_ROWS
+typedef D2UniqueItemsTxt D2UniqueItemsTxtRow;                // a row of its own: its members have first values
+#else
 struct D2UniqueItemsTxtRow : D2TxtRow<D2UniqueItemsTxt, 0x15C> {};
+#endif
 // 0x000000014097CC90 instance:DATATBLS_Load<D2UniqueItemsTxtRow>
 struct D2MonPropTxtRow : D2TxtRow<D2MonPropTxt, 0x138> {};
 // 0x0000000140AACFB0 instance:DATATBLS_Load<D2MonPropTxtRow>
@@ -217,7 +237,11 @@ struct D2UniqueMonsterTxtRow : D2TxtRow<D2UniqueMonsterTxt, 0x20> {};
 // 0x0000000140AAD510 instance:DATATBLS_Load<D2UniqueMonsterTxtRow>
 struct D2LevelsTxtRow : D2TxtRow<D2LevelsTxt, 0x18C> {};
 // 0x00000001409BC3B0 instance:DATATBLS_Load<D2LevelsTxtRow>
+#ifdef D2R_TABLE_ROWS
+typedef D2LevelGroupsTxt D2LevelGroupsTxtRow;                // a row of its own: its members have first values
+#else
 struct D2LevelGroupsTxtRow : D2TxtRow<D2LevelGroupsTxt, 0x18> {};
+#endif
 // 0x00000001409BC660 instance:DATATBLS_Load<D2LevelGroupsTxtRow>
 struct D2LevelDefTxtRow : D2TxtRow<D2LevelDefTxt, 0x9C> {};
 // 0x00000001409BB960 instance:DATATBLS_LoadFrom<D2LevelDefTxtRow>
@@ -267,7 +291,11 @@ struct D2LvlWarpTxtRow : D2TxtRow<D2LvlWarpTxt, 0x60> {};
 // 0x00000001409BCB80 instance:DATATBLS_Load<D2LvlWarpTxtRow>
 struct D2LvlMazeTxtRow : D2TxtRow<D2LvlMazeTxt, 0x1C> {};
 // 0x00000001409BBE50 instance:DATATBLS_Load<D2LvlMazeTxtRow>
-struct D2LvlSubTxtRow : D2TxtRow<D2LvlSubTxt, 0x2F0> {};
+struct D2LvlSubTxtFileRow { char aData[0x158]; };
+struct D2LvlSubTxtRow : D2TxtRow<D2LvlSubTxt, 0x2F0>
+{
+    D2LvlSubTxtRow(const D2LvlSubTxtFileRow& tRow);   // 0x00000001409C3CF0
+};
 // 0x00000001409BCB10 instance:DATATBLS_Load<D2LvlSubTxtRow>
 struct D2Table1908Row : D2TxtRow<D2Table1908, 0x100> {};
 #ifdef D2R_TABLE_ROWS

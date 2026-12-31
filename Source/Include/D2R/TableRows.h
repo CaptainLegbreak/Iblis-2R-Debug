@@ -1365,7 +1365,7 @@ struct D2SetItemsTxt                 // SetItems.txt
     unsigned short firstLadderSeason;       // 0x8A
     unsigned short lastLadderSeason;        // 0x8C
     char _unk0x8E[0x2];
-    int DropConditionCalc;                  // 0x90
+    int DropConditionCalc = -1;             // 0x90
     unsigned char dropsfxframe;             // 0x94
     unsigned char addFunc;                  // 0x95
     char _unk0x96[0x2];
@@ -1858,7 +1858,7 @@ struct D2UniqueItemsTxt                 // UniqueItems.txt
     short usesound;                         // 0x8A
     short firstLadderSeason;                // 0x8C
     short lastLadderSeason;                 // 0x8E
-    int DropConditionCalc;                  // 0x90
+    int DropConditionCalc = -1;             // 0x90
     unsigned char dropsfxframe;             // 0x94
     char _unk0x95[0x3];
     int prop1;                              // 0x98
@@ -2069,59 +2069,21 @@ struct D2PropertiesTxt               // Properties.txt
 };
 static_assert(sizeof(D2PropertiesTxt) == 0x30, "D2PropertiesTxt");
 
+struct D2PropertyGroupsTxtItem
+{
+    short prop = -1;                        // 0x00
+    short n02 = 0;                          // 0x02
+    int parMin = 0;                         // 0x04
+    int parMax = 0;                         // 0x08
+    int modMin = 0;                         // 0x0C
+    int modMax = 0;                         // 0x10
+    int chance = 0;                         // 0x14
+};
 struct D2PropertyGroupsTxt           // PropertyGroups.txt
 {
-    int code;                               // 0x00
-    unsigned char pickmode;                 // 0x04
-    char _unk0x05[0x3];
-    int prop1;                              // 0x08
-    int parMin1;                            // 0x0C
-    int parMax1;                            // 0x10
-    int modMin1;                            // 0x14
-    int modMax1;                            // 0x18
-    int chance1;                            // 0x1C
-    int prop2;                              // 0x20
-    int parMin2;                            // 0x24
-    int parMax2;                            // 0x28
-    int modMin2;                            // 0x2C
-    int modMax2;                            // 0x30
-    int chance2;                            // 0x34
-    int prop3;                              // 0x38
-    int parMin3;                            // 0x3C
-    int parMax3;                            // 0x40
-    int modMin3;                            // 0x44
-    int modMax3;                            // 0x48
-    int chance3;                            // 0x4C
-    int prop4;                              // 0x50
-    int parMin4;                            // 0x54
-    int parMax4;                            // 0x58
-    int modMin4;                            // 0x5C
-    int modMax4;                            // 0x60
-    int chance4;                            // 0x64
-    int prop5;                              // 0x68
-    int parMin5;                            // 0x6C
-    int parMax5;                            // 0x70
-    int modMin5;                            // 0x74
-    int modMax5;                            // 0x78
-    int chance5;                            // 0x7C
-    int prop6;                              // 0x80
-    int parMin6;                            // 0x84
-    int parMax6;                            // 0x88
-    int modMin6;                            // 0x8C
-    int modMax6;                            // 0x90
-    int chance6;                            // 0x94
-    int prop7;                              // 0x98
-    int parMin7;                            // 0x9C
-    int parMax7;                            // 0xA0
-    int modMin7;                            // 0xA4
-    int modMax7;                            // 0xA8
-    int chance7;                            // 0xAC
-    int prop8;                              // 0xB0
-    int parMin8;                            // 0xB4
-    int parMax8;                            // 0xB8
-    int modMin8;                            // 0xBC
-    int modMax8;                            // 0xC0
-    int chance8;                            // 0xC4
+    int code = -1;                          // 0x00
+    unsigned char pickmode = 0;             // 0x04
+    D2PropertyGroupsTxtItem items[8];       // 0x08  prop1, parMin1 and so on to chance8
 };
 static_assert(sizeof(D2PropertyGroupsTxt) == 0xC8, "D2PropertyGroupsTxt");
 
@@ -2299,9 +2261,14 @@ struct D2Table1178                   // no column list found
     char _unk0x00[0x18];
 };
 
+struct D2MonPetTxtMonster
+{
+    short n00 = 0;                          // 0x00
+    short n02 = -1;                         // 0x02
+};
 struct D2MonPetTxt                   // MonPet.txt
 {
-    int monster;                            // 0x00
+    D2MonPetTxtMonster monster;             // 0x00
     unsigned char flags[4];                 // 0x04  bits: 0 hirelingAlternateVoice
     short consumestat[5];                   // 0x08  consumestat1 to consumestat5
     char _unk0x12[0x2];
@@ -2347,7 +2314,7 @@ struct D2LevelGroupsTxt              // LevelGroups.txt
     int CompleteThreshold;                  // 0x08
     int Effect;                             // 0x0C
     short NameString;                       // 0x10
-    char _unk0x12[0x6];
+    int n14 = 0;                            // 0x14
 };
 static_assert(sizeof(D2LevelGroupsTxt) == 0x18, "D2LevelGroupsTxt");
 

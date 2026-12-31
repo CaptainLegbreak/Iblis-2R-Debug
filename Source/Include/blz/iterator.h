@@ -68,4 +68,28 @@ I next(I i, long long n = 1)
     advance(i, n);
     return i;
 }
+// Puts what is assigned to it at the end of a container.
+template <class Container>
+class back_insert_iterator
+{
+public:
+    explicit back_insert_iterator(Container& c) : container(blz::addressof(c)) {}
+    back_insert_iterator& operator=(const typename Container::value_type& x)
+    {
+        container->push_back(x);
+        return *this;
+    }
+    back_insert_iterator& operator=(typename Container::value_type&& x)
+    {
+        container->push_back(blz::move(x));
+        return *this;
+    }
+    back_insert_iterator& operator*() { return *this; }
+    back_insert_iterator& operator++() { return *this; }
+
+protected:
+    Container* container;                   // 0x00
+};
+template <class Container>
+back_insert_iterator<Container> back_inserter(Container& c) { return back_insert_iterator<Container>(c); }
 }

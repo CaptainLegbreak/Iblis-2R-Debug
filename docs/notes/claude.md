@@ -634,3 +634,16 @@
 - A list whose loop looks like a linked list (`begin` hands an object back, `++` steps down by 8) is a vector read through `rbegin` and `rend`.
 - Checked: all 16,901 in 439 files; the headers, 167 of 167. Tried on purpose: 127 handlers for 128, 7,488 debug entries for 7,489, 0 for -1 in a player's record, one letter more in a command's help, a wider magic level. All five fail.
 - Open: some 90 smaller files still call the vector by address. In the converted files `transform`, `find_if`, the maps and `blz::function` are still by address, and `SkillsTreePanel.cpp` has one function whose locals are still one struct.
+
+**2026-12-30: `blz::function` is a real template, and so are the table loaders** (owner's "continue", 16:18 Pacific)
+
+- `Source/Include/bc/function.h` holds `bcFunction<R(Args...), N>` (bc 0.13.9), and `blz/function.h` holds `blz::function` (func_poly.h), which has one in it. The names are the bc package's in Warcraft III's Debug symbols (1.1.18); the code and the assert lines (918 to 1022, and 197) are this program's. `_bcFunctionObjectStorage` has a class as its base and a pointer as its member.
+- With them: `bc/utility.h` (`bcMove`, `bcForward`, `bcScopeGuard`), `blz/algorithm.h` (`transform`), `back_inserter`, `begin` and `end` of a vector.
+- This `Free` differs from Warcraft III's: it resets the pointer also when nothing was on the heap.
+- **The table loaders are one template**: `DATATBLS_Load` and `DATATBLS_LoadFrom` in `D2Common/DataTblsLoad.h` make every table (those that `D2R/DataTables.h` lists as instances, `Hireling`, `TreasureClassEx`, and the lines of the NPC menus), where every table had its copy by hand. A row of `Sets` and `LvlSub` has members of its own behind what is in the file, and is made from it with a constructor.
+- A row whose constructor sets first values has them now: `DropConditionCalc` (`SetItems`, `UniqueItems`) and `ConditionCalc` (`TreasureClassEx`) are -1, `PropertyGroups` is a code and eight times six numbers. Such a row is the struct itself in `D2R/DataTables.h`, not one derived from it: there is only one constructor in the program.
+- The console's commands, the macros' steps and the table loaders use the callback; `DebugMacroCallback`, `DebugConsoleRun` and `DebugConsoleComplete` are gone.
+- **The real files hold 16,578 functions, 323 fewer.** That every one of them is still compared through the template was looked up in the checker's own list, for the 12 converted files.
+- The checker can't tell a function template of a whole container (`end(C&)`) from a member `end` with an address; `end(vector<T>&)` it can.
+- Checked: all 16,578 in 439 files; the headers, 167 of 167. Tried on purpose: another tag bit, one word more of room, a wrong assert line, 1 for 0 in a row, the two steps of `transform` the other way round. All five fail.
+- Open: some 45 files still build or call a callback by address, most of them the build tests (`BVT/`), `DebugPanel.cpp`, `UnitInspector.cpp`, `Game.cpp`, `WinMain.cpp` and `OnlineServices.cpp`. `blz::bind` is still a stand-in.

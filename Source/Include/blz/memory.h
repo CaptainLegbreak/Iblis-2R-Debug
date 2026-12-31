@@ -24,8 +24,6 @@ public:
 template <class T>
 bool operator!=(const allocator<T>&, const allocator<T>&) { return false; }
 
-template <class T>
-T* addressof(T& x) { return reinterpret_cast<T*>(&const_cast<char&>(reinterpret_cast<const volatile char&>(x))); }
 
 template <class T>
 void _destroy(T*, true_type) {}

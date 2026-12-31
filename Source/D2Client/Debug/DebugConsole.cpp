@@ -1,5 +1,5 @@
 // Source/D2Client/Debug/DebugConsole.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 126 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 124 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -78,9 +78,6 @@ struct Object_1403BFA70;
 struct Object_1403BFAA0;
 struct Object_1403BFD40;
 struct Object_1403BFF80;
-struct Object_1403C0030;
-struct Object_1403C0B20;
-struct Object_1403C0B20_1;
 struct Object_1403C0CD0;
 struct Object_1403C0D10;
 struct Object_1403C0D50;
@@ -206,9 +203,8 @@ struct Object_1403B8650
 struct Object_1403BA2B0_2
 {
     char _unk0x00[0x78];
-    unsigned char n78;                      // 0x78
-    char _unk0x79[0x27];
-    unsigned char nA0;                      // 0xA0
+    DebugConsoleRun fnRun;                  // 0x78
+    DebugConsoleComplete fnComplete;        // 0xA0
 };
 struct Object_1403BBE50
 {
@@ -216,11 +212,14 @@ struct Object_1403BBE50
     char _unk0x01[0x4F];
     unsigned char n50;                      // 0x50
 };
-struct Object_1403B5500
+struct Object_1403B5500                     // a function without parameters where one with parameters is wanted
 {
     Object_1403B5500(void*);   // 0x00000001403B5500
-    Object_1403B5500(const Object_1403B5500&);
-    int _unk0x00[3];
+    Object_1403B5500(const Object_1403B5500& x);   // 0x00000001403B5B50
+    Object_1403B5500(Object_1403B5500&& x);   // 0x00000001403B5AB0
+    void operator()(const blz::vector<blz::string>& tWords);   // 0x00000001403B30C0
+
+    void* _unk0x00[2];
 };
 struct Object_1403B9B00_1;
 struct Object_1403B7FE0_1
@@ -486,25 +485,6 @@ struct Object_1403BFF80
     void* p00;                              // 0x00
     void* p08;                              // 0x08
 };
-struct Object_1403C0030
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                  // 0x28
-    char _unk0x29[0x27];
-    unsigned char n50;                  // 0x50
-    char _unk0x51[0x27];
-    unsigned char n78;                  // 0x78
-};
-struct Object_1403C0B20
-{
-    unsigned char m_func;                      // 0x00
-};
-struct Object_1403C0B20_1
-{
-    char _unk0x00[0x8];
-    Fn_1403C0B20 p08;                       // 0x08
-};
 struct Object_1403C0CD0
 {
     char _unk0x00[0x18];
@@ -763,7 +743,7 @@ static int sub_00000001403B9820();
 static int sub_00000001403B9850();
 static void sub_00000001403B9870();
 static void* sub_00000001403B98B0();
-static void sub_00000001403B98F0(void* pArg1);
+static void sub_00000001403B98F0(const blz::vector<blz::string>& tWords);
 static void sub_00000001403B9930();
 static void sub_00000001403B9970(int nArg1);
 static void sub_00000001403B9A40(int nArg1);
@@ -779,8 +759,8 @@ bool sub_00000001403BB790(void* pArg1);
 bool sub_00000001403BB7C0(sub_00000001403BB7C0_Context* pContext);
 static bool sub_00000001403BB950(Object_1403BB950* pArg1);
 static void* sub_00000001403BBBF0(void* pArg1, void* pArg2, void* pArg3);
-static void sub_00000001403BBD10(void* pArg1);
-static void sub_00000001403BBDC0(void* pArg1);
+static void sub_00000001403BBD10(const blz::vector<blz::string>& tWords);
+static void sub_00000001403BBDC0(const blz::vector<blz::string>& tWords);
 void* sub_00000001403BF420(Object_1403BF420* pArg1);
 void* sub_00000001403BF820(Object_1403BF820_1* pArg1, Object_1403BF820* pArg2);
 void sub_00000001403BFD40(Object_1403BFD40* pArg1);
@@ -846,7 +826,7 @@ void sub_00000001403B8A10(Object_1403B8A10* pArg1, long long nArg2)
             BC_ASSERT(!"Trying to register a duplicate command name!");
             continue;
         }
-        sub_00000001403C0030((Object_1403C0030*)(sub_00000001403C0170((Object_1403C1FD0*)pLocal3, &pLocal5->n00)), (Object_1403B8A10*)pLocal5);
+        *(DebugConsoleCommand*)sub_00000001403C0170((Object_1403C1FD0*)pLocal3, &pLocal5->n00) = *(const DebugConsoleCommand*)pLocal5;
     }
 }
 
@@ -1050,7 +1030,7 @@ static void* sub_00000001403B98B0()
 }
 
 // 0x00000001403B98F0
-static void sub_00000001403B98F0(void* pArg1)
+static void sub_00000001403B98F0(const blz::vector<blz::string>& tWords)
 {
     Object_1403B8650* pLocal1 = ((Object_1403B8650*)sub_00000001403C13A0());
     pLocal1->tOutput.clear();
@@ -1170,7 +1150,7 @@ void sub_00000001403B9B00(void* pArg1, int nArg2)
 }
 
 // 0x00000001403B9EB0
-void sub_00000001403B9EB0(void* pArg1)
+void sub_00000001403B9EB0(const blz::vector<blz::string>& tWords)
 {
     Object_1403B8650* pLocal1 = ((Object_1403B8650*)sub_00000001403C13A0());
     sub_00000001403B8B90((void*)"FONTCOLOR_WHITE");
@@ -1270,12 +1250,12 @@ static bool sub_00000001403BA2B0()
         sub_00000001403B8B90((void*)"Invalid command: %s", sub_000000014033DC20(&tLocal5[0]));
         return false;
     }
-    if (sub_00000001403BD210(&((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal8))->n78, nullptr))
+    if (((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal8))->fnRun == nullptr)
     {
         return false;
     }
-    void* pLocal13 = &((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal8))->n78;
-    sub_00000001403C0BF0(pLocal13, &tLocal5);
+    DebugConsoleRun* pLocal13 = &((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal8))->fnRun;
+    (*pLocal13)(tLocal5);
     return true;
 }
 
@@ -1305,11 +1285,6 @@ void sub_00000001403BA4A0(int nStep)
     }
 }
 
-struct Class_1403C0B20
-{
-    DebugConsoleCompletions sub_00000001403C0B20(const blz::vector<blz::string>& tWords);   // 0x00000001403C0B20
-    // iblis: differs it hands back an object
-};
 // 0x00000001403BA5F0
 blz::string sub_00000001403BA5F0(const blz::vector<blz::string>& tWords, unsigned char nArg3)
 {
@@ -1330,11 +1305,11 @@ blz::string sub_00000001403BA5F0(const blz::vector<blz::string>& tWords, unsigne
     }
     if (pLocal2->tCompletions.tWords.empty())
     {
-        if (sub_00000001403C0440(&((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal4))->nA0))
+        if (((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal4))->fnComplete)
         {
             sub_00000001403B9770();
-            void* pLocal7 = &((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal4))->nA0;
-            pLocal2->tCompletions = ((Class_1403C0B20*)pLocal7)->sub_00000001403C0B20(tWords);
+            DebugConsoleComplete* pLocal7 = &((Object_1403BA2B0_2*)sub_00000001403C04C0(&pLocal4))->fnComplete;
+            pLocal2->tCompletions = (*pLocal7)(tWords);
             if (!pLocal2->tCompletions.tWords.empty())
             {
                 Erase(&tLocal1, &pLocal2->tCompletions.tWords[pLocal2->n60]);
@@ -1824,11 +1799,11 @@ static bool sub_00000001403BB950(Object_1403BB950* pArg1)
 }
 
 // 0x00000001403BBB70
-void sub_00000001403BBB70(void* pArg1)
+void sub_00000001403BBB70(const blz::vector<blz::string>& tWords)
 {
     int nLocal1 = 0;
-    if (((const blz::vector<blz::string>*)pArg1)->size() > 1)
-        nLocal1 = sub_0000000143A6B4B0((char const*)sub_000000014033DC20((void*)&(*(const blz::vector<blz::string>*)pArg1)[1]));
+    if (tWords.size() > 1)
+        nLocal1 = sub_0000000143A6B4B0((char const*)sub_000000014033DC20((void*)&tWords[1]));
     for (int nLocal2 = 0; nLocal2 < nLocal1; ++nLocal2)
     {
         sub_00000001403B8B90((void*)"Message! %d", nLocal2);
@@ -1855,20 +1830,20 @@ static void* sub_00000001403BBBF0(void* pArg1, void* pArg2, void* pArg3)
 }
 
 // 0x00000001403BBD10
-static void sub_00000001403BBD10(void* pArg1)
+static void sub_00000001403BBD10(const blz::vector<blz::string>& tWords)
 {
     Buffer tLocal1;
-    sub_00000001403BBBF0(&tLocal1, pArg1, (void*)" ");
+    sub_00000001403BBBF0(&tLocal1, (void*)&tWords, (void*)" ");
     sub_00000001403B8B90((void*)"Executing Cheat: %s", sub_000000014033DC20(&tLocal1));
     ((bool(*)(sub_00000001403BE870_Arg))sub_000000014036A8A0)(sub_00000001403BE870_Arg(&tLocal1));
     ((void(*)(Buffer&))FreeBuffer)(tLocal1);
 }
 
 // 0x00000001403BBDC0
-static void sub_00000001403BBDC0(void* pArg1)
+static void sub_00000001403BBDC0(const blz::vector<blz::string>& tWords)
 {
     D2StringStrc tLocal1;
-    sub_00000001403BBBF0(&tLocal1, pArg1, (void*)" ");
+    sub_00000001403BBBF0(&tLocal1, (void*)&tWords, (void*)" ");
     sub_00000001403B8B90((void*)"Executing Macro: %s", sub_000000014033DC20(&tLocal1));
     D2StringViewStrc tLocal2;
     ((sub_00000001403C03E0_Pair*)(&tLocal1))->Make(&tLocal2);
@@ -1877,7 +1852,7 @@ static void sub_00000001403BBDC0(void* pArg1)
 }
 
 // 0x00000001403BBE50
-void sub_00000001403BBE50(void* pArg1)
+void sub_00000001403BBE50(const blz::vector<blz::string>& tWords)
 {
     for (Object_1403BBE50& tLocal4 : *(List_1403C29D0*)(&((Object_1403B8650*)sub_00000001403C13A0())->n90))
     {
@@ -2225,16 +2200,6 @@ void* sub_00000001403BFF80(Object_1403BFF80* pArg1, void* pArg2)
     return pArg1;
 }
 
-// 0x00000001403C0030
-void* sub_00000001403C0030(Object_1403C0030* pArg1, Object_1403B8A10* pArg2)
-{
-    Erase(&pArg1->n00, &pArg2->n00);
-    Erase(&pArg1->n28, &pArg2->n28);
-    sub_00000001403BFF40(&pArg1->n50, &pArg2->n50);
-    sub_00000001403BFF00(&pArg1->n78, &pArg2->n78);
-    return pArg1;
-}
-
 // 0x00000001403C00D0
 bool sub_00000001403C00D0(void** pArg1, void** pArg2)
 {
@@ -2259,16 +2224,6 @@ void* sub_00000001403C0170(Object_1403C1FD0* pArg1, void* pArg2)
     }
     else
         return &((Node_140AA18E0 *)tLocal3.p00)->n48;
-}
-
-// 0x00000001403C0B20
-void* sub_00000001403C0B20(Object_1403C0B20* pArg1, void* pArg2, void* pArg3)
-{
-#line 197 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\func_poly.h"
-    BC_ASSERT_TEXT(sub_00000001403B7760(&pArg1->m_func), "m_func.Impl()");
-    Object_1403C0B20_1** pLocal1 = (Object_1403C0B20_1**)sub_00000001403B7760(&pArg1->m_func);
-    ((*pLocal1)->p08)(pLocal1, pArg2, sub_00000001403B5580(pArg3));
-    return pArg2;
 }
 
 // 0x00000001403C0CD0

@@ -276,7 +276,6 @@ struct Object_1404B73B0;
 struct Object_1404B9380;
 struct Object_1404B9600;
 struct Object_1404BA650;
-struct Object_1404C5370;
 struct Object_1404C53D0;
 struct Object_1404C57A0;
 struct Object_1404C69A0;
@@ -4774,15 +4773,6 @@ struct Object_140477560
     unsigned char n00;                      // 0x00
     char _unk0x01[0xF];
     unsigned char n10;                      // 0x10
-};
-
-struct Object_1404C5370
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01;
-    short _unk0x02;
-    int _unk0x04;
-    void* _unk0x08[5];
 };
 
 struct Object_1406A50C0

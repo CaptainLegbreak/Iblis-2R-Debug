@@ -1,5 +1,5 @@
 // Source/D2Client/Debug/DebugMacro.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 282 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 281 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -50,7 +50,6 @@ struct Object_140384120_1;
 struct Object_1403C3130;
 struct Object_1403C4D90;
 struct Object_1403C54B0;
-struct Object_1403C54B0_3;
 struct Object_1403C5600;
 struct Object_1403C5680_1;
 struct Object_1403C5680_2;
@@ -314,10 +313,6 @@ struct Object_1403DC390_2
     void* _unk0x08;
     unsigned long long n10;                 // 0x10
     unsigned char n18;                      // 0x18
-};
-struct Object_1403C54B0_3
-{
-    void* p00;                          // 0x00
 };
 struct Object_1403C5600
 {
@@ -1025,7 +1020,6 @@ void sub_00000001437D55F0(void*, size_t);   // 0x00000001437D55F0
 
 static void sub_00000001403C5680(blz::vector<DebugMacroCommand>* pArg1, void* pArg2);
 static void sub_00000001403C57E0(unsigned char* pArg1, blz::vector<DebugMacroCommand>* pArg2);
-void sub_00000001403D69D0(void** pArg1);
 
 extern "C" void* memset(void*, int, unsigned long long);
 void* sub_0000000140752F30(unsigned long long);
@@ -1155,7 +1149,7 @@ bool sub_00000001403C52C0(DebugMacroRun* pArg1)
         if (nLocal9)
         {
             DebugMacroStep& tStep = pArg1->tSteps[pArg1->nStep++];
-            sub_000000014038C0B0(&tStep.fnRun);
+            tStep.fnRun();
             void* pLocal12;
             *(Object_14036DB00*)&pArg1->tLastStep = *(Object_14036DB00*)&((Object_14036DB00*)sub_00000001403981F0(&pLocal12))->n00;
         }
@@ -1180,8 +1174,21 @@ void sub_00000001403C54B0()
     g_0000000149D35120.tSteps.reserve(nLocal4);
     for (unsigned long long nLocal5 = 0; nLocal5 < nLocal4; ++nLocal5)
     {
-        void* pLocal9;
-        g_0000000149D35120.tSteps.push_back(DebugMacroStep(sub_00000001403C6020(((Object_1403C54B0_3*)sub_00000001403D2C70(&pLocal9, &nLocal5))->p00), 100));
+        g_0000000149D35120.tSteps.push_back(DebugMacroStep([nLocal5]()
+        {
+            if (sub_00000001403E45F0(g_0000000149D35148))
+                return;
+            const blz::vector<DebugMacroCommand>* pCommands = ((blz::vector<DebugMacroCommand>*(*)(sub_00000001403E4A00_Object*))sub_00000001403E4A00)((sub_00000001403E4A00_Object*)g_0000000149D35148);
+            if (nLocal5 >= pCommands->size())
+                return;
+            const DebugMacroCommand& tCommand = (*pCommands)[nLocal5];
+            char* pLocal3 = (char*)sub_000000014033DC20((void*)&tCommand);
+            if (bcIsStrNullOrEmpty(pLocal3) || pLocal3[0] == 35)
+                return;
+            LogWrite((void*)((char const*)"Macro"), 2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp"), 162, (void*)((char const*)"Running '%s'..."), pLocal3);
+            unsigned char nLocal4;
+            ((float(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg(pLocal3, sub_0000000140335370(&nLocal4)));
+        }, 100));
     }
     g_0000000149D351C8 = 1;
 }
@@ -4551,23 +4558,6 @@ void* sub_00000001403D5D40(Object_1403D5D40* pArg1, void* pArg2, long long* pArg
 {
     sub_00000001403D45D0((Object_1403D45D0*)pArg2, (void*)(pArg1->n00 - *pArg3), pArg1->n08);
     return pArg2;
-}
-
-// 0x00000001403D69D0
-void sub_00000001403D69D0(void** pArg1)
-{
-    if (sub_00000001403E45F0(g_0000000149D35148))
-        return;
-    const blz::vector<DebugMacroCommand>* pLocal1 = ((blz::vector<DebugMacroCommand>*(*)(sub_00000001403E4A00_Object*))sub_00000001403E4A00)((sub_00000001403E4A00_Object*)g_0000000149D35148);
-    if ((unsigned long long)*pArg1 >= pLocal1->size())
-        return;
-    const DebugMacroCommand& tCommand = (*pLocal1)[(unsigned long long)*pArg1];
-    char* pLocal3 = (char*)sub_000000014033DC20((void*)&tCommand);
-    if (bcIsStrNullOrEmpty(pLocal3) || pLocal3[0] == 35)
-        return;
-    LogWrite((void*)((char const*)"Macro"), 2, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Debug\\DebugMacro.cpp"), 162, (void*)((char const*)"Running '%s'..."), pLocal3);
-    unsigned char nLocal4;
-    ((float(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg(pLocal3, sub_0000000140335370(&nLocal4)));
 }
 
 // 0x00000001403D7010
