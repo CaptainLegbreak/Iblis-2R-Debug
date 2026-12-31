@@ -1,5 +1,5 @@
 // Source/D2Client/Game/BVT/CharacterCreationUtility.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 37 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 20 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/GlobalInitParams.h"
@@ -19,7 +19,6 @@ struct Interface_1408CF780;
 struct Object_140355A80;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1408AF210;
 struct Object_1408CED60;
 struct Object_1408CF150_2;
 struct Object_1408CF2C0;
@@ -29,29 +28,16 @@ struct Object_1408CF460;
 struct Object_1408CF500;
 struct Object_1408CFA80_1;
 struct Object_1408CFA80_2;
-struct Object_1408D0170;
-struct Object_1408D0170_1;
-struct Object_1408D0170_2;
-struct Object_1408D0170_3;
-struct Object_1408D0240;
-struct Object_1408D0F30;
 struct Object_1408D1680;
-struct Object_1408D4D00;
-struct Object_1408D5490;
 struct Object_1408D6570;
-struct Object_1408D7B50;
-struct Object_1408D7E60;
 struct Object_1408D7F40;
 struct Object_1408D82A0;
 struct Object_1408D84F0;
-struct Object_1408D8580;
 struct Object_1408D8580_1;
 struct Object_1408D8580_5;
 struct Object_1408D8580_9;
-struct Object_1408D95F0;
 struct Object_1408D9F70;
 struct Object_140F51B50_Arg1;
-struct sub_0000000140383FB0_Arg;
 
 enum
 {
@@ -154,17 +140,6 @@ struct Object_1408CF2C0_1
     char _unk0x00[0x8];
     int n08;                                // 0x08
 };
-struct Object_1408D4D00
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    unsigned char n10;                      // 0x10
-    char _unk0x11[0x7];
-};
-struct Object_1408D0170
-{
-    long long _unk0x00[32];
-};
 struct Object_1408CF150_2
 {
     virtual void Slot0();
@@ -233,41 +208,7 @@ struct Object_1408CF500
 {
     char _unk0x00[0x30];
 };
-struct Object_1408D0170_1
-{
-    void* _unk0x00[6];
-};
-struct Object_1408D0170_2
-{
-    void* _unk0x00[32];
-};
-struct Object_1408D0170_3
-{
-    void* _unk0x00[32];
-};
-struct Object_1408D0240
-{
-    void* _unk0x00[6];
-};
-struct Object_1408D0F30
-{
-    char _unk0x00[0x100];
-};
 struct Object_1408D1680
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_1408D5490
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Object_1408D7B50
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-};
-struct Object_1408D7E60
 {
     unsigned char n00;                      // 0x00
 };
@@ -331,11 +272,6 @@ struct Object_1408D84F0
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_1408D8580
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
 struct Object_1408D8580_1
 {
     long long _unk0x00[4];
@@ -368,11 +304,6 @@ struct Object_1408D8580_9
 {
     unsigned char n00;                  // 0x00
 };
-struct Object_1408D95F0
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
 struct Object_1408D9F70
 {
     char _unk0x00[0x30];
@@ -384,12 +315,6 @@ struct Object_140F51B50_Arg1
 {
     char _unk0x00[0x10];
 };
-struct sub_0000000140383FB0_Arg
-{
-    sub_0000000140383FB0_Arg(void*, void*);   // 0x0000000140383FB0
-    sub_0000000140383FB0_Arg(const sub_0000000140383FB0_Arg&);
-    char _unk0x00[0x118];
-};
 
 extern void* g_0000000149E90418;   // 0x0000000149E90418
 
@@ -398,26 +323,8 @@ void* Get();   // 0x00000001419D0F70
 }
 
 
-void* sub_00000001408D0F30(Object_1408D0F30* pArg1, void* pArg2);
 void* sub_00000001408D1680(Object_1408D1680* pArg1, int nArg2);
-void sub_00000001408D3990(void* pArg1, void* pArg2);
-void* sub_00000001408D4D00(void* pArg1);
-void sub_00000001408D5490(Object_1408D5490* pArg1, void* pArg2);
-void* sub_00000001408D6570(Object_1408D6570* pArg1, int* pArg2, unsigned char* pArg3);
-static void* sub_00000001408D6670(Object_1408D0170* pArg1, Object_1408D0170* pArg2);
-void sub_00000001408D7740(void* pArg1);
-int sub_00000001408D7820(unsigned char* pArg1);
-int sub_00000001408D79F0(unsigned char* pArg1);
-int sub_00000001408D7B50(Object_1408D7B50* pArg1);
-bool sub_00000001408D7E60(Object_1408D7E60* pArg1);
-void sub_00000001408D7F40(int* pArg1);
-void sub_00000001408D8210(void* pArg1);
-void sub_00000001408D82A0(unsigned char* pArg1);
-void sub_00000001408D84F0(void* pArg1);
-void sub_00000001408D8580(Object_1408D8580* pArg1);
-void sub_00000001408D95F0(Object_1408D95F0* pArg1, void* pArg2);
 
-extern "C" void __stosb(unsigned char*, unsigned char, unsigned long long);
 
 // 0x00000001408CEC60
 void* sub_00000001408CEC60()
@@ -700,16 +607,6 @@ void sub_00000001408CFC20(void* pArg1, void* pArg2)
     sub_00000001408CEB50();
 }
 
-struct String_140383FB0
-{
-    String_140383FB0(const char*, void*);   // 0x0000000140383FB0
-    ~String_140383FB0();   // 0x0000000140386330
-    bool empty() const;   // 0x00000001403975D0
-    char* p00;                          // 0x00
-    long long n08;                      // 0x08
-    long long n10;                      // 0x10
-    char a18[0x108];                    // 0x18
-};
 struct Empty_1408D1EE0 {};
 struct Object_1408D1EE0
 {
@@ -837,66 +734,117 @@ struct D2ClientGlobalsStrc
     char _unk0x00[0x1FF];
     char a1FF[1];                       // 0x1FF
 };
-Object_1408D6570* sub_00000001408D6570(void*, int*, bool*);   // 0x00000001408D6570
 
 // 0x00000001408CFCA0
-D2TableList_1408CFCA0 sub_00000001408CFCA0(const char* szName, int nCount)
+BVTSteps sub_00000001408CFCA0(const char* szName, int nClass)
 {
-    unsigned char nStringAllocator;
-    String_140383FB0 tName(GetGlobalInitParams().username, Allocator_143E5C680(&nStringAllocator));
+    DebugCommand tName(GetGlobalInitParams().username);
     bool bNamed = !tName.empty();
-    unsigned char nR1;
-    unsigned char nR2;
-    unsigned char nR3;
-    int nR4;
-    const char* pR5;
-    Object_1408D6570 tR6;
-    unsigned char nAllocator;
-    return D2TableList_1408CFCA0(std::initializer_list<Element_1408D0170>{
-        Element_1408D0170(Object_1408D1EE0(Empty_1408D1EE0{}), (void*)3000),
-        Element_1408D0170(Object_1408D1890(*sub_00000001408D63F0(&nR1, &bNamed)), (void*)3000),
-        Element_1408D0170(Object_1408D1780(Empty_1408D1780{}), (void*)3000),
-        Element_1408D0170(Object_1408D2410(sub_00000001408D67F0(&szName, &bNamed)), (void*)3000),
-        Element_1408D0170(Object_1408D1AA0(*sub_00000001408D64E0(&nR2, &bNamed)), (void*)3000),
-        Element_1408D0170(Object_1408D21F0(Empty_1408D21F0{}), (void*)3000),
-        Element_1408D0170(Object_1408D1FF0(*sub_00000001408D6760(&nR3, &bNamed)), (void*)3000),
-        Element_1408D0170(Object_1408D1680_inCFCA0(*sub_00000001408D63C0(&nR4, &nCount)), (void*)3000),
-        Element_1408D0170(Object_1408D22F0(Empty_1408D22F0{}), (void*)3000),
-        Element_1408D0170(Object_1408D1990(Empty_1408D1990{}), (void*)3000),
-        Element_1408D0170(Object_1408D1570(*sub_00000001408D6390(&pR5, &szName)), (void*)3000),
-        Element_1408D0170(Object_1408D1BB0(*sub_00000001408D6570(&tR6, &nCount, &bNamed)), (void*)3000) }, Allocator_1407F3250(&nAllocator));
+    return {
+        { []() {
+            void* mainMenuPanel = UISystem::GetPanel("MainMenuPanel");
+            if (0)
+                sub_00000001408D5880(&mainMenuPanel);
+#line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
+            BC_ASSERT_TEXT(mainMenuPanel && sub_00000001408D9F70((Object_1408D9F70*)mainMenuPanel), "mainMenuPanel && mainMenuPanel->GetScreenVisible()");
+        }, 3000 },
+        { [bNamed]() {
+            if (bNamed != 0)
+                ((int(*)(int))sub_00000001408CF780)(0);
+        }, 3000 },
+        { []() { g_0000000149E90418 = sub_00000001408CEC60(); }, 3000 },
+        { [szName, bNamed]() {
+            Object_1408D8580_5 tLocal4;
+            if (bNamed)
+            {
+                Object_1408D8580_1 tLocal1;
+                sub_0000000140F54600(&tLocal1, (void*)szName);
+                if (sub_0000000140790B80(&tLocal1))
+                {
+                    void* pLocal2 = sub_00000001407A4320(g_0000000149E90418, (void*)"CharacterList");
+                    sub_00000001416007D0((ListWidget*)pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
+                    Object_140365B90 tLocal3;
+                    *(Object_143ECE520*)(&tLocal4.nA0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"CharacterSelect", (void*)15);
+                    Object_140365B90 tLocal5;
+                    *(Object_143ECE520*)(&tLocal4.n18) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal5, (void*)"DeleteCharacter", (void*)15);
+                    *(Object_143ECE520*)(&tLocal4.n130) = *(Object_143ECE520*)(&tLocal4.n18);
+                    *(Object_143ECE520*)(&tLocal4.n1C0) = *(Object_143ECE520*)(&tLocal4.nA0);
+                    D2WidgetMessageStrc tLocal6;
+                    ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_143ECE520*)(&tLocal4.n1C0), (Object_143ECE520*)(&tLocal4.n130));
+                    UISystem::Broadcast(&tLocal6);
+                    sub_0000000140356B90((Object_140356B90*)(&tLocal6));
+                }
+                sub_0000000140787B80(&tLocal1);
+            }
+            else
+            {
+                void* pLocal7 = &GetGlobalInitParams().realm;
+                void* pLocal8 = (void*)szName;
+                sub_0000000140F8E2D0(pLocal8, pLocal7);
+            }
+            void* pLocal9 = SaveSystem::Get();
+            void* pLocal10 = (void*)szName;
+            sub_00000001419D0A00(pLocal9, &tLocal4, 0, pLocal10);
+            Object_1408D8580_9 tLocal11 = {};
+            sub_00000001408D2BD0(&tLocal4, tLocal11.n00);
+            sub_000000014041C7D0(&tLocal4);
+        }, 3000 },
+        { [bNamed]() {
+            if (!sub_0000000140336690() && bNamed == 0)
+                ((int(*)(int))sub_00000001408CF780)(1);
+        }, 3000 },
+        { []() { sub_00000001408CED60(); }, 3000 },
+        { [bNamed]() {
+            if (sub_0000000140336690())
+            {
+                void* pLocal1 = UISystem::GetPanel("OnlinePlayModeModal");
+                void* pLocal2 = bNamed ? (void*)"Online" : (void*)"Offline";
+                Object_1408D82A0* pLocal3 = (Object_1408D82A0*)sub_00000001406A2C30(pLocal1, pLocal2);
+                pLocal3->Slot24();
+            }
+        }, 3000 },
+        { [nClass]() { sub_00000001408CEF80(nClass); }, 3000 },
+        { []() {
+            if (sub_0000000140336690())
+            {
+                Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("DismissableModal");
+                if (pLocal1 && sub_000000014038FF10(pLocal1))
+                {
+                    Object_1408D84F0* pLocal2 = (Object_1408D84F0*)sub_00000001406A2C30(pLocal1, (void*)"Dismiss");
+                    pLocal2->Slot24();
+                }
+            }
+        }, 3000 },
+        { []() { sub_00000001408CF120(); }, 3000 },
+        { [szName]() { sub_00000001408CF150((void*)szName); }, 3000 },
+        { [nClass, bNamed]() {
+            if (bNamed == 0)
+                ((int(*)(int))sub_00000001408CF8D0)(nClass);
+        }, 3000 } };
 }
 
 // 0x00000001408D0170
-void* sub_00000001408D0170(void* pArg1, int nArg2)
+DebugMacroStep sub_00000001408D0170(int nClass)
 {
-    char nLocal1 = (char)sub_00000001408CEAB0(nArg2);
-    Object_1408D0170 tLocal2;
-    ((int(*)(char (&)[256], const char*, ...))sub_0000000140381040)(*(char(*)[0x100])&tLocal2, "player %c", nLocal1);
-    Object_1408D0170_1 tLocal4;
-    void* pLocal3 = &tLocal4;
-    Object_1408D0170_2 tLocal6;
-    Object_1408D0170_3 tLocal5;
-    tLocal6 = *(Object_1408D0170_2*)sub_00000001408D6670((Object_1408D0170*)(&tLocal5), (Object_1408D0170*)(&tLocal2));
-    sub_00000001403D49E0(pArg1, sub_00000001408D1CD0(pLocal3, &tLocal6), (void*)3000);
-    return pArg1;
+    char cClass = (char)sub_00000001408CEAB0(nClass);
+    char szCommand[256];
+    sub_0000000140381040(szCommand, "player %c", cClass);
+    return DebugMacroStep([szCommand]() {
+        sub_000000014036A8A0((const char*)&szCommand);
+        sub_000000014036A8A0("goto 3");
+    }, 3000);
 }
 
 // 0x00000001408D0240
-void* sub_00000001408D0240(void* pArg1, int nArg2)
+BVTTask sub_00000001408D0240(int nClass)
 {
-    Object_1408D0240 tLocal1;
-    Object_1408D0240* pLocal2 = &tLocal1;
-    int nLocal3;
-    sub_00000001408DC090(pArg1, sub_00000001408D1DE0(pLocal2, *(int*)sub_00000001408D66A0(&nLocal3, &nArg2)), (void*)100);
-    return pArg1;
-}
-
-// 0x00000001408D0F30
-void* sub_00000001408D0F30(Object_1408D0F30* pArg1, void* pArg2)
-{
-    *pArg1 = *(Object_1408D0F30*)sub_00000001408D5910(pArg2);
-    return pArg1;
+    return BVTTask([nClass]() {
+        char cLocal1 = ((char(*)(int))sub_00000001408CEAB0)(nClass);
+        Object_1408D7F40 tLocal2;
+        sub_0000000140381040(&tLocal2, (void*)"player %c", cLocal1);
+        sub_000000014036A8A0((const char*)&tLocal2);
+        sub_000000014036A8A0("goto 3");
+    }, 100);
 }
 
 // 0x00000001408D1680
@@ -906,179 +854,6 @@ void* sub_00000001408D1680(Object_1408D1680* pArg1, int nArg2)
     if (!sub_00000001408D0330(&nArg2))
         sub_00000001408D25C0(&pArg1->n00, sub_00000001408D6270(&nArg2));
     return pArg1;
-}
-
-// 0x00000001408D3990
-void sub_00000001408D3990(void* pArg1, void* pArg2)
-{
-    void* pLocal1 = operator new(0x108, pArg1);
-    void* pLocal2 = sub_00000001408D5AB0(pArg2);
-    sub_00000001408D1C10(pLocal1, pLocal2);
-}
-
-// 0x00000001408D4D00
-void* sub_00000001408D4D00(void* pArg1)
-{
-    Object_1408D4D00 tLocal1;
-    tLocal1.p00 = (void*)264;
-    tLocal1.p08 = (void*)8;
-    tLocal1.n10 = 1;
-    *(Object_1408D4D00*)pArg1 = *(Object_1408D4D00*)(&tLocal1);
-    return pArg1;
-}
-
-// 0x00000001408D5490
-void sub_00000001408D5490(Object_1408D5490* pArg1, void* pArg2)
-{
-    void* pLocal1 = operator new(0x108, pArg2);
-    void* pLocal2 = sub_00000001408D6150(sub_00000001408D9BC0(&pArg1->n08));
-    sub_00000001408D1C10(pLocal1, pLocal2);
-}
-
-// 0x00000001408D6570
-void* sub_00000001408D6570(Object_1408D6570* pArg1, int* pArg2, unsigned char* pArg3)
-{
-    pArg1->n00 = *pArg2;
-    pArg1->n04 = *pArg3;
-    return pArg1;
-}
-
-// 0x00000001408D6670
-static void* sub_00000001408D6670(Object_1408D0170* pArg1, Object_1408D0170* pArg2)
-{
-    *pArg1 = *pArg2;
-    return pArg1;
-}
-
-// 0x00000001408D7740
-void sub_00000001408D7740(void* pArg1)
-{
-    g_0000000149E90418 = sub_00000001408CEC60();
-}
-
-// 0x00000001408D7820
-int sub_00000001408D7820(unsigned char* pArg1)
-{
-    if (*pArg1 != 0)
-        return ((int(*)(int))sub_00000001408CF780)(0);
-}
-
-// 0x00000001408D79F0
-int sub_00000001408D79F0(unsigned char* pArg1)
-{
-    if (!sub_0000000140336690() && *pArg1 == 0)
-        return ((int(*)(int))sub_00000001408CF780)(1);
-}
-
-// 0x00000001408D7B50
-int sub_00000001408D7B50(Object_1408D7B50* pArg1)
-{
-    if (pArg1->n04 == 0)
-        return ((int(*)(int))sub_00000001408CF8D0)(pArg1->n00);
-}
-
-// 0x00000001408D7E60
-bool sub_00000001408D7E60(Object_1408D7E60* pArg1)
-{
-    unsigned char nLocal1;
-    ((bool(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg(&pArg1->n00, sub_0000000140335370(&nLocal1)));
-    unsigned char nLocal2;
-    return ((bool(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg((void*)"goto 3", sub_0000000140335370(&nLocal2)));
-}
-
-// 0x00000001408D7F40
-void sub_00000001408D7F40(int* pArg1)
-{
-    char cLocal1 = ((char(*)(int))sub_00000001408CEAB0)(*pArg1);
-    Object_1408D7F40 tLocal2;
-    sub_0000000140381040(&tLocal2, (void*)"player %c", cLocal1);
-    unsigned char nLocal3;
-    ((float(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg(&tLocal2, sub_0000000140335370(&nLocal3)));
-    unsigned char nLocal4;
-    ((float(*)(sub_0000000140383FB0_Arg))sub_000000014036A8A0)(sub_0000000140383FB0_Arg((void*)"goto 3", sub_0000000140335370(&nLocal4)));
-}
-
-// 0x00000001408D8210
-void sub_00000001408D8210(void* pArg1)
-{
-    void* mainMenuPanel = UISystem::GetPanel("MainMenuPanel");
-    if (0)
-        sub_00000001408D5880(&mainMenuPanel);
-#line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\CharacterCreationUtility.cpp"
-    BC_ASSERT_TEXT(mainMenuPanel && sub_00000001408D9F70((Object_1408D9F70*)mainMenuPanel), "mainMenuPanel && mainMenuPanel->GetScreenVisible()");
-}
-
-// 0x00000001408D82A0
-void sub_00000001408D82A0(unsigned char* pArg1)
-{
-    if (sub_0000000140336690())
-    {
-        void* pLocal1 = UISystem::GetPanel("OnlinePlayModeModal");
-        void* pLocal2 = *pArg1 ? (void*)"Online" : (void*)"Offline";
-        Object_1408D82A0* pLocal3 = (Object_1408D82A0*)sub_00000001406A2C30(pLocal1, pLocal2);
-        pLocal3->Slot24();
-    }
-}
-
-// 0x00000001408D84F0
-void sub_00000001408D84F0(void* pArg1)
-{
-    if (sub_0000000140336690())
-    {
-        Object_14038FF10* pLocal1 = (Object_14038FF10*)UISystem::GetPanel("DismissableModal");
-        if (pLocal1 && sub_000000014038FF10(pLocal1))
-        {
-            Object_1408D84F0* pLocal2 = (Object_1408D84F0*)sub_00000001406A2C30(pLocal1, (void*)"Dismiss");
-            pLocal2->Slot24();
-        }
-    }
-}
-
-// 0x00000001408D8580
-void sub_00000001408D8580(Object_1408D8580* pArg1)
-{
-    Object_1408D8580_5 tLocal4;
-    if (pArg1->n08)
-    {
-        Object_1408D8580_1 tLocal1;
-        sub_0000000140F54600(&tLocal1, pArg1->p00);
-        if (sub_0000000140790B80(&tLocal1))
-        {
-            void* pLocal2 = sub_00000001407A4320(g_0000000149E90418, (void*)"CharacterList");
-            sub_00000001416007D0((ListWidget*)pLocal2, ((Object_1408CF2C0_1*)sub_00000001408D7570(&tLocal1))->n08, 0, 1);
-            Object_140365B90 tLocal3;
-            *(Object_143ECE520*)(&tLocal4.nA0) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal3, (void*)"CharacterSelect", (void*)15);
-            Object_140365B90 tLocal5;
-            *(Object_143ECE520*)(&tLocal4.n18) = *(Object_143ECE520*)sub_000000014035B680_Arg(&tLocal5, (void*)"DeleteCharacter", (void*)15);
-            *(Object_143ECE520*)(&tLocal4.n130) = *(Object_143ECE520*)(&tLocal4.n18);
-            *(Object_143ECE520*)(&tLocal4.n1C0) = *(Object_143ECE520*)(&tLocal4.nA0);
-            D2WidgetMessageStrc tLocal6;
-            ((void*(*)(Object_140355A80*, Object_143ECE520*, Object_143ECE520*))sub_0000000140355A80)((Object_140355A80*)(&tLocal6), (Object_143ECE520*)(&tLocal4.n1C0), (Object_143ECE520*)(&tLocal4.n130));
-            UISystem::Broadcast(&tLocal6);
-            sub_0000000140356B90((Object_140356B90*)(&tLocal6));
-        }
-        sub_0000000140787B80(&tLocal1);
-    }
-    else
-    {
-        void* pLocal7 = &GetGlobalInitParams().realm;
-        void* pLocal8 = pArg1->p00;
-        sub_0000000140F8E2D0(pLocal8, pLocal7);
-    }
-    void* pLocal9 = SaveSystem::Get();
-    void* pLocal10 = pArg1->p00;
-    sub_00000001419D0A00(pLocal9, &tLocal4, 0, pLocal10);
-    Object_1408D8580_9 tLocal11 = {};
-    sub_00000001408D2BD0(&tLocal4, tLocal11.n00);
-    sub_000000014041C7D0(&tLocal4);
-}
-
-// 0x00000001408D95F0
-void sub_00000001408D95F0(Object_1408D95F0* pArg1, void* pArg2)
-{
-    void* pLocal1 = operator new(264, pArg2);
-    void* pLocal2 = sub_00000001408D9BC0(&pArg1->n08);
-    sub_00000001408D0EC0(pLocal1, pLocal2);
 }
 
 // 0x00000001408D9F70

@@ -1,5 +1,5 @@
 // Source/D2Client/Game/BVT/ProcessGameLoadBVT.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 31 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/GlobalInitParams.h"
@@ -14,226 +14,25 @@ void* operator new(size_t nSize, void* pWhere) noexcept;   // 0x0000000140335550
 #include "D2Client/Types.h"
 
 
-struct Buffer;
-struct Capture_1407731A0;
-struct Capture_140773410;
-struct Capture_1407736D0;
-struct Class_1408155F0_Table_1407F3250;
-struct Class_1408155F0_Table_1407F3250_in73410;
-struct Class_1408155F0_Table_1407F3250_in736D0;
 struct Duration_1403430C0;
-struct Element_1403D49E0;
-struct Element_1408D0170;
-struct Element_1408D0170_in73410;
-struct Element_1408D0170_in736D0;
-struct Element_1408D0170_in8A060;
-struct Empty_140776810;
-struct Empty_140776A10;
-struct Empty_140776F50;
-struct Empty_1407776A0;
-struct Empty_1407778A0;
-struct Empty_1407779A0;
-struct Empty_140777AA0;
-struct Empty_140778210;
-struct Empty_140778650;
-struct Empty_140778750;
-struct Empty_140778850;
 struct Interface_1407887F0;
-struct Name_14078A060;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_140776120;
-struct Object_1407765D0;
-struct Object_140776810;
-struct Object_140776A10;
-struct Object_140776C20;
-struct Object_140776D30;
-struct Object_140776E50;
-struct Object_140776F50;
-struct Object_140777060;
-struct Object_1407774A0;
-struct Object_1407776A0;
-struct Object_1407778A0;
-struct Object_1407779A0;
-struct Object_140777AA0;
-struct Object_140777ED0;
-struct Object_140777FF0;
-struct Object_140778210;
-struct Object_140778320;
-struct Object_140778650;
-struct Object_140778750;
-struct Object_140778850;
-struct Object_140778C70;
-struct Object_140778D80;
-struct Object_140778F90;
 struct Object_140786290;
 struct Object_140787BD0;
-struct Object_140787CD0;
-struct Object_140787DB0;
-struct Object_140787E90;
-struct Object_140787E90_1;
-struct Object_140787E90_2;
-struct Object_140787E90_3;
-struct Object_140788210;
-struct Object_140788210_1;
-struct Object_1407882F0_1;
-struct Object_140788340;
-struct Object_140788430;
-struct Object_140788430_1;
-struct Object_140788430_2;
-struct Object_140788430_3;
-struct Object_1407897F0;
-struct Object_1407898B0;
-struct Object_140789A40;
-struct Object_140789D50_1;
-struct Object_14078A7F0_1;
 struct D2FrontEndCharacterStrc;
-struct Object_14078ABE0_1;
-struct Object_14078B010_1;
 struct Object_14078B590;
-struct Object_14078D210;
 struct Object_1419CFBB0;
-struct Result_140776D30;
-struct Result_1407774A0;
-struct Result_140777FF0;
-struct Result_140778D80;
-struct Result_140778F90;
-struct String_140335510;
-struct Table_1407F3250;
-struct Table_1407F3250_in8A060;
-struct Value_140783CE0;
-struct Value_1407844E0;
-struct Value_140784BA0;
-struct Value_140784F20;
 struct Value_140F54600;
-struct sub_0000000149E8DDA0_Static;
-struct sub_0000000149E8DDA0_Static_in739C0;
 
 enum class Byte : unsigned char {};
 
-struct Buffer
-{
-    char _unk0x00[0x28];
-};
-struct Capture_1407731A0
-{
-    Capture_1407731A0();
-    const char* p00;                    // 0x00
-    int* p08;                           // 0x08
-};
-struct Capture_140773410
-{
-    Capture_140773410();
-    const char* p00;                    // 0x00
-    int* p08;                           // 0x08
-};
-struct Capture_1407736D0
-{
-    Capture_1407736D0();
-    const char* p00;                    // 0x00
-    int* p08;                           // 0x08
-};
-struct Class_1408155F0_Table_1407F3250
-{
-    void Table_1407F3250(std::initializer_list<Element_1408D0170>, void*);   // 0x0000000140768EF0
-};
-struct Class_1408155F0_Table_1407F3250_in73410
-{
-    void Table_1407F3250(std::initializer_list<Element_1408D0170_in73410>, void*);   // 0x0000000140768EF0
-};
-struct Class_1408155F0_Table_1407F3250_in736D0
-{
-    void Table_1407F3250(std::initializer_list<Element_1408D0170_in736D0>, void*);   // 0x0000000140768EF0
-};
 struct Duration_1403430C0
 {
     Duration_1403430C0(const int&, int);   // 0x00000001403430C0
     void* sub_0000000140347B40();   // 0x0000000140347B40
     long long n00;                      // 0x00
 };
-struct Element_1408D0170
-{
-    Element_1408D0170(Object_1407774A0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170(Object_1407779A0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170(Object_1407765D0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170(Object_140776810, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170(Object_140776C20, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    ~Element_1408D0170();   // 0x00000001403D5180
-    void* _unk0x00;
-    char _unk0x08[40];
-};
-struct Element_1408D0170_in73410
-{
-    Element_1408D0170_in73410(Object_140778D80, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in73410(Object_140777AA0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in73410(Object_140776E50, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in73410(Object_140778650, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in73410(Object_1407778A0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in73410(Object_140778210, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    ~Element_1408D0170_in73410();   // 0x00000001403D5180
-    void* _unk0x00;
-    char _unk0x08[40];
-};
-struct Element_1408D0170_in736D0
-{
-    Element_1408D0170_in736D0(Object_140777FF0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in736D0(Object_140778750, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in736D0(Object_140778C70, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in736D0(Object_140776A10, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in736D0(Object_140778F90, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in736D0(Object_140776D30, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    ~Element_1408D0170_in736D0();   // 0x00000001403D5180
-    void* _unk0x00;
-    char _unk0x08[40];
-};
-struct Element_1408D0170_in8A060
-{
-    Element_1408D0170_in8A060(Object_140777ED0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in8A060(Object_140776F50, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in8A060(Object_140776120, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in8A060(Object_1407776A0, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in8A060(Object_140777060, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in8A060(Object_140778850, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1408D0170_in8A060(Object_140778320, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    ~Element_1408D0170_in8A060();   // 0x00000001403D5180
-    void* _unk0x00;
-    char _unk0x08[40];
-};
-struct Empty_140776810 {};
-struct Empty_140776A10 {};
-struct Empty_140776F50 {};
-struct Empty_1407776A0 {};
-struct Empty_1407778A0 {};
-struct Empty_1407779A0 {};
-struct Empty_140777AA0 {};
-struct Empty_140778210 {};
-struct Empty_140778650 {};
-struct Empty_140778750 {};
-struct Empty_140778850 {};
 struct Interface_1407887F0
 {
     virtual void vf0();
@@ -262,157 +61,9 @@ struct Interface_1407887F0
     virtual void vf23();
     virtual void vf24();
 };
-struct Name_14078A060
-{
-    const char* p00;                        // 0x00
-};
 struct Object_140356B90
 {
     char _unk0x00[0x120];
-};
-struct Object_140776120
-{
-    Object_140776120(Value_140783CE0);   // 0x0000000140776120
-    Object_140776120(const Object_140776120&);
-    void* _unk0x00[5];
-};
-struct Object_1407765D0
-{
-    Object_1407765D0(Capture_1407731A0);   // 0x00000001407765D0
-    Object_1407765D0(const Object_1407765D0&);
-    void* _unk0x00[5];
-};
-struct Object_140776810
-{
-    Object_140776810(Empty_140776810);   // 0x0000000140776810
-    Object_140776810(const Object_140776810&);
-    void* _unk0x00[5];
-};
-struct Object_140776A10
-{
-    Object_140776A10(Empty_140776A10);   // 0x0000000140776A10
-    Object_140776A10(const Object_140776A10&);
-    void* _unk0x00[5];
-};
-struct Object_140776C20
-{
-    Object_140776C20(int);   // 0x0000000140776C20
-    Object_140776C20(const Object_140776C20&);
-    void* _unk0x00[5];
-};
-struct Object_140776D30
-{
-    Object_140776D30(const char*);   // 0x0000000140776D30
-    Object_140776D30(const Object_140776D30&);
-    void* _unk0x00[5];
-};
-struct Object_140776E50
-{
-    Object_140776E50(Capture_140773410);   // 0x0000000140776E50
-    Object_140776E50(const Object_140776E50&);
-    void* _unk0x00[5];
-};
-struct Object_140776F50
-{
-    Object_140776F50(Empty_140776F50);   // 0x0000000140776F50
-    Object_140776F50(const Object_140776F50&);
-    void* _unk0x00[5];
-};
-struct Object_140777060
-{
-    Object_140777060(Value_1407844E0);   // 0x0000000140777060
-    Object_140777060(const Object_140777060&);
-    void* _unk0x00[5];
-};
-struct Object_1407774A0
-{
-    Object_1407774A0(const char*);   // 0x00000001407774A0
-    Object_1407774A0(const Object_1407774A0&);
-    void* _unk0x00[5];
-};
-struct Object_1407776A0
-{
-    Object_1407776A0(Empty_1407776A0);   // 0x00000001407776A0
-    Object_1407776A0(const Object_1407776A0&);
-    void* _unk0x00[5];
-};
-struct Object_1407778A0
-{
-    Object_1407778A0(Empty_1407778A0);   // 0x00000001407778A0
-    Object_1407778A0(const Object_1407778A0&);
-    void* _unk0x00[5];
-};
-struct Object_1407779A0
-{
-    Object_1407779A0(Empty_1407779A0);   // 0x00000001407779A0
-    Object_1407779A0(const Object_1407779A0&);
-    void* _unk0x00[5];
-};
-struct Object_140777AA0
-{
-    Object_140777AA0(Empty_140777AA0);   // 0x0000000140777AA0
-    Object_140777AA0(const Object_140777AA0&);
-    void* _unk0x00[5];
-};
-struct Object_140777ED0
-{
-    Object_140777ED0(Value_140784BA0);   // 0x0000000140777ED0
-    Object_140777ED0(const Object_140777ED0&);
-    void* _unk0x00[5];
-};
-struct Object_140777FF0
-{
-    Object_140777FF0(const char*);   // 0x0000000140777FF0
-    Object_140777FF0(const Object_140777FF0&);
-    void* _unk0x00[5];
-};
-struct Object_140778210
-{
-    Object_140778210(Empty_140778210);   // 0x0000000140778210
-    Object_140778210(const Object_140778210&);
-    void* _unk0x00[5];
-};
-struct Object_140778320
-{
-    Object_140778320(Value_140784F20);   // 0x0000000140778320
-    Object_140778320(const Object_140778320&);
-    void* _unk0x00[5];
-};
-struct Object_140778650
-{
-    Object_140778650(Empty_140778650);   // 0x0000000140778650
-    Object_140778650(const Object_140778650&);
-    void* _unk0x00[5];
-};
-struct Object_140778750
-{
-    Object_140778750(Empty_140778750);   // 0x0000000140778750
-    Object_140778750(const Object_140778750&);
-    void* _unk0x00[5];
-};
-struct Object_140778850
-{
-    Object_140778850(Empty_140778850);   // 0x0000000140778850
-    Object_140778850(const Object_140778850&);
-    void* _unk0x00[5];
-};
-struct Object_140778C70
-{
-    Object_140778C70(Capture_1407736D0);   // 0x0000000140778C70
-    Object_140778C70(const Object_140778C70&);
-    void* _unk0x00[5];
-};
-struct Object_140778D80
-{
-    Object_140778D80(const char*);   // 0x0000000140778D80
-    Object_140778D80(const Object_140778D80&);
-    void* _unk0x00[5];
-};
-struct Object_140778F90
-{
-    Object_140778F90(const char*);   // 0x0000000140778F90
-    Object_140778F90(const Object_140778F90&);
-    void* _unk0x00[5];
 };
 struct Object_140786290
 {
@@ -428,102 +79,6 @@ struct Object_140787BD0
 {
     unsigned char n00;                      // 0x00
 };
-struct Object_140787CD0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                      // 0x28
-};
-struct Object_140787DB0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                  // 0x28
-};
-struct Object_140787E90
-{
-    char _unk0x00[0x30C];
-};
-struct Object_140787E90_1
-{
-    void** p00;                             // 0x00
-    void* p08;                              // 0x08
-};
-struct Object_140787E90_2
-{
-    char _unk0x00[0x30C];
-    unsigned char n30C;                     // 0x30C
-};
-struct Object_140787E90_3
-{
-    void* _unk0x00[6];
-};
-struct Object_140788210
-{
-    void* _unk0x00[5];
-};
-struct Object_140788210_1
-{
-    void* _unk0x00[2];
-};
-struct Object_1407882F0_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_140788340
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-};
-struct Object_140788430
-{
-    char _unk0x00[0x30C];
-};
-struct Object_140788430_1
-{
-    void** p00;                             // 0x00
-    void* p08;                              // 0x08
-};
-struct Object_140788430_2
-{
-    char _unk0x00[0x30C];
-    unsigned char n30C;                     // 0x30C
-};
-struct Object_140788430_3
-{
-    void* _unk0x00[6];
-};
-struct Object_1407897F0
-{
-    void* p00;                          // 0x00
-};
-struct Object_1407898B0
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-};
-struct Object_140789A40
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_140789D50_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_14078A7F0_1
-{
-    unsigned char n00;                  // 0x00
-};
-struct Object_14078ABE0_1
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_14078B010_1
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    unsigned char n28;                      // 0x28
-};
 struct Object_14078B590
 {
     void* _unk0x00[2];
@@ -532,85 +87,6 @@ struct Object_14078B590
     unsigned char n15;                      // 0x15
     short _unk0x16;
     void* _unk0x18[4];
-};
-struct Object_14078D210
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                  // 0x08
-};
-struct Result_140776D30
-{
-    const char* p00;                    // 0x00
-};
-struct Result_1407774A0
-{
-    const char* p00;                    // 0x00
-};
-struct Result_140777FF0
-{
-    const char* p00;                    // 0x00
-};
-struct Result_140778D80
-{
-    const char* p00;                    // 0x00
-};
-struct Result_140778F90
-{
-    const char* p00;                    // 0x00
-};
-struct String_140335510
-{
-    String_140335510(const String_140335510&);
-    ~String_140335510();   // 0x0000000140335510
-    void* _unk0x00[4];
-};
-struct Table_1407F3250
-{
-    void* _unk0x00[3];
-
-    Table_1407F3250(std::initializer_list<Element_1408D0170>, void*);   // 0x0000000140768EF0
-    // iblis: differs a list of elements is passed
-    ~Table_1407F3250();   // 0x000000014076A100
-    void* sub_0000000140790B60();   // 0x0000000140790B60
-    void* sub_0000000140772C20();   // 0x0000000140772C20
-    void* sub_00000001407838D0(void*, void*, void*);   // 0x00000001407838D0
-    void sub_0000000140790BC0(Element_1408D0170&&);   // 0x0000000140790BC0
-};
-struct Table_1407F3250_in8A060
-{
-    void* _unk0x00[3];
-
-    Table_1407F3250_in8A060(std::initializer_list<Element_1408D0170_in8A060>, void*);   // 0x0000000140768EF0
-    // iblis: differs a list of elements is passed
-    ~Table_1407F3250_in8A060();   // 0x000000014076A100
-    void* sub_0000000140790B60();   // 0x0000000140790B60
-    void* sub_0000000140772C20();   // 0x0000000140772C20
-    void* sub_00000001407838D0(void*, void*, void*);   // 0x00000001407838D0
-    void sub_0000000140790BC0(Element_1408D0170_in8A060&&);   // 0x0000000140790BC0
-};
-struct Value_140783CE0
-{
-    Value_140783CE0(const char*, String_140335510&);   // 0x0000000140783CE0
-    Value_140783CE0(const Value_140783CE0&);
-    long long _unk0x00[10];
-};
-struct Value_1407844E0
-{
-    Value_1407844E0(String_140335510&);   // 0x00000001407844E0
-    Value_1407844E0(const Value_1407844E0&);
-    long long _unk0x00[5];
-};
-struct Value_140784BA0
-{
-    Value_140784BA0(const char*);   // 0x0000000140784BA0
-    Value_140784BA0(const Value_140784BA0&);
-    long long _unk0x00[5];
-};
-struct Value_140784F20
-{
-    Value_140784F20(const char*);   // 0x0000000140784F20
-    Value_140784F20(const Value_140784F20&);
-    long long _unk0x00[5];
 };
 struct Value_140F54600
 {
@@ -621,21 +97,8 @@ struct Value_140F54600
     void* _unk0x00;
     char _unk0x08[16];
 };
-struct sub_0000000149E8DDA0_Static
-{
-    ~sub_0000000149E8DDA0_Static();   // 0x000000014076A100
-    void* _unk0x00[1];
-};
-struct sub_0000000149E8DDA0_Static_in739C0
-{
-    sub_0000000149E8DDA0_Static_in739C0();   // 0x0000000140768F90
-    ~sub_0000000149E8DDA0_Static_in739C0();   // 0x000000014076A100
-    void* _unk0x00[3];
-};
 
 extern char gszEmptyAssertText[];   // 0x0000000145B8E87C
-extern Table_1407F3250 g_0000000149E8DDA0;   // 0x0000000149E8DDA0
-// iblis: differs this file reads it as another type
 
 namespace SaveSystem { 
 void* Get();   // 0x00000001419D0F70
@@ -643,112 +106,322 @@ void* Get();   // 0x00000001419D0F70
 
 void VectorConstructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B950
 void VectorDestructorIterator(long long, long long, long long, void(*)(void*));   // 0x000000014033B9D0
-void sub_0000000140768EF0(void*, std::initializer_list<Element_1403D49E0>, void*);   // 0x0000000140768EF0
-// iblis: differs this file has another name for it
-void sub_0000000140788B40(Name_14078A060* pName, String_140335510 tText, Object_1407862C0* pOptions);   // 0x0000000140788B40
 
-void sub_0000000140787CD0(Object_140787CD0* pArg1);
-void sub_0000000140787DB0(Object_140787DB0* pArg1);
-unsigned char sub_0000000140787E90(Object_140787E90_1* pArg1, Object_140787E90_2* pArg2);
-void sub_0000000140788210(void** pArg1, void* pArg2, unsigned char nArg3);
-bool sub_00000001407882F0(Object_1407882F0_1* pArg1);
-void sub_0000000140788340(Object_140788340* pArg1);
-unsigned char sub_0000000140788430(Object_140788430_1* pArg1, Object_140788430_2* pArg2);
-void sub_00000001407887F0(void* pArg1);
-void sub_0000000140788AA0(void* pArg1);
-int sub_0000000140789720(int* pArg1);
-void sub_00000001407897F0(Object_1407897F0* pArg1);
-void sub_00000001407898B0(Object_1407898B0* pArg1);
-int sub_0000000140789A20(void* pArg1);
-int sub_0000000140789A40(Object_140789A40* pArg1);
-bool sub_0000000140789D50(Object_140789D50_1* pArg1);
-static void sub_000000014078A060(Name_14078A060* pName, String_140335510 tText);
-void sub_000000014078A7F0(Object_14078A7F0_1* pArg1);
-void sub_000000014078ABE0(Object_14078ABE0_1* pArg1);
-void sub_000000014078ACF0(void* pArg1);
-void sub_000000014078B010(Object_14078B010_1* pArg1);
-void sub_000000014078B130(void* pArg1);
-void sub_000000014078B590(void* pArg1);
-void sub_000000014078D210(Object_14078D210* pArg1, void* pArg2);
 
+void sub_0000000140368E80();   // 0x0000000140368E80
+void sub_00000001408CF8B0();   // 0x00000001408CF8B0
+
+enum class SaveMode : unsigned char { Full = 1 };
+// A saved game, as the header of its file has it.
+struct SaveData
+{
+    SaveData();                             // 0x00000001407862C0
+    // iblis: differs a constructor
+    ~SaveData();                            // 0x0000000140787BA0
+
+    int n00;                                // 0x00
+    void* p08;                              // 0x08
+    char a10[0x114];                        // 0x10
+    SaveMode eMode;                         // 0x124
+    char a125[0xCDB];                       // 0x125
+};
+struct FoundFile
+{
+    char szPath[0x30C];                     // 0x000
+    char szName[0x30C];                     // 0x30C
+};
+void sub_00000001419A8B80(const char* szFolder, const char* szPattern, bool bAll, bcFunction<bool(const FoundFile&)> fnFound);   // 0x00000001419A8B80
+// iblis: differs what it takes last is a callback by value
+
+// 0x0000000140773160
+void sub_0000000140773160()
+{
+    BVTSteps tSteps = sub_00000001408CFCA0("bvt_newchar", 0);
+    sub_00000001408CD280(tSteps);
+}
 
 // 0x00000001407731A0
 void sub_00000001407731A0()
 {
     const char* szName = "bvt_loadexist";
-    int nCount = 0;
-    void* pResult0;
-    int nResult4;
-    Object_140756E30 tTest;
-    unsigned char nAllocator;
-    ((Class_1408155F0_Table_1407F3250*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170>{
-        Element_1408D0170(Object_1407774A0(sub_00000001407847F0(&pResult0, &szName)->p00), (void*)3000),
-        Element_1408D0170(Object_1407779A0(Empty_1407779A0{}), (void*)3000),
-        Element_1408D0170(Object_1407765D0(sub_0000000140784080(&szName, &nCount)), (void*)3000),
-        Element_1408D0170(Object_140776810(Empty_140776810{}), (void*)3000),
-        Element_1408D0170(Object_140776C20(*sub_0000000140784320(&nResult4, &nCount)), (void*)3000) }, sub_00000001407680E0(&nAllocator));
-    sub_00000001408CD280(&tTest);
-    ((sub_0000000149E8DDA0_Static*)(&tTest))->sub_0000000149E8DDA0_Static::~sub_0000000149E8DDA0_Static();
+    int nClass = 0;
+    BVTSteps tSteps = {
+        { [szName]() {
+            void* pLocal1 = &GetGlobalInitParams().realm;
+            void* pLocal2 = (void*)szName;
+            sub_0000000140F8E2D0(pLocal2, pLocal1);
+        }, 3000 },
+        { []() { sub_00000001408CF780(1); }, 3000 },
+        { [szName, nClass]() {
+            sub_00000001408CFA80((void*)szName, nClass, 0, 0);
+            sub_00000001408CF2C0((void*)szName);
+        }, 3000 },
+        { []() { sub_00000001408CF460(); }, 3000 },
+        { [nClass]() { ((int(*)(int))sub_00000001408CF8D0)(nClass); }, 3000 } };
+    sub_00000001408CD280(tSteps);
 }
 
 // 0x0000000140773410
 void sub_0000000140773410()
 {
     const char* szName = "bvt_hardcore";
-    int nCount = 0;
-    void* pResult0;
-    Object_140756E30 tTest;
-    unsigned char nAllocator;
-    ((Class_1408155F0_Table_1407F3250_in73410*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170_in73410>{
-        Element_1408D0170_in73410(Object_140778D80(sub_0000000140785310(&pResult0, &szName)->p00), (void*)3000),
-        Element_1408D0170_in73410(Object_140777AA0(Empty_140777AA0{}), (void*)3000),
-        Element_1408D0170_in73410(Object_140776E50(sub_00000001407843B0(&szName, &nCount)), (void*)3000),
-        Element_1408D0170_in73410(Object_140778650(Empty_140778650{}), (void*)3000),
-        Element_1408D0170_in73410(Object_1407778A0(Empty_1407778A0{}), (void*)3000),
-        Element_1408D0170_in73410(Object_140778210(Empty_140778210{}), (void*)3000) }, sub_00000001407680E0(&nAllocator));
-    sub_00000001408CD2A0(&tTest, 1);
-    ((sub_0000000149E8DDA0_Static*)(&tTest))->sub_0000000149E8DDA0_Static::~sub_0000000149E8DDA0_Static();
+    int nClass = 0;
+    BVTSteps tSteps = {
+        { [szName]() {
+            void* pLocal1 = &GetGlobalInitParams().realm;
+            void* pLocal2 = (void*)szName;
+            sub_0000000140F8E2D0(pLocal2, pLocal1);
+        }, 3000 },
+        { []() { sub_00000001408CF780(1); }, 3000 },
+        { [szName, nClass]() {
+            sub_00000001408CFA80((void*)szName, nClass, 1, 1);
+            sub_00000001408CF2C0((void*)szName);
+        }, 3000 },
+        { []() {
+            if (sub_0000000140336690())
+                sub_000000014059D430(2);
+        }, 3000 },
+        { []() { sub_00000001408CF460(); }, 3000 },
+        { []() {
+            void* deceasedHardcoreModal = UISystem::GetPanel("DismissableModal");
+#line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
+            BC_ASSERT_TEXT(deceasedHardcoreModal && sub_000000014038FF10((Object_14038FF10*)deceasedHardcoreModal), "deceasedHardcoreModal && deceasedHardcoreModal->GetVisible()");
+#line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
+            BC_ASSERT_TEXT(!UnitGetControl(UnitGetControlIndex()), "!UnitGetControl()");
+        }, 3000 } };
+    sub_00000001408CD2A0(tSteps, true);
 }
 
 // 0x00000001407736D0
 void sub_00000001407736D0()
 {
     const char* szName = "bvt_delete";
-    int nCount = 0;
-    void* pResult0;
-    void* pResult4;
-    void* pResult5;
-    Object_140756E30 tTest;
-    unsigned char nAllocator;
-    ((Class_1408155F0_Table_1407F3250_in736D0*)(&tTest))->Table_1407F3250(std::initializer_list<Element_1408D0170_in736D0>{
-        Element_1408D0170_in736D0(Object_140777FF0(sub_0000000140784BE0(&pResult0, &szName)->p00), (void*)3000),
-        Element_1408D0170_in736D0(Object_140778750(Empty_140778750{}), (void*)3000),
-        Element_1408D0170_in736D0(Object_140778C70(sub_0000000140785290(&szName, &nCount)), (void*)3000),
-        Element_1408D0170_in736D0(Object_140776A10(Empty_140776A10{}), (void*)3000),
-        Element_1408D0170_in736D0(Object_140778F90(sub_0000000140785340(&pResult4, &szName)->p00), (void*)3000),
-        Element_1408D0170_in736D0(Object_140776D30(sub_0000000140784380(&pResult5, &szName)->p00), Duration_1403430C0(6000, 0).sub_0000000140347B40()) }, sub_00000001407680E0(&nAllocator));
-    sub_00000001408CD2A0(&tTest, 1);
-    ((sub_0000000149E8DDA0_Static*)(&tTest))->sub_0000000149E8DDA0_Static::~sub_0000000149E8DDA0_Static();
+    int nClass = 0;
+    BVTSteps tSteps = {
+        { [szName]() {
+            void* pLocal1 = &GetGlobalInitParams().realm;
+            void* pLocal2 = (void*)szName;
+            sub_0000000140F8E2D0(pLocal2, pLocal1);
+        }, 3000 },
+        { []() { sub_00000001408CF780(1); }, 3000 },
+        { [szName, nClass]() {
+            sub_00000001408CFA80((void*)szName, nClass, 0, 0);
+            sub_00000001408CF2C0((void*)szName);
+        }, 3000 },
+        { []() {
+            if (sub_0000000140336690())
+            {
+                sub_000000014059D430(1);
+                return;
+            }
+            void* pLocal1 = UISystem::GetPanel("CharacterSelectPanel");
+            void* pLocal2 = sub_00000001406A2C30(pLocal1, (void*)"DeleteCharacter");
+            ((Interface_1407887F0*)pLocal2)->vf24();
+        }, 3000 },
+        { [szName]() {
+            Object_14038FF10* deleteCharacterModal = (Object_14038FF10*)UISystem::GetPanel("DeleteCharacterModal");
+#line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
+            BC_ASSERT_TEXT(deleteCharacterModal && sub_000000014038FF10(deleteCharacterModal), "deleteCharacterModal && deleteCharacterModal->GetVisible()");
+            Object_14078B590 tLocal2 = {};
+            if (sub_0000000140336690())
+            {
+                tLocal2.n10 = 0;
+                Object_140356B90 tLocal3;
+                void* pLocal4 = sub_0000000140355A80(&tLocal3, D2UINameStrc("InputMessage", 12), D2UINameStrc("ControllerActionBegin", 21));
+                UISystem::Broadcast(sub_00000001405B5AC0(pLocal4, &tLocal2));
+                sub_0000000140356B90(&tLocal3);
+                return;
+            }
+            tLocal2.n10 = 13;
+            tLocal2.n15 = 0;
+            Object_140356B90 tLocal5;
+            void* pLocal6 = sub_0000000140355A80(&tLocal5, D2UINameStrc("InputMessage", 12), D2UINameStrc("KeyDown", 7));
+            UISystem::Broadcast(sub_00000001405B5AC0(pLocal6, &tLocal2));
+            sub_0000000140356B90(&tLocal5);
+        }, 3000 },
+        { [szName]() {
+#line 138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
+            BC_ASSERT_TEXT(!sub_0000000140790B80((void*)&(const Value_140F54600&)Value_140F54600((void*)szName)), "!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()");
+        }, (long long)Duration_1403430C0(6000, 0).sub_0000000140347B40() } };
+    sub_00000001408CD2A0(tSteps, true);
 }
 
 // 0x00000001407739C0
 void sub_00000001407739C0()
 {
-    static sub_0000000149E8DDA0_Static_in739C0 s_t149E8DDA0;
-    if (sub_0000000140790B20(&s_t149E8DDA0))
+    static BVTSteps s_tSteps;
+    if (s_tSteps.empty())
     {
-        Buffer tLocal1;
-        unsigned char nLocal2;
-        sub_00000001403353E0(&tLocal1, (void const*)"bvtgameversion", (unsigned long long)sub_0000000140335370(&nLocal2));
-        void* pLocal3;
-        sub_00000001407848E0(&pLocal3, &tLocal1);
-        void* pLocal4;
-        sub_00000001407845B0(&pLocal4, &pLocal3);
-        sub_0000000140789B40(&pLocal4, (void*)"data/playtest", 0);
-        sub_0000000140789B40(&pLocal4, (void*)"data/playtest/bvttest_saves", 1);
-        FreeBuffer(tLocal1);
+        const blz::string sGameVersion("bvtgameversion");
+        auto fnAddSave = [&sGameVersion](blz::string sName) {
+            BVTSteps tSteps = {
+                { [sGameVersion]() {
+                    void* pLocal1 = &GetGlobalInitParams().realm;
+                    void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
+                    sub_0000000140F8E2D0(pLocal2, pLocal1);
+                }, 3000 },
+                { []() { ((int(*)(int))sub_00000001408CF780)(1); }, 3000 },
+                { [sGameVersion, sName]() {
+                    void* pLocal1 = sub_000000014033DC20((void*)&sName);
+                    void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
+                    sub_00000001408CFC20(pLocal2, pLocal1);
+                    sub_00000001408CF2C0(sub_000000014033DC20((void*)&sGameVersion));
+                }, 3000 },
+                { []() { sub_00000001408CF500(0); }, 3000 },
+                { [sName]() {
+                    if (0 != 0)
+                        sub_0000000140781A80((void*)&sName);
+                    ((int(*)())sub_00000001408CF9E0)();
+                }, 3000 },
+                { []() { sub_0000000140368E80(); }, 3000 },
+                { [sGameVersion]() {
+                    void* pLocal1 = &GetGlobalInitParams().realm;
+                    void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
+                    sub_0000000140F8E2D0(pLocal2, pLocal1);
+                }, 3000 } };
+            s_tSteps.insert(s_tSteps.end(), tSteps.begin(), tSteps.end());
+        };
+        auto fnAddFolder = [&fnAddSave](const char* szFolder, bool bAll) {
+            sub_00000001419A8B80(szFolder, ".*\\.d2s", bAll, [&szFolder, &fnAddSave](const FoundFile& tFile) {
+                char szPath[0x30C] = {};
+                sub_0000000140783820(szPath, (void*)szFolder);
+                sub_0000000140340B70(szPath, (void*)tFile.szName);
+                SaveData tSave;
+                if (!sub_0000000140F51980(szPath, (Object_1407862C0*)&tSave))
+                {
+                    LogWrite("\"BVT\"", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 204, "Failed to load save data for: %s", szPath);
+                    return true;
+                }
+                if (sub_0000000140F518D0((Object_1407862C0*)&tSave))
+                {
+                    LogWrite("\"BVT\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 212, "Skipping ladder character: %s", szPath);
+                    return true;
+                }
+                if (sub_0000000140F51940((Object_1407862C0*)&tSave))
+                {
+                    LogWrite("\"BVT\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 217, "Skipping dead HC character: %s", szPath);
+                    return true;
+                }
+                fnAddSave(blz::string(szPath));
+                return true;
+            });
+        };
+        fnAddFolder("data/playtest", false);
+        fnAddFolder("data/playtest/bvttest_saves", true);
     }
-    sub_00000001408CD2A0(&s_t149E8DDA0, 1);
+    sub_00000001408CD2A0(s_tSteps, true);
+}
+
+// 0x0000000140773AE0
+void sub_0000000140773AE0()
+{
+    static BVTSteps s_tSteps;
+    if (s_tSteps.empty())
+    {
+        const blz::string sGameVersion("bvtgameversion");
+        auto fnAddSave = [&sGameVersion](blz::string sName, const SaveData& tSave) {
+            {
+                BVTSteps tSteps = {
+                    { [sGameVersion]() {
+                        void* pLocal1 = &GetGlobalInitParams().realm;
+                        void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
+                        sub_0000000140F8E2D0(pLocal2, pLocal1);
+                    }, 3000 },
+                    { []() { sub_00000001408CF780(1); }, 3000 },
+                    { [sGameVersion, sName]() {
+                        void* pLocal1 = sub_000000014033DC20((void*)&sName);
+                        void* pLocal2 = sub_000000014033DC20((void*)&sGameVersion);
+                        sub_00000001408CFC20(pLocal2, pLocal1);
+                        sub_00000001408CF2C0(sub_000000014033DC20((void*)&sGameVersion));
+                    }, 3000 },
+                    { []() { sub_00000001408CF500(0); }, 3000 },
+                    { []() { sub_00000001408CF9E0(); }, 3000 },
+                    { []() { sub_0000000140368E80(); }, 3000 } };
+                s_tSteps.insert(s_tSteps.end(), tSteps.begin(), tSteps.end());
+            }
+            if (tSave.eMode == SaveMode::Full)
+            {
+                BVTSteps tSteps = {
+                    { []() { sub_00000001408CF8B0(); }, 3000 },
+                    { [sGameVersion, sName]() {
+                        D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20((void*)&sGameVersion));
+                        if (pLocal1 && (*(E8*)&pLocal1->gameVersion) == (E8)1)
+                        {
+                            LogWrite("Bvt", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 289, "Converting from Classic to Expansion: %s", sub_000000014033DC20((void*)&sName));
+                            sub_00000001408CF660();
+                        }
+                    }, 3000 },
+                    { []() { sub_00000001408CF500(0); }, 3000 },
+                    { []() { sub_00000001408CF9E0(); }, 3000 },
+                    { []() { sub_0000000140368E80(); }, 3000 } };
+                s_tSteps.insert(s_tSteps.end(), tSteps.begin(), tSteps.end());
+            }
+            {
+                BVTSteps tSteps = {
+                    { []() { sub_00000001408CF8B0(); }, 3000 },
+                    { [sGameVersion, sName]() {
+                        D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20((void*)&sGameVersion));
+                        if (pLocal1)
+                        {
+                            if (Byte(pLocal1->gameVersion) == Byte(2))
+                            {
+                                LogWrite((char const*)"Bvt", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 322, (char const*)"Converting from Expansion to Garden: %s", sub_000000014033DC20((void*)&sName));
+                                sub_00000001408CF660();
+                                return;
+                            }
+#line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
+                            BC_ASSERT_TEXT(Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
+                        }
+                    }, 3000 },
+                    { []() { sub_00000001408CF500(0); }, 3000 },
+                    { []() { sub_00000001408CF9E0(); }, 3000 },
+                    { []() { sub_0000000140368E80(); }, 3000 } };
+                s_tSteps.insert(s_tSteps.end(), tSteps.begin(), tSteps.end());
+            }
+            s_tSteps.push_back(DebugMacroStep([sGameVersion, sName]() {
+                D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20((void*)&sGameVersion));
+#line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
+                BC_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
+            }, 3000));
+            s_tSteps.push_back(DebugMacroStep([sGameVersion]() {
+                void* pLocal1 = SaveSystem::Get();
+                sub_00000001419CFBB0((Object_1419CFBB0*)pLocal1, 0);
+                void* pLocal2 = &GetGlobalInitParams().realm;
+                void* pLocal3 = sub_000000014033DC20((void*)&sGameVersion);
+                sub_0000000140F8E2D0(pLocal3, pLocal2);
+                void* pLocal4 = SaveSystem::Get();
+                sub_00000001419CFBB0((Object_1419CFBB0*)pLocal4, 0);
+            }, 3000));
+        };
+        auto fnAddFolder = [&fnAddSave](const char* szFolder, bool bAll) {
+            sub_00000001419A8B80(szFolder, ".*\\.d2s", bAll, [&szFolder, &fnAddSave](const FoundFile& tFile) {
+                char szPath[0x30C] = {};
+                sub_0000000140783820(szPath, (void*)szFolder);
+                sub_0000000140340B70(szPath, (void*)tFile.szName);
+                SaveData tSave;
+                if (!sub_0000000140F51980(szPath, (Object_1407862C0*)&tSave))
+                {
+                    LogWrite("\"BVT\"", 4, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 380, "Failed to load save data for: %s", szPath);
+                    return true;
+                }
+                if (sub_0000000140F518D0((Object_1407862C0*)&tSave))
+                {
+                    LogWrite("\"BVT\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 388, "Skipping ladder character: %s", szPath);
+                    return true;
+                }
+                if (sub_0000000140F51940((Object_1407862C0*)&tSave))
+                {
+                    LogWrite("\"BVT\"", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 393, "Skipping dead HC character: %s", szPath);
+                    return true;
+                }
+                fnAddSave(blz::string(szPath), tSave);
+                return true;
+            });
+        };
+        fnAddFolder("data/playtest", false);
+        fnAddFolder("data/playtest/bvttest_saves", true);
+    }
+    sub_00000001408CD2A0(s_tSteps, true);
 }
 
 // 0x0000000140786290
@@ -794,151 +467,6 @@ void* sub_00000001407862C0(Object_1407862C0* pArg1)
 void sub_0000000140787BD0(Object_140787BD0* pArg1)
 {
     ((void(*)(void*, unsigned long long, unsigned long long, void (*)(void*)))VectorDestructorIterator)(&pArg1->n00, 184, 16, (void(*)(void*))(void*)FreeBuffer_140366EE0);
-}
-
-// 0x0000000140787CD0
-void sub_0000000140787CD0(Object_140787CD0* pArg1)
-{
-    void* pLocal1 = sub_000000014033DC20(&pArg1->n28);
-    void* pLocal2 = sub_000000014033DC20(&pArg1->n00);
-    sub_00000001408CFC20(pLocal2, pLocal1);
-    sub_00000001408CF2C0(sub_000000014033DC20(&pArg1->n00));
-}
-
-// 0x0000000140787DB0
-void sub_0000000140787DB0(Object_140787DB0* pArg1)
-{
-    D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
-    if (pLocal1 && (*(E8*)&pLocal1->gameVersion) == (E8)1)
-    {
-        LogWrite("Bvt", 2, "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 289, "Converting from Classic to Expansion: %s", sub_000000014033DC20(&pArg1->n28));
-        sub_00000001408CF660();
-    }
-}
-
-// 0x0000000140787E90
-unsigned char sub_0000000140787E90(Object_140787E90_1* pArg1, Object_140787E90_2* pArg2)
-{
-    Object_140787E90 tLocal1 = {};
-    sub_0000000140783820(&tLocal1, *pArg1->p00);
-    sub_0000000140340B70(&tLocal1, &pArg2->n30C);
-    Object_1407862C0 tLocal2;
-    sub_00000001407862C0((Object_1407862C0*)(&tLocal2));
-    if (!sub_0000000140F51980(&tLocal1, &tLocal2))
-    {
-        LogWrite((char const*)"\"BVT\"", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 204, (char const*)"Failed to load save data for: %s", &tLocal1);
-        unsigned char nLocal3 = 1;
-        sub_0000000140787BA0(&tLocal2);
-        return nLocal3;
-    }
-    if (sub_0000000140F518D0(&tLocal2))
-    {
-        LogWrite((char const*)"\"BVT\"", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 212, (char const*)"Skipping ladder character: %s", &tLocal1);
-        unsigned char nLocal4 = 1;
-        sub_0000000140787BA0(&tLocal2);
-        return nLocal4;
-    }
-    if (sub_0000000140F51940(&tLocal2))
-    {
-        LogWrite((char const*)"\"BVT\"", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 217, (char const*)"Skipping dead HC character: %s", &tLocal1);
-        unsigned char nLocal5 = 1;
-        sub_0000000140787BA0(&tLocal2);
-        return nLocal5;
-    }
-    void* pLocal6 = pArg1->p08;
-    Object_140787E90_3 tLocal7;
-    Object_140787E90_3* pLocal8 = &tLocal7;
-    int nLocal9;
-    void* pLocal10 = sub_00000001403353E0(pLocal8, (void const*)(&tLocal1), (unsigned long long)sub_0000000140335370(&nLocal9));
-    ((void(*)(void*, void*))sub_000000014078A060)(pLocal6, pLocal10);
-    unsigned char nLocal11 = 1;
-    sub_0000000140787BA0(&tLocal2);
-    return nLocal11;
-}
-
-// 0x0000000140788210
-void sub_0000000140788210(void** pArg1, void* pArg2, unsigned char nArg3)
-{
-    Object_140788210 tLocal1;
-    Object_140788210* pLocal2 = &tLocal1;
-    Object_140788210_1 tLocal3;
-    void* pLocal4 = sub_0000000140776740(pLocal2, sub_0000000140784130(&tLocal3, &pArg2, *pArg1));
-    void* pLocal5 = pArg2;
-    ((void(*)(void*, void*, unsigned char, void*))sub_00000001419A8B80)(pLocal5, (void*)".*\\.d2s", nArg3, pLocal4);
-}
-
-// 0x00000001407882F0
-bool sub_00000001407882F0(Object_1407882F0_1* pArg1)
-{
-    void* pLocal1 = &GetGlobalInitParams().realm;
-    void* pLocal2 = sub_000000014033DC20(&pArg1->n00);
-    return sub_0000000140F8E2D0(pLocal2, pLocal1);
-}
-
-// 0x0000000140788340
-void sub_0000000140788340(Object_140788340* pArg1)
-{
-    sub_00000001408CFA80(pArg1->p00, pArg1->n08, 0, 0);
-    sub_00000001408CF2C0(pArg1->p00);
-}
-
-// 0x0000000140788430
-unsigned char sub_0000000140788430(Object_140788430_1* pArg1, Object_140788430_2* pArg2)
-{
-    Object_140788430 tLocal1 = {};
-    sub_0000000140783820(&tLocal1, *pArg1->p00);
-    sub_0000000140340B70(&tLocal1, &pArg2->n30C);
-    Object_1407862C0 tLocal2;
-    sub_00000001407862C0((Object_1407862C0*)(&tLocal2));
-    if (!sub_0000000140F51980(&tLocal1, &tLocal2))
-    {
-        LogWrite((char const*)"\"BVT\"", 4, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 380, (char const*)"Failed to load save data for: %s", &tLocal1);
-        unsigned char nLocal3 = 1;
-        sub_0000000140787BA0(&tLocal2);
-        return nLocal3;
-    }
-    if (sub_0000000140F518D0(&tLocal2))
-    {
-        LogWrite((char const*)"\"BVT\"", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 388, (char const*)"Skipping ladder character: %s", &tLocal1);
-        unsigned char nLocal4 = 1;
-        sub_0000000140787BA0(&tLocal2);
-        return nLocal4;
-    }
-    if (sub_0000000140F51940(&tLocal2))
-    {
-        LogWrite((char const*)"\"BVT\"", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 393, (char const*)"Skipping dead HC character: %s", &tLocal1);
-        unsigned char nLocal5 = 1;
-        sub_0000000140787BA0(&tLocal2);
-        return nLocal5;
-    }
-    void* pLocal6 = pArg1->p08;
-    Object_140788430_3 tLocal7;
-    Object_140788430_3* pLocal8 = &tLocal7;
-    int nLocal9;
-    void* pLocal10 = sub_00000001403353E0(pLocal8, (void const*)(&tLocal1), (unsigned long long)sub_0000000140335370(&nLocal9));
-    ((void(*)(void*, void*, void*))sub_0000000140788B40)(pLocal6, pLocal10, &tLocal2);
-    unsigned char nLocal11 = 1;
-    sub_0000000140787BA0(&tLocal2);
-    return nLocal11;
-}
-
-// 0x00000001407887F0
-void sub_00000001407887F0(void* pArg1)
-{
-    if (sub_0000000140336690())
-    {
-        sub_000000014059D430(1);
-        return;
-    }
-    void* pLocal1 = UISystem::GetPanel("CharacterSelectPanel");
-    void* pLocal2 = sub_00000001406A2C30(pLocal1, (void*)"DeleteCharacter");
-    ((Interface_1407887F0*)pLocal2)->vf24();
-}
-
-// 0x0000000140788AA0
-void sub_0000000140788AA0(void* pArg1)
-{
-    sub_00000001408CF500(0);
 }
 
 struct String_140335510_in88B40
@@ -1167,186 +695,4 @@ struct Table_1407F3250_in88B40
 void* Allocator_1407F3250(void*);   // 0x00000001407680E0
 extern Table_1407F3250_in88B40 g_0000000149E8DDC0;   // 0x0000000149E8DDC0
 // iblis: differs its types are the ones of the function below
-
-// 0x0000000140788B40
-void sub_0000000140788B40(Name_14078A060_in88B40* pName, String_140335510_in88B40 tText, Object_1407862C0* pOptions)
-{
-    {
-        unsigned char nAllocator;
-        Table_1407F3250_in88B40 tSteps(std::initializer_list<Element_1408D0170_in88B40>{
-            Element_1408D0170_in88B40(Object_1407764A0(Value_140784040(pName->p00)), (void*)3000),
-            Element_1408D0170_in88B40(Object_140778430(Empty_140778430{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140777380(Value_140784780(pName->p00, tText)), (void*)3000),
-            Element_1408D0170_in88B40(Object_140776B10(Empty_140776B10{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140777170(Empty_140777170{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140776910(Empty_140776910{}), (void*)3000) }, Allocator_1407F3250(&nAllocator));
-        g_0000000149E8DDC0.sub_00000001407838D0(g_0000000149E8DDC0.sub_0000000140790B60(), tSteps.sub_0000000140772C20(), tSteps.sub_0000000140790B60());
-    }
-    if ((*(Mode_140788B40*)&pOptions->n124) == Mode_140788B40::kFull)
-    {
-        unsigned char nAllocator;
-        Table_1407F3250_in88B40 tSteps(std::initializer_list<Element_1408D0170_in88B40>{
-            Element_1408D0170_in88B40(Object_1407777A0(Empty_1407777A0{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140776240(Value_140783E60(pName->p00, tText)), (void*)3000),
-            Element_1408D0170_in88B40(Object_140779090(Empty_140779090{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140777DC0(Empty_140777DC0{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140777CC0(Empty_140777CC0{}), (void*)3000) }, Allocator_1407F3250(&nAllocator));
-        g_0000000149E8DDC0.sub_00000001407838D0(g_0000000149E8DDC0.sub_0000000140790B60(), tSteps.sub_0000000140772C20(), tSteps.sub_0000000140790B60());
-    }
-    {
-        unsigned char nAllocator;
-        Table_1407F3250_in88B40 tSteps(std::initializer_list<Element_1408D0170_in88B40>{
-            Element_1408D0170_in88B40(Object_140778E80(Empty_140778E80{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140778540(Value_1407850D0(pName->p00, tText)), (void*)3000),
-            Element_1408D0170_in88B40(Object_140777270(Empty_140777270{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_1407775A0(Empty_1407775A0{}), (void*)3000),
-            Element_1408D0170_in88B40(Object_140778950(Empty_140778950{}), (void*)3000) }, Allocator_1407F3250(&nAllocator));
-        g_0000000149E8DDC0.sub_00000001407838D0(g_0000000149E8DDC0.sub_0000000140790B60(), tSteps.sub_0000000140772C20(), tSteps.sub_0000000140790B60());
-    }
-    g_0000000149E8DDC0.sub_0000000140790BC0(Element_1408D0170_in88B40(Object_140778100(Value_140784D20(pName->p00, tText)), (void*)3000));
-    g_0000000149E8DDC0.sub_0000000140790BC0(Element_1408D0170_in88B40(Object_140777BB0(Value_140784A50(pName->p00)), (void*)3000));
-}
-
-// 0x0000000140789720
-int sub_0000000140789720(int* pArg1)
-{
-    return ((int(*)(int))sub_00000001408CF8D0)(*pArg1);
-}
-
-// 0x00000001407897F0
-void sub_00000001407897F0(Object_1407897F0* pArg1)
-{
-#line 138 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(!sub_0000000140790B80((void*)&(const Value_140F54600&)Value_140F54600(pArg1->p00)), "!FrontEndCharacter::Interface::GetCharacterIndexByName(characterName).has_value()");
-}
-
-// 0x00000001407898B0
-void sub_00000001407898B0(Object_1407898B0* pArg1)
-{
-    sub_00000001408CFA80(pArg1->p00, pArg1->n08, 1, 1);
-    sub_00000001408CF2C0(pArg1->p00);
-}
-
-// 0x0000000140789A20
-int sub_0000000140789A20(void* pArg1)
-{
-    return ((int(*)(int))sub_00000001408CF780)(1);
-}
-
-// 0x0000000140789A40
-int sub_0000000140789A40(Object_140789A40* pArg1)
-{
-    if (0 != 0)
-        sub_0000000140781A80(&pArg1->n00);
-    return ((int(*)())sub_00000001408CF9E0)();
-}
-
-// 0x0000000140789D50
-bool sub_0000000140789D50(Object_140789D50_1* pArg1)
-{
-    void* pLocal1 = &GetGlobalInitParams().realm;
-    void* pLocal2 = pArg1->p00;
-    return sub_0000000140F8E2D0(pLocal2, pLocal1);
-}
-
-// 0x000000014078A060
-static void sub_000000014078A060(Name_14078A060* pName, String_140335510 tText)
-{
-    unsigned char nAllocator;
-    Table_1407F3250_in8A060 tSteps(std::initializer_list<Element_1408D0170_in8A060>{
-        Element_1408D0170_in8A060(Object_140777ED0(Value_140784BA0(pName->p00)), (void*)3000),
-        Element_1408D0170_in8A060(Object_140776F50(Empty_140776F50{}), (void*)3000),
-        Element_1408D0170_in8A060(Object_140776120(Value_140783CE0(pName->p00, tText)), (void*)3000),
-        Element_1408D0170_in8A060(Object_1407776A0(Empty_1407776A0{}), (void*)3000),
-        Element_1408D0170_in8A060(Object_140777060(Value_1407844E0(tText)), (void*)3000),
-        Element_1408D0170_in8A060(Object_140778850(Empty_140778850{}), (void*)3000),
-        Element_1408D0170_in8A060(Object_140778320(Value_140784F20(pName->p00)), (void*)3000) }, sub_00000001407680E0(&nAllocator));
-    g_0000000149E8DDA0.sub_00000001407838D0(g_0000000149E8DDA0.sub_0000000140790B60(), tSteps.sub_0000000140772C20(), tSteps.sub_0000000140790B60());
-}
-
-// 0x000000014078A7F0
-void sub_000000014078A7F0(Object_14078A7F0_1* pArg1)
-{
-    void* pLocal1 = SaveSystem::Get();
-    sub_00000001419CFBB0((Object_1419CFBB0*)pLocal1, 0);
-    void* pLocal2 = &GetGlobalInitParams().realm;
-    void* pLocal3 = sub_000000014033DC20(&pArg1->n00);
-    sub_0000000140F8E2D0(pLocal3, pLocal2);
-    void* pLocal4 = SaveSystem::Get();
-    sub_00000001419CFBB0((Object_1419CFBB0*)pLocal4, 0);
-}
-
-// 0x000000014078ABE0
-void sub_000000014078ABE0(Object_14078ABE0_1* pArg1)
-{
-    D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
-#line 351 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(!pLocal1 || Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
-}
-
-// 0x000000014078ACF0
-void sub_000000014078ACF0(void* pArg1)
-{
-    void* deceasedHardcoreModal = UISystem::GetPanel("DismissableModal");
-#line 81 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(deceasedHardcoreModal && sub_000000014038FF10((Object_14038FF10*)deceasedHardcoreModal), "deceasedHardcoreModal && deceasedHardcoreModal->GetVisible()");
-#line 82 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(!UnitGetControl(UnitGetControlIndex()), "!UnitGetControl()");
-}
-
-// 0x000000014078B010
-void sub_000000014078B010(Object_14078B010_1* pArg1)
-{
-    D2FrontEndCharacterStrc* pLocal1 = (D2FrontEndCharacterStrc*)sub_00000001408CF380(sub_000000014033DC20(&pArg1->n00));
-    if (pLocal1)
-    {
-        if (Byte(pLocal1->gameVersion) == Byte(2))
-        {
-            LogWrite((char const*)"Bvt", 2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp", 322, (char const*)"Converting from Expansion to Garden: %s", sub_000000014033DC20(&pArg1->n28));
-            sub_00000001408CF660();
-            return;
-        }
-#line 327 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-        BC_ASSERT_TEXT(Byte(pLocal1->gameVersion) == Byte(3), "character->charVersionInfo.gameVersion == GameVersion::Garden");
-    }
-}
-
-// 0x000000014078B130
-void sub_000000014078B130(void* pArg1)
-{
-    if (sub_0000000140336690())
-        sub_000000014059D430(2);
-}
-
-// 0x000000014078B590
-void sub_000000014078B590(void* pArg1)
-{
-    Object_14038FF10* deleteCharacterModal = (Object_14038FF10*)UISystem::GetPanel("DeleteCharacterModal");
-#line 121 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameLoadBVT.cpp"
-    BC_ASSERT_TEXT(deleteCharacterModal && sub_000000014038FF10(deleteCharacterModal), "deleteCharacterModal && deleteCharacterModal->GetVisible()");
-    Object_14078B590 tLocal2 = {};
-    if (sub_0000000140336690())
-    {
-        tLocal2.n10 = 0;
-        Object_140356B90 tLocal3;
-        void* pLocal4 = sub_0000000140355A80(&tLocal3, D2UINameStrc("InputMessage", 12), D2UINameStrc("ControllerActionBegin", 21));
-        UISystem::Broadcast(sub_00000001405B5AC0(pLocal4, &tLocal2));
-        sub_0000000140356B90(&tLocal3);
-        return;
-    }
-    tLocal2.n10 = 13;
-    tLocal2.n15 = 0;
-    Object_140356B90 tLocal5;
-    void* pLocal6 = sub_0000000140355A80(&tLocal5, D2UINameStrc("InputMessage", 12), D2UINameStrc("KeyDown", 7));
-    UISystem::Broadcast(sub_00000001405B5AC0(pLocal6, &tLocal2));
-    sub_0000000140356B90(&tLocal5);
-}
-
-// 0x000000014078D210
-void sub_000000014078D210(Object_14078D210* pArg1, void* pArg2)
-{
-    void* pLocal1 = operator new(0x58, pArg2);
-    void* pLocal2 = sub_000000014078E990(&pArg1->n08);
-    sub_0000000140774210(pLocal1, pLocal2);
-}
 

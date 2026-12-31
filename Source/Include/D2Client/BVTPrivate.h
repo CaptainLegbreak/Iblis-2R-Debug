@@ -3,6 +3,7 @@
 // What the files of D2Client/Game/BVT share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "D2Client/BVT.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -57,7 +58,6 @@ struct NumberB_14080B8E0;
 struct NumberB_14080BAA0;
 struct Object_140356B90;
 struct Object_14038FF10;
-struct Object_1407657B0;
 struct Object_140786290;
 struct Object_140787BD0;
 struct Object_1407BC9C0;
@@ -113,9 +113,6 @@ void sub_00000001408CF8D0(int nArg1);   // 0x00000001408CF8D0
 void sub_00000001408CF9E0();   // 0x00000001408CF9E0
 void sub_00000001408CFA80(void* pArg1, int nArg2, unsigned char nArg3, unsigned char nArg4);   // 0x00000001408CFA80
 void sub_00000001408CFC20(void* pArg1, void* pArg2);   // 0x00000001408CFC20
-D2TableList_1408CFCA0 sub_00000001408CFCA0(const char* szName, int nCount);   // 0x00000001408CFCA0
-void* sub_00000001408D0170(void* pArg1, int nArg2);   // 0x00000001408D0170
-void* sub_00000001408D0240(void* pArg1, int nArg2);   // 0x00000001408D0240
 bool sub_00000001408D9F70(Object_1408D9F70* pArg1);   // 0x00000001408D9F70
 
 // PlayerSkillsUtility.cpp
@@ -209,13 +206,12 @@ void sub_0000000140757A10();   // 0x0000000140757A10
 void sub_0000000140757C90();   // 0x0000000140757C90
 void sub_0000000140757DF0();   // 0x0000000140757DF0
 void sub_0000000140757FA0(int nArg1);   // 0x0000000140757FA0
-void* sub_00000001407657B0(Object_1407657B0** pArg1, Object_1407657B0* pArg2, void* pArg3, void* pArg4);   // 0x00000001407657B0
 int sub_00000001407715D0(SliderWidget* pArg1);   // 0x00000001407715D0
 
 // ProcessWarlockBVT.cpp
 void sub_00000001408152C0();   // 0x00000001408152C0
 void sub_00000001408155F0(int nArg1);   // 0x00000001408155F0
-void sub_00000001408157F0(const char* szName, Object_140756E30* pSteps);   // 0x00000001408157F0
+void sub_00000001408157F0(const char* szName, BVTSteps& tSteps);   // 0x00000001408157F0
 
 // outside the folder
 void* sub_0000000140335370(void*);   // 0x0000000140335370
@@ -237,7 +233,6 @@ void sub_0000000140356B90(Object_140356B90*);   // 0x0000000140356B90
 void* sub_000000014035B680_Arg(void*, void*, void*);   // 0x000000014035B680
 void FreeBuffer_140366EE0(Buffer&);   // 0x0000000140366EE0
 int UnitGetControlIndex();   // 0x0000000140367E00
-float sub_000000014036A8A0(void*);   // 0x000000014036A8A0
 unsigned char GameGetVersion();   // 0x000000014036B020
 bool sub_000000014036B040();   // 0x000000014036B040
 bool sub_000000014036B570(int);   // 0x000000014036B570
@@ -414,8 +409,6 @@ bool sub_0000000140835D60(void*, void*, const void*, const void*, const void*, c
 bool sub_0000000140835F30(bcErrorRecord*, const char*, const void*, const void*, const void*, const void*);   // 0x0000000140835F30
 bool sub_00000001408360C0(bcErrorRecord*, const char*, const void*);   // 0x00000001408360C0
 float sub_0000000140877DB0(void*);   // 0x0000000140877DB0
-void sub_00000001408CD280(void*);   // 0x00000001408CD280
-void sub_00000001408CD2A0(void*, unsigned char);   // 0x00000001408CD2A0
 void* sub_00000001408CE9D0(int);   // 0x00000001408CE9D0
 bool sub_00000001408CEAB0(int);   // 0x00000001408CEAB0
 void sub_00000001408CEB50();   // 0x00000001408CEB50
@@ -449,7 +442,6 @@ void* sub_00000001408D75E0(void*);   // 0x00000001408D75E0
 void* sub_00000001408D9BC0(void*);   // 0x00000001408D9BC0
 void* sub_00000001408D9F50(void*);   // 0x00000001408D9F50
 void sub_00000001408DB240(ScrollingSpeechWidget*);   // 0x00000001408DB240
-void* sub_00000001408DC090(void*, void*, void*);   // 0x00000001408DC090
 void sub_00000001408DC2F0(void*);   // 0x00000001408DC2F0
 int StatsGetCurrentStat(UNIT*, int, unsigned short = 0);   // 0x0000000140912380
 void STATLIST_SetUnitStat(UNIT*, int, int, unsigned short);   // 0x0000000140912620

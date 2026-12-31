@@ -1,5 +1,5 @@
 // Source/D2Client/Game/BVT/ProcessGameplayBVT.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 4 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
@@ -9,170 +9,95 @@
 #include "D2Client/BVTPrivate.h"
 
 
-struct Capture_140826C00;
 struct Duration_1408241A0;
-struct Object_140824280;
-struct Object_140824390;
-struct Object_1408244B0;
-struct Object_1408245C0;
 struct Object_140824AC0;
-struct Object_140826AB0;
-struct Object_140826B70;
-struct Object_140826B70_1;
-struct Object_1408276F0;
 struct Object_1408276F0_1;
-struct Object_140827810;
-struct Step_1408DC090;
 struct Steps_140827010;
-struct Until_140344E70;
-struct Until_140826720;
-struct Value_140826B70;
 
 
-struct Capture_140826C00
-{
-    Capture_140826C00();
-    int n00;                            // 0x00
-    int n04;                            // 0x04
-    int n08;                            // 0x08
-};
 struct Duration_1408241A0
 {
     Duration_1408241A0(const int&, int);   // 0x00000001408241A0
     void* _unk0x00;
 };
-struct Object_140824280
-{
-    Object_140824280(int);   // 0x0000000140824280
-    Object_140824280(const Object_140824280&);
-    void* _unk0x00[5];
-};
-struct Object_140824390
-{
-    Object_140824390(Value_140826B70);   // 0x0000000140824390
-    Object_140824390(const Object_140824390&);
-    void* _unk0x00[5];
-};
-struct Object_1408244B0
-{
-    Object_1408244B0(Capture_140826C00);   // 0x00000001408244B0
-    Object_1408244B0(const Object_1408244B0&);
-    void* _unk0x00[5];
-};
-struct Object_1408245C0
-{
-    Object_1408245C0(int);   // 0x00000001408245C0
-    Object_1408245C0(const Object_1408245C0&);
-    void* _unk0x00[5];
-};
 struct Object_140824AC0
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_140826AB0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[7];
-    int n08;                            // 0x08
-};
-struct Object_140826B70
-{
-    char _unk0x00[0x8];
-    int n08;                                // 0x08
-};
-struct Object_140826B70_1
-{
-    int n00;                            // 0x00
-};
-struct Object_1408276F0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
 };
 struct Object_1408276F0_1
 {
     char _unk0x00[0x1];
     unsigned char n01;                  // 0x01
 };
-struct Object_140827810
-{
-    int n00;                                // 0x00
-    unsigned char n04;                      // 0x04
-    char _unk0x05[0x3];
-    int n08;                                // 0x08
-};
-struct Step_1408DC090
-{
-    Step_1408DC090(Object_1408244B0, int);   // 0x00000001408DC090
-    // iblis: differs a constructor
-    Step_1408DC090(Object_1408245C0, int);   // 0x00000001408DC090
-    // iblis: differs a constructor
-    Step_1408DC090(Object_140824280, Until_140344E70);   // 0x00000001408DC1E0
-    // iblis: differs a constructor
-    Step_1408DC090(Object_140824390, int);   // 0x00000001408DC090
-    // iblis: differs a constructor
-    ~Step_1408DC090();   // 0x0000000140827370
-    void* _unk0x00;
-    char _unk0x08[32];
-};
 struct Steps_140827010
 {
-    Steps_140827010(std::initializer_list<Step_1408DC090>, void*);   // 0x0000000140827010
+    Steps_140827010(std::initializer_list<BVTTask>, void*);   // 0x0000000140827010
     // iblis: differs a list of elements is passed
     ~Steps_140827010();   // 0x00000001408273A0
     void* _unk0x00[3];
-};
-struct Until_140344E70
-{
-    Until_140344E70(const Until_140826720&);   // 0x0000000140344E70
-    Until_140344E70(const Until_140344E70&);
-    long long _unk0x00[1];
-};
-struct Until_140826720
-{
-    Until_140826720(const Duration_1408241A0&);   // 0x0000000140826720
-    long long _unk0x00;
-};
-struct Value_140826B70
-{
-    Value_140826B70(const Until_140826720&, int*);   // 0x0000000140826B70
-    Value_140826B70(const Value_140826B70&);
-    long long _unk0x00[2];
 };
 
 extern int g_000000014998661C;   // 0x000000014998661C
 extern int animationCount;   // 0x0000000149E8E82C
 extern unsigned char g_0000000149E8E830;   // 0x0000000149E8E830
 
-namespace By_23980
-{
-Step_1408DC090 sub_00000001408D0240(int);   // 0x00000001408D0240
-// iblis: differs it returns the record by value
-}
-
-
-void* sub_0000000140826AB0(Object_140826B70* pArg1, Object_140826AB0* pArg2);
-void* sub_0000000140826B70(Object_140826B70* pArg1, void* pArg2, Object_140826B70_1* pArg3);
-void sub_0000000140827520(void* pArg1);
-void sub_00000001408276F0(Object_1408276F0* pArg1);
-void sub_0000000140827810(Object_140827810* pArg1);
-
 
 // 0x0000000140823980
-void sub_0000000140823980(int nTest, int nArg2, bool bLast)
+void sub_0000000140823980(int nFasterCast, int nFramesPerCast, bool bHD)
 {
-    int nFrames = 47;
-    Until_140826720 tUntil(Duration_1408241A0(60, 0));
-    int nR1;
-    int nR2;
+    int nSkill = 47;
+    BVTTime tTime(Duration_1408241A0(60, 0));
     unsigned char nAllocator;
-    Steps_140827010 tSteps(std::initializer_list<Step_1408DC090>{
-        By_23980::sub_00000001408D0240(1),
-        Step_1408DC090(Object_1408244B0(sub_0000000140826C00(&nFrames, &bLast, &nTest)), 3000),
-        Step_1408DC090(Object_1408245C0(*sub_0000000140826C60(&nR1, &nFrames)), 3000),
-        Step_1408DC090(Object_140824280(*sub_00000001408269F0(&nR2, &nFrames)), Until_140344E70(tUntil)),
-        Step_1408DC090(Object_140824390(Value_140826B70(tUntil, &nArg2)), 100) }, sub_0000000140826D10(&nAllocator));
+    Steps_140827010 tSteps(std::initializer_list<BVTTask>{
+        sub_00000001408D0240(1),
+        BVTTask([nSkill, bHD, nFasterCast]() {
+            sub_00000001407567D0(nSkill, 0);
+            if (bHD == D2HDGetHDRendererOn())
+                sub_0000000140FFCB40();
+            UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
+            if (pLocal1)
+                STATLIST_SetUnitStat(pLocal1, 105, nFasterCast, 0);
+        }, 3000),
+        BVTTask([nSkill]() { sub_0000000140756560(1); }, 3000),
+        BVTTask([nSkill]() {
+            sub_0000000140756680(1);
+            UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
+            if (pLocal1)
+            {
+                if (pLocal1->hAnimSequence)
+                {
+                    if (!g_0000000149E8E830)
+                    {
+                        g_0000000149E8E830 = 1;
+                        ++animationCount;
+                    }
+                    else if (pLocal1->nAnimLength > g_000000014998661C)
+                        ++animationCount;
+                    g_000000014998661C = pLocal1->nAnimLength;
+                }
+                else
+                {
+                    if (g_0000000149E8E830)
+                    {
+                        ++animationCount;
+                        g_0000000149E8E830 = 0;
+                    }
+                    else if (pLocal1->nAnimFrame < g_000000014998661C)
+                        ++animationCount;
+                    g_000000014998661C = pLocal1->nAnimFrame;
+                }
+                STATLIST_SetUnitStat(pLocal1, 8, sub_0000000140916110(pLocal1), 0);
+            }
+        }, tTime),
+        BVTTask([tTime, nFramesPerCast]() {
+            void* pLocal1;
+            sub_0000000140824A50(&pLocal1, (void*)"(", (int*)(&nFramesPerCast));
+            Object_1408276F0_1* pLocal2 = (Object_1408276F0_1*)sub_0000000140824AC0((void*)&tTime, &pLocal1);
+#line 85 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
+            BC_ASSERT_SAY((long long)animationCount <= (long long)(&pLocal2->n01), (&c0 = *(char*)(&pLocal2)), "animationCount <= expectedCasts + 1", "\"Too many casts occurred: %d > %d + 1\"", return sub_0000000140824D80(&record, (void*)"Too many casts occurred: %d > %d + 1", &animationCount, (&c0)););
+#line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
+            BC_ASSERT_SAY((long long)animationCount >= (long long)pLocal2, (&c0 = *(char*)(&pLocal2)), "animationCount >= expectedCasts", "\"Too few casts occurred: %d < %d\"", return sub_0000000140824BF0(&record, (void*)"Too few casts occurred: %d < %d", &animationCount, (&c0)););
+        }, 100) }, sub_0000000140826D10(&nAllocator));
     sub_00000001408DC2F0(&tSteps);
 }
 
@@ -238,79 +163,5 @@ void* sub_0000000140826720(void* pArg1, void* pArg2)
     void* pLocal16 = pLocal1;
     sub_0000000140344E70(pArg1, pLocal16);
     return pArg1;
-}
-
-// 0x0000000140826AB0
-void* sub_0000000140826AB0(Object_140826B70* pArg1, Object_140826AB0* pArg2)
-{
-    void* pLocal1 = pArg1;
-    sub_0000000140344E70(pLocal1, &pArg2->n00);
-    pArg1->n08 = pArg2->n08;
-    return pArg1;
-}
-
-// 0x0000000140826B70
-void* sub_0000000140826B70(Object_140826B70* pArg1, void* pArg2, Object_140826B70_1* pArg3)
-{
-    void* pLocal1 = pArg1;
-    sub_0000000140344E70(pLocal1, pArg2);
-    pArg1->n08 = pArg3->n00;
-    return pArg1;
-}
-
-// 0x0000000140827520
-void sub_0000000140827520(void* pArg1)
-{
-    sub_0000000140756680(1);
-    UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    if (pLocal1)
-    {
-        if (pLocal1->hAnimSequence)
-        {
-            if (!g_0000000149E8E830)
-            {
-                g_0000000149E8E830 = 1;
-                ++animationCount;
-            }
-            else if (pLocal1->nAnimLength > g_000000014998661C)
-                ++animationCount;
-            g_000000014998661C = pLocal1->nAnimLength;
-        }
-        else
-        {
-            if (g_0000000149E8E830)
-            {
-                ++animationCount;
-                g_0000000149E8E830 = 0;
-            }
-            else if (pLocal1->nAnimFrame < g_000000014998661C)
-                ++animationCount;
-            g_000000014998661C = pLocal1->nAnimFrame;
-        }
-        STATLIST_SetUnitStat(pLocal1, 8, sub_0000000140916110(pLocal1), 0);
-    }
-}
-
-// 0x00000001408276F0
-void sub_00000001408276F0(Object_1408276F0* pArg1)
-{
-    void* pLocal1;
-    sub_0000000140824A50(&pLocal1, (void*)"(", (int*)(&pArg1->n08));
-    Object_1408276F0_1* pLocal2 = (Object_1408276F0_1*)sub_0000000140824AC0(&pArg1->n00, &pLocal1);
-#line 85 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
-    BC_ASSERT_SAY((long long)animationCount <= (long long)(&pLocal2->n01), (&c0 = *(char*)(&pLocal2)), "animationCount <= expectedCasts + 1", "\"Too many casts occurred: %d > %d + 1\"", return sub_0000000140824D80(&record, (void*)"Too many casts occurred: %d > %d + 1", &animationCount, (&c0)););
-#line 86 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessGameplayBVT.cpp"
-    BC_ASSERT_SAY((long long)animationCount >= (long long)pLocal2, (&c0 = *(char*)(&pLocal2)), "animationCount >= expectedCasts", "\"Too few casts occurred: %d < %d\"", return sub_0000000140824BF0(&record, (void*)"Too few casts occurred: %d < %d", &animationCount, (&c0)););
-}
-
-// 0x0000000140827810
-void sub_0000000140827810(Object_140827810* pArg1)
-{
-    sub_00000001407567D0(pArg1->n00, 0);
-    if (pArg1->n04 == D2HDGetHDRendererOn())
-        sub_0000000140FFCB40();
-    UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    if (pLocal1)
-        STATLIST_SetUnitStat(pLocal1, 105, pArg1->n08, 0);
 }
 

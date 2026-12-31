@@ -662,3 +662,17 @@
 - The real files hold 16,467 functions, 111 fewer; for these five files every one that is gone is still compared through a template or a lambda.
 - Checked: all 16,467 in 439 files; the headers, 167 of 167. Tried on purpose: two captures swapped, a flag 0 for 1, an array of 13 for 14, another level number, a copy for a move in `bind`, a pointer for the function itself. All six fail.
 - Open: 23 other files still use a callback by address, eleven of them the build tests (`BVT/`) and their helper. In `Game.cpp`, `DebugPanel.cpp` and `WinMain.cpp` a few are left inside other templates (`optional`, `swap`, a weak pointer).
+
+**2026-12-30: the build tests (`BVT/`) on real callbacks** (owner's "continue", 19:56 Pacific)
+
+- `D2Client/BVT.h`: a test is a `BVTSteps` (a vector of `DebugMacroStep`, the debug macros' own step), handed to 0x1408CD280 or 0x1408CD2A0. `DebugCommand` is a line for the console, `BVTTask` the step of the tests that measure.
+- All 19 files hold their tests as lists of lambdas. A callback's body stands where it is used; it had its own function with a placeholder for `this` before.
+- **23 tests that had no source at all are written**: `ProcessAbilitiesBVT.cpp` 9, `ProcessBBEFunctionsBVT.cpp` 6, `ProcessCombatBVT.cpp` 3, two each in `ProcessUIBVT.cpp` and `ProcessGameSystemsBVT.cpp`, and the one that loads every save in `data/playtest` (0x140773AE0). They went straight into the real files, not through the queue. Ten small ones came over from `queue/matched`.
+- 129 callback bodies had no source either; `contrib/translate` wrote them, all equal, so their locals are placeholders.
+- `contrib/translate` must not run twice at a time: both use `work/_translate`.
+- `blz::vector` has `operator=` from a list.
+- What a constant says about types: a closure with a string copies it when the string captured is `const`, and moves it otherwise (`sGameVersion` in `ProcessGameLoadBVT.cpp`).
+- The names of what a test captures are guesses from use (`nSkill`, `nFasterCast`, `nFramesPerCast`), so are `SaveData`, `FoundFile` and `BVTText`.
+- The real files hold 16,264 functions: 236 fewer in the test files by hand, 33 more. Every one that is gone is still compared.
+- Checked: all 16,264 in 439 files; the headers, 167 of 167. Tried on purpose: another skill, a flag, a delay, another way to empty a vector, a letter in a console command. All five fail.
+- Open: 12 other files still use a callback by address. `std::chrono`-like durations (`ProcessGameplayBVT.cpp`) are still by address, too.

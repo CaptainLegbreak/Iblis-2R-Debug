@@ -1,5 +1,5 @@
 // Source/D2Client/Game/BVT/ProcessSorceressBVT.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 5 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 3 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
@@ -10,172 +10,62 @@
 #include "D2Client/Types.h"
 
 
-struct Allocator_1407FCDB0;
-struct Allocator_1407FCF70;
-struct Element_1403D49E0;
-struct Entry_1407FCDB0;
-struct Entry_1407FCF70;
-struct NumberA_1407FCDB0;
-struct NumberA_1407FCF70;
-struct NumberB_1407FCDB0;
-struct NumberB_1407FCF70;
-struct Object_140800B10;
-struct Table_1407FCDB0;
-struct Table_1407FCF70;
-struct Tag_1407FCDB0;
-struct Tag_1407FCF70;
-struct Text_1407FCDB0;
-struct Text_1407FCF70;
-
-
-struct Allocator_1407FCDB0
+// 0x00000001407FCD60
+void sub_00000001407FCD60()
 {
-    Allocator_1407FCDB0();                  // 0x00000001407680E0
-};
-struct Allocator_1407FCF70
-{
-    Allocator_1407FCF70();                  // 0x00000001407680E0
-};
-struct Entry_1407FCDB0
-{
-    Entry_1407FCDB0(Text_1407FCDB0 tText, int nValue);   // 0x00000001403D49E0
-    ~Entry_1407FCDB0();                     // 0x00000001403D5180
-    long long _unk0x00[6];
-};
-struct Entry_1407FCF70
-{
-    Entry_1407FCF70(Text_1407FCF70 tText, int nValue);   // 0x00000001403D49E0
-    ~Entry_1407FCF70();                     // 0x00000001403D5180
-    long long _unk0x00[6];
-};
-struct NumberA_1407FCDB0
-{
-    NumberA_1407FCDB0(const int& n);        // 0x00000001407FFE60
-    int n00;                                // 0x00
-};
-struct NumberA_1407FCF70
-{
-    NumberA_1407FCF70(const int& n);        // 0x00000001407FFEF0
-    int n00;                                // 0x00
-};
-struct NumberB_1407FCDB0
-{
-    NumberB_1407FCDB0(const int& n);        // 0x00000001407FFDD0
-    int n00;                                // 0x00
-};
-struct NumberB_1407FCF70
-{
-    NumberB_1407FCF70(const int& n);        // 0x00000001407FFEC0
-    int n00;                                // 0x00
-};
-struct Object_140800B10
-{
-    int n00;                            // 0x00
-};
-struct Table_1407FCDB0
-{
-    Table_1407FCDB0(std::initializer_list<Entry_1407FCDB0> tEntries, const Allocator_1407FCDB0& tAllocator = Allocator_1407FCDB0());   // 0x0000000140768EF0
-    ~Table_1407FCDB0();                     // 0x000000014076A100
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-};
-struct Table_1407FCF70
-{
-    Table_1407FCF70(std::initializer_list<Entry_1407FCF70> tEntries, const Allocator_1407FCF70& tAllocator = Allocator_1407FCF70());   // 0x0000000140768EF0
-    ~Table_1407FCF70();                     // 0x000000014076A100
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    void* p10;                              // 0x10
-};
-struct Tag_1407FCDB0
-{
-};
-struct Tag_1407FCF70
-{
-};
-struct Text_1407FCDB0
-{
-    Text_1407FCDB0(const Text_1407FCDB0& tOther);
-    long long _unk0x00[5];
-};
-struct Text_1407FCF70
-{
-    Text_1407FCF70(const Text_1407FCF70& tOther);
-    long long _unk0x00[5];
-};
-
-
-namespace By_FCDB0
-{
-Entry_1407FCDB0 sub_00000001408D0170(int);   // 0x00000001408D0170
-// iblis: differs it returns the record by value
+    const char* szName = "bvt_sorceress";
+    BVTSteps tSteps = sub_00000001408CFCA0(szName, 1);
+    sub_00000001408CD280(tSteps);
 }
-namespace By_FCF70
-{
-Entry_1407FCF70 sub_00000001408D0170(int);   // 0x00000001408D0170
-// iblis: differs it returns the record by value
-}
-
-void sub_0000000140768EF0(void*, std::initializer_list<Element_1403D49E0>, void*);   // 0x0000000140768EF0
-// iblis: differs this file has another name for it
-
-void sub_0000000140800690(int* pArg1);
-void sub_0000000140800B10(Object_140800B10* pArg1);
-void sub_0000000140800CA0(void* pArg1);
-
 
 // 0x00000001407FCDB0
 void sub_00000001407FCDB0()
 {
-    int nValue = 45;
-    Table_1407FCDB0 tTable{
-        By_FCDB0::sub_00000001408D0170(1),
-        Entry_1407FCDB0(sub_00000001407FD9C0(NumberA_1407FCDB0(nValue)), 3000),
-        Entry_1407FCDB0(sub_00000001407FDEE0(Tag_1407FCDB0{}), 3000),
-        Entry_1407FCDB0(sub_00000001407FD8B0(NumberB_1407FCDB0(nValue)), 3000) };
-    sub_00000001408CD280(&tTable);
+    int nSkill = 45;
+    BVTSteps tSteps = {
+        sub_00000001408D0170(1),
+        { [nSkill]() {
+            sub_00000001407567D0(nSkill, 0);
+            sub_000000014036A8A0("god 0");
+            sub_000000014036A8A0("mongod 0");
+            sub_000000014036A8A0("monster player 310");
+            sub_000000014036A8A0("monfreeze 1");
+        }, 3000 },
+        { []() {
+            void* pLocal1 = UNITFINDS_FindUnitInNeighboredRooms((ROOM*)(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))), 1, 310);
+            Object_1403F4490 tLocal2;
+            sub_0000000140391BE0((UNIT*)pLocal1, (D2ScreenPosStrc*)(&tLocal2));
+            sub_0000000140756490(1, (int)tLocal2.f00, (int)tLocal2.f04);
+        }, 3000 },
+        { [nSkill]() {
+            UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
+            UNIT* pLocal2 = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(pLocal1), 1, 310);
+#line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
+            BC_ASSERT_TEXT(StatsGetState(pLocal2, 1), "StatsGetState(monster, UNIT_STATE_FREEZE)");
+#line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
+            BC_ASSERT_TEXT(CorrectAmountOfManaUsed(nSkill), "CorrectAmountOfManaUsed(skillToTest)");
+        }, 3000 } };
+    sub_00000001408CD280(tSteps);
 }
 
 // 0x00000001407FCF70
 void sub_00000001407FCF70()
 {
-    int nValue = 62;
-    Table_1407FCF70 tTable{
-        By_FCF70::sub_00000001408D0170(1),
-        Entry_1407FCF70(sub_00000001407FDDE0(NumberA_1407FCF70(nValue)), 3000),
-        Entry_1407FCF70(sub_00000001407FDAC0(Tag_1407FCF70{}), 3000),
-        Entry_1407FCF70(sub_00000001407FDBD0(NumberB_1407FCF70(nValue)), 3000) };
-    sub_00000001408CD280(&tTable);
-}
-
-// 0x0000000140800690
-void sub_0000000140800690(int* pArg1)
-{
-    UNIT* pLocal1 = UnitGetControl(UnitGetControlIndex());
-    UNIT* pLocal2 = (UNIT*)UNITFINDS_FindUnitInNeighboredRooms(UnitGetRoom(pLocal1), 1, 310);
-#line 48 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    BC_ASSERT_TEXT(StatsGetState(pLocal2, 1), "StatsGetState(monster, UNIT_STATE_FREEZE)");
-#line 50 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(*pArg1), "CorrectAmountOfManaUsed(skillToTest)");
-}
-
-// 0x0000000140800B10
-void sub_0000000140800B10(Object_140800B10* pArg1)
-{
-    void* pLocal1 = UnitGetControl(UnitGetControlIndex());
+    int nSkill = 62;
+    BVTSteps tSteps = {
+        sub_00000001408D0170(1),
+        { [nSkill]() {
+            sub_00000001407567D0(nSkill, 0);
+            sub_000000014036A8A0("god 0");
+        }, 3000 },
+        { []() { sub_0000000140756560(1); }, 3000 },
+        { [nSkill]() {
+            void* pLocal1 = UnitGetControl(UnitGetControlIndex());
 #line 73 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    BC_ASSERT_TEXT(RosterPetsCountOfMonsterClass(pLocal1, 353) == 1, "RosterPetsCountOfMonsterClass(player, MONSTERCLASS_HYDRA3) == 1");
+            BC_ASSERT_TEXT(RosterPetsCountOfMonsterClass(pLocal1, 353) == 1, "RosterPetsCountOfMonsterClass(player, MONSTERCLASS_HYDRA3) == 1");
 #line 75 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessSorceressBVT.cpp"
-    BC_ASSERT_TEXT(CorrectAmountOfManaUsed(pArg1->n00), "CorrectAmountOfManaUsed(skillToTest)");
-}
-
-// 0x0000000140800CA0
-void sub_0000000140800CA0(void* pArg1)
-{
-    void* pLocal1 = UNITFINDS_FindUnitInNeighboredRooms((ROOM*)(UnitGetRoom(UnitGetControl(UnitGetControlIndex()))), 1, 310);
-    Object_1403F4490 tLocal2;
-    sub_0000000140391BE0((UNIT*)pLocal1, (D2ScreenPosStrc*)(&tLocal2));
-    sub_0000000140756490(1, (int)tLocal2.f00, (int)tLocal2.f04);
+            BC_ASSERT_TEXT(CorrectAmountOfManaUsed(nSkill), "CorrectAmountOfManaUsed(skillToTest)");
+        }, 3000 } };
+    sub_00000001408CD280(tSteps);
 }
 

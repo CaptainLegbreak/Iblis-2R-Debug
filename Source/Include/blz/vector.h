@@ -83,6 +83,12 @@ public:
         }
         return *this;
     }
+    vector& operator=(std::initializer_list<T> il)
+    {
+        clear();
+        insert(begin(), il.begin(), il.end());
+        return *this;
+    }
 
     iterator begin() { return m_elements; }
     const_iterator begin() const { return m_elements; }

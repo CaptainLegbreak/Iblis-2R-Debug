@@ -625,7 +625,6 @@ struct Object_14074C0D0_1;
 struct Object_14074E3A0;
 struct Object_140754D70;
 struct Object_140755090;
-struct Object_140756E30;
 struct Object_1407862C0;
 struct Object_140829230_3;
 struct Object_14085F2F0;
@@ -6878,11 +6877,6 @@ struct Object_1403ED5A0_1
 struct Object_1403EB5F0
 {
     unsigned char n00;                      // 0x00
-};
-
-struct Object_140756E30
-{
-    void* _unk0x00[3];
 };
 
 struct Object_1407862C0

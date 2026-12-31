@@ -1,5 +1,5 @@
 // Source/D2Client/Game/BVT/ProcessOnlineBVT.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 16 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 6 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
@@ -17,34 +17,16 @@
 #define UnitGetClass(u) UnitGetClassEx((u), __FILE__, __LINE__)
 
 struct Buffer;
-struct Element_1403D49E0;
-struct Element_1403D49E0_in28EA0;
-struct Empty;
-struct Extra2_140768EF0;
 struct Interface_14082F320;
 struct Interface_14082F850;
 struct Interface_14082FCB0;
 struct LootFilterString;
 struct Object_14038FF10;
-struct Object_140828EA0_4;
 struct Object_140829230_1;
 struct Object_140829380_1;
-struct Object_14082A200;
-struct Object_14082A400;
-struct Object_14082A500;
-struct Object_14082A700;
-struct Object_14082A800;
-struct Object_14082A900;
-struct Object_14082AA00;
-struct Object_14082AB00;
-struct Object_14082AC00;
-struct Object_14082AE00;
-struct Object_14082AF00;
 struct Object_14082F510;
 struct OnlineServices;
 struct sub_00000001403C03E0_Pair;
-struct sub_0000000149E8DDA0_Static;
-struct sub_0000000149E8DDA0_Static_in28EA0;
 
 enum
 {
@@ -52,47 +34,6 @@ enum
     GT_JOIN_MULTIPLAYER = 2,
 };
 
-struct Element_1403D49E0
-{
-    Element_1403D49E0(Object_14082AF00, void*);   // 0x00000001403D49E0
-    Element_1403D49E0(Object_14082A500, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0(Object_14082AA00, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0(Object_14082A700, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0(Object_14082A900, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    ~Element_1403D49E0();   // 0x00000001403D5180
-    void* _unk0x00;
-    char _unk0x08[40];
-};
-struct Element_1403D49E0_in28EA0
-{
-    Element_1403D49E0_in28EA0(Object_14082AE00, void*);   // 0x00000001403D49E0
-    Element_1403D49E0_in28EA0(Object_14082AB00, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0_in28EA0(Object_14082AC00, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0_in28EA0(Object_14082A800, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0_in28EA0(Object_14082A400, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    Element_1403D49E0_in28EA0(Object_14082A200, void*);   // 0x00000001403D49E0
-    // iblis: differs a constructor
-    ~Element_1403D49E0_in28EA0();   // 0x00000001403D5180
-    void* _unk0x00;
-    char _unk0x08[40];
-};
-struct Empty
-{
-    char _unk0x00[0x1];
-};
-struct Extra2_140768EF0
-{
-    Extra2_140768EF0();   // 0x00000001407680E0
-    // iblis: differs a constructor
-};
 struct Interface_14082F320
 {
     virtual void vf0();
@@ -205,10 +146,6 @@ struct Object_14038FF10
     virtual void Slot23();
     virtual void Slot24();
 };
-struct Object_140828EA0_4
-{
-    long long _unk0x00[7];
-};
 struct Object_140829230_1
 {
     void* _unk0x00[5];
@@ -216,72 +153,6 @@ struct Object_140829230_1
 struct Object_140829380_1
 {
     long long _unk0x00[98];
-};
-struct Object_14082A200
-{
-    Object_14082A200(Empty);   // 0x000000014082A200
-    Object_14082A200(const Object_14082A200&);
-    void* _unk0x00[5];
-};
-struct Object_14082A400
-{
-    Object_14082A400(Empty);   // 0x000000014082A400
-    Object_14082A400(const Object_14082A400&);
-    void* _unk0x00[5];
-};
-struct Object_14082A500
-{
-    Object_14082A500(Empty);   // 0x000000014082A500
-    Object_14082A500(const Object_14082A500&);
-    void* _unk0x00[5];
-};
-struct Object_14082A700
-{
-    Object_14082A700(Empty);   // 0x000000014082A700
-    Object_14082A700(const Object_14082A700&);
-    void* _unk0x00[5];
-};
-struct Object_14082A800
-{
-    Object_14082A800(Empty);   // 0x000000014082A800
-    Object_14082A800(const Object_14082A800&);
-    void* _unk0x00[5];
-};
-struct Object_14082A900
-{
-    Object_14082A900(Empty);   // 0x000000014082A900
-    Object_14082A900(const Object_14082A900&);
-    void* _unk0x00[5];
-};
-struct Object_14082AA00
-{
-    Object_14082AA00(Empty);   // 0x000000014082AA00
-    Object_14082AA00(const Object_14082AA00&);
-    void* _unk0x00[5];
-};
-struct Object_14082AB00
-{
-    Object_14082AB00(Empty);   // 0x000000014082AB00
-    Object_14082AB00(const Object_14082AB00&);
-    void* _unk0x00[5];
-};
-struct Object_14082AC00
-{
-    Object_14082AC00(Empty);   // 0x000000014082AC00
-    Object_14082AC00(const Object_14082AC00&);
-    void* _unk0x00[5];
-};
-struct Object_14082AE00
-{
-    Object_14082AE00(Empty);   // 0x000000014082AE00
-    Object_14082AE00(const Object_14082AE00&);
-    void* _unk0x00[5];
-};
-struct Object_14082AF00
-{
-    Object_14082AF00(Empty);   // 0x000000014082AF00
-    Object_14082AF00(const Object_14082AF00&);
-    void* _unk0x00[5];
 };
 struct Object_14082F510
 {
@@ -318,93 +189,151 @@ struct sub_00000001403C03E0_Pair
     // iblis: differs structs passed by value are written the way the compiler passes them
     void* _unk0x00[1];
 };
-struct sub_0000000149E8DDA0_Static
-{
-    ~sub_0000000149E8DDA0_Static();   // 0x000000014076A100
-    void* _unk0x00[1];
-};
-struct sub_0000000149E8DDA0_Static_in28EA0
-{
-    ~sub_0000000149E8DDA0_Static_in28EA0();   // 0x000000014076A100
-    sub_0000000149E8DDA0_Static_in28EA0();   // 0x0000000140768F90
-    // iblis: differs a constructor
-    void* _unk0x00[1];
-};
 
-extern void* g_00000001499868E0;   // 0x00000001499868E0
-extern char g_0000000149E8E898[];   // 0x0000000149E8E898
+extern const char* g_00000001499868E0;   // 0x00000001499868E0
+// iblis: differs a name
+extern const DebugMacroStep g_0000000149E8E898;   // 0x0000000149E8E898
+// iblis: differs a step, not bytes
 extern int gfGameRunning;   // 0x0000000149D2BB08
 extern int gnGameType;   // 0x0000000149D2BB1C
 
 
-void sub_0000000140768EF0(void*, std::initializer_list<Element_1403D49E0>, void*);   // 0x0000000140768EF0
-// iblis: differs this file has another name for it
-
-void sub_000000014082F160(void* pTest);
-void sub_000000014082F320(void* pArg1);
-void sub_000000014082F510(void* pArg1);
 void sub_000000014082F7A0(void* pArg1);
-void sub_000000014082F850(void* pArg1);
-void sub_000000014082F9A0(void* pArg1);
-void sub_000000014082FB20(void* pArg1);
-void sub_000000014082FCB0(void* pArg1);
-void sub_000000014082FE00(void* pUnused);
-void sub_0000000140830080(void* pArg1);
-void sub_00000001408301D0(void* pArg1);
 
-extern "C" char* strtok(char*, const char*);
 
 // 0x0000000140828B90
 void sub_0000000140828B90()
 {
-    Object_140756E30 tLocal1;
-    ((void*(*)(void*, void*, int))sub_00000001408CFCA0)(&tLocal1, g_00000001499868E0, 0);
-    Object_140756E30 tLocal2;
-    ((void(*)(void*, std::initializer_list<Element_1403D49E0>, const Extra2_140768EF0&))sub_0000000140768EF0)(&tLocal2, std::initializer_list<Element_1403D49E0>{ Element_1403D49E0(Object_14082A500(Empty{}), (void*)3000), Element_1403D49E0(Object_14082AA00(Empty{}), (void*)3000), Element_1403D49E0(Object_14082A700(Empty{}), (void*)3000), Element_1403D49E0(Object_14082A900(Empty{}), (void*)3000) }, Extra2_140768EF0());
-    void* pLocal3 = sub_0000000140790B60(&tLocal2);
-    void* pLocal4 = sub_0000000140772C20(&tLocal2);
-    void* pLocal5 = sub_0000000140790B60(&tLocal1);
-    sub_00000001407838D0(&tLocal1, pLocal5, pLocal4, pLocal3);
-    int nLocal6 = 0;
-    for (; nLocal6 < GetGlobalInitParams().bvtwalkcycles; ++nLocal6)
-    {
-        sub_0000000140831D50(&tLocal1, g_0000000149E8E898);
-    }
-    ((void(*)(void*, const Element_1403D49E0&))sub_0000000140790BC0)(&tLocal1, Element_1403D49E0(Object_14082AF00(Empty{}), (void*)3000));
-    sub_00000001408CD280(&tLocal1);
-    ((sub_0000000149E8DDA0_Static*)(&tLocal2))->sub_0000000149E8DDA0_Static::~sub_0000000149E8DDA0_Static();
-    ((sub_0000000149E8DDA0_Static*)(&tLocal1))->sub_0000000149E8DDA0_Static::~sub_0000000149E8DDA0_Static();
+    BVTSteps tSteps = sub_00000001408CFCA0(g_00000001499868E0, 0);
+    BVTSteps tOnline = {
+        { []() {
+            sub_00000001408CF2C0((void*)g_00000001499868E0);
+            if (!sub_0000000140336690())
+            {
+                void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
+                Object_14038FF10* lobbyButton = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
+#line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(lobbyButton && sub_000000014038FF10(lobbyButton), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
+                lobbyButton->Slot24();
+                return;
+            }
+            void* pLocal3 = UISystem::GetPanel("MainMenuButtonRibbon");
+            Object_14082F510* pLocal4 = (Object_14082F510*)sub_00000001406A2C30(pLocal3, (void*)"QuickPlayButton");
+            pLocal4->Slot24();
+        }, 3000 },
+        { []() {
+            if (!sub_0000000140336690())
+            {
+                void* lobbyBackgroundPanel = UISystem::GetPanel("LobbyBackgroundPanel");
+#line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(lobbyBackgroundPanel && sub_000000014038FF10((Object_14038FF10*)lobbyBackgroundPanel), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
+                void* pLocal2 = sub_00000001406B5E40(lobbyBackgroundPanel, (void*)"LobbyTabs");
+                sub_00000001415EB2B0((TabBarWidget*)pLocal2, 0, 0);
+                return;
+            }
+            void* playPanel = UISystem::GetPanel("PlayPanel");
+#line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+            BC_ASSERT_TEXT(playPanel && sub_000000014038FF10((Object_14038FF10*)playPanel), "playPanel && playPanel->GetVisible()", "PlayPanel doesn't exist or isn't visible.");
+            void* pLocal4 = sub_00000001406A2C30(playPanel, (void*)"SoloPlay");
+            ((Interface_14082FCB0*)pLocal4)->vf24();
+        }, 3000 },
+        { []() {
+            if (!sub_0000000140336690())
+            {
+                void* createGamePanel = UISystem::GetPanel("CreateGamePanel");
+#line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(createGamePanel && sub_000000014038FF10((Object_14038FF10*)createGamePanel), "createGamePanel && createGamePanel->GetVisible()", "CreateGamePanel does not exist");
+                void* pLocal2 = sub_000000014082CE60(createGamePanel, (void*)"GameNameInput");
+                D2StringStrc tLocal4;
+                void* pLocal3 = sub_0000000140829230(&tLocal4);
+                D2StringViewStrc tLocal5;
+                ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
+                sub_0000000141603830(pLocal2, &tLocal5);
+                FreeBuffer(*(Buffer*)(&tLocal4));
+                void* pLocal6 = sub_00000001406A2C30(createGamePanel, (void*)"CreateGameButton");
+                ((Interface_14082F850*)pLocal6)->vf24();
+            }
+        }, 3000 },
+        { []() {
+            UNIT* player = UnitGetControl(UnitGetControlIndex());
+#line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+            BC_ASSERT(player);
+#line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+            BC_ASSERT_TEXT(!UnitGetClassEx(player, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"), 148), "UnitGetClass(player) == PLAYERCLASS_DEFAULT");
+            if (GetGlobalInitParams().bvtkeepalive)
+                sub_0000000140829380((void*)((char const*)"game_ready"));
+        }, 3000 } };
+    tSteps.insert(tSteps.end(), tOnline.begin(), tOnline.end());
+    for (int i = 0; i < GetGlobalInitParams().bvtwalkcycles; ++i)
+        tSteps.push_back(g_0000000149E8E898);
+    tSteps.push_back(DebugMacroStep([]() {
+#line 169 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+        BC_ASSERT_TEXT(gnGameType == 2 && gfGameRunning, "gnGameType == GT_JOIN_MULTIPLAYER && gfGameRunning");
+    }, 3000));
+    sub_00000001408CD280(tSteps);
 }
 
 // 0x0000000140828EA0
 void sub_0000000140828EA0()
 {
-    Object_140756E30 tLocal1;
-    ((sub_0000000149E8DDA0_Static_in28EA0*)(&tLocal1))->sub_0000000149E8DDA0_Static_in28EA0::sub_0000000149E8DDA0_Static_in28EA0();
+    BVTSteps tSteps;
     if (!sub_0000000140336690())
     {
-        Object_140756E30 tLocal2;
-        sub_000000014081F810(&tLocal1, ((void*(*)(void*, void*, int))sub_00000001408CFCA0)(&tLocal2, g_00000001499868E0, 0));
-        ((sub_0000000149E8DDA0_Static_in28EA0*)(&tLocal2))->sub_0000000149E8DDA0_Static_in28EA0::~sub_0000000149E8DDA0_Static_in28EA0();
-        Object_140756E30 tLocal3;
-        unsigned char nLocal4;
-        ((void(*)(void*, std::initializer_list<Element_1403D49E0_in28EA0>, void*))sub_0000000140768EF0)(&tLocal3, std::initializer_list<Element_1403D49E0_in28EA0>{ Element_1403D49E0_in28EA0(Object_14082AB00(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082AC00(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082A800(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082A400(Empty{}), (void*)3000), Element_1403D49E0_in28EA0(Object_14082A200(Empty{}), (void*)3000) }, sub_00000001407680E0(&nLocal4));
-        void* pLocal5 = sub_0000000140790B60(&tLocal3);
-        void* pLocal6 = sub_0000000140772C20(&tLocal3);
-        void* pLocal7 = sub_0000000140790B60(&tLocal1);
-        sub_00000001407838D0(&tLocal1, pLocal7, pLocal6, pLocal5);
-        int nLocal8 = 0;
-        for (; nLocal8 < GetGlobalInitParams().bvtwalkcycles; ++nLocal8)
-        {
-            sub_0000000140831D50(&tLocal1, g_0000000149E8E898);
-        }
-        Object_140828EA0_4 tLocal9;
-        sub_0000000140790BC0(&tLocal1, &((Element_1403D49E0_in28EA0*)(&tLocal9))->Element_1403D49E0_in28EA0::Element_1403D49E0_in28EA0(Object_14082AE00(Empty{}), (void*)3000));
-        ((Element_1403D49E0_in28EA0*)(&tLocal9))->Element_1403D49E0_in28EA0::~Element_1403D49E0_in28EA0();
-        ((sub_0000000149E8DDA0_Static_in28EA0*)(&tLocal3))->sub_0000000149E8DDA0_Static_in28EA0::~sub_0000000149E8DDA0_Static_in28EA0();
+        tSteps = sub_00000001408CFCA0(g_00000001499868E0, 0);
+        BVTSteps tOnline = {
+            { []() {
+#line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT(OnlineServices::IsFullySignedIn());
+                sub_0000000140829380("client_online");
+            }, 3000 },
+            { []() {
+                sub_00000001408CF2C0((void*)g_00000001499868E0);
+                void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
+                Object_14038FF10* lobbyButton = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
+#line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(lobbyButton && sub_000000014038FF10(lobbyButton), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
+                lobbyButton->Slot24();
+            }, 3000 },
+            { []() {
+                Object_14038FF10* lobbyBackgroundPanel = (Object_14038FF10*)UISystem::GetPanel("LobbyBackgroundPanel");
+#line 204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(lobbyBackgroundPanel && sub_000000014038FF10(lobbyBackgroundPanel), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
+            }, 3000 },
+            { []() {
+                void* createGamePanel = UISystem::GetPanel("JoinGamePanel");
+#line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(createGamePanel && sub_000000014038FF10((Object_14038FF10*)createGamePanel), "createGamePanel && createGamePanel->GetVisible()", "JoinGamePanel does not exist");
+                unsigned char nLocal3;
+                void* pLocal2 = sub_0000000140335370(&nLocal3);
+                void* pLocal4 = &GetGlobalInitParams().bvtgamename;
+                D2StringStrc tLocal5;
+                sub_00000001403353E0(&tLocal5, pLocal4, (unsigned long long)pLocal2);
+#line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal5)), "!bcIsStrNullOrEmpty(gameName.c_str())");
+                void* pLocal6 = sub_000000014082CE60(createGamePanel, (void*)"NameInput");
+                D2StringViewStrc tLocal7;
+                ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal7);
+                sub_0000000141603830(pLocal6, &tLocal7);
+                void* pLocal8 = sub_00000001406A2C30(createGamePanel, (void*)"JoinButton");
+                ((Interface_14082F320*)pLocal8)->vf24();
+                FreeBuffer(*(Buffer*)(&tLocal5));
+            }, 3000 },
+            { []() {
+                UNIT* player = UnitGetControl(UnitGetControlIndex());
+#line 222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT(player);
+#line 223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+                BC_ASSERT(UnitGetClass(player) == PLAYERCLASS_DEFAULT);
+            }, 3000 } };
+        tSteps.insert(tSteps.end(), tOnline.begin(), tOnline.end());
+        for (int i = 0; i < GetGlobalInitParams().bvtwalkcycles; ++i)
+            tSteps.push_back(g_0000000149E8E898);
+        tSteps.push_back(DebugMacroStep([]() {
+#line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
+            BC_ASSERT(gnGameType == GT_JOIN_MULTIPLAYER && gfGameRunning);
+        }, 3000));
     }
-    sub_00000001408CD280(&tLocal1);
-    ((sub_0000000149E8DDA0_Static_in28EA0*)(&tLocal1))->sub_0000000149E8DDA0_Static_in28EA0::~sub_0000000149E8DDA0_Static_in28EA0();
+    sub_00000001408CD280(tSteps);
 }
 
 // 0x0000000140829230
@@ -467,56 +396,6 @@ void sub_0000000140829380(void* pArg1)
     sub_0000000143790650(&pLocal4);
 }
 
-// 0x000000014082F160
-void sub_000000014082F160(void* pTest)
-{
-    UNIT* player = UnitGetControl(UnitGetControlIndex());
-#line 222 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT(player);
-#line 223 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT(UnitGetClass(player) == PLAYERCLASS_DEFAULT);
-}
-
-// 0x000000014082F320
-void sub_000000014082F320(void* pArg1)
-{
-    void* createGamePanel = UISystem::GetPanel("JoinGamePanel");
-#line 208 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_TEXT(createGamePanel && sub_000000014038FF10((Object_14038FF10*)createGamePanel), "createGamePanel && createGamePanel->GetVisible()", "JoinGamePanel does not exist");
-    unsigned char nLocal3;
-    void* pLocal2 = sub_0000000140335370(&nLocal3);
-    void* pLocal4 = &GetGlobalInitParams().bvtgamename;
-    D2StringStrc tLocal5;
-    sub_00000001403353E0(&tLocal5, pLocal4, (unsigned long long)pLocal2);
-#line 211 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_TEXT(!bcIsStrNullOrEmpty((char*)sub_000000014033DC20(&tLocal5)), "!bcIsStrNullOrEmpty(gameName.c_str())");
-    void* pLocal6 = sub_000000014082CE60(createGamePanel, (void*)"NameInput");
-    D2StringViewStrc tLocal7;
-    ((sub_00000001403C03E0_Pair*)(&tLocal5))->Make(&tLocal7);
-    sub_0000000141603830(pLocal6, &tLocal7);
-    void* pLocal8 = sub_00000001406A2C30(createGamePanel, (void*)"JoinButton");
-    ((Interface_14082F320*)pLocal8)->vf24();
-    FreeBuffer(*(Buffer*)(&tLocal5));
-}
-
-// 0x000000014082F510
-void sub_000000014082F510(void* pArg1)
-{
-    sub_00000001408CF2C0(g_00000001499868E0);
-    if (!sub_0000000140336690())
-    {
-        void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
-        Object_14038FF10* lobbyButton = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
-#line 102 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        BC_ASSERT_TEXT(lobbyButton && sub_000000014038FF10(lobbyButton), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
-        lobbyButton->Slot24();
-        return;
-    }
-    void* pLocal3 = UISystem::GetPanel("MainMenuButtonRibbon");
-    Object_14082F510* pLocal4 = (Object_14082F510*)sub_00000001406A2C30(pLocal3, (void*)"QuickPlayButton");
-    pLocal4->Slot24();
-}
-
 // 0x000000014082F7A0
 void sub_000000014082F7A0(void* pArg1)
 {
@@ -528,90 +407,5 @@ void sub_000000014082F7A0(void* pArg1)
     int nLocal6 = 1;
     int nLocal7;
     UNITMODE_DoUnitAction(sub_0000000140381860((int*)sub_00000001403837F0(&nLocal7, &nLocal6)), pLocal1, nLocal4, nLocal5);
-}
-
-// 0x000000014082F850
-void sub_000000014082F850(void* pArg1)
-{
-    if (!sub_0000000140336690())
-    {
-        void* createGamePanel = UISystem::GetPanel("CreateGamePanel");
-#line 135 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        BC_ASSERT_TEXT(createGamePanel && sub_000000014038FF10((Object_14038FF10*)createGamePanel), "createGamePanel && createGamePanel->GetVisible()", "CreateGamePanel does not exist");
-        void* pLocal2 = sub_000000014082CE60(createGamePanel, (void*)"GameNameInput");
-        D2StringStrc tLocal4;
-        void* pLocal3 = sub_0000000140829230(&tLocal4);
-        D2StringViewStrc tLocal5;
-        ((sub_00000001403C03E0_Pair*)pLocal3)->Make(&tLocal5);
-        sub_0000000141603830(pLocal2, &tLocal5);
-        FreeBuffer(*(Buffer*)(&tLocal4));
-        void* pLocal6 = sub_00000001406A2C30(createGamePanel, (void*)"CreateGameButton");
-        ((Interface_14082F850*)pLocal6)->vf24();
-    }
-}
-
-// 0x000000014082F9A0
-void sub_000000014082F9A0(void* pArg1)
-{
-    Object_14038FF10* lobbyBackgroundPanel = (Object_14038FF10*)UISystem::GetPanel("LobbyBackgroundPanel");
-#line 204 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_TEXT(lobbyBackgroundPanel && sub_000000014038FF10(lobbyBackgroundPanel), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
-}
-
-// 0x000000014082FB20
-void sub_000000014082FB20(void* pArg1)
-{
-    UNIT* player = UnitGetControl(UnitGetControlIndex());
-#line 147 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT(player);
-#line 148 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_TEXT(!UnitGetClassEx(player, (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"), 148), "UnitGetClass(player) == PLAYERCLASS_DEFAULT");
-    if (GetGlobalInitParams().bvtkeepalive)
-        sub_0000000140829380((void*)((char const*)"game_ready"));
-}
-
-// 0x000000014082FCB0
-void sub_000000014082FCB0(void* pArg1)
-{
-    if (!sub_0000000140336690())
-    {
-        void* lobbyBackgroundPanel = UISystem::GetPanel("LobbyBackgroundPanel");
-#line 118 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-        BC_ASSERT_TEXT(lobbyBackgroundPanel && sub_000000014038FF10((Object_14038FF10*)lobbyBackgroundPanel), "lobbyBackgroundPanel && lobbyBackgroundPanel->GetVisible()", "We are not on the lobby screen when we expected to be");
-        void* pLocal2 = sub_00000001406B5E40(lobbyBackgroundPanel, (void*)"LobbyTabs");
-        sub_00000001415EB2B0((TabBarWidget*)pLocal2, 0, 0);
-        return;
-    }
-    void* playPanel = UISystem::GetPanel("PlayPanel");
-#line 126 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_TEXT(playPanel && sub_000000014038FF10((Object_14038FF10*)playPanel), "playPanel && playPanel->GetVisible()", "PlayPanel doesn't exist or isn't visible.");
-    void* pLocal4 = sub_00000001406A2C30(playPanel, (void*)"SoloPlay");
-    ((Interface_14082FCB0*)pLocal4)->vf24();
-}
-
-// 0x000000014082FE00
-void sub_000000014082FE00(void* pUnused)
-{
-#line 187 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT(OnlineServices::IsFullySignedIn());
-    sub_0000000140829380("client_online");
-}
-
-// 0x0000000140830080
-void sub_0000000140830080(void* pArg1)
-{
-    sub_00000001408CF2C0(g_00000001499868E0);
-    void* pLocal1 = UISystem::GetPanel("MainMenuPanel");
-    Object_14038FF10* lobbyButton = (Object_14038FF10*)sub_00000001406A2C30(pLocal1, (void*)"SecondaryContextButton");
-#line 198 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT_TEXT(lobbyButton && sub_000000014038FF10(lobbyButton), "lobbyButton && lobbyButton->GetVisible()", "Lobby button does not exist");
-    lobbyButton->Slot24();
-}
-
-// 0x00000001408301D0
-void sub_00000001408301D0(void* pArg1)
-{
-#line 239 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\BVT\\ProcessOnlineBVT.cpp"
-    BC_ASSERT(gnGameType == GT_JOIN_MULTIPLAYER && gfGameRunning);
 }
 
