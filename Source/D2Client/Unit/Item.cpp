@@ -2108,8 +2108,8 @@ void sub_0000000140650BE0(int nArg1, unsigned char nArg2, int nArg3, int nArg4, 
         UNIT* pLocal4;
         if (!(pLocal4 = UnitGetControl(UnitGetControlIndex())))
             return;
-        int nLocal5 = nArg5 >> pLocal3->nShiftedStuff;
-        int nLocal6 = nArg5 & pLocal3->nStuff;
+        int nLocal5 = nArg5 >> pLocal3->nItemStatCostBits;
+        int nLocal6 = nArg5 & pLocal3->nItemStatCostMask;
         int nLocal7 = nArg4 & 0xFF;
         sub_0000000140653BA0(pLocal1, nLocal5, nLocal6, nLocal7);
         return;
@@ -2922,7 +2922,7 @@ int sub_0000000140653BA0(UNIT* pArg1, int nArg2, int nArg3, int nArg4)
 {
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    int nLocal3 = (nArg2 << pLocal2->nShiftedStuff) + (nArg3 & pLocal2->nStuff);
+    int nLocal3 = (nArg2 << pLocal2->nItemStatCostBits) + (nArg3 & pLocal2->nItemStatCostMask);
     TStats* pLocal4 = (TStats*)sub_0000000140912C50(pArg1, 64);
     while (pLocal4)
     {

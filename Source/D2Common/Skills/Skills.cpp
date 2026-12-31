@@ -1390,7 +1390,7 @@ int sub_00000001409D6050(UNIT* pArg1, void* pArg2)
     int nLocal1 = 0;
     unsigned char nLocal2 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal2);
-    for (short nLocal7 : pLocal3->tChargeStates)
+    for (short nLocal7 : pLocal3->tPgsvStates)
     {
         if (!StatsGetState(pArg1, nLocal7))
             continue;
@@ -1952,7 +1952,7 @@ void D2COMMON_11013_ConvertMode(void* pArg1, Object_1409D7940_3* pArg2, Object_1
     }
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : pLocal2->tbl0468)
+    for (short nLocal6 : pLocal2->tDisguiseStates)
     {
         if (!StatsGetState((UNIT*)pArg1, nLocal6))
         {
@@ -2264,7 +2264,7 @@ int sub_00000001409D8430(unsigned char nArg1, Object_1409D8430** pArg2)
             {
                 Object_1409D8430_2 tLocal6;
                 void* pLocal7;
-                if ((tLocal6.p00 = (int*)(pLocal7 = (unsigned char*)&pLocal1->tbl1368, sub_0000000140867EE0(pLocal7, (void*)(long long)(nLocal5 * pLocal1->n1360))))[nLocal4 >> 5] & gdwBitMasks[nLocal4 & 0x1F])
+                if ((tLocal6.p00 = (int*)(pLocal7 = (unsigned char*)&pLocal1->itemTypesLookup, sub_0000000140867EE0(pLocal7, (void*)(long long)(nLocal5 * pLocal1->nItemTypesLookupCount))))[nLocal4 >> 5] & gdwBitMasks[nLocal4 & 0x1F])
                     return nLocal5;
             }
         }
@@ -2910,7 +2910,7 @@ int SKILLS_RemoveTransformStatesFromShapeshiftedUnit(UNIT* pArg1)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : pLocal2->tbl0468)
+    for (short nLocal6 : pLocal2->tDisguiseStates)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;
@@ -2973,7 +2973,7 @@ unsigned char sub_00000001409DA2F0(UNIT* pArg1)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : pLocal2->tbl0480)
+    for (short nLocal6 : pLocal2->tRestrictStates)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;
@@ -3002,7 +3002,7 @@ int SKILLS_GetClassSkillId(unsigned char ver, int nClass, int nIdx)
     void* pLocal3;
     if (nIdx < 0 || nIdx >= *(int*)(pLocal3 = (unsigned char*)&dataTable->numSkillsByClass, sub_0000000140597370(pLocal3, (void*)(long long)nClass)))
         return -1;
-    return *(short*)((void*)&dataTable->tbl11F0[(long long)(nClass * dataTable->nMaxSkillsForAnyClass + nIdx)]);
+    return *(short*)((void*)&dataTable->skillsByClass[(long long)(nClass * dataTable->nMaxSkillsForAnyClass + nIdx)]);
 }
 
 // 0x00000001409DA550

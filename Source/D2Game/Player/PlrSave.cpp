@@ -4113,8 +4113,8 @@ int sub_0000000140BD6700(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned i
                     }
                     D2DataTablesStrc* pLocal44 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
                     int nLocal45 = (unsigned short)(tLocal39.a00[nLocal41].n00 & 0xFFFF);
-                    int nLocal46 = nLocal45 >> pLocal44->nShiftedStuff;
-                    int nLocal47 = nLocal45 & pLocal44->nStuff;
+                    int nLocal46 = nLocal45 >> pLocal44->nItemStatCostBits;
+                    int nLocal47 = nLocal45 & pLocal44->nItemStatCostMask;
                     D2SkillsTxt* pLocal48 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal46);
                     if (!pLocal48 || pLocal48->nItemEffect <= 0)
                     {
@@ -4142,8 +4142,8 @@ int sub_0000000140BD6700(D2GameStrc* pArg1, void* pArg2, void* pArg3, unsigned i
                     }
                     D2DataTablesStrc* pLocal49 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
                     int nLocal50 = (unsigned short)(tLocal39.a00[nLocal41].n00 & 0xFFFF);
-                    int nLocal51 = nLocal50 >> pLocal49->nShiftedStuff;
-                    int nLocal52 = nLocal50 & pLocal49->nStuff;
+                    int nLocal51 = nLocal50 >> pLocal49->nItemStatCostBits;
+                    int nLocal52 = nLocal50 & pLocal49->nItemStatCostMask;
                     int nLocal53 = nLocal43 >> 8;
                     int nLocal54 = nLocal43 & 255;
                     void* pLocal55 = (void*)SKILLS_GetSkillsTxtRecord(pArg1->gameVersion, nLocal51);

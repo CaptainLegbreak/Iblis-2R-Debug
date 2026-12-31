@@ -1427,7 +1427,7 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
     void* pLocal4 = StrGetStringByKey(blz::string_view("KeyComma"));
     D2DataTablesStrc* pLocal5 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     bool nLocal6 = pArg8 && sub_00000001406011D0(pArg9);
-    for (short nLocal10 : pLocal5->tbl1278)
+    for (short nLocal10 : pLocal5->itemStatCostSorted)
     {
         if (nLocal10 < 0 || nLocal10 >= DataTablesGetNumStats(nArg1))
         {
@@ -1456,7 +1456,7 @@ void sub_00000001408E3B40(unsigned char nArg1, void* pArg2, int nArg3, void* pAr
                     if (ITEMMODSIsMagicProperty((Object_140B1BCE0*)(&((Object_1408E3220_1*)pArg8)[nLocal20].n00)) && sub_0000000140A4B940(nArg1, (int)((ItemModifier)((Object_1408E3220_1*)pArg8)[nLocal20].n00), nLocal10))
                     {
                         nLocal18 = sub_0000000140A4BAB0(nArg1, (Code)((Object_1408E3220_1*)pArg8)[nLocal20].n00);
-                        if ((nLocal18 == 5 && nLocal14 != ((Object_1408E3220_1*)pArg8)[nLocal20].n04) || (nLocal18 == 6 && nLocal14 >> pLocal5->nShiftedStuff != ((Object_1408E3220_1*)pArg8)[nLocal20].n04))
+                        if ((nLocal18 == 5 && nLocal14 != ((Object_1408E3220_1*)pArg8)[nLocal20].n04) || (nLocal18 == 6 && nLocal14 >> pLocal5->nItemStatCostBits != ((Object_1408E3220_1*)pArg8)[nLocal20].n04))
                         {
                             continue;
                         }
@@ -2079,8 +2079,8 @@ static bool sub_00000001408E59C0(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
     case 15:
     {
         D2DataTablesStrc* pLocal20 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
-        int nLocal21 = nArg4 >> pLocal20->nShiftedStuff;
-        int nLocal22 = nArg4 & pLocal20->nStuff;
+        int nLocal21 = nArg4 >> pLocal20->nItemStatCostBits;
+        int nLocal22 = nArg4 & pLocal20->nItemStatCostMask;
         int nLocal23 = nArg3;
         if (nLocal21 <= 0 || nLocal21 >= DataTablesGetNumSkills(nLocal5))
         {
@@ -2268,8 +2268,8 @@ static bool sub_00000001408E59C0(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
     case 24:
     {
         D2DataTablesStrc* pLocal80 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
-        int nLocal81 = nArg4 >> pLocal80->nShiftedStuff;
-        int nLocal82 = nArg4 & pLocal80->nStuff;
+        int nLocal81 = nArg4 >> pLocal80->nItemStatCostBits;
+        int nLocal82 = nArg4 & pLocal80->nItemStatCostMask;
         int nLocal83 = nArg3 >> 8;
         int nLocal84 = nArg3 & 255;
         void* pLocal85 = StrGetStringById((unsigned short)sub_0000000140848570(nLocal5, nLocal81, 0));
@@ -2699,8 +2699,8 @@ static bool sub_00000001408E7910(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
     case 15:
     {
         D2DataTablesStrc* pLocal24 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
-        int nLocal25 = nArg5 >> pLocal24->nShiftedStuff;
-        int nLocal26 = nArg5 & pLocal24->nStuff;
+        int nLocal25 = nArg5 >> pLocal24->nItemStatCostBits;
+        int nLocal26 = nArg5 & pLocal24->nItemStatCostMask;
         int nLocal27 = sub_0000000140B1C740(nLocal5, nArg4, 99, nLocal25);
         int nLocal28 = nArg3;
         if (nLocal25 <= 0 || nLocal25 >= DataTablesGetNumSkills(nLocal5))
@@ -2870,8 +2870,8 @@ static bool sub_00000001408E7910(void* pArg1, D2ItemStatCostTxt* pArg2, int nArg
     case 24:
     {
         D2DataTablesStrc* pLocal79 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal5);
-        int nLocal80 = nArg5 >> pLocal79->nShiftedStuff;
-        int nLocal81 = nArg5 & pLocal79->nStuff;
+        int nLocal80 = nArg5 >> pLocal79->nItemStatCostBits;
+        int nLocal81 = nArg5 & pLocal79->nItemStatCostMask;
         int nLocal82 = nArg3 & 255;
         void* pLocal83 = StrGetStringById((unsigned short)sub_0000000140848570(nLocal5, nLocal80, 0));
         if (pLocal83)

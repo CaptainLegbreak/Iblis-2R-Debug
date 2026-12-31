@@ -120,7 +120,7 @@ void sub_0000000140A829B0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"Class", 19, 63, 0, &pLocal1->p288},
+        {"Class", 19, 63, 0, &pLocal1->hObjectsIdx},
         {"Name", 1, 63, 66, nullptr},
         {"Token", 1, 2, 130, nullptr},
         {"Selectable0", 4, 0, 133, nullptr},
@@ -267,7 +267,7 @@ void sub_0000000140A829B0(unsigned char nArg1)
         {"AutoMap", 2, 0, 356, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p288 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp", 187);
+    pLocal1->hObjectsIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\ObjTbls.cpp", 187);
     pLocal1->objectData = DATATBLS_Load<D2ObjectsTxtRow>(nArg1, "objects", aLocal3);
     for (D2ObjectsTxt& tLocal7 : pLocal1->objectData)
     {
@@ -285,7 +285,7 @@ void sub_0000000140A84DC0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->objectData.clear();
     pLocal1->objectData.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->p288);
+    sub_00000001419D8B70(pLocal1->hObjectsIdx);
 }
 
 // 0x0000000140A84E20

@@ -1222,8 +1222,8 @@ void ITEMMODE_ServerStatlistCallback(D2GameStrc* ptData, UNIT* hUnit, UNIT* hIte
         if (!hItem)
             return;
         int nParam = (unsigned short)(dwStatKey & 0xFFFF);
-        int nChargeSkill = nParam >> ptDataTables->nShiftedStuff;
-        int nChargeLevel = nParam & ptDataTables->nStuff;
+        int nChargeSkill = nParam >> ptDataTables->nItemStatCostBits;
+        int nChargeLevel = nParam & ptDataTables->nItemStatCostMask;
         nNewValue = StatsGetCurrentStat(hItem, nStat, nParam);
         int nCharges = nNewValue & 0xFF;
         unsigned char bRemove = 1;
@@ -2043,8 +2043,8 @@ int D2GAME_RechargeItem(D2GameStrc* ptGame, void* pArg2, void* hItem)
     for (; nLocal6 < nLocal3; ++nLocal6)
     {
         int nLocal7 = (unsigned short)(tLocal4.a00[nLocal6].n00 & 0xFFFF);
-        int nLocal8 = nLocal7 >> pLocal5->nShiftedStuff;
-        int nLocal9 = nLocal7 & pLocal5->nStuff;
+        int nLocal8 = nLocal7 >> pLocal5->nItemStatCostBits;
+        int nLocal9 = nLocal7 & pLocal5->nItemStatCostMask;
         int nLocal10 = tLocal4.a00[nLocal6].n04 >> 8;
         int nLocal11 = tLocal4.a00[nLocal6].n04 & 255;
         if (nLocal11 < nLocal10)
@@ -2053,7 +2053,7 @@ int D2GAME_RechargeItem(D2GameStrc* ptGame, void* pArg2, void* hItem)
             nLocal1 = 1;
             if (pLocal2)
             {
-                int nLocal12 = (nLocal8 << pLocal5->nShiftedStuff) + (nLocal9 & pLocal5->nStuff);
+                int nLocal12 = (nLocal8 << pLocal5->nItemStatCostBits) + (nLocal9 & pLocal5->nItemStatCostMask);
                 int nLocal13 = (nLocal10 << 8) + (nLocal10 & 255);
                 sub_0000000140C7CFC0(pLocal2, hItem, 1, 204, (unsigned int)nLocal13, *(unsigned short*)((char*)&nLocal12 + 0));
             }

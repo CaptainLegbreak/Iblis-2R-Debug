@@ -3496,7 +3496,7 @@ int sub_0000000140BB0C50(D2GameStrc* pArg1, void* pArg2, Object_140BB0C50_2* pAr
     int nLocal5 = 0;
     int nLocal6 = 0;
     D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance((unsigned char)(*(E8*)&pArg1->gameVersion));
-    nLocal4 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->p1478, (char*)pArg3, 0);
+    nLocal4 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->hLevelsIdx, (char*)pArg3, 0);
     if (nLocal4 == -1)
     {
         if (pArg3->n00 == 33)
@@ -5699,7 +5699,7 @@ int sub_0000000140BB8540(unsigned char nArg1, void* pArg2)
 int sub_0000000140BB85A0(unsigned char nArg1, void* pArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    int nLocal2 = sub_00000001419D9380(pLocal1->pSkillLink, pArg2, 0);
+    int nLocal2 = sub_00000001419D9380(pLocal1->hSkillsIdx, pArg2, 0);
     if (nLocal2 >= 0)
         return nLocal2;
     for (int nLocal3 = 0; nLocal3 < DataTablesGetNumSkills(nArg1); ++nLocal3)

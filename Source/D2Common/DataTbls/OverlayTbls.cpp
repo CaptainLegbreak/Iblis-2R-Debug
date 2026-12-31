@@ -56,7 +56,7 @@ void sub_0000000140B2BEA0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"overlay", 19, 47, 0, &pLocal1->p1220},
+        {"overlay", 19, 47, 0, &pLocal1->hOverlayIdx},
         {"Filename", 1, 64, 50, nullptr},
         {"version", 3, 0, 114, nullptr},
         {"Character", 1, 47, 116, nullptr},
@@ -80,10 +80,10 @@ void sub_0000000140B2BEA0(unsigned char nArg1)
         {"LocalBlood", 4, 0, 217, nullptr},
         {"WeaponStateFlags", 4, 0, 218, nullptr},
         {"WeaponStateGroup", 4, 0, 219, nullptr},
-        {"StartSound", 22, 0, 220, &pLocal1->p4F8},
+        {"StartSound", 22, 0, 220, &pLocal1->hSoundsIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p1220 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\OverlayTbls.cpp", 50);
+    pLocal1->hOverlayIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\OverlayTbls.cpp", 50);
     pLocal1->overlayStats = DATATBLS_Load<D2OverlayTxtRow>(nArg1, "Overlay", aLocal3);
 }
 
@@ -91,7 +91,7 @@ void sub_0000000140B2BEA0(unsigned char nArg1)
 void sub_0000000140B2C570(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001419D8B70(pLocal1->p1220);
+    sub_00000001419D8B70(pLocal1->hOverlayIdx);
     pLocal1->overlayStats.clear();
     pLocal1->overlayStats.shrink_to_fit();
 }

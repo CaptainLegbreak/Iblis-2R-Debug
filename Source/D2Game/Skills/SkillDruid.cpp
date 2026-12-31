@@ -886,7 +886,7 @@ int SKILLS_AllocTransformSkillCombat(D2GameStrc* ptGame, UNIT* hUnit, int nSkill
     int nToHit = 0;
     unsigned char nSrcDamage = 128;
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
-    for (short nState : (*(D2ChargeStatesStrc*)&ptDataTables->tbl0468))
+    for (short nState : (*(D2ChargeStatesStrc*)&ptDataTables->tDisguiseStates))
     {
         if (!StatsGetState(hUnit, nState))
             continue;

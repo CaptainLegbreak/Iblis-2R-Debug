@@ -789,8 +789,8 @@ int SKILLITEM_EventFunc20_SkillOnAttackHitKill(D2GameStrc* pArg1, int nArg2, UNI
         return 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
     int nLocal3 = (unsigned short)(nArg6 & 0xFFFF);
-    int nLocal4 = nLocal3 >> pLocal2->nShiftedStuff;
-    int nLocal5 = nLocal3 & pLocal2->nStuff;
+    int nLocal4 = nLocal3 >> pLocal2->nItemStatCostBits;
+    int nLocal5 = nLocal3 & pLocal2->nItemStatCostMask;
     Object_140E687B0_1 tLocal6;
     if (pArg5 && !(*(tLocal6.p00 = pArg5) & 0x20))
         return 0;
@@ -837,8 +837,8 @@ int SKILLITEM_EventFunc21_SkillOnGetHit(D2GameStrc* pArg1, int nArg2, UNIT* pArg
         return 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
     int nLocal3 = (unsigned short)(nArg6 & 0xFFFF);
-    int nLocal4 = nLocal3 >> pLocal2->nShiftedStuff;
-    int nLocal5 = nLocal3 & pLocal2->nStuff;
+    int nLocal4 = nLocal3 >> pLocal2->nItemStatCostBits;
+    int nLocal5 = nLocal3 & pLocal2->nItemStatCostMask;
 #line 2088 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Skills\\SkillItem.cpp"
     BC_ASSERT(ptData);
     if (!ptData)
@@ -877,8 +877,8 @@ int SKILLITEM_EventFunc30_SkillOnDeathLevelup(D2GameStrc* ptGame, int nEvent, UN
         return 0;
     D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
     int nLayer = (unsigned short)(nParam1 & 0xFFFF);
-    int nSkillId = nLayer >> ptDataTables->nShiftedStuff;
-    int nSkillLevel = nLayer & ptDataTables->nStuff;
+    int nSkillId = nLayer >> ptDataTables->nItemStatCostBits;
+    int nSkillLevel = nLayer & ptDataTables->nItemStatCostMask;
     int nRoll = sub_0000000140491100(UNITS_GetSeed(hUnit), 100);
     bool bFailed = nRoll >= nChance ? true : false;
     sub_0000000140BC6210(ptGame, hUnit, hTarget, (void*)"OnDeath", nRoll, (void*)"<", nChance, !bFailed ? true : false);

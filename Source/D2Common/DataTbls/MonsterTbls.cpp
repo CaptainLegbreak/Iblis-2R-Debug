@@ -980,11 +980,11 @@ int sub_0000000140A8D2E0(unsigned char nArg1, int nArg2)
 void* sub_0000000140A8D360(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (!pLocal1->p1440)
+    if (!pLocal1->hMonUmodIdx)
     {
         return 0;
     }
-    return sub_00000001419D95A0(pLocal1->p1440, nArg2, 0);
+    return sub_00000001419D95A0(pLocal1->hMonUmodIdx, nArg2, 0);
 }
 
 // 0x0000000140A8D3C0
@@ -1236,16 +1236,16 @@ int DATATBLS_CalculateMonsterStatsByLevel(unsigned char nArg1, int nArg2, int nA
 void* sub_0000000140A8E730(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= pLocal1->tbl1178.size())
+    if (nArg2 < 0 || (unsigned long long)(long long)nArg2 >= pLocal1->monSeqLookup.size())
         return nullptr;
-    return ((void*)&pLocal1->tbl1178[nArg2]);
+    return ((void*)&pLocal1->monSeqLookup[nArg2]);
 }
 
 // 0x0000000140A8E7B0
 void* sub_0000000140A8E7B0(unsigned char nArg1, void* pArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    int nLocal2 = sub_00000001419D9380(pLocal1->pD70, pArg2, 0);
+    int nLocal2 = sub_00000001419D9380(pLocal1->hTreasureClassIdx, pArg2, 0);
     if (nLocal2 >= 0)
     {
         return ((void*)&pLocal1->treasureClassExTbl[nLocal2]);
@@ -1359,7 +1359,7 @@ void sub_0000000140A8ED80(unsigned char nArg1)
     sub_0000000140A9FEB0(nArg1);
     sub_0000000140A8F440(nArg1);
     sub_0000000140AA0660(nArg1);
-    sub_0000000140924FF0(nArg1, (void*)"moncode", &DataTablesGetInstance(nArg1)->tbl12C0);
+    sub_0000000140924FF0(nArg1, (void*)"moncode", &DataTablesGetInstance(nArg1)->monCode);
 }
 
 // 0x0000000140A8EEA0
@@ -1383,8 +1383,8 @@ void sub_0000000140A8EEA0(unsigned char nArg1)
     sub_0000000140A94D50(nArg1);
     sub_0000000140AA0AD0(nArg1);
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pLocal1->tbl12C0.clear();
-    pLocal1->tbl12C0.shrink_to_fit();
+    pLocal1->monCode.clear();
+    pLocal1->monCode.shrink_to_fit();
 }
 
 // 0x0000000140A8EFA0
@@ -1393,24 +1393,24 @@ void sub_0000000140A8EFA0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"type", 17, 0, 0, &pLocal1->p1400},
-        {"equiv1", 22, 0, 2, &pLocal1->p1400},
-        {"equiv2", 22, 0, 4, &pLocal1->p1400},
-        {"equiv3", 22, 0, 6, &pLocal1->p1400},
+        {"type", 17, 0, 0, &pLocal1->hMonTypeIdx},
+        {"equiv1", 22, 0, 2, &pLocal1->hMonTypeIdx},
+        {"equiv2", 22, 0, 4, &pLocal1->hMonTypeIdx},
+        {"equiv3", 22, 0, 6, &pLocal1->hMonTypeIdx},
         {"strplur", 24, 0, 8, (void*)sub_0000000140924FB0},
-        {"element", 13, 0, 10, (unsigned char*)&pLocal1->p78},
+        {"element", 13, 0, 10, (unsigned char*)&pLocal1->hElemTypesCodeIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p1400 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xA67);
+    pLocal1->hMonTypeIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xA67);
     pLocal1->monsterTypeTbl = DATATBLS_Load<D2MonTypeTxtRow>(nArg1, "MonType", aLocal3);
-    pLocal1->n1438 = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140A8EFA0_2*)pLocal1->monsterTypeTbl.size())->n1F) / 32)));
-    void* pLocal4 = (void*)(pLocal1->monsterTypeTbl.size() * (long long)pLocal1->n1438);
-    void* pLocal5 = &pLocal1->tbl1420;
+    pLocal1->nMonTypeLookupCount = sub_0000000140382210((unsigned long long)((void*)((unsigned long long)(&((Object_140A8EFA0_2*)pLocal1->monsterTypeTbl.size())->n1F) / 32)));
+    void* pLocal4 = (void*)(pLocal1->monsterTypeTbl.size() * (long long)pLocal1->nMonTypeLookupCount);
+    void* pLocal5 = &pLocal1->monTypeLookup;
     sub_000000014095BC50(pLocal5, pLocal4);
     unsigned long long nLocal6 = 0;
     for (; nLocal6 < pLocal1->monsterTypeTbl.size(); ++nLocal6)
     {
-        void* pLocal8 = ((void*)&(pLocal1)->tbl1420[(nLocal6 * (long long)pLocal1->n1438)]);
+        void* pLocal8 = ((void*)&(pLocal1)->monTypeLookup[(nLocal6 * (long long)pLocal1->nMonTypeLookupCount)]);
         unsigned long long nLocal9 = 0;
         for (; nLocal9 < pLocal1->monsterTypeTbl.size(); ++nLocal9)
         {
@@ -1430,10 +1430,10 @@ void sub_0000000140A8F3B0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->monsterTypeTbl.clear();
     pLocal1->monsterTypeTbl.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->p1400);
-    pLocal1->p1400 = nullptr;
-    pLocal1->tbl1420.clear();
-    pLocal1->tbl1420.shrink_to_fit();
+    sub_00000001419D8B70(pLocal1->hMonTypeIdx);
+    pLocal1->hMonTypeIdx = nullptr;
+    pLocal1->monTypeLookup.clear();
+    pLocal1->monTypeLookup.shrink_to_fit();
 }
 
 // 0x0000000140A8F440
@@ -1645,7 +1645,7 @@ static void sub_0000000140A90440(unsigned char nArg1, char* pArg2, Object_140A90
     pLocal3->n02 = -1;
     if (bcIsStrNullOrEmpty(pArg2) || !pArg2[0])
         return;
-    int nLocal4 = sub_00000001419D9380(pLocal1->p1090, pArg2, 0);
+    int nLocal4 = sub_00000001419D9380(pLocal1->hSuperUniquesIdx, pArg2, 0);
     if (nLocal4 >= 0)
     {
         pLocal3->n00 = 2;
@@ -1683,12 +1683,12 @@ void sub_0000000140A905C0(unsigned char nArg1, void* pArg2, Object_140A905C0* pA
         sub_00000001404D1020((Registry_1409A3300*)(&nLocal3), pArg2);
         int nLocal4;
         sub_0000000140A8C950(&nLocal3, &nLocal4);
-        pLocal2->ac1D4[nArg4] = FOG_GetLinkIndexByCode(pLocal1->pB8, nLocal4, 1);
+        pLocal2->ac1D4[nArg4] = FOG_GetLinkIndexByCode(pLocal1->hMonModeCodeIdx, nLocal4, 1);
         if (pLocal2->ac1D4[nArg4] >= 0 && pLocal2->ac1D4[nArg4] != 14)
             return;
     }
     pLocal2->ac1D4[nArg4] = 14;
-    pLocal2->an1DC[nArg4] = sub_00000001419D9380(pLocal1->p1170, pArg2, 1);
+    pLocal2->an1DC[nArg4] = sub_00000001419D9380(pLocal1->hMonSeqIdx, pArg2, 1);
 }
 
 // 0x0000000140A90740
@@ -1704,16 +1704,16 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"DescStr", 24, 0, 56, (void*)sub_0000000140924FB0},
         {"Code", 9, 0, 68, nullptr},
         {"TransLvl", 4, 0, 136, nullptr},
-        {"MonSound", 22, 0, 72, (unsigned char*)&dataTable->pF90},
-        {"UMonSound", 22, 0, 74, (unsigned char*)&dataTable->pF90},
-        {"MonStatsEx", 22, 0, 76, (unsigned char*)&dataTable->pFB0},
-        {"MonType", 22, 0, 80, (unsigned char*)&dataTable->p1400},
-        {"MonProp", 22, 0, 78, (unsigned char*)&dataTable->p13E0},
-        {"AI", 22, 0, 82, (unsigned char*)&dataTable->p218},
+        {"MonSound", 22, 0, 72, (unsigned char*)&dataTable->hMonSoundsIdx},
+        {"UMonSound", 22, 0, 74, (unsigned char*)&dataTable->hMonSoundsIdx},
+        {"MonStatsEx", 22, 0, 76, (unsigned char*)&dataTable->hMonStats2Idx},
+        {"MonType", 22, 0, 80, (unsigned char*)&dataTable->hMonTypeIdx},
+        {"MonProp", 22, 0, 78, (unsigned char*)&dataTable->hMonPropIdx},
+        {"AI", 22, 0, 82, (unsigned char*)&dataTable->hMonAiCodeIdx},
         {"spawn", 22, 0, 84, &dataTable->hMonsterStatsIdx},
         {"spawnx", 4, 0, 86, nullptr},
         {"spawny", 4, 0, 87, nullptr},
-        {"spawnmode", 13, 0, 88, (unsigned char*)&dataTable->pB8},
+        {"spawnmode", 13, 0, 88, (unsigned char*)&dataTable->hMonModeCodeIdx},
         {"minion1", 22, 0, 90, &dataTable->hMonsterStatsIdx},
         {"minion2", 22, 0, 92, &dataTable->hMonsterStatsIdx},
         {"PartyMin", 4, 0, 98, nullptr},
@@ -1767,30 +1767,30 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"MissS4", 22, 0, 122, (unsigned char*)&dataTable->hMissileStatsIdx},
         {"MissC", 22, 0, 124, (unsigned char*)&dataTable->hMissileStatsIdx},
         {"MissSQ", 22, 0, 126, (unsigned char*)&dataTable->hMissileStatsIdx},
-        {"TreasureClass", 22, 0, 192, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassChamp", 22, 0, 194, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassUnique", 22, 0, 196, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassQuest", 22, 0, 198, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecrated", 22, 0, 200, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecratedChamp", 22, 0, 202, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecratedUnique", 22, 0, 204, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassHerald", 22, 0, 206, (unsigned char*)&dataTable->pD70},
-        {"TreasureClass(N)", 22, 0, 208, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassChamp(N)", 22, 0, 210, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassUnique(N)", 22, 0, 212, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassQuest(N)", 22, 0, 214, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecrated(N)", 22, 0, 216, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecratedChamp(N)", 22, 0, 218, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecratedUnique(N)", 22, 0, 220, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassHerald(N)", 22, 0, 222, (unsigned char*)&dataTable->pD70},
-        {"TreasureClass(H)", 22, 0, 224, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassChamp(H)", 22, 0, 226, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassUnique(H)", 22, 0, 228, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassQuest(H)", 22, 0, 230, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecrated(H)", 22, 0, 232, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecratedChamp(H)", 22, 0, 234, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassDesecratedUnique(H)", 22, 0, 236, (unsigned char*)&dataTable->pD70},
-        {"TreasureClassHerald(H)", 22, 0, 238, (unsigned char*)&dataTable->pD70},
+        {"TreasureClass", 22, 0, 192, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassChamp", 22, 0, 194, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassUnique", 22, 0, 196, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassQuest", 22, 0, 198, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecrated", 22, 0, 200, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecratedChamp", 22, 0, 202, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecratedUnique", 22, 0, 204, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassHerald", 22, 0, 206, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClass(N)", 22, 0, 208, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassChamp(N)", 22, 0, 210, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassUnique(N)", 22, 0, 212, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassQuest(N)", 22, 0, 214, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecrated(N)", 22, 0, 216, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecratedChamp(N)", 22, 0, 218, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecratedUnique(N)", 22, 0, 220, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassHerald(N)", 22, 0, 222, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClass(H)", 22, 0, 224, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassChamp(H)", 22, 0, 226, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassUnique(H)", 22, 0, 228, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassQuest(H)", 22, 0, 230, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecrated(H)", 22, 0, 232, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecratedChamp(H)", 22, 0, 234, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassDesecratedUnique(H)", 22, 0, 236, (unsigned char*)&dataTable->hTreasureClassIdx},
+        {"TreasureClassHerald(H)", 22, 0, 238, (unsigned char*)&dataTable->hTreasureClassIdx},
         {"TCQuestId", 4, 0, 240, nullptr},
         {"TCQuestCP", 4, 0, 241, nullptr},
         {"threat", 4, 0, 137, nullptr},
@@ -1827,7 +1827,7 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"Level", 3, 0, 252, nullptr},
         {"Level(N)", 3, 0, 254, nullptr},
         {"Level(H)", 3, 0, 256, nullptr},
-        {"SkillDamage", 22, 0, 250, (unsigned char*)&dataTable->pSkillLink},
+        {"SkillDamage", 22, 0, 250, (unsigned char*)&dataTable->hSkillsIdx},
         {"ShieldBlockOverride", 4, 0, 132, nullptr},
         {"Drain", 4, 0, 242, nullptr},
         {"Drain(N)", 4, 0, 243, nullptr},
@@ -1875,8 +1875,8 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"S1MaxD", 3, 0, 330, nullptr},
         {"S1MaxD(N)", 3, 0, 332, nullptr},
         {"S1MaxD(H)", 3, 0, 334, nullptr},
-        {"El1Mode", 13, 0, 336, (unsigned char*)&dataTable->pB8},
-        {"El1Type", 13, 0, 339, (unsigned char*)&dataTable->p78},
+        {"El1Mode", 13, 0, 336, (unsigned char*)&dataTable->hMonModeCodeIdx},
+        {"El1Type", 13, 0, 339, (unsigned char*)&dataTable->hElemTypesCodeIdx},
         {"El1Pct", 4, 0, 342, nullptr},
         {"El1Pct(N)", 4, 0, 343, nullptr},
         {"El1Pct(H)", 4, 0, 344, nullptr},
@@ -1889,8 +1889,8 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"El1Dur", 3, 0, 388, nullptr},
         {"El1Dur(N)", 3, 0, 390, nullptr},
         {"El1Dur(H)", 3, 0, 392, nullptr},
-        {"El2Mode", 13, 0, 337, (unsigned char*)&dataTable->pB8},
-        {"El2Type", 13, 0, 340, (unsigned char*)&dataTable->p78},
+        {"El2Mode", 13, 0, 337, (unsigned char*)&dataTable->hMonModeCodeIdx},
+        {"El2Type", 13, 0, 340, (unsigned char*)&dataTable->hElemTypesCodeIdx},
         {"El2Pct", 4, 0, 345, nullptr},
         {"El2Pct(N)", 4, 0, 346, nullptr},
         {"El2Pct(H)", 4, 0, 347, nullptr},
@@ -1903,8 +1903,8 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"El2Dur", 3, 0, 394, nullptr},
         {"El2Dur(N)", 3, 0, 396, nullptr},
         {"El2Dur(H)", 3, 0, 398, nullptr},
-        {"El3Mode", 13, 0, 338, (unsigned char*)&dataTable->pB8},
-        {"El3Type", 13, 0, 341, (unsigned char*)&dataTable->p78},
+        {"El3Mode", 13, 0, 338, (unsigned char*)&dataTable->hMonModeCodeIdx},
+        {"El3Type", 13, 0, 341, (unsigned char*)&dataTable->hElemTypesCodeIdx},
         {"El3Pct", 4, 0, 348, nullptr},
         {"El3Pct(N)", 4, 0, 349, nullptr},
         {"El3Pct(H)", 4, 0, 350, nullptr},
@@ -1939,28 +1939,28 @@ void sub_0000000140A90740(unsigned char nArg1)
         {"ResPo(N)", 3, 0, 438, nullptr},
         {"ResPo(H)", 3, 0, 440, nullptr},
         {"SendSkills", 8, 0, 448, nullptr},
-        {"Skill1", 22, 0, 452, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill1", 22, 0, 452, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk1mode", 26, 0, 0, (void*)sub_0000000140A905C0},
         {"Sk1lvl", 4, 0, 492, nullptr},
-        {"Skill2", 22, 0, 454, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill2", 22, 0, 454, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk2mode", 26, 0, 1, (void*)sub_0000000140A905C0},
         {"Sk2lvl", 4, 0, 493, nullptr},
-        {"Skill3", 22, 0, 456, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill3", 22, 0, 456, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk3mode", 26, 0, 2, (void*)sub_0000000140A905C0},
         {"Sk3lvl", 4, 0, 494, nullptr},
-        {"Skill4", 22, 0, 458, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill4", 22, 0, 458, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk4mode", 26, 0, 3, (void*)sub_0000000140A905C0},
         {"Sk4lvl", 4, 0, 495, nullptr},
-        {"Skill5", 22, 0, 460, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill5", 22, 0, 460, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk5mode", 26, 0, 4, (void*)sub_0000000140A905C0},
         {"Sk5lvl", 4, 0, 496, nullptr},
-        {"Skill6", 22, 0, 462, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill6", 22, 0, 462, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk6mode", 26, 0, 5, (void*)sub_0000000140A905C0},
         {"Sk6lvl", 4, 0, 497, nullptr},
-        {"Skill7", 22, 0, 464, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill7", 22, 0, 464, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk7mode", 26, 0, 6, (void*)sub_0000000140A905C0},
         {"Sk7lvl", 4, 0, 498, nullptr},
-        {"Skill8", 22, 0, 466, (unsigned char*)&dataTable->pSkillLink},
+        {"Skill8", 22, 0, 466, (unsigned char*)&dataTable->hSkillsIdx},
         {"Sk8mode", 26, 0, 7, (void*)sub_0000000140A905C0},
         {"Sk8lvl", 4, 0, 499, nullptr},
         {"DamageRegen", 2, 0, 500, nullptr},
@@ -2051,7 +2051,7 @@ int sub_0000000140A94DD0(unsigned char nArg1, void* pArg2, int nArg3)
 D2TreasureClass* sub_0000000140A94EC0(unsigned char nArg1, void* pArg2)
 {
     D2DataTablesStrc* dataTable = DataTablesGetInstance(nArg1);
-    sub_00000001419D9570(dataTable->pD70, pArg2);
+    sub_00000001419D9570(dataTable->hTreasureClassIdx, pArg2);
     return &dataTable->treasureClassExTbl.emplace_back();
 }
 
@@ -2280,7 +2280,7 @@ static void* sub_0000000140A958E0(unsigned char nArg1, D2TreasureClass* pArg2, v
     D2DataTablesStrc* pLocal7 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     if (!fFound)
     {
-        int nLocal8 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->pD70, (char*)pArg3, 0);
+        int nLocal8 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->hTreasureClassIdx, (char*)pArg3, 0);
         if (nLocal8 > 0)
         {
             ptNode = DATATBLS_AddTreasureClassInfo(pArg2);
@@ -2298,9 +2298,9 @@ static void* sub_0000000140A958E0(unsigned char nArg1, D2TreasureClass* pArg2, v
             fFound = 1;
         }
     }
-    if (!fFound && pLocal7->p13C0)
+    if (!fFound && pLocal7->hUniqueItemsIdx)
     {
-        int nLocal12 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->p13C0, (char*)pArg3, 0);
+        int nLocal12 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->hUniqueItemsIdx, (char*)pArg3, 0);
         if (nLocal12 > 0)
         {
             ptNode = DATATBLS_AddTreasureClassInfo(pArg2);
@@ -2315,9 +2315,9 @@ static void* sub_0000000140A958E0(unsigned char nArg1, D2TreasureClass* pArg2, v
             fFound = 1;
         }
     }
-    if (!fFound && pLocal7->p13A0)
+    if (!fFound && pLocal7->hSetItemsIdx)
     {
-        int nLocal15 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->p13A0, (char*)pArg3, 0);
+        int nLocal15 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->hSetItemsIdx, (char*)pArg3, 0);
         if (nLocal15 >= 0)
         {
             ptNode = DATATBLS_AddTreasureClassInfo(pArg2);
@@ -2574,11 +2574,11 @@ struct List_140AC8CA0
 static void sub_0000000140A97040(unsigned char nArg1)
 {
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    dataTable->pD70 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x5F1);
+    dataTable->hTreasureClassIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x5F1);
     DATATBLS_CreateItemTypeTreasureClasses(nArg1);
     DATATBLS_CompileTreasureClassExTxt(nArg1);
     sub_0000000140A96E70(nArg1);
-    sub_0000000140924FF0(nArg1, (void*)"tccode", &dataTable->tbl0D90);
+    sub_0000000140924FF0(nArg1, (void*)"tccode", &dataTable->tcCode);
 #line 1531 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp"
     BC_ASSERT(dataTable->treasureClassExTbl.size() < 0xffff);
     for (D2TreasureClass& ptTC : dataTable->treasureClassExTbl)
@@ -2602,11 +2602,11 @@ static void sub_0000000140A97040(unsigned char nArg1)
 void sub_0000000140A97270(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    sub_00000001419D8B70(pLocal1->pD70);
+    sub_00000001419D8B70(pLocal1->hTreasureClassIdx);
     pLocal1->treasureClassExTbl.clear();
     pLocal1->treasureClassExTbl.shrink_to_fit();
-    pLocal1->tbl0D90.clear();
-    pLocal1->tbl0D90.shrink_to_fit();
+    pLocal1->tcCode.clear();
+    pLocal1->tcCode.shrink_to_fit();
 }
 
 // 0x0000000140A972F0
@@ -2629,14 +2629,14 @@ void DATATBLS_LoadMonUModTxt(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"uniquemod", 17, 0, 0, &pLocal1->p1440},
+        {"uniquemod", 17, 0, 0, &pLocal1->hMonUmodIdx},
         {"version", 3, 0, 4, nullptr},
         {"enabled", 4, 0, 6, nullptr},
         {"xfer", 4, 0, 7, nullptr},
         {"champion", 4, 0, 8, nullptr},
         {"fpick", 4, 0, 9, nullptr},
-        {"exclude1", 22, 0, 10, (unsigned char*)&pLocal1->p1400},
-        {"exclude2", 22, 0, 12, (unsigned char*)&pLocal1->p1400},
+        {"exclude1", 22, 0, 10, (unsigned char*)&pLocal1->hMonTypeIdx},
+        {"exclude2", 22, 0, 12, (unsigned char*)&pLocal1->hMonTypeIdx},
         {"cpick", 3, 0, 14, nullptr},
         {"cpick (N)", 3, 0, 16, nullptr},
         {"cpick (H)", 3, 0, 18, nullptr},
@@ -2646,7 +2646,7 @@ void DATATBLS_LoadMonUModTxt(unsigned char nArg1)
         {"constants", 2, 0, 28, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p1440 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x693);
+    pLocal1->hMonUmodIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x693);
     pLocal1->uniqueMonsterTbl = DATATBLS_Load<D2UniqueMonsterTxtRow>(nArg1, "monumod", aLocal3);
     if (pLocal1->uniqueMonsterTbl.size() > 256)
     {
@@ -2659,10 +2659,10 @@ void DATATBLS_LoadMonUModTxt(unsigned char nArg1)
 void sub_0000000140A97830(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (pLocal1->p1440)
+    if (pLocal1->hMonUmodIdx)
     {
-        sub_00000001419D8B70(pLocal1->p1440);
-        pLocal1->p1440 = nullptr;
+        sub_00000001419D8B70(pLocal1->hMonUmodIdx);
+        pLocal1->hMonUmodIdx = nullptr;
     }
     pLocal1->uniqueMonsterTbl.clear();
     pLocal1->uniqueMonsterTbl.shrink_to_fit();
@@ -2674,11 +2674,11 @@ void DATATBLS_LoadSuperUniquesTxt(unsigned char nArg1)
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"Superunique", 17, 0, 0, &dataTable->p1090},
+        {"Superunique", 17, 0, 0, &dataTable->hSuperUniquesIdx},
         {"Name", 24, 0, 2, (void*)sub_0000000140924FB0},
         {"Class", 21, 0, 8, &dataTable->hMonsterStatsIdx},
         {"hcIdx", 2, 0, 12, nullptr},
-        {"MonSound", 21, 0, 28, &dataTable->pF90},
+        {"MonSound", 21, 0, 28, &dataTable->hMonSoundsIdx},
         {"Mod1", 2, 0, 16, nullptr},
         {"Mod2", 2, 0, 20, nullptr},
         {"Mod3", 2, 0, 24, nullptr},
@@ -2690,15 +2690,15 @@ void DATATBLS_LoadSuperUniquesTxt(unsigned char nArg1)
         {"Utrans", 4, 0, 43, nullptr},
         {"Utrans(N)", 4, 0, 44, nullptr},
         {"Utrans(H)", 4, 0, 45, nullptr},
-        {"TC", 22, 0, 46, &dataTable->pD70},
-        {"TC Desecrated", 22, 0, 48, &dataTable->pD70},
-        {"TC(N)", 22, 0, 50, &dataTable->pD70},
-        {"TC(N) Desecrated", 22, 0, 52, &dataTable->pD70},
-        {"TC(H)", 22, 0, 54, &dataTable->pD70},
-        {"TC(H) Desecrated", 22, 0, 56, &dataTable->pD70},
+        {"TC", 22, 0, 46, &dataTable->hTreasureClassIdx},
+        {"TC Desecrated", 22, 0, 48, &dataTable->hTreasureClassIdx},
+        {"TC(N)", 22, 0, 50, &dataTable->hTreasureClassIdx},
+        {"TC(N) Desecrated", 22, 0, 52, &dataTable->hTreasureClassIdx},
+        {"TC(H)", 22, 0, 54, &dataTable->hTreasureClassIdx},
+        {"TC(H) Desecrated", 22, 0, 56, &dataTable->hTreasureClassIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    dataTable->p1090 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x6E0);
+    dataTable->hSuperUniquesIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x6E0);
     dataTable->superUniqueTbl = DATATBLS_Load<D2SuperUniquesTxtRow>(nArg1, "SuperUniques", aLocal3);
     if (dataTable->superUniqueTbl.size() >= 512)
     {
@@ -2745,8 +2745,8 @@ void DATATBLS_LoadSuperUniquesTxt(unsigned char nArg1)
 void sub_0000000140A98110(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (pLocal1->p1090)
-        sub_00000001419D8B70(pLocal1->p1090);
+    if (pLocal1->hSuperUniquesIdx)
+        sub_00000001419D8B70(pLocal1->hSuperUniquesIdx);
     pLocal1->superUniqueTbl.clear();
     pLocal1->superUniqueTbl.shrink_to_fit();
 }
@@ -2791,37 +2791,37 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
         {"ResistPoison/Lvl", 2, 0, 116, nullptr},
         {"hiredesc", 24, 0, 234, (void*)sub_0000000140924FB0},
         {"defaultchance", 2, 0, 120, nullptr},
-        {"skill1", 21, 0, 144, &dataTable->pSkillLink},
+        {"skill1", 21, 0, 144, &dataTable->hSkillsIdx},
         {"mode1", 4, 0, 216, nullptr},
         {"chance1", 2, 0, 168, nullptr},
         {"chanceperlvl1", 2, 0, 192, nullptr},
         {"level1", 4, 0, 222, nullptr},
         {"lvlperlvl1", 4, 0, 228, nullptr},
-        {"skill2", 21, 0, 148, &dataTable->pSkillLink},
+        {"skill2", 21, 0, 148, &dataTable->hSkillsIdx},
         {"mode2", 4, 0, 217, nullptr},
         {"chance2", 2, 0, 172, nullptr},
         {"chanceperlvl2", 2, 0, 196, nullptr},
         {"level2", 4, 0, 223, nullptr},
         {"lvlperlvl2", 4, 0, 229, nullptr},
-        {"skill3", 21, 0, 152, &dataTable->pSkillLink},
+        {"skill3", 21, 0, 152, &dataTable->hSkillsIdx},
         {"mode3", 4, 0, 218, nullptr},
         {"chance3", 2, 0, 176, nullptr},
         {"chanceperlvl3", 2, 0, 200, nullptr},
         {"level3", 4, 0, 224, nullptr},
         {"lvlperlvl3", 4, 0, 230, nullptr},
-        {"skill4", 21, 0, 156, &dataTable->pSkillLink},
+        {"skill4", 21, 0, 156, &dataTable->hSkillsIdx},
         {"mode4", 4, 0, 219, nullptr},
         {"chance4", 2, 0, 180, nullptr},
         {"chanceperlvl4", 2, 0, 204, nullptr},
         {"level4", 4, 0, 225, nullptr},
         {"lvlperlvl4", 4, 0, 231, nullptr},
-        {"skill5", 21, 0, 160, &dataTable->pSkillLink},
+        {"skill5", 21, 0, 160, &dataTable->hSkillsIdx},
         {"mode5", 4, 0, 220, nullptr},
         {"chance5", 2, 0, 184, nullptr},
         {"chanceperlvl5", 2, 0, 208, nullptr},
         {"level5", 4, 0, 226, nullptr},
         {"lvlperlvl5", 4, 0, 232, nullptr},
-        {"skill6", 21, 0, 164, &dataTable->pSkillLink},
+        {"skill6", 21, 0, 164, &dataTable->hSkillsIdx},
         {"mode6", 4, 0, 221, nullptr},
         {"chance6", 2, 0, 188, nullptr},
         {"chanceperlvl6", 2, 0, 212, nullptr},
@@ -2838,8 +2838,8 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
     int nLocal4 = 0;
     for (; nLocal4 < 256; ++nLocal4)
     {
-        ((int*)(&dataTable->an538[0]))[nLocal4] = -1;
-        ((int*)(&dataTable->an538[1]))[nLocal4] = -1;
+        ((int*)(&dataTable->anHirelingFirst[0]))[nLocal4] = -1;
+        ((int*)(&dataTable->anHirelingFirst[1]))[nLocal4] = -1;
     }
     unsigned long long ii = 0;
     for (; ii < dataTable->hirelingStats.size(); ++ii)
@@ -2860,9 +2860,9 @@ void DATATBLS_LoadHirelingTxt(unsigned char nArg1)
         {
             int nLocal6 = dataTable->hirelingStats[ii].version >= 100;
             int nLocal7 = dataTable->hirelingStats[ii].nId;
-            if (((int*)(&dataTable->an538[nLocal6]))[nLocal7] < 0)
+            if (((int*)(&dataTable->anHirelingFirst[nLocal6]))[nLocal7] < 0)
             {
-                ((int*)(&dataTable->an538[nLocal6]))[nLocal7] = sub_0000000140382210((unsigned long long)((void*)ii));
+                ((int*)(&dataTable->anHirelingFirst[nLocal6]))[nLocal7] = sub_0000000140382210((unsigned long long)((void*)ii));
             }
         }
     }
@@ -2931,49 +2931,49 @@ void DATATBLS_LoadMonSoundsTxt(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"Id", 17, 0, 0, &pLocal1->pF90},
-        {"Attack1", 21, 0, 4, &pLocal1->p4F8},
+        {"Id", 17, 0, 0, &pLocal1->hMonSoundsIdx},
+        {"Attack1", 21, 0, 4, &pLocal1->hSoundsIdx},
         {"Att1Del", 2, 0, 8, nullptr},
         {"Att1Prb", 2, 0, 12, nullptr},
-        {"Attack2", 21, 0, 28, &pLocal1->p4F8},
+        {"Attack2", 21, 0, 28, &pLocal1->hSoundsIdx},
         {"Att2Del", 2, 0, 32, nullptr},
         {"Att2Prb", 2, 0, 36, nullptr},
-        {"Weapon1", 21, 0, 16, &pLocal1->p4F8},
+        {"Weapon1", 21, 0, 16, &pLocal1->hSoundsIdx},
         {"Wea1Del", 2, 0, 20, nullptr},
         {"Wea1Vol", 2, 0, 24, nullptr},
-        {"Weapon2", 21, 0, 40, &pLocal1->p4F8},
+        {"Weapon2", 21, 0, 40, &pLocal1->hSoundsIdx},
         {"Wea2Del", 2, 0, 44, nullptr},
         {"Wea2Vol", 2, 0, 48, nullptr},
-        {"HitSound", 21, 0, 52, &pLocal1->p4F8},
+        {"HitSound", 21, 0, 52, &pLocal1->hSoundsIdx},
         {"HitDelay", 2, 0, 56, nullptr},
-        {"DeathSound", 21, 0, 60, &pLocal1->p4F8},
+        {"DeathSound", 21, 0, 60, &pLocal1->hSoundsIdx},
         {"DeaDelay", 2, 0, 64, nullptr},
-        {"Skill1", 21, 0, 68, &pLocal1->p4F8},
-        {"Skill2", 21, 0, 72, &pLocal1->p4F8},
-        {"Skill3", 21, 0, 76, &pLocal1->p4F8},
-        {"Skill4", 21, 0, 80, &pLocal1->p4F8},
-        {"Footstep", 21, 0, 84, &pLocal1->p4F8},
-        {"FootstepLayer", 21, 0, 88, &pLocal1->p4F8},
+        {"Skill1", 21, 0, 68, &pLocal1->hSoundsIdx},
+        {"Skill2", 21, 0, 72, &pLocal1->hSoundsIdx},
+        {"Skill3", 21, 0, 76, &pLocal1->hSoundsIdx},
+        {"Skill4", 21, 0, 80, &pLocal1->hSoundsIdx},
+        {"Footstep", 21, 0, 84, &pLocal1->hSoundsIdx},
+        {"FootstepLayer", 21, 0, 88, &pLocal1->hSoundsIdx},
         {"FsCnt", 2, 0, 92, nullptr},
         {"FsOff", 2, 0, 96, nullptr},
         {"FsPrb", 2, 0, 100, nullptr},
-        {"Neutral", 21, 0, 104, &pLocal1->p4F8},
+        {"Neutral", 21, 0, 104, &pLocal1->hSoundsIdx},
         {"NeuTime", 2, 0, 108, nullptr},
-        {"Init", 21, 0, 112, &pLocal1->p4F8},
-        {"Taunt", 21, 0, 116, &pLocal1->p4F8},
-        {"Flee", 21, 0, 120, &pLocal1->p4F8},
-        {"CvtMo1", 13, 0, 124, &pLocal1->pB8},
-        {"CvtMo2", 13, 0, 132, &pLocal1->pB8},
-        {"CvtMo3", 13, 0, 140, &pLocal1->pB8},
-        {"CvtSk1", 21, 0, 128, &pLocal1->pSkillLink},
-        {"CvtSk2", 21, 0, 136, &pLocal1->pSkillLink},
-        {"CvtSk3", 21, 0, 144, &pLocal1->pSkillLink},
-        {"CvtTgt1", 13, 0, 125, &pLocal1->pB8},
-        {"CvtTgt2", 13, 0, 133, &pLocal1->pB8},
-        {"CvtTgt3", 13, 0, 141, &pLocal1->pB8},
+        {"Init", 21, 0, 112, &pLocal1->hSoundsIdx},
+        {"Taunt", 21, 0, 116, &pLocal1->hSoundsIdx},
+        {"Flee", 21, 0, 120, &pLocal1->hSoundsIdx},
+        {"CvtMo1", 13, 0, 124, &pLocal1->hMonModeCodeIdx},
+        {"CvtMo2", 13, 0, 132, &pLocal1->hMonModeCodeIdx},
+        {"CvtMo3", 13, 0, 140, &pLocal1->hMonModeCodeIdx},
+        {"CvtSk1", 21, 0, 128, &pLocal1->hSkillsIdx},
+        {"CvtSk2", 21, 0, 136, &pLocal1->hSkillsIdx},
+        {"CvtSk3", 21, 0, 144, &pLocal1->hSkillsIdx},
+        {"CvtTgt1", 13, 0, 125, &pLocal1->hMonModeCodeIdx},
+        {"CvtTgt2", 13, 0, 133, &pLocal1->hMonModeCodeIdx},
+        {"CvtTgt3", 13, 0, 141, &pLocal1->hMonModeCodeIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->pF90 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x8FD);
+    pLocal1->hMonSoundsIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0x8FD);
     pLocal1->monSoundsTbl = DATATBLS_Load<D2MonsoundsTxtRow>(nArg1, "monsounds", aLocal3);
 }
 
@@ -2983,7 +2983,7 @@ void sub_0000000140A9A9E0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->monSoundsTbl.clear();
     pLocal1->monSoundsTbl.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->pF90);
+    sub_00000001419D8B70(pLocal1->hMonSoundsIdx);
 }
 
 // 0x0000000140A9AA40
@@ -3014,7 +3014,7 @@ void DATATBLS_MonStats2CompositLinker(unsigned char nArg1, void* pArg2, Object_1
             break;
         int nLocal7;
         sub_0000000140A8C950(pLocal5, &nLocal7);
-        (&pLocal2->at26[nArg4])->an00[nLocal6] = FOG_GetLinkIndexByCode((*(Object_1419D8AB0**)&pLocal1->p1F8), nLocal7, 1);
+        (&pLocal2->at26[nArg4])->an00[nLocal6] = FOG_GetLinkIndexByCode((*(Object_1419D8AB0**)&pLocal1->hCompCodeIdx), nLocal7, 1);
         ++nLocal6;
     } while (pLocal4 && nLocal6 < 12);
     if (nLocal6 >= 12 && pLocal4)
@@ -3043,7 +3043,7 @@ void DATATBLS_LoadMonStats2Txt(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"Id", 17, 0, 0, &pLocal1->pFB0},
+        {"Id", 17, 0, 0, &pLocal1->hMonStats2Idx},
         {"Height", 4, 0, 11, nullptr},
         {"overlayHeight", 4, 0, 12, nullptr},
         {"pixHeight", 4, 0, 13, nullptr},
@@ -3165,12 +3165,12 @@ void DATATBLS_LoadMonStats2Txt(unsigned char nArg1)
         {"InfernoLen", 4, 0, 264, nullptr},
         {"InfernoAnim", 4, 0, 265, nullptr},
         {"InfernoRollback", 4, 0, 266, nullptr},
-        {"ResurrectMode", 13, 0, 267, &pLocal1->pB8},
-        {"ResurrectSkill", 22, 0, 268, &pLocal1->pSkillLink},
-        {"SpawnUniqueMod", 22, 0, 294, &pLocal1->p1440},
+        {"ResurrectMode", 13, 0, 267, &pLocal1->hMonModeCodeIdx},
+        {"ResurrectSkill", 22, 0, 268, &pLocal1->hSkillsIdx},
+        {"SpawnUniqueMod", 22, 0, 294, &pLocal1->hMonUmodIdx},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->pFB0 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xA0B);
+    pLocal1->hMonStats2Idx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xA0B);
     pLocal1->monsterStatsEx = DATATBLS_Load<D2MonStatsExTxtRow>(nArg1, "monstats2", aLocal3);
 }
 
@@ -3180,7 +3180,7 @@ void sub_0000000140A9CB70(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->monsterStatsEx.clear();
     pLocal1->monsterStatsEx.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->pFB0);
+    sub_00000001419D8B70(pLocal1->hMonStats2Idx);
 }
 
 // 0x0000000140A9CBD0
@@ -3243,7 +3243,7 @@ void DATATBLS_LoadMonPropTxt(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"Id", 18, 0, 0, &pLocal1->p13E0},
+        {"Id", 18, 0, 0, &pLocal1->hMonPropIdx},
         {"prop1", 28, 0, 4, (void*)sub_000000014096EAA0},
         {"par1", 2, 0, 8, nullptr},
         {"chance1", 4, 0, 292, nullptr},
@@ -3336,7 +3336,7 @@ void DATATBLS_LoadMonPropTxt(unsigned char nArg1)
         {"max6 (H)", 2, 0, 288, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p13E0 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xAF2);
+    pLocal1->hMonPropIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xAF2);
     pLocal1->monPropTbl = DATATBLS_Load<D2MonPropTxtRow>(nArg1, "MonProp", aLocal3);
 }
 
@@ -3346,7 +3346,7 @@ void sub_0000000140A9E5A0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->monPropTbl.clear();
     pLocal1->monPropTbl.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->p13E0);
+    sub_00000001419D8B70(pLocal1->hMonPropIdx);
 }
 
 // 0x0000000140A9E600
@@ -3409,7 +3409,7 @@ void sub_0000000140A9EE20(unsigned char nArg1, char* pArg2, Object_140A9EE20* pA
     if (!pArg2 || !pArg2[0])
         return;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    int nLocal3 = sub_00000001419D9380(pLocal2->p1090, pArg2, 0);
+    int nLocal3 = sub_00000001419D9380(pLocal2->hSuperUniquesIdx, pArg2, 0);
     if (nLocal3 >= 0)
     {
         pLocal1->n01 = 2;
@@ -3423,7 +3423,7 @@ void sub_0000000140A9EE20(unsigned char nArg1, char* pArg2, Object_140A9EE20* pA
         pLocal1->n02 = (short)nLocal3;
         return;
     }
-    nLocal3 = sub_00000001419D9380(pLocal2->pFD0, pArg2, 1);
+    nLocal3 = sub_00000001419D9380(pLocal2->hMonPlaceCodeIdx, pArg2, 1);
     if (nLocal3 >= 0)
     {
         pLocal1->n01 = 0;
@@ -3512,32 +3512,32 @@ void DATATBLS_LoadMonSeqTxt(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"sequence", 17, 0, 0, &pLocal1->p1170},
-        {"mode", 13, 0, 2, (unsigned char*)&pLocal1->pB8},
+        {"sequence", 17, 0, 0, &pLocal1->hMonSeqIdx},
+        {"mode", 13, 0, 2, (unsigned char*)&pLocal1->hMonModeCodeIdx},
         {"frame", 4, 0, 3, nullptr},
         {"dir", 4, 0, 4, nullptr},
         {"event", 4, 0, 5, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p1170 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xBE3);
+    pLocal1->hMonSeqIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\MonsterTbls.cpp", 0xBE3);
     pLocal1->monSeqTbl = DATATBLS_Load<D2MonseqTxtRow>(nArg1, "monseq", aLocal3);
     if (pLocal1->monSeqTbl.empty())
     {
         return;
     }
-    pLocal1->tbl1178.resize((long long)(((Object_140A9F3A0_2*)&pLocal1->monSeqTbl.back())->n00 + 1));
+    pLocal1->monSeqLookup.resize((long long)(((Object_140A9F3A0_2*)&pLocal1->monSeqTbl.back())->n00 + 1));
     for (D2MonseqTxt& tLocal8 : pLocal1->monSeqTbl)
     {
         int nLocal9 = tLocal8.sequence;
-        if (!((Object_140A9F3A0_5*)&(pLocal1)->tbl1178[nLocal9])->p00)
+        if (!((Object_140A9F3A0_5*)&(pLocal1)->monSeqLookup[nLocal9])->p00)
         {
-            ((Object_140A9F3A0_5*)&(pLocal1)->tbl1178[nLocal9])->p00 = &tLocal8;
+            ((Object_140A9F3A0_5*)&(pLocal1)->monSeqLookup[nLocal9])->p00 = &tLocal8;
         }
-        Object_140A9F3A0_6* pLocal13 = (Object_140A9F3A0_6*)(&((Object_140A9F3A0_5*)&(pLocal1)->tbl1178[nLocal9])->n08);
+        Object_140A9F3A0_6* pLocal13 = (Object_140A9F3A0_6*)(&((Object_140A9F3A0_5*)&(pLocal1)->monSeqLookup[nLocal9])->n08);
         ++pLocal13->n00;
-        Object_140A9F3A0_7* pLocal15 = (Object_140A9F3A0_7*)(&((Object_140A9F3A0_5*)&(pLocal1)->tbl1178[nLocal9])->n0C);
+        Object_140A9F3A0_7* pLocal15 = (Object_140A9F3A0_7*)(&((Object_140A9F3A0_5*)&(pLocal1)->monSeqLookup[nLocal9])->n0C);
         ++pLocal15->n00;
-        ((Object_140A9F3A0_5*)&(pLocal1)->tbl1178[nLocal9])->n10 = 256;
+        ((Object_140A9F3A0_5*)&(pLocal1)->monSeqLookup[nLocal9])->n10 = 256;
     }
 }
 
@@ -3547,9 +3547,9 @@ void sub_0000000140A9F790(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->monSeqTbl.clear();
     pLocal1->monSeqTbl.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->p1170);
-    pLocal1->tbl1178.clear();
-    pLocal1->tbl1178.shrink_to_fit();
+    sub_00000001419D8B70(pLocal1->hMonSeqIdx);
+    pLocal1->monSeqLookup.clear();
+    pLocal1->monSeqLookup.shrink_to_fit();
 }
 
 // 0x0000000140A9F810
@@ -3562,13 +3562,13 @@ void DATATBLS_LoadMonEquipTxt(unsigned char nArg1)
         {"level", 3, 0, 2, nullptr},
         {"oninit", 4, 0, 4, nullptr},
         {"item1", 9, 0, 8, &dataTable->hItemIdx},
-        {"loc1", 13, 0, 20, (unsigned char*)&dataTable->p38},
+        {"loc1", 13, 0, 20, (unsigned char*)&dataTable->hBodyLocsCodeIdx},
         {"mod1", 4, 0, 23, nullptr},
         {"item2", 9, 0, 12, &dataTable->hItemIdx},
-        {"loc2", 13, 0, 21, (unsigned char*)&dataTable->p38},
+        {"loc2", 13, 0, 21, (unsigned char*)&dataTable->hBodyLocsCodeIdx},
         {"mod2", 4, 0, 24, nullptr},
         {"item3", 9, 0, 16, &dataTable->hItemIdx},
-        {"loc3", 13, 0, 22, (unsigned char*)&dataTable->p38},
+        {"loc3", 13, 0, 22, (unsigned char*)&dataTable->hBodyLocsCodeIdx},
         {"mod3", 4, 0, 25, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
@@ -3706,11 +3706,11 @@ struct List_140735FB0
 void sub_0000000140AA0660(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pLocal1->tbl1998.resize(17);
+    pLocal1->vendorTbl.resize(17);
     D2ItemsTable* pLocal3 = (D2ItemsTable*)DATATBLS_GetItemsTable(nArg1);
     for (int nLocal4 = 0; nLocal4 < 17; ++nLocal4)
     {
-        Object_140AA0660* pLocal6 = (Object_140AA0660*)&pLocal1->tbl1998[nLocal4];
+        Object_140AA0660* pLocal6 = (Object_140AA0660*)&pLocal1->vendorTbl[nLocal4];
         int nLocal7 = 0;
         int nLocal8 = 0;
         for (Object_140A760C0_1& tLocal12 : *(List_140735FB0*)pLocal3)
@@ -3773,14 +3773,14 @@ void sub_0000000140AA0AD0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     for (int nLocal2 = 0; nLocal2 < 17; ++nLocal2)
     {
-        Object_140AA0AD0* pLocal4 = (Object_140AA0AD0*)&pLocal1->tbl1998[nLocal2];
+        Object_140AA0AD0* pLocal4 = (Object_140AA0AD0*)&pLocal1->vendorTbl[nLocal2];
         sub_0000000140AC8F40(&pLocal4->n00);
         sub_0000000140AD0AD0(&pLocal4->n00);
         sub_0000000140956BD0(&pLocal4->n18);
         sub_000000014095CE30(&pLocal4->n18);
     }
-    pLocal1->tbl1998.clear();
-    pLocal1->tbl1998.shrink_to_fit();
+    pLocal1->vendorTbl.clear();
+    pLocal1->vendorTbl.shrink_to_fit();
 }
 
 // 0x0000000140AA8C40

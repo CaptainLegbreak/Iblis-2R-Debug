@@ -323,23 +323,23 @@ struct D2ActListsStrc
 struct D2ItemsTblDescStrc
 {
     blz::vector<D2ItemsTxtRow> items;       // 0x00
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
-    blz::vector<unsigned short> tbl30;                               // 0x30
+    void* pWeapons;                         // 0x18
+    void* pArmor;                           // 0x20
+    void* pMisc;                            // 0x28
+    blz::vector<unsigned short> tbl30;      // 0x30
 };
 struct D2MagicItemModsTblDescStrc
 {
-    blz::vector<D2MagicAffixTxtRow> itemMods; // 0x00
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
-    void* p28;                              // 0x28
+    blz::vector<D2MagicAffixTxtRow> itemMods;// 0x00
+    void* pSuffixes;                        // 0x18
+    void* pPrefixes;                        // 0x20
+    void* pAutoMagic;                       // 0x28
 };
 struct D2RareItemModsTblDescStrc
 {
-    blz::vector<D2RareAffixTxtRow> itemMods; // 0x00
-    void* p18;                              // 0x18
-    void* p20;                              // 0x20
+    blz::vector<D2RareAffixTxtRow> itemMods;// 0x00
+    void* pSuffixes;                        // 0x18
+    void* pPrefixes;                        // 0x20
 };
 struct D2QualityItemsTblDescStrc { blz::vector<D2QualityitemsTxtRow> qualityItems; };
 struct D2GemsTblDescStrc { blz::vector<D2GemsTxtRow> gems; };
@@ -360,11 +360,11 @@ struct D2Table19C8DescStrc
 };
 struct D2Table26B8DescStrc
 {
-    void* p00;                              // 0x00
-    blz::vector<D2IdTxtRow> tbl08;          // 0x08
-    void* p20;                              // 0x20
-    blz::vector<D2IdTxtRow> tbl28;          // 0x28
-    void* p40;                              // 0x40
+    void* hRangeIdx;                        // 0x00
+    blz::vector<D2IdTxtRow> monStatsIds;    // 0x08
+    void* hMonStatsIdsIdx;                  // 0x20
+    blz::vector<D2IdTxtRow> skillDescIds;   // 0x28
+    void* hSkillDescIdsIdx;                 // 0x40
 };
 struct D2TableColumnsStrc                   // the columns of Skills, MonStats and Missiles, found by the table's name
 {
@@ -384,143 +384,143 @@ struct D2DataTablesStrc
     blz::vector<D2PlayerClassTxtRow> playerClassTbl;        // 0x000  PlayerClass.txt
     void* hPlayerClassCodeIdx;                              // 0x018
     blz::vector<D2CodeTxtRow> bodyLocsTbl;                  // 0x020  bodylocs.txt
-    void* p38;                                              // 0x038
+    void* hBodyLocsCodeIdx;                                 // 0x038
     blz::vector<D2CodeTxtRow> storePageTbl;                 // 0x040  StorePage.txt
-    void* p58;                                              // 0x058
+    void* hStorePageCodeIdx;                                // 0x058
     blz::vector<D2CodeTxtRow> elemTypesTbl;                 // 0x060  ElemTypes.txt
-    void* p78;                                              // 0x078
+    void* hElemTypesCodeIdx;                                // 0x078
     blz::vector<D2CodeTxtRow> hitClassTbl;                  // 0x080  HitClass.txt
-    void* p98;                                              // 0x098
+    void* hHitClassCodeIdx;                                 // 0x098
     blz::vector<D2CodeTxtRow> monModeTbl;                   // 0x0A0  MonMode.txt
-    void* pB8;                                              // 0x0B8
+    void* hMonModeCodeIdx;                                  // 0x0B8
     blz::vector<D2CodeTxtRow> plrModeTbl;                   // 0x0C0  PlrMode.txt
-    void* pD8;                                              // 0x0D8
+    void* hPlrModeCodeIdx;                                  // 0x0D8
     blz::vector<D2CodeTxtRow> actCodeTbl;                   // 0x0E0  actinfo.txt
-    void* pF8;                                              // 0x0F8
+    void* hActInfoCodeIdx;                                  // 0x0F8
     blz::vector<D2ActinfoTxtRow> actInfoTbl;                // 0x100  actinfo.txt
     blz::vector<D2CodeTxtRow> skillCalcTbl;                 // 0x118  skillcalc.txt
     void* hSkillCalcIdx;                                    // 0x130
-    blz::vector<char> tbl0138;                              // 0x138
-    blz::vector<char> tbl0150;                              // 0x150
+    blz::vector<char> skillsCode;                           // 0x138
+    blz::vector<char> skillDescCode;                        // 0x150
     blz::vector<D2CodeTxtRow> missCalcTbl;                  // 0x168  misscalc.txt
     void* hMissCalcIdx;                                     // 0x180
-    blz::vector<char> tbl0188;                              // 0x188
+    blz::vector<char> missCode;                             // 0x188
     blz::vector<D2IdTxtRow> skillNameTbl;                   // 0x1A0  skills.txt
     void* hSkillNameIdx;                                    // 0x1B8
     blz::vector<D2IdTxtRow> eventsTbl;                      // 0x1C0  events.txt
-    void* p1D8;                                             // 0x1D8
+    void* hEventsCodeIdx;                                   // 0x1D8
     blz::vector<D2CodeTxtRow> monsterComponentTbl;          // 0x1E0  compcode.txt
-    void* p1F8;                                             // 0x1F8
+    void* hCompCodeIdx;                                     // 0x1F8
     blz::vector<D2IdTxtRow> monAiTbl;                       // 0x200  monai.txt
-    void* p218;                                             // 0x218
+    void* hMonAiCodeIdx;                                    // 0x218
     void* hItemIdx;                                         // 0x220
-    blz::vector<char> tbl0228;                              // 0x228
+    blz::vector<char> itemsCode;                            // 0x228
     blz::vector<D2PropertiesTxtRow> magicPropCodeTbl;       // 0x240  Properties.txt
     blz::vector<D2PropertyGroupsTxtRow> magicPropGroupCodeTbl;// 0x258  PropertyGroups.txt
-    void* p270;                                             // 0x270
-    void* p278;                                             // 0x278
-    void* p280;                                             // 0x280
-    void* p288;                                             // 0x288
+    void* hPropertiesIdx;                                   // 0x270
+    void* hPropertyGroupsIdx;                               // 0x278
+    void* hRunesIdx;                                        // 0x280
+    void* hObjectsIdx;                                      // 0x288
     blz::vector<D2StatesTxtRow> statesTbl;                  // 0x290  states.txt
-    void* p2A8;                                             // 0x2A8
-    blz::vector<unsigned int> tbl02B0;                      // 0x2B0
-    void* ap2C8[43];                                        // 0x2C8
-    blz::vector<short> tChargeStates;                       // 0x420
-    blz::vector<short> tCurableStates;                      // 0x438
-    blz::vector<short> tbl0450;                             // 0x450
-    blz::vector<short> tbl0468;                             // 0x468
-    blz::vector<short> tbl0480;                             // 0x480
-    blz::vector<short> tbl0498;                             // 0x498
-    blz::vector<short> tbl04B0;                             // 0x4B0
-    blz::vector<short> tbl04C8;                             // 0x4C8
+    void* hStatesIdx;                                       // 0x2A8
+    blz::vector<unsigned int> stateFlagBits;                // 0x2B0
+    void* apStateFlags[43];                                 // 0x2C8
+    blz::vector<short> tPgsvStates;                         // 0x420
+    blz::vector<short> tCurseStates;                        // 0x438
+    blz::vector<short> tCurableStates;                      // 0x450
+    blz::vector<short> tDisguiseStates;                     // 0x468
+    blz::vector<short> tRestrictStates;                     // 0x480
+    blz::vector<short> tActiveStates;                       // 0x498
+    blz::vector<short> tItemTypeStates;                     // 0x4B0
+    blz::vector<short> tVfxWeaponStates;                    // 0x4C8
     blz::vector<D2SoundsTxtRow> soundsTbl;                  // 0x4E0  sounds.txt
-    void* p4F8;                                             // 0x4F8
+    void* hSoundsIdx;                                       // 0x4F8
     blz::vector<D2SoundenvironTxtRow> soundEnvironTbl;      // 0x500  soundenviron.txt
-    void* p518;                                             // 0x518
+    void* hSoundEnvironIdx;                                 // 0x518
     blz::vector<D2HirelingTxtRow> hirelingStats;            // 0x520  hireling.txt
-    int an538[2][256];                                      // 0x538
+    int anHirelingFirst[2][256];                            // 0x538
     blz::vector<D2NpcTxtRow> npcTbl;                        // 0xD38  npc.txt
     blz::vector<D2CodeTxtRow> colorsTbl;                    // 0xD50  colors.txt
-    void* pD68;                                             // 0xD68
-    void* pD70;                                             // 0xD70
+    void* hColorsCodeIdx;                                   // 0xD68
+    void* hTreasureClassIdx;                                // 0xD70
     blz::vector<D2TreasureClass> treasureClassExTbl;        // 0xD78
-    blz::vector<char> tbl0D90;                              // 0xD90
+    blz::vector<char> tcCode;                               // 0xD90
     D2ActListsStrc actLists;                                // 0xDA8
     blz::vector<D2MonStatsTxtRow> monsterStats;             // 0xF58  monstats.txt
     void* hMonsterStatsIdx;                                 // 0xF70
     blz::vector<D2MonsoundsTxtRow> monSoundsTbl;            // 0xF78  monsounds.txt
-    void* pF90;                                             // 0xF90
+    void* hMonSoundsIdx;                                    // 0xF90
     blz::vector<D2MonStatsExTxtRow> monsterStatsEx;         // 0xF98  monstats2.txt
-    void* pFB0;                                             // 0xFB0
+    void* hMonStats2Idx;                                    // 0xFB0
     blz::vector<D2IdTxtRow> monPlaceTbl;                    // 0xFB8  MonPlace.txt
-    void* pFD0;                                             // 0xFD0
+    void* hMonPlaceCodeIdx;                                 // 0xFD0
     blz::vector<D2MonPresetTxtRow> monPresetTbl;            // 0xFD8  MonPreset.txt
-    blz::embedded_vector<D2Table0FF0Row, 5> tbl0FF0;           // 0xFF0
-    blz::embedded_vector<int, 5> tbl1030;                      // 0x1030
+    blz::embedded_vector<D2Table0FF0Row, 5> tbl0FF0;        // 0xFF0
+    blz::embedded_vector<int, 5> tbl1030;                   // 0x1030
     blz::vector<D2WanderingMonTxtRow> wanderingMonTbl;      // 0x1060  wanderingmon.txt
     blz::vector<D2SuperUniquesTxtRow> superUniqueTbl;       // 0x1078  SuperUniques.txt
-    void* p1090;                                            // 0x1090
+    void* hSuperUniquesIdx;                                 // 0x1090
     unsigned short pwSuperUniqueLookup[68];                 // 0x1098
     blz::vector<D2MissilesTxtRow> missileStats;             // 0x1120  missiles.txt
     void* hMissileStatsIdx;                                 // 0x1138
     blz::vector<D2MonLvlTxtRow> monLvlStats;                // 0x1140  MonLvl.txt
     blz::vector<D2MonseqTxtRow> monSeqTbl;                  // 0x1158  monseq.txt
-    void* p1170;                                            // 0x1170
-    blz::vector<D2Table1178Row> tbl1178;                    // 0x1178
+    void* hMonSeqIdx;                                       // 0x1170
+    blz::vector<D2Table1178Row> monSeqLookup;               // 0x1178
     blz::vector<D2SkillDescTxtRow> skillDescTbl;            // 0x1190  skilldesc.txt
-    void* p11A8;                                            // 0x11A8
+    void* hSkillDescIdx;                                    // 0x11A8
     blz::vector<D2SkillsTxtRow> skillDataTbl;               // 0x11B0  skills.txt
-    void* pSkillLink;                                       // 0x11C8
+    void* hSkillsIdx;                                       // 0x11C8
     blz::vector<int> numSkillsByClass;                      // 0x11D0
     int nMaxSkillsForAnyClass;                              // 0x11E8
     char _unk0x11EC[0x4];
-    blz::vector<short> tbl11F0;                             // 0x11F0
+    blz::vector<short> skillsByClass;                       // 0x11F0
     blz::vector<short> passiveSkills;                       // 0x1208
-    void* p1220;                                            // 0x1220
+    void* hOverlayIdx;                                      // 0x1220
     blz::vector<D2OverlayTxtRow> overlayStats;              // 0x1228  Overlay.txt
     blz::vector<D2CharStatsTxtRow> plrDataTbl;              // 0x1240  charstats.txt
     blz::vector<D2ItemStatCostTxtRow> statsTbl;             // 0x1258  ItemStatCost.txt
     void* hStatsIdx;                                        // 0x1270
-    blz::vector<short> tbl1278;                             // 0x1278
+    blz::vector<short> itemStatCostSorted;                  // 0x1278
     blz::vector<D2MonEquipTxtRow> monEquipTbl;              // 0x1290  monequip.txt
     blz::vector<D2MonPetTxtRow> monPetTbl;                  // 0x12A8  MonPet.txt
-    blz::vector<char> tbl12C0;                              // 0x12C0
+    blz::vector<char> monCode;                              // 0x12C0
     blz::vector<D2PetTypeTxtRow> petTypeTbl;                // 0x12D8  pettype.txt
-    void* p12F0;                                            // 0x12F0
-    int n12F8 = 0;                                          // 0x12F8
+    void* hPetTypeIdx;                                      // 0x12F0
+    int nPetTypePoolCount = 0;                              // 0x12F8
     blz::vector<D2ItemUICategoriesTxtRow> itemUICategoryTbl;// 0x1300  ItemUICategories.txt
-    void* p1318;                                            // 0x1318
+    void* hItemUICategoriesIdx;                             // 0x1318
     blz::vector<D2RunewordUICategoriesTxtRow> runewordUICategoryTbl;// 0x1320  RunewordUICategories.txt
-    void* p1338;                                            // 0x1338
+    void* hRunewordUICategoriesIdx;                         // 0x1338
     void* hItemTypesIdx;                                    // 0x1340
     blz::vector<D2ItemTypesTxtRow> itemTypes;               // 0x1348  ItemTypes.txt
-    int n1360;                                              // 0x1360
+    int nItemTypesLookupCount;                              // 0x1360
     char _unk0x1364[0x4];
-    blz::vector<unsigned int> tbl1368;                      // 0x1368
-    void* p1380;                                            // 0x1380
+    blz::vector<unsigned int> itemTypesLookup;              // 0x1368
+    void* hSetsIdx;                                         // 0x1380
     blz::vector<D2SetsTxtRow> setsTbl;                      // 0x1388  Sets.txt
-    void* p13A0;                                            // 0x13A0
+    void* hSetItemsIdx;                                     // 0x13A0
     blz::vector<D2SetItemsTxtRow> setItemsTbl;              // 0x13A8  SetItems.txt
-    void* p13C0;                                            // 0x13C0
+    void* hUniqueItemsIdx;                                  // 0x13C0
     blz::vector<D2UniqueItemsTxtRow> uniqueItemsTbl;        // 0x13C8  UniqueItems.txt
-    void* p13E0;                                            // 0x13E0
+    void* hMonPropIdx;                                      // 0x13E0
     blz::vector<D2MonPropTxtRow> monPropTbl;                // 0x13E8  MonProp.txt
-    void* p1400;                                            // 0x1400
+    void* hMonTypeIdx;                                      // 0x1400
     blz::vector<D2MonTypeTxtRow> monsterTypeTbl;            // 0x1408  MonType.txt
-    blz::vector<unsigned int> tbl1420;                      // 0x1420
-    int n1438;                                              // 0x1438
+    blz::vector<unsigned int> monTypeLookup;                // 0x1420
+    int nMonTypeLookupCount;                                // 0x1438
     char _unk0x143C[0x4];
-    void* p1440;                                            // 0x1440
+    void* hMonUmodIdx;                                      // 0x1440
     blz::vector<D2UniqueMonsterTxtRow> uniqueMonsterTbl;    // 0x1448  monumod.txt
     blz::vector<D2LevelsTxtRow> levelDataTbl;               // 0x1460  Levels.txt
-    void* p1478;                                            // 0x1478
+    void* hLevelsIdx;                                       // 0x1478
     blz::vector<D2LevelGroupsTxtRow> levelGroupsTbl;        // 0x1480  LevelGroups.txt
-    void* p1498;                                            // 0x1498
+    void* hLevelGroupsIdx;                                  // 0x1498
     blz::vector<D2LevelDefTxtRow> levelDefsTbl;             // 0x14A0  leveldefs.txt
     blz::vector<D2LvlPrestTxtRow> drlgPresetDefs;           // 0x14B8  LvlPrest.txt
-    int nShiftedStuff;                                      // 0x14D0
-    int nStuff;                                             // 0x14D4
-    void* p14D8;                                            // 0x14D8
+    int nItemStatCostBits;                                  // 0x14D0
+    int nItemStatCostMask;                                  // 0x14D4
+    void* pAnimData;                                        // 0x14D8
     blz::vector<D2ExperienceTxtRow> experienceTbl;          // 0x14E0  experience.txt
     blz::vector<D2DifficultyLevelsTxtRow> difficultyLevels; // 0x14F8  difficultylevels.txt
     blz::vector<D2CustomnpcsTxtRow> customNpcStats;         // 0x1510  customnpcs.txt
@@ -544,20 +544,20 @@ struct D2DataTablesStrc
     blz::vector<long> autoMapTbl;                           // 0x18A8  AutoMap.txt
     blz::vector<D2LvlMazeTxtRow> mazeDefs;                  // 0x18C0  LvlMaze.txt
     blz::vector<D2LvlSubTxtRow> lvlSubTbl;                  // 0x18D8  LvlSub.txt
-    blz::vector<unsigned long long> tbl18F0;                // 0x18F0
-    blz::vector<D2Table1908Row> tbl1908;                    // 0x1908
-    blz::vector<void*> tbl1920;                             // 0x1920
+    blz::vector<unsigned long long> lvlSubTypeLookup;       // 0x18F0
+    blz::vector<D2Table1908Row> lvlTypesCompiled;           // 0x1908
+    blz::vector<void*> lvlPresetServerTbl;                  // 0x1920
     blz::vector<void*> subsFiles;                           // 0x1938
-    blz::vector<D2Table1950Row> tbl1950[3];                 // 0x1950
-    blz::vector<D2Table1998Row> tbl1998;                    // 0x1998
+    blz::vector<D2Table1950Row> uniqueNameParts[3];         // 0x1950, name not confirmed by code
+    blz::vector<D2Table1998Row> vendorTbl;                  // 0x1998
     blz::vector<D2ShrinesTxtRow> shrineDataTable;           // 0x19B0  shrines.txt
-    D2Table19C8DescStrc tblDesc19C8;                        // 0x19C8
-    D2Table19C8DescStrc tblDesc19F0;                        // 0x19F0
-    D2Table19C8DescStrc tblDesc1A18;                        // 0x1A18
-    blz::vector<D2Table1A40Row> tbl1A40;                    // 0x1A40
-    blz::vector<D2Table1A40Row> tbl1A58;                    // 0x1A58
+    D2Table19C8DescStrc plrTypePlrMode;                     // 0x19C8, name not confirmed by code
+    D2Table19C8DescStrc monModeTokens;                      // 0x19F0, name not confirmed by code
+    D2Table19C8DescStrc objectTokensMode;                   // 0x1A18, name not confirmed by code
+    blz::vector<D2Table1A40Row> compositTbl;                // 0x1A40, name not confirmed by code
+    blz::vector<D2Table1A40Row> armTypeTbl;                 // 0x1A58, name not confirmed by code
     blz::embedded_vector<blz::embedded_vector<int, 150>, 5> objPresets; // 0x1A70  objpreset.txt: an act's classes, by index
-    D2Table26B8DescStrc tblDesc26B8;                        // 0x26B8
+    D2Table26B8DescStrc skillsLoadDesc;                     // 0x26B8
     D2TableColumnsStrc columns;                             // 0x2700
 };
 static_assert(sizeof(D2DataTablesStrc) == 0x2720, "D2DataTablesStrc");

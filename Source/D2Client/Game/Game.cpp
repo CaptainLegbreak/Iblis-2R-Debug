@@ -4870,7 +4870,7 @@ static void sub_000000014036FAB0()
     tLocal1.n00 = UnitGetGameY((UNIT*)tLocal1.p10);
     void* pLocal4 = ((void*(*)(void*))sub_000000014090C7F0)(tLocal1.p30);
     tLocal1.n0C = sub_0000000140421910();
-    void* pLocal5 = sub_00000001419D95A0(pLocal2->p518, tLocal1.n0C, 0);
+    void* pLocal5 = sub_00000001419D95A0(pLocal2->hSoundEnvironIdx, tLocal1.n0C, 0);
     int nLocal6 = 180;
     nLocal6 += 10;
     sub_00000001416D4C10(20, nLocal6, (void*)"Level:         %d", tLocal1.n28);

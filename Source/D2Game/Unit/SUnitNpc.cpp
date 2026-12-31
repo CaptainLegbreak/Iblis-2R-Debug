@@ -1737,7 +1737,7 @@ bool sub_0000000140DF90D0(UNIT* pArg1)
     TStats* pLocal1 = nullptr;
     bool bLocal2 = false;
     D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    for (short nLocal7 : pLocal3->tbl0450)
+    for (short nLocal7 : pLocal3->tCurableStates)
     {
         if (StatsGetState(pArg1, nLocal7))
         {

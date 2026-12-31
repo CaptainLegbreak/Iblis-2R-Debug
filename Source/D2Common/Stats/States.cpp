@@ -150,24 +150,24 @@ void sub_00000001409D2070(UNIT* pArg1, int nArg2)
     {
         for (int nLocal5 = 0; nLocal5 < nLocal4; ++nLocal5)
         {
-            pLocal1[nLocal5] |= pLocal2[nLocal5] & ~((int**)&pLocal3->ap2C8)[16][nLocal5];
-            pLocal2[nLocal5] &= ((int**)&pLocal3->ap2C8)[16][nLocal5];
+            pLocal1[nLocal5] |= pLocal2[nLocal5] & ~((int**)&pLocal3->apStateFlags)[16][nLocal5];
+            pLocal2[nLocal5] &= ((int**)&pLocal3->apStateFlags)[16][nLocal5];
         }
     }
     else if (!UnitGetType(pArg1))
     {
         for (int nLocal6 = 0; nLocal6 < nLocal4; ++nLocal6)
         {
-            pLocal1[nLocal6] |= pLocal2[nLocal6] & ~((int**)&pLocal3->ap2C8)[14][nLocal6];
-            pLocal2[nLocal6] &= ((int**)&pLocal3->ap2C8)[14][nLocal6];
+            pLocal1[nLocal6] |= pLocal2[nLocal6] & ~((int**)&pLocal3->apStateFlags)[14][nLocal6];
+            pLocal2[nLocal6] &= ((int**)&pLocal3->apStateFlags)[14][nLocal6];
         }
     }
     else
     {
         for (int nLocal7 = 0; nLocal7 < nLocal4; ++nLocal7)
         {
-            pLocal1[nLocal7] |= pLocal2[nLocal7] & ~((int**)&pLocal3->ap2C8)[15][nLocal7];
-            pLocal2[nLocal7] &= ((int**)&pLocal3->ap2C8)[15][nLocal7];
+            pLocal1[nLocal7] |= pLocal2[nLocal7] & ~((int**)&pLocal3->apStateFlags)[15][nLocal7];
+            pLocal2[nLocal7] &= ((int**)&pLocal3->apStateFlags)[15][nLocal7];
         }
     }
     sub_0000000140A81DE0(pArg1);
@@ -181,7 +181,7 @@ int sub_00000001409D2360(unsigned char ver, int nShift)
     if (nShift < 0 || nShift >= DataTablesGetNumStates(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return ((int**)&pLocal1->ap2C8)[1][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
+    return ((int**)&pLocal1->apStateFlags)[1][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 
 // 0x00000001409D2420
@@ -192,7 +192,7 @@ int sub_00000001409D2420(unsigned char ver, int nShift)
     if (nShift < 0 || nShift >= DataTablesGetNumStates(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return ((int**)&pLocal1->ap2C8)[12][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
+    return ((int**)&pLocal1->apStateFlags)[12][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 
 // 0x00000001409D24E0
@@ -203,21 +203,21 @@ int sub_00000001409D24E0(unsigned char ver, int nShift)
     if (nShift < 0 || nShift >= DataTablesGetNumStates(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return ((int**)&pLocal1->ap2C8)[13][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
+    return ((int**)&pLocal1->apStateFlags)[13][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 
 // 0x00000001409D25A0
 int sub_00000001409D25A0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[6]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[6]));
 }
 
 // 0x00000001409D25F0
 int sub_00000001409D25F0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[1]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[1]));
 }
 
 // 0x00000001409D2640
@@ -228,133 +228,133 @@ int sub_00000001409D2640(unsigned char ver, int nShift)
     if (nShift < 0 || nShift >= DataTablesGetNumStates(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return ((int**)&pLocal1->ap2C8)[5][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
+    return ((int**)&pLocal1->apStateFlags)[5][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 
 // 0x00000001409D2700
 int sub_00000001409D2700(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[5]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[5]));
 }
 
 // 0x00000001409D27A0
 int sub_00000001409D27A0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[7]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[7]));
 }
 
 // 0x00000001409D27F0
 int sub_00000001409D27F0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[19]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[19]));
 }
 
 // 0x00000001409D2840
 int sub_00000001409D2840(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[10]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[10]));
 }
 
 // 0x00000001409D2890
 int sub_00000001409D2890(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[8]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[8]));
 }
 
 // 0x00000001409D28E0
 int sub_00000001409D28E0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[20]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[20]));
 }
 
 // 0x00000001409D2930
 int sub_00000001409D2930(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[21]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[21]));
 }
 
 // 0x00000001409D2980
 int sub_00000001409D2980(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[22]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[22]));
 }
 
 // 0x00000001409D29D0
 int sub_00000001409D29D0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[23]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[23]));
 }
 
 // 0x00000001409D2A20
 int sub_00000001409D2A20(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[24]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[24]));
 }
 
 // 0x00000001409D2A70
 int sub_00000001409D2A70(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[11]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[11]));
 }
 
 // 0x00000001409D2AC0
 int sub_00000001409D2AC0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[9]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[9]));
 }
 
 // 0x00000001409D2B10
 int sub_00000001409D2B10(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[26]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[26]));
 }
 
 // 0x00000001409D2B60
 int sub_00000001409D2B60(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[27]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[27]));
 }
 
 // 0x00000001409D2BB0
 int sub_00000001409D2BB0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[28]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[28]));
 }
 
 // 0x00000001409D2C00
 int sub_00000001409D2C00(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[29]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[29]));
 }
 
 // 0x00000001409D2C50
 int sub_00000001409D2C50(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[30]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[30]));
 }
 
 // 0x00000001409D2CA0
 int sub_00000001409D2CA0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[31]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[31]));
 }
 
 // 0x00000001409D2CF0
@@ -365,7 +365,7 @@ int sub_00000001409D2CF0(unsigned char ver, int nShift)
     if (nShift < 0 || nShift >= DataTablesGetNumStates(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return ((int**)&pLocal1->ap2C8)[31][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
+    return ((int**)&pLocal1->apStateFlags)[31][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 
 // 0x00000001409D2DB0
@@ -380,11 +380,11 @@ int sub_00000001409D2DB0(void* pArg1, int nShift)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
     if (UnitGetType((UNIT*)pArg1) == 1)
     {
-        return ((int*)((void*)pLocal1->ap2C8[15]))[nShift >> 5] & ((int*)gdwBitMasks)[nShift & 31];
+        return ((int*)((void*)pLocal1->apStateFlags[15]))[nShift >> 5] & ((int*)gdwBitMasks)[nShift & 31];
     }
     else
     {
-        return ((int*)((void*)pLocal1->ap2C8[14]))[nShift >> 5] & ((int*)gdwBitMasks)[nShift & 31];
+        return ((int*)((void*)pLocal1->apStateFlags[14]))[nShift >> 5] & ((int*)gdwBitMasks)[nShift & 31];
     }
 }
 
@@ -392,56 +392,56 @@ int sub_00000001409D2DB0(void* pArg1, int nShift)
 int sub_00000001409D2ED0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[32]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[32]));
 }
 
 // 0x00000001409D2F20
 int sub_00000001409D2F20(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[2]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[2]));
 }
 
 // 0x00000001409D2F70
 int sub_00000001409D2F70(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[3]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[3]));
 }
 
 // 0x00000001409D2FC0
 int sub_00000001409D2FC0(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return ((int*)((void*)pLocal1->ap2C8[2]))[nArg2 >> 5] & ((int*)gdwBitMasks)[nArg2 & 31];
+    return ((int*)((void*)pLocal1->apStateFlags[2]))[nArg2 >> 5] & ((int*)gdwBitMasks)[nArg2 & 31];
 }
 
 // 0x00000001409D3020
 int sub_00000001409D3020(unsigned char nArg1, int nArg2)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return ((int*)((void*)pLocal1->ap2C8[3]))[nArg2 >> 5] & ((int*)gdwBitMasks)[nArg2 & 31];
+    return ((int*)((void*)pLocal1->apStateFlags[3]))[nArg2 >> 5] & ((int*)gdwBitMasks)[nArg2 & 31];
 }
 
 // 0x00000001409D3080
 int sub_00000001409D3080(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[33]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[33]));
 }
 
 // 0x00000001409D30D0
 int sub_00000001409D30D0(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[34]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[34]));
 }
 
 // 0x00000001409D3120
 int sub_00000001409D3120(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[35]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[35]));
 }
 
 // 0x00000001409D3170
@@ -456,14 +456,14 @@ int sub_00000001409D3170(UNIT* hUnit, int nStateFlag)
     if (nStateFlag < 0 || nStateFlag >= 43)
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hUnit));
-    return sub_00000001409D33A0(hUnit, (int*)(((void**)&pLocal1->ap2C8)[nStateFlag]));
+    return sub_00000001409D33A0(hUnit, (int*)(((void**)&pLocal1->apStateFlags)[nStateFlag]));
 }
 
 // 0x00000001409D3240
 int sub_00000001409D3240(void* pArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->ap2C8[18]));
+    return sub_00000001409D33A0((UNIT*)pArg1, (int*)((void*)pLocal1->apStateFlags[18]));
 }
 
 struct List_14070C780
@@ -477,7 +477,7 @@ int sub_00000001409D32C0(void* pArg1)
 {
     int nLocal1 = 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-    for (short nLocal6 : pLocal2->tbl04C8)
+    for (short nLocal6 : pLocal2->tVfxWeaponStates)
     {
         if (sub_00000001409D1C80((UNIT*)pArg1, nLocal6))
         {
@@ -526,6 +526,6 @@ int sub_00000001409D3520(unsigned char ver, int nShift)
     if (nShift < 0 || nShift >= DataTablesGetNumStates(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    return ((int**)&pLocal1->ap2C8)[32][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
+    return ((int**)&pLocal1->apStateFlags)[32][nShift >> 5] & gdwBitMasks[nShift & 0x1F];
 }
 

@@ -577,7 +577,7 @@ void sub_00000001407042E0(UNIT* pArg1)
         return;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)pArg1);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    for (short nLocal6 : pLocal2->tbl0498)
+    for (short nLocal6 : pLocal2->tActiveStates)
     {
         if (!StatsGetState(pArg1, nLocal6))
             continue;

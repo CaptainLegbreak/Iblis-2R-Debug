@@ -238,7 +238,7 @@ void sub_0000000140AECE90(Object_140AECE90_1* pArg1, ...);
 int sub_0000000140AE7410(unsigned char nArg1, void* pArg2, void* pArg3, unsigned int nArg4, int nArg5, int nArg6)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg4 >= ((void*)pLocal1->tbl0188.size()))
+    if ((void*)(unsigned long long)nArg4 >= ((void*)pLocal1->missCode.size()))
     {
         return 0;
     }
@@ -259,8 +259,8 @@ int sub_0000000140AE7410(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
     }
     Object_140AE7410_1 tLocal2;
     sub_0000000140AEC530((Object_140AEC530*)(&tLocal2), pArg2, pArg3, nArg5, nArg6);
-    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0188.size()) - (unsigned long long)nArg4));
-    void* pLocal4 = (unsigned char*)&pLocal1->tbl0188;
+    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->missCode.size()) - (unsigned long long)nArg4));
+    void* pLocal4 = (unsigned char*)&pLocal1->missCode;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg4);
     return sub_0000000140AE9960(nArg1, pLocal5, nLocal3, (void*)sub_0000000140AE9D10, &tLocal2);
 }
@@ -269,14 +269,14 @@ int sub_0000000140AE7410(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
 int sub_0000000140AE7590(unsigned char nArg1, void* pArg2, unsigned int nArg3, int nArg4, int nArg5)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg3 >= ((void*)pLocal1->tbl0138.size()))
+    if ((void*)(unsigned long long)nArg3 >= ((void*)pLocal1->skillsCode.size()))
     {
         return 0;
     }
     Object_140AE80B0 tLocal2;
     sub_0000000140AEC770((Object_140AE80B0*)(&tLocal2), pArg2, nArg4, nArg5);
-    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0138.size()) - (unsigned long long)nArg3));
-    void* pLocal4 = (unsigned char*)&pLocal1->tbl0138;
+    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->skillsCode.size()) - (unsigned long long)nArg3));
+    void* pLocal4 = (unsigned char*)&pLocal1->skillsCode;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg3);
     return sub_0000000140AE9960(nArg1, pLocal5, nLocal3, (void*)sub_0000000140AE9B10, &tLocal2);
 }
@@ -285,14 +285,14 @@ int sub_0000000140AE7590(unsigned char nArg1, void* pArg2, unsigned int nArg3, i
 int sub_0000000140AE76A0(unsigned char nArg1, void* pArg2, unsigned int nArg3, int nArg4, int nArg5)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg3 >= ((void*)pLocal1->tbl0150.size()))
+    if ((void*)(unsigned long long)nArg3 >= ((void*)pLocal1->skillDescCode.size()))
     {
         return 0;
     }
     Object_140AE80B0 tLocal2;
     sub_0000000140AEC770((Object_140AE80B0*)(&tLocal2), pArg2, nArg4, nArg5);
-    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0150.size()) - (unsigned long long)nArg3));
-    void* pLocal4 = (unsigned char*)&pLocal1->tbl0150;
+    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->skillDescCode.size()) - (unsigned long long)nArg3));
+    void* pLocal4 = (unsigned char*)&pLocal1->skillDescCode;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg3);
     return sub_0000000140AE9960(nArg1, pLocal5, nLocal3, (void*)sub_0000000140AE9B10, &tLocal2);
 }
@@ -301,14 +301,14 @@ int sub_0000000140AE76A0(unsigned char nArg1, void* pArg2, unsigned int nArg3, i
 int sub_0000000140AE77B0(unsigned char nArg1, void* pArg2, void* pArg3, unsigned int nArg4)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg4 >= ((void*)pLocal1->tbl0228.size()))
+    if ((void*)(unsigned long long)nArg4 >= ((void*)pLocal1->itemsCode.size()))
     {
         return 0;
     }
     Object_140AE80B0 tLocal2;
     sub_0000000140AEC430((Object_140AEC430*)(&tLocal2), pArg2, pArg3);
-    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0228.size()) - (unsigned long long)nArg4));
-    void* pLocal4 = (unsigned char*)&pLocal1->tbl0228;
+    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->itemsCode.size()) - (unsigned long long)nArg4));
+    void* pLocal4 = (unsigned char*)&pLocal1->itemsCode;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg4);
     return sub_0000000140AE9960(nArg1, pLocal5, nLocal3, (void*)sub_0000000140AE9E80, &tLocal2);
 }
@@ -317,14 +317,14 @@ int sub_0000000140AE77B0(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
 int sub_0000000140AE78B0(unsigned char nArg1, void* pArg2, unsigned int nArg3)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg3 >= ((void*)pLocal1->tbl0D90.size()))
+    if ((void*)(unsigned long long)nArg3 >= ((void*)pLocal1->tcCode.size()))
     {
         return 0;
     }
     Object_140AE80B0 tLocal2;
     sub_0000000140AEC890((Object_140AE80B0*)(&tLocal2), pArg2);
-    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl0D90.size()) - (unsigned long long)nArg3));
-    void* pLocal4 = (unsigned char*)&pLocal1->tbl0D90;
+    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tcCode.size()) - (unsigned long long)nArg3));
+    void* pLocal4 = (unsigned char*)&pLocal1->tcCode;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg3);
     return sub_0000000140AE9960(nArg1, pLocal5, nLocal3, (void*)sub_0000000140AEA000, &tLocal2);
 }
@@ -333,14 +333,14 @@ int sub_0000000140AE78B0(unsigned char nArg1, void* pArg2, unsigned int nArg3)
 int sub_0000000140AE79A0(unsigned char nArg1, void* pArg2, void* pArg3, unsigned int nArg4)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if ((void*)(unsigned long long)nArg4 >= ((void*)pLocal1->tbl12C0.size()))
+    if ((void*)(unsigned long long)nArg4 >= ((void*)pLocal1->monCode.size()))
     {
         return 0;
     }
     Object_140AE80B0 tLocal2;
     sub_0000000140AEC670((Object_140AE80B0*)(&tLocal2), pArg2, pArg3);
-    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->tbl12C0.size()) - (unsigned long long)nArg4));
-    void* pLocal4 = (unsigned char*)&pLocal1->tbl12C0;
+    int nLocal3 = sub_0000000140382210((unsigned long long)((char*)((void*)pLocal1->monCode.size()) - (unsigned long long)nArg4));
+    void* pLocal4 = (unsigned char*)&pLocal1->monCode;
     void* pLocal5 = sub_0000000140AEC9F0(pLocal4, (void*)(unsigned long long)nArg4);
     return sub_0000000140AE9960(nArg1, pLocal5, nLocal3, (void*)sub_0000000140AE9F40, &tLocal2);
 }
@@ -349,42 +349,42 @@ int sub_0000000140AE79A0(unsigned char nArg1, void* pArg2, void* pArg3, unsigned
 void sub_0000000140AE7C60(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9A30, (unsigned char*)&pLocal1->tbl0138);
+    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9A30, (unsigned char*)&pLocal1->skillsCode);
 }
 
 // 0x0000000140AE7CF0
 void sub_0000000140AE7CF0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9A30, (unsigned char*)&pLocal1->tbl0150);
+    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9A30, (unsigned char*)&pLocal1->skillDescCode);
 }
 
 // 0x0000000140AE7D80
 void sub_0000000140AE7D80(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9C30, (unsigned char*)&pLocal1->tbl0188);
+    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9C30, (unsigned char*)&pLocal1->missCode);
 }
 
 // 0x0000000140AE7E10
 bool sub_0000000140AE7E10(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    return ((bool(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9DE0, (unsigned char*)&pLocal1->tbl0228);
+    return ((bool(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9DE0, (unsigned char*)&pLocal1->itemsCode);
 }
 
 // 0x0000000140AE7EA0
 void sub_0000000140AE7EA0(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9EA0, (unsigned char*)&pLocal1->tbl12C0);
+    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9EA0, (unsigned char*)&pLocal1->monCode);
 }
 
 // 0x0000000140AE7F30
 void sub_0000000140AE7F30(unsigned char nArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6, int nArg7)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9F60, (unsigned char*)&pLocal1->tbl0D90);
+    ((void(*)(unsigned char, void*, void*, int, int, int, int, void*, void*))sub_0000000140AE9840)(nArg1, pArg2, pArg3, nArg4, nArg5, nArg6, nArg7, (void*)sub_0000000140AE9F60, (unsigned char*)&pLocal1->tcCode);
 }
 
 // 0x0000000140AE7FC0

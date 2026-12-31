@@ -390,8 +390,8 @@ static void sub_0000000140D7EA20(D2GameStrc* pArg1, D2NpcRecordStrc* pArg2, void
         return;
     }
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    pArg2->tItems = pLocal1->tbl1998[offset].list00;
-    pArg2->tAlwaysItems = pLocal1->tbl1998[offset].list18;
+    pArg2->tItems = pLocal1->vendorTbl[offset].list00;
+    pArg2->tAlwaysItems = pLocal1->vendorTbl[offset].list18;
 }
 
 // 0x0000000140D7EB00

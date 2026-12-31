@@ -1683,8 +1683,8 @@ void sub_00000001404A3090(void* pArg1, UNIT* pArg2, UNIT* pArg3, int nArg4, void
         {
             D2DataTablesStrc* pLocal8 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal2);
             int nLocal9 = (unsigned short)(nArg4 & 0xFFFF);
-            int nLocal10 = nLocal9 >> pLocal8->nShiftedStuff;
-            int nLocal11 = nLocal9 & pLocal8->nStuff;
+            int nLocal10 = nLocal9 >> pLocal8->nItemStatCostBits;
+            int nLocal11 = nLocal9 & pLocal8->nItemStatCostMask;
             if (!pArg3)
                 break;
             int nLocal12 = UnitGetIdEx(pArg3, (void*)((char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Unit\\Player.cpp"), 264);

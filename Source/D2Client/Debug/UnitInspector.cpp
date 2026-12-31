@@ -1438,7 +1438,7 @@ void sub_0000000140569870(Object_140568570* pArg1, void* pArg2, void* pArg3)
         {
             int nLocal24 = tLocal23.n00;
             void* pLocal25 = &tLocal23.n08;
-            void* pLocal26 = sub_00000001419D95A0(pLocal19->p2A8, nLocal24, 0);
+            void* pLocal26 = sub_00000001419D95A0(pLocal19->hStatesIdx, nLocal24, 0);
             if (sub_0000000142959C00_CollapsingHeader((char const*)pLocal26, 0))
             {
                 sub_000000014056A5C0((Object_140568570*)pArg1, pLocal25, nLocal9);
@@ -1513,7 +1513,7 @@ void sub_0000000140569C70(Object_140568570* pArg1, void* pArg2, void* pArg3)
     {
         int nLocal18 = tLocal17.n00;
         Object_140569C70_5* pLocal19 = (Object_140569C70_5*)(&tLocal17.n04);
-        void* pLocal20 = sub_00000001419D95A0(pLocal13->p2A8, nLocal18, 0);
+        void* pLocal20 = sub_00000001419D95A0(pLocal13->hStatesIdx, nLocal18, 0);
         void* pLocal21 = &pArg1->n1B8;
         if (!sub_00000001439BA750((Object_1439BA750*)pLocal21, pLocal20))
         {
@@ -2000,7 +2000,7 @@ void sub_000000014056B730(Object_140568570* pArg1, void* pArg2, void* pArg3)
         }
         sub_000000014295CC70();
         int nLocal18 = tLocal10.n08;
-        void* pLocal19 = ((D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400))->p12F0;
+        void* pLocal19 = ((D2DataTablesStrc*)DataTablesGetInstance(pArg1->n400))->hPetTypeIdx;
         sub_000000014294E2D0((void*)"%s", sub_00000001419D95A0(pLocal19, nLocal18, 0));
         sub_000000014295CC70();
         sub_000000014294E2D0((void*)"%s/%s", tLocal10.n0E ? (void*)"Yes" : (void*)"No", tLocal10.n0F ? (void*)"Yes" : (void*)"No");
@@ -2389,7 +2389,7 @@ static void sub_000000014056D730(UNIT* pArg1)
             continue;
         sub_00000001429974F0(pLocal1);
         D2DataTablesStrc* pLocal3 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-        void* pLocal4 = sub_00000001419D95A0(pLocal3->pSkillLink, *pLocal2, 0);
+        void* pLocal4 = sub_00000001419D95A0(pLocal3->hSkillsIdx, *pLocal2, 0);
         if (bcIsStrNullOrEmpty((char*)pLocal4))
             pLocal4 = (void*)"?\??";
         if (((bool(*)(void*))sub_0000000142959540)(pLocal4))

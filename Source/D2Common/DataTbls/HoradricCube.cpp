@@ -363,9 +363,9 @@ static int sub_0000000140B55C80(unsigned char nArg1, Object_140B55C80* pArg2, vo
             nLocal3 = 1;
         }
     }
-    if (!nLocal3 && pLocal4->p13C0)
+    if (!nLocal3 && pLocal4->hUniqueItemsIdx)
     {
-        int nLocal10 = sub_00000001419D9380((Object_1419D8AB0*)pLocal4->p13C0, (char*)pLocal1, 0);
+        int nLocal10 = sub_00000001419D9380((Object_1419D8AB0*)pLocal4->hUniqueItemsIdx, (char*)pLocal1, 0);
         if (nLocal10 >= 0)
         {
             void* pLocal11 = (unsigned char*)&pLocal4->uniqueItemsTbl;
@@ -377,9 +377,9 @@ static int sub_0000000140B55C80(unsigned char nArg1, Object_140B55C80* pArg2, vo
             nLocal3 = 1;
         }
     }
-    if (!nLocal3 && pLocal4->p13A0)
+    if (!nLocal3 && pLocal4->hSetItemsIdx)
     {
-        int nLocal12 = sub_00000001419D9380((Object_1419D8AB0*)pLocal4->p13A0, (char*)pLocal1, 0);
+        int nLocal12 = sub_00000001419D9380((Object_1419D8AB0*)pLocal4->hSetItemsIdx, (char*)pLocal1, 0);
         if (nLocal12 >= 0)
         {
             DataTablesGetItemStatsByCode(nArg1, ((Object_140B55C80_4*)&pLocal4->setItemsTbl[nLocal12])->n28, (Object_14095E090_1*)(&tLocal9));
@@ -633,9 +633,9 @@ static int sub_0000000140B56450(unsigned char nArg1, Object_140B56450* pArg2, vo
             nLocal3 = 1;
         }
     }
-    if (!nLocal3 && pLocal7->p13C0)
+    if (!nLocal3 && pLocal7->hUniqueItemsIdx)
     {
-        int nLocal10 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->p13C0, (char*)pLocal1, 0);
+        int nLocal10 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->hUniqueItemsIdx, (char*)pLocal1, 0);
         if (nLocal10 >= 0)
         {
             void* pLocal11 = (unsigned char*)&pLocal7->uniqueItemsTbl;
@@ -651,9 +651,9 @@ static int sub_0000000140B56450(unsigned char nArg1, Object_140B56450* pArg2, vo
             nLocal3 = 1;
         }
     }
-    if (!nLocal3 && pLocal7->p13A0)
+    if (!nLocal3 && pLocal7->hSetItemsIdx)
     {
-        int nLocal14 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->p13A0, (char*)pLocal1, 0);
+        int nLocal14 = sub_00000001419D9380((Object_1419D8AB0*)pLocal7->hSetItemsIdx, (char*)pLocal1, 0);
         if (nLocal14 >= 0)
         {
             Object_140A958E0 tLocal16;

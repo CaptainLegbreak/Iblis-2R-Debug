@@ -107,11 +107,11 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         {"dParam1", 2, 0, 156, nullptr},
         {"dParam2", 2, 0, 160, nullptr},
         {"DmgCalc1", 28, 0, 180, (void*)sub_0000000140AE7D80},
-        {"TravelSound", 22, 0, 50, (unsigned char*)&pLocal1->p4F8},
-        {"HitSound", 22, 0, 52, (unsigned char*)&pLocal1->p4F8},
-        {"OnDiedSound", 22, 0, 54, (unsigned char*)&pLocal1->p4F8},
-        {"ProgSound", 22, 0, 86, (unsigned char*)&pLocal1->p4F8},
-        {"ProgOverlay", 22, 0, 88, (unsigned char*)&pLocal1->p1220},
+        {"TravelSound", 22, 0, 50, (unsigned char*)&pLocal1->hSoundsIdx},
+        {"HitSound", 22, 0, 52, (unsigned char*)&pLocal1->hSoundsIdx},
+        {"OnDiedSound", 22, 0, 54, (unsigned char*)&pLocal1->hSoundsIdx},
+        {"ProgSound", 22, 0, 86, (unsigned char*)&pLocal1->hSoundsIdx},
+        {"ProgOverlay", 22, 0, 88, (unsigned char*)&pLocal1->hOverlayIdx},
         {"ExplosionMissile", 22, 0, 56, &pLocal1->hMissileStatsIdx},
         {"SubMissile1", 22, 0, 58, &pLocal1->hMissileStatsIdx},
         {"SubMissile2", 22, 0, 60, &pLocal1->hMissileStatsIdx},
@@ -151,7 +151,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
         {"MaxLevDam4", 2, 0, 256, nullptr},
         {"MaxLevDam5", 2, 0, 260, nullptr},
         {"DmgSymPerCalc", 28, 0, 264, (void*)sub_0000000140AE7D80},
-        {"EType", 13, 0, 268, (unsigned char*)&pLocal1->p78},
+        {"EType", 13, 0, 268, (unsigned char*)&pLocal1->hElemTypesCodeIdx},
         {"EMin", 2, 0, 272, nullptr},
         {"MinELev1", 2, 0, 280, nullptr},
         {"MinELev2", 2, 0, 284, nullptr},
@@ -223,7 +223,7 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
     {
         sub_0000000140B04690(nArg1, pLocal2, aLocal4, sub_0000000140382210((unsigned long long)((void*)nLocal6)), 427, 1, 0, 8);
     }
-    sub_0000000140924FF0(nArg1, (void*)"misscode", &pLocal1->tbl0188);
+    sub_0000000140924FF0(nArg1, (void*)"misscode", &pLocal1->missCode);
     return sub_00000001419DA690((Object_1419DDE00*)(&pLocal1->columns), (void*)"Missiles", (Object_1419DA690*)aLocal4);
 }
 
@@ -231,8 +231,8 @@ unsigned char sub_0000000140B02020(unsigned char nArg1)
 void sub_0000000140B045E0(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pLocal1->tbl0188.clear();
-    pLocal1->tbl0188.shrink_to_fit();
+    pLocal1->missCode.clear();
+    pLocal1->missCode.shrink_to_fit();
     pLocal1->missileStats.clear();
     pLocal1->missileStats.shrink_to_fit();
     if (pLocal1->hMissileStatsIdx)

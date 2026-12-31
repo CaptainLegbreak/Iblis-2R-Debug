@@ -1039,7 +1039,7 @@ static int sub_0000000140E3A410(D2GameStrc* pArg1, UNIT* pArg2, int nArg3)
 {
     int nLocal1 = 0;
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    for (short nLocal6 : pLocal2->tbl0450)
+    for (short nLocal6 : pLocal2->tCurableStates)
     {
         if (StatsGetState(pArg2, nLocal6))
         {

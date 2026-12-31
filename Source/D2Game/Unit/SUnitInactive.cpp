@@ -805,7 +805,7 @@ static void SUNITINACTIVE_CompressInactiveMonster(D2GameStrc* ptGame, UNIT* ptUn
     ROOM* hRoom = UnitGetRoom(hUnit);
     if (!hUnit || !hRoom)
         return;
-    for (short nState : (*(D2StateListStrc*)&((D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion))->tCurableStates))
+    for (short nState : (*(D2StateListStrc*)&((D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion))->tCurseStates))
     {
         if (StatsGetState(hUnit, nState))
         {

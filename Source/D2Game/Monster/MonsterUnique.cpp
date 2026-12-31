@@ -2761,7 +2761,7 @@ void MONSTERUNIQUE_CastCorpseExplode2(D2GameStrc* ptGame, UNIT* hUnit, int nUMod
     int nX = UnitGetGameX(hUnit);
     int nY = UnitGetGameY(hUnit);
     D2DataTablesStrc* ptDataTables = DataTablesGetInstance(ptGame->gameVersion);
-    int nSkillId = sub_00000001419D9380((Object_1419D8AB0*)ptDataTables->pSkillLink, (char*)"FireGolem", 0);
+    int nSkillId = sub_00000001419D9380((Object_1419D8AB0*)ptDataTables->hSkillsIdx, (char*)"FireGolem", 0);
     const D2SkillsTxt* ptSkill = nSkillId <= 0 ? nullptr : SKILLS_GetSkillsTxtRecord(ptGame->gameVersion, nSkillId);
     int nMissileId = 117;
     if (ptSkill && ((short*)&ptSkill->wSrvMissileEx)[0] > 0)
@@ -3884,7 +3884,7 @@ int sub_0000000140CBDCF0(unsigned char nArg1, UNIT* hUnit, int nType)
     BC_ASSERT(nType >= 0 && size_t(nType) < dataTable->monsterTypeTbl.size());
     if (nType < 0 || (unsigned long long)(long long)nType >= (unsigned long long)((void*)dataTable->monsterTypeTbl.size()))
         return 0;
-    int* pLocal4 = (int*)((void*)&dataTable->tbl1420[(long long)(nType * dataTable->n1438)]);
+    int* pLocal4 = (int*)((void*)&dataTable->monTypeLookup[(long long)(nType * dataTable->nMonTypeLookupCount)]);
     return pLocal4[pLocal2->MonType >> 5] & gdwBitMasks[pLocal2->MonType & 0x1F];
 }
 

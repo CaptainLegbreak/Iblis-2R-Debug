@@ -497,7 +497,7 @@ int sub_0000000140B1A600(UNIT* hItem, int nSkill, int nLevel, int* pArg4, TStats
     if (nSkill < 0 || nSkill >= DataTablesGetNumSkills(ver) || nLevel <= 0 || nLevel > 63)
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    int nLocal2 = (nSkill << pLocal1->nShiftedStuff) + (nLevel & pLocal1->nStuff);
+    int nLocal2 = (nSkill << pLocal1->nItemStatCostBits) + (nLevel & pLocal1->nItemStatCostMask);
     TStats* pLocal3 = (TStats*)sub_0000000140912C50(hItem, 64);
     while (pLocal3)
     {
@@ -536,7 +536,7 @@ int sub_0000000140B1A8E0(UNIT* hItem, int nArg2, int nArg3, int nArg4)
         return 0;
     unsigned char nLocal1 = UnitGetGameVersion((UNIT const*)hItem);
     D2DataTablesStrc* pLocal2 = (D2DataTablesStrc*)DataTablesGetInstance(nLocal1);
-    int nLocal3 = (nArg2 << pLocal2->nShiftedStuff) + (nArg3 & pLocal2->nStuff);
+    int nLocal3 = (nArg2 << pLocal2->nItemStatCostBits) + (nArg3 & pLocal2->nItemStatCostMask);
     TStats* pLocal4 = (TStats*)sub_0000000140912C50(hItem, 64);
     while (pLocal4)
     {
@@ -1678,7 +1678,7 @@ int ITEMMODS_AssignChargedSkill(unsigned char nArg1, int nArg2, void* pArg3, voi
     int nLocal9 = nLocal8 + nLocal6 / 8 + 1;
     void* pLocal10 = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg8, nArg9);
     D2DataTablesStrc* pLocal11 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    int nLocal12 = (nSkill << pLocal11->nShiftedStuff) + (nLocal3 & pLocal11->nStuff);
+    int nLocal12 = (nSkill << pLocal11->nItemStatCostBits) + (nLocal3 & pLocal11->nItemStatCostMask);
     int nLocal13 = (nLocal6 << 8) + (nLocal9 & 255);
     StatListSetStat(nArg1, pLocal10, nArg6, nLocal13, *(unsigned short*)((char*)&nLocal12 + 0));
     return 1;
@@ -2479,7 +2479,7 @@ int ITEMMODS_PropertyFunc19(unsigned char nArg1, int nArg2, void* pArg3, void* p
     int nLocal11 = nLocal10 + nLocal1 / 8 + 1;
     void* pLocal12 = ITEMMODS_GetOrCreateStatList((UNIT*)pArg3, (UNIT*)pArg4, nArg10, nArg11);
     D2DataTablesStrc* pLocal13 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    int nLocal14 = (nSkill << pLocal13->nShiftedStuff) + (nLocal4 & pLocal13->nStuff);
+    int nLocal14 = (nSkill << pLocal13->nItemStatCostBits) + (nLocal4 & pLocal13->nItemStatCostMask);
     nArg9 = (nLocal1 << 8) + (nLocal11 & 255);
     StatListSetStat(nArg1, pLocal12, nArg7, nArg9, *(unsigned short*)((char*)&nLocal14 + 0));
     return nLocal1;

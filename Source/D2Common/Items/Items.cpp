@@ -1144,13 +1144,13 @@ int ITEMS_CheckItemTypeIdByItemId(unsigned char ver, int nArg2, int nItemType)
     if (nType < 0 || nType >= DataTablesGetNumItemTypes(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    int* pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
+    int* pLocal3 = (int*)((void*)&pLocal1->itemTypesLookup[(long long)(nType * pLocal1->nItemTypesLookupCount)]);
     if (pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F])
         return 1;
     nType = ptItem->type2;
     if (nType == 0 || nType >= DataTablesGetNumItemTypes(ver))
         return 0;
-    pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
+    pLocal3 = (int*)((void*)&pLocal1->itemTypesLookup[(long long)(nType * pLocal1->nItemTypesLookupCount)]);
     return pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F];
 }
 
@@ -1166,7 +1166,7 @@ int ITEMS_CheckType(unsigned char ver, int nType, int nItemType)
     if (nItemType < 0 || nItemType >= DataTablesGetNumItemTypes(ver))
         return 0;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(ver);
-    int* pLocal3 = (int*)((void*)&pLocal1->tbl1368[(long long)(nType * pLocal1->n1360)]);
+    int* pLocal3 = (int*)((void*)&pLocal1->itemTypesLookup[(long long)(nType * pLocal1->nItemTypesLookupCount)]);
     return pLocal3[nItemType >> 5] & gdwBitMasks[nItemType & 0x1F];
 }
 
@@ -1185,7 +1185,7 @@ int ITEMSIsA(UNIT* hItem, int nArg2)
     if (nLocal3 == -1)
         return 0;
     D2DataTablesStrc* pLocal4 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)hItem));
-    int* pLocal6 = (int*)((void*)&pLocal4->tbl1368[(long long)(nLocal3 * pLocal4->n1360)]);
+    int* pLocal6 = (int*)((void*)&pLocal4->itemTypesLookup[(long long)(nLocal3 * pLocal4->nItemTypesLookupCount)]);
     if (pLocal6[nArg2 >> 5] & gdwBitMasks[nArg2 & 0x1F])
         return 1;
     int nLocal7 = UnitGetClassEx(hItem, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\Items\\Items.cpp", 0x1283);
@@ -1196,7 +1196,7 @@ int ITEMSIsA(UNIT* hItem, int nArg2)
     if (pLocal9->type2 <= 0 || pLocal9->type2 >= DataTablesGetNumItemTypes(UnitGetGameVersion((UNIT const*)hItem)))
         return 0;
     nLocal3 = pLocal9->type2;
-    pLocal6 = (int*)((void*)&pLocal4->tbl1368[(long long)(nLocal3 * pLocal4->n1360)]);
+    pLocal6 = (int*)((void*)&pLocal4->itemTypesLookup[(long long)(nLocal3 * pLocal4->nItemTypesLookupCount)]);
     return pLocal6[nArg2 >> 5] & gdwBitMasks[nArg2 & 0x1F];
 }
 
@@ -3660,7 +3660,7 @@ void* ITEMS_GetColor(void* pArg1, void* pArg2, Object_140A49020_5* pArg3, int nA
         if (pArg1)
         {
             D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-            for (short nLocal5 : pLocal1->tbl04B0)
+            for (short nLocal5 : pLocal1->tItemTypeStates)
             {
                 if (!StatsGetState(pArg1, nLocal5))
                 {
@@ -4843,8 +4843,8 @@ int sub_0000000140A4CEE0(void* pArg1, int nArg2)
     for (; nLocal5 < nLocal1; ++nLocal5)
     {
         int nLocal6 = (unsigned short)(tLocal2.a00[nLocal5].n00 & 0xFFFF);
-        int nLocal7 = nLocal6 >> pLocal4->nShiftedStuff;
-        int nLocal8 = nLocal6 & pLocal4->nStuff;
+        int nLocal7 = nLocal6 >> pLocal4->nItemStatCostBits;
+        int nLocal8 = nLocal6 & pLocal4->nItemStatCostMask;
         int nLocal9 = tLocal2.a00[nLocal5].n04 >> 8;
         int nLocal10 = tLocal2.a00[nLocal5].n04 & 255;
         if (nLocal10 >= nLocal9)
@@ -4926,8 +4926,8 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4CBA0_2* pArg2, Object_140A4CB
             case 2:
             {
                 int nLocal15 = (unsigned short)(tLocal5.a00[nLocal7].n00 & 0xFFFF);
-                int nLocal16 = nLocal15 >> pLocal6->nShiftedStuff;
-                int nLocal17 = nLocal15 & pLocal6->nStuff;
+                int nLocal16 = nLocal15 >> pLocal6->nItemStatCostBits;
+                int nLocal17 = nLocal15 & pLocal6->nItemStatCostMask;
                 D2SkillsTxt* pLocal18 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal16);
                 if (nLocal17 * pArg2->n00 > 0xFFFF && pLocal18->costMult)
                 {
@@ -4946,8 +4946,8 @@ void sub_0000000140A4D110(void* pArg1, Object_140A4CBA0_2* pArg2, Object_140A4CB
             case 3:
             {
                 int nLocal19 = (unsigned short)(tLocal5.a00[nLocal7].n00 & 0xFFFF);
-                int nLocal20 = nLocal19 >> pLocal6->nShiftedStuff;
-                int nLocal21 = nLocal19 & pLocal6->nStuff;
+                int nLocal20 = nLocal19 >> pLocal6->nItemStatCostBits;
+                int nLocal21 = nLocal19 & pLocal6->nItemStatCostMask;
                 D2SkillsTxt* pLocal22 = (D2SkillsTxt*)SKILLS_GetSkillsTxtRecord(UnitGetGameVersion((UNIT const*)pArg1), nLocal20);
                 if (nLocal21 * pArg2->n00 > 0xFFFF && pLocal22->costMult)
                 {
@@ -7158,7 +7158,7 @@ static int ITEMS_DecodeItemBitstreamComplete(void* pArg1, void* pArg2, int nArg3
                             int nLocal87;
                         sub_0000000140B1AC30(nLocal61, (Object_140B1AC30*)(&nLocal84), (Object_140B1AC30_1*)(&nLocal85), (Object_140B1AC30_2*)(&nLocal86), (Object_140B1AC30_3*)(&nLocal87));
                         D2DataTablesStrc* pLocal88 = (D2DataTablesStrc*)DataTablesGetInstance(UnitGetGameVersion((UNIT const*)pArg1));
-                        int nLocal89 = (nLocal84 << pLocal88->nShiftedStuff) + (nLocal85 & pLocal88->nStuff);
+                        int nLocal89 = (nLocal84 << pLocal88->nItemStatCostBits) + (nLocal85 & pLocal88->nItemStatCostMask);
                         int nLocal90 = (nLocal87 << 8) + (nLocal86 & 255);
                         sub_0000000140914E60(nLocal5, (Object_140914E60*)pLocal53, 204, nLocal90, *(unsigned short*)((char*)&nLocal89 + 0));
                     }

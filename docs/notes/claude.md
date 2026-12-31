@@ -703,3 +703,13 @@
 - A script of mine that drops duplicates had thrown out two real functions, 0x140DA6910 and 0x140C31390. The coverage check and the compiler showed it; both are back.
 - The real files hold 16,082 functions, 93 fewer; every one that is gone is still compared through a template or a lambda.
 - Checked: all 16,082 in 439 files; the headers, 167 of 167. Tried on purpose: another item quality, a list filled from the front, 77 units for 78, the simpler lock, a pointer to a function for the function itself, two captures swapped. All six fail.
+
+**2026-12-31: names for the data tables record** (owner's "Yes", 00:56 Pacific)
+
+- The owner sent a layout of `D2DataTablesStrc` written by somebody else. It is the same layout, member for member. 76 members have new names now; most of the names are the file's, checked against what the loading code does (the column a link index is filled from). They aren't Blizzard's. The members of the item, affix and skill descriptions are named too.
+- Named from the code instead, where the file only had an address: the state lists after the column of `states.txt` they are made from. **`tCurableStates` was the wrong list:** 0x438 is made from `curse`, 0x450 from `curable`. They are `tCurseStates` and `tCurableStates` now, and `tChargeStates` (0x420, column `pgsv`) is `tPgsvStates`. 0x26B8, unknown in the file, is the index of the skills' `range` column.
+- Not taken over: `leveldefs_unk` at 0x18A8, which is filled from `AutoMap.txt`; `hItemIdx` for the unique items' index, because 0x220 has that name; the plain lists at 0xDA8, 0xFF0 and 0x1030, which hold their elements themselves.
+- Known from the file only, nothing here uses them: 0x1950 and 0x19C8 to 0x1A58.
+- 0xFF0 and 0x1030 keep their placeholders.
+- Two deliberate mistakes, both caught: the curse and curable lists swapped where they are built, and the wrong one of the two read in `SUnitInactive.cpp`.
+- Checked: all 16,082 functions in 439 files; the headers, 167 of 167.

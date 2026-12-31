@@ -3798,7 +3798,7 @@ static int sub_0000000140BFA080(D2GameStrc* pArg1, UNIT* pArg2, Object_1409D5AE0
     if (nLocal4 <= 0)
         return 0;
     D2DataTablesStrc* pLocal6 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    int nLocal7 = (nLocal2 << pLocal6->nShiftedStuff) + (nLocal3 & pLocal6->nStuff);
+    int nLocal7 = (nLocal2 << pLocal6->nItemStatCostBits) + (nLocal3 & pLocal6->nItemStatCostMask);
     int nLocal8 = STATLIST_GetStatValue(pArg1->gameVersion, pLocal5, 204, (unsigned short)nLocal7);
     if (nLocal8 == 0)
         return 0;

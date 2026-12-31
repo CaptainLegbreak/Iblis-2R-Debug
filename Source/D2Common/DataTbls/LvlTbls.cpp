@@ -802,7 +802,7 @@ void* sub_00000001409AFD00(unsigned char nArg1, int nType)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
 #line 981 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
     BC_ASSERT(nType >= 0);
-    return ((void*)&pLocal1->lvlSubTbl[*(unsigned long long*)((void*)&pLocal1->tbl18F0[nType])]);
+    return ((void*)&pLocal1->lvlSubTbl[*(unsigned long long*)((void*)&pLocal1->lvlSubTypeLookup[nType])]);
 }
 
 // 0x00000001409AFDA0
@@ -819,14 +819,14 @@ void sub_00000001409AFE00(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"LevelGroupId", 18, 0, 0, &pLocal1->p1498},
-        {"ParentLevelGroupId", 21, 0, 4, &pLocal1->p1498},
+        {"LevelGroupId", 18, 0, 0, &pLocal1->hLevelGroupsIdx},
+        {"ParentLevelGroupId", 21, 0, 4, &pLocal1->hLevelGroupsIdx},
         {"CompleteThreshold", 2, 0, 8, nullptr},
         {"Effect", 2, 0, 12, nullptr},
         {"NameString", 24, 0, 16, (void*)sub_0000000140924FB0},
         {"end", 0, 0, 0, nullptr}
     };
-    pLocal1->p1498 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp", 48);
+    pLocal1->hLevelGroupsIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp", 48);
     pLocal1->levelGroupsTbl = DATATBLS_Load<D2LevelGroupsTxtRow>(nArg1, "LevelGroups", aLocal3);
     for (D2LevelGroupsTxt& tLocal7 : pLocal1->levelGroupsTbl)
     {
@@ -851,7 +851,7 @@ void sub_00000001409B0140(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->levelGroupsTbl.clear();
     pLocal1->levelGroupsTbl.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->p1498);
+    sub_00000001419D8B70(pLocal1->hLevelGroupsIdx);
 }
 
 
@@ -861,7 +861,7 @@ void sub_00000001409B01A0(unsigned char nArg1)
     D2DataTablesStrc* dataTable = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     BinField aLocal3[] = 
     {
-        {"Name", 17, 0, 0, &dataTable->p1478},
+        {"Name", 17, 0, 0, &dataTable->hLevelsIdx},
         {"Id", 4, 0, 4, nullptr},
         {"Pal", 4, 0, 12, nullptr},
         {"Act", 4, 0, 13, nullptr},
@@ -1002,11 +1002,11 @@ void sub_00000001409B01A0(unsigned char nArg1)
         {"LevelName", 1, 39, 253, nullptr},
         {"LevelWarp", 1, 39, 293, nullptr},
         {"LevelEntry", 1, 39, 333, nullptr},
-        {"LevelGroup", 21, 0, 8, (unsigned char*)&dataTable->p1498},
+        {"LevelGroup", 21, 0, 8, (unsigned char*)&dataTable->hLevelGroupsIdx},
         {"PreventTownPortal", 2, 0, 388, nullptr},
         {"end", 0, 0, 0, nullptr}
     };
-    dataTable->p1478 = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp", 251);
+    dataTable->hLevelsIdx = FOG_AllocLinker((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp", 251);
     dataTable->levelDataTbl = DATATBLS_Load<D2LevelsTxtRow>(nArg1, "Levels", aLocal3);
 #line 253 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Common\\src\\DataTbls\\LvlTbls.cpp"
     BC_ASSERT_TEXT(dataTable->levelDataTbl.size() < 0x400, "dataTable->levelDataTbl.size() < MAX_LEVEL_ID");
@@ -1049,7 +1049,7 @@ void sub_00000001409B29C0(unsigned char nArg1)
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
     pLocal1->levelDataTbl.clear();
     pLocal1->levelDataTbl.shrink_to_fit();
-    sub_00000001419D8B70(pLocal1->p1478);
+    sub_00000001419D8B70(pLocal1->hLevelsIdx);
 }
 
 // 0x00000001409B2A20
@@ -1221,7 +1221,7 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
     if (nArg2)
     {
         pLocal4 = (D2LvlPrestTxt*)pLocal1->drlgPresetDefs.data();
-        pLocal1->tbl1920.resize((pLocal1->drlgPresetDefs.size() * 6));
+        pLocal1->lvlPresetServerTbl.resize((pLocal1->drlgPresetDefs.size() * 6));
         unsigned long long nLocal8 = 0;
         for (; nLocal8 < pLocal1->drlgPresetDefs.size(); ++nLocal8, ++pLocal4)
         {
@@ -1230,7 +1230,7 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
             {
                 if (strlen((const char*)(&((Object_1409B3F10_2*)pLocal4)->a40[nLocal9])) > 1)
                 {
-                    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((void*)&pLocal1->tbl1920[(nLocal8 * 6 + (unsigned long long)nLocal9)]), &((Object_1409B3F10_4*)(&((Object_1409B3F10_2*)pLocal4)->a40[nLocal9]))->n00);
+                    sub_0000000140B3EEC0(nArg1, (Object_140B3EEC0_1*)((void*)&pLocal1->lvlPresetServerTbl[(nLocal8 * 6 + (unsigned long long)nLocal9)]), &((Object_1409B3F10_4*)(&((Object_1409B3F10_2*)pLocal4)->a40[nLocal9]))->n00);
                 }
             }
         }
@@ -1241,18 +1241,18 @@ void sub_00000001409B3F10(unsigned char nArg1, unsigned char nArg2)
 void sub_00000001409B4700(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    if (!pLocal1->tbl1920.empty())
+    if (!pLocal1->lvlPresetServerTbl.empty())
     {
         for (long long nLocal2 = 0; (unsigned long long)nLocal2 < pLocal1->drlgPresetDefs.size() * 6; ++nLocal2)
         {
             void* pLocal3;
-            if (*(void**)(pLocal3 = (unsigned char*)&pLocal1->tbl1920, sub_00000001409C4C20(pLocal3, (void*)nLocal2)))
+            if (*(void**)(pLocal3 = (unsigned char*)&pLocal1->lvlPresetServerTbl, sub_00000001409C4C20(pLocal3, (void*)nLocal2)))
             {
-                sub_0000000140B3F080(((void*)&pLocal1->tbl1920[nLocal2]));
+                sub_0000000140B3F080(((void*)&pLocal1->lvlPresetServerTbl[nLocal2]));
             }
         }
-        pLocal1->tbl1920.clear();
-        pLocal1->tbl1920.shrink_to_fit();
+        pLocal1->lvlPresetServerTbl.clear();
+        pLocal1->lvlPresetServerTbl.shrink_to_fit();
     }
     pLocal1->drlgPresetDefs.clear();
     pLocal1->drlgPresetDefs.shrink_to_fit();
@@ -1359,7 +1359,7 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
     }
     if (nLocal4)
     {
-        dataTable->tbl18F0.resize((long long)(nLocal4 + 1));
+        dataTable->lvlSubTypeLookup.resize((long long)(nLocal4 + 1));
         int nLocal10 = 0;
         unsigned long long nLocal11 = 0;
         for (; nLocal11 < dataTable->lvlSubTbl.size(); ++nLocal11)
@@ -1369,7 +1369,7 @@ void DATATBLS_LoadLvlSubTxt(unsigned char nArg1)
             {
                 void* pLocal13 = (unsigned char*)&dataTable->lvlSubTbl;
                 nLocal10 = ((Object_1409B4F50_4*)&((Vector_1409C4FA0*)pLocal13)->operator[](nLocal11))->n00;
-                ((Object_1409B4F50_5*)&dataTable->tbl18F0[nLocal10])->p00 = (void*)nLocal11;
+                ((Object_1409B4F50_5*)&dataTable->lvlSubTypeLookup[nLocal10])->p00 = (void*)nLocal11;
             }
         }
     }
@@ -1412,16 +1412,16 @@ void sub_00000001409B58F0(unsigned char nArg1)
     }
     pLocal1->lvlSubTbl.clear();
     pLocal1->lvlSubTbl.shrink_to_fit();
-    pLocal1->tbl18F0.clear();
-    pLocal1->tbl18F0.shrink_to_fit();
+    pLocal1->lvlSubTypeLookup.clear();
+    pLocal1->lvlSubTypeLookup.shrink_to_fit();
 }
 
 // 0x00000001409B5A50
 void sub_00000001409B5A50(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pLocal1->tbl1908.resize((pLocal1->lvlTypesTbl.size() * 32));
-    Object_1409B5A50_5* pLocal3 = (Object_1409B5A50_5*)pLocal1->tbl1908.data();
+    pLocal1->lvlTypesCompiled.resize((pLocal1->lvlTypesTbl.size() * 32));
+    Object_1409B5A50_5* pLocal3 = (Object_1409B5A50_5*)pLocal1->lvlTypesCompiled.data();
     unsigned long long nLocal4 = 0;
     for (; nLocal4 < pLocal1->lvlTypesTbl.size(); ++nLocal4)
     {
@@ -1450,8 +1450,8 @@ void sub_00000001409B5A50(unsigned char nArg1)
 void sub_00000001409B5C60(unsigned char nArg1)
 {
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(nArg1);
-    pLocal1->tbl1908.clear();
-    pLocal1->tbl1908.shrink_to_fit();
+    pLocal1->lvlTypesCompiled.clear();
+    pLocal1->lvlTypesCompiled.shrink_to_fit();
 }
 
 // 0x00000001409B5CB0

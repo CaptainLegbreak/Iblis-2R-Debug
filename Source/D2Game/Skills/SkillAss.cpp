@@ -439,7 +439,7 @@ void sub_0000000140E47BD0(UNIT* pArg1)
         {
             tLocal5.an00[nLocal6] &= ~(1 << nLocal8);
             int nLocal9 = nLocal8 + nLocal7;
-            if (((int**)&pLocal3->ap2C8)[7][nLocal9 >> 5] & gdwBitMasks[nLocal9 & 0x1F])
+            if (((int**)&pLocal3->apStateFlags)[7][nLocal9 >> 5] & gdwBitMasks[nLocal9 & 0x1F])
             {
                 TStats* pLocal10 = STATLIST_GetStatListFromUnitAndState(pArg1, nLocal9);
                 if (pLocal10)
@@ -1441,7 +1441,7 @@ void sub_0000000140E4CD60(D2GameStrc* pArg1, UNIT* pArg2, D2DamageStrc* pArg3)
     if (!pArg3 || !(pArg3->wResultFlags & 1))
         return;
     D2DataTablesStrc* pLocal1 = (D2DataTablesStrc*)DataTablesGetInstance(pArg1->gameVersion);
-    for (short nLocal5 : pLocal1->tChargeStates)
+    for (short nLocal5 : pLocal1->tPgsvStates)
     {
         if (!StatsGetState(pArg2, nLocal5))
             continue;
@@ -1468,7 +1468,7 @@ void SKILLS_ApplyProgressiveLeechAndElementalDamage(D2GameStrc* ptGame, UNIT* hU
     if (!ptDamage || !(ptDamage->wResultFlags & 1))
         return;
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
-    for (short nState : (*(D2ChargeStatesStrc*)&ptDataTables->tChargeStates))
+    for (short nState : (*(D2ChargeStatesStrc*)&ptDataTables->tPgsvStates))
     {
         if (!StatsGetState(hUnit, nState))
             continue;
@@ -1510,7 +1510,7 @@ void SKILLS_ReleaseProgressiveCharges(D2GameStrc* ptGame, UNIT* hUnit, int nUsed
     if (nKeepChance)
         bKeep = sub_0000000140491090((D2SeedStrc*)(UNITS_GetSeed(hUnit)), 100) < nKeepChance;
     D2DataTablesStrc* ptDataTables = (D2DataTablesStrc*)DataTablesGetInstance(ptGame->gameVersion);
-    for (short nState : (*(D2ChargeStatesStrc*)&ptDataTables->tChargeStates))
+    for (short nState : (*(D2ChargeStatesStrc*)&ptDataTables->tPgsvStates))
     {
         int nCharges = 0;
         int bUsed = 1;

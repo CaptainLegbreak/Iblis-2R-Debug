@@ -1976,7 +1976,7 @@ void sub_0000000140B3F3D0(unsigned char nArg1)
     {
         {"Index", 8, 0, 0, nullptr},
         {"Act", 8, 0, 4, nullptr},
-        {"ObjectClass", 21, 0, 8, &pLocal1->p288},
+        {"ObjectClass", 21, 0, 8, &pLocal1->hObjectsIdx},
         {"end", 0, 0, 0, nullptr}
     };
     blz::vector<ObjPresetRow> rows = sub_0000000140B462E0(nArg1, "objpreset", aLocal3);
