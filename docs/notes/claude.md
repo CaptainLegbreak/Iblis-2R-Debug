@@ -676,3 +676,17 @@
 - The real files hold 16,264 functions: 236 fewer in the test files by hand, 33 more. Every one that is gone is still compared.
 - Checked: all 16,264 in 439 files; the headers, 167 of 167. Tried on purpose: another skill, a flag, a delay, another way to empty a vector, a letter in a console command. All five fail.
 - Open: 12 other files still use a callback by address. `std::chrono`-like durations (`ProcessGameplayBVT.cpp`) are still by address, too.
+
+**2026-12-30: the last twelve files of the callback list, and why it wasn't the whole list** (owner's "Yes", 20:45 Pacific)
+
+- Done: `AiThink3.cpp`, `PlrMsgCheats.cpp`, `SDebugReader.cpp`, `PalShift.cpp`, `AchievementTable.cpp`, `LootFilterParser.cpp`, `InventoryItemManager.cpp`, `SoundSettings.cpp`, `SoundInst.cpp`, `EventSystem.cpp`. In `CommonMain.cpp` and `FileWatch.cpp` there is only a comment for a function without a source; they stay as they are.
+- Fourteen more came along, because they call the same functions or use the same types: `Gfx.cpp`, `SoundHdr.cpp`, `LvlTbls.cpp`, `Preset.cpp`, `Stats.cpp`, `Missile.cpp`, `MissMode.cpp` (one place), `PlayerPets.cpp`, `MonsterUnique.cpp`, `AiBaal.cpp`, `AiGeneral.cpp`, `AiThink4.cpp`, `AiUtil.cpp`, `ImbueSocketWidget.cpp`.
+- **The list was wrong.** It held the files that name the callback's own functions. Most users only name the constructor of one callback, which has another address for each lambda. Counted from the program (who reaches the asserts of `bc/function.h`), some 32 more files with about 50 functions still do that: `MissMode.cpp`, `PlrMsg.cpp`, `SkillWar.cpp`, `OptionsPanel.cpp` and `VideoOptionsPanel.cpp` have the most.
+- `blz::bind` has its placeholder (`blz::placeholders::_1`); the monsters' AI uses it to go through a boss's minions. The call hands its arguments on as they are, not forwarded, and a tuple has a constructor from its own types: both were wrong before, and nothing showed it.
+- `FileRequest` (`D2R/SharedPointers.h`) is written out: a path, a priority of 100, what to call when the file is there (state 3: loaded) and what to call when it changed. What the second one is given isn't known.
+- `Setting` (`D2Client/Setting.h`): the sound settings are one class with two callbacks. `IdleCallback` and `IdleRecord` (`D2R/IdleOperation.h`): what the main loop runs. `CallbackList` (`D2Common/CallbackList.h`): who hears of an event. `blz/mutex.h`: `lock_guard`. `blz::find`. The names in the first three are made up.
+- **The program registers the achievements' stat listener in one list and takes it out of another**: 0x1403AC830 adds it to the list at 0x5C8, 0x1403AC8C0 looks for its number in the one at 0x568, whose callbacks are given a bool. The code is the program's, not a slip here.
+- The minions of a herald get the tier's `minion...` numbers (0x0C to 0x14 of `D2HeraldTierStrc`), which confirms those names.
+- By hand still: the item cheat's inner callback (0x140BC2BD0) names its closure, because the lambda around it has no source; the worker's job in `LvlTbls.cpp` has an empty body, because `Enqueue` is only declared.
+- The real files hold 16,175 functions, 89 fewer: two more by hand (0x1403AC830 and 0x1403AC8C0), the rest now made by templates and lambdas and still compared.
+- Checked: all 16,175 in 439 files (18 of `OutWild.cpp` after a fix to its includes); the headers, 167 of 167. Tried on purpose: a pointer to a function for the function itself, a callback that isn't static, two captures swapped, 49 tries for 50, the listener taken out of its own list. All five fail.

@@ -1,5 +1,5 @@
 // Source/D2Client/Game/PalShift.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 19 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 15 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -13,11 +13,8 @@
 #include "D2Client/Types.h"
 
 
-struct Buffer;
 struct IAllocator_415AEB00;
 struct Interface_140499150;
-struct Interface_14049A890;
-struct Object_1403558F0;
 struct Object_140498730;
 struct Object_1404989E0;
 struct Object_1404989E0_1;
@@ -31,14 +28,9 @@ struct Object_140499280_1;
 struct Object_140499280_2;
 struct Object_140499280_3;
 struct Object_1404993C0;
-struct Object_14049A1D0;
-struct Object_14049A510;
-struct Object_14049A510_1;
 struct Object_14049A650;
-struct Object_14049A650_1;
 struct Object_14049A650_2;
 struct Object_140511FB0_1;
-struct Object_141321170_1404270D0;
 struct Object_1419A8F70_1;
 struct Object_14379ECC0;
 struct Reported;
@@ -54,11 +46,6 @@ struct Interface_140499150
 {
     virtual void vf0();
     virtual void* vf1(int, int);
-};
-struct Interface_14049A890
-{
-    virtual void vf0();
-    virtual void* vf1(void*, int);
 };
 struct Object_140498730
 {
@@ -130,23 +117,6 @@ struct Object_1404993C0
     char c45;                               // 0x45
     char c46;                               // 0x46
 };
-struct Object_14049A1D0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    int n04;                                // 0x04
-};
-struct Object_14049A510
-{
-    void* p00;                              // 0x00
-    Object_14049A510_1** p08;               // 0x08
-};
-struct Object_14049A510_1
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x1];
-    unsigned char n02;                      // 0x02
-};
 struct Object_14049A650
 {
     int n00;                                // 0x00
@@ -154,22 +124,11 @@ struct Object_14049A650
     char _unk0x05[0x1003];
     Object_14049A650* p1008;                // 0x1008
 };
-struct Object_14049A650_1
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x3];
-    int n04;                                // 0x04
-};
 struct Object_14049A650_2
 {
     unsigned char n00;                      // 0x00
     int n04;                                // 0x04
     Object_14049A650* p08;                  // 0x08
-};
-struct Object_141321170_1404270D0
-{
-    ~Object_141321170_1404270D0();   // 0x00000001404270D0
-    void* _unk0x00[1];
 };
 struct Reported
 {
@@ -187,7 +146,6 @@ extern char g_0000000149D5BB70[];   // 0x0000000149D5BB70
 extern char g_0000000149D5BAB0[];   // 0x0000000149D5BAB0
 extern int g_0000000149D5BB6C;   // 0x0000000149D5BB6C
 extern unsigned char* g_0000000149D5D970;   // 0x0000000149D5D970
-extern char g_00000001499564B0[];   // 0x00000001499564B0
 extern char g_0000000149D5BAC0[];   // 0x0000000149D5BAC0
 
 
@@ -195,13 +153,9 @@ static void sub_0000000140499150();
 static void* sub_00000001404991F0(int nArg1);
 static void sub_0000000140499280(unsigned char nArg1, int nArg2, Object_140499280_1* pArg3);
 bool sub_000000014049A040(Object_1404989E0* pArg1, void* pArg2, unsigned char nArg3);
-static void* sub_000000014049A1D0(Object_14049A1D0* pArg1, unsigned char* pArg2, int* pArg3);
 void* sub_000000014049A270(Object_14046CBB0* pArg1, void* pArg2, int nArg3, int nArg4);
 static bool sub_000000014049A4B0(void* pArg1, bool* pArg2);
-void sub_000000014049A510(Object_14049A510* pArg1, ...);
-void sub_000000014049A650(Object_14049A650_1* pArg1, void* pArg2, int nArg3);
 
-extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140498730
 void sub_0000000140498730(unsigned char nArg1)
@@ -309,8 +263,24 @@ void sub_00000001404989E0(unsigned char nArg1, int nClass)
     Object_1404989E0_1 tLocal3;
     sub_00000001404993C0(nArg1, nClass, &tLocal3, 256);
     FileRequest tLocal4((const char*)&tLocal3);
-    void* pLocal6;
-    sub_0000000140499AA0(&tLocal4.onLoaded, sub_000000014049A1D0((Object_14049A1D0*)(&pLocal6), &nArg1, &nClass));
+    tLocal4.onLoaded = [nArg1, nClass](const StreamedFilePtr& hFile, int nStatus)
+    {
+        void* pLocal1;
+        sub_0000000140339D20(&pLocal1, g_0000000149D5BAB0);
+        if (nStatus == 3)
+        {
+            Object_14049A650* pLocal2 = (Object_14049A650*)sub_000000014049A9A0(g_0000000149D5BAC0);
+            sub_00000001403361E0(pLocal2, (void*)0x1010);
+            memcpy(&pLocal2->n04, sub_000000014049AB90(hFile.get()), 0x800);
+            sub_0000000140499280(nArg1, nClass, (Object_140499280_1*)pLocal2);
+            pLocal2->n00 = nClass;
+            pLocal2->p1008 = g_0000000149D5BB60;
+            g_0000000149D5BB60 = pLocal2;
+            g_0000000149D5BAB8[nClass].p08 = pLocal2;
+        }
+        g_0000000149D5BAB8[nClass].n00 = 0;
+        sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
+    };
     tLocal4.nPriority = 255;
     void* pLocal7 = sub_00000001419855E0();
     ((Streamer*)pLocal7)->Request(tLocal4, 1);
@@ -534,14 +504,6 @@ bool sub_000000014049A040(Object_1404989E0* pArg1, void* pArg2, unsigned char nA
     return false;
 }
 
-// 0x000000014049A1D0
-static void* sub_000000014049A1D0(Object_14049A1D0* pArg1, unsigned char* pArg2, int* pArg3)
-{
-    pArg1->n00 = *pArg2;
-    pArg1->n04 = *pArg3;
-    return pArg1;
-}
-
 // 0x000000014049A270
 void* sub_000000014049A270(Object_14046CBB0* pArg1, void* pArg2, int nArg3, int nArg4)
 {
@@ -554,54 +516,5 @@ void* sub_000000014049A270(Object_14046CBB0* pArg1, void* pArg2, int nArg3, int 
 static bool sub_000000014049A4B0(void* pArg1, bool* pArg2)
 {
     return *pArg2;
-}
-
-// 0x000000014049A510
-void sub_000000014049A510(Object_14049A510* pArg1, ...)
-{
-    sub_0000000140499BB0(g_00000001499564B0, (void*)"Invalid class even though we got a monstats?", pArg1->p00, &(*pArg1->p08)->n00, &(*pArg1->p08)->n02);
-}
-
-// 0x000000014049A650
-void sub_000000014049A650(Object_14049A650_1* pArg1, void* pArg2, int nArg3)
-{
-    void* pLocal1;
-    sub_0000000140339D20(&pLocal1, g_0000000149D5BAB0);
-    if (nArg3 == 3)
-    {
-        Object_14049A650* pLocal2 = (Object_14049A650*)sub_000000014049A9A0(g_0000000149D5BAC0);
-        sub_00000001403361E0(pLocal2, (void*)0x1010);
-        memcpy(&pLocal2->n04, sub_000000014049AB90((*(StreamedFilePtr*)pArg2).get()), 0x800);
-        sub_0000000140499280(pArg1->n00, pArg1->n04, (Object_140499280_1*)pLocal2);
-        pLocal2->n00 = pArg1->n04;
-        pLocal2->p1008 = g_0000000149D5BB60;
-        g_0000000149D5BB60 = pLocal2;
-        g_0000000149D5BAB8[pArg1->n04].p08 = pLocal2;
-    }
-    g_0000000149D5BAB8[pArg1->n04].n00 = 0;
-    sub_000000014033A950((sub_000000014033A950_Object*)(&pLocal1));
-}
-
-// 0x000000014049A890
-void* sub_000000014049A890(void* pArg1, void* pArg2, unsigned long long align, unsigned char nArg4)
-{
-#line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    BC_ASSERT_TEXT(align <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
-    void* pLocal1;
-    if (nArg4 && pArg2 <= (void*)72 && align <= 8)
-    {
-        pLocal1 = pArg1;
-    }
-    else
-    {
-        void* pLocal2 = sub_00000001436E8960();
-        pLocal1 = ((Interface_14049A890*)pLocal2)->vf1(pArg2, 16);
-    }
-    void* pLocal3 = pLocal1;
-    if (pLocal3 != pArg1)
-    {
-        sub_000000014035F0C0(pArg1, pLocal3);
-    }
-    return pLocal3;
 }
 

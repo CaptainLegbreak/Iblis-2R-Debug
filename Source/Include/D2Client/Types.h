@@ -116,9 +116,6 @@ struct Object_1403A9870;
 struct Object_1403AB0E0;
 struct Object_1403ABEB0;
 struct Object_1403ABEB0_1;
-struct Object_1403AF8E0;
-struct Object_1403B0060;
-struct Object_1403B1580;
 struct Object_1403B8A10;
 struct Object_1403B8CA0_6;
 struct Object_1403B8CA0_7;
@@ -221,7 +218,6 @@ struct Object_14041E1D0;
 struct Object_140421580;
 struct Object_140421910;
 struct Object_140422130_3;
-struct Object_140426B60;
 struct Object_140427D90;
 struct Object_14044F180;
 struct Object_140468D10;
@@ -588,7 +584,6 @@ struct Object_1406EA6D0;
 struct Object_1406EBEB0;
 struct Object_1406ECE30_1;
 struct Object_1406ED230;
-struct Object_1406F9770;
 struct Object_140704840;
 struct Object_1407122C0_1;
 struct Object_140714910;
@@ -2139,12 +2134,6 @@ struct Object_14073B6F0
     float f100;                             // 0x100
 };
 
-struct Object_1403B1580
-{
-    unsigned char n00;                      // 0x00
-    unsigned long long m_size;                 // 0x08
-};
-
 struct Object_14072F020
 {
     unsigned int n00;                       // 0x00
@@ -2575,12 +2564,6 @@ struct Object_140378310
 {
     char _unk0x00[0x8];
     int n08;                                // 0x08
-};
-
-struct Object_1403AF8E0
-{
-    char _unk0x00[0x28];
-    void* p28;                              // 0x28
 };
 
 struct Object_1404F9150
@@ -3140,13 +3123,6 @@ struct Object_1403FF7F0
 struct Object_1404F8920
 {
     long long _unk0x00[64];
-};
-
-struct Object_1403B0060
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    void* p28;                              // 0x28
 };
 
 struct Object_14034BFD0
@@ -3998,17 +3974,6 @@ struct Object_140524260_2
     void* p00;                              // 0x00
 };
 
-struct Object_140426B60
-{
-    long long _unk0x00[23];
-    unsigned char nB8;                      // 0xB8
-    char _unk0xB9[0x7];
-    unsigned char nC0;                      // 0xC0
-    char _unk0xC1[0x47];
-    unsigned char n108;                     // 0x108
-    char _unk0x109[0x27];
-};
-
 struct Object_14040F240
 {
     char _unk0x00[0x8];
@@ -4053,6 +4018,11 @@ struct D2CmdMappingStrc
 
 struct Object_140471D70
 {
+    void* AddRarity(int nRarity);           // 0x0000000140640F60
+    // iblis: differs a member of the class
+    void AddQuality(int nQuality);          // 0x00000001406410F0
+    // iblis: differs a member of the class
+
     unsigned char n00;                      // 0x00
     char _unk0x01[0x7];
     unsigned char tName;                    // 0x08
@@ -4192,12 +4162,6 @@ struct Object_143FC7330
     Object_143FC5750* p00;                  // 0x00
     unsigned long long n08;                 // 0x08
     long long n10;                          // 0x10
-};
-
-struct Object_1406F9770
-{
-    unsigned char m_func;                      // 0x00
-    char _unk0x01[0x27];
 };
 
 struct Object_1404C53D0

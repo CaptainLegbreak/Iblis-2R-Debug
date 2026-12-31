@@ -1,5 +1,5 @@
 // Source/D2Common/Units/Missile.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 125 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 123 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -20,7 +20,6 @@ struct D2SkillStrc;
 struct TStats;
 struct Object_140391BE0;
 struct UNIT;
-struct Object_140A00A00_1;
 struct Object_140AEFDC0;
 struct Object_140AEFE90;
 struct Object_140AEFF60;
@@ -106,13 +105,9 @@ struct Object_140AF8910_1;
 struct Object_140AF8B90_2;
 struct Object_140AF9C50;
 struct Object_140AFCF70;
-struct Object_140AFCFA0;
-struct Object_140AFCFE0;
-struct Object_140AFCFE0_1;
 struct Object_140AFD0F0;
 struct Object_140AFD0F0_2;
 struct Object_14091DE30;
-struct Object_14091D3F0;
 struct Object_140AFD570;
 struct Object_140AFFDA0;
 struct Object_140AFFE40;
@@ -140,10 +135,6 @@ struct D2SkillStrc
     int nParam1;                            // 0x24
     char _unk0x28[0x4];
     int n2C;                                // 0x2C
-};
-struct Object_140A00A00_1
-{
-    char _unk0x00[0x6];
 };
 struct Object_140AEFDC0
 {
@@ -621,18 +612,6 @@ struct Object_140AF9C50
 struct Object_140AFCF70
 {
     char _unk0x00[0x98];
-};
-struct Object_140AFCFA0
-{
-    char _unk0x00[0xA0];
-};
-struct Object_140AFCFE0
-{
-    char _unk0x00[0xA0];
-};
-struct Object_140AFCFE0_1
-{
-    char _unk0x00[0xA0];
 };
 struct Object_140AFD570
 {
@@ -1935,11 +1914,11 @@ Coords sub_0000000140AF4620(const Spec* pSpec, Unit* pUnit)
 }
 
 // 0x0000000140AF46C0
-void* sub_0000000140AF46C0(Object_140AF46C0* pArg1, void* pArg2)
+UNIT* sub_0000000140AF46C0(Object_140AF46C0* pArg1, const bcFunction<UNIT*(int, int), 64>& fnFind)
 {
-    void* pLocal1 = nullptr;
+    UNIT* pLocal1 = nullptr;
     if (Byte(pArg1->n08) == Byte(2))
-        pLocal1 = sub_0000000140AFF700(pArg2, pArg1->n00, pArg1->n04);
+        pLocal1 = fnFind(pArg1->n00, pArg1->n04);
     return pLocal1;
 }
 
@@ -3554,23 +3533,6 @@ void* sub_0000000140AFCEE0(void* pArg1)
 void sub_0000000140AFCF70(Object_140AFCF70* pArg1, Object_140AFCF70* pArg2, unsigned char nArg3)
 {
     *pArg1 = *pArg2;
-}
-
-// 0x0000000140AFCFA0
-void* sub_0000000140AFCFA0(Object_140AFCFA0* pArg1, Object_140AFCFA0* pArg2, unsigned char nArg3)
-{
-    return (void*)(pArg2 - pArg1);
-}
-
-// 0x0000000140AFCFE0
-void* sub_0000000140AFCFE0(Object_140AFCFE0_1* pArg1, Object_140AFCFE0_1* pArg2, Object_140AFCFE0* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        void* pLocal1 = operator new(160, sub_000000014091D1D0(pArg3));
-        sub_0000000140AFD5A0(pLocal1, pArg1);
-    }
-    return pArg3;
 }
 
 // 0x0000000140AFD0F0

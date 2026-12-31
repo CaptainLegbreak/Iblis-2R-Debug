@@ -1,5 +1,5 @@
 // Source/D2Client/Core/EventSystem.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 47 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 45 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/IdleOperation.h"
@@ -22,7 +22,6 @@ struct ControllerInputHandler;
 struct D2Record140F0C810Strc;
 struct Key_1403E92E0;
 struct Object_140355A00;
-struct Object_1403E74B0;
 struct Object_1403E75A0;
 struct Object_1403E75A0_2;
 struct Object_1403E75A0_3;
@@ -49,11 +48,9 @@ struct Object_1403EB2A0_1;
 struct Object_1403EB2A0_2;
 struct Object_1403EB2A0_3;
 struct Object_1403EB640;
-struct Object_1403EC500;
 struct Object_1403ECB80;
 struct Object_1403ECC10;
 struct Object_1403ECC10_1;
-struct Object_1403ED150;
 struct Object_1403ED5A0;
 struct Object_1403EE840_2;
 struct ProfilerBuffer;
@@ -105,16 +102,7 @@ struct Object_1403E8A00_2
 {
     int n00;                                // 0x00
     char _unk0x04[0x4];
-    unsigned char n08;                      // 0x08
-    char _unk0x09[0x27];
-    unsigned char n30;                      // 0x30
-};
-struct Object_1403E74B0
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    int n28;                                // 0x28
-    unsigned char n2C;                      // 0x2C
+    IdleRecord tRecord;                     // 0x08
 };
 struct Object_1403E8B60
 {
@@ -233,9 +221,10 @@ struct Object_1403E9090_1
 };
 struct Object_1403EA020
 {
-    int n00;                            // 0x00
-    char _unk0x04[0x4];
-    unsigned char n08;                  // 0x08
+    Object_1403EA020(unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5);
+
+    int n00;                                // 0x00
+    IdleRecord tRecord;                     // 0x08
 };
 struct Object_1403EA0D0
 {
@@ -245,13 +234,6 @@ struct Object_1403EA0D0
 struct Object_1403EB2A0_2
 {
     Object_1403EB2A0_1* p00;                // 0x00
-};
-struct Object_1403EC500
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x27];
-    int n28;                                // 0x28
-    unsigned char n2C;                      // 0x2C
 };
 struct Object_1403ECB80
 {
@@ -268,11 +250,6 @@ struct Object_1403ECC10_1
     int n00;                            // 0x00
     char _unk0x04[0x4];
     void* p08;                          // 0x08
-};
-struct Object_1403ED150
-{
-    char _unk0x00[0x8];
-    Fn_1403ED150 p08;                       // 0x08
 };
 struct Object_1403ED5A0
 {
@@ -310,7 +287,7 @@ void sub_00000001437D55F0(void*, size_t);   // 0x00000001437D55F0
 // iblis: differs the caller's types
 
 static int sub_00000001403E7430(unsigned long* pIndex, unsigned long long nMask);
-static int sub_00000001403E8A00(void* pArg1);
+static int sub_00000001403E8A00(IdleCallback&& fnCallback);
 static void sub_00000001403E8B60(int nArg1);
 static void* sub_00000001403E8CC0(int nArg1);
 static unsigned char sub_00000001403E8D40(D2EventManagerStrc* pArg1, int nArg2, void* pArg3);
@@ -319,14 +296,12 @@ static unsigned char sub_00000001403E8F90(int* pArg1);
 static bool sub_00000001403E9010(void* pArg1);
 static unsigned char sub_00000001403E9090(Object_1403E9090* pArg1, int nArg2, int* pArg3);
 static int sub_00000001403E92E0(int nMessage, unsigned long long wParam, void* pArg3, void* pArg4);
-static void* sub_00000001403EA020(Object_1403EA020* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5);
 static void* sub_00000001403EA0D0(Object_1403EA0D0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);
 static void* sub_00000001403EA1E0(void* pArg1, unsigned char nArg2, int nArg3, unsigned char nArg4);
 static void* sub_00000001403EB2A0(D2EventManagerStrc* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);
 static void* sub_00000001403EB640(Object_1403EB640* pArg1, void* pArg2, void* pArg3);
 static void* sub_00000001403EB710(Object_1403EB640* pArg1, Object_1403EB640* pArg2, int* pArg3, unsigned char nArg4);
 static void* sub_00000001403EBE00(Object_1403EBE00* pArg1, int* pArg2, void** pArg3);
-static void* sub_00000001403EC500(Object_1403EC500* pArg1);
 static void sub_00000001403ECB80(Object_1403ECB80* pArg1);
 bool sub_00000001403ECC10(Object_1403ECC10_1* pArg1, Object_1403ECC10* pArg2);
 bool sub_00000001403ED280(void* pArg1, unsigned int nArg2, unsigned int* pArg3);
@@ -341,32 +316,26 @@ static int sub_00000001403E7430(unsigned long* pIndex, unsigned long long nMask)
 }
 
 // 0x00000001403E7460
-void* sub_00000001403E7460(Object_1403D44C0* pArg1, void* pArg2)
+IdleOperation::IdleOperation(IdleCallback fnCallback)
 {
-    (*(int*)&pArg1->p00) = sub_00000001403E8A00(sub_00000001403EB910(pArg2));
-    sub_00000001403EC570(pArg2);
-    return pArg1;
+    m_id = sub_00000001403E8A00(blz::move(fnCallback));
 }
 
 // 0x00000001403E74B0
-void* sub_00000001403E74B0(int* pArg1, void* pArg2)
+IdleOperation& IdleOperation::operator=(IdleCallback fnCallback)
 {
-    if (*pArg1 == 0)
+    if (m_id == 0)
     {
-        *pArg1 = sub_00000001403E8A00(sub_00000001403EB910(pArg2));
-        int* pLocal1 = pArg1;
-        sub_00000001403EC570(pArg2);
-        return pLocal1;
+        m_id = sub_00000001403E8A00(blz::move(fnCallback));
+        return *this;
     }
-    Object_1403E74B0* p = (Object_1403E74B0*)sub_00000001403E8CC0(*pArg1);
+    IdleRecord* p = (IdleRecord*)sub_00000001403E8CC0(m_id);
 #line 184 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
     BC_ASSERT(p != nullptr);
-    sub_00000001403EC710(&p->n00, sub_00000001403EB910(pArg2));
+    p->fnCallback = blz::move(fnCallback);
     int nLocal2 = 0;
-    sub_00000001403E8B60(sub_00000001403EB1D0((int*)(&p->n28), &nLocal2));
-    int* pLocal3 = pArg1;
-    sub_00000001403EC570(pArg2);
-    return pLocal3;
+    sub_00000001403E8B60(sub_00000001403EB1D0(&p->nNext, &nLocal2));
+    return *this;
 }
 
 // 0x00000001403E75A0
@@ -378,15 +347,15 @@ void* sub_00000001403E75A0(Object_1403E75A0* pArg1, Object_1403E75A0_3* pArg2)
         sub_0000000140356B70(pArg2);
         return pLocal1;
     }
-    Object_1403E74B0* pLocal2 = (Object_1403E74B0*)sub_00000001403E8CC0(pArg1->n00);
+    IdleRecord* pLocal2 = (IdleRecord*)sub_00000001403E8CC0(pArg1->n00);
     Object_1403E75A0_2 tLocal3;
-    for (; (sub_00000001403ECB80((Object_1403ECB80*)sub_00000001403EBDD0(&tLocal3, &pLocal2)), pLocal2->n28); pLocal2 = (Object_1403E74B0*)sub_00000001403E8CC0(pLocal2->n28))
+    for (; (sub_00000001403ECB80((Object_1403ECB80*)sub_00000001403EBDD0(&tLocal3, &pLocal2)), pLocal2->nNext); pLocal2 = (IdleRecord*)sub_00000001403E8CC0(pLocal2->nNext))
     {
         sub_00000001403EB1C0(&pLocal2);
     }
     int nLocal4 = 0;
     int nLocal5 = sub_00000001403EB1D0((int*)(&pArg2->n00), &nLocal4);
-    pLocal2->n28 = nLocal5;
+    pLocal2->nNext = nLocal5;
     void* pLocal6 = sub_0000000140381F60(pArg1);
     sub_0000000140356B70(pArg2);
     return pLocal6;
@@ -395,7 +364,7 @@ void* sub_00000001403E75A0(Object_1403E75A0* pArg1, Object_1403E75A0_3* pArg2)
 // 0x00000001403E76A0
 void* sub_00000001403E76A0(int* pArg1, void* pArg2)
 {
-    Object_1403E74B0* pLocal1 = (Object_1403E74B0*)sub_00000001403E8CC0(*pArg1);
+    IdleRecord* pLocal1 = (IdleRecord*)sub_00000001403E8CC0(*pArg1);
     if (!pLocal1)
     {
         sub_0000000140355A50((int*)pArg2, nullptr);
@@ -404,7 +373,7 @@ void* sub_00000001403E76A0(int* pArg1, void* pArg2)
     int nLocal2;
     ((sub_0000000140385C90*)(&nLocal2))->sub_0000000140385C90::sub_0000000140385C90();
     int nLocal3 = 0;
-    nLocal2 = sub_00000001403EB1D0((int*)(&pLocal1->n28), &nLocal3);
+    nLocal2 = sub_00000001403EB1D0((int*)(&pLocal1->nNext), &nLocal3);
     sub_0000000140355A00((Object_140355A00*)pArg2, (Object_1403D44C0*)(&nLocal2));
     sub_0000000140356B70(&nLocal2);
     return pArg2;
@@ -424,14 +393,13 @@ IdleOperation EventSystemUpdate(IdleOperation tOperation)
     ZoneScoped;
     do
     {
-        Object_1403E74B0* p = (Object_1403E74B0*)sub_00000001403E8CC0(*(int*)&tOperation);
+        IdleRecord* p = (IdleRecord*)sub_00000001403E8CC0(*(int*)&tOperation);
 #line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
         BC_ASSERT(p != nullptr);
-        unsigned char nLocal2 = !p->n2C ? true : false;
-        if (sub_00000001403EB5F0((Object_14034CA90_2*)(&p->n2C), &nLocal2))
+        unsigned char nLocal2 = !p->bRunning ? true : false;
+        if (sub_00000001403EB5F0((Object_14034CA90_2*)(&p->bRunning), &nLocal2))
             break;
-        Object_1403E74B0* pLocal3 = p;
-        tOperation = (*(IdleCallback*)pLocal3)(blz::move(tOperation));
+        tOperation = p->fnCallback(blz::move(tOperation));
     } while (tOperation != nullptr);
     if (g_000000014994E96C == 0 && gnGameType != 5 && gnGameType != 7)
     {
@@ -789,7 +757,7 @@ void* sub_00000001403E8980()
 }
 
 // 0x00000001403E8A00
-static int sub_00000001403E8A00(void* pArg1)
+static int sub_00000001403E8A00(IdleCallback&& fnCallback)
 {
     D2EventManagerStrc* pLocal1 = (D2EventManagerStrc*)sub_00000001403E8980();
 #line 105 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
@@ -805,8 +773,7 @@ static int sub_00000001403E8A00(void* pArg1)
     sub_00000001403EB2A0((D2EventManagerStrc*)pLocal5, &emplaced, (void*)"", sub_00000001403EB8C0(&nLocal8, &nLocal6), &nLocal4);
 #line 112 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Core\\EventSystem.cpp"
     BC_ASSERT(emplaced.second);
-    auto pLocal9 = sub_00000001403EB910(pArg1);
-    sub_00000001403EC710(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&emplaced))->n08, pLocal9);
+    ((Object_1403E8A00_2*)sub_00000001403EC8D0(&emplaced))->tRecord.fnCallback = blz::move(fnCallback);
     return ((Object_1403E8A00_2*)sub_00000001403EC8D0(&emplaced))->n00;
 }
 
@@ -823,7 +790,7 @@ L_3E8B81:;
     {
         pLocal1->idleOpIdMask = (void*)((long long)pLocal1->idleOpIdMask | 1ULL << nArg1 - 1);
         int nLocal6 = 0;
-        nArg1 = sub_00000001403EB1D0((int*)(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal2))->n30), &nLocal6);
+        nArg1 = sub_00000001403EB1D0(&((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal2))->tRecord.nNext, &nLocal6);
         Object_1403E8B60_1 tLocal8;
         (*(Class_1403EE840*)&pLocal1->tOperations.tMap).sub_00000001403EE840(tLocal8 = *(Object_1403E8B60_1*)(&tLocal2));
         goto L_3E8B81;
@@ -843,7 +810,7 @@ static void* sub_00000001403E8CC0(int nArg1)
     {
         return 0;
     }
-    return &((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal3))->n08;
+    return &((Object_1403E8A00_2*)sub_00000001403EC8D0(&tLocal3))->tRecord;
 }
 
 // 0x00000001403E8D40
@@ -1148,11 +1115,9 @@ static int sub_00000001403E92E0(int nMessage, unsigned long long wParam, void* p
 }
 
 // 0x00000001403EA020
-static void* sub_00000001403EA020(Object_1403EA020* pArg1, unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5)
+Object_1403EA020::Object_1403EA020(unsigned char nArg2, unsigned char nArg3, void* pArg4, void* pArg5)
+    : n00(((Object_1403EA020_1*)sub_0000000140344420(sub_00000001403EB6F0(pArg4)))->n00), tRecord()
 {
-    pArg1->n00 = ((Object_1403EA020_1*)sub_0000000140344420(sub_00000001403EB6F0(pArg4)))->n00;
-    __stosb((unsigned char*)(&pArg1->n08), 0, 48);
-    sub_00000001403EC500((Object_1403EC500*)(&pArg1->n08));
     if (false)
     {
         sub_00000001403EAB00(pArg4);
@@ -1161,7 +1126,6 @@ static void* sub_00000001403EA020(Object_1403EA020* pArg1, unsigned char nArg2, 
     {
         sub_00000001403EAAF0(pArg5);
     }
-    return pArg1;
 }
 
 // 0x00000001403EA0D0
@@ -1184,7 +1148,7 @@ static void* sub_00000001403EA1E0(void* pArg1, unsigned char nArg2, int nArg3, u
 {
     unsigned char nLocal1;
     unsigned char nLocal2;
-    sub_00000001403EA020((Object_1403EA020*)pArg1, nLocal1, nLocal2, &nArg3, &nArg4);
+    ((Object_1403EA020*)pArg1)->Object_1403EA020::Object_1403EA020(nLocal1, nLocal2, &nArg3, &nArg4);
     if (0)
         sub_00000001403EAB00(&nArg3);
     if (0)
@@ -1294,15 +1258,6 @@ static void* sub_00000001403EBE00(Object_1403EBE00* pArg1, int* pArg2, void** pA
     return pArg1;
 }
 
-// 0x00000001403EC500
-static void* sub_00000001403EC500(Object_1403EC500* pArg1)
-{
-    sub_00000001403EC020(&pArg1->n00);
-    pArg1->n28 = 0;
-    pArg1->n2C = 0;
-    return pArg1;
-}
-
 // 0x00000001403EC890
 bool sub_00000001403EC890(int* pArg1, void* pArg2)
 {
@@ -1327,15 +1282,6 @@ static void sub_00000001403ECB80(Object_1403ECB80* pArg1)
 bool sub_00000001403ECC10(Object_1403ECC10_1* pArg1, Object_1403ECC10* pArg2)
 {
     return pArg2->n00 == pArg1->n00 && pArg2->p08 == pArg1->p08;
-}
-
-// 0x00000001403ED150
-void* sub_00000001403ED150(void* pArg1, void* pArg2, void* pArg3)
-{
-    Object_1403ED150** pLocal1 = (Object_1403ED150**)sub_000000014035E380(pArg1);
-    ((*pLocal1)->p08)(pLocal1, pArg2, sub_0000000140352350(pArg3));
-    sub_0000000140356B70(pArg3);
-    return pArg2;
 }
 
 // 0x00000001403ED280

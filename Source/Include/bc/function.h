@@ -284,6 +284,7 @@ public:
     bcUniqueFunction(bcUniqueFunction&& f) : Base(bcMove(f)) {}
     template <class F>
     bcUniqueFunction(F&& f) : Base(static_cast<F&&>(f)) {}
+    bcUniqueFunction& operator=(bcUniqueFunction&& f) { return this->Assign(bcMove(f)); }
     ~bcUniqueFunction() = default;
     R operator()(Args... args) const { return this->Impl()->Call(bcForward<Args>(args)...); }
 };

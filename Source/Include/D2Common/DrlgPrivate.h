@@ -76,16 +76,12 @@ struct Object_140B40F20;
 struct Object_140B41E70_2;
 struct Object_140B41E70_4;
 struct Object_140A04810_1;
-struct Object_140B47240;
-struct Object_140B47900;
-struct Object_140B47900_1;
 struct Object_140B48790;
 struct Object_140B48DD0;
 struct Object_140B48E00;
 struct Object_140B48F00;
 struct Object_140B49230;
 struct Object_1403B12F0;
-struct Object_140B4C0E0;
 struct Object_140B4DC90;
 struct Object_140B4E100_2;
 struct Object_140B50650;
@@ -418,8 +414,6 @@ void sub_0000000140B46DD0(Object_140A04810_1* pArg1, void* pArg2);   // 0x000000
 D2ItemStrc* sub_0000000140B46E20(const char* szName, unsigned long long nCount);   // 0x0000000140B46E20
 void sub_0000000140B46EE0(Object_140A04810_1* pArg1, void* pArg2);   // 0x0000000140B46EE0
 D2ItemStrc* sub_0000000140B46F30(const char* szName, unsigned long long nCount);   // 0x0000000140B46F30
-void sub_0000000140B47240(Object_140B47240* pArg1, void* pArg2);   // 0x0000000140B47240
-void* sub_0000000140B47900(Object_140B47900_1* pArg1, Object_140B47900_1* pArg2, Object_140B47900* pArg3, unsigned char nArg4);   // 0x0000000140B47900
 void sub_0000000140B47A90(int* pArg1, int* pArg2);   // 0x0000000140B47A90
 int sub_0000000140B47AB0(void* pArg1);   // 0x0000000140B47AB0
 void* sub_0000000140B47CD0(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140B47CD0
@@ -434,7 +428,6 @@ void* sub_0000000140B491D0(void*, void*);   // 0x0000000140B491D0
 void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int nArg2);   // 0x0000000140B49230
 void* sub_0000000140B4B440(Object_140B49230* pArg1, void* pArg2);   // 0x0000000140B4B440
 void* sub_0000000140B4B750(Object_1403B12F0* pArg1);   // 0x0000000140B4B750
-void sub_0000000140B4C0E0(Object_140B4C0E0* pArg1);   // 0x0000000140B4C0E0
 
 // RoomTile.cpp
 void sub_0000000140B6EA90(DRLG_ROOM* pArg1, int nArg2);   // 0x0000000140B6EA90

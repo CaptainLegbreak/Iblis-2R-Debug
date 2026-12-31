@@ -142,13 +142,7 @@ struct Object_1403998F0;
 struct Object_140399930;
 struct Object_1403999F0;
 struct Object_140399FA0;
-struct Object_1403AD3D0;
-struct Object_1403B0060_1;
-struct Object_1403B0120;
-struct Object_1403B0120_1;
-struct Object_1403B0160;
-struct Object_1403B0160_1;
-struct Object_1403B1960_1;
+struct StatRaised;
 struct Object_1403DC950;
 struct Object_1403FB030;
 struct Object_1403FB3D0;
@@ -378,21 +372,12 @@ void sub_00000001403ACE50(int nArg1, unsigned char nArg2);   // 0x00000001403ACE
 void sub_00000001403AD0B0(int nArg1, void* pArg2);   // 0x00000001403AD0B0
 void sub_00000001403AD200(unsigned short nArg1);   // 0x00000001403AD200
 void sub_00000001403AD220(int nArg1, void* pArg2, unsigned short nArg3);   // 0x00000001403AD220
-void sub_00000001403AD3D0(Object_1403AD3D0* pArg1);   // 0x00000001403AD3D0
+void sub_00000001403AD3D0(const StatRaised& args);   // 0x00000001403AD3D0
+// iblis: differs the event has a name here
 void sub_00000001403AD500(int nArg1, int nArg2);   // 0x00000001403AD500
 void sub_00000001403AD670(int nArg1, UNIT* pArg2);   // 0x00000001403AD670
-void sub_00000001403ADEF0(void* pArg1, void* pArg2);   // 0x00000001403ADEF0
 void sub_00000001403AED20(Object_14034D040* pArg1, short* pArg2);   // 0x00000001403AED20
-void sub_00000001403AF610(void* pArg1, void* pArg2, unsigned char nArg3);   // 0x00000001403AF610
-void* sub_00000001403AF8E0(Object_1403AF8E0* pArg1, void* pArg2, void* pArg3);   // 0x00000001403AF8E0
-void* sub_00000001403B0060(Object_1403B0060* pArg1, Object_1403B0060_1* pArg2);   // 0x00000001403B0060
-void* sub_00000001403B0120(Object_1403B0120* pArg1, Object_1403B0120_1* pArg2);   // 0x00000001403B0120
-void* sub_00000001403B0160(Object_1403B0160* pArg1, Object_1403B0160_1* pArg2);   // 0x00000001403B0160
-bool sub_00000001403B01A0(Object_1403AF8E0* pArg1, void** pArg2);   // 0x00000001403B01A0
 void* sub_00000001403B1310(Object_140390B90* pArg1);   // 0x00000001403B1310
-void* sub_00000001403B1580(Object_1403B1580* pArg1, void* pArg2);   // 0x00000001403B1580
-void sub_00000001403B1960(Object_1403B1960_1* pArg1, void* pArg2);   // 0x00000001403B1960
-void* sub_00000001403B1B50(Object_1403B1580* pArg1, Object_1403B0060* pArg2);   // 0x00000001403B1B50
 
 // AutoGoldManager.cpp
 unsigned char sub_00000001405EFA50(void* pArg1, UNIT* pArg2);   // 0x00000001405EFA50
@@ -1124,7 +1109,6 @@ bool sub_0000000140499090();   // 0x0000000140499090
 int sub_00000001404990E0();   // 0x00000001404990E0
 void sub_0000000140499110(int nArg1);   // 0x0000000140499110
 bool sub_00000001404993C0(unsigned char nArg1, int nArg2, void* pArg3, int nArg4);   // 0x00000001404993C0
-void* sub_000000014049A890(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4);   // 0x000000014049A890
 
 // ProcessBVTCore.cpp
 int sub_000000014059D690(int nArg1);   // 0x000000014059D690

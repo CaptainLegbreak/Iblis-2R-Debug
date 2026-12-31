@@ -1,4 +1,5 @@
 #pragma once
+#include "bc/function.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Missiles share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -18,6 +19,7 @@ enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Class
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
 
+struct Object_140AF46C0;
 struct D2DynamicPathStrc;
 struct D2LinkCollideStrc;
 struct D2MissilePacketStrc;
@@ -391,7 +393,8 @@ int sub_0000000140AF3FC0(UNIT*);   // 0x0000000140AF3FC0
 int sub_0000000140AF43E0(UNIT*);   // 0x0000000140AF43E0
 D2MissileLinkStrc sub_0000000140AF44B0(UNIT*, unsigned char);   // 0x0000000140AF44B0
 D2CoordStrc sub_0000000140AF4620(D2MissileLinkStrc*, UNIT*);   // 0x0000000140AF4620
-void* sub_0000000140AF46C0(void*, void*);   // 0x0000000140AF46C0
+UNIT* sub_0000000140AF46C0(Object_140AF46C0* pArg1, const bcFunction<UNIT*(int, int), 64>& fnFind);   // 0x0000000140AF46C0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 bool sub_0000000140AF4720(D2MissileLinkStrc*, UNIT*);   // 0x0000000140AF4720
 D2MissileLinkedStrc sub_0000000140AF4780(const D2MissileLinkStrc&, unsigned char, unsigned char);   // 0x0000000140AF4780
 bool MissileLinkIsValid(Object_140AF4810*);   // 0x0000000140AF4810

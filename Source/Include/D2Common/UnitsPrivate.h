@@ -1,4 +1,5 @@
 #pragma once
+#include "bc/function.h"
 #include "D2Common/Types.h"
 // What the files of D2Common/Units share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
@@ -89,9 +90,6 @@ struct Object_140AF6500;
 struct Object_140AF7E30_1;
 struct Object_140AF7FD0_1;
 struct Object_140AFCF70;
-struct Object_140AFCFA0;
-struct Object_140AFCFE0;
-struct Object_140AFCFE0_1;
 struct Object_140AFD0F0;
 struct Object_14091D3F0;
 struct Object_140AFD570;
@@ -164,7 +162,8 @@ int sub_0000000140AF43E0(UNIT* hMissile);   // 0x0000000140AF43E0
 void* sub_0000000140AF44B0(void* pArg1, void* pArg2, unsigned char nArg3);   // 0x0000000140AF44B0
 void* sub_0000000140AF45C0(void* pArg1, void* pArg2);   // 0x0000000140AF45C0
 Coords sub_0000000140AF4620(const Spec* pSpec, Unit* pUnit);   // 0x0000000140AF4620
-void* sub_0000000140AF46C0(Object_140AF46C0* pArg1, void* pArg2);   // 0x0000000140AF46C0
+UNIT* sub_0000000140AF46C0(Object_140AF46C0* pArg1, const bcFunction<UNIT*(int, int), 64>& fnFind);   // 0x0000000140AF46C0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 bool sub_0000000140AF4720(Object_140AF4720* pArg1, void* pArg2);   // 0x0000000140AF4720
 void* sub_0000000140AF4780(void* pArg1, void* pArg2, unsigned char nArg3, unsigned char nArg4);   // 0x0000000140AF4780
 bool MissileLinkIsValid(Object_140AF4810* pArg1);   // 0x0000000140AF4810
@@ -201,8 +200,6 @@ void sub_0000000140AF8240(UNIT* hMissile, int nArg2);   // 0x0000000140AF8240
 int sub_0000000140AF8310(UNIT* hMissile);   // 0x0000000140AF8310
 void* sub_0000000140AFCEE0(void* pArg1);   // 0x0000000140AFCEE0
 void sub_0000000140AFCF70(Object_140AFCF70* pArg1, Object_140AFCF70* pArg2, unsigned char nArg3);   // 0x0000000140AFCF70
-void* sub_0000000140AFCFA0(Object_140AFCFA0* pArg1, Object_140AFCFA0* pArg2, unsigned char nArg3);   // 0x0000000140AFCFA0
-void* sub_0000000140AFCFE0(Object_140AFCFE0_1* pArg1, Object_140AFCFE0_1* pArg2, Object_140AFCFE0* pArg3, unsigned char nArg4);   // 0x0000000140AFCFE0
 void* sub_0000000140AFD0F0(Object_140AFD0F0* pArg1, void* pArg2, Object_140AFD0F0* pArg3, unsigned char nArg4);   // 0x0000000140AFD0F0
 bool sub_0000000140AFD1C0(int nArg1);   // 0x0000000140AFD1C0
 int sub_0000000140AFD250(char* pArg1);   // 0x0000000140AFD250

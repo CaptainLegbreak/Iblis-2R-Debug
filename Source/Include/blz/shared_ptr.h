@@ -118,6 +118,7 @@ public:
     }
     void reset() { shared_ptr().swap(*this); }
     T* get() const { return this->m_ptr; }
+    T& operator*() const { return *m_ptr; }
     T* operator->() const { return this->m_ptr; }
     explicit operator bool() const { return this->m_ptr != nullptr; }
 

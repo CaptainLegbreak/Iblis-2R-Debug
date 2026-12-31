@@ -1,6 +1,7 @@
 #pragma once
 // The game's shared pointers, by what they point at. AudioInstance and StreamedFile are classes the program names; which pointer is whose is read
 // from the functions that hand it out. The other names are ours.
+#include "bc/function.h"
 #include "blz/shared_ptr.h"
 #include "blz/vector.h"
 
@@ -16,28 +17,35 @@ typedef blz::shared_ptr<UnitDefinition> UnitDefinitionPtr;
 typedef blz::shared_ptr<blz::vector<D2DesecrateConfigStrc>> DesecrateConfigPtr;
 typedef blz::shared_ptr<D2DamageRecords> DamageRecordPtr;
 
+// A path with its own room for the characters. The names of both are made up.
+struct Text_140335510;
+struct FilePathAllocator
+{
+    FilePathAllocator();                    // 0x0000000140335370
+};
+struct FilePath
+{
+    FilePath(const char* szPath, const FilePathAllocator& tAllocator = FilePathAllocator());   // 0x0000000140354F20
+    explicit FilePath(const Text_140335510& sPath);   // 0x0000000140426320
+    FilePath(const FilePath& tOther);       // 0x000000014052EE20
+    FilePath(FilePath&& tOther);            // 0x000000014052EDD0
+    ~FilePath();                            // 0x0000000140366EE0
+
+    void* _unk0x00[2];
+    char szPath[0xA8];                      // 0x10
+};
+
 // Asks for a file by its path. Streamer::FileRequest.
 struct FileRequest
 {
-    FileRequest(const char* szPath);        // 0x00000001403558F0
-    ~FileRequest();                         // 0x00000001404270D0
+    FileRequest(const char* szPath) : path(szPath) {}
+    FileRequest(const Text_140335510& sPath) : path(sPath) {}
+    FileRequest(const FilePath& tPath) : path(tPath) {}
 
-    void* _unk0x00[2];
-    char szPath[0xA8];                      // 0x10  the path's own room
-    unsigned char nPriority;                // 0xB8  100, unless the caller lowers it
-    unsigned char _unk0xB9;
-    short _unk0xBA;
-    int _unk0xBC;
-    unsigned char onLoaded;                 // 0xC0  what to call then; its first member
-    unsigned char _unk0xC1;
-    short _unk0xC2;
-    int _unk0xC4;
-    void* _unk0xC8[8];
-    unsigned char n108;                     // 0x108
-    unsigned char _unk0x109;
-    short _unk0x10A;
-    int _unk0x10C;
-    void* _unk0x110[4];
+    FilePath path;                          // 0x00
+    unsigned char nPriority = 100;          // 0xB8
+    bcFunction<void(const StreamedFilePtr&, int), 8> onLoaded;   // 0xC0  the number is the state it ended in; 3: loaded
+    bcFunction<void(const StreamedFilePtr&)> onChanged;   // 0x108  sets a flag for a reload; what it is given isn't known
 };
 struct Streamer
 {

@@ -1,5 +1,5 @@
 // Source/D2Client/Sound/SoundHdr.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 70 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 69 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/ProgramTypes.h"
@@ -14,11 +14,9 @@
 
 
 struct Array_140429660;
-struct Buffer;
 struct D2DynamicPathStrc;
 struct D2RLoadingStrc;
 struct D2UIWidgetStrc;
-struct Group_1404211E0_1;
 struct Item_140CB4170;
 struct Object_140421640_2;
 struct Object_140421A40_1;
@@ -34,8 +32,6 @@ struct Object_1404221E0_5;
 struct Object_1404226C0;
 struct Object_140422750;
 struct Object_140422860;
-struct Object_140422860_10;
-struct Object_140422860_4;
 struct Object_140422860_6;
 struct Object_140422AB0;
 struct Object_1404237C0;
@@ -66,7 +62,6 @@ struct Object_140429C90_1;
 struct Object_14042BA30;
 struct Object_140ADF620;
 struct Object_140ADF680;
-struct Object_141321170_1404270D0;
 struct Streamer;
 struct Text_140335510;
 struct sub_0000000149D3DCB0_Static;
@@ -78,11 +73,6 @@ struct Array_140429660
     unsigned long long nSize;               // 0x08
     unsigned long long nCapacity : 63;      // 0x10
     unsigned long long bFixed : 1;
-};
-struct Group_1404211E0_1
-{
-    unsigned char nLocal1;
-    unsigned char nLocal2;
 };
 struct Object_140425290_3
 {
@@ -159,12 +149,6 @@ struct Object_140422750
 struct Object_140422860
 {
     void* _unk0x00[2];
-};
-struct Object_140422860_10
-{
-};
-struct Object_140422860_4
-{
 };
 struct Object_140422860_6
 {
@@ -288,11 +272,6 @@ struct Object_14042BA30
     unsigned int an00[1];                   // 0x00
     char _unk0x04[0x9BC];
     int n9C0;                               // 0x9C0
-};
-struct Object_141321170_1404270D0
-{
-    ~Object_141321170_1404270D0();   // 0x00000001404270D0
-    void* _unk0x00[1];
 };
 struct Text_140335510
 {
@@ -885,9 +864,8 @@ static void sub_0000000140422860()
         sub_0000000140426BE0(&tLocal2, (void*)pLocal1);
         const Text_140335510& szPath3 = sub_0000000140924630(3, &tLocal2);
         Text_140335510 tLocal4 = sub_000000014376CC50("%s%s%s", c_str((void*)&szPath3), pLocal1, ".txt");
-        FileRequest tLocal5 = sub_0000000140426B60(&tLocal4);
-        Object_140422860_4 tLocal6 = {};
-        sub_0000000140423D70(&tLocal5.n108, &tLocal6);
+        FileRequest tLocal5(tLocal4);
+        tLocal5.onChanged = [](const StreamedFilePtr&) { g_00000001499524E0 = 1; };
         void* pLocal7 = sub_00000001419855E0();
         ((Streamer*)pLocal7)->Request(tLocal5, 1);
     }
@@ -897,9 +875,8 @@ static void sub_0000000140422860()
         sub_0000000140426BE0(&tLocal10, (void*)pLocal9);
         const Text_140335510& szPath11 = sub_0000000140924630(3, &tLocal10);
         Text_140335510 tLocal12 = sub_000000014376CC50("%s%s%s", c_str((void*)&szPath11), pLocal9, ".txt");
-        FileRequest tLocal13 = sub_0000000140426B60(&tLocal12);
-        Object_140422860_10 tLocal14 = {};
-        sub_0000000140423D20(&tLocal13.n108, &tLocal14);
+        FileRequest tLocal13(tLocal12);
+        tLocal13.onChanged = [](const StreamedFilePtr&) { g_00000001499524E1 = 1; };
         void* pLocal15 = sub_00000001419855E0();
         ((Streamer*)pLocal15)->Request(tLocal13, 1);
     }
@@ -1256,17 +1233,6 @@ void* sub_00000001404269A0(void* pArg1, int nArg2, int nArg3)
 {
     void* pLocal1 = pArg1;
     sub_0000000140426C30((Object_140426C30*)pLocal1, nArg2, nArg3);
-    return pArg1;
-}
-
-// 0x0000000140426B60
-void* sub_0000000140426B60(Object_140426B60* pArg1, void* pArg2)
-{
-    Object_140426B60* pLocal1 = pArg1;
-    sub_0000000140426320(pLocal1, pArg2);
-    pArg1->nB8 = 100;
-    sub_0000000140354FC0(&pArg1->nC0);
-    sub_0000000140354F90(&pArg1->n108);
     return pArg1;
 }
 

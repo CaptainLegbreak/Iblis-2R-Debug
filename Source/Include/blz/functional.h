@@ -1,6 +1,7 @@
 #pragma once
 // blz::bind: a callable together with the arguments it is called with. The names are those of Warcraft III's Debug symbols (blz 3.12.4).
-// Placeholders, reference wrappers and nested binds aren't written: this program's sources don't need them yet.
+// Reference wrappers and nested binds aren't written: this program's sources don't need them yet.
+#include "bc/utility.h"
 #include "blz/tuple.h"
 #include "blz/utility.h"
 
@@ -9,15 +10,30 @@ namespace blz
 template <class F, class... Args>
 decltype(auto) invoke(F&& f, Args&&... args) { return static_cast<F&&>(f)(blz::forward<Args>(args)...); }
 
-template <class T, class Tuple, bool IsReferenceWrapper, bool IsBind, bool IsPlaceholder>
+// Stand for the arguments of the call: _1 is the first.
+namespace placeholders
+{
+template <int I> struct _impl {};
+static const _impl<1> _1;
+}
+template <class T> struct _is_placeholder { static constexpr bool value = false; };
+template <int I> struct _is_placeholder<placeholders::_impl<I>> { static constexpr bool value = true; };
+template <int I> struct _is_placeholder<const placeholders::_impl<I>> { static constexpr bool value = true; };
+
+template <class T, class Tuple, bool IsPlaceholder, bool IsReferenceWrapper, bool IsBind>
 struct _selected_arg;
 template <class T, class Tuple>
 struct _selected_arg<T, Tuple, false, false, false>
 {
     static T& get(T& arg, Tuple&) { return arg; }
 };
+template <int I, class Tuple>
+struct _selected_arg<const placeholders::_impl<I>, Tuple, true, false, false>
+{
+    static decltype(auto) get(const placeholders::_impl<I>&, Tuple& args) { return blz::get<I - 1>(args); }
+};
 template <class T, class Tuple>
-T& _get_selected_arg(T& arg, Tuple& args) { return _selected_arg<T, Tuple, false, false, false>::get(arg, args); }
+decltype(auto) _get_selected_arg(T& arg, Tuple& args) { return _selected_arg<T, Tuple, _is_placeholder<T>::value, false, false>::get(arg, args); }
 
 template <class F, class... BoundArgs>
 class _bind_object
@@ -30,14 +46,14 @@ public:
     template <class... Args>
     decltype(auto) operator()(Args&&... args)
     {
-        return _call(make_index_sequence<sizeof...(BoundArgs)>(), blz::forward_as_tuple(blz::forward<Args>(args)...));
+        return _call(make_index_sequence<sizeof...(BoundArgs)>(), blz::forward_as_tuple(args...));
     }
 
 private:
     template <unsigned long long... I, class Tuple>
     decltype(auto) _call(index_sequence<I...>, Tuple&& args) { return blz::invoke(m_func, blz::_get_selected_arg(blz::get<I>(m_args), args)...); }
 
-    typename _remove_reference<F>::type m_func;
+    typename bcDecay<F>::type m_func;
     tuple<typename _remove_reference<BoundArgs>::type...> m_args;
 };
 template <class F, class... Args>

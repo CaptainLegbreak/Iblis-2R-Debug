@@ -19,8 +19,6 @@ struct D2AiParamStrc;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
 struct D2HirelingAttackStrc;
-struct D2MinionBindStrc;
-struct D2MinionFunctionStrc;
 struct D2MonStats2Txt;
 struct D2PetInfoStrc;
 struct D2SearchStrc;
@@ -178,19 +176,6 @@ struct D2HirelingAttackStrc
     short bInRange;                         // 0x00
     short nSkillSlot;                       // 0x02
     short nMode;                            // 0x04
-};
-struct D2MinionBindStrc
-{
-    void* ap00[3];                          // 0x00
-
-    D2MinionBindStrc(const D2MinionBindStrc& tOther);   // 0x0000000140EE7570
-};
-struct D2MinionFunctionStrc
-{
-    void* ap00[5];                          // 0x00
-
-    D2MinionFunctionStrc(D2MinionBindStrc tBind);   // 0x0000000140EE6D80
-    D2MinionFunctionStrc(const D2MinionFunctionStrc& tOther);
 };
 struct D2PetInfoStrc
 {
@@ -1097,7 +1082,6 @@ extern char g_0000000145D78FC8[];   // 0x0000000145D78FC8
 extern char g_0000000145D79130[];   // 0x0000000145D79130
 extern Object_140ED7250_4 g_0000000145D78FF0[];   // 0x0000000145D78FF0
 extern char g_0000000145D79180[];   // 0x0000000145D79180
-extern const unsigned char g_0000000145D783A3;   // 0x0000000145D783A3
 extern unsigned char g_0000000145D79198[];   // 0x0000000145D79198
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 extern int g_000000014A890E7C;   // 0x000000014A890E7C
@@ -1109,7 +1093,6 @@ void PARTY_IteratePartyMembersInSameLevel(D2GameStrc*, UNIT*, void (*)(void*, vo
 // iblis: differs the caller's types
 int sub_0000000140EDF890(Object_140EDF890* pArg1, UNIT* pArg2, UNIT* pArg3, Object_140EDF890_1* pArg4);   // 0x0000000140EDF890
 bool sub_0000000140EE2FB0(void* pArg1, UNIT* pArg2, Object_140EE2FB0** pArg3);   // 0x0000000140EE2FB0
-D2MinionBindStrc sub_0000000140EE72A0(void (*&&)(UNIT*, bool*), const unsigned char&, bool*&&);   // 0x0000000140EE72A0
 // iblis: differs the caller's types
 
 static void sub_0000000140EE0CE0(void* pArg1, void* pArg2, void* pArg3);
@@ -2558,8 +2541,8 @@ void AITHINK_Fn_PackAnimal(D2GameStrc* ptGame, UNIT* hUnit, D2AiTickStrc* ptTick
         return;
     }
     bool bDisturbed = false;
-    D2MinionBindStrc tBind = sub_0000000140EE72A0((void (*)(UNIT*, bool*))((void(*)(UNIT*, bool*))sub_0000000140ED5300), g_0000000145D783A3, &bDisturbed);
-    ((void(*)(UNIT*, D2MinionFunctionStrc))sub_0000000140CC47F0)(hUnit, tBind);
+    auto tBind = blz::bind(&sub_0000000140ED5300, blz::placeholders::_1, &bDisturbed);
+    sub_0000000140CC47F0(hUnit, tBind);
     if (AIUTIL_IsGettingHit(hUnit) || bDisturbed)
     {
         D2AiCmdStrc tCmd;

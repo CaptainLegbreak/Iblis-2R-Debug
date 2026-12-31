@@ -54,7 +54,6 @@ struct Object_140548D50;
 struct Object_140548D50_2;
 struct Object_140549BF0;
 struct Object_140549C30;
-struct Object_14054AB40;
 struct Object_14054BCC0;
 struct Object_14054BCC0_2;
 struct Object_1405F3310;
@@ -203,7 +202,6 @@ void* sub_0000000140548D50(Object_140548D50* pArg1, Object_140548D50_2* pArg2); 
 void* sub_0000000140548E50(Object_140541C30** pArg1, void* pArg2);   // 0x0000000140548E50
 bool sub_0000000140548F50(unsigned int* pArg1, int nArg2);   // 0x0000000140548F50
 bool sub_0000000140548F90(unsigned int nArg1, unsigned int* pArg2);   // 0x0000000140548F90
-void sub_00000001405494E0(Object_140548660** pArg1, void* pArg2, int nArg3);   // 0x00000001405494E0
 void sub_0000000140549BF0(Object_140549BF0* pArg1);   // 0x0000000140549BF0
 int sub_0000000140549C30(Object_140549C30* pArg1, int nArg2);   // 0x0000000140549C30
 void sub_0000000140549D70(void* pArg1, void* pArg2);   // 0x0000000140549D70
@@ -215,7 +213,8 @@ int sub_000000014054A400(UNIT* pArg1);   // 0x000000014054A400
 void* sub_000000014054A4C0(Object_14054A750* pArg1, void* pArg2, unsigned int nArg3);   // 0x000000014054A4C0
 int sub_000000014054A750(Object_14054A750* pArg1);   // 0x000000014054A750
 void* sub_000000014054A7E0(Object_14054A750* pArg1, void* pArg2);   // 0x000000014054A7E0
-void sub_000000014054AB40(Object_14054AB40* pArg1);   // 0x000000014054AB40
+void sub_000000014054AB40(Object_140548660& tGfx);   // 0x000000014054AB40
+// iblis: differs the verified tree passes a pointer; the lambda in it captures a reference
 void sub_000000014054ACD0(void* pArg1, int nArg2);   // 0x000000014054ACD0
 void sub_000000014054AD00(Object_140548660* pArg1, unsigned int nArg2, unsigned char nArg3);   // 0x000000014054AD00
 void* sub_000000014054ADC0(void* dest, void* source, void* pArg3, void* pArg4);   // 0x000000014054ADC0

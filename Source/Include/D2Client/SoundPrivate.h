@@ -1,4 +1,5 @@
 #pragma once
+#include "bc/function.h"
 #include "D2R/ProgramTypes.h"
 #include "D2R/SharedPointers.h"
 #include "D2Client/Types.h"
@@ -66,7 +67,6 @@ struct Object_14060BDB0;
 struct Object_14060BE10;
 struct Object_14060C320_1;
 struct Object_14060C470;
-struct Object_14060CF50;
 struct Object_140680A10;
 struct Object_1406C4930_1;
 struct Object_1406C4D90;
@@ -307,7 +307,6 @@ int sub_0000000140424150(void* pArg1, Object_140427D90* pArg2, Object_140424150*
 void* sub_0000000140424280(void* pArg1, Object_140427D90* pArg2, Object_140424280* pArg3);   // 0x0000000140424280
 void* sub_0000000140425290(Object_140425290* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140425290
 void* sub_00000001404269A0(void* pArg1, int nArg2, int nArg3);   // 0x00000001404269A0
-FileRequest sub_0000000140426B60(void* pArg2);   // 0x0000000140426B60
 void* sub_0000000140426C30(Object_140426C30* pArg1, int a, int b);   // 0x0000000140426C30
 void* sub_0000000140426CB0(Object_1403D44C0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140426CB0
 bool sub_00000001404271D0(void* pArg1, void* pArg2);   // 0x00000001404271D0
@@ -366,7 +365,6 @@ void* sub_0000000140608250(void* pArg1, void* pArg2, void* pArg3, void* pArg4, v
 void* sub_00000001406082E0(void* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x00000001406082E0
 void* sub_00000001406083F0(int* pArg1, void* pArg2);   // 0x00000001406083F0
 void* sub_0000000140608430(Object_140608430* pArg1, void* pArg2, void* pArg3);   // 0x0000000140608430
-bool sub_0000000140608580(void* pArg1, void* pArg2);   // 0x0000000140608580
 bool sub_00000001406085D0(void* pArg1, void* pArg2);   // 0x00000001406085D0
 void* sub_0000000140608690(void* pArg1, void* pArg2);   // 0x0000000140608690
 void* sub_0000000140608730(void* pArg1, void* pArg2);   // 0x0000000140608730
@@ -408,8 +406,6 @@ void* sub_000000014060C270(Object_14060C270_1* pArg1, Object_14060C270_1* pArg2)
 void* sub_000000014060C320(Object_14060C320* pArg1, Object_14060C320_1* pArg2);   // 0x000000014060C320
 void* sub_000000014060C380(Object_1403D4810* pArg1, Object_140602E10* pArg2);   // 0x000000014060C380
 void* sub_000000014060C470(Object_14060C470* pArg1, void* pArg2);   // 0x000000014060C470
-void* sub_000000014060CE40(void* pArg1, void* pArg2, unsigned long long nArg3, unsigned char nArg4);   // 0x000000014060CE40
-void sub_000000014060CF50(Object_14060CF50* pArg1, void* pArg2, void* pArg3);   // 0x000000014060CF50
 void sub_000000014060DE20(Array_14060DE20* pArray);   // 0x000000014060DE20
 void sub_000000014060E420(void* pArg1, void* pArg2);   // 0x000000014060E420
 void* sub_000000014060E870(Object_14060AB70* pArg1);   // 0x000000014060E870
@@ -455,7 +451,7 @@ bool sub_0000000140388CA0(unsigned char);   // 0x0000000140388CA0
 long long sub_000000014038F990(char*);   // 0x000000014038F990
 bool sub_00000001403975D0(void*);   // 0x00000001403975D0
 void* substr(Object_14039A230*, void*, unsigned long long, void*);   // 0x000000014039A230
-void* UnitGetFromId(int, int);   // 0x000000014039C750
+UNIT* UnitGetFromId(int, int);   // 0x000000014039C750
 UNIT* UnitGetControl(int);   // 0x000000014039CEC0
 void* CUNIT_GetUnitName(UNIT*);   // 0x000000014039EFD0
 bool sub_00000001403A5B70(bcErrorRecord*, const char*, ...);   // 0x00000001403A5B70
@@ -963,7 +959,8 @@ void sub_0000000140AE0BC0(int, int);   // 0x0000000140AE0BC0
 int sub_0000000140AE0C90(int);   // 0x0000000140AE0C90
 void* sub_0000000140AF44B0(void*, void*, unsigned char);   // 0x0000000140AF44B0
 void* sub_0000000140AF4620(void*, void*);   // 0x0000000140AF4620
-void* sub_0000000140AF46C0(Object_140AF46C0*, void*);   // 0x0000000140AF46C0
+UNIT* sub_0000000140AF46C0(Object_140AF46C0* pArg1, const bcFunction<UNIT*(int, int), 64>& fnFind);   // 0x0000000140AF46C0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 bool sub_0000000140AF4720(Object_140AF4720*, void*);   // 0x0000000140AF4720
 bool MissileLinkIsValid(Object_140AF4810*);   // 0x0000000140AF4810
 void* sub_0000000140AF4980(UNIT*);   // 0x0000000140AF4980

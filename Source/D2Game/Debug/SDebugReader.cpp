@@ -1,5 +1,5 @@
 // Source/D2Game/Debug/SDebugReader.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 21 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 20 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstdlib>
@@ -19,14 +19,10 @@ struct Array_140572060;
 struct Array_140DAFA20;
 struct D2DebugString;
 struct D2DebugWriter;
-struct DRLG_ROOM;
-struct D2InventoryStrc;
-struct D2MinionFunction;
 struct D2PetDebugData;
 struct D2StatArray;
 struct D2StatEntryStrc;
 struct D2DesecratedLevelStrc;
-struct D2WriteMinion;
 struct D2WriteStats;
 struct D2ZoneLevelStrc;
 struct Object_140B14680;
@@ -56,7 +52,6 @@ struct Object_140DADC00;
 struct Object_140DADCE0;
 struct Object_140DADCE0_2;
 struct Object_140DADCE0_3;
-struct Object_140DAE070;
 struct Object_140DAE210;
 struct D2LevelDifficultyStrc;
 struct D2UniqueModBoostStrc;
@@ -102,14 +97,6 @@ struct D2DebugWriter
     void WriteInt(const char* szName, int nValue, int nIndex);   // 0x0000000140B15870
     void WriteLong(const char* szName, long long nValue, int nIndex);   // 0x0000000140B158C0
 };
-struct D2MinionFunction
-{
-    void* ap00[5];                          // 0x00
-
-    D2MinionFunction(D2WriteMinion tWrite);   // 0x0000000140DACC10
-    D2MinionFunction(const D2MinionFunction& tOther);
-    ~D2MinionFunction();
-};
 struct D2PetDebugData
 {
     int32 index;                            // 0x00
@@ -129,13 +116,6 @@ struct D2StatArray
     unsigned long long size() const;   // 0x0000000140DAFF00
     D2StatEntryStrc* data();   // 0x0000000140DAFAA0
     D2StatEntryStrc& operator[](unsigned long long nIndex);   // 0x0000000140DAD8B0
-};
-struct D2WriteMinion
-{
-    D2DebugWriter* ptWriter;                // 0x00
-    int* pnCount;                           // 0x08
-
-    D2WriteMinion(D2DebugWriter& tWriter, int& nCount);   // 0x0000000140DAD1E0
 };
 struct D2WriteStats
 {
@@ -271,11 +251,6 @@ struct Object_140DADCE0_3
 {
     void* p00;                          // 0x00
 };
-struct Object_140DAE070
-{
-    void* p00;                              // 0x00
-    int* p08;                               // 0x08
-};
 struct Object_140DAE210
 {
     void* p00;                          // 0x00
@@ -319,11 +294,9 @@ static void sub_0000000140DAC1E0(void* pArg1, void* pArg2, void* pArg3, int nArg
 static void sub_0000000140DAC260(void* pArg1, void* pArg2, void* pArg3, int nArg4, int nArg5, int nArg6);
 static void sub_0000000140DADAC0(void** pArg1, D2DesecratedLevelStrc* pArg2, int nArg3);
 bool sub_0000000140DADCE0(Object_140DADCE0_3* pArg1, void* pArg2, void* pArg3, int nArg4);
-void sub_0000000140DAE070(Object_140DAE070* pArg1, UNIT* pArg2);
 static void sub_0000000140DAE210(Object_140DAE210* pArg1, const D2LevelDifficultyStrc* pArg2);
 static void sub_0000000140DAF190(Object_140DAB720* pArg1, void* pArg2, Object_140DAF190_5* pArg3);
 
-extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140DAA7F0
 void GAME_SendDebugData(Object_140DAA7F0_3* pArg1, void* pArg2, int nArg3, int nArg4, int nArg5)
@@ -496,8 +469,16 @@ static void sub_0000000140DAAB80_WriteUnit(D2GameStrc* ptGame, D2DebugWriter& tW
             tWriter.WriteInt("Party#BossClass", UnitGetClassEx(hOwner, __FILE__, __LINE__), -1);
             tWriter.WriteBool("Party#BossType", (unsigned char)UnitGetType(hOwner), -1);
             int nMinions = 0;
-            D2WriteMinion tWriteMinion(tWriter, nMinions);
-            sub_0000000140CC47F0(hUnit, tWriteMinion);
+            auto fnWriteMinion = [&tWriter, &nMinions](UNIT* hMinion)
+            {
+                ++nMinions;
+#line 276 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp"
+                tWriter.WriteInt("Party#MemberID", UnitGetIdEx(hMinion, __FILE__, __LINE__), nMinions);
+#line 277 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp"
+                tWriter.WriteInt("Party#MemberClass", UnitGetClassEx(hMinion, __FILE__, __LINE__), nMinions);
+                tWriter.WriteBool("Party#MemberType", (unsigned char)UnitGetType(hMinion), nMinions);
+            };
+            sub_0000000140CC47F0(hUnit, fnWriteMinion);
             tWriter.WriteInt("Party#Count", nMinions, -1);
         }
         else
@@ -783,24 +764,6 @@ bool sub_0000000140DADCE0(Object_140DADCE0_3* pArg1, void* pArg2, void* pArg3, i
         ((Array_140572060*)(&tLocal12))->Array_140572060::~Array_140572060();
     }
     return nLocal1 > 0;
-}
-
-// 0x0000000140DAE070
-void sub_0000000140DAE070(Object_140DAE070* pArg1, UNIT* pArg2)
-{
-    ++*pArg1->p08;
-    void* pLocal1 = pArg1->p00;
-    int nLocal2 = *pArg1->p08;
-    int nLocal3 = UnitGetIdEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp", 276);
-    sub_0000000140B15870(pLocal1, (void*)"Party#MemberID", nLocal3, nLocal2);
-    void* pLocal4 = pArg1->p00;
-    int nLocal5 = *pArg1->p08;
-    int nLocal6 = UnitGetClassEx(pArg2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Debug\\SDebugReader.cpp", 277);
-    sub_0000000140B15870(pLocal4, (void*)"Party#MemberClass", nLocal6, nLocal5);
-    void* pLocal7 = pArg1->p00;
-    int nLocal8 = *pArg1->p08;
-    unsigned char nLocal9 = UnitGetType(pArg2);
-    sub_0000000140B157D0(pLocal7, (void*)"Party#MemberType", nLocal9, nLocal8);
 }
 
 // 0x0000000140DAE210

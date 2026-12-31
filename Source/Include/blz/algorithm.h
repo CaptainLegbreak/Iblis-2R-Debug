@@ -4,6 +4,16 @@
 
 namespace blz
 {
+template <class I, class T>
+I find(I first, I last, const T& value)
+{
+    for (; first != last; ++first)
+    {
+        if (*first == value)
+            break;
+    }
+    return first;
+}
 template <class I, class O, class F>
 O transform(I first, I last, O result, F op)
 {

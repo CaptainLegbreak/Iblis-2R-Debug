@@ -16,6 +16,7 @@ class tuple<T, Rest...> : public tuple<Rest...>
 public:
     tuple(const tuple&) = default;
     tuple(tuple&&) = default;
+    explicit tuple(const T& value, const Rest&... rest) : tuple<Rest...>(rest...), m_value(value) {}
     template <class U, class... Us>
     explicit tuple(U&& value, Us&&... rest) : tuple<Rest...>(blz::forward<Us>(rest)...), m_value(blz::forward<U>(value)) {}
 

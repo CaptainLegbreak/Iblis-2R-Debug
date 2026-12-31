@@ -3,6 +3,7 @@
 // What the files of D2Client/UI/Widgets share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -83,7 +84,6 @@ struct Object_14055E3F0;
 struct Object_14055F7C0;
 struct Object_140560560;
 struct Object_140560E70;
-struct Object_140561180;
 struct Object_14057EBF0_2;
 struct Object_140656C00;
 struct Object_1406972D0;
@@ -1108,7 +1108,8 @@ void* sub_00000001408C2D20(ImageWidget* pArg1, void* pArg2);   // 0x00000001408C
 // InventoryItemManager.cpp
 void sub_000000014054C6E0(unsigned char* pArg1);   // 0x000000014054C6E0
 bool sub_000000014054C700();   // 0x000000014054C700
-void sub_000000014054C740(void* pArg1);   // 0x000000014054C740
+void sub_000000014054C740(blz::function<bool()> fnReady);   // 0x000000014054C740
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 int sub_000000014054C850(UNIT* pArg1);   // 0x000000014054C850
 void sub_000000014054C890(void* pArg1, void* pArg2, float fArg3, void* pArg4);   // 0x000000014054C890
 void* GetItemInCursor();   // 0x000000014054CA80
@@ -1182,7 +1183,6 @@ void* sub_0000000140556F70(Object_140556F70* pArg1, Object_140556F70_1* pArg2); 
 void* sub_0000000140557030(Object_140556F70* pArg1, Object_140557030_1* pArg2);   // 0x0000000140557030
 void* sub_0000000140557090(Object_140557090* pArg1, void** pArg2);   // 0x0000000140557090
 void* sub_0000000140557140(Object_140556F70* pArg1, Object_140557140_2* pArg2);   // 0x0000000140557140
-void* sub_0000000140557200(Object_1403430F0* pArg1);   // 0x0000000140557200
 void* sub_0000000140557280(Object_140557280* pArg1, void* pArg2, void* pArg3);   // 0x0000000140557280
 void* sub_00000001405572E0(S* p);   // 0x00000001405572E0
 void* sub_00000001405575A0(Object_1405575A0* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x00000001405575A0
@@ -1224,7 +1224,6 @@ bool sub_000000014055F850(void* pArg1, void* pArg2);   // 0x000000014055F850
 void sub_000000014055F8F0(void* pArg1, void* pArg2);   // 0x000000014055F8F0
 void sub_0000000140560560(Object_140560560* pArg1);   // 0x0000000140560560
 void* sub_0000000140560E70(Object_140560E70* pArg1, void* pArg2);   // 0x0000000140560E70
-void sub_0000000140561180(Object_140561180* pArg1);   // 0x0000000140561180
 void* sub_0000000140562320(Object_140557280* pArg1);   // 0x0000000140562320
 void sub_00000001405624E0(Object_14055D800* pArg1, void* pArg2);   // 0x00000001405624E0
 void sub_00000001405626A0(Object_1405626A0* pArg1, Object_1405626A0* pArg2);   // 0x00000001405626A0

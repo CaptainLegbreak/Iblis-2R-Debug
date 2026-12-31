@@ -5,6 +5,8 @@
 // What the files of D2Game/Ai share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
+#include "blz/functional.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -68,14 +70,6 @@ struct Object_140CC7020;
 struct Object_140CC81C0;
 struct Object_140CC8240_1;
 struct Object_140E8F560_5;
-struct Object_140E92B80;
-struct Object_140E93420;
-struct Object_140E93890;
-struct Object_140E93AB0;
-struct Object_140E93AB0_2;
-struct Object_140E91D10;
-struct Object_140E93C60;
-struct Object_140E94460;
 struct Object_140E992B0;
 struct Object_140E99490_1;
 struct Object_140E99930_1;
@@ -90,12 +84,8 @@ struct Object_140E9CE20;
 struct Object_140E9D400;
 struct Object_140EDE870;
 struct Object_140EB42D0_1;
-struct Object_140EB9760;
-struct Object_140EB9850;
-struct Object_140EB9850_2;
 struct Object_140EB9970;
 struct Object_140EB6F20;
-struct Object_140EB9D80;
 struct Object_140EBA020;
 struct Object_140EBA1E0;
 struct Object_140EBA360;
@@ -284,10 +274,7 @@ void sub_0000000140EB42D0(D2GameStrc* pArg1, void* pArg2, Object_140EB42D0_1* pA
 void sub_0000000140EB48A0(D2GameStrc* pArg1, UNIT* pArg2, void** pArg3);   // 0x0000000140EB48A0
 void AIBAAL_CountLivingMinions(UNIT* pUnit, UNIT* pSelf, int* pCount);   // 0x0000000140EB6EC0
 void AIBAAL_SpawnUberBaalMinion(void* pArg1, void* pArg2);   // 0x0000000140EB7D30
-void sub_0000000140EB9760(Object_140EB9760* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140EB9760
-void* sub_0000000140EB9850(Object_140EB9850* pArg1, Object_140EB9850_2* pArg2);   // 0x0000000140EB9850
 void* sub_0000000140EB9970(Object_140EB9970* pArg1, Object_140EB6F20* pArg2);   // 0x0000000140EB9970
-void* sub_0000000140EB9D80(void* pArg1, Object_140EB9D80* pArg2);   // 0x0000000140EB9D80
 
 // AiColossal.cpp
 void sub_0000000140E96DC0(D2GameStrc* pArg1);   // 0x0000000140E96DC0
@@ -339,7 +326,8 @@ UNIT* AIGENERAL_GetMinionOwner(UNIT* pArg1);   // 0x0000000140CC44A0
 void sub_0000000140CC4520(UNIT* pArg1, int* pArg2, int* pArg3);   // 0x0000000140CC4520
 void sub_0000000140CC45A0(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6);   // 0x0000000140CC45A0
 void AIGENERAL_AllocMinionList(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3);   // 0x0000000140CC4750
-void sub_0000000140CC47F0(UNIT* pArg1, void* pArg2);   // 0x0000000140CC47F0
+void sub_0000000140CC47F0(UNIT* pArg1, blz::function<void(UNIT*)> f);   // 0x0000000140CC47F0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140CC48E0(UNIT* pArg1);   // 0x0000000140CC48E0
 void sub_0000000140CC4A10(void* pArg1, void* pArg2);   // 0x0000000140CC4A10
 void AIGENERAL_FreeMinionList(UNIT* pArg1);   // 0x0000000140CC4A70
@@ -347,7 +335,8 @@ void AIGENERAL_GetAiControlInfo(UNIT* pArg1, int* pArg2, int* pArg3, int* pArg4,
 void sub_0000000140CC4CD0(void* pArg1, UNIT* pArg2, int nArg3, int nArg4, int nArg5, int nArg6, void* pArg7);   // 0x0000000140CC4CD0
 void sub_0000000140CC4D70(void* pArg1, void* pArg2);   // 0x0000000140CC4D70
 int sub_0000000140CC4DE0(void* pArg1, UNIT* pArg2);   // 0x0000000140CC4DE0
-void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3);   // 0x0000000140CC4F20
+void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, bcFunction<void(UNIT*), 64> f);   // 0x0000000140CC4F20
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 int sub_0000000140CC5010(void* pArg1);   // 0x0000000140CC5010
 void sub_0000000140CC5060(D2GameStrc* pArg1, UNIT* pArg2);   // 0x0000000140CC5060
 void sub_0000000140CC5110(D2GameStrc* pArg1, UNIT* pArg2, D2AiCmdStrc* pArg3);   // 0x0000000140CC5110
@@ -717,16 +706,6 @@ void AIUTIL_ToggleAiControlFlag(D2AiControlStrc* pArg1, unsigned short nArg2, in
 int AIUTIL_HasClearMissilePath(UNIT* pArg1, UNIT* pArg2);   // 0x0000000140E90600
 int AIUTIL_IsGettingHit(UNIT* pArg1);   // 0x0000000140E90660
 int AiHasSkill(UNIT* pArg1, int nArg2);   // 0x0000000140E906A0
-void* sub_0000000140E92B80(Object_140E92B80* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6);   // 0x0000000140E92B80
-void* sub_0000000140E92CB0(Object_140E92B80* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140E92CB0
-void* sub_0000000140E92E90(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7);   // 0x0000000140E92E90
-void sub_0000000140E93420(Object_140E93420* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140E93420
-void* sub_0000000140E93710(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8);   // 0x0000000140E93710
-void* sub_0000000140E93890(Object_140E93890* pArg1);   // 0x0000000140E93890
-void* sub_0000000140E93AB0(Object_140E93AB0* pArg1, Object_140E93AB0_2* pArg2);   // 0x0000000140E93AB0
-void* sub_0000000140E93B20(Object_140E91D10* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5, void* pArg6, void* pArg7, void* pArg8);   // 0x0000000140E93B20
-void* sub_0000000140E93C60(Object_140E93C60* pArg1, Object_140E91D10* pArg2);   // 0x0000000140E93C60
-void* sub_0000000140E94460(void* pArg1, Object_140E94460* pArg2);   // 0x0000000140E94460
 
 // outside the folder
 void* Min(void*, void*);   // 0x0000000140344000
@@ -991,7 +970,6 @@ void sub_0000000140CC41C0(void*, void*);   // 0x0000000140CC41C0
 void* sub_0000000140CC4280(void*);   // 0x0000000140CC4280
 void* sub_0000000140CC6330(void*, void*);   // 0x0000000140CC6330
 void sub_0000000140CC6560(void*, void*);   // 0x0000000140CC6560
-void Free(void*, void*);   // 0x0000000140CC65F0
 void sub_0000000140CC66B0(void*, void*);   // 0x0000000140CC66B0
 void* sub_0000000140CC67F0(void*);   // 0x0000000140CC67F0
 void* sub_0000000140CC6880(void*);   // 0x0000000140CC6880

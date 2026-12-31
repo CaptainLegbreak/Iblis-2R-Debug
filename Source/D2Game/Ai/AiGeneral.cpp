@@ -1,5 +1,5 @@
 // Source/D2Game/Ai/AiGeneral.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 41 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 40 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -18,13 +18,11 @@ struct Buffer_140077640;
 struct D2MapAIStrc;
 struct D2MinionStrc;
 struct D2PoolStrc;
-struct IAllocator;
 struct Object_140CC4310;
 struct Object_140CC45A0;
 struct Object_140CC4750;
 struct Object_140CC4DE0;
 struct Object_140CC4DE0_1;
-struct Object_140CC5060;
 struct D2AiCmdStrc;
 struct Object_140CC5260_1;
 struct Object_140CC5440;
@@ -61,10 +59,6 @@ struct Object_140CC45A0
 struct Object_140CC4DE0
 {
     void* _unk0x00[2];
-};
-struct Object_140CC5060
-{
-    void* _unk0x00[66];
 };
 struct Object_140CC5260_1
 {
@@ -127,10 +121,8 @@ static void sub_0000000140CC5800(void* pArg1, Object_140CC4310* pArg2);
 static void AIGENERAL_ChangeLeader(UNIT* hUnit, D2AiControlStrc* ptAiControl);
 static bool sub_0000000140CC5AF0(void* pArg1, void* pArg2);
 static void* sub_0000000140CC6AE0(int* pArg1, int* pArg2, void* pArg3);
-void sub_0000000140CC7060(D2GameStrc** pArg1, UNIT* pArg2);
 static bool sub_0000000140CC71A0(Object_140CC71A0* pArg1, int nArg2);
 
-extern "C" void* memcpy(void*, const void*, unsigned long long);
 
 // 0x0000000140CC4310
 void sub_0000000140CC4310(void* pArg1, Object_140CC4310* pArg2)
@@ -275,19 +267,13 @@ void AIGENERAL_AllocMinionList(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3)
 }
 
 // 0x0000000140CC47F0
-void sub_0000000140CC47F0(UNIT* pArg1, void* pArg2)
+void sub_0000000140CC47F0(UNIT* pArg1, blz::function<void(UNIT*)> f)
 {
     UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg1);
     if (!pLocal1)
-    {
-        sub_0000000140735290(pArg2);
         return;
-    }
     if (UnitGetType(pLocal1) != 1)
-    {
-        sub_0000000140735290(pArg2);
         return;
-    }
     D2AiControlStrc* pLocal2 = CMNACCESS_GetMonsterUnk30(pLocal1);
     D2GameStrc* pLocal3 = pLocal2->ptGame;
     D2MinionStrc* pLocal4 = (*(D2MinionStrc**)&pLocal2->ptParty);
@@ -296,10 +282,9 @@ void sub_0000000140CC47F0(UNIT* pArg1, void* pArg2)
         D2MinionStrc* pLocal5 = pLocal4->pNext;
         UNIT* pLocal6 = SUNIT_GetServerUnit(pLocal3, 1, pLocal4->nGUID);
         if (pLocal6)
-            sub_0000000140735840(pArg2, pLocal6);
+            f(pLocal6);
         pLocal4 = pLocal5;
     }
-    sub_0000000140735290(pArg2);
 }
 
 // 0x0000000140CC48E0
@@ -331,7 +316,7 @@ void sub_0000000140CC48E0(UNIT* pArg1)
             sub_0000000140CC45A0((D2GameStrc*)pLocal4, (UNIT*)pLocal6, -1, 1, 0, 0);
         }
         void* pLocal7 = sub_0000000141A00380();
-        Free(pLocal7, pLocal3);
+        ((D2PoolStrc*)pLocal7)->Free(pLocal3);
         pLocal3 = (Object_140CC4750*)pLocal5;
     }
 }
@@ -344,7 +329,7 @@ void sub_0000000140CC4A10(void* pArg1, void* pArg2)
     {
         void* pLocal2 = pLocal1->p08;
         void* pLocal3 = sub_0000000141A00380();
-        Free(pLocal3, pLocal1);
+        ((D2PoolStrc*)pLocal3)->Free(pLocal1);
         pLocal1 = (Object_140CC4750*)pLocal2;
     }
 }
@@ -374,7 +359,7 @@ void AIGENERAL_FreeMinionList(UNIT* pArg1)
             if (pLocal7)
                 sub_0000000140CC45A0(pLocal6, (UNIT*)pLocal7, -1, 1, 0, 0);
             void* pLocal8 = sub_0000000141A00380();
-            Free(pLocal8, pLocal3);
+            ((D2PoolStrc*)pLocal8)->Free(pLocal3);
             break;
         }
         pLocal4 = pLocal3;
@@ -460,21 +445,17 @@ struct List_140CC7920
 };
 
 // 0x0000000140CC4F20
-void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, void* pArg3)
+void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, bcFunction<void(UNIT*), 64> f)
 {
     D2AiControlStrc* pLocal1 = CMNACCESS_GetMonsterUnk30(pArg2);
     if (!pLocal1)
-    {
-        sub_0000000140CC6F30(pArg3);
         return;
-    }
     for (int nLocal5 : *(List_140CC7920*)&pLocal1->n88)
     {
         UNIT* pLocal6 = SUNIT_GetServerUnit(pArg1, 1, nLocal5);
         if (sub_0000000140CC5AF0(pArg2, pLocal6))
-            sub_0000000140CC7270(pArg3, pLocal6);
+            f(pLocal6);
     }
-    sub_0000000140CC6F30(pArg3);
 }
 
 // 0x0000000140CC5010
@@ -495,12 +476,7 @@ void sub_0000000140CC5060(D2GameStrc* pArg1, UNIT* pArg2)
         return;
     if (!sub_0000000140CC5010(pArg2))
         return;
-    Object_140CC5060 tLocal1;
-    Object_140CC5060* pLocal2 = &tLocal1;
-    void* pLocal3;
-    void* pLocal4 = sub_0000000140CC6330(pLocal2, sub_0000000140CC6C30(&pLocal3, &pArg1));
-    D2GameStrc* pLocal5 = pArg1;
-    sub_0000000140CC4F20(pLocal5, pArg2, pLocal4);
+    sub_0000000140CC4F20(pArg1, pArg2, [pArg1](UNIT* hPet) { SUNITDMG_KillMonster(pArg1, hPet, 0, 1); });
     sub_0000000140CC4DE0(pArg1, pArg2);
 }
 
@@ -867,12 +843,6 @@ void sub_0000000140CC7020(Object_140CC7020* pArg1)
 {
     FreeBuffer_140077640((Buffer_140077640*)(&pArg1->n88));
     sub_0000000140CC7000(&pArg1->n20);
-}
-
-// 0x0000000140CC7060
-void sub_0000000140CC7060(D2GameStrc** pArg1, UNIT* pArg2)
-{
-    SUNITDMG_KillMonster(*pArg1, pArg2, nullptr, 1);
 }
 
 // 0x0000000140CC71A0

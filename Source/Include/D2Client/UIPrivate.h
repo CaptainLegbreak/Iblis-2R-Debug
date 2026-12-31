@@ -4,6 +4,7 @@
 // What the files of D2Client/UI share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -17,6 +18,8 @@
 enum class GameVersion : unsigned char { Invalid = 0, Classic = 1, First = Classic, Expansion = 2, Garden = 3, Last = Garden };
 enum D2C_UnitTypes { UNIT_PLAYER, UNIT_MONSTER, UNIT_OBJECT, UNIT_MISSILE, UNIT_ITEM, UNIT_TILE, UNIT_ROOMTILE = UNIT_TILE, NUM_UNITTYPE };
 enum class E8 : unsigned char {};
+enum LootFilterRarity : int;                // a rule's "equipmentRarity"; the names of both are made up
+enum LootFilterQuality : int;               // a rule's "equipmentQuality"
 
 struct HashMap_140474F70
 {
@@ -452,12 +455,13 @@ void* sub_00000001406F2C60(Object_14046E6A0* pArg1, D2Record1403C3FE0Strc* pArg2
 void sub_00000001406F2FB0(void* pArg1, void* pArg2, void* pArg3);   // 0x00000001406F2FB0
 bool sub_00000001406F3B50(void* pArg1, void* pArg2);   // 0x00000001406F3B50
 bool sub_00000001406F3C50(void* pArg1, Object_14046E160* pArg2);   // 0x00000001406F3C50
-bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70* pArg2);   // 0x00000001406F3EF0
-void sub_00000001406F68E0(Object_1403DC950* pArg1, Object_1406F68E0** pArg2, void* pArg3);   // 0x00000001406F68E0
+bool sub_00000001406F3EF0(Object_14035E5A0* pArg1, Object_140471D70& tRule);   // 0x00000001406F3EF0
+// iblis: differs the verified tree passes a pointer; the lambdas in it capture a reference
+void sub_00000001406F68E0(Object_1403DC950* pArg1, Object_1406F68E0** pArg2, const blz::function<void(LootFilterRarity)>& fnAdd);   // 0x00000001406F68E0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_00000001406F7010(void* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x00000001406F7010
 void* sub_00000001406F79B0(Object_140349160* pArg1, int nArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x00000001406F79B0
 void* sub_00000001406F8890(Object_140471D70* pArg1);   // 0x00000001406F8890
-void sub_00000001406F9770(Object_1406F9770* pArg1, int nArg2);   // 0x00000001406F9770
 bool sub_00000001406FA0A0(Object_140354340* pArg1);   // 0x00000001406FA0A0
 void* sub_00000001406FA240(void* pArg1, int nArg2);   // 0x00000001406FA240
 char* sub_00000001406FA4C0(sub_00000001406FA4C0_Object* pObject);   // 0x00000001406FA4C0
@@ -2213,7 +2217,8 @@ void* sub_00000001406F1F60();   // 0x00000001406F1F60
 void* sub_00000001406F21C0();   // 0x00000001406F21C0
 void* sub_00000001406F6200(void*, void*);   // 0x00000001406F6200
 void* sub_00000001406F6310(void*, void*);   // 0x00000001406F6310
-void sub_00000001406F6AA0(void*, void*, void*);   // 0x00000001406F6AA0
+void sub_00000001406F6AA0(void*, void*, const blz::function<void(LootFilterQuality)>&);   // 0x00000001406F6AA0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_00000001406F6E40(void*, void*, void*, int);   // 0x00000001406F6E40
 void sub_00000001406F7270(void*, void*, void*, void*, void*);   // 0x00000001406F7270
 void* sub_00000001406F7870(void*, void*);   // 0x00000001406F7870

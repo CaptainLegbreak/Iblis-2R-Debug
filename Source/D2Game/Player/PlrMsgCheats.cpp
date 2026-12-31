@@ -1,5 +1,5 @@
 // Source/D2Game/Player/PlrMsgCheats.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 191 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 190 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -167,7 +167,6 @@ struct Object_140BBA980;
 struct Object_140BBF430;
 struct Object_140BBF480;
 struct Object_140B313C0_1;
-struct Object_140BBF600;
 struct Object_140BBF6D0;
 struct Object_140BBF8D0;
 struct Object_140BBF8D0_1;
@@ -178,7 +177,6 @@ struct Object_140BBF920_2;
 struct Object_140BBFBA0;
 struct Object_1409BCE30_1;
 struct Object_140BBFBA0_2;
-struct Object_140BC0040;
 struct Object_140BC0770;
 struct Object_140BC0AC0;
 struct Object_140BC0D00;
@@ -858,12 +856,6 @@ struct Object_140BBF480
     char _unk0x04[0x4];
     unsigned char n08;                  // 0x08
 };
-struct Object_140BBF600
-{
-    Object_140BBF600(Object_140BC2BD0);   // 0x0000000140BBF600
-    Object_140BBF600(const Object_140BBF600&);
-    void* _unk0x00[5];
-};
 struct Object_140BBF6D0
 {
     char _unk0x00[0xF8];
@@ -897,10 +889,6 @@ struct Object_140BBFBA0
 struct Object_140BBFBA0_2
 {
     char _unk0x00[0x100];
-};
-struct Object_140BC0040
-{
-    char _unk0x00[0xC];
 };
 struct Object_140BC0AC0
 {
@@ -1032,6 +1020,8 @@ struct Object_140BC2BD0
 {
     Object_140BC2BD0(unsigned char&, void**, int*, int*, void**, Object_140BC0E40_1*, void**, int*, int*, void**);   // 0x0000000140BC0E40
     // iblis: differs the closure's own constructor: what a lambda captures
+    bool operator()() const;   // 0x0000000140BC20D0
+    // iblis: differs the closure's own body; the lambda around this one has no source yet, so it can't be written in place
     long long _unk0x00[32];
 };
 struct Object_140BC2BD0_1
@@ -6654,12 +6644,6 @@ void sub_0000000140BBFF10(void* pArg1, void* pArg2)
     ((void(*)(void*, void*, int))SStrCopySafe)(pArg1, pArg2, 80);
 }
 
-// 0x0000000140BC0040
-void* sub_0000000140BC0040(Object_140BC0040* pArg1, Object_140BC0040* pArg2, unsigned char nArg3)
-{
-    return (void*)(pArg2 - pArg1);
-}
-
 // 0x0000000140BC01E0
 int sub_0000000140BC01E0(void* pArg1)
 {
@@ -7041,7 +7025,7 @@ bool sub_0000000140BC2BD0(Object_140BC2BD0_1* pArg1, unsigned char nArg2)
         }
         if (nLocal1)
         {
-            sub_000000014054C740(Object_140BBF600(Object_140BC2BD0{ nLocal1, (void**)(&pArg1->n00), (int*)(&pArg1->n08), (int*)(&pArg1->n0C), (void**)(&pArg1->n10), (Object_140BC0E40_1*)(&pArg1->n18), (void**)(&pArg1->nE0), (int*)(&pArg1->nE8), (int*)(&pArg1->nEC), (void**)(&pArg1->nF0) }));
+            sub_000000014054C740(Object_140BC2BD0{ nLocal1, (void**)(&pArg1->n00), (int*)(&pArg1->n08), (int*)(&pArg1->n0C), (void**)(&pArg1->n10), (Object_140BC0E40_1*)(&pArg1->n18), (void**)(&pArg1->nE0), (int*)(&pArg1->nE8), (int*)(&pArg1->nEC), (void**)(&pArg1->nF0) });
         }
     }
     return true;

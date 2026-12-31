@@ -1,5 +1,5 @@
 // Source/D2Client/Engine/Gfx.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 134 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 131 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -105,8 +105,6 @@ struct Object_140548A60_1;
 struct Object_140548D50;
 struct Object_140548D50_1;
 struct Object_140548D50_2;
-struct Object_140548FD0;
-struct Object_1405492A0;
 struct Object_140549BF0;
 struct Object_140549C30;
 struct Object_140549E70;
@@ -114,7 +112,6 @@ struct Object_14054A4C0;
 struct Object_14054A4C0_1;
 struct Object_14054A4C0_5;
 struct Object_14054A7E0_1;
-struct Object_14054AB40;
 struct Object_14054ADC0;
 struct Object_14054B060_1;
 struct Object_14054BCC0;
@@ -702,17 +699,6 @@ struct Object_140548D50_2
     int n450;                           // 0x450
     int n454;                           // 0x454
 };
-struct Object_140548FD0
-{
-    void* p00;                          // 0x00
-    void* p08;                          // 0x08
-};
-struct Object_1405492A0
-{
-    void* p00;                              // 0x00
-    int* p08;                               // 0x08
-    int* p10;                               // 0x10
-};
 struct Object_140549BF0
 {
     char _unk0x00[0x8];
@@ -741,11 +727,6 @@ struct Object_14054A4C0_5
 struct Object_14054A7E0_1
 {
     char _unk0x00[0x4];
-};
-struct Object_14054AB40
-{
-    char _unk0x00[0x18];
-    unsigned char n18;                      // 0x18
 };
 struct Object_14054ADC0
 {
@@ -865,8 +846,6 @@ static int sub_0000000140542F50(UNIT* pArg1, int nArg2);
 static void sub_0000000140542FD0(Object_14053EBF0* pArg1);
 static void sub_00000001405430C0(unsigned char nArg1, void* pArg2, int nArg3, int nArg4, Object_1405430C0_4* pArg5, void* pArg6, void* pArg7);
 static void sub_0000000140543590(unsigned char nArg1, void* pArg2, int nArg3, Object_140543590_1* pArg4, int nArg5);
-void sub_0000000140548FD0(Object_140548FD0* pArg1, ...);
-void sub_00000001405492A0(Object_1405492A0* pArg1, ...);
 
 extern "C" unsigned long long strlen(const char*);
 extern "C" char* __cdecl _strlwr(char*);
@@ -4263,43 +4242,6 @@ bool sub_0000000140548F90(unsigned int nArg1, unsigned int* pArg2)
     return nArg1 < *pArg2;
 }
 
-// 0x0000000140548FD0
-void sub_0000000140548FD0(Object_140548FD0* pArg1, ...)
-{
-    void* pLocal1 = sub_0000000140547950(pArg1->p00, (void*)"Could not add cof file: %s", pArg1->p08);
-    ((void(*)(void*, void*))sub_0000000140546760)(g_00000001499661D0, &pLocal1);
-}
-
-// 0x00000001405492A0
-void sub_00000001405492A0(Object_1405492A0* pArg1, ...)
-{
-    void* pLocal1 = sub_0000000140547950(pArg1->p00, (void*)"[GFX.CPP] Mode (%i) is not used by monster (%i)", *pArg1->p08, *pArg1->p10);
-    ((void(*)(void*, void*))sub_0000000140546760)(g_0000000149966140, &pLocal1);
-}
-
-// 0x00000001405494E0
-void sub_00000001405494E0(Object_140548660** pArg1, void* pArg2, int nArg3)
-{
-    int nLocal1 = 1;
-    int nLocal2 = 2;
-    if (!sub_00000001405473D0(&(*pArg1)->n18, &nLocal1, &nLocal2, 5, 5))
-        return;
-    if (nArg3 == 3)
-    {
-        Object_140548660* pLocal3 = *pArg1;
-        unsigned char nLocal4 = g_0000000145C24882;
-        unsigned char nLocal5 = nLocal4;
-        int nLocal6 = (int)sub_000000014054A7C0((*(StreamedFilePtr*)pArg2).get());
-        sub_000000014054AD00((Object_140548660*)pLocal3, nLocal6, nLocal5);
-        long long nLocal7 = (unsigned long long)(unsigned int)sub_000000014054B000(&(*pArg1)->n00);
-        void* pLocal8 = sub_000000014049AB90((*(StreamedFilePtr*)pArg2).get());
-        void* pLocal9 = sub_0000000140549D30(&(*pArg1)->n00);
-        memcpy(pLocal9, pLocal8, nLocal7);
-    }
-    int nLocal10 = 3;
-    sub_00000001405475B0(&(*pArg1)->n18, (Object_1405475B0*)(&nLocal10));
-}
-
 // 0x0000000140549BF0
 void sub_0000000140549BF0(Object_140549BF0* pArg1)
 {
@@ -4473,14 +4415,33 @@ void* sub_000000014054A7E0(Object_14054A750* pArg1, void* pArg2)
 }
 
 // 0x000000014054AB40
-void sub_000000014054AB40(Object_14054AB40* pArg1)
+void sub_000000014054AB40(Object_140548660& tGfx)
 {
     int nLocal1 = 1;
-    sub_00000001405475B0(&pArg1->n18, (Object_1405475B0*)(&nLocal1));
+    sub_00000001405475B0(&tGfx.n18, (Object_1405475B0*)(&nLocal1));
     FileRequest tLocal2("data/global/allcofs.bin");
     tLocal2.nPriority = 0;
-    void* pLocal4;
-    sub_00000001405463F0(&tLocal2.onLoaded, sub_0000000140548120(&pLocal4, pArg1));
+    tLocal2.onLoaded = [&tGfx](const StreamedFilePtr& hFile, int nStatus)
+    {
+        int nLocal1 = 1;
+        int nLocal2 = 2;
+        if (!sub_00000001405473D0(&tGfx.n18, &nLocal1, &nLocal2, 5, 5))
+            return;
+        if (nStatus == 3)
+        {
+            Object_140548660* pLocal3 = &tGfx;
+            unsigned char nLocal4 = g_0000000145C24882;
+            unsigned char nLocal5 = nLocal4;
+            int nLocal6 = (int)sub_000000014054A7C0(hFile.get());
+            sub_000000014054AD00((Object_140548660*)pLocal3, nLocal6, nLocal5);
+            long long nLocal7 = (unsigned long long)(unsigned int)sub_000000014054B000(&tGfx.n00);
+            void* pLocal8 = sub_000000014049AB90(hFile.get());
+            void* pLocal9 = sub_0000000140549D30(&tGfx.n00);
+            memcpy(pLocal9, pLocal8, nLocal7);
+        }
+        int nLocal10 = 3;
+        sub_00000001405475B0(&tGfx.n18, (Object_1405475B0*)(&nLocal10));
+    };
     sub_00000001419855E0()->Request(tLocal2, 1);
 }
 

@@ -8,6 +8,7 @@
 #include "D2Common/CmnAccess.h"
 #include "Fog/NarrowCast.h"
 #include "intrin.h"
+#include "D2Common/CallbackList.h"
 #include "D2Common/StatsPrivate.h"
 #include "D2R/Records.h"
 #include "D2Common/Types.h"
@@ -16,21 +17,16 @@
 #define MAX_STATES 511
 #define STAT_MAKE(nStatId, nLayer) (((nStatId) << 16) + (nLayer))
 
-struct ACT;
-struct Array_140921520;
 struct TStats;
 struct D2StatEntryStrc;
 struct D2StatListExStrc;
 struct UNIT;
-struct Element_140921520;
 struct ItemStatCostTxt;
 struct Object_140911120_1;
 struct Object_1409116E0_3;
 struct Object_140911E50;
-struct Object_140912620;
 struct Object_140913940_2;
 struct Object_140914E60;
-struct Object_1409151A0;
 struct Object_1409156D0_2;
 struct Object_140915DB0_1;
 struct Object_140915DB0_4;
@@ -41,49 +37,28 @@ struct Object_140917280;
 struct Object_140917400_2;
 struct Object_140917570_1;
 struct D2ItemStatCostTxt;
-struct Object_140917C80;
 struct Object_140917ED0_2;
 struct Object_140918E60;
 struct Object_140918E60_2;
 struct Object_140919D10_1;
 struct Object_14091C690;
-struct Object_14091D3F0;
 struct Object_14091D4E0;
 struct Object_14091D5B0;
 struct Object_14091DE30;
 struct Object_14091E680;
 struct Object_14091E680_1;
 struct Object_1409212C0;
-struct Object_1409229A0_1;
 struct Object_14379ECC0;
 
 enum class Byte : unsigned char {};
 
 typedef void (*Fn_140913260)(void*, int, int, void*, short);
 typedef void (*Fn_1409133C0)(void*, int, int, void*, short);
-struct Array_140921520
-{
-    Element_140921520* pData;                   // 0x00
-    unsigned long long nSize;                   // 0x08
-    unsigned long long nCapacity : 63;          // 0x10
-    unsigned long long bFixed : 1;
-};
 struct D2StatEntryStrc
 {
     int nLayerStat;                         // 0x00
     int nValue;                             // 0x04
     unsigned char n08;                      // 0x08
-};
-struct Element_140921520
-{
-    char aData[0xA0];
-};
-struct Object_140912620
-{
-    void* p00;                              // 0x00
-    int n08;                                // 0x08
-    int n0C;                                // 0x0C
-    void* _unk0x10;
 };
 struct Object_140911120_1
 {
@@ -203,10 +178,6 @@ struct Object_1409212C0
     char _unk0x00[0x88];
     int n88;                            // 0x88
 };
-struct Object_1409229A0_1
-{
-    char _unk0x00[0xA0];
-};
 struct sub_0000000140915D60_Owner
 {
     void* n00;                              // 0x00
@@ -249,9 +220,6 @@ static void* sub_000000014091D680(D2StatStrc* pArg1, D2StatStrc* pArg2, int* pAr
 static bool sub_000000014091EF40(int* pArg1, int* pArg2);
 static bool sub_000000014091F310(void* pArg1, D2StatStrc* pArg2, int nArg3);
 
-extern "C" void* memset(void*, int, unsigned long long);
-D2ItemStatCostTxt* ITEMS_GetItemStatCostTxtRecord(unsigned char nDataFlag, int nStatId);
-int STATLIST_GetBaseStat(TStats* pStatList, int nLayer_StatId, D2ItemStatCostTxt* pItemStatCostTxtRecord);
 
 // 0x0000000140910DA0
 void sub_0000000140910DA0(void* hUnit, int nArg2, void* pArg3, void* pArg4)
@@ -669,12 +637,11 @@ void STATLIST_SetUnitStat(UNIT* hUnit, int nArg2, int nArg3, unsigned short nArg
         sub_0000000140917400(nLocal2, (D2StatListExStrc*)UNITS_GetStatListEx(hUnit), ((int)((nArg2 << 16) + (nArg4 & 0xFFFF))));
         if (nArg3 > nLocal1)
         {
-            Object_140912620 tLocal4;
-            tLocal4.p00 = hUnit;
-            tLocal4.n08 = nArg2;
-            tLocal4.n0C = nArg3 - nLocal1;
-            void* pLocal5 = sub_00000001403B12F0((Object_1403B12F0*)sub_0000000140A2E750());
-            sub_00000001409211E0(pLocal5, &tLocal4);
+            StatRaised tRaised;
+            tRaised.hUnit = hUnit;
+            tRaised.stat = nArg2;
+            tRaised.nAmount = nArg3 - nLocal1;
+            ((StatRaisedCallbacks*)sub_00000001403B12F0((Object_1403B12F0*)sub_0000000140A2E750()))->Call(tRaised);
         }
     }
 }
@@ -699,12 +666,11 @@ void sub_0000000140912830(UNIT* hUnit, int nArg2, int nArg3, unsigned short nArg
     StatListAddStat(nLocal2, (Object_140914E60*)pLocal1, nArg2, nArg3, nArg4);
     if (nArg3 > 0)
     {
-        Object_140912620 tLocal3;
-        (*(UNIT **)&tLocal3.p00) = hUnit;
-        tLocal3.n08 = nArg2;
-        tLocal3.n0C = nArg3;
-        void* pLocal4 = sub_00000001403B12F0((Object_1403B12F0*)sub_0000000140A2E750());
-        sub_00000001409211E0(pLocal4, &tLocal3);
+        StatRaised tRaised;
+        tRaised.hUnit = hUnit;
+        tRaised.stat = nArg2;
+        tRaised.nAmount = nArg3;
+        ((StatRaisedCallbacks*)sub_00000001403B12F0((Object_1403B12F0*)sub_0000000140A2E750()))->Call(tRaised);
     }
 }
 

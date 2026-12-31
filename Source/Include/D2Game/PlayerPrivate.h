@@ -1,9 +1,11 @@
 #pragma once
+#include "bc/function.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Player share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -93,8 +95,6 @@ struct Object_140B10880;
 struct Object_140BBA7C0;
 struct Object_140BBF430;
 struct Object_140BBF480;
-struct Object_140BBF600;
-struct Object_140BC0040;
 struct Object_140BC0770;
 struct Object_140BC0AC0;
 struct Object_140BC1640;
@@ -427,7 +427,6 @@ void* sub_0000000140BBF480(Object_140BBF480* pArg1, unsigned char nArg2, void* p
 void* sub_0000000140BBF7D0(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140BBF7D0
 void* sub_0000000140BBF830(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140BBF830
 void sub_0000000140BBFF10(void* pArg1, void* pArg2);   // 0x0000000140BBFF10
-void* sub_0000000140BC0040(Object_140BC0040* pArg1, Object_140BC0040* pArg2, unsigned char nArg3);   // 0x0000000140BC0040
 int sub_0000000140BC01E0(void* pArg1);   // 0x0000000140BC01E0
 void sub_0000000140BC0380(Registry_1409A3300* pArg1, void* pArg2);   // 0x0000000140BC0380
 void sub_0000000140BC03B0(Registry_1409A3300* pArg1, void* pArg2);   // 0x0000000140BC03B0
@@ -715,7 +714,8 @@ void* sub_0000000140539C20(void*);   // 0x0000000140539C20
 void* sub_0000000140547730(void*, void*);   // 0x0000000140547730
 int sub_0000000140547870(void*, void*, ...);   // 0x0000000140547870
 bool sub_000000014054C700();   // 0x000000014054C700
-void sub_000000014054C740(Object_140BBF600);   // 0x000000014054C740
+void sub_000000014054C740(blz::function<bool()> fnReady);   // 0x000000014054C740
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void* sub_000000014054CAE0();   // 0x000000014054CAE0
 bool sub_00000001405581D0(bcErrorRecord*, const char*, ...);   // 0x00000001405581D0
 void* sub_000000014055BBC0(void*);   // 0x000000014055BBC0
@@ -1549,7 +1549,8 @@ void sub_0000000140CC00A0(void*, void*, void*, int);   // 0x0000000140CC00A0
 void sub_0000000140CC0620(void*, void*, int);   // 0x0000000140CC0620
 UNIT* AIGENERAL_GetMinionOwner(UNIT*);   // 0x0000000140CC44A0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
-void sub_0000000140CC4F20(D2GameStrc*, UNIT*, void*);   // 0x0000000140CC4F20
+void sub_0000000140CC4F20(D2GameStrc* pArg1, UNIT* pArg2, bcFunction<void(UNIT*), 64> f);   // 0x0000000140CC4F20
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140CC9980(D2GameStrc*, UNIT*, int);   // 0x0000000140CC9980
 int sub_0000000140CCD590(int);   // 0x0000000140CCD590
 int sub_0000000140CCE310(void*);   // 0x0000000140CCE310

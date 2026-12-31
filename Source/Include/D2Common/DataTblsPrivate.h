@@ -88,7 +88,6 @@ struct Object_14099AFB0;
 struct Object_1409BED90;
 struct Object_1409BEDF0;
 struct Object_1409C07F0;
-struct Object_1409C1130;
 struct Object_1409C1400;
 struct Object_1409C1400_1;
 struct Object_1409C3C30;
@@ -394,10 +393,8 @@ void sub_00000001409B5C60(unsigned char nArg1);   // 0x00000001409B5C60
 void DATATBLS_LoadAutomapTxt(unsigned char nArg1);   // 0x00000001409B5CB0
 void sub_00000001409B62A0(unsigned char nArg1);   // 0x00000001409B62A0
 void* sub_00000001409B63F0(unsigned char nArg1, int* pArg2);   // 0x00000001409B63F0
-void* sub_00000001409BEA40(void* pArg1, void* pArg2);   // 0x00000001409BEA40
 void sub_00000001409BEEB0(void* pArg1, void* pArg2, unsigned char nArg3);   // 0x00000001409BEEB0
 void* sub_00000001409C07F0(Object_1409C07F0* pArg1);   // 0x00000001409C07F0
-void* sub_00000001409C1130(Object_1409C1130* pArg1, Object_1409C1130* pArg2, Object_1409C1130* pArg3);   // 0x00000001409C1130
 void* sub_00000001409C1400(Object_1409C1400_1* pArg1, Object_1409C1400_1* pArg2, Object_1409C1400* pArg3, unsigned char nArg4);   // 0x00000001409C1400
 void* sub_00000001409C3C30(Object_1409C3C30* pArg1, Object_1409C3C30_2* pArg2);   // 0x00000001409C3C30
 void* sub_00000001409C3C80(Object_1409C3C80* pArg1);   // 0x00000001409C3C80

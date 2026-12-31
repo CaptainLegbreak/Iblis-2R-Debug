@@ -1,5 +1,5 @@
 // Source/D2Client/UI/Widgets/ImbueSocketWidget.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 9 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 8 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "bc/assert.h"
@@ -16,11 +16,8 @@ struct Interface_140892BD0;
 struct Interface_140892D80;
 struct InventoryItemManager;
 struct Object_140892B50;
-struct Object_140892BD0_1;
-struct Object_140892BD0_2;
 struct Object_140892F70;
 struct StringView_1406013D0;
-struct sub_0000000140384160_Arg;
 
 
 struct Group_140892FB0_1
@@ -124,14 +121,6 @@ struct Object_140892B50
     virtual void Slot24();
     virtual void* Slot25(void*);
 };
-struct Object_140892BD0_1
-{
-    void* _unk0x00[5];
-};
-struct Object_140892BD0_2
-{
-    unsigned char n00;                  // 0x00
-};
 struct Object_140892F70
 {
     virtual void Slot0();
@@ -172,18 +161,8 @@ struct StringView_1406013D0
 {
     char _unk0x00[0x28];
 };
-struct sub_0000000140384160_Arg
-{
-    sub_0000000140384160_Arg(void*);   // 0x0000000140384160
-    // iblis: differs a placeholder: the class name of an earlier unit is not the function's name
-    sub_0000000140384160_Arg(const sub_0000000140384160_Arg&);
-    char _unk0x00[0x10];
-};
 
 extern unsigned char g_0000000145CA1D57;   // 0x0000000145CA1D57
-
-
-bool sub_00000001408939F0(void* pArg1);
 
 
 // 0x0000000140892B50
@@ -222,10 +201,7 @@ void sub_0000000140892BD0(ImbueSocketWidget* pThis, void* pArg2, unsigned char n
         }
         if (nLocal3)
         {
-            Object_140892BD0_1 tLocal10;
-            void* pLocal9 = &tLocal10;
-            Object_140892BD0_2 tLocal11 = {};
-            sub_000000014054C740(sub_0000000140893380(pLocal9, tLocal11.n00));
+            sub_000000014054C740([]() { return GetItemInCursor() == nullptr; });
             return;
         }
         sub_00000001406984E0(pLocal1);
@@ -291,11 +267,5 @@ void sub_0000000140892FB0(ImbueSocketWidget* pThis, int nArg2)
 
     sub_000000014069E3F0(pThis, &tGroup1.nLocal1);
     sub_000000014053B970(tGroup1.nLocal1, tGroup1.nLocal2, tGroup1.nLocal3, tGroup1.nLocal4, (unsigned char)sub_00000001404CE3B0(nArg2), 0);
-}
-
-// 0x00000001408939F0
-bool sub_00000001408939F0(void* pArg1)
-{
-    return !GetItemInCursor();
 }
 

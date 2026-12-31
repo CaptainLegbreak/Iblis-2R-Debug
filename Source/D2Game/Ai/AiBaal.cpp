@@ -1,5 +1,5 @@
 // Source/D2Game/Ai/AiBaal.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 25 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 22 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/TableRows.h"
@@ -15,7 +15,6 @@
 struct D2AiFindStrc;
 struct D2DynamicPathStrc;
 struct D2GameCreateInfoStrc;
-struct D2MonStats2Txt;
 struct UNIT;
 struct D2AiCmdStrc;
 struct Object_140E041B0_3;
@@ -36,21 +35,11 @@ struct Object_140EB5990_1;
 struct Object_140EB5C80_1;
 struct Object_140EB60D0;
 struct Object_140EB6F20;
-struct Object_140EB6F20_1;
 struct Object_140EB6F20_4;
 struct Object_140C17800_1;
 struct Object_140EB7D30;
-struct Object_140EB9760;
-struct Object_140EB9760_1;
-struct Object_140CBA8C0_2;
-struct Object_140EB9850;
-struct Object_140EB9850_1;
-struct Object_140EB9850_2;
-struct Object_140EB9850_3;
 struct Object_140EB9970;
 struct Object_140EB9970_2;
-struct Object_140EB9970_AIBAAL_SummonClone;
-struct Object_140EB9D80;
 struct ROOM;
 
 
@@ -170,10 +159,6 @@ struct Object_140EB5C80_1
     int n2C;                            // 0x2C
     void* _unk0x30[1];
 };
-struct Object_140EB6F20_1
-{
-    void* _unk0x00[6];
-};
 struct Object_140EB6F20_4
 {
     void* _unk0x00[2];
@@ -194,33 +179,6 @@ struct Object_140EB7D30
     unsigned short n34;                 // 0x34
     char _unk0x36[0x2];
 };
-struct Object_140EB9760
-{
-    void* p00;                          // 0x00
-};
-struct Object_140EB9760_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140EB9850
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
-struct Object_140EB9850_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140EB9850_2
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
-};
-struct Object_140EB9850_3
-{
-    void* _unk0x00[3];
-};
 struct Object_140EB9970
 {
     void* p00;                          // 0x00
@@ -230,20 +188,6 @@ struct Object_140EB9970_2
 {
     void* _unk0x00[3];
 };
-struct Object_140EB9970_AIBAAL_SummonClone
-{
-    Object_140EB9970_AIBAAL_SummonClone(Object_140EB6F20*);   // 0x0000000140EB9970
-    Object_140EB9970_AIBAAL_SummonClone(const Object_140EB9970_AIBAAL_SummonClone&);
-    void* _unk0x00[4];
-};
-struct Object_140EB9D80
-{
-    void* p00;                              // 0x00
-    void* p08;                              // 0x08
-    unsigned char n10;                      // 0x10
-};
-
-extern char g_0000000145D776B3[];   // 0x0000000145D776B3
 
 
 int sub_0000000140E8FE30(D2GameStrc* pArg1, UNIT* pArg2, UNIT* pArg3, D2AiFindStrc* pArg4);   // 0x0000000140E8FE30
@@ -1079,14 +1023,8 @@ void AIBAAL_CountLivingMinions(UNIT* pUnit, UNIT* pSelf, int* pCount)
 static bool AIBAAL_SummonClone(D2GameStrc* pArg1, UNIT* pArg2, Object_140EB60D0* pArg3)
 {
     int nLocal1 = 0;
-    void* pLocal2 = &nLocal1;
-    Object_140EB6F20 tLocal3;
-    sub_0000000140EB9630(&tLocal3, (void*)AIBAAL_CountLivingMinions, g_0000000145D776B3, &pArg2, &pLocal2);
-    Object_140EB6F20_1 tLocal5;
-    void* pLocal4 = &tLocal5;
-    void* pLocal6 = ((void*(*)(void*, Object_140EB9970_AIBAAL_SummonClone))sub_0000000140EB90E0)(pLocal4, Object_140EB9970_AIBAAL_SummonClone((Object_140EB6F20*)(&tLocal3)));
-    void* pLocal7 = pArg2;
-    ((void(*)(void*, void*))sub_0000000140CC47F0)(pLocal7, pLocal6);
+    auto tBind = blz::bind(AIBAAL_CountLivingMinions, blz::placeholders::_1, pArg2, &nLocal1);
+    sub_0000000140CC47F0(pArg2, tBind);
     if (nLocal1)
     {
         return false;
@@ -1290,34 +1228,11 @@ void AIBAAL_SpawnUberBaalMinion(void* pArg1, void* pArg2)
     }
 }
 
-// 0x0000000140EB9760
-void sub_0000000140EB9760(Object_140EB9760* pArg1, void* pArg2, void* pArg3, void* pArg4)
-{
-    ((void (*)(void*, void*, void*))pArg1->p00)((((Object_140CBA8C0_2*)sub_000000014055BBC0(pArg2))->p00), (((Object_140CBA8C0_2*)sub_000000014055BBC0(pArg3))->p00), (((Object_140EB9760_1*)sub_0000000140EB96F0(pArg4))->p00));
-}
-
-// 0x0000000140EB9850
-void* sub_0000000140EB9850(Object_140EB9850* pArg1, Object_140EB9850_2* pArg2)
-{
-    pArg1->p00 = ((Object_140EB9850_1*)sub_0000000140EB97F0(&pArg2->n00))->p00;
-    *(Object_140EB9850_3*)(&pArg1->n08) = *(Object_140EB9850_3*)sub_0000000140EB9810(&pArg2->n08);
-    return pArg1;
-}
-
 // 0x0000000140EB9970
 void* sub_0000000140EB9970(Object_140EB9970* pArg1, Object_140EB6F20* pArg2)
 {
     pArg1->p00 = pArg2->p00;
     *(Object_140EB9970_2*)(&pArg1->n08) = *(Object_140EB9970_2*)(&pArg2->n08);
     return pArg1;
-}
-
-// 0x0000000140EB9D80
-void* sub_0000000140EB9D80(void* pArg1, Object_140EB9D80* pArg2)
-{
-    pArg2->p00 = (void*)40;
-    pArg2->p08 = (void*)8;
-    pArg2->n10 = 1;
-    return pArg2;
 }
 

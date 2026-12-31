@@ -1,5 +1,5 @@
 // Source/D2Client/Game/AchievementTable.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 24 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 16 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <new>
@@ -8,6 +8,7 @@
 #include "D2R/Records.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
+#include "D2Common/CallbackList.h"
 #include "D2Client/GamePrivate.h"
 #include "D2Client/Types.h"
 
@@ -15,14 +16,6 @@
 struct D2InventoryStrc;
 struct Element_1403B01F0;
 struct Object_1403ACCE0_1;
-struct Object_1403AD3D0;
-struct Object_1403B0060_1;
-struct Object_1403B0120;
-struct Object_1403B0120_1;
-struct Object_1403B0160;
-struct Object_1403B0160_1;
-struct Object_1403B1960;
-struct Object_1403B1960_1;
 struct Vector_1403B01F0;
 
 enum class Byte : unsigned char {};
@@ -32,44 +25,6 @@ struct Object_1403ACCE0_1
     char _unk0x00[0x68];
     int a68[1];
 };
-struct Object_1403AD3D0
-{
-    UNIT* p00;                              // 0x00
-    int stat;                                // 0x08
-    int n0C;                                // 0x0C
-};
-struct Object_1403B0060_1
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x27];
-    void* p28;                          // 0x28
-};
-struct Object_1403B0120
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_1403B0120_1
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_1403B0160
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_1403B0160_1
-{
-    unsigned char n00;                      // 0x00
-};
-struct Object_1403B1960
-{
-    char _unk0x00[0x30];
-};
-struct Object_1403B1960_1
-{
-    Object_1403B1960* p00;                  // 0x00
-    unsigned long long n08;                 // 0x08
-    long long n10;                          // 0x10
-};
 struct Vector_1403B01F0
 {
     Element_1403B01F0& operator[](unsigned long long);   // 0x00000001403B01F0
@@ -77,6 +32,14 @@ struct Vector_1403B01F0
 };
 
 extern unsigned char s_IsRegistered;   // 0x0000000149D30198
+extern unsigned long long g_0000000149D301A0;   // 0x0000000149D301A0
+// iblis: differs the number the callback list hands out
+extern char g_000000014994A560[];   // 0x000000014994A560
+extern char g_000000014994AC68[];   // 0x000000014994AC68
+struct Object_14199E830;
+struct Object_14199ECB0;
+void sub_000000014199E830(Object_14199E830*);   // 0x000000014199E830
+void sub_000000014199ECB0(Object_14199ECB0*);   // 0x000000014199ECB0
 extern unsigned short g_0000000149D3019C;   // 0x0000000149D3019C
 // iblis: differs this file reads it as another type
 
@@ -277,18 +240,34 @@ void sub_00000001403AD220(int nArg1, void* pArg2, unsigned short nArg3)
 }
 
 // 0x00000001403AD3D0
-void sub_00000001403AD3D0(Object_1403AD3D0* args)
+void sub_00000001403AD3D0(const StatRaised& args)
 {
     if (sub_00000001403AC7B0() || !sub_00000001403AD870() || !
 #line 132 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
         BC_VERIFY(s_IsRegistered, "Achievement table hasn't been registered. Cannot process OnNotifyStatUpdate."))
         return;
 #line 137 "D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp"
-    BC_ASSERT_TEXT(args->stat > -1 && args->stat < 368, "args.stat > STATS_NONE && args.stat < NUM_STATS");
+    BC_ASSERT_TEXT(args.stat > -1 && args.stat < 368, "args.stat > STATS_NONE && args.stat < NUM_STATS");
     int nLocal1 = UnitGetControlIndex();
     UNIT* pLocal2 = UnitGetControl(nLocal1);
-    if (pLocal2 && ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(args->p00, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 140) == ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 140))
-        sub_00000001403ACB30(nLocal1, args->p00, args->stat, args->n0C);
+    if (pLocal2 && ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(args.hUnit, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 140) == ((int(*)(UNIT*, const char*, int))UnitGetIdEx)(pLocal2, (char const*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Client\\src\\Game\\AchievementTable.cpp", 140))
+        sub_00000001403ACB30(nLocal1, args.hUnit, args.stat, args.nAmount);
+}
+
+// 0x00000001403AC830
+void sub_00000001403AC830()
+{
+    sub_000000014199E830((Object_14199E830*)g_000000014994A560);
+    sub_000000014199ECB0((Object_14199ECB0*)g_000000014994AC68);
+    s_IsRegistered = 1;
+    g_0000000149D301A0 = ((StatRaisedCallbacks*)sub_00000001403B12F0((Object_1403B12F0*)sub_0000000140A2E750()))->Add(sub_00000001403AD3D0);
+}
+
+// 0x00000001403AC8C0
+void sub_00000001403AC8C0()
+{
+    // the program takes it out of another list than the one it was put into: this one's callbacks are given a bool
+    ((CallbackList<void(const bool&)>*)sub_00000001403B1310((Object_140390B90*)sub_0000000140A2E750()))->Remove(g_0000000149D301A0);
 }
 
 // 0x00000001403AD500
@@ -372,18 +351,6 @@ void sub_00000001403AD670(int nArg1, UNIT* pArg2)
     }
 }
 
-// 0x00000001403ADEF0
-void sub_00000001403ADEF0(void* pArg1, void* pArg2)
-{
-    if (pArg2 == pArg1)
-    {
-        sub_00000001403B1330(pArg1);
-        return;
-    }
-    sub_00000001403B0E20(pArg1);
-    sub_00000001403AEF60(pArg1, pArg2);
-}
-
 // 0x00000001403AED20
 void sub_00000001403AED20(Object_14034D040* pArg1, short* pArg2)
 {
@@ -392,106 +359,10 @@ void sub_00000001403AED20(Object_14034D040* pArg1, short* pArg2)
     bcDebugArgs::UpdateStrLen(pArg1);
 }
 
-// 0x00000001403AF610
-void sub_00000001403AF610(void* pArg1, void* pArg2, unsigned char nArg3)
-{
-    void* pLocal1 = operator new(48, pArg1);
-    sub_00000001403AFB00(pLocal1, pArg2);
-}
-
-// 0x00000001403AF8E0
-void* sub_00000001403AF8E0(Object_1403AF8E0* pArg1, void* pArg2, void* pArg3)
-{
-    for (; pArg1 != pArg2; pArg1 = pArg1 + 1)
-    {
-        if (sub_00000001403B01A0((Object_1403AF8E0*)pArg1, (void**)pArg3))
-        {
-            break;
-        }
-    }
-    return pArg1;
-}
-
-// 0x00000001403B0060
-void* sub_00000001403B0060(Object_1403B0060* pArg1, Object_1403B0060_1* pArg2)
-{
-    sub_00000001403B0160((Object_1403B0160*)(&pArg1->n00), (Object_1403B0160_1*)(&pArg2->n00));
-    pArg1->p28 = pArg2->p28;
-    return pArg1;
-}
-
-// 0x00000001403B0120
-void* sub_00000001403B0120(Object_1403B0120* pArg1, Object_1403B0120_1* pArg2)
-{
-    sub_00000001403B00B0(&pArg1->n00, &pArg2->n00);
-    return pArg1;
-}
-
-// 0x00000001403B0160
-void* sub_00000001403B0160(Object_1403B0160* pArg1, Object_1403B0160_1* pArg2)
-{
-    sub_00000001403B00E0(&pArg1->n00, sub_00000001403AF980(&pArg2->n00));
-    return pArg1;
-}
-
-// 0x00000001403B01A0
-bool sub_00000001403B01A0(Object_1403AF8E0* pArg1, void** pArg2)
-{
-    return *pArg2 == pArg1->p28;
-}
-
 // 0x00000001403B1310
 void* sub_00000001403B1310(Object_140390B90* pArg1)
 {
     return &pArg1->n568;
-}
-
-// 0x00000001403B1580
-void* sub_00000001403B1580(Object_1403B1580* pArg1, void* pArg2)
-{
-    void* pLocal1 = sub_00000001403B1920(&pArg1->n00);
-    void* pLocal2 = sub_00000001403B18B0(&pArg1->n00);
-    void* pLocal3 = sub_00000001403AF8E0((Object_1403AF8E0*)pLocal2, pLocal1, &pArg2);
-    if (pLocal3 != sub_00000001403B1920(&pArg1->n00))
-    {
-        void* pLocal4 = pArg1;
-        return sub_00000001403B1B50((Object_1403B1580*)pLocal4, (Object_1403B0060*)pLocal3);
-    }
-}
-
-// 0x00000001403B1960
-void sub_00000001403B1960(Object_1403B1960_1* pArg1, void* pArg2)
-{
-    unsigned long long nLocal1 = (Object_1403B1960*)sub_00000001403AF7A0(pArg2) - pArg1->p00;
-    if (pArg1->n08 == (pArg1->n10 & 0x7FFFFFFFFFFFFFFF))
-        sub_00000001403B1A90(pArg1, (void*)((pArg1->n10 & 0x7FFFFFFFFFFFFFFF) + 1));
-    Object_1403B1960* pLocal2 = &pArg1->p00[pArg1->n08];
-    if (nLocal1 < pArg1->n08)
-    {
-        unsigned char nLocal3;
-        sub_00000001403AF610(pLocal2, &pArg1->p00[nLocal1], nLocal3);
-    }
-    else
-    {
-        unsigned char nLocal4;
-        sub_00000001403AF610(pLocal2, pArg2, nLocal4);
-    }
-    ++pArg1->n08;
-}
-
-// 0x00000001403B1B50
-void* sub_00000001403B1B50(Object_1403B1580* pArg1, Object_1403B0060* pArg2)
-{
-#line 692 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\blz\\3.11.4\\include\\blz\\vector.h"
-    BC_ASSERT_TEXT(pArg2 - (*(Object_1403B0060 **)&pArg1->n00) < pArg1->m_size, "uintptr_t(position - m_elements) < m_size");
-    Object_1403B0060* pLocal1 = pArg2;
-    Object_1403B0060* pLocal2 = (Object_1403B0060*)((char*)(&(*(Object_1403B0060 **)&pArg1->n00)[pArg1->m_size]) - 48);
-    if (pLocal1 != pLocal2)
-        sub_00000001403B0060((Object_1403B0060*)pLocal1, (Object_1403B0060_1*)(sub_00000001403AF960(pLocal2)));
-    --pArg1->m_size;
-    unsigned char nLocal3;
-    sub_00000001403AF6C0(pLocal2, nLocal3);
-    return pLocal1;
 }
 
 // Also in this file's object: class members, templates, and a few that don't fit the file yet; each has its own source in queue/matched: 0x00000001403B01F0, 0x00000001403B1450

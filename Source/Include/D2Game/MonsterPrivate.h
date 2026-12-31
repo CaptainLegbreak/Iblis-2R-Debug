@@ -4,6 +4,8 @@
 // What the files of D2Game/Monster share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/function.h"
+#include "blz/functional.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -54,15 +56,6 @@ struct Object_140CA8E80;
 struct Object_140CAA350;
 struct Object_140CB8EE0;
 struct Object_140CB48E0;
-struct Object_140CBA220;
-struct Object_140CBA2F0;
-struct Object_140CBA8C0;
-struct Object_140CBAEF0;
-struct Object_140CBAFE0;
-struct Object_140CBAFE0_2;
-struct Object_140CBB050;
-struct Object_140CBB100;
-struct Object_140CAFD50;
 struct Object_140CBB670;
 struct Object_140CBB670_1;
 struct Object_140CBBAB0;
@@ -245,15 +238,7 @@ void sub_0000000140CAAFF0(void* pArg1, int nArg2);   // 0x0000000140CAAFF0
 void sub_0000000140CAB070(void* pArg1, int nArg2);   // 0x0000000140CAB070
 int sub_0000000140CAB0B0(unsigned char nArg1, int nArg2);   // 0x0000000140CAB0B0
 void* sub_0000000140CB46B0(UNIT* pArg1);   // 0x0000000140CB46B0
-void* sub_0000000140CB8C50(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140CB8C50
 void* sub_0000000140CB8EE0(Object_140CB8EE0* pArg1, unsigned char nArg2, void* pArg3, void* pArg4);   // 0x0000000140CB8EE0
-void sub_0000000140CBA220(Object_140CBA220* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140CBA220
-void sub_0000000140CBA2F0(Object_140CBA2F0* pArg1, unsigned char nArg2, void* pArg3);   // 0x0000000140CBA2F0
-void sub_0000000140CBA8C0(Object_140CBA8C0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140CBA8C0
-void* sub_0000000140CBAEF0(Object_140CBAEF0* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140CBAEF0
-void* sub_0000000140CBAFE0(Object_140CBAFE0* pArg1, Object_140CBAFE0_2* pArg2);   // 0x0000000140CBAFE0
-void* sub_0000000140CBB050(Object_140CBB050* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5);   // 0x0000000140CBB050
-void* sub_0000000140CBB100(Object_140CBB100* pArg1, Object_140CAFD50* pArg2);   // 0x0000000140CBB100
 void* sub_0000000140CBB670(Object_140CBB670* pArg1, unsigned char nArg2, Object_140CBB670_1* pArg3);   // 0x0000000140CBB670
 void* sub_0000000140CBBA50(void*, void*);   // 0x0000000140CBBA50
 void* sub_0000000140CBBAB0(Object_140CBBAB0* pArg1, void** pArg2);   // 0x0000000140CBBAB0
@@ -647,7 +632,8 @@ int AIGENERAL_GetAiControlParam(UNIT*, int);   // 0x0000000140CC4420
 void* AIGENERAL_GetMinionOwner(void*);   // 0x0000000140CC44A0
 void sub_0000000140CC45A0(void*, UNIT*, int, int, int, int);   // 0x0000000140CC45A0
 void AIGENERAL_AllocMinionList(void*, void*, void*);   // 0x0000000140CC4750
-void sub_0000000140CC47F0(void*, void*);   // 0x0000000140CC47F0
+void sub_0000000140CC47F0(UNIT* pArg1, blz::function<void(UNIT*)> f);   // 0x0000000140CC47F0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void AIGENERAL_FreeMinionList(UNIT*);   // 0x0000000140CC4A70
 void sub_0000000140CC53A0(void*);   // 0x0000000140CC53A0
 void sub_0000000140CC7B00(D2GameStrc*, UNIT*, UNIT*, unsigned short, int);   // 0x0000000140CC7B00

@@ -3,6 +3,8 @@
 // What the files of D2Client/Settings share: the functions they call in each other, and those they call outside the folder. One prototype
 // each, the one the function's own source has where it says more than void*. Names without a source are placeholders.
 #include "bc/assert.h"
+#include "blz/vector.h"
+#include "D2Client/Setting.h"
 #include "D2R/TableRows.h"
 #include "D2Common/CmnAccess.h"
 #include "D2Common/CmnRand.h"
@@ -24,8 +26,6 @@ struct Object_140356B90;
 struct Object_14041E750;
 struct Object_140581BE0;
 struct Object_1406F1030;
-struct Setting_140580490;
-struct Setting_140580700;
 
 // DataSharingOptOutSetting.cpp
 void* sub_00000001406F0E40(void** pArg1);   // 0x00000001406F0E40
@@ -37,13 +37,20 @@ void sub_00000001406F1160(bool bArg1);   // 0x00000001406F1160
 bool sub_00000001406F15A0(void* pArg1, void* pArg2);   // 0x00000001406F15A0
 
 // SoundSettings.cpp
-void* sub_000000014057FF70();   // 0x000000014057FF70
-void* sub_0000000140580220();   // 0x0000000140580220
-void* sub_0000000140580310();   // 0x0000000140580310
-Setting_140580490& sub_0000000140580490();   // 0x0000000140580490
-Object_14044F180* sub_0000000140580600();   // 0x0000000140580600
-Setting_140580700& sub_0000000140580700();   // 0x0000000140580700
-void* sub_0000000140580A90(void* pArg1, void* pArg2);   // 0x0000000140580A90
+Setting& sub_000000014057FF70();   // 0x000000014057FF70
+// iblis: differs the class has a name here
+Setting& sub_0000000140580220();   // 0x0000000140580220
+// iblis: differs the class has a name here
+Setting& sub_0000000140580310();   // 0x0000000140580310
+// iblis: differs the class has a name here
+Setting& sub_0000000140580490();   // 0x0000000140580490
+// iblis: differs the class has a name here
+Setting& sub_0000000140580600();   // 0x0000000140580600
+// iblis: differs the class has a name here
+Setting& sub_0000000140580700();   // 0x0000000140580700
+// iblis: differs the class has a name here
+void* sub_0000000140580A90(void* pArg1, const blz::vector<const char*>& channels);   // 0x0000000140580A90
+// iblis: differs the second is a vector
 void* sub_0000000140581BE0(Object_140581BE0* pArg1, void* pArg2, void* pArg3);   // 0x0000000140581BE0
 void* sub_0000000140583090(void* pArg1, void* pArg2, void* pArg3);   // 0x0000000140583090
 

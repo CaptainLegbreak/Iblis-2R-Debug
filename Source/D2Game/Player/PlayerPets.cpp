@@ -1,5 +1,5 @@
 // Source/D2Game/Player/PlayerPets.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 63 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 62 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <initializer_list>
@@ -86,8 +86,6 @@ struct Object_140D7A1C0;
 struct Object_140D7A330_2;
 struct Object_140D7A5A0_2;
 struct DRLG;
-struct Object_140D7A880;
-struct Object_140D7A880_1;
 struct Object_140D7A920_1;
 struct Object_140D7AA50;
 struct Object_140D7AB30_2;
@@ -103,11 +101,6 @@ struct Object_140D7CA50_1;
 struct Object_140D7CA50_2;
 struct Object_140D7CCA0;
 struct Object_140D7D210;
-struct Object_140D7DB80;
-struct Object_140D7DB80_1;
-struct Object_140D7DB80_2;
-struct Object_140D7DB80_3;
-struct Object_140D7DB80_4;
 
 
 typedef void (*Fn_140D7AC50)(void*, void*, void*, void*);
@@ -525,15 +518,6 @@ struct Object_140D7A5A0_2
     char _unk0x00[0x8];
     int current;                            // 0x08
 };
-struct Object_140D7A880
-{
-    void* p00;                          // 0x00
-    void* a08[65];
-};
-struct Object_140D7A880_1
-{
-    void* _unk0x00[3];
-};
 struct Object_140D7A920_1
 {
     int n00;                            // 0x00
@@ -613,30 +597,6 @@ struct Object_140D7D210
     char _unk0x0C[0x4];
     void* p10;                          // 0x10
 };
-struct Object_140D7DB80
-{
-    void* p00;                          // 0x00
-};
-struct Object_140D7DB80_1
-{
-    Object_140D7DB80* p00;              // 0x00
-    Object_140D7DB80_2* p08;            // 0x08
-    Object_140D7DB80_3* p10;            // 0x10
-    Object_140D7DB80_4* p18;            // 0x18
-};
-struct Object_140D7DB80_2
-{
-    void* p00;                          // 0x00
-};
-struct Object_140D7DB80_3
-{
-    int n00;                            // 0x00
-};
-struct Object_140D7DB80_4
-{
-    int n00;                            // 0x00
-};
-
 
 template <typename T>
 inline T NarrowCast(unsigned long long nValue)
@@ -673,7 +633,6 @@ static void sub_0000000140D7AB30(D2GameStrc* pArg1, void* pArg2, void* pArg3);
 static void sub_0000000140D7AC50(D2GameStrc* pArg1, void* pArg2, Fn_140D7AC50 pArg3, void* pArg4, Object_140D7AC50** pArg5, unsigned char nArg6);
 static bool sub_0000000140D7C070(int* pArg1, int* pArg2);
 static void* sub_0000000140D7CF30(D2PlayerPairStrc* pArg1, void* pArg2, int nArg3);
-void sub_0000000140D7DB80(Object_140D7DB80_1* pArg1, void* pArg2);
 
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" void* memcpy(void*, const void*, unsigned long long);
@@ -1994,12 +1953,10 @@ static void PLAYERPETS_RelocatePet(D2GameStrc* pArg1, void* pArg2, void* pArg3, 
 // 0x0000000140D7A880
 static void sub_0000000140D7A880(void* pArg1, void* pArg2, void* pArg3, int nArg4, void* pArg5)
 {
-    Object_140D7A880 tLocal2;
-    void* pLocal1 = &tLocal2.a08;
-    Object_140D7A880_1 tLocal4;
-    void* pLocal3 = sub_0000000140D7C040(pLocal1, sub_0000000140D7D000(&tLocal4, &pArg1, &pArg3, &nArg4, &pArg5));
-    void* pLocal5 = pArg1;
-    sub_0000000140CC4F20((D2GameStrc*)pLocal5, (UNIT*)pArg2, pLocal3);
+    sub_0000000140CC4F20((D2GameStrc*)pArg1, (UNIT*)pArg2, [&pArg1, &pArg3, &nArg4, &pArg5](UNIT* hPet)
+    {
+        PLAYERPETS_RelocatePet((D2GameStrc*)pArg1, hPet, 0, pArg3, nArg4, *(int*)&pArg5);
+    });
 }
 
 // 0x0000000140D7A920
@@ -2232,11 +2189,5 @@ char* sub_0000000140D7D260(char* pThis)
     *(void**)(pThis + 0x10) = 0;
     *(void**)(pThis + 0x18) = 0;
     return pThis;
-}
-
-// 0x0000000140D7DB80
-void sub_0000000140D7DB80(Object_140D7DB80_1* pArg1, void* pArg2)
-{
-    PLAYERPETS_RelocatePet((D2GameStrc*)(pArg1->p00->p00), pArg2, 0, pArg1->p08->p00, (unsigned int)(pArg1->p10->n00), pArg1->p18->n00);
 }
 

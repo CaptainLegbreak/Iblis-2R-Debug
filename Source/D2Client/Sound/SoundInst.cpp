@@ -1,5 +1,5 @@
 // Source/D2Client/Sound/SoundInst.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 119 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 116 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "D2R/ProgramTypes.h"
@@ -24,7 +24,6 @@ struct ImVec2;
 struct ImVec4;
 struct Instance_140602410;
 struct Instances_149E81B58;
-struct Interface_14060CE40;
 struct Maker_1403C03E0;
 struct Object_140354060;
 struct Object_1403558F0;
@@ -95,7 +94,6 @@ struct Object_140605C00_1;
 struct Object_140605CF0;
 struct Object_140605DF0;
 struct Object_140605DF0_1;
-struct Object_140605DF0_4;
 struct Object_140605DF0_5;
 struct Object_140605DF0_6;
 struct Object_140605FC0;
@@ -137,7 +135,6 @@ struct Object_14060C470;
 struct Object_14060C470_1;
 struct Object_14060C830;
 struct Object_14060C830_1;
-struct Object_14060CF50;
 struct Object_14060E420;
 struct Object_14060E420_1;
 struct Object_14060E870;
@@ -151,13 +148,11 @@ struct Object_1439BA750;
 struct Position_140602410;
 struct Registry_1409A3300;
 struct Screen_140602410;
-struct String_00000001407529B0;
 struct Text_140335510;
 struct Text_140366EE0;
 
 
 typedef void (*Fn_14060AFA0)(void*, void*, int, int);
-typedef void (*Fn_14060CF50)(int, int);
 struct Array_14060DE20
 {
     void* pData;                            // 0x00
@@ -265,11 +260,6 @@ struct Instances_149E81B58
     Instance_140602410** begin();   // 0x000000014060E560
     Instance_140602410** end();   // 0x000000014060E840
     unsigned long long size();   // 0x000000014060F680
-};
-struct Interface_14060CE40
-{
-    virtual void vf0();
-    virtual void* vf1(void*, int);
 };
 struct Maker_1403C03E0
 {
@@ -685,10 +675,6 @@ struct Object_140605DF0_1
 {
     void* _unk0x00[2];
 };
-struct Object_140605DF0_4
-{
-    long long _unk0x00[66];
-};
 struct Object_140605DF0_5
 {
     unsigned char n00;                  // 0x00
@@ -933,11 +919,6 @@ struct Object_14060C830_1
     Object_14060C830* p00;                  // 0x00
     void* p08;                              // 0x08
 };
-struct Object_14060CF50
-{
-    char _unk0x00[0x8];
-    unsigned char n08;                      // 0x08
-};
 struct Object_14060E420
 {
     char _unk0x00[0x8];
@@ -968,28 +949,6 @@ struct Screen_140602410
 {
     float x;
     float y;
-};
-class String_00000001407529B0
-{
-public:
-    String_00000001407529B0(const char* szText) : nSize(0), nCapacity(15)
-    {
-        aBuffer[0] = 0;
-        Assign(szText, strlen(szText));
-    }
-    ~String_00000001407529B0()
-    {
-        if (nCapacity >= 16)
-            sub_0000000140752EC0(*(char**)aBuffer, nCapacity + 1);
-        nSize = 0;
-        nCapacity = 15;
-        aBuffer[0] = 0;
-    }
-    String_00000001407529B0* Assign(const char* szText, unsigned long long nLength);
-
-    char aBuffer[16];
-    unsigned long long nSize;
-    unsigned long long nCapacity;
 };
 struct Text_140335510
 {
@@ -1060,8 +1019,6 @@ static void* sub_000000014060ACC0(Object_14060ACC0* pArg1, void* pArg2, void* pA
 static void* sub_000000014060B380(Object_140605CF0* pArg1, void** pArg2, void** pArg3);
 unsigned char sub_000000014060C830(Object_14060C830_1* pArg1, Object_14060C830* pArg2);
 
-extern "C" unsigned long long strlen(const char*);
-void SystemError_140B46CB0(Object_143FAE2F0* pThis, ErrorCode_1412C7280 tCode, const String_00000001407529B0& tMessage);
 
 // 0x0000000140601530
 void* SOUNDINST_PlaySound(int nArg1, UNIT* pArg2, int nArg3, int nArg4, unsigned char nArg5)
@@ -2394,10 +2351,7 @@ static void sub_0000000140605DF0(void* pArg1, Object_140605DF0_6* pArg2)
     Object_14050BE60 tLocal4;
     tLocal4.p10 = pArg1;
     tLocal4.p20 = pLocal1;
-    Object_140605DF0_4 tLocal5;
-    sub_0000000140608100(&tLocal5, (void*)UnitGetFromId);
-    tLocal4.p18 = sub_0000000140AF46C0((Object_140AF46C0*)(&pLocal1->n00), &tLocal5);
-    sub_000000014060BF30(&tLocal5);
+    tLocal4.p18 = sub_0000000140AF46C0((Object_140AF46C0*)(&pLocal1->n00), UnitGetFromId);
     if (sub_0000000140AF4720((Object_140AF4720*)(&tLocal3), tLocal4.p10) || sub_0000000140AF4720((Object_140AF4720*)tLocal4.p20, tLocal4.p18))
     {
         return;
@@ -2634,12 +2588,6 @@ void* sub_0000000140608430(Object_140608430* pArg1, void* pArg2, void* pArg3)
     sub_00000001406083F0((int*)pArg1, sub_0000000140352C80(pArg3));
     pArg1->n04 = ((Object_140352C00_2*)sub_0000000140352C80(pArg2))->n00;
     return pArg1;
-}
-
-// 0x0000000140608580
-bool sub_0000000140608580(void* pArg1, void* pArg2)
-{
-    return !sub_000000014060EA90(pArg1);
 }
 
 // 0x00000001406085D0
@@ -3262,35 +3210,6 @@ unsigned char sub_000000014060C830(Object_14060C830_1* pArg1, Object_14060C830* 
     if (((unsigned char(*)(int))sub_00000001406C0230)(pArg2->n04))
         return 1;
     return 0;
-}
-
-// 0x000000014060CE40
-void* sub_000000014060CE40(void* pArg1, void* pArg2, unsigned long long align, unsigned char nArg4)
-{
-#line 1001 "D:\\jenkins\\workspace\\diablo2_pipeline\\build\\3_1_1\\package_cache\\bc\\0.13.9\\include\\bc\\function.h"
-    BC_ASSERT_TEXT(align <= 16, "align <= BC_DEFAULT_ALLOC_ALIGNMENT");
-    void* pLocal2;
-    if (nArg4 && pArg2 <= (void*)520 && align <= 8)
-    {
-        pLocal2 = pArg1;
-    }
-    else
-    {
-        void* pLocal3 = sub_00000001436E8960();
-        pLocal2 = ((Interface_14060CE40*)pLocal3)->vf1(pArg2, 16);
-    }
-    void* pLocal1 = pLocal2;
-    if (pLocal1 != pArg1)
-    {
-        sub_000000014060D2B0(pArg1, pLocal1);
-    }
-    return pLocal1;
-}
-
-// 0x000000014060CF50
-void sub_000000014060CF50(Object_14060CF50* pArg1, void* pArg2, void* pArg3)
-{
-    (*(Fn_14060CF50*)sub_000000014060D160(&pArg1->n08))((*(int*)sub_0000000140570B10(pArg2)), (*(int*)sub_000000014060A600(pArg3)));
 }
 
 // 0x000000014060DE20

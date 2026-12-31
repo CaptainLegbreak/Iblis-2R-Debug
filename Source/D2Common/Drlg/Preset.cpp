@@ -1,5 +1,5 @@
 // Source/D2Common/Drlg/Preset.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 79 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 75 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include "tracy/Tracy.hpp"
@@ -176,16 +176,12 @@ struct Object_140B46D40;
 struct Object_140B46DD0;
 struct Object_140A04810_1;
 struct Object_140B46EE0;
-struct Object_140B47240;
-struct Object_140B47900;
-struct Object_140B47900_1;
 struct Object_140B48790;
 struct Object_14091DE30;
 struct Object_140B48DD0;
 struct Object_140B48F00;
 struct Object_140B49230;
 struct Object_1403B12F0;
-struct Object_140B4C0E0;
 struct Object_140B644C0;
 struct Object_140B81D10;
 struct Object_141321170_1404270D0;
@@ -1023,15 +1019,6 @@ struct Object_140B46EE0
     char _unk0x00[0x8];
     void* p08;                          // 0x08
 };
-struct Object_140B47240
-{
-    char _unk0x00[0x270];
-    unsigned char n270;                 // 0x270
-};
-struct Object_140B47900
-{
-    char _unk0x00[0x270];
-};
 struct Object_140B48790
 {
     unsigned char n00;                      // 0x00
@@ -1044,13 +1031,6 @@ struct Object_140B48DD0
 struct Object_140B48F00
 {
     unsigned char n00;                      // 0x00
-};
-struct Object_140B4C0E0
-{
-    void* p00;                              // 0x00
-    char _unk0x08[0x8];
-    long long n10;                          // 0x10
-    unsigned char n18;                      // 0x18
 };
 struct Object_141321170_1404270D0
 {
@@ -1090,7 +1070,6 @@ static void DRLGPRESET_FindTombStoneTiles(DRLG_ROOM* pArg1);
 static void sub_0000000140B42410(D2PresetRegionStrc* pArg1, int nArg2);
 static void sub_0000000140B42600(unsigned char nArg1, DRLG_LEVEL* pArg2, void* pArg3, void* pArg4, D2PresetRegionStrc* pArg5, unsigned char nArg6);
 static void sub_0000000140B432A0(Object_140B432A0* pArg1, int nArg2, Object_140B432A0_3* pArg3, long long nArg4, int nArg5);
-void* sub_0000000140B4A0A0(unsigned char* pArg1, void* pArg2, int nArg3);
 
 extern "C" void* memset(void*, int, unsigned long long);
 extern "C" int strcmp(const char*, const char*);
@@ -1966,9 +1945,23 @@ void PresetPreloadCombinedDs1(unsigned char nArg1)
     void* pLocal6 = Handle_141293D00((Object_140384120*)pLocal4, (Object_140384120_1*)((Object_140B3F1B0_2*)g_0000000149E92BC0 + ((unsigned int)nArg1)));
     DataPath_140B48810 tLocal7(pLocal6, pLocal2);
     sub_000000014033D8E0(&tLocal7, (void*)"combined_ds1.bin");
-    FileRequest tLocal8 = sub_0000000140B45650(&tLocal7);
-    bool nLocal10;
-    sub_0000000140B459F0(&tLocal8.onLoaded, sub_0000000140B483E0(&nLocal10, &nArg1));
+    FileRequest tLocal8(*(const FilePath*)&tLocal7);
+    tLocal8.onLoaded = [nArg1](const StreamedFilePtr& hFile, int nStatus)
+    {
+        if (nStatus == 3)
+        {
+            Object_140B4A0A0* pLocal1 = (Object_140B4A0A0*)sub_0000000140B491D0(g_0000000149E92C10, (void*)(unsigned long long)(unsigned int)nArg1);
+            sub_0000000140549BF0((Object_140549BF0*)(&pLocal1->n00));
+            Object_140B4A0A0* pLocal2 = pLocal1;
+            unsigned char nLocal3 = g_0000000145CF65E7;
+            int nLocal4 = (int)sub_000000014054A7C0(hFile.get());
+            sub_000000014054AD00(pLocal2, nLocal4, nLocal3);
+            long long nLocal5 = (unsigned long long)(unsigned int)sub_000000014054B000(&pLocal1->n00);
+            void* pLocal6 = sub_000000014049AB90(hFile.get());
+            void* pLocal7 = sub_0000000140549D30(&pLocal1->n00);
+            memcpy(pLocal7, pLocal6, nLocal5);
+        }
+    };
     void* pLocal11 = sub_00000001419855E0();
     ((Streamer*)pLocal11)->Request(tLocal8, 0);
 }
@@ -3191,28 +3184,6 @@ D2ItemStrc* sub_0000000140B46F30(const char* szName, unsigned long long nCount)
     return (D2ItemStrc*)(pItems);
 }
 
-// 0x0000000140B47240
-void sub_0000000140B47240(Object_140B47240* pArg1, void* pArg2)
-{
-    for (; pArg1 != pArg2; pArg1 = (Object_140B47240*)(&pArg1->n270))
-    {
-        void* pLocal1 = operator new(624, pArg1);
-        sub_0000000140B48B60(pLocal1);
-    }
-}
-
-// 0x0000000140B47900
-void* sub_0000000140B47900(Object_140B47900_1* pArg1, Object_140B47900_1* pArg2, Object_140B47900* pArg3, unsigned char nArg4)
-{
-    for (; pArg1 != pArg2; ++pArg3, ++pArg1)
-    {
-        void* pLocal1 = operator new(624, sub_0000000140B47A30(pArg3));
-        void* pLocal2 = sub_0000000140B47EB0(pArg1);
-        sub_0000000140B48B00(pLocal1, pLocal2);
-    }
-    return pArg3;
-}
-
 // 0x0000000140B47A90
 void sub_0000000140B47A90(int* pArg1, int* pArg2)
 {
@@ -3295,24 +3266,6 @@ void* sub_0000000140B49230(Object_140B49230* pArg1, unsigned int index)
     return &((char*)pArg1->p08)[index];
 }
 
-// 0x0000000140B4A0A0
-void* sub_0000000140B4A0A0(unsigned char* pArg1, void* pArg2, int nArg3)
-{
-    if (nArg3 == 3)
-    {
-        Object_140B4A0A0* pLocal1 = (Object_140B4A0A0*)sub_0000000140B491D0(g_0000000149E92C10, (void*)(unsigned long long)(unsigned int)*pArg1);
-        sub_0000000140549BF0((Object_140549BF0*)(&pLocal1->n00));
-        Object_140B4A0A0* pLocal2 = pLocal1;
-        unsigned char nLocal3 = g_0000000145CF65E7;
-        int nLocal4 = (int)sub_000000014054A7C0((*(StreamedFilePtr*)pArg2).get());
-        sub_000000014054AD00(pLocal2, nLocal4, nLocal3);
-        long long nLocal5 = (unsigned long long)(unsigned int)sub_000000014054B000(&pLocal1->n00);
-        void* pLocal6 = sub_000000014049AB90((*(StreamedFilePtr*)pArg2).get());
-        void* pLocal7 = sub_0000000140549D30(&pLocal1->n00);
-        return memcpy(pLocal7, pLocal6, nLocal5);
-    }
-}
-
 // 0x0000000140B4B440
 void* sub_0000000140B4B440(Object_140B49230* pArg1, void* pArg2)
 {
@@ -3329,14 +3282,6 @@ void* sub_0000000140B4B440(Object_140B49230* pArg1, void* pArg2)
 void* sub_0000000140B4B750(Object_1403B12F0* pArg1)
 {
     return &pArg1->n5A8;
-}
-
-// 0x0000000140B4C0E0
-void sub_0000000140B4C0E0(Object_140B4C0E0* pArg1)
-{
-    pArg1->p00 = &pArg1->n18;
-    pArg1->n10 = pArg1->n10 & 0x8000000000000000 | 0x96;
-    pArg1->n10 |= (long long)0x8000000000000000;
 }
 
 // Also in this file's object, from templates and the compiler; each has its own source in queue/matched: 0x0000000140B491D0

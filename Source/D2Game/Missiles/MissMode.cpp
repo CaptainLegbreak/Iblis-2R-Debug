@@ -1,5 +1,5 @@
 // Source/D2Game/Missiles/MissMode.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 216 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 215 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -99,7 +99,6 @@ struct Object_140C30350_1;
 struct Object_140C30D70_2;
 struct Object_140C30D70_3;
 struct Object_140C30D70_4;
-struct Object_140C31230;
 struct D2MissileLinkedStrc;
 struct Object_140C31730;
 struct Object_140C31730_1;
@@ -558,10 +557,6 @@ struct Object_140C30D70_4
 struct Object_140C30D70_3
 {
     Object_140C30D70_4 a00[1];
-};
-struct Object_140C31230
-{
-    long long _unk0x00[66];
 };
 struct Object_140C31730
 {
@@ -1139,7 +1134,6 @@ static void* sub_0000000140C50350(Object_140C50C20* pArg1, void* pArg2);
 void* sub_0000000140C50830(Object_140C50830* pArg1, void* pArg2, void* pArg3, void* pArg4, unsigned short nArg5);
 static void* sub_0000000140C508D0(Object_140C44F70* pArg1, void* pArg2);
 static void sub_0000000140C50C20(Object_140C50C20* pArg1);
-int sub_0000000140C50FE0(D2GameStrc** pArg1, int nArg2, int nArg3);
 bool sub_0000000140C51060(Object_140C51060* pArg1, void* pArg2);
 void sub_0000000140C512D0(D2PairStrc* pPair, void* pArg);
 void sub_0000000140C51550(Object_140C51550* pArg1, void* pArg2);
@@ -1605,12 +1599,7 @@ int sub_0000000140C30D70(D2GameStrc* pArg1, UNIT* pArg2)
 // 0x0000000140C31230
 static UNIT* sub_0000000140C31230(D2GameStrc* pArg1, void* pArg2)
 {
-    void* pLocal3;
-    Object_140C31230 tLocal2;
-    sub_0000000140C4CEB0(&tLocal2, sub_0000000140C4FB10(&pLocal3, &pArg1));
-    void* pLocal1 = sub_0000000140AF46C0(pArg2, &tLocal2);
-    sub_000000014060BF30(&tLocal2);
-    return (UNIT*)(pLocal1);
+    return sub_0000000140AF46C0((Object_140AF46C0*)pArg2, [pArg1](int nGUID, int nType) { return (UNIT*)SUNIT_GetServerUnit(pArg1, nType, nGUID); });
 }
 
 // 0x0000000140C312C0
@@ -6966,12 +6955,6 @@ static void sub_0000000140C50C20(Object_140C50C20* pArg1)
 {
     if (pArg1->n18 != 0)
         sub_0000000140C52450((Object_140C52450_1*)(&pArg1->n00));
-}
-
-// 0x0000000140C50FE0
-int sub_0000000140C50FE0(D2GameStrc** pArg1, int nArg2, int nArg3)
-{
-    return (int)SUNIT_GetServerUnit(*pArg1, nArg3, nArg2);
 }
 
 // 0x0000000140C51060

@@ -1,5 +1,5 @@
 // Source/D2Game/Monster/MonsterUnique.cpp
-// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 148 functions in the order the Debug program has them.
+// Diablo II: Resurrected 91923. One file, as Blizzard compiled it: 136 functions in the order the Debug program has them.
 // tools/file_check.py compiles it and compares every function with the program. Names without a source are placeholders.
 // iblis: std:c++17
 #include <cstring>
@@ -27,7 +27,6 @@ struct D2MonsterInitStrc;
 struct D2MonsterLevelOverrideStrc;
 struct D2HeraldMinionStrc;
 struct D2StatListExStrc;
-struct D2SuperUniqueTreasureStrc;
 struct D2UModCallbacksStrc;
 struct D2UModPickStrc;
 struct D2UModWeightStrc;
@@ -47,7 +46,6 @@ struct Object_1409D5AE0;
 struct Object_140A04F50;
 struct D2CoordStrc;
 struct Object_140A3EBC0;
-struct Object_140ADBD30;
 struct Object_140C16DB0;
 struct D2MonsterModeEvent;
 struct Object_140CA8E80;
@@ -82,45 +80,20 @@ struct Object_140CADE90_1;
 struct Object_140BAFD90;
 struct Object_140CAE520;
 struct Object_140CAE520_1;
-struct Object_140CAFD50;
-struct Object_140CAFD50_1;
-struct Object_140CBB100;
-struct Object_140CAFE50_1;
 struct Object_140C28460;
-struct Object_140CB1990;
-struct Object_140CB1990_1;
-struct Object_140CB1990_2;
 struct Object_140CB1F10;
 struct Object_140CB23E0;
 struct Object_140CB3100_1;
-struct Object_140CB48E0;
-struct Object_140CB48E0_1;
 struct D2HeraldMinionRulesStrc;
 struct Object_140CB4E70_2;
 struct Object_140CB8EE0;
 struct Object_140CB8EE0_1;
-struct Object_140CBA220;
-struct Object_140CBA2F0;
-struct Object_140CBA8C0;
-struct Object_140CBA8C0_1;
-struct Object_140CBA8C0_2;
-struct Object_140CBAEF0;
-struct Object_140CBAFE0;
-struct Object_140CBAFE0_1;
-struct Object_140CBAFE0_2;
-struct Object_140CBAFE0_3;
-struct Object_140CBB050;
-struct Object_140CBB100_2;
 struct Object_140CBB670;
 struct Object_140CBB670_1;
 struct Object_140CBBAB0;
 struct Object_140CBBAB0_1;
 struct Object_140CBBC30_inB5190;
-struct Object_140CBC330;
-struct Object_140CBC330_1;
-struct Object_140CBC330_2;
 struct Object_140CBC490;
-struct Object_140CBCE60;
 struct Object_140CBF120_1;
 struct Object_140CBF120_3;
 struct Object_140CBF120_4;
@@ -146,7 +119,6 @@ typedef void (*Fn_140CA9D20)(void*, int, int);
 typedef void (*Fn_140CAFCF0)(void*, int, int);
 typedef void (*Fn_140CAFD50)(void*, int, int);
 typedef void (*Fn_140CAFE50)(void*, int, int);
-typedef void (*Fn_140CBA930)(void*, int, bool);
 typedef void (*UModCallback)(D2GameStrc*, UNIT*, int, int);
 typedef void (*UModFunction)(UNIT*, int, int);
 struct Array_140CBB9F0
@@ -183,10 +155,6 @@ struct D2MonsterLevelOverrideStrc
     void* ap20[3];                          // 0x20
 
     D2MonsterLevelOverrideStrc();   // 0x0000000140A04F50
-};
-struct D2SuperUniqueTreasureStrc
-{
-    unsigned short awTreasure[2];           // 0x00
 };
 struct D2UModCallbacksStrc
 {
@@ -415,26 +383,6 @@ struct Object_140CAE520_1
 {
     void* _unk0x00[3];
 };
-struct Object_140CAFD50_1
-{
-    void* _unk0x00[5];
-};
-struct Object_140CAFE50_1
-{
-    void* _unk0x00[6];
-};
-struct Object_140CB1990
-{
-    void* _unk0x00[3];
-};
-struct Object_140CB1990_1
-{
-    void* _unk0x00[5];
-};
-struct Object_140CB1990_2
-{
-    void* _unk0x00[3];
-};
 struct Object_140CB1F10
 {
     int _unk0x00[3];
@@ -471,10 +419,6 @@ struct Object_140CB3100_1
 {
     void* _unk0x00[7];
 };
-struct Object_140CB48E0_1
-{
-    void* _unk0x00[6];
-};
 struct Object_140CB8EE0
 {
     void* p00;                          // 0x00
@@ -483,55 +427,6 @@ struct Object_140CB8EE0
 struct Object_140CB8EE0_1
 {
     void* p00;                          // 0x00
-};
-struct Object_140CBA220
-{
-    unsigned char n00;                      // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                      // 0x08
-};
-struct Object_140CBA2F0
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
-};
-struct Object_140CBA8C0
-{
-    void* p00;                          // 0x00
-};
-struct Object_140CBAEF0
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
-struct Object_140CBAFE0
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
-struct Object_140CBAFE0_1
-{
-    void* p00;                          // 0x00
-};
-struct Object_140CBAFE0_2
-{
-    unsigned char n00;                  // 0x00
-    char _unk0x01[0x7];
-    unsigned char n08;                  // 0x08
-};
-struct Object_140CBAFE0_3
-{
-    int _unk0x00[3];
-};
-struct Object_140CBB050
-{
-    void* p00;                          // 0x00
-    unsigned char n08;                  // 0x08
-};
-struct Object_140CBB100_2
-{
-    int _unk0x00[3];
 };
 struct Object_140CBB670
 {
@@ -546,30 +441,9 @@ struct Object_140CBBC30_inB5190
 {
     void* _unk0x00[4];
 };
-struct Object_140CBC330
-{
-    char _unk0x00[0xC];
-    int n0C;                            // 0x0C
-    int n10;                            // 0x10
-    int n14;                            // 0x14
-};
-struct Object_140CBC330_1
-{
-    Object_140CBC330_2* p00;            // 0x00
-    Object_140CBC330* p08;              // 0x08
-};
-struct Object_140CBC330_2
-{
-    int n00;                            // 0x00
-};
 struct Object_140CBC490
 {
     void* p00;                          // 0x00
-};
-struct Object_140CBCE60
-{
-    void** p00;                             // 0x00
-    int* p08;                               // 0x08
 };
 struct Object_140CBF120_4
 {
@@ -584,7 +458,6 @@ extern int g_0000000149EAA2E8;   // 0x0000000149EAA2E8
 extern int g_0000000149EAA2EC;   // 0x0000000149EAA2EC
 extern Array_140CBBA50 g_0000000145D2E250[];   // 0x0000000145D2E250
 extern Array_140CBB9F0 g_0000000145D2E300[];   // 0x0000000145D2E300
-extern char g_0000000145D2DCF3[];   // 0x0000000145D2DCF3
 extern int g_0000000145D2F4B0[];   // 0x0000000145D2F4B0
 extern int g_0000000145D2F4C8[];   // 0x0000000145D2F4C8
 extern int g_0000000145D2F4E0[];   // 0x0000000145D2F4E0
@@ -593,13 +466,8 @@ extern Object_140CB1F10 g_0000000145D2F510[];   // 0x0000000145D2F510
 extern D2UModCallbacksStrc gaUModCallbacks[];   // 0x00000001499D0080
 extern char g_0000000145D2DCF4[];   // 0x0000000145D2DCF4
 extern char g_00000001499CF9C8[];   // 0x00000001499CF9C8
-extern char g_00000001499D0AA0[];   // 0x00000001499D0AA0
-extern char g_00000001499D0AE0[];   // 0x00000001499D0AE0
 extern unsigned int gdwBitMasks[];   // 0x0000000146016440
 
-
-void sub_0000000140CBA930(Fn_140CBA930* pArg1, void* pArg2, void* pArg3, void* pArg4);   // 0x0000000140CBA930
-// iblis: differs the caller's types
 
 static int sub_0000000140CAB140(void* pArg1);
 static void sub_0000000140CAB180(void* pArg1, int nArg2);
@@ -686,7 +554,7 @@ static void sub_0000000140CB4600(void* pArg1, int nArg2);
 static void sub_0000000140CB4760(UNIT* pArg1, int nArg2);
 static void sub_0000000140CB47C0(void* pArg1, int nArg2, int nArg3, int nArg4);
 static void sub_0000000140CB4860(UNIT* pArg1, int nArg2, int nArg3, int nArg4, int nArg5);
-static void sub_0000000140CB48E0(void* pArg1, int nArg2, const void* pArg3);
+static void sub_0000000140CB48E0(void* pArg1, int nArg2, const D2HeraldTierStrc& tTier);
 static bool sub_0000000140CB4970(const D2HeraldMinionStrc* pArg1, int* pArg2);
 static const D2HeraldMinionStrc* sub_0000000140CB49B0(const D2HeraldMinionRulesStrc* pArg1, void* pArg2, Object_140CBBAB0* pArg3);
 static unsigned short MONSTERUNIQUE_GetSpawnClass(UNIT* hUnit, const D2HeraldMinionStrc* ptSpawn, int* pnNext);
@@ -695,11 +563,7 @@ static void sub_0000000140CB4E70(void* pArg1, UNIT* pArg2, const D2HeraldMinionR
 static void sub_0000000140CB5000(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3);
 static void sub_0000000140CB5190(void* pArg1, UNIT* pArg2, const D2HeraldMinionRulesStrc* pArg3);
 static void sub_0000000140CB53C0(void* pArg1, void* pArg2, const D2HeraldMinionRulesStrc* pArg3);
-void sub_0000000140CBC330(Object_140CBC330_1* pArg1, void* pArg2);
-void sub_0000000140CBC6A0(int** pArg1, ...);
-void sub_0000000140CBCE60(Object_140CBCE60* pArg1, ...);
 
-extern "C" void* memset(void*, int, unsigned long long);
 
 // 0x0000000140CA8180
 UNIT* GAME_GenerateUniqueMonster(D2GameStrc* ptGame, ROOM* hRoom, int nX, int nY, int nSuperUnique, unsigned short wFlags)
@@ -1428,7 +1292,7 @@ bool sub_0000000140CAAA80(D2GameStrc* game, int nArg2, int nArg3, short nArg4, v
     sub_0000000140CB53C0(game, pLocal13, (D2HeraldMinionRulesStrc*)(&pLocal11->minionRules));
     sub_0000000140CAFF80(game, pArg5, 0, pLocal13);
     sub_0000000140CB4860((UNIT*)pLocal13, nLocal6, pLocal11->heraldHealthBoostPercent, pLocal11->heraldDamageBoostPercent, pLocal11->heraldTreasureClassLevelBoost);
-    sub_0000000140CB48E0(pLocal13, nLocal6, pLocal11);
+    sub_0000000140CB48E0(pLocal13, nLocal6, *pLocal11);
     SKILLS_GetPassiveState(pLocal13, 228, 1);
     sub_0000000140CB44F0(pLocal13);
     Object_140CAAA80_9 tLocal20 = {};
@@ -2705,13 +2569,8 @@ static void sub_0000000140CAFD50(void* pArg1)
         if (((Fn_140CAFD50*)gapfnAuraEnchanted)[nLocal2])
             ((Fn_140CAFD50*)gapfnAuraEnchanted)[nLocal2](pArg1, nLocal2, 1);
         unsigned char nLocal3 = 0;
-        Object_140CAFD50 tLocal4;
-        sub_0000000140CBA6A0(&tLocal4, (void*)sub_0000000140CAFCF0, g_0000000145D2DCF3, &nLocal2, &nLocal3);
-        Object_140CAFD50_1 tLocal5;
-        Object_140CAFD50_1* pLocal6 = &tLocal5;
-        Object_140CBB100 tLocal7;
-        Object_140CBB100* pLocal8 = &tLocal7;
-        sub_0000000140CC47F0(pArg1, sub_0000000140CB92C0(pLocal6, sub_0000000140CBB100(pLocal8, (Object_140CAFD50*)(&tLocal4))));
+        auto tBind = blz::bind(sub_0000000140CAFCF0, blz::placeholders::_1, nLocal2, nLocal3);
+        sub_0000000140CC47F0((UNIT*)pArg1, tBind);
     }
 }
 
@@ -2729,13 +2588,8 @@ static void sub_0000000140CAFE50(void* pArg1)
             if (((Fn_140CAFE50*)gapfnAuraEnchanted)[nLocal3])
                 ((Fn_140CAFE50*)gapfnAuraEnchanted)[nLocal3](pArg1, nLocal3, 1);
             unsigned char nLocal4 = 0;
-            Object_140CAFD50 tLocal5;
-            sub_0000000140CBA6A0(&tLocal5, (void*)sub_0000000140CAFCF0, g_0000000145D2DCF3, &nLocal3, &nLocal4);
-            Object_140CAFE50_1 tLocal6;
-            Object_140CAFE50_1* pLocal7 = &tLocal6;
-            Object_140CBB100 tLocal8;
-            Object_140CBB100* pLocal9 = &tLocal8;
-            sub_0000000140CC47F0(pArg1, sub_0000000140CB92C0(pLocal7, sub_0000000140CBB100(pLocal9, (Object_140CAFD50*)(&tLocal5))));
+            auto tBind = blz::bind(sub_0000000140CAFCF0, blz::placeholders::_1, nLocal3, nLocal4);
+            sub_0000000140CC47F0((UNIT*)pArg1, tBind);
         }
     }
 }
@@ -3065,13 +2919,8 @@ void MONSTERUNIQUE_KillMinions(D2GameStrc* pArg1, UNIT* pArg2, int nArg3, int nA
     UNIT* pLocal1 = (UNIT*)AIGENERAL_GetMinionOwner(pArg2);
     if (!pLocal1)
         return;
-    Object_140CB1990 tLocal2;
-    sub_0000000140CBA610(&tLocal2, (void*)MONSTERUNIQUE_MinionCallback_KillMinion, g_0000000145D2DCF3, &pArg1);
-    Object_140CB1990_1 tLocal3;
-    Object_140CB1990_1* pLocal4 = &tLocal3;
-    Object_140CB1990_2 tLocal5;
-    Object_140CB1990_2* pLocal6 = &tLocal5;
-    sub_0000000140CC47F0(pArg2, sub_0000000140CB91B0(pLocal4, sub_0000000140CBAF90(pLocal6, &tLocal2)));
+    auto tBind = blz::bind(MONSTERUNIQUE_MinionCallback_KillMinion, blz::placeholders::_1, pArg1);
+    sub_0000000140CC47F0(pArg2, tBind);
     sub_0000000140CC45A0(pArg1, pLocal1, -1, 1, 0, 0);
     if (pLocal1 == pArg2)
         return;
@@ -3726,13 +3575,13 @@ static void sub_0000000140CB4860(UNIT* pArg1, int nArg2, int nArg3, int nArg4, i
 }
 
 // 0x0000000140CB48E0
-static void sub_0000000140CB48E0(void* pArg1, int nArg2, const void* pArg3)
+static void sub_0000000140CB48E0(void* pArg1, int nArg2, const D2HeraldTierStrc& tTier)
 {
-    Object_140CB48E0 tLocal1;
-    sub_0000000140CBAA40(&tLocal1, &nArg2, (void*)pArg3);
-    Object_140CB48E0_1 tLocal2;
-    Object_140CB48E0_1* pLocal3 = &tLocal2;
-    sub_0000000140CC47F0(pArg1, sub_0000000140CB90A0(pLocal3, *(Object_140CB48E0*)(&tLocal1)));
+    auto fnMinion = [&nArg2, &tTier](UNIT* hMinion)
+    {
+        sub_0000000140CB4860(hMinion, nArg2, tTier.minionHealthBoostPercent, tTier.minionDamageBoostPercent, tTier.minionTreasureClassLevelBoost);
+    };
+    sub_0000000140CC47F0((UNIT*)pArg1, fnMinion);
 }
 
 // 0x0000000140CB4970
@@ -3939,88 +3788,12 @@ static void sub_0000000140CB53C0(void* pArg1, void* pArg2, const D2HeraldMinionR
     }
 }
 
-// 0x0000000140CB8C50
-void* sub_0000000140CB8C50(void* pArg1, void* pArg2, void* pArg3)
-{
-    sub_0000000140CB8940(pArg1, sub_0000000140CBA770(pArg3));
-    sub_000000014052E040(pArg2);
-    return pArg1;
-}
-
 // 0x0000000140CB8EE0
 void* sub_0000000140CB8EE0(Object_140CB8EE0* pArg1, unsigned char nArg2, void* pArg3, void* pArg4)
 {
     pArg1->p00 = ((Object_140CB8EE0_1*)sub_0000000140CBA7B0(pArg3))->p00;
     __stosb((unsigned char*)(&pArg1->n08), 0, 8);
     sub_0000000140CBB7D0(&pArg1->n08);
-    return pArg1;
-}
-
-// 0x0000000140CBA220
-void sub_0000000140CBA220(Object_140CBA220* pArg1, unsigned char nArg2, void* pArg3)
-{
-    void* pLocal1 = sub_0000000140CBA420(sub_0000000140CBA830(&pArg1->n08), pArg3);
-    void* pLocal2 = sub_0000000140CBA3F0(sub_0000000140CBA810(&pArg1->n08), pArg3);
-    void* pLocal3 = sub_0000000140CBA3C0(sub_0000000140CBA880(&pArg1->n08), pArg3);
-    sub_0000000140CBA930((Fn_140CBA930*)(&pArg1->n00), pLocal3, pLocal2, pLocal1);
-}
-
-// 0x0000000140CBA2F0
-void sub_0000000140CBA2F0(Object_140CBA2F0* pArg1, unsigned char nArg2, void* pArg3)
-{
-    void* pLocal1 = sub_0000000140CBA390(sub_0000000140CBA800(&pArg1->n08), pArg3);
-    void* pLocal2 = sub_0000000140CBA3C0(sub_0000000140CBA860(&pArg1->n08), pArg3);
-    sub_0000000140CBA8C0((Object_140CBA8C0*)(&pArg1->n00), pLocal2, pLocal1);
-}
-
-// 0x0000000140CBA8C0
-void sub_0000000140CBA8C0(Object_140CBA8C0* pArg1, void* pArg2, void* pArg3)
-{
-    ((void (*)(void*, void*))pArg1->p00)((((Object_140CBA8C0_2*)sub_000000014055BBC0(pArg2))->p00), (((Object_140CBA8C0_1*)sub_0000000140CBA770(pArg3))->p00));
-}
-
-// 0x0000000140CBA930
-void sub_0000000140CBA930(Fn_140CBA930* pArg1, void* pArg2, void* pArg3, void* pArg4)
-{
-    (*pArg1)((*(void**)sub_000000014055BBC0(pArg2)), (*(int*)sub_0000000140381630(pArg3)), *(bool*)&(*(unsigned char*)sub_0000000140CBA790(pArg4)));
-}
-
-// 0x0000000140CBAEF0
-void* sub_0000000140CBAEF0(Object_140CBAEF0* pArg1, void* pArg2, void* pArg3, void* pArg4)
-{
-    pArg1->p00 = sub_0000000140CBA750(pArg2);
-    void* pLocal1 = &pArg1->n08;
-    void* pLocal2 = sub_0000000140CBA770(pArg4);
-    void* pLocal3 = sub_000000014052E040(pArg3);
-    sub_0000000140CB8C50(pLocal1, pLocal3, pLocal2);
-    return pArg1;
-}
-
-// 0x0000000140CBAFE0
-void* sub_0000000140CBAFE0(Object_140CBAFE0* pArg1, Object_140CBAFE0_2* pArg2)
-{
-    pArg1->p00 = ((Object_140CBAFE0_1*)sub_0000000140CBA9D0(&pArg2->n00))->p00;
-    *(Object_140CBAFE0_3*)(&pArg1->n08) = *(Object_140CBAFE0_3*)sub_0000000140CBAA30(&pArg2->n08);
-    return pArg1;
-}
-
-// 0x0000000140CBB050
-void* sub_0000000140CBB050(Object_140CBB050* pArg1, void* pArg2, void* pArg3, void* pArg4, void* pArg5)
-{
-    pArg1->p00 = sub_0000000140CBA760(pArg2);
-    void* pLocal1 = &pArg1->n08;
-    void* pLocal2 = sub_0000000140352CE0(pArg5);
-    void* pLocal3 = sub_0000000140381630(pArg4);
-    void* pLocal4 = sub_000000014052E040(pArg3);
-    sub_0000000140CB8CA0(pLocal1, pLocal4, pLocal3, pLocal2);
-    return pArg1;
-}
-
-// 0x0000000140CBB100
-void* sub_0000000140CBB100(Object_140CBB100* pArg1, Object_140CAFD50* pArg2)
-{
-    pArg1->p00 = pArg2->p00;
-    *(Object_140CBB100_2*)(&pArg1->n08) = *(Object_140CBB100_2*)(&pArg2->n08);
     return pArg1;
 }
 
@@ -4083,32 +3856,11 @@ void* sub_0000000140CBBC30(Object_140CBBAB0* pArg1, void** pArg2)
     return &pLocal6->n10;
 }
 
-// 0x0000000140CBC330
-void sub_0000000140CBC330(Object_140CBC330_1* pArg1, void* pArg2)
-{
-    sub_0000000140CB4860((UNIT*)pArg2, pArg1->p00->n00, pArg1->p08->n0C, pArg1->p08->n10, pArg1->p08->n14);
-}
-
 // 0x0000000140CBC490
 bool sub_0000000140CBC490(Object_140CBC490* pArg1, ...)
 {
     void* pLocal1 = (void*)7;
     return sub_0000000140334FE0((bcErrorRecord*)g_00000001499CF9C8, (const unsigned long long&)(*(void*const*)pArg1->p00), (const unsigned long long&)(*(void*const*)(&pLocal1)));
-}
-
-// 0x0000000140CBC6A0
-void sub_0000000140CBC6A0(int** pArg1, ...)
-{
-    int nLocal1 = **pArg1;
-    sub_0000000140CB9610(g_00000001499D0AA0, (void*)"Param for MODE_EVENTDO not a valid UNIQUE_MOD, dwParam1: %u", &nLocal1);
-}
-
-// 0x0000000140CBCE60
-void sub_0000000140CBCE60(Object_140CBCE60* pArg1, ...)
-{
-    int nLocal1 = *pArg1->p08;
-    int nLocal2 = UnitGetClassEx((UNIT*)(*pArg1->p00), (const char*)((void*)"D:\\jenkins\\workspace\\diablo2_pipeline\\Source\\D2Game\\src\\Monster\\MonsterUnique.cpp"), 0xD23);
-    sub_0000000140CB9790(g_00000001499D0AE0, (void*)"Monster, %u, does not have unique mod, %u, but an EVENT_UNIQUE_DO is being called on it", &nLocal2, &nLocal1);
 }
 
 // 0x0000000140CBDAA0

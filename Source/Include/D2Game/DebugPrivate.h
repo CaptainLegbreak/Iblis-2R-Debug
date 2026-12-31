@@ -1,4 +1,5 @@
 #pragma once
+#include "blz/function.h"
 #include "D2Common/Types.h"
 #include "D2Game/Types.h"
 // What the files of D2Game/Debug share: the functions they call in each other, and those they call outside the folder. One prototype
@@ -23,7 +24,6 @@ struct Buffer;
 struct DRLG_ROOM;
 struct D2DynamicPathStrc;
 struct D2InventoryStrc;
-struct D2MinionFunction;
 struct D2StatEntryStrc;
 struct Object_14038C1A0;
 struct Object_140877F30;
@@ -210,7 +210,8 @@ void* sub_0000000140CBFC20(void*);   // 0x0000000140CBFC20
 void* sub_0000000140CBFC40(void*);   // 0x0000000140CBFC40
 void* sub_0000000140CBFC60(void*);   // 0x0000000140CBFC60
 UNIT* AIGENERAL_GetMinionOwner(UNIT*);   // 0x0000000140CC44A0
-void sub_0000000140CC47F0(UNIT*, D2MinionFunction);   // 0x0000000140CC47F0
+void sub_0000000140CC47F0(UNIT* pArg1, blz::function<void(UNIT*)> f);   // 0x0000000140CC47F0
+// iblis: differs the verified tree passes the callback as a pointer to its bytes
 void sub_0000000140CCBAE0(D2GameStrc*, const char*, int);   // 0x0000000140CCBAE0
 int sub_0000000140D771C0(void*, int);   // 0x0000000140D771C0
 bool sub_0000000140D776F0(void*, int, int);   // 0x0000000140D776F0
